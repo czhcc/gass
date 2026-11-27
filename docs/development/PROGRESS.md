@@ -198,3 +198,10 @@
 - 旧候选的原夹具复现了缺陷，新候选通过原夹具。新增 14 个范围对照中，外部全量文字目标配 `RUN_GRAPH` 仍可用 UNKNOWN 的局部证据误完成，另有三种明确局部表达被拒绝。
 - 47 条冻结验证命令、后端候选 160 项、前端 86 项及生产构建通过。Stage Gate 退出 `1`，第六阶段未获准入。
 - [独立验收报告](acceptance/stage-05/attempt-03/review.md) · [机器可读结果](acceptance/stage-05/attempt-03/result.json) · [证据索引](acceptance/stage-05/attempt-03/evidence-index.json) · [Stage Gate 报告](acceptance/stage-05/attempt-03/gate-report.json)
+
+## 第五阶段专项架构调整（待第四次独立验收）
+
+- 负责人批准 `STAGE05-003` 专项方案后，在 `feat/knowledge-graph-expansion` 修复。新候选 `dc602d74da2957155fcf489c734d3c31d04a8fa4`，原开发基线 `2aa1f0b2344393304ca966b64f42669658ea12dd`，冻结清单摘要 `4a9da357bc353a32c41635f86b7dad51f767106b2380d39905728bcb4e71fbad`。原批准、前三轮验收资料和门禁标准保留。
+- 阶段五文字目标随场景冻结结构化契约，记录范围、完整性、证据绑定和观测时间。冲突明确记录并延后完成，三种明确局部目标可正常完成。完成事件、重验、终止与最终研判共用服务端证明。
+- 开发自测通过后端 170 项、前端 86 项、原验收及累计回归 86 项和门禁单测 37 项。第三轮 14 项原样夹具、外部点查、架构检查、生产构建及真实进程恢复通过。第五阶段待第四次独立验收。
+- [第四次候选](acceptance/stage-05/candidate.json) · [开发报告](acceptance/stage-05/development.md) · [专项设计和批准](review/stage-05/objective-contract-approval.json)
