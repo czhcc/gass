@@ -5,11 +5,14 @@ import com.trs.simulation.SimulationTypes.Scenario;
 import com.trs.simulation.SimulationTypes.State;
 import com.trs.simulation.SimulationTypes.World;
 import com.trs.simulation.common.Json;
+import com.trs.simulation.contract.ObjectiveContract;
 import com.trs.simulation.evidence.ObjectiveProof;
 import com.trs.simulation.graph.KnowledgeCoverage;
+import com.trs.simulation.objective.ObjectiveContractResolver;
 import com.trs.simulation.state.VisibilityPolicy;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.NoSuchElementException;
@@ -19,6 +22,13 @@ import org.springframework.jdbc.core.JdbcTemplate;
 /** Reads frozen run data and maintains the durable event log. @author czhcc-trsdsj\codexsandboxoffline */
 final class RunStateRepository {
     private final JdbcTemplate db;
+    private final Map<String, ObjectiveContract> legacyObjectives =
+            java.util.Collections.synchronizedMap(new LinkedHashMap<>(64, 0.75f, true) {
+                @Override
+                protected boolean removeEldestEntry(Map.Entry<String, ObjectiveContract> eldest) {
+                    return size() > 128;
+                }
+            });
 
     RunStateRepository(JdbcTemplate db) {
         this.db = db;
@@ -123,7 +133,20 @@ final class RunStateRepository {
     }
 
     Scenario scenario(String id) {
-        return Json.read(one("SELECT scenario_json FROM simulation_run WHERE id=?", id), Scenario.class);
+        var scene = Json.read(one("SELECT scenario_json FROM simulation_run WHERE id=?", id), Scenario.class);
+        var policy = scene.evaluationPolicy();
+        if (scene.objective() == null
+                || policy == null
+                || "CONDITIONS".equals(policy.mode())
+                || policy.objectiveContract() != null) {
+            return scene;
+        }
+        var contract = legacyObjectives.get(id);
+        if (contract == null) {
+            contract = ObjectiveContractResolver.resolve(scene, frozenWorld(id).entities());
+            legacyObjectives.put(id, contract);
+        }
+        return ObjectiveContractResolver.attach(scene, contract);
     }
 
     Scenario scopedScenario(String id) {

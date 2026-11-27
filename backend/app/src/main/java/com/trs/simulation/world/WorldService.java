@@ -11,6 +11,7 @@ import com.trs.simulation.common.Json;
 import com.trs.simulation.domain.DomainEnvironment;
 import com.trs.simulation.domain.examples.Examples;
 import com.trs.simulation.knowledge.ExpansionPolicy;
+import com.trs.simulation.objective.ObjectiveContractResolver;
 import com.trs.simulation.rule.TriggerRuleCatalog;
 import com.trs.simulation.scenario.ScenarioProfiles;
 import com.trs.simulation.state.OntologyConstraints;
@@ -387,6 +388,7 @@ public class WorldService {
         }
         require(Json.write(s).length() < 200000, "Scenario configuration too large");
         if (s.id() != null) scenario(s.id());
+        if (evaluation != null) evaluation = evaluation.withObjectiveContract(null);
         var result = new Scenario(
                 s.id() == null ? UUID.randomUUID().toString() : s.id(),
                 s.name(),
@@ -400,6 +402,10 @@ public class WorldService {
                 evaluation,
                 s.ruleIds() == null ? null : s.ruleIds().stream().toList(),
                 s.expansionPolicy());
+        if (evaluation != null && !"CONDITIONS".equals(evaluation.mode()) && result.objective() != null) {
+            result = ObjectiveContractResolver.attach(result, ObjectiveContractResolver.resolve(result, w.entities()));
+        }
+        require(Json.write(result).length() < 200000, "Scenario configuration too large");
         rules.freeze(w, result);
         db.update(
                 "INSERT INTO scenario VALUES (?,?) ON CONFLICT(id) DO UPDATE SET"

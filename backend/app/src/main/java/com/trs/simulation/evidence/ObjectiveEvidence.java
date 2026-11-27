@@ -2,10 +2,11 @@ package com.trs.simulation.evidence;
 
 import com.trs.simulation.SimulationTypes.Event;
 import com.trs.simulation.SimulationTypes.Relation;
-import com.trs.simulation.SimulationTypes.Scenario;
 import com.trs.simulation.SimulationTypes.State;
 import com.trs.simulation.common.Json;
+import com.trs.simulation.contract.ObjectiveContract.Scope;
 import com.trs.simulation.graph.KnowledgeCoverage;
+import com.trs.simulation.objective.ObjectiveContractResolver;
 import com.trs.simulation.state.VisibilityPolicy;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -16,17 +17,12 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.TreeMap;
-import java.util.regex.Pattern;
 
 /** Prepares scoped audit evidence for text objectives. @author czhcc-trsdsj\codexsandboxoffline */
 public final class ObjectiveEvidence {
     public static final String COMPLETION_EVENT = "OBJECTIVE_COMPLETION_RECORDED";
     public static final String COMPLETION_DEFERRED = "OBJECTIVE_COMPLETION_DEFERRED";
 
-    private static final Pattern EXTERNAL_SCOPE = Pattern.compile(
-            "(?iu)\\b(?:external|outside)\\s+(?:knowledge|graph|data|source|corpus|the (?:run|simulation))\\b"
-                    + "|\\bbeyond (?:this|the) (?:local|current) (?:run|graph)\\b"
-                    + "|外部(?:知识|图谱|数据|来源|全图)|(?:超出|超越)(?:本地|当前)(?:推演|图谱)");
     /** Maximum scope that a scenario's completion is required to establish. @author czhcc-trsdsj\codexsandboxoffline */
     public enum GoalScope {
         RUN_GRAPH,
@@ -40,6 +36,7 @@ public final class ObjectiveEvidence {
         EVIDENCE_UNAVAILABLE,
         SEARCH_INCOMPLETE,
         GOAL_SCOPE_UNDETERMINED,
+        GOAL_SCOPE_CONFLICT,
         EXTERNAL_COVERAGE_UNKNOWN,
         EXTERNAL_COVERAGE_PARTIAL,
         EXTERNAL_SCOPE_UNVERIFIED
@@ -47,41 +44,18 @@ public final class ObjectiveEvidence {
 
     private ObjectiveEvidence() {}
 
-    /** Resolves the required scope from the frozen scene. @author czhcc-trsdsj\codexsandboxoffline */
-    public static GoalScope goalScope(Scenario scenario) {
-        var policy = scenario.evaluationPolicy();
-        return goalScope(
-                policy == null ? null : policy.objectiveScope(),
-                scenario.objective(),
-                scenario.expansionPolicy() != null);
-    }
-
-    /** Uses a configured scope or an explicit objective bound; otherwise stays conservative for expansion. @author czhcc-trsdsj\codexsandboxoffline */
+    /** Retains the legacy scope projection for callers without a run snapshot. @author czhcc-trsdsj\codexsandboxoffline */
     public static GoalScope goalScope(String declared, String objective, boolean expansionEnabled) {
-        if ("EXTERNAL_GRAPH".equals(declared) || claimsExternalScope(objective)) {
-            return GoalScope.EXTERNAL_GRAPH;
-        }
-        if ("RUN_GRAPH".equals(declared)
-                || !expansionEnabled
-                || objective == null
-                || objective.isBlank()
-                || ObjectiveProof.declaresLocalRequest(objective)) {
-            return GoalScope.RUN_GRAPH;
-        }
-        return GoalScope.UNDETERMINED;
+        return goalScope(ObjectiveContractResolver.scopeHint(declared, objective, expansionEnabled));
     }
 
-    /** Detects a statement that explicitly goes beyond the local graph. @author czhcc-trsdsj\codexsandboxoffline */
-    public static boolean claimsExternalScope(String text) {
-        return text != null && EXTERNAL_SCOPE.matcher(text).find();
-    }
-
-    /** Prevents old local-only completion events from satisfying a broader frozen goal. @author czhcc-trsdsj\codexsandboxoffline */
-    public static boolean supportsRecordedCompletion(Scenario scene, Event event) {
-        return COMPLETION_EVENT.equals(event.eventType())
-                && goalScope(scene) == GoalScope.RUN_GRAPH
-                && (scene.expansionPolicy() == null
-                        || !claimsExternalScope(Objects.toString(event.payload().get("summary"), "")));
+    /** Projects the contract domain onto the existing completion audit field. @author czhcc-trsdsj\codexsandboxoffline */
+    public static GoalScope goalScope(Scope scope) {
+        return switch (scope) {
+            case RUN_GRAPH -> GoalScope.RUN_GRAPH;
+            case EXTERNAL_RANGE, EXTERNAL_GRAPH -> GoalScope.EXTERNAL_GRAPH;
+            case UNDETERMINED -> GoalScope.UNDETERMINED;
+        };
     }
 
     /** Checks stored query scope when full graph authorization has not been established. @author czhcc-trsdsj\codexsandboxoffline */

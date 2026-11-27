@@ -19,6 +19,7 @@ import com.trs.simulation.common.Json;
 import com.trs.simulation.domain.DomainEnvironment;
 import com.trs.simulation.evidence.TaskEvidence;
 import com.trs.simulation.model.ModelService;
+import com.trs.simulation.objective.ObjectiveContractResolver;
 import com.trs.simulation.rule.TriggerRule;
 import com.trs.simulation.rule.TriggerRuleCatalog;
 import com.trs.simulation.scenario.ScenarioProfiles;
@@ -193,8 +194,9 @@ public class RunService {
      * agent
      */
     public synchronized Run create(String scenarioId) {
-        var scenario = worlds.scenario(scenarioId);
-        var world = worlds.get(scenario.worldId());
+        var configured = worlds.scenario(scenarioId);
+        var world = worlds.get(configured.worldId());
+        var scenario = ObjectiveContractResolver.freeze(configured, world.entities());
         String id = UUID.randomUUID().toString();
         var state = new State(id, 0, 0, world.entities(), world.relations());
         tx.executeWithoutResult(t -> {

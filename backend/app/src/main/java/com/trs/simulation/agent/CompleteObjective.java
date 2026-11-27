@@ -1,6 +1,7 @@
 package com.trs.simulation.agent;
 
 import com.trs.simulation.SimulationTypes.TaskRecord;
+import com.trs.simulation.contract.ObjectiveContract.Proof;
 import com.trs.simulation.evidence.ObjectiveEvidence;
 import com.trs.simulation.evidence.ObjectiveEvidence.CompletionCheck;
 import com.trs.simulation.evidence.ObjectiveEvidence.GoalScope;
@@ -102,26 +103,24 @@ final class CompleteObjective implements AgentTool {
             var state = host.state();
             long version = state.version();
             var coverage = host.knowledgeCoverage();
-            var goal = ObjectiveEvidence.goalScope(scene);
-            var proof = ObjectiveProof.assess(
-                    new ObjectiveProof.Context(scene, host.initial(), state, visible, master.id(), coverage),
-                    host.history(),
-                    references);
+            var context = new ObjectiveProof.Context(scene, host.initial(), state, visible, master.id(), coverage);
+            var proof = ObjectiveProof.assess(context, host.history(), references);
             if (proof.check() != CompletionCheck.SUPPORTED) {
-                return defer(version, coverage, goal, proof.check());
+                return defer(version, context, proof.check());
             }
             // The submitted text is a proposal. Expansion objectives publish only the server's scoped answer.
             var completion = new java.util.LinkedHashMap<String, Object>(Map.of(
                     "summary",
-                    coverage == null ? summary : proof.summary(),
+                    coverage == null && context.contract().proof() == Proof.LOCAL_RESULT ? summary : proof.summary(),
                     "evidenceSequences",
                     references,
                     "round",
                     host.round(),
                     "version",
                     version));
-            if (coverage != null) {
-                completion.put("goalScope", goal.name());
+            if (coverage != null || context.contract().proof() != Proof.LOCAL_RESULT) {
+                completion.put("goalScope", context.goal().name());
+                completion.put("objectiveContractSha256", context.fingerprint());
             }
             KnowledgeCoverage.annotate(coverage, completion);
             host.record(ObjectiveEvidence.COMPLETION_EVENT, root.agentId(), completion);
@@ -131,17 +130,30 @@ final class CompleteObjective implements AgentTool {
         });
     }
 
-    private ToolResultBlock defer(long version, KnowledgeCoverage coverage, GoalScope goal, CompletionCheck check) {
-        if (coverage != null || goal != GoalScope.RUN_GRAPH) {
+    private ToolResultBlock defer(long version, ObjectiveProof.Context context, CompletionCheck check) {
+        if (context.coverage() != null
+                || context.goal() != GoalScope.RUN_GRAPH
+                || context.resolutionCheck() != CompletionCheck.SUPPORTED) {
             var details = new java.util.LinkedHashMap<String, Object>(Map.of(
-                    "reasonCode", check.name(), "goalScope", goal.name(), "round", host.round(), "version", version));
-            KnowledgeCoverage.annotate(coverage, details);
+                    "reasonCode",
+                    check.name(),
+                    "goalScope",
+                    context.goal().name(),
+                    "round",
+                    host.round(),
+                    "version",
+                    version,
+                    "objectiveContractSha256",
+                    context.fingerprint()));
+            KnowledgeCoverage.annotate(context.coverage(), details);
             host.record(ObjectiveEvidence.COMPLETION_DEFERRED, root.agentId(), details);
         }
         return ToolResultBlock.error(
                 switch (check) {
                     case GOAL_SCOPE_UNDETERMINED ->
                         "GOAL_SCOPE_UNDETERMINED: Specify whether the objective concerns the authorized run graph.";
+                    case GOAL_SCOPE_CONFLICT ->
+                        "GOAL_SCOPE_CONFLICT: The frozen objective and its evaluation configuration are inconsistent.";
                     case EXTERNAL_COVERAGE_PARTIAL, EXTERNAL_COVERAGE_UNKNOWN, EXTERNAL_SCOPE_UNVERIFIED ->
                         check.name() + ": DATA_REQUIRED. Local search cannot establish coverage of the external graph.";
                     case SEARCH_INCOMPLETE -> "SEARCH_INCOMPLETE: Refine or finish the authorized query.";

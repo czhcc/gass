@@ -1,6 +1,6 @@
 # 第五阶段开发进展
 
-状态为待第三次独立验收。修复候选的完整 Git SHA 在同目录 candidate.json 单独登记。
+状态为待第四次独立验收。修复候选的完整 Git SHA 在同目录 candidate.json 单独登记。
 
 ## 实施范围
 
@@ -167,3 +167,43 @@ SimulationTypes.java 和 WorldService.java 支持冻结 evaluationPolicy.objecti
 | 第四阶段 ECA 进程恢复 | D:/temp/gass-s5-scope-prior-processes-e2dgjdh8/rule_restart/rule-restart-trace.json | cfc120023a2e51ffe41fa90f94f2d3795b2b269115ea0c9404b1e67b7cb8fb29 |
 | 最终产物的第五阶段断源重启及分支来源 | D:/temp/gass-s5-scope-final-restart-1795765685494/result.json | e5d87e1b43f32413daf66f3b3833a88218d567e9a8609061c5fddd4217ba1649 |
 | 最终产物的旧 HTTP/SSE/Fork 冒烟 | D:/temp/gass-s5-scope-final-restart-1795765685494/legacy-smoke.log | 770795a0a58bbb4ce6edc3b1ad9aad189d46562dbfffbf9b355537f58a236908 |
+
+## 目标契约专项调整（STAGE05-003）
+
+第三次独立验收在 `c5293b03c59a5f4909a87d24d52ce1fcdb3ec259` 上确认 E2E-K、S5-15 未通过。旧实现仍在证据校验时用固定句式和配置推断目的范围，三种等价局部目标因此被延后。带 `RUN_GRAPH` 声明的外部全量比较绕过外部识别，虽只引用 UNKNOWN 覆盖下的局部图谱，仍写入完成并提前终止。
+
+[专项设计](../../review/stage-05/objective-contract-design.md) 在 2026-11-27T16:55:32.1404119+08:00 收到负责人批准并记录，设计 SHA-256 为 `5a7936fb29d96560cb865704a85ed88da96004f13b379f4b8f8e60f0e27651db`。[专项批准记录](../../review/stage-05/objective-contract-approval.json) · [第三轮独立验收](attempt-03/review.md)
+
+### 调整与兼容
+
+- `ObjectiveContract.java`、`ObjectiveLanguage.java`、`ObjectiveContractResolver.java` 分离原文绑定、范围、完整性、证明要求和时间。有限中英文组合语法根据操作及限定域决定证明类型，歧义保留未确定，配置与原文矛盾显式保存为冲突。`ObjectiveDraftService.java` 通过已有入口提供解析预览，创建运行不新增模型调用。
+- `SimulationTypes.java`、`WorldService.java`、`RunService.java` 在原 JSON 结构保存或冻结服务端生成契约，客户端回传契约由服务端重算。`RunStateRepository.java` 为旧运行从冻结快照构造只读的兼容视图。新运行与分支使用冻结原文摘要和对象绑定；既有事件、快照和回放不回写。
+- `ObjectiveProof.java` 与 `ObjectiveEvidence.java` 核对证据类型、绑定、授权、运行版本、覆盖修订、算法完整性和观测时点。`CompleteObjective.java`、`EventRunPolicy.java`、`RunTerminationPolicy.java` 和 `ObjectiveReviewService.java` 共用此判定。新目标完成事件关联契约摘要，重验拒绝未来引用。严格时钟在同刻待办及既有终止条件下安排精确观测时点，最早评价时点只约束评价。
+- 外部存在性继续通过来源版本明确且获授权的精确点查证明；源范围未知、部分或不可核实完整时，外部全量要求仍待补证。固定 HTTP 模型夹具沿用原协议，无新增人工步骤。真实外部 LLM 及业务 MCP 按原批准适用条件执行，本轮使用本地测试服务。
+
+### 开发测试
+
+- 修改实现前，`ScopedCompletionTest` 共 11 项，8 个新增断言按预期失败。新增覆盖等价表达、冲突、错误绑定和时点、历史未来引用；`KnowledgeTaskGatewayTest` 同时验证场景编辑不改运行契约、Fork 及精确时点。
+- JDK 21.0.8、Maven 3.9.16 离线执行 `mvn -B -o -s <本机设置> package`。后端测试 170 项，通过 Spotless 和后端打包。`pnpm.cmd test` 86 项，`pnpm.cmd build --outDir <隔离目录>` 退出 0，保留已有的 Comparison 分块体积提示。
+- 隔离执行原验收夹具 `Reviewer*Test` 共 86 项，均无失败、错误或跳过。前两轮范围夹具 1/1 和 4/4，第三轮 14/14，外部点查 1/1。第三轮三种局部目标各记录一次完成，配置冲突记录 `GOAL_SCOPE_CONFLICT`，保留 `OBJECTIVE_NOT_VERIFIABLE` 终态。另有前四阶段权限、资金、调度、恢复及 ECA 回归。
+- 实际 JVM 复跑阶段三待研判及活跃任务、阶段四 ECA 事务恢复、阶段五断源后的模拟属性来源及历史分支，旧 HTTP/SSE/Fork 冒烟通过。架构回归通过，源码与编译包依赖均无环，门禁单测 37 项通过。
+- 已核对原清单摘要、批准及三轮原始索引（335、330、375 项），另核对评审归档 24 项。门禁执行逻辑和验收标准沿用已冻结版本。第五阶段待第四次独立验收。
+
+| 证据 | 本机路径 | SHA-256 |
+|---|---|---|
+| 旧候选新增断言复现 | D:/temp/gass-s5-contract-red.log | 423acc642b7162eb25e7c6ca3256612368e6e78334cc75b98ff1ceea633b176d |
+| 最终后端全量和打包 | D:/temp/gass-s5-contract-full-final.log | 453065bae9f2aae9af246073d7250bf75160aff0287afa6466ae4de686ea4713 |
+| 原样验收夹具及累计回归 | D:/temp/gass-s5-contract-cumulative-t5a_s44r/maven-final.log | 6b6c771b50c4d93caead13774054ec700d9580480f11f849e9b1331b33771e42 |
+| 结构化声明冲突判定 | D:/temp/gass-s5-contract-cumulative-t5a_s44r/natural-structured-local-conflicts-with-goal.json | c5856d64c67a6c2ad4c5030426396eb1e92ebbbdbcc986b561394ccdc279d741 |
+| 英文同义局部目标 | D:/temp/gass-s5-contract-cumulative-t5a_s44r/natural-paraphrased-bounded-ranking.json | 12100643eef71c4109c454e0e0109fedefd457324fd22f24e1f560f72197c6e9 |
+| 中文局部目标 | D:/temp/gass-s5-contract-cumulative-t5a_s44r/natural-chinese-bounded-ranking.json | 3b74dbbf44e9b846cb959f6d03cc2d9a96d9fdf4419504eddae130ef5b80c2f5 |
+| 带时点的局部目标 | D:/temp/gass-s5-contract-cumulative-t5a_s44r/natural-timed-bounded-ranking.json | 28efeecd74ed198d3c82b933914c380cb833d6833ae5325ec175ac35637ef780 |
+| 外部点查证明 | D:/temp/gass-s5-contract-cumulative-t5a_s44r/external-witness.json | b19fd746033286458b53a201c74c8ce701619fe9a4e921bbf7dabfd3ee54a027 |
+| 前端全量及生产构建 | D:/temp/gass-s5-contract-frontend.log | e7261cb30504fe3a19c7c2dbf0d1a116a4d77033c372ef890b5fde7e2a5577cc |
+| 架构及门禁单测 | D:/temp/gass-s5-contract-gate-tests.log | 64daf8f7e2e052d6b1a26296d9d3ea8378409caee2da00e0b41a6859d924a95a |
+| 冻结、归档及源码和字节码架构 | D:/temp/gass-s5-contract-integrity.json | 2a3ec9a3c9bfa102107554ce4db526f774bd08a3a75f042e2b0dcc04f97cd36e |
+| 阶段三待研判真实进程恢复 | D:/temp/gass-s5-contract-process-z5gf1hay/pending_restart/pending-restart-trace.json | 3ec3d1c6ee7cc1cd683b43f28ab4c4d25f59f5b93e38a41b978f04ac5d40ca75 |
+| 阶段三活跃任务真实进程恢复 | D:/temp/gass-s5-contract-process-z5gf1hay/task_restart/task-restart-trace.json | 542d22d246901b9b75d00065737fb51b000c2135edacf473990b004e9f057017 |
+| 阶段四 ECA 真实进程恢复 | D:/temp/gass-s5-contract-process-z5gf1hay/rule_restart/rule-restart-trace.json | 287682bda80c4bc2084ae81a6f48fa333aaddc7257d956c7204265e1d2ff719a |
+| 阶段五断源后重启和历史来源 | D:/temp/gass-s5-contract-process-z5gf1hay/knowledge-evidence/result.json | e0dcb418bf1cdf31fabc2b045c6363d7a94f44d9bc1b0ca312ed114b4ef776cc |
+| 原 HTTP/SSE/Fork 冒烟 | D:/temp/gass-s5-contract-process-z5gf1hay/knowledge-evidence/legacy-smoke.log | 2f596e916c893f77a1b44c1411739418d905f3131864bde50c6cd53785081ebc |

@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.trs.simulation.contract.ExpansionInput;
 import com.trs.simulation.contract.FrozenExpansion;
+import com.trs.simulation.contract.ObjectiveContract;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -260,7 +261,16 @@ public final class SimulationTypes {
     }
 
     /** Editable condition draft and requirements that need clarification or data. @author czhcc-trsdsj\codexsandboxoffline */
-    public record ObjectiveDraft(List<GoalCondition> conditions, List<String> unresolved, String mode) {}
+    public record ObjectiveDraft(
+            List<GoalCondition> conditions,
+            List<String> unresolved,
+            String mode,
+            @JsonInclude(JsonInclude.Include.NON_NULL) ObjectiveContract objectiveContract) {
+        /** Preserves the original draft constructor. @author czhcc-trsdsj\codexsandboxoffline */
+        public ObjectiveDraft(List<GoalCondition> conditions, List<String> unresolved, String mode) {
+            this(conditions, unresolved, mode, null);
+        }
+    }
 
     /** Master conclusion with server-validated references to persisted evidence. @author czhcc-trsdsj\codexsandboxoffline */
     public record ObjectiveReview(
@@ -356,7 +366,46 @@ public final class SimulationTypes {
             Boolean requireQuiescence,
             String completionMode,
             @JsonInclude(JsonInclude.Include.NON_NULL) String objectiveScope,
-            @JsonInclude(JsonInclude.Include.NON_NULL) ExternalExistence externalExistence) {
+            @JsonInclude(JsonInclude.Include.NON_NULL) ExternalExistence externalExistence,
+            @JsonInclude(JsonInclude.Include.NON_NULL) ObjectiveContract objectiveContract) {
+        /** Preserves the legacy structured scope and external record binding. @author czhcc-trsdsj\codexsandboxoffline */
+        public EvaluationPolicy(
+                String mode,
+                Integer earliestRound,
+                Long earliestSimulationTime,
+                Long horizonSimulationTime,
+                Integer horizonRound,
+                Boolean requireQuiescence,
+                String completionMode,
+                String objectiveScope,
+                ExternalExistence externalExistence) {
+            this(
+                    mode,
+                    earliestRound,
+                    earliestSimulationTime,
+                    horizonSimulationTime,
+                    horizonRound,
+                    requireQuiescence,
+                    completionMode,
+                    objectiveScope,
+                    externalExistence,
+                    null);
+        }
+
+        /** Copies the original evaluation controls with a server-resolved objective contract. @author czhcc-trsdsj\codexsandboxoffline */
+        public EvaluationPolicy withObjectiveContract(ObjectiveContract contract) {
+            return new EvaluationPolicy(
+                    mode,
+                    earliestRound,
+                    earliestSimulationTime,
+                    horizonSimulationTime,
+                    horizonRound,
+                    requireQuiescence,
+                    completionMode,
+                    objectiveScope,
+                    externalExistence,
+                    contract);
+        }
         /** Preserves the evaluation policy with only the declared objective scope. @author czhcc-trsdsj\codexsandboxoffline */
         public EvaluationPolicy(
                 String mode,

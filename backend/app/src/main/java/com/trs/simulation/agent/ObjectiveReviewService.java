@@ -6,6 +6,7 @@ import com.trs.simulation.SimulationTypes.ConditionResult;
 import com.trs.simulation.SimulationTypes.Event;
 import com.trs.simulation.SimulationTypes.ObjectiveReview;
 import com.trs.simulation.common.Json;
+import com.trs.simulation.contract.ObjectiveContract.Proof;
 import com.trs.simulation.evidence.ObjectiveEvidence;
 import com.trs.simulation.evidence.ObjectiveEvidence.CompletionCheck;
 import com.trs.simulation.evidence.ObjectiveProof;
@@ -44,14 +45,15 @@ final class ObjectiveReviewService {
         var history = host.history();
         var coverage = host.knowledgeCoverage();
         var scene = host.scenario();
-        var goal = ObjectiveEvidence.goalScope(scene);
         var proofContext = new ObjectiveProof.Context(scene, host.initial(), state, scope, master.id(), coverage);
+        var goal = proofContext.goal();
         var completion = history.reversed().stream()
                 .filter(event -> event.payload().get("round") instanceof Number round
                         && (scene.eventDriven() || round.intValue() == outcome.evaluatedRound())
                         && ObjectiveProof.recorded(proofContext, history, event).check() == CompletionCheck.SUPPORTED)
                 .findFirst();
-        if (goal != ObjectiveEvidence.GoalScope.RUN_GRAPH
+        if ((goal != ObjectiveEvidence.GoalScope.RUN_GRAPH
+                        || proofContext.resolutionCheck() != CompletionCheck.SUPPORTED)
                 && scene.objective() != null
                 && "NO_CONDITIONS".equals(outcome.result())) {
             if (completion.isPresent()) {
@@ -59,9 +61,11 @@ final class ObjectiveReviewService {
                 var proof = ObjectiveProof.recorded(proofContext, history, answer);
                 return new ObjectiveReview(proof.summary(), List.of(answer.sequence()), "结论仅适用于已核实的指定外部记录。");
             }
-            var limits = goal == ObjectiveEvidence.GoalScope.UNDETERMINED
-                    ? "GOAL_SCOPE_UNDETERMINED：请明确目标是否只涉及当前授权运行图谱。"
-                    : "DATA_REQUIRED：外部范围的证据不足。当前授权图谱的结果仅支持局部结论。";
+            var limits = switch (proofContext.resolutionCheck()) {
+                case GOAL_SCOPE_CONFLICT -> "GOAL_SCOPE_CONFLICT：冻结的目标原文与评价配置冲突。";
+                case GOAL_SCOPE_UNDETERMINED -> "GOAL_SCOPE_UNDETERMINED：请明确目标所需的数据范围或查询。";
+                default -> "DATA_REQUIRED：外部范围的证据不足。当前授权图谱的结果仅支持局部结论。";
+            };
             var references = history.reversed().stream()
                     .filter(event -> ObjectiveEvidence.COMPLETION_DEFERRED.equals(event.eventType())
                             && master.id().equals(event.agentId())
@@ -178,7 +182,13 @@ final class ObjectiveReviewService {
                     .toList();
             if (citations.isEmpty())
                 throw new IllegalArgumentException("Master conclusion has no verifiable evidence references");
-            if (coverage != null && scene.objective() != null) {
+            if (scene.objective() != null
+                    && (coverage != null || proofContext.contract().proof() != Proof.LOCAL_RESULT)) {
+                if (completion.isPresent()) {
+                    var answer = completion.get();
+                    var proof = ObjectiveProof.recorded(proofContext, history, answer);
+                    return new ObjectiveReview(proof.summary(), List.of(answer.sequence()), "结论仅适用于当前授权图谱及已验证的查询范围。");
+                }
                 return boundedFinalAnswer(proofContext, history, citations);
             }
             String limitations = review.limitations() == null ? "" : review.limitations();

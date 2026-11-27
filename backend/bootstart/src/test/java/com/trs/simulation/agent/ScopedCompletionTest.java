@@ -1,5 +1,6 @@
 package com.trs.simulation.agent;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
@@ -26,6 +27,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.ArgumentCaptor;
 
 /** Exercises completion audit and final publication with the same scope proof. @author czhcc-trsdsj\codexsandboxoffline */
@@ -59,6 +62,82 @@ class ScopedCompletionTest {
         assertFalse(tool.completed());
         verify(host, never()).record(eq(ObjectiveEvidence.COMPLETION_EVENT), any(), any());
         verify(host).record(eq(ObjectiveEvidence.COMPLETION_DEFERRED), eq(MASTER.id()), any());
+    }
+
+    @ParameterizedTest
+    @ValueSource(
+            strings = {
+                "Produce a ranking of paths restricted to the current authorized run graph.",
+                "只对当前授权运行图谱中的路径进行排名。",
+                "At tick 0, rank paths within the current authorized run graph.",
+                "Within the authorized simulation graph, order the paths."
+            })
+    void equivalentBoundedRankingsUseTheSameProof(String objective) {
+        var host = host(scene(objective, null), List.of(ranking()));
+        var tool = new CompleteObjective(host, TASK);
+        tool.callAsync(request()).block();
+        assertTrue(tool.completed());
+    }
+
+    @ParameterizedTest
+    @ValueSource(
+            strings = {
+                "At tick 0, find the closest person across every record held by the registered data provider, including records absent from this snapshot.",
+                "Rank paths within the current authorized run graph and add all records from the registry.",
+                "仅在当前授权运行图谱中排名，然后比较数据源中尚未导入的记录。"
+            })
+    void declaredLocalScopeDoesNotOverrideTheOriginalComparisonDomain(String objective) {
+        var host = host(scene(objective, "RUN_GRAPH"), List.of(ranking()));
+        var tool = new CompleteObjective(host, TASK);
+        tool.callAsync(request()).block();
+        assertFalse(tool.completed());
+        verify(host, never()).record(eq(ObjectiveEvidence.COMPLETION_EVENT), any(), any());
+        verify(host).record(eq(ObjectiveEvidence.COMPLETION_DEFERRED), eq(MASTER.id()), any());
+    }
+
+    @Test
+    void boundStartAndObservationTickMustMatchTheCitedQuery() {
+        var wrongTime = host(
+                scene("At tick 4, rank paths from document_f within the authorized run graph", "RUN_GRAPH"),
+                List.of(ranking(Map.of("from", SUBJECT.id()))));
+        var tool = new CompleteObjective(wrongTime, TASK);
+        tool.callAsync(request()).block();
+        assertFalse(tool.completed());
+    }
+
+    @Test
+    void frozenBindingRequiresTheMatchingStartAndRejectsFutureCitations() {
+        var scene = scene("At tick 0, rank paths from document_f within the authorized run graph", null);
+        var context = new ObjectiveProof.Context(scene, CURRENT, CURRENT, Set.of(SUBJECT.id()), MASTER.id(), COVERAGE);
+        var wrong = ranking(Map.of("from", "somewhere-else"));
+        var correct = ranking(Map.of("from", SUBJECT.id()));
+        assertEquals(
+                ObjectiveEvidence.CompletionCheck.EVIDENCE_UNAVAILABLE,
+                ObjectiveProof.assess(context, List.of(wrong), Set.of(wrong.sequence()))
+                        .check());
+        assertEquals(
+                ObjectiveEvidence.CompletionCheck.SUPPORTED,
+                ObjectiveProof.assess(context, List.of(correct), Set.of(correct.sequence()))
+                        .check());
+        var record = new Event(
+                "run",
+                6,
+                ObjectiveEvidence.COMPLETION_EVENT,
+                0,
+                MASTER.id(),
+                Map.of(
+                        "version",
+                        2,
+                        "coverageRevision",
+                        8,
+                        "objectiveContractSha256",
+                        context.fingerprint(),
+                        "evidenceSequences",
+                        List.of(correct.sequence())));
+        assertEquals(
+                ObjectiveEvidence.CompletionCheck.EVIDENCE_UNAVAILABLE,
+                ObjectiveProof.recorded(context, List.of(record, correct), record)
+                        .check());
     }
 
     @Test
@@ -114,6 +193,10 @@ class ScopedCompletionTest {
     }
 
     private Event ranking() {
+        return ranking(Map.of());
+    }
+
+    private Event ranking(Map<String, Object> arguments) {
         return new Event(
                 "run",
                 7,
@@ -123,6 +206,8 @@ class ScopedCompletionTest {
                 Map.of(
                         "tool",
                         "graph_path",
+                        "arguments",
+                        arguments,
                         "scopeIds",
                         List.of(SUBJECT.id()),
                         "result",

@@ -5,8 +5,15 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.trs.simulation.SimulationTypes.AgentDefinition;
+import com.trs.simulation.SimulationTypes.AgentRuntime;
+import com.trs.simulation.SimulationTypes.EvaluationPolicy;
 import com.trs.simulation.SimulationTypes.Scenario;
+import com.trs.simulation.SimulationTypes.SchedulingPolicy;
+import com.trs.simulation.SimulationTypes.TeamConfig;
+import com.trs.simulation.contract.ObjectiveContract.Resolution;
+import com.trs.simulation.contract.ObjectiveContract.Scope;
 import com.trs.simulation.domain.examples.Examples;
+import com.trs.simulation.history.HistoryService;
 import com.trs.simulation.knowledge.ExpansionPolicy;
 import com.trs.simulation.knowledge.ExternalSubgraph;
 import com.trs.simulation.knowledge.ExternalSubgraph.Coverage;
@@ -36,6 +43,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Import;
+import org.springframework.jdbc.core.JdbcTemplate;
 
 /** 委派任务返回范围、审批、I/O 和租约复验回归。 @author czhcc-trsdsj\codexsandboxoffline */
 @SpringBootTest(
@@ -59,6 +67,69 @@ class KnowledgeTaskGatewayTest {
 
     @Autowired
     Source source;
+
+    @Autowired
+    JdbcTemplate jdbc;
+
+    @Autowired
+    HistoryService history;
+
+    @Test
+    void goalRevisionIsFrozenAndForkKeepsTheParentContract() {
+        var world = worlds.create(Examples.bankTransfer());
+        var role = new AgentDefinition(
+                "reviewer",
+                "Review",
+                "Review",
+                models.mock().id(),
+                List.of(),
+                List.of("account_a"),
+                4,
+                new AgentRuntime("MASTER", "review", "Review", List.of()));
+        var policy = new EvaluationPolicy("TEXT_ONLY", 1, 0L, null, null, true, "OBJECTIVE", "RUN_GRAPH");
+        var clock = new SchedulingPolicy(1, "EVENT_DRIVEN", "TICK", 20);
+        var team = new TeamConfig(role.id(), 2, 1, List.of(), List.of());
+        var saved = worlds.scenario(new Scenario(
+                null,
+                "Freeze",
+                world.id(),
+                List.of(role),
+                4,
+                100,
+                team,
+                "At tick 2, order paths from account_a within the authorized run graph.",
+                clock,
+                policy));
+        var contract = saved.evaluationPolicy().objectiveContract();
+        assertEquals(Resolution.RESOLVED, contract.resolution());
+        assertEquals(Scope.RUN_GRAPH, contract.scope());
+        assertEquals(2L, contract.timing().observationTick());
+        assertEquals("account_a", contract.binding().from());
+        var run = runs.create(saved.id());
+        var edited = worlds.scenario(new Scenario(
+                saved.id(),
+                saved.name(),
+                world.id(),
+                List.of(role),
+                4,
+                100,
+                team,
+                "Rank all records from the external registry.",
+                clock,
+                saved.evaluationPolicy()));
+        assertEquals(
+                Resolution.CONFLICT,
+                edited.evaluationPolicy().objectiveContract().resolution());
+        var baseline = runs.events(run.id(), 0).getFirst().sequence();
+        var fork = history.fork(run.id(), baseline, "Frozen objective", "objective-fork");
+        for (String id : List.of(run.id(), fork.id())) {
+            var snapshot = com.trs.simulation.common.Json.read(
+                    jdbc.queryForObject("SELECT scenario_json FROM simulation_run WHERE id=?", String.class, id),
+                    Scenario.class);
+            assertEquals(contract, snapshot.evaluationPolicy().objectiveContract());
+        }
+        assertEquals(2L, runs.step(fork.id(), "at-observation").simulationTime());
+    }
 
     @Test
     void workerSeesOnlyItsApprovedBatchAndRequiresOperatorApproval() {

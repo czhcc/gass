@@ -5,7 +5,6 @@ import com.trs.simulation.SimulationTypes.Run;
 import com.trs.simulation.SimulationTypes.Scenario;
 import com.trs.simulation.common.Json;
 import com.trs.simulation.evaluation.BusinessEvaluation;
-import com.trs.simulation.evidence.ObjectiveEvidence;
 import com.trs.simulation.evidence.ObjectiveEvidence.CompletionCheck;
 import com.trs.simulation.evidence.ObjectiveProof;
 import com.trs.simulation.evidence.TaskEvidence;
@@ -211,18 +210,21 @@ final class RunTerminationPolicy {
                                 run.step(),
                                 pending,
                                 unhandledInputs(id, scene));
-        var scope = ObjectiveEvidence.goalScope(scene);
+        var proofContext = store.objectiveContext(id);
+        var scope = proofContext.goal();
         String objectiveStatus = switch (result.result()) {
             case "SUCCEEDED" -> "MET";
             case "FAILED" -> "NOT_MET";
             case "NO_CONDITIONS" ->
                 answered
                         ? "ANSWERED"
-                        : switch (scope) {
-                            case EXTERNAL_GRAPH -> "DATA_REQUIRED";
-                            case UNDETERMINED -> "GOAL_SCOPE_UNDETERMINED";
-                            case RUN_GRAPH -> "UNVERIFIABLE";
-                        };
+                        : proofContext.resolutionCheck() == CompletionCheck.GOAL_SCOPE_CONFLICT
+                                ? "GOAL_SCOPE_CONFLICT"
+                                : switch (scope) {
+                                    case EXTERNAL_GRAPH -> "DATA_REQUIRED";
+                                    case UNDETERMINED -> "GOAL_SCOPE_UNDETERMINED";
+                                    case RUN_GRAPH -> "UNVERIFIABLE";
+                                };
             default -> "UNVERIFIABLE";
         };
         String reason = switch (result.result()) {

@@ -4,6 +4,7 @@ import com.trs.simulation.SimulationTypes.EvaluationPolicy;
 import com.trs.simulation.SimulationTypes.Run;
 import com.trs.simulation.SimulationTypes.Scenario;
 import com.trs.simulation.SimulationTypes.State;
+import com.trs.simulation.contract.ObjectiveContract.Resolution;
 import com.trs.simulation.evidence.ObjectiveEvidence.CompletionCheck;
 import com.trs.simulation.evidence.ObjectiveProof;
 import com.trs.simulation.graph.KnowledgeCoverage;
@@ -31,9 +32,11 @@ final class EventRunPolicy {
                 && !policy.requireQuiescence()
                 && queue.pendingRuleWork(run.id()) == 0
                 && answered(run.id(), current.version())) {
-            long evaluationTime = Math.max(now, policy.earliestSimulationTime());
+            long evaluationTime = Math.max(now, earliestTime(policy));
             if (due == null || evaluationTime < due) return evaluationTime;
         }
+        var observation = observationTime(policy);
+        if (observation != null && now < observation && (due == null || observation < due)) return observation;
         if (due != null) {
             return Math.max(
                     now, policy.horizonSimulationTime() == null ? due : Math.min(due, policy.horizonSimulationTime()));
@@ -41,12 +44,14 @@ final class EventRunPolicy {
         if ("HORIZON".equals(policy.completionMode()) && policy.horizonSimulationTime() != null) {
             return policy.horizonSimulationTime();
         }
-        return Math.max(now, policy.earliestSimulationTime());
+        return Math.max(now, earliestTime(policy));
     }
 
     boolean needsObjectiveRound(Run run, Scenario scene, State current) {
         if (scene.objective() == null) return false;
         var policy = policy(scene);
+        var observation = observationTime(policy);
+        if (observation != null && current.simulationTime() < observation) return false;
         if (run.step() < policy.earliestRound()
                 || ("HORIZON".equals(policy.completionMode())
                         && policy.horizonRound() != null
@@ -82,7 +87,7 @@ final class EventRunPolicy {
         var due = queue.nextDue(run.id());
         long remaining = queue.unfinished(run.id());
         boolean answered = answered(run.id(), current.version());
-        boolean ready = run.step() >= policy.earliestRound() && time >= policy.earliestSimulationTime();
+        boolean ready = run.step() >= policy.earliestRound() && time >= earliestTime(policy);
         boolean horizon = horizonReached(run.step(), time, policy) && (due == null || due > time);
         if (horizon && (ready || !needsObjectiveRound(run, scene, current))) {
             return new Verdict("HORIZON_REACHED", remaining, answered, ready);
@@ -95,7 +100,7 @@ final class EventRunPolicy {
             return new Verdict(remaining == 0 ? "QUIESCENT" : "PENDING", remaining, true, true);
         }
         if (remaining == 0
-                && time >= policy.earliestSimulationTime()
+                && time >= earliestTime(policy)
                 && !needsObjectiveRound(run, scene, current)
                 && (!"HORIZON".equals(policy.completionMode()) || horizon || policy.horizonSimulationTime() == null)) {
             return new Verdict(
@@ -107,6 +112,22 @@ final class EventRunPolicy {
     private boolean horizonReached(int round, long time, EvaluationPolicy policy) {
         return policy.horizonSimulationTime() != null && time >= policy.horizonSimulationTime()
                 || policy.horizonRound() != null && round >= policy.horizonRound();
+    }
+
+    private long earliestTime(EvaluationPolicy policy) {
+        long time = policy.earliestSimulationTime();
+        var contract = policy.objectiveContract();
+        if (contract == null || contract.resolution() != Resolution.RESOLVED || contract.timing() == null) return time;
+        var timing = contract.timing();
+        if (timing.notBeforeTick() != null) time = Math.max(time, timing.notBeforeTick());
+        return timing.observationTick() == null ? time : Math.max(time, timing.observationTick());
+    }
+
+    private Long observationTime(EvaluationPolicy policy) {
+        var contract = policy.objectiveContract();
+        return contract != null && contract.resolution() == Resolution.RESOLVED && contract.timing() != null
+                ? contract.timing().observationTick()
+                : null;
     }
 
     EvaluationPolicy policy(Scenario scene) {

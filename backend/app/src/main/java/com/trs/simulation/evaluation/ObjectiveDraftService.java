@@ -4,6 +4,7 @@ import com.trs.simulation.SimulationTypes.GoalCondition;
 import com.trs.simulation.SimulationTypes.ObjectiveDraft;
 import com.trs.simulation.common.Json;
 import com.trs.simulation.model.ModelService;
+import com.trs.simulation.objective.ObjectiveContractResolver;
 import com.trs.simulation.scenario.ScenarioProfiles;
 import com.trs.simulation.world.WorldService;
 import io.agentscope.core.ReActAgent;
@@ -45,9 +46,11 @@ public class ObjectiveDraftService {
         if (rounds < 1 || rounds > 20) throw new IllegalArgumentException("Evaluation rounds must be between 1 and 20");
         if (worldId == null || modelId == null) throw new IllegalArgumentException("Select a world and a model");
         var world = worlds.get(worldId);
+        var contract = ObjectiveContractResolver.preview(objective, world.entities());
         var config = models.get(modelId);
         if (config.baseUrl().startsWith("mock:"))
-            return new ObjectiveDraft(profiles.get(world.domainCode()).team().conditions(), List.of(), "MOCK");
+            return new ObjectiveDraft(
+                    profiles.get(world.domainCode()).team().conditions(), List.of(), "MOCK", contract);
 
         var objects = world.entities().stream()
                 .limit(80)
@@ -160,7 +163,7 @@ public class ObjectiveDraftService {
                                 .limit(10)
                                 .map(s -> s.substring(0, Math.min(s.length(), 500)))
                                 .toList();
-                return new ObjectiveDraft(draft.conditions(), unresolved, "LLM");
+                return new ObjectiveDraft(draft.conditions(), unresolved, "LLM", contract);
             }
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
