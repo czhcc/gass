@@ -93,6 +93,17 @@ public final class ObjectiveEvidence {
             boolean fullScope,
             KnowledgeCoverage coverage,
             GoalScope goal) {
+        return completionCheck(event, scope, version, fullScope, coverage, goal, true);
+    }
+
+    static CompletionCheck completionCheck(
+            Event event,
+            Set<String> scope,
+            long version,
+            boolean fullScope,
+            KnowledgeCoverage coverage,
+            GoalScope goal,
+            boolean checkRankingCompleteness) {
         var payload = event.payload();
         if (goal == GoalScope.UNDETERMINED) {
             return CompletionCheck.GOAL_SCOPE_UNDETERMINED;
@@ -104,7 +115,8 @@ public final class ObjectiveEvidence {
                 && KnowledgeCoverage.current(coverage, event.runId(), result)) {
             if (Boolean.TRUE.equals(result.get("truncated"))
                     || Boolean.TRUE.equals(result.get("hasMore"))
-                    || result.get("pathRanking") instanceof Map<?, ?> ranking
+                    || checkRankingCompleteness
+                            && result.get("pathRanking") instanceof Map<?, ?> ranking
                             && (!Boolean.TRUE.equals(ranking.get("complete"))
                                     || Boolean.TRUE.equals(ranking.get("tiesTruncated")))) {
                 return CompletionCheck.SEARCH_INCOMPLETE;

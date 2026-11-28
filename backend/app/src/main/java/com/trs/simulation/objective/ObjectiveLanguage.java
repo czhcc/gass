@@ -77,6 +77,7 @@ final class ObjectiveLanguage {
             String from,
             String to,
             String rankType,
+            Integer maxDepth,
             String source,
             String selector,
             Timing timing,
@@ -116,6 +117,7 @@ final class ObjectiveLanguage {
         String from = null;
         String to = null;
         String rankType = null;
+        Integer maxDepth = null;
         Proof operation = null;
         if (chinese) {
             boolean paths = cursor.paths();
@@ -163,12 +165,24 @@ final class ObjectiveLanguage {
             }
             domain = new Domain(Scope.EXTERNAL_RANGE, false);
         }
+        if (operation == Proof.PATH_RANKING && cursor.sequence("by", "count", "of")) {
+            if (rankType != null) return incomplete(tokens, observed, null);
+            rankType = cursor.identifier();
+            if (rankType == null) return incomplete(tokens, observed, null);
+        }
         if (domain == null) {
             cursor.take("only");
             domain = cursor.location();
-        } else if (cursor.peek("in", "within", "restricted")) {
+        } else if (cursor.location() != null) {
             // A second domain requires interpreting its relation to the first. This grammar does not silently drop it.
             return incomplete(tokens, observed, null);
+        }
+        if (operation == Proof.PATH_RANKING && (cursor.sequence("at", "most") || cursor.take("within"))) {
+            Long depth = cursor.tick();
+            if (depth == null || depth < 1 || depth > 64 || !cursor.take("hops")) {
+                return incomplete(tokens, observed, null);
+            }
+            maxDepth = depth.intValue();
         }
         Long notBefore = cursor.waitUntil();
         cursor.take(".");
@@ -183,6 +197,7 @@ final class ObjectiveLanguage {
                 from,
                 to,
                 rankType,
+                maxDepth,
                 source != null ? source : domain == null ? null : domain.source(),
                 domain == null ? null : domain.selector(),
                 timing(observed, notBefore),
@@ -198,7 +213,21 @@ final class ObjectiveLanguage {
                 : tokens.stream().anyMatch(SOURCES::contains) ? Scope.EXTERNAL_RANGE : Scope.UNDETERMINED;
         boolean whole = tokens.stream().anyMatch(QUANTIFIERS::contains);
         if (scope == Scope.EXTERNAL_RANGE && whole) scope = Scope.EXTERNAL_GRAPH;
-        return new Parsed(scope, null, null, null, null, null, null, null, timing(observed, notBefore), whole, false);
+        boolean ranking = tokens.stream().anyMatch(Set.of("rank", "order", "sort", "ranking")::contains)
+                && tokens.stream().anyMatch(Set.of("path", "paths", "routes", "people", "person", "persons")::contains);
+        return new Parsed(
+                scope,
+                ranking ? Proof.PATH_RANKING : null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                timing(observed, notBefore),
+                whole,
+                false);
     }
 
     private static boolean explicitExternalDomain(List<String> tokens) {

@@ -1,5 +1,6 @@
 package com.trs.simulation.evidence;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.trs.simulation.SimulationTypes.Entity;
 import com.trs.simulation.SimulationTypes.Event;
 import com.trs.simulation.SimulationTypes.Scenario;
@@ -8,7 +9,9 @@ import com.trs.simulation.common.Json;
 import com.trs.simulation.contract.ObjectiveContract;
 import com.trs.simulation.contract.ObjectiveContract.Binding;
 import com.trs.simulation.contract.ObjectiveContract.Completeness;
+import com.trs.simulation.contract.ObjectiveContract.EndpointMode;
 import com.trs.simulation.contract.ObjectiveContract.Proof;
+import com.trs.simulation.contract.ObjectiveContract.RankingMetric;
 import com.trs.simulation.evidence.ObjectiveEvidence.CompletionCheck;
 import com.trs.simulation.evidence.ObjectiveEvidence.GoalScope;
 import com.trs.simulation.graph.KnowledgeCoverage;
@@ -76,7 +79,15 @@ public final class ObjectiveProof {
     }
 
     /** Outcome of proof checking, with a server-authored description limited to that proof. @author czhcc-trsdsj\codexsandboxoffline */
-    public record Assessment(CompletionCheck check, String summary) {}
+    public record Assessment(
+            CompletionCheck check,
+            String summary,
+            @JsonInclude(JsonInclude.Include.NON_NULL) String remediation) {
+        /** Keeps the successful proof and legacy failure constructors. @author czhcc-trsdsj\codexsandboxoffline */
+        public Assessment(CompletionCheck check, String summary) {
+            this(check, summary, null);
+        }
+    }
 
     /** Revalidates selected persisted events against the frozen requirement without interpreting the proposed answer. @author czhcc-trsdsj\codexsandboxoffline */
     public static Assessment assess(Context context, List<Event> history, Set<Long> references) {
@@ -117,24 +128,22 @@ public final class ObjectiveProof {
                     context.current().version(),
                     context.wholeRunVisible(),
                     context.coverage(),
-                    goal);
+                    goal,
+                    contract.proof() != Proof.PATH_RANKING);
             if (check != CompletionCheck.SUPPORTED) {
                 return rejected(check);
             }
         }
+        if (contract.proof() == Proof.PATH_RANKING) return assessRanking(context, selected);
         var matching = switch (contract.proof()) {
             case OBJECT_OBSERVATION ->
                 selected.stream()
                         .filter(event ->
                                 observesSubject(event, contract.binding().entityId()))
                         .toList();
-            case PATH_RANKING ->
-                selected.stream()
-                        .filter(event -> matchesRanking(context, event))
-                        .toList();
             case LOCAL_RESULT -> selected;
             // The existing provider audit has no authoritative dataset/selector coverage certificate.
-            case EXTERNAL_COVERAGE, EXTERNAL_POINT -> List.<Event>of();
+            case EXTERNAL_COVERAGE, EXTERNAL_POINT, PATH_RANKING -> List.<Event>of();
         };
         return matching.isEmpty()
                 ? rejected(CompletionCheck.EVIDENCE_UNAVAILABLE)
@@ -148,8 +157,8 @@ public final class ObjectiveProof {
     private static boolean observesSubject(Event event, String subject) {
         return "GRAPH_QUERY_RESULT".equals(event.eventType())
                 && "graph_get_entity".equals(event.payload().get("tool"))
-                && event.payload().get("arguments") instanceof Map<?, ?> arguments
-                && subject.equals(arguments.get("entityId"))
+                && queryArguments(event).get("entityId") instanceof String entityId
+                && subject.equals(entityId)
                 && event.payload().get("result") instanceof Map<?, ?> result
                 && result.get("entities") instanceof List<?> entities
                 && entities.stream()
@@ -217,28 +226,140 @@ public final class ObjectiveProof {
                 refs);
     }
 
-    private static boolean matchesRanking(Context context, Event event) {
-        if (!"GRAPH_QUERY_RESULT".equals(event.eventType())
-                || !"graph_path".equals(event.payload().get("tool"))
-                || !(event.payload().get("result") instanceof Map<?, ?> result)
-                || !(result.get("pathRanking") instanceof Map<?, ?>)) {
-            return false;
+    private static Assessment assessRanking(Context context, List<Event> selected) {
+        var failure = new Assessment(
+                CompletionCheck.EVIDENCE_UNAVAILABLE, null, "Cite a graph_path ranking for the frozen objective.");
+        for (Event event : selected) {
+            if (!"GRAPH_QUERY_RESULT".equals(event.eventType())
+                    || !"graph_path".equals(event.payload().get("tool"))
+                    || !(event.payload().get("result") instanceof Map<?, ?> result)
+                    || !(result.get("pathRanking") instanceof Map<?, ?> ranking)) continue;
+            var assessment = rankingProof(context, event, result, ranking);
+            if (assessment.check() == CompletionCheck.SUPPORTED) return assessment;
+            if (failure.check() != CompletionCheck.SEARCH_INCOMPLETE) failure = assessment;
         }
-        var binding = context.contract().binding();
-        if (context.contract().completeness() == Completeness.DOMAIN
-                && (binding.from() == null
-                        || !(event.payload().get("scopeIds") instanceof List<?> ids)
-                        || !context.visible().equals(Set.copyOf(ids)))) {
-            return false;
-        }
-        var args = event.payload().get("arguments") instanceof Map<?, ?> parameters ? parameters : Map.of();
-        return matchesArgument(binding.from(), args.get("from"))
-                && matchesArgument(binding.to(), args.get("to"))
-                && matchesArgument(binding.rankByType(), args.get("rankByType"));
+        return failure;
     }
 
-    private static boolean matchesArgument(String expected, Object effective) {
-        return expected == null || expected.equals(effective);
+    private static Assessment rankingProof(Context context, Event event, Map<?, ?> result, Map<?, ?> ranking) {
+        var binding = context.contract().binding();
+        if (binding == null) return rankingMismatch("Bind the ranking query to the frozen objective.");
+        var requirement = binding.pathRanking();
+        boolean whole = context.contract().completeness() == Completeness.DOMAIN;
+        boolean chooseOrigin = requirement == null
+                ? binding.from() == null && binding.to() == null && !whole
+                : requirement.chooseOrigin();
+        var mode = requirement == null
+                ? (binding.to() == null ? EndpointMode.ALL_REACHABLE_ENDPOINTS : EndpointMode.FIXED_ENDPOINT)
+                : requirement.endpointMode();
+        if (whole
+                && (!(event.payload().get("scopeIds") instanceof List<?> ids)
+                        || !context.visible().equals(Set.copyOf(ids)))) {
+            return rankingMismatch("Query the full authorized graph required by the objective.");
+        }
+
+        if (!(ranking.get("from") instanceof String from)
+                || from.isBlank()
+                || !(ranking.get("to") instanceof String to)
+                || !(ranking.get("rankByType") instanceof String type)
+                || type.isBlank()
+                || !(ranking.get("maxDepth") instanceof Number depth)
+                || depth.longValue() < 1
+                || depth.longValue() > 64
+                || !(result.get("offset") instanceof Number offset)
+                || offset.longValue() != 0L
+                || !(result.get("limit") instanceof Number limit)
+                || limit.longValue() < 1
+                || limit.longValue() > 100
+                || !consistentRankingAudit(event, ranking, result)) {
+            return rankingMismatch("Run a new graph_path ranking with auditable execution parameters and offset 0.");
+        }
+        if (!context.visible().contains(from)
+                || (binding.from() == null ? !chooseOrigin : !binding.from().equals(from))) {
+            return rankingMismatch(
+                    binding.from() == null
+                            ? "Bind the start object before completing this objective."
+                            : "Run graph_path from the start object fixed in the objective.");
+        }
+        if (mode == EndpointMode.ALL_REACHABLE_ENDPOINTS && !to.isEmpty()) {
+            return rankingMismatch("Omit to in graph_path to rank paths to all reachable endpoints.");
+        }
+        if (mode == EndpointMode.FIXED_ENDPOINT
+                && (!Objects.equals(binding.to(), to) || !context.visible().contains(to))) {
+            return rankingMismatch("Run graph_path with to set to the endpoint fixed in the objective.");
+        }
+        var metric = requirement == null ? RankingMetric.DISTINCT_OBJECT_COUNT : requirement.metric();
+        var actualMetric = ranking.get("metric");
+        // Legacy ranked results have only one implementation of the distinct-object count metric.
+        if (metric != RankingMetric.DISTINCT_OBJECT_COUNT
+                || (actualMetric != null || event.payload().containsKey("effectiveArguments"))
+                        && !metric.name().equals(actualMetric)) {
+            return rankingMismatch("Use graph_path to rank by the distinct count of the requested object type.");
+        }
+        if (binding.rankByType() != null && !binding.rankByType().equals(type)
+                || binding.rankByType() == null && !allowedRankingType(context, type)) {
+            return rankingMismatch("Use the required rankByType or a type allowed by the frozen graph.");
+        }
+        var depthLimit = requirement == null ? null : requirement.maxDepth();
+        if (depthLimit != null && depth.longValue() != depthLimit.longValue()) {
+            return rankingMismatch("Use the exact maximum hop count fixed in the objective.");
+        }
+        boolean exhausted = Boolean.TRUE.equals(ranking.get("searchBudgetExhausted"));
+        boolean complete = Boolean.TRUE.equals(ranking.get("complete"));
+        boolean bounded = depthLimit != null
+                && Boolean.TRUE.equals(ranking.get("depthLimited"))
+                && Boolean.FALSE.equals(ranking.get("searchBudgetExhausted"));
+        if (exhausted || !(complete || bounded) || !Boolean.FALSE.equals(ranking.get("tiesTruncated"))) {
+            return new Assessment(
+                    CompletionCheck.SEARCH_INCOMPLETE,
+                    null,
+                    "Expand the search depth where permitted and return all tied optimal paths.");
+        }
+        return new Assessment(CompletionCheck.SUPPORTED, describeLocal(List.of(event)));
+    }
+
+    private static boolean allowedRankingType(Context context, String type) {
+        var requirement = context.contract().binding().pathRanking();
+        return requirement != null
+                ? requirement.allowedTypes().contains(type)
+                : context.initial().entities().stream()
+                        .anyMatch(entity -> entity.type().equals(type));
+    }
+
+    private static boolean consistentRankingAudit(Event event, Map<?, ?> ranking, Map<?, ?> result) {
+        boolean legacy = !event.payload().containsKey("effectiveArguments");
+        var effective = queryArguments(event);
+        for (String key : List.of("from", "to", "rankByType", "maxDepth")) {
+            if (!matchesAuditedArgument(ranking.get(key), effective.get(key), legacy)) {
+                return false;
+            }
+        }
+        for (String key : List.of("offset", "limit")) {
+            if (!matchesAuditedArgument(result.get(key), effective.get(key), legacy)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private static boolean matchesAuditedArgument(Object result, Object argument, boolean legacy) {
+        if (!legacy) return Objects.equals(result, argument);
+        // The legacy request repr may use null or an integral decimal for an engine default or integer.
+        return argument == null
+                || Objects.equals(result, argument)
+                || result instanceof Number effective
+                        && argument instanceof Number raw
+                        && effective.doubleValue() == raw.doubleValue();
+    }
+
+    private static Map<?, ?> queryArguments(Event event) {
+        var data = event.payload();
+        var arguments = data.containsKey("effectiveArguments") ? data.get("effectiveArguments") : data.get("arguments");
+        return arguments instanceof Map<?, ?> values ? values : Map.of();
+    }
+
+    private static Assessment rankingMismatch(String remediation) {
+        return new Assessment(CompletionCheck.EVIDENCE_UNAVAILABLE, null, remediation);
     }
 
     private static String describeLocal(List<Event> events) {

@@ -1,6 +1,6 @@
 # 第五阶段开发进展
 
-状态为待第四次独立验收。修复候选的完整 Git SHA 在同目录 candidate.json 单独登记。
+状态为待第五次独立验收。修复候选的完整 Git SHA 在同目录 candidate.json 单独登记。
 
 ## 实施范围
 
@@ -207,3 +207,39 @@ SimulationTypes.java 和 WorldService.java 支持冻结 evaluationPolicy.objecti
 | 阶段四 ECA 真实进程恢复 | D:/temp/gass-s5-contract-process-z5gf1hay/rule_restart/rule-restart-trace.json | 287682bda80c4bc2084ae81a6f48fa333aaddc7257d956c7204265e1d2ff719a |
 | 阶段五断源后重启和历史来源 | D:/temp/gass-s5-contract-process-z5gf1hay/knowledge-evidence/result.json | e0dcb418bf1cdf31fabc2b045c6363d7a94f44d9bc1b0ca312ed114b4ef776cc |
 | 原 HTTP/SSE/Fork 冒烟 | D:/temp/gass-s5-contract-process-z5gf1hay/knowledge-evidence/legacy-smoke.log | 2f596e916c893f77a1b44c1411739418d905f3131864bde50c6cd53785081ebc |
+
+## 路径排名证据绑定专项调整（STAGE05-003）
+
+第四轮在候选 `dc602d74da2957155fcf489c734d3c31d04a8fa4` 上确认 `E2E-K`、`S5-15` 未通过。原始 `EV-362` 夹具隔离复现为 6 项中 1 项失败。全终点目标的冻结终点为空，旧证明把空值当作通配符，接受了单终点完整搜索。重现中单终点最高计数为 1，全终点为 2。
+
+负责人于 2026-11-28T18:31:29.9847467+08:00 批准本轮方案。方案 SHA-256 为 `2ecc1887ef5856a14228a6b1647f55de4a7fffd719acb51017cb8eaad0a9a7c5`。[专项方案](../../review/stage-05/path-ranking-proof-design.md) · [批准记录](../../review/stage-05/path-ranking-proof-approval.json) · [第四轮失败记录](attempt-04/review.md)
+
+- `ObjectiveContract`、`ObjectiveContractResolver` 和 `ObjectiveLanguage` 冻结终点模式、起点选择规则、不同对象计数指标、本体类型与明确提出的最大跳数。缺少固定起点且契约未允许选择时，查询无法完成目标。
+- `RunGraphReadService` 和 `WorkerTools` 保留工具原输入，记录与执行和缓存一致的 `effectiveArguments`。`GraphQueries` 分开记录深度剪枝、预算耗尽和并列项截断。允许指定边界内的完整搜索，未指定深度的目标要求实际搜索穷尽。
+- `ObjectiveProof` 与 `ObjectiveEvidence` 对照目标及有效执行语义，`CompleteObjective` 在延后事件记录补查提示。全终点拒绝有 `to` 的查询，固定终点要求精确匹配，现有全终点结果只返回全域最优和并列项。新完成、旧记录重验、终止和最终研判通过同一检查。旧审计从服务端排名结果及原参数恢复证明，旧事件、原契约和回放保留。
+- 横向检验了对象观察对实际 `entityId` 和返回记录的双重匹配，外部点查继续绑定来源、记录、版本、权限和原执行范围。真实业务 MCP 与外部模型沿用批准范围，验证使用本地服务。
+
+### 开发验证
+
+- 先编写回归，旧实现执行 `ScopedCompletionTest` 共 15 项、2 项按预期失败。修复后验证固定与全终点、错起点、错类型、无关查询、缺失绑定、深度、并列截断、补查、历史重验、最终报告及缓存参数。对应 `ScopedCompletionTest.java`、`ObjectiveGraphQueryTest.java`。
+- 后端 Maven 离线 `package` 与 Spotless 通过，175 项无失败、错误或跳过。前端 `pnpm.cmd test` 86 项，`pnpm.cmd build --outDir <隔离目录>` 成功，保留已有 Comparison 分块大小提示。
+- 前四轮原始夹具及累计回归 92 项全部通过。第四轮原样 6 项全部通过。单终点完成申请写入延后事件并提示省略 `to`，全终点对照以 `OBJECTIVE_REVIEW_COMPLETED` 终止。第三轮原样 14 项、外部点查及前两轮范围与分支来源夹具均通过。
+- 37 项 Stage Gate 单测、源码及字节码依赖无环检查通过。实际 JVM 验证待研判、活跃任务恢复、ECA 事务及第五阶段断源后的历史来源，旧 HTTP/SSE/Fork 冒烟通过。四轮原始证据 335、330、375、391 项摘要再次核对。第五阶段待第五次独立验收。
+
+| 证据 | 本机路径 | SHA-256 |
+|---|---|---|
+| 旧实现的新增失败断言 | D:/temp/gass-s5-path-proof-red.log | 2792e6ebcbc81bebcf6ce8111d93e7056283ce65c083e92d77357bd5e1917d53 |
+| 最终后端全量、打包和 Spotless | D:/temp/gass-s5-path-proof-full-final.log | 221ce089da95f2ac90f07af4157d21bf6b4f14dcd4d2fb8722121e510c49ec26 |
+| 前端全量及生产构建 | D:/temp/gass-s5-path-proof-frontend.log | 068eb0386488b1a8a0267d13b2f09ed3cd81ccca7190fd32c3723b37fe1cfd87 |
+| 原样夹具和累计回归 | D:/temp/gass-s5-path-proof-cumulative-349l9xcl/maven-final.log | f129ee29aed1f510f982ba2dd249b56ff5121393637583d51e1711f1a7b20c48 |
+| 拒绝单终点替代全终点 | D:/temp/gass-s5-path-proof-cumulative-349l9xcl/ranking-all-paths-one-target.json | d4f77004ca32954dde5036c4c731743346610b6a2ced2a958cb026ff5db0ee03 |
+| 全终点证据正常完成 | D:/temp/gass-s5-path-proof-cumulative-349l9xcl/ranking-all-paths-no-target.json | c3102cebdb4734b542d7f365b1695419c6ba2239b591d8f3962bef8aabb4da4e |
+| 匹配固定终点 | D:/temp/gass-s5-path-proof-cumulative-349l9xcl/ranking-targeted-match.json | 0e74593636636e94140ca9a36bd6827d96118726c20dcdf18d057e469e5ef356 |
+| 拒绝错误固定终点 | D:/temp/gass-s5-path-proof-cumulative-349l9xcl/ranking-targeted-mismatch.json | 225b153252a126c7a9c01e193fcb776c2535c20d58d7b2326676d180308c3637 |
+| 门禁单测和架构断言 | D:/temp/gass-s5-path-proof-gate-tests.log | 62d74f7d1b35e40f30c5889a9f04f4da0cac35d4ecff1e229a43ba0c571eabcd |
+| 冻结和原证据完整性、源码及字节码检查 | D:/temp/gass-s5-path-proof-integrity.json | 03c012e592e5bf099a7f8a28a0e2475225e17ce894f9012c319eb9a4230c71e7 |
+| 待研判进程恢复 | D:/temp/gass-s5-path-proof-process-1tv13bg9/pending_restart/pending-restart-trace.json | df7e7af0ec2c242fd9087d0a4697a8228722eb9df61a15550e422ae6b7f0883c |
+| 活跃任务进程恢复 | D:/temp/gass-s5-path-proof-process-1tv13bg9/task_restart/task-restart-trace.json | c8f034347f5ace4f7b9ad97337a0661c589b7cbf95fd42fed1d19e29228ab8f2 |
+| ECA 进程恢复 | D:/temp/gass-s5-path-proof-process-1tv13bg9/rule_restart/rule-restart-trace.json | 90428518f0e3b1e92e78d81f428489a0610eb1b7af12a3af7318ea4b15e5c53a |
+| 第五阶段断源重启及历史分支 | D:/temp/gass-s5-path-proof-process-1tv13bg9/knowledge_restart/evidence/result.json | 7262dec5492548042673f0fdee2a0c29b5f1809be6545bf84ba1ef732e5a2828 |
+| 旧 HTTP/SSE/Fork 冒烟 | D:/temp/gass-s5-path-proof-process-1tv13bg9/knowledge_restart/evidence/legacy-smoke.log | 7ac057e228357e0a4c0078dbb737a8d092c3be08d57c01eca03e0540099c3853 |

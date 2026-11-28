@@ -403,7 +403,8 @@ public class WorldService {
                 s.ruleIds() == null ? null : s.ruleIds().stream().toList(),
                 s.expansionPolicy());
         if (evaluation != null && !"CONDITIONS".equals(evaluation.mode()) && result.objective() != null) {
-            result = ObjectiveContractResolver.attach(result, ObjectiveContractResolver.resolve(result, w.entities()));
+            result = ObjectiveContractResolver.attach(
+                    result, ObjectiveContractResolver.resolve(result, w.entities(), w.entityTypes()));
         }
         require(Json.write(result).length() < 200000, "Scenario configuration too large");
         rules.freeze(w, result);

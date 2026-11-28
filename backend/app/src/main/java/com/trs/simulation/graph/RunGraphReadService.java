@@ -21,7 +21,11 @@ public class RunGraphReadService {
     private final LinkedHashMap<QueryKey, Map<String, Object>> cache = new LinkedHashMap<>(128, 0.75f, true);
 
     /** Auditable result with the exact scope used for projection and cache lookup. @author czhcc-trsdsj\codexsandboxoffline */
-    public record GraphRead(Map<String, Object> result, boolean reused, List<String> scopeIds) {}
+    public record GraphRead(
+            Map<String, Object> result,
+            boolean reused,
+            List<String> scopeIds,
+            Map<String, Object> effectiveArguments) {}
 
     /** Identifies the authorized projection and effective query arguments. @author czhcc-trsdsj\codexsandboxoffline */
     private record QueryKey(
@@ -58,7 +62,7 @@ public class RunGraphReadService {
         var args = normalized(tool, arguments);
         var key = new QueryKey(state.runId(), state.version(), ids, coverage, tool, args);
         var previous = cache.get(key);
-        if (previous != null) return new GraphRead(previous, true, List.copyOf(ids));
+        if (previous != null) return new GraphRead(previous, true, List.copyOf(ids), args);
         var result = query(ids, state, tool, args);
         if (coverage != null) {
             var scoped = new LinkedHashMap<>(result);
@@ -70,7 +74,7 @@ public class RunGraphReadService {
         }
         cache.put(key, result);
         if (cache.size() > 128) cache.pollFirstEntry();
-        return new GraphRead(result, false, List.copyOf(ids));
+        return new GraphRead(result, false, List.copyOf(ids), args);
     }
 
     private Map<String, Object> normalized(String tool, Map<String, Object> args) {

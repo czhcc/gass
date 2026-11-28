@@ -49,7 +49,44 @@ public record ObjectiveContract(
     /** Canonical query parameters derived from the objective. @author czhcc-trsdsj\codexsandboxoffline */
     @JsonInclude(JsonInclude.Include.NON_NULL)
     public record Binding(
-            String entityId, String from, String to, String rankByType, String providerCode, String selector) {}
+            String entityId,
+            String from,
+            String to,
+            String rankByType,
+            String providerCode,
+            String selector,
+            PathRankingRequirement pathRanking) {
+        /** Retains the constructor for legacy and non-ranking objectives. @author czhcc-trsdsj\codexsandboxoffline */
+        public Binding(
+                String entityId, String from, String to, String rankByType, String providerCode, String selector) {
+            this(entityId, from, to, rankByType, providerCode, selector, null);
+        }
+    }
+
+    /** Search domain and metric for directed simple paths. @author czhcc-trsdsj\codexsandboxoffline */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public record PathRankingRequirement(
+            EndpointMode endpointMode,
+            RankingMetric metric,
+            boolean chooseOrigin,
+            java.util.List<String> allowedTypes,
+            Integer maxDepth) {
+        /** Preserves the frozen group of selectable types in canonical order. @author czhcc-trsdsj\codexsandboxoffline */
+        public PathRankingRequirement {
+            allowedTypes = java.util.List.copyOf(allowedTypes);
+        }
+    }
+
+    /** Defines which endpoints must participate in the comparison. @author czhcc-trsdsj\codexsandboxoffline */
+    public enum EndpointMode {
+        FIXED_ENDPOINT,
+        ALL_REACHABLE_ENDPOINTS
+    }
+
+    /** Ranking metric implemented by graph_path. @author czhcc-trsdsj\codexsandboxoffline */
+    public enum RankingMetric {
+        DISTINCT_OBJECT_COUNT
+    }
 
     /** Exact observation time and earliest evaluation time are independent of scope. @author czhcc-trsdsj\codexsandboxoffline */
     @JsonInclude(JsonInclude.Include.NON_NULL)

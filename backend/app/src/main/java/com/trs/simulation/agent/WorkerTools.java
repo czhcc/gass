@@ -89,6 +89,8 @@ final class WorkerTools {
                         tool,
                         "arguments",
                         args,
+                        "effectiveArguments",
+                        read.effectiveArguments(),
                         "result",
                         result,
                         "scopeSize",

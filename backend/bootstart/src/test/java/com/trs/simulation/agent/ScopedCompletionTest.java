@@ -23,6 +23,7 @@ import com.trs.simulation.evidence.ObjectiveEvidence;
 import com.trs.simulation.evidence.ObjectiveProof;
 import com.trs.simulation.graph.KnowledgeCoverage;
 import io.agentscope.core.tool.ToolCallParam;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -35,7 +36,10 @@ import org.mockito.ArgumentCaptor;
 class ScopedCompletionTest {
     private static final String CLAIM = "We found the global optimum and nothing in the provider records can beat it.";
     private static final Entity SUBJECT = new Entity("document_f", "DOCUMENT", "Document F", Map.of());
-    private static final State CURRENT = new State("run", 0, 2, List.of(SUBJECT), List.of());
+    private static final Entity BRANCH = new Entity("branch", "PERSON", "Branch", Map.of());
+    private static final Entity LEAF = new Entity("leaf", "PERSON", "Leaf", Map.of());
+    private static final Set<String> VISIBLE = Set.of(SUBJECT.id(), BRANCH.id(), LEAF.id());
+    private static final State CURRENT = new State("run", 0, 2, List.of(SUBJECT, BRANCH, LEAF), List.of());
     private static final KnowledgeCoverage COVERAGE = new KnowledgeCoverage("run", 8);
     private static final AgentDefinition MASTER =
             new AgentDefinition("master", "Master", "Goal", "mock", List.of(), List.of(SUBJECT.id()), 5);
@@ -52,6 +56,111 @@ class ScopedCompletionTest {
             Map.of(),
             1,
             null);
+
+    @Test
+    void singleEndpointCannotCompleteAllEndpointsButCorrectedQueryCan() {
+        var scene = scene("Rank all paths from document_f within the authorized run graph", null);
+        var narrow = ranking(Map.of("to", BRANCH.id()));
+        var full = ranking(Map.of());
+        var host = host(scene, List.of(narrow));
+        var tool = new CompleteObjective(host, TASK);
+        tool.callAsync(request()).block();
+        assertFalse(tool.completed());
+        verify(host, never()).record(eq(ObjectiveEvidence.COMPLETION_EVENT), any(), any());
+        verify(host).record(eq(ObjectiveEvidence.COMPLETION_DEFERRED), eq(MASTER.id()), any());
+        when(host.history()).thenReturn(List.of(full));
+        tool.callAsync(request()).block();
+        assertTrue(tool.completed());
+        verify(host).record(eq(ObjectiveEvidence.COMPLETION_EVENT), eq(MASTER.id()), any());
+
+        var context = new ObjectiveProof.Context(scene, CURRENT, CURRENT, VISIBLE, MASTER.id(), COVERAGE);
+        var oldCompletion = new Event(
+                "run",
+                8,
+                ObjectiveEvidence.COMPLETION_EVENT,
+                0,
+                MASTER.id(),
+                Map.of("version", 2, "coverageRevision", 8, "evidenceSequences", List.of(7)));
+        assertFalse(ObjectiveProof.recorded(context, List.of(narrow, oldCompletion), oldCompletion)
+                        .check()
+                == ObjectiveEvidence.CompletionCheck.SUPPORTED);
+        assertTrue(ObjectiveReviewService.boundedFinalAnswer(context, List.of(narrow), List.of(7L))
+                .evidenceSequences()
+                .isEmpty());
+    }
+
+    @Test
+    void endpointStartMetricAndSearchLimitsAreIndependentlyChecked() {
+        var scene = scene("Rank paths from document_f to branch within the authorized run graph", null);
+        assertTrue(supports(scene, ranking(Map.of("to", BRANCH.id()))));
+        assertFalse(supports(scene, ranking(Map.of("to", LEAF.id()))));
+        assertFalse(supports(scene, ranking(Map.of())));
+        assertFalse(supports(scene, ranking(Map.of("from", LEAF.id(), "to", BRANCH.id()))));
+        assertFalse(supports(scene, ranking(Map.of("to", BRANCH.id(), "rankByType", ""))));
+        assertFalse(supports(scene, ranking(Map.of("to", BRANCH.id(), "maxDepth", 1), false, false)));
+        assertFalse(supports(scene, ranking(Map.of("to", BRANCH.id()), true, true)));
+        assertTrue(supports(scene, ranking(Map.of("to", BRANCH.id(), "maxDepth", 1))));
+    }
+
+    @Test
+    void explicitPersonRankingRequiresTheSameType() {
+        var scene = scene("Rank people from document_f within the authorized run graph", null);
+        assertTrue(supports(scene, ranking(Map.of("rankByType", "PERSON"))));
+        assertFalse(supports(scene, ranking(Map.of("rankByType", "DOCUMENT"))));
+    }
+
+    @Test
+    void unrelatedObservationAndMissingFixedStartCannotProveRanking() {
+        var related = ranking(Map.of("to", BRANCH.id()));
+        assertFalse(supports(scene("Rank paths to branch within the authorized run graph", null), related));
+        var view = new Event(
+                "run",
+                7,
+                "GRAPH_QUERY_RESULT",
+                0,
+                "worker",
+                Map.of(
+                        "tool",
+                        "graph_get_entity",
+                        "scopeIds",
+                        List.copyOf(VISIBLE),
+                        "arguments",
+                        Map.of("entityId", SUBJECT.id()),
+                        "result",
+                        Map.of("version", 2, "coverageRevision", 8, "entities", List.of(SUBJECT))));
+        assertFalse(supports(scene("Rank paths from document_f within the authorized run graph", null), view));
+    }
+
+    @Test
+    void boundedRankingRequiresExactDepthAndAnUnexhaustedSearch() {
+        var scene = scene(
+                "Rank paths from document_f by count of PERSON within the authorized run graph at most 2 hops", null);
+        assertFalse(supports(scene, ranking(Map.of("maxDepth", 1))));
+        assertFalse(supports(scene, ranking(Map.of("maxDepth", 3))));
+        var bounded = ranking(Map.of("maxDepth", 2), false, false);
+        assertFalse(supports(scene, bounded));
+        assertTrue(supports(scene, rankingWithSearchState(bounded, true, false)));
+        assertFalse(supports(scene, rankingWithSearchState(bounded, true, true)));
+    }
+
+    private Event rankingWithSearchState(Event event, boolean depthLimited, boolean exhausted) {
+        var payload = new HashMap<>(event.payload());
+        var result = new HashMap<Object, Object>((Map<?, ?>) payload.get("result"));
+        var metadata = new HashMap<Object, Object>((Map<?, ?>) result.get("pathRanking"));
+        metadata.put("depthLimited", depthLimited);
+        metadata.put("searchBudgetExhausted", exhausted);
+        result.put("pathRanking", metadata);
+        payload.put("result", result);
+        return new Event(
+                event.runId(), event.sequence(), event.eventType(), event.simulationTime(), event.agentId(), payload);
+    }
+
+    private boolean supports(Scenario scene, Event evidence) {
+        var context = new ObjectiveProof.Context(scene, CURRENT, CURRENT, VISIBLE, MASTER.id(), COVERAGE);
+        return ObjectiveProof.assess(context, List.of(evidence), Set.of(evidence.sequence()))
+                        .check()
+                == ObjectiveEvidence.CompletionCheck.SUPPORTED;
+    }
 
     @Test
     void timedUnboundedRequestDoesNotWriteCompletedEvent() {
@@ -108,7 +217,7 @@ class ScopedCompletionTest {
     @Test
     void frozenBindingRequiresTheMatchingStartAndRejectsFutureCitations() {
         var scene = scene("At tick 0, rank paths from document_f within the authorized run graph", null);
-        var context = new ObjectiveProof.Context(scene, CURRENT, CURRENT, Set.of(SUBJECT.id()), MASTER.id(), COVERAGE);
+        var context = new ObjectiveProof.Context(scene, CURRENT, CURRENT, VISIBLE, MASTER.id(), COVERAGE);
         var wrong = ranking(Map.of("from", "somewhere-else"));
         var correct = ranking(Map.of("from", SUBJECT.id()));
         assertEquals(
@@ -151,7 +260,7 @@ class ScopedCompletionTest {
         var captor = ArgumentCaptor.forClass(Map.class);
         verify(host).record(eq(ObjectiveEvidence.COMPLETION_EVENT), eq(MASTER.id()), captor.capture());
         assertFalse(captor.getValue().get("summary").toString().contains(CLAIM));
-        var context = new ObjectiveProof.Context(scene, CURRENT, CURRENT, Set.of(SUBJECT.id()), MASTER.id(), COVERAGE);
+        var context = new ObjectiveProof.Context(scene, CURRENT, CURRENT, VISIBLE, MASTER.id(), COVERAGE);
         var finalReview = ObjectiveReviewService.boundedFinalAnswer(context, history, List.of(7L));
         assertTrue(finalReview.conclusion().contains("当前授权运行图谱"));
         assertTrue(finalReview.conclusion().contains("最高计数为 1"));
@@ -197,6 +306,23 @@ class ScopedCompletionTest {
     }
 
     private Event ranking(Map<String, Object> arguments) {
+        return ranking(arguments, true, false);
+    }
+
+    private Event ranking(Map<String, Object> overrides, boolean complete, boolean tiesTruncated) {
+        var arguments = new HashMap<String, Object>(Map.of("from", SUBJECT.id(), "rankByType", "PERSON"));
+        arguments.putAll(overrides);
+        var metadata = new HashMap<String, Object>(Map.of("to", "", "maxDepth", 64));
+        metadata.putAll(arguments);
+        metadata.putAll(Map.of(
+                "complete",
+                complete,
+                "tiesTruncated",
+                tiesTruncated,
+                "maxCount",
+                1,
+                "paths",
+                List.of(List.of(SUBJECT.id(), BRANCH.id()))));
         return new Event(
                 "run",
                 7,
@@ -209,7 +335,7 @@ class ScopedCompletionTest {
                         "arguments",
                         arguments,
                         "scopeIds",
-                        List.of(SUBJECT.id()),
+                        List.copyOf(VISIBLE),
                         "result",
                         Map.of(
                                 "version",
@@ -218,8 +344,12 @@ class ScopedCompletionTest {
                                 8,
                                 "externalCoverage",
                                 "UNKNOWN",
+                                "offset",
+                                0,
+                                "limit",
+                                50,
                                 "pathRanking",
-                                Map.of("complete", true, "maxCount", 1, "paths", List.of(List.of(SUBJECT.id()))))));
+                                metadata)));
     }
 
     private ToolCallParam request() {
@@ -234,7 +364,7 @@ class ScopedCompletionTest {
         when(host.state()).thenReturn(CURRENT);
         when(host.initial()).thenReturn(CURRENT);
         when(host.knowledgeCoverage()).thenReturn(COVERAGE);
-        when(host.visibleIds(MASTER)).thenReturn(Set.of(SUBJECT.id()));
+        when(host.visibleIds(MASTER)).thenReturn(VISIBLE);
         when(host.history()).thenReturn(history);
         return host;
     }

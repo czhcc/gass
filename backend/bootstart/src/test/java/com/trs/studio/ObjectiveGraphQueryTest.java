@@ -56,7 +56,12 @@ class ObjectiveGraphQueryTest {
         var oldCoverage = new KnowledgeCoverage(state.runId(), 4);
         var newCoverage = new KnowledgeCoverage(state.runId(), 5);
         var initial = graph.read(worker, state, "graph_path", ranking, oldCoverage);
-        assertTrue(graph.read(worker, state, "graph_path", ranking, oldCoverage).reused());
+        var cached = graph.read(worker, state, "graph_path", ranking, oldCoverage);
+        assertTrue(cached.reused());
+        assertEquals(
+                Map.of("from", "root", "rankByType", "TEAM", "to", "", "maxDepth", 64, "offset", 0, "limit", 50),
+                initial.effectiveArguments());
+        assertEquals(initial.effectiveArguments(), cached.effectiveArguments());
         var refreshed = graph.read(worker, state, "graph_path", ranking, newCoverage);
         assertFalse(refreshed.reused());
         assertEquals("UNKNOWN", refreshed.result().get("externalCoverage"));

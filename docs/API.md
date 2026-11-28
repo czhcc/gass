@@ -243,4 +243,6 @@ V7 仅新增计时与原因字段，不清理数据、不改写历史事件。�
 
 观测时点限制可引用查询的模拟时刻，最早评价时点约束终止；两者都不影响目标范围。无法建立范围、原文与声明冲突、外部证据不足时分别给出 `GOAL_SCOPE_UNDETERMINED`、`GOAL_SCOPE_CONFLICT`、`DATA_REQUIRED`。完成工具写入 `OBJECTIVE_COMPLETION_DEFERRED`。模型仍使用 `summary` 和 `evidenceSequences` 提交完成请求；服务端依据冻结契约和审计事件判断能否完成。
 
+路径排名契约明确固定终点或全部可达终点，并约束起点、不同对象计数指标、对象类型及已指定的最大跳数。`GRAPH_QUERY_RESULT.effectiveArguments` 记录计算及缓存使用的参数。全部可达终点要求省略 `to`，固定终点要求匹配 `to`。全终点查询仅返回全域最优及并列项，服务端用指定终点查询验证该终点的排名。证明不充分时，延后事件可包含 `remediation`，给出补查条件。
+
 已配置只读来源的文字目标可以在 `evaluationPolicy` 中声明 `objectiveScope="EXTERNAL_GRAPH"`，并提供 `externalExistence` 对象，包含 `providerCode` 和 `externalId`。这是指定记录的正向存在性要求。只有该来源的授权 `GET_ENTITY` 审计确实返回该记录且来源版本、运行版本、覆盖修订和接收角色均可核对时，才能使用该事件编号完成目标。缺少记录的结果不构成不存在的证明。外部来源的 `COMPLETE` 仅适用于其声明的返回范围。

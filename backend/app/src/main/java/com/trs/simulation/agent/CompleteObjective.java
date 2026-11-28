@@ -106,7 +106,7 @@ final class CompleteObjective implements AgentTool {
             var context = new ObjectiveProof.Context(scene, host.initial(), state, visible, master.id(), coverage);
             var proof = ObjectiveProof.assess(context, host.history(), references);
             if (proof.check() != CompletionCheck.SUPPORTED) {
-                return defer(version, context, proof.check());
+                return defer(version, context, proof);
             }
             // The submitted text is a proposal. Expansion objectives publish only the server's scoped answer.
             var completion = new java.util.LinkedHashMap<String, Object>(Map.of(
@@ -130,8 +130,10 @@ final class CompleteObjective implements AgentTool {
         });
     }
 
-    private ToolResultBlock defer(long version, ObjectiveProof.Context context, CompletionCheck check) {
+    private ToolResultBlock defer(long version, ObjectiveProof.Context context, ObjectiveProof.Assessment proof) {
+        var check = proof.check();
         if (context.coverage() != null
+                || proof.remediation() != null
                 || context.goal() != GoalScope.RUN_GRAPH
                 || context.resolutionCheck() != CompletionCheck.SUPPORTED) {
             var details = new java.util.LinkedHashMap<String, Object>(Map.of(
@@ -145,9 +147,11 @@ final class CompleteObjective implements AgentTool {
                     version,
                     "objectiveContractSha256",
                     context.fingerprint()));
+            if (proof.remediation() != null) details.put("remediation", proof.remediation());
             KnowledgeCoverage.annotate(context.coverage(), details);
             host.record(ObjectiveEvidence.COMPLETION_DEFERRED, root.agentId(), details);
         }
+        if (proof.remediation() != null) return ToolResultBlock.error(check.name() + ": " + proof.remediation());
         return ToolResultBlock.error(
                 switch (check) {
                     case GOAL_SCOPE_UNDETERMINED ->

@@ -7,7 +7,10 @@ import com.trs.simulation.common.Json;
 import com.trs.simulation.contract.ObjectiveContract;
 import com.trs.simulation.contract.ObjectiveContract.Binding;
 import com.trs.simulation.contract.ObjectiveContract.Completeness;
+import com.trs.simulation.contract.ObjectiveContract.EndpointMode;
+import com.trs.simulation.contract.ObjectiveContract.PathRankingRequirement;
 import com.trs.simulation.contract.ObjectiveContract.Proof;
+import com.trs.simulation.contract.ObjectiveContract.RankingMetric;
 import com.trs.simulation.contract.ObjectiveContract.Resolution;
 import com.trs.simulation.contract.ObjectiveContract.Scope;
 import com.trs.simulation.contract.ObjectiveContract.Timing;
@@ -50,10 +53,16 @@ public final class ObjectiveContractResolver {
 
     /** Resolves submitted inputs independently of any supplied contract. @author czhcc-trsdsj\codexsandboxoffline */
     public static ObjectiveContract resolve(Scenario scene, List<Entity> initial) {
+        return resolve(scene, initial, entityTypes(initial));
+    }
+
+    /** Resolves the ranking requirement against the scenario's ontology. @author czhcc-trsdsj\codexsandboxoffline */
+    public static ObjectiveContract resolve(Scenario scene, List<Entity> initial, List<String> types) {
         var sources = scene.expansionPolicy() == null
                 ? Set.<String>of()
                 : scene.expansionPolicy().sources().keySet();
-        return resolve(scene.objective(), scene.evaluationPolicy(), scene.expansionPolicy() != null, initial, sources);
+        return resolve(
+                scene.objective(), scene.evaluationPolicy(), scene.expansionPolicy() != null, initial, sources, types);
     }
 
     /** Stores the resolved contract in the existing scenario snapshot. @author czhcc-trsdsj\codexsandboxoffline */
@@ -94,7 +103,7 @@ public final class ObjectiveContractResolver {
 
     /** Previews what the server can establish from an editable draft. @author czhcc-trsdsj\codexsandboxoffline */
     public static ObjectiveContract preview(String objective, List<Entity> initial) {
-        return resolve(objective, null, true, initial, Set.of());
+        return resolve(objective, null, true, initial, Set.of(), entityTypes(initial));
     }
 
     /** Summarizes the old objectiveScope API without making a completion decision. @author czhcc-trsdsj\codexsandboxoffline */
@@ -110,7 +119,14 @@ public final class ObjectiveContractResolver {
         if (parsed.operation() == Proof.OBJECT_OBSERVATION && parsed.complete() && declared == null) {
             return Scope.RUN_GRAPH;
         }
-        return resolve(objective, policy, expansionEnabled, List.of(), Set.of()).scope();
+        return resolve(
+                        objective,
+                        policy,
+                        expansionEnabled,
+                        List.of(),
+                        Set.of(),
+                        parsed.rankType() == null ? List.of() : List.of(parsed.rankType()))
+                .scope();
     }
 
     /** Returns the identifier stored with an objective completion event. @author czhcc-trsdsj\codexsandboxoffline */
@@ -119,7 +135,12 @@ public final class ObjectiveContractResolver {
     }
 
     private static ObjectiveContract resolve(
-            String objective, EvaluationPolicy policy, boolean expansion, List<Entity> initial, Set<String> sources) {
+            String objective,
+            EvaluationPolicy policy,
+            boolean expansion,
+            List<Entity> initial,
+            Set<String> sources,
+            List<String> types) {
         var parsed = ObjectiveLanguage.parse(objective);
         String declared = policy == null ? null : policy.objectiveScope();
         var exact = policy == null ? null : policy.externalExistence();
@@ -192,7 +213,11 @@ public final class ObjectiveContractResolver {
         }
         boolean local = parsed.complete()
                 && (parsed.domain() == Scope.RUN_GRAPH || parsed.operation() == Proof.OBJECT_OBSERVATION);
-        if (!expansion && !"RUN_GRAPH".equals(declared) && !local && !parsed.whole()) {
+        if (!expansion
+                && !"RUN_GRAPH".equals(declared)
+                && !local
+                && !parsed.whole()
+                && parsed.operation() != Proof.PATH_RANKING) {
             return contract(
                     objective,
                     Resolution.RESOLVED,
@@ -217,15 +242,39 @@ public final class ObjectiveContractResolver {
                 || parsed.to() != null && to == null) {
             return unresolved(objective, timing, "OBJECT_BINDING_UNRESOLVED");
         }
+        PathRankingRequirement ranking = null;
+        String rankType = parsed.rankType();
+        if (parsed.operation() == Proof.PATH_RANKING) {
+            var allowed = types.stream().distinct().sorted().toList();
+            if (rankType != null) {
+                String requested = rankType;
+                var matches = allowed.stream()
+                        .filter(type -> type.equalsIgnoreCase(requested))
+                        .toList();
+                if (matches.size() != 1) return unresolved(objective, timing, "RANKING_TYPE_UNRESOLVED");
+                rankType = matches.getFirst();
+            }
+            boolean chooseOrigin = from == null && to == null && !parsed.whole();
+            ranking = new PathRankingRequirement(
+                    to == null ? EndpointMode.ALL_REACHABLE_ENDPOINTS : EndpointMode.FIXED_ENDPOINT,
+                    RankingMetric.DISTINCT_OBJECT_COUNT,
+                    chooseOrigin,
+                    allowed,
+                    parsed.maxDepth());
+        }
         return contract(
                 objective,
                 Resolution.RESOLVED,
                 Scope.RUN_GRAPH,
                 parsed.whole() ? Completeness.DOMAIN : Completeness.QUERY,
                 parsed.operation(),
-                new Binding(entity, from, to, parsed.rankType(), null, null),
+                new Binding(entity, from, to, rankType, null, null, ranking),
                 timing,
                 null);
+    }
+
+    private static List<String> entityTypes(List<Entity> entities) {
+        return entities.stream().map(Entity::type).distinct().toList();
     }
 
     private static boolean after(Long tick, long horizon) {

@@ -2,6 +2,7 @@ package com.trs.simulation.graph;
 
 import com.trs.simulation.SimulationTypes.Entity;
 import com.trs.simulation.SimulationTypes.Relation;
+import com.trs.simulation.contract.ObjectiveContract.RankingMetric;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -43,27 +44,20 @@ public final class GraphQueries {
         entities.stream().filter(entity -> type.equals(entity.type())).forEach(entity -> matches.add(entity.id()));
         var search = new PathRanking(graph, matches, to, maxDepth, limit);
         if (graph.containsVertex(from)) search.visit(from, 0);
-        return Map.of(
-                "from",
-                from,
-                "to",
-                to,
-                "rankByType",
-                type,
-                "maxDepth",
-                maxDepth,
-                "maxCount",
-                Math.max(0, search.best),
-                "candidatePaths",
-                search.candidates,
-                "paths",
-                List.copyOf(search.paths),
-                "tieCount",
-                search.ties,
-                "tiesTruncated",
-                search.ties > search.paths.size(),
-                "complete",
-                !search.depthLimited && !search.exhausted);
+        return Map.ofEntries(
+                Map.entry("from", from),
+                Map.entry("to", to),
+                Map.entry("rankByType", type),
+                Map.entry("metric", RankingMetric.DISTINCT_OBJECT_COUNT.name()),
+                Map.entry("maxDepth", maxDepth),
+                Map.entry("maxCount", Math.max(0, search.best)),
+                Map.entry("candidatePaths", search.candidates),
+                Map.entry("paths", List.copyOf(search.paths)),
+                Map.entry("tieCount", search.ties),
+                Map.entry("tiesTruncated", search.ties > search.paths.size()),
+                Map.entry("depthLimited", search.depthLimited),
+                Map.entry("searchBudgetExhausted", search.exhausted),
+                Map.entry("complete", !search.depthLimited && !search.exhausted));
     }
 
     /** Bounds the cost of enumerating simple paths and reports when the search is incomplete. @author czhcc-trsdsj\codexsandboxoffline */
