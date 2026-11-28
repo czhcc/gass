@@ -205,3 +205,18 @@
 - 阶段五文字目标随场景冻结结构化契约，记录范围、完整性、证据绑定和观测时间。冲突明确记录并延后完成，三种明确局部目标可正常完成。完成事件、重验、终止与最终研判共用服务端证明。
 - 开发自测通过后端 170 项、前端 86 项、原验收及累计回归 86 项和门禁单测 37 项。第三轮 14 项原样夹具、外部点查、架构检查、生产构建及真实进程恢复通过。第五阶段待第四次独立验收。
 - [第四次候选](acceptance/stage-05/candidate.json) · [开发报告](acceptance/stage-05/development.md) · [专项设计和批准](review/stage-05/objective-contract-approval.json)
+
+## 第五阶段独立验收（第 4 次）
+
+- 原始基线 `2aa1f0b2344393304ca966b64f42669658ea12dd`，候选 `dc602d74da2957155fcf489c734d3c31d04a8fa4`。冻结清单、批准、两份指南及前三轮验收记录和原始证据已逐项核验。
+- 100 项适用必验中 98 项通过，`E2E-K`、`S5-15` 未通过，真实业务 MCP 保持原批准不适用。STAGE05-001、STAGE05-002 复验通过，STAGE05-003 仍开放。
+- 旧候选上复现第三轮 4 个失败，本轮原样 14 项均通过。新增 6 项排名域对照中，要求覆盖起点后所有路径的目标仍能用限定单一终点的搜索结果完成，单终点最高计数 1，全域最高计数 2。
+- 47 条冻结验证命令、后端候选 170 项、前端 86 项及生产构建通过。Stage Gate 退出 `1`，第六阶段未获准入。
+- [独立验收报告](acceptance/stage-05/attempt-04/review.md) · [机器可读结果](acceptance/stage-05/attempt-04/result.json) · [证据索引](acceptance/stage-05/attempt-04/evidence-index.json) · [Stage Gate 报告](acceptance/stage-05/attempt-04/gate-report.json)
+
+## 第五阶段路径排名证据绑定修复（待第五次独立验收）
+
+- 负责人批准 `STAGE05-003` 专项修复。分支 `feat/knowledge-graph-expansion`，新候选 `bc16eafe3e8a058310689cff88786e1fb55ab979`，原基线 `2aa1f0b2344393304ca966b64f42669658ea12dd`，清单 SHA-256 `4a9da357bc353a32c41635f86b7dad51f767106b2380d39905728bcb4e71fbad`。
+- 全终点目标拒绝单终点证据并提示省略 `to` 后重查。固定终点目标接受匹配参数。完成、历史重验、终止及研判统一核对有效查询参数和搜索完整性。
+- 后端 175 项、前端 86 项、原验收及累计回归 92 项、第四轮原样 6 项、门禁单测 37 项均通过。生产构建、源码及字节码架构检查、待研判及活跃任务、ECA、断源和历史分支的实际 JVM 回归均完成。第五阶段待第五次独立验收。
+- [第五次候选登记](acceptance/stage-05/candidate.json) · [开发报告及证据](acceptance/stage-05/development.md) · [第四轮验收报告](acceptance/stage-05/attempt-04/review.md) · [专项批准](review/stage-05/path-ranking-proof-approval.json)
