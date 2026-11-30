@@ -220,3 +220,11 @@
 - 全终点目标拒绝单终点证据并提示省略 `to` 后重查。固定终点目标接受匹配参数。完成、历史重验、终止及研判统一核对有效查询参数和搜索完整性。
 - 后端 175 项、前端 86 项、原验收及累计回归 92 项、第四轮原样 6 项、门禁单测 37 项均通过。生产构建、源码及字节码架构检查、待研判及活跃任务、ECA、断源和历史分支的实际 JVM 回归均完成。第五阶段待第五次独立验收。
 - [第五次候选登记](acceptance/stage-05/candidate.json) · [开发报告及证据](acceptance/stage-05/development.md) · [第四轮验收报告](acceptance/stage-05/attempt-04/review.md) · [专项批准](review/stage-05/path-ranking-proof-approval.json)
+
+## 第五阶段独立验收（第 5 次）
+
+- 原始基线 `2aa1f0b2344393304ca966b64f42669658ea12dd`，候选 `bc16eafe3e8a058310689cff88786e1fb55ab979`。原冻结清单、批准、两份指南及前四轮验收记录和原始证据已核验。
+- 100 项适用必验全部通过，含 `E2E-K`、`S5-15`。真实业务 MCP 条件沿用原批准的不适用状态。47 条冻结命令及累计回归通过，后端候选 175 项、前端 86 项及生产构建通过。
+- STAGE05-001、STAGE05-002 复验通过，STAGE05-003 关闭。第四轮原样 6 项和新增的 19 项证明对照均通过。单终点证据被拒用于全终点目标，匹配终点和全终点查询可分别完成相应目标。
+- Stage Gate 退出 `0`，`nextStageAllowed=true`，第五阶段验收通过并获准进入第六阶段。
+- [独立验收报告](acceptance/stage-05/attempt-05/review.md) · [机器可读结果](acceptance/stage-05/attempt-05/result.json) · [证据索引](acceptance/stage-05/attempt-05/evidence-index.json) · [Stage Gate 报告](acceptance/stage-05/attempt-05/gate-report.json)
