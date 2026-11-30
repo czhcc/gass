@@ -1,0 +1,41 @@
+{
+  "runId": "34b88c0e6765378709cf334a8755ac8a",
+  "sourceCommit": "d7e1dab5a859e313f921c4a85a9a6f0c2a005094",
+  "cycle": 1,
+  "services": {
+    "backend": {
+      "address": "http://127.0.0.1:59036",
+      "pid": 65252
+    }
+  },
+  "observations": [
+    {
+      "before": {
+        "rows": 1,
+        "pid": 65252,
+        "receipts": [
+          "receipt-1"
+        ]
+      },
+      "after": {
+        "rows": 1,
+        "pid": 65252,
+        "receipts": [
+          "receipt-1"
+        ]
+      },
+      "fault": {
+        "status": 503,
+        "body": {
+          "faultPoint": "after-insert-before-commit",
+          "rolledBack": true
+        }
+      }
+    }
+  ],
+  "database": {
+    "path": "<ROUND_02_SCRATCH>\\cli-verified\\stage6-jvm-recovery\\isolated.sqlite",
+    "device": 8814135919202905279,
+    "inode": 844424938956091
+  }
+}

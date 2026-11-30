@@ -1,0 +1,183 @@
+{
+  "manifest": {
+    "stage": 6,
+    "frozenAt": "2026-11-30T07:11:15.624053+00:00",
+    "baselineCommit": "b061ac9128b41cad7ed2ef805c912e6aebcdc9f2",
+    "candidateCommit": "1818d0bb57bfc9153b9e6ab7c599d94e09a2125b",
+    "conditions": [],
+    "checks": [
+      {
+        "id": "E2E-K",
+        "required": true,
+        "applicability": "ALWAYS",
+        "verificationIds": [
+          "STAGE6-REGRESSION-PROOF"
+        ],
+        "assertions": {
+          "STAGE6-REGRESSION-PROOF": [
+            "observed-effect-receipt"
+          ]
+        }
+      }
+    ],
+    "verification": [
+      {
+        "id": "STAGE6-REGRESSION-PROOF",
+        "target": "candidate",
+        "required": true,
+        "capture": {
+          "argv": [
+            "python",
+            "regression_fixture.py",
+            "state"
+          ],
+          "cwd": ".",
+          "fixtures": {
+            "regression_fixture.py": "7b8eb585bd333b7911cd8cbc55aabb198aa3b81a2e9eb1ce854ade2492631928"
+          },
+          "suites": {
+            "ReceiptProof": [
+              "test_current_receipt"
+            ]
+          },
+          "outputs": {
+            "ASSERTIONS": [
+              "assertions.json"
+            ],
+            "STATE_TRACE": [
+              "state.json"
+            ],
+            "TEST_REPORT": [
+              "junit.xml"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "result": {
+    "attempt": 1,
+    "commands": [
+      {
+        "id": "STAGE6-REGRESSION-PROOF-run",
+        "verificationId": "STAGE6-REGRESSION-PROOF",
+        "target": "candidate",
+        "sourceCommit": "1818d0bb57bfc9153b9e6ab7c599d94e09a2125b",
+        "exitCode": 0,
+        "status": "PASSED",
+        "command": "python regression_fixture.py state",
+        "startedAt": "2026-11-30T07:11:15.832762+00:00",
+        "endedAt": "2026-11-30T07:11:16.182736+00:00",
+        "evidenceRefs": [
+          "E2E-K-001",
+          "E2E-K-002",
+          "E2E-K-003",
+          "E2E-K-004",
+          "E2E-K-005"
+        ],
+        "testCounts": {
+          "total": 1,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0,
+          "suites": 1
+        }
+      }
+    ],
+    "checks": [
+      {
+        "id": "E2E-K",
+        "evidenceRefs": [
+          "E2E-K-001",
+          "E2E-K-002",
+          "E2E-K-003",
+          "E2E-K-004",
+          "E2E-K-005"
+        ]
+      }
+    ],
+    "reviewer": {
+      "sessionId": "reviewer-regression-boundary",
+      "attestedAt": "2026-11-30T07:11:16.202737+00:00"
+    },
+    "execution": {
+      "runId": "162c168d7f5b28e16774e83ad67c9fa7",
+      "startedAt": "2026-11-30T07:11:15.624053+00:00"
+    }
+  },
+  "index": {
+    "schemaVersion": 1,
+    "candidateCommit": "1818d0bb57bfc9153b9e6ab7c599d94e09a2125b",
+    "baselineCommit": "b061ac9128b41cad7ed2ef805c912e6aebcdc9f2",
+    "evidenceRoots": [
+      "<ROUND_02_SCRATCH>\\regression-trace-boundary\\true-state"
+    ],
+    "evidence": [
+      {
+        "id": "E2E-K-001",
+        "kind": "COMMAND_METADATA",
+        "path": "<ROUND_02_SCRATCH>\\regression-trace-boundary\\true-state\\stage6-regression-proof\\capture.json",
+        "sha256": "b3b54f8c6a2716cef4c81a9601a668ca74194ea0a049868245acf67deef073dc",
+        "sourceCommits": [
+          "1818d0bb57bfc9153b9e6ab7c599d94e09a2125b"
+        ],
+        "candidateCommit": "1818d0bb57bfc9153b9e6ab7c599d94e09a2125b",
+        "checkIds": [
+          "E2E-K"
+        ]
+      },
+      {
+        "id": "E2E-K-002",
+        "kind": "ASSERTIONS",
+        "path": "<ROUND_02_SCRATCH>\\regression-trace-boundary\\true-state\\stage6-regression-proof\\assertions.json",
+        "sha256": "2ea7680eb51e71cfc3f5dbf3c0b921db6c5a55d60883314e82922da5f011619f",
+        "sourceCommits": [
+          "1818d0bb57bfc9153b9e6ab7c599d94e09a2125b"
+        ],
+        "candidateCommit": "1818d0bb57bfc9153b9e6ab7c599d94e09a2125b",
+        "checkIds": [
+          "E2E-K"
+        ]
+      },
+      {
+        "id": "E2E-K-003",
+        "kind": "STATE_TRACE",
+        "path": "<ROUND_02_SCRATCH>\\regression-trace-boundary\\true-state\\stage6-regression-proof\\state.json",
+        "sha256": "c4f7a5e971db1beb5c901be9057579cf7eaada9fe8f481c7745082afb74fe690",
+        "sourceCommits": [
+          "1818d0bb57bfc9153b9e6ab7c599d94e09a2125b"
+        ],
+        "candidateCommit": "1818d0bb57bfc9153b9e6ab7c599d94e09a2125b",
+        "checkIds": [
+          "E2E-K"
+        ]
+      },
+      {
+        "id": "E2E-K-004",
+        "kind": "TEST_REPORT",
+        "path": "<ROUND_02_SCRATCH>\\regression-trace-boundary\\true-state\\stage6-regression-proof\\junit.xml",
+        "sha256": "ff251702060402ab25767d5ef617a188d1b740769b3a90075d56ae0545be01a1",
+        "sourceCommits": [
+          "1818d0bb57bfc9153b9e6ab7c599d94e09a2125b"
+        ],
+        "candidateCommit": "1818d0bb57bfc9153b9e6ab7c599d94e09a2125b",
+        "checkIds": [
+          "E2E-K"
+        ]
+      },
+      {
+        "id": "E2E-K-005",
+        "kind": "COMMAND_LOG",
+        "path": "<ROUND_02_SCRATCH>\\regression-trace-boundary\\true-state\\stage6-regression-proof\\command.log",
+        "sha256": "6a21cc6ff668c9d8cf77dbfbc306e14cf21ec7da1e8cda8d7355b2010d0359db",
+        "sourceCommits": [
+          "1818d0bb57bfc9153b9e6ab7c599d94e09a2125b"
+        ],
+        "candidateCommit": "1818d0bb57bfc9153b9e6ab7c599d94e09a2125b",
+        "checkIds": [
+          "E2E-K"
+        ]
+      }
+    ]
+  }
+}
