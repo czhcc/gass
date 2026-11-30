@@ -1,0 +1,1400 @@
+{
+  "schemaVersion": 1,
+  "scope": "STAGE6_GATE_INFRASTRUCTURE_CLOSEOUT",
+  "passedCandidateCommit": "46b1164adda4b4a7b81ee2bb966fd212e13ab9bc",
+  "previousReviewCommit": "7e886460b95563bab8a82645657339c8d80b12b8",
+  "previousReviewParent": "e76a4f2a25e6d256308fbdaecd0162fe75872fd9",
+  "previousReviewOriginRef": "refs/heads/review/stage-06-gate",
+  "retrievedReviewCommitFromGitHub": true,
+  "evidenceContractVersion": 2,
+  "nextStageAllowedForInfrastructureFixture": false,
+  "originalEvidenceVerifiedByRound": {
+    "1": 274,
+    "2": 499,
+    "3": 789
+  },
+  "trustedFilesSha256": {
+    "scripts/acceptance/stage_gate.py": "08c878ee60efb1f92fc53b797885194f476d4494cb1169c06c2324147ab8385b",
+    "scripts/acceptance/stage6_gate.py": "ed6953d7af02bb09a5bd4708dcbaddfd61ab8bef48438e597d35e80f95bf1ea0",
+    "scripts/acceptance/capture_stage6.py": "914a1136ba2b4d4e4148c17abc03512ec7fe944f996e78c56f82103dda5cd2c5",
+    "scripts/acceptance/stage6_verifications.json": "db79f57bc9f9ffa2ec5a27ac467cce389df131125b0b035368dcf52606eda974",
+    "scripts/acceptance/test_stage_gate.py": "4c38a5e061d8758f9f1e3154c4a080149d4cbc521c50c4a5f99259918e1a2905",
+    "scripts/acceptance/test_stage6_gate.py": "e024ffdd4e0e2259c0aaad799c8ff84116f22e0d828e3911ecf12c8b324df321",
+    "scripts/acceptance/test_stage6_capture.py": "aa1a29353bc496300c02e76eaef6cb0f7845a204fe6fceee204e1ac002663db6",
+    "scripts/acceptance/stage6_infra_smoke.py": "abd2f789d50ecfce9b9a7fffdb072e76914ec809f26c71296f406cb10e8f07b1",
+    "scripts/acceptance/stage6_evidence.py": "595f07405905e813831c60794eb64608eee27819c7547122b3de253428c8d782",
+    "scripts/acceptance/stage6_observe.py": "5a3d7d0a4072f04b49ff903af2ae5020b5cee0b6c88521b1e0bd96aa39b9effa",
+    "scripts/acceptance/stage6_browser_observe.mjs": "e0e95b2735ee54bfb031870ffbe3ab2c8c15a554c0a9c5aeac67f9b99e2b0381",
+    "scripts/acceptance/test_stage6_evidence.py": "49d1604fed58b56f1a2c7aab564ac37baf07066d042e4a4d760dc44314449eb4",
+    "scripts/acceptance/test_stage6_redesign.py": "7c832d760fa7db6cf06cd80e178bf18bbe82df4264522946494a1a421a54b604"
+  },
+  "reviewAndRepairRecords": [
+    {
+      "path": "docs/development/acceptance/stage-06/gate-adaptation-verification.md",
+      "sha256": "000f78b22ddfa90bd1d731dcd1aea37b77ef2a6d5ef96cfc9017fe9584139cda"
+    },
+    {
+      "path": "docs/development/acceptance/stage-06/gate-adaptation-evidence-index.json",
+      "sha256": "2ee26e74197aa19eec8490915667b219ccaed8638a356b757aecedd0ddc2b598"
+    },
+    {
+      "path": "docs/development/acceptance/stage-06/gate-verification-02/review.md",
+      "sha256": "025db78e9c5117032a40517db0d1ebed39fca39ceeda4a01ea0ba61513a21777"
+    },
+    {
+      "path": "docs/development/acceptance/stage-06/gate-verification-02/evidence-index.json",
+      "sha256": "633d2479189ed0783ac34f1aeea95d9332e4b2eed2cb5d35d331377525afefc9"
+    },
+    {
+      "path": "docs/development/acceptance/stage-06/gate-verification-03/review.md",
+      "sha256": "1885242e1c4486cc3f56dd7b7127cd634f5b58cfffc76c1a1c092c03ec59469d"
+    },
+    {
+      "path": "docs/development/acceptance/stage-06/gate-verification-03/evidence-index.json",
+      "sha256": "0c1476e63c635c0e88bd65b35bb7a4d2153a9618ad5a9f7a41e85555714826cf"
+    },
+    {
+      "path": "docs/development/acceptance/stage-06/repair-01/report.md",
+      "sha256": "64578a02f2dee9ba91aa04a4a333c480de999ab34ef6d1b0ca3feea14458acac"
+    },
+    {
+      "path": "docs/development/acceptance/stage-06/repair-01/evidence-index.json",
+      "sha256": "583b0aecb6d43db6f2f976d66f379a7c84daa9555d51298f4eceedec6cf022dd"
+    },
+    {
+      "path": "docs/development/acceptance/stage-06/repair-02/report.md",
+      "sha256": "61c5f4f1ebe63a18f5912742ddb59b07a761fbeba58eefccd6813c109a2646bb"
+    },
+    {
+      "path": "docs/development/acceptance/stage-06/repair-02/evidence-index.json",
+      "sha256": "a973c4b2845a3316cf5f1177a8a9977d8c349868b1ba02916e9b3af8b935a376"
+    }
+  ],
+  "previousArchiveIndex": {
+    "path": "docs/development/review/stage-06-gate/archive-index.json",
+    "sha256": "3e7e7d93f7581262ec02534af00b6a6bc8bb33f4a50ad88aee19cecce6a1b2f2"
+  },
+  "artifacts": [
+    {
+      "round": "round-01",
+      "id": "IV-024",
+      "source": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/conditional-mock-results.json",
+      "sourceSha256": "a6fb49a9d6f0fc7a72634c6e4469fe8bec4c6218ea72cbe193ffd684a10e6d15",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-01/review/conditional-mock-results.json",
+      "archiveSha256": "a6fb49a9d6f0fc7a72634c6e4469fe8bec4c6218ea72cbe193ffd684a10e6d15",
+      "changes": []
+    },
+    {
+      "round": "round-01",
+      "id": "IV-025",
+      "source": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/conditional_mock_controls.py",
+      "sourceSha256": "4c4d49a7d6481632ffc5fd392051da1ebadaa640fc13fc0284c915bdb988374b",
+      "archive": "docs/development/review/stage-06-gate/fixtures/round-01/conditional_mock_controls.py",
+      "archiveSha256": "848190495dd586e5f000e19066dc9cf2b8edbb21a6104a8452666f61f86bc511",
+      "changes": [
+        "Replaced hardcoded Chrome and/or SQLite JDBC paths with environment values."
+      ]
+    },
+    {
+      "round": "round-01",
+      "id": "IV-026",
+      "source": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/evidence-control-results.json",
+      "sourceSha256": "60704b6d470bd314cb27c9f822cb289e40c0adcc1f1a5c3fc0f2ef8f55433d6d",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-01/review/evidence-control-results.json",
+      "archiveSha256": "60704b6d470bd314cb27c9f822cb289e40c0adcc1f1a5c3fc0f2ef8f55433d6d",
+      "changes": []
+    },
+    {
+      "round": "round-01",
+      "id": "IV-029",
+      "source": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/evidence_negatives.py",
+      "sourceSha256": "dc6ac95aa5f6fa09d57dc60cfec883f9b48aa12838decf92c9574d1463e09edd",
+      "archive": "docs/development/review/stage-06-gate/fixtures/round-01/evidence_negatives.py",
+      "archiveSha256": "dc6ac95aa5f6fa09d57dc60cfec883f9b48aa12838decf92c9574d1463e09edd",
+      "changes": []
+    },
+    {
+      "round": "round-01",
+      "id": "IV-078",
+      "source": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/independent-runtime-meta.json",
+      "sourceSha256": "df26dfc3c569d693a36e146a7758dbb76fe7e7381176334aba451b1d1abc3a5f",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-01/review/independent-runtime-meta.json",
+      "archiveSha256": "2fceb5fc59ee6ecc94e3879c88a6fd7e4c9786ecad85a567e42f17b668468797",
+      "changes": [
+        "Replaced absolute scratch and executable paths with portable markers."
+      ]
+    },
+    {
+      "round": "round-01",
+      "id": "IV-080",
+      "source": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/independent_runtime.py",
+      "sourceSha256": "f1acd7398f5913bc2414a8a996a4e259c7458c986c8b6524956020bc01e78c89",
+      "archive": "docs/development/review/stage-06-gate/fixtures/round-01/independent_runtime.py",
+      "archiveSha256": "62c47acc74f92e0a813f7feda4faaacc4e3bde114eab47848dbf6f6ef30aa6e6",
+      "changes": [
+        "Replaced hardcoded Chrome and/or SQLite JDBC paths with environment values."
+      ]
+    },
+    {
+      "round": "round-01",
+      "id": "IV-216",
+      "source": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/conditional-local-controls/stage6-live-llm/cycle-1/protocol.json",
+      "sourceSha256": "d0e2e974a61656e5f9bf9e6ecf82d060402214d57377a1d1167eb1673f7d581b",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-01/conditional-local-controls/stage6-live-llm/cycle-1/protocol.json",
+      "archiveSha256": "d0e2e974a61656e5f9bf9e6ecf82d060402214d57377a1d1167eb1673f7d581b",
+      "changes": []
+    },
+    {
+      "round": "round-01",
+      "id": "IV-222",
+      "source": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/conditional-local-controls/stage6-live-mcp/cycle-1/protocol.json",
+      "sourceSha256": "45597d24c69c3c73c467dd7d9434bb27481254810cb65210fbfd19baed5b1a68",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-01/conditional-local-controls/stage6-live-mcp/cycle-1/protocol.json",
+      "archiveSha256": "45597d24c69c3c73c467dd7d9434bb27481254810cb65210fbfd19baed5b1a68",
+      "changes": []
+    },
+    {
+      "round": "round-01",
+      "id": "IV-272",
+      "source": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/controlled-cases/http_sse_trace-1-original.json",
+      "sourceSha256": "43d027e8c616701a37162d8dd01d0c771dc657f7ab3920c988269810756cf1b6",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-01/controlled-cases/http_sse_trace-1-original.json",
+      "archiveSha256": "43d027e8c616701a37162d8dd01d0c771dc657f7ab3920c988269810756cf1b6",
+      "changes": []
+    },
+    {
+      "round": "round-01",
+      "id": "IV-274",
+      "source": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/controlled-cases/state_trace-1-original.json",
+      "sourceSha256": "03afa6719f8aa67fb4f8a80699d104a35e6d5f668d75d33e3dd676f9f511ad33",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-01/controlled-cases/state_trace-1-original.json",
+      "archiveSha256": "74e682e503473e02c994f3e0dbcab0cb0393c7cba778d2b3eeccf93bc22dffb4",
+      "changes": [
+        "Replaced absolute scratch and executable paths with portable markers."
+      ]
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-004",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/review/boundary-cli-meta.json",
+      "sourceSha256": "089f710ca4ea83a231a0faef3673352759093981c1166dc1f1417d3184d4628d",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-02/review/boundary-cli-meta.json",
+      "archiveSha256": "a023b2db769d7b9c4dfa2d5a6a796e9e5c2689ce31bfa5ecc3a398451921554c",
+      "changes": [
+        "Replaced absolute scratch and executable paths with portable markers."
+      ]
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-006",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/review/boundary-two-cases.json",
+      "sourceSha256": "95585879b8a3a2e7fa5ffb7be345ff3755f35e86351c3b75982367e82c7e9198",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-02/review/boundary-two-cases.json",
+      "archiveSha256": "95585879b8a3a2e7fa5ffb7be345ff3755f35e86351c3b75982367e82c7e9198",
+      "changes": []
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-007",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/review/boundary_cli.py",
+      "sourceSha256": "cd7d5e69a0f36392a31a23470a3c12551d0a438db4be8da78b822d0f07715922",
+      "archive": "docs/development/review/stage-06-gate/fixtures/round-02/boundary_cli.py",
+      "archiveSha256": "9989c915e656ee82aecc875c3b52a6de3f1f22c61962c06c0d7431f44393f782",
+      "changes": [
+        "Replaced hardcoded Chrome and/or SQLite JDBC paths with environment values."
+      ]
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-017",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/review/cli-verified-meta.json",
+      "sourceSha256": "6ae1add0eeb4fabb5575d974cc1daedbd6293a618e3836b36abf0343c0cdf94e",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-02/review/cli-verified-meta.json",
+      "archiveSha256": "11ddebc315a5b7f519beda528b19891d2deb0d872399a9c22b9df60480060ad4",
+      "changes": [
+        "Replaced absolute scratch and executable paths with portable markers."
+      ]
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-021",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/review/cli_new_sample.py",
+      "sourceSha256": "e94af1333b6ab116b2189b720418e782b8719475a5584ddaa77658fb647d321b",
+      "archive": "docs/development/review/stage-06-gate/fixtures/round-02/cli_new_sample.py",
+      "archiveSha256": "97dbc78f382d0a39b5d7693b4cf39424ca601893938120d6ed910ae56f19b44c",
+      "changes": [
+        "Replaced hardcoded Chrome and/or SQLite JDBC paths with environment values."
+      ]
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-094",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/review/regression-trace-boundary-meta.json",
+      "sourceSha256": "abff80993bf7482f5970cb3d4fdeba42976267f7bd801a04c4b1352df1203249",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-02/review/regression-trace-boundary-meta.json",
+      "archiveSha256": "6ca6428ce594b67fcef8fdd88e53e3e54ff38a74f109d42ef6c1db8c24d44cf4",
+      "changes": [
+        "Replaced absolute scratch and executable paths with portable markers."
+      ]
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-095",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/review/regression-trace-boundary.json",
+      "sourceSha256": "48f99fef28a24fcce1a65aa241c931764ee3ef08c3027f893c6c0ed9931d4e25",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-02/review/regression-trace-boundary.json",
+      "archiveSha256": "48f99fef28a24fcce1a65aa241c931764ee3ef08c3027f893c6c0ed9931d4e25",
+      "changes": []
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-097",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/review/regression_trace_boundary.py",
+      "sourceSha256": "7fdcb91f3b27a7fc02c2885327f79a5cb3287b17f6fa56544f0f0b16a41d2ffe",
+      "archive": "docs/development/review/stage-06-gate/fixtures/round-02/regression_trace_boundary.py",
+      "archiveSha256": "7fdcb91f3b27a7fc02c2885327f79a5cb3287b17f6fa56544f0f0b16a41d2ffe",
+      "changes": []
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-100",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/review/repaired-original-controls.json",
+      "sourceSha256": "53b1ae61c841e0b027cacbac2a01fd836c97809d8d195261329de753365151f3",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-02/review/repaired-original-controls.json",
+      "archiveSha256": "53b1ae61c841e0b027cacbac2a01fd836c97809d8d195261329de753365151f3",
+      "changes": []
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-101",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/review/repaired_controls.py",
+      "sourceSha256": "92c00da5ada366f6058ceb167e38a044b3acae21f6712721b417f66d9bf6e6e7",
+      "archive": "docs/development/review/stage-06-gate/fixtures/round-02/repaired_controls.py",
+      "archiveSha256": "92c00da5ada366f6058ceb167e38a044b3acae21f6712721b417f66d9bf6e6e7",
+      "changes": []
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-161",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/cli-positive.json",
+      "sourceSha256": "229e36173891f8e23249448b28559ad3b175e86cafa5a21cf719e2a17775faa2",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-02/cli-verified/cli-positive.json",
+      "archiveSha256": "229e36173891f8e23249448b28559ad3b175e86cafa5a21cf719e2a17775faa2",
+      "changes": []
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-177",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/infrastructure-sample-report.json",
+      "sourceSha256": "45c5b99d8e13fc5df6e4ec9c5f0f6908ab9a500d10219228e3e5609e2477d523",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-02/cli-verified/infrastructure-sample-report.json",
+      "archiveSha256": "45c5b99d8e13fc5df6e4ec9c5f0f6908ab9a500d10219228e3e5609e2477d523",
+      "changes": []
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-188",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/sample-source/docs/development/acceptance/stage-06/attempt-01/evidence-index.json",
+      "sourceSha256": "caead1946ad77e41ff4d9f6ecb9b6951af556350f36efffa17340dc11c9cf036",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-02/cli-verified/sample-source/docs/development/acceptance/stage-06/attempt-01/evidence-index.json",
+      "archiveSha256": "2b08ab09be1211ec92fa50340f1e286a099bc0ac3d7ad0735f25a12dccd939f3",
+      "changes": [
+        "Replaced absolute scratch and executable paths with portable markers."
+      ]
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-189",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/sample-source/docs/development/acceptance/stage-06/attempt-01/result.json",
+      "sourceSha256": "a5c010e0e6927162231bb4b1843cf31629da2c2fb0d4397f602baa1d9b71f054",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-02/cli-verified/sample-source/docs/development/acceptance/stage-06/attempt-01/result.json",
+      "archiveSha256": "a5c010e0e6927162231bb4b1843cf31629da2c2fb0d4397f602baa1d9b71f054",
+      "changes": []
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-190",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/sample-source/docs/development/acceptance/stage-06/attempt-01/review.md",
+      "sourceSha256": "5e1976d18ba4c196f6753c2a95f8f57907bb37395ffa6af9a5a34a99ad8b9256",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-02/cli-verified/sample-source/docs/development/acceptance/stage-06/attempt-01/review.md",
+      "archiveSha256": "5e1976d18ba4c196f6753c2a95f8f57907bb37395ffa6af9a5a34a99ad8b9256",
+      "changes": []
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-191",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/sample-source/docs/development/acceptance/stage-06/baseline.json",
+      "sourceSha256": "204ba25c42b8bfe5d10562e5334f247a7d5b7b536c0a9dfad5de9fc0ac76cd85",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-02/cli-verified/sample-source/docs/development/acceptance/stage-06/baseline.json",
+      "archiveSha256": "204ba25c42b8bfe5d10562e5334f247a7d5b7b536c0a9dfad5de9fc0ac76cd85",
+      "changes": []
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-192",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/sample-source/docs/development/acceptance/stage-06/candidate.json",
+      "sourceSha256": "cf3cd57817ca9a90d490d73e31bbc6d5073b29e21a41369d78b574fdc9c55d74",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-02/cli-verified/sample-source/docs/development/acceptance/stage-06/candidate.json",
+      "archiveSha256": "cf3cd57817ca9a90d490d73e31bbc6d5073b29e21a41369d78b574fdc9c55d74",
+      "changes": []
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-193",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/sample-source/docs/development/acceptance/stage-06/check-manifest.draft.json",
+      "sourceSha256": "00b7675481ea6b38faf12c2e895b71b2b46360812582a3107482645232b2ee16",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-02/cli-verified/sample-source/docs/development/acceptance/stage-06/check-manifest.draft.json",
+      "archiveSha256": "00b7675481ea6b38faf12c2e895b71b2b46360812582a3107482645232b2ee16",
+      "changes": []
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-194",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/sample-source/docs/development/acceptance/stage-06/check-manifest.json",
+      "sourceSha256": "6b311b4b55afe37e6531157fa512062cefd35fc4144937c46794600ed35da515",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-02/cli-verified/sample-source/docs/development/acceptance/stage-06/check-manifest.json",
+      "archiveSha256": "6b311b4b55afe37e6531157fa512062cefd35fc4144937c46794600ed35da515",
+      "changes": []
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-195",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/sample-source/docs/development/acceptance/stage-06/check-manifest.sha256",
+      "sourceSha256": "e3160c050e3bdb4db0cad6054f70342f75c5cd2487d7b9ff3610a9455cb50174",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-02/cli-verified/sample-source/docs/development/acceptance/stage-06/check-manifest.sha256",
+      "archiveSha256": "e3160c050e3bdb4db0cad6054f70342f75c5cd2487d7b9ff3610a9455cb50174",
+      "changes": []
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-204",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/stage6-browser/capture.json",
+      "sourceSha256": "98101f2e1918ddf78cbb74bbb45ead4bf3484421eb4c270ab13b2ba8654af8f1",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-02/cli-verified/stage6-browser/capture.json",
+      "archiveSha256": "226166b79633232577f1446229459be02647297825e3f8508c6f0beb96f7e001",
+      "changes": [
+        "Replaced absolute scratch and executable paths with portable markers."
+      ]
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-206",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/stage6-browser/cycle-1/assertions.json",
+      "sourceSha256": "c1ece9501a6aaa3ffa5b0ae1ded72c6b95ec8e23f992c725e531a074de8c606a",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-02/cli-verified/stage6-browser/cycle-1/assertions.json",
+      "archiveSha256": "c1ece9501a6aaa3ffa5b0ae1ded72c6b95ec8e23f992c725e531a074de8c606a",
+      "changes": []
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-207",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/stage6-browser/cycle-1/browser.json",
+      "sourceSha256": "95e31d686a206a3169671cae1b0ec1a13d6f530cbac37752ac1739397ae3ec78",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-02/cli-verified/stage6-browser/cycle-1/browser.json",
+      "archiveSha256": "95e31d686a206a3169671cae1b0ec1a13d6f530cbac37752ac1739397ae3ec78",
+      "changes": []
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-208",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/stage6-browser/cycle-1/devtools/dom-contract.json",
+      "sourceSha256": "17e6971ca365a5237b76db0f400811eb9fd0d36f09e31fde5319c349a1e2ab29",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-02/cli-verified/stage6-browser/cycle-1/devtools/dom-contract.json",
+      "archiveSha256": "17e6971ca365a5237b76db0f400811eb9fd0d36f09e31fde5319c349a1e2ab29",
+      "changes": []
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-209",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/stage6-browser/cycle-1/devtools/network.json",
+      "sourceSha256": "0e4772a605e780eb90ce34f0918f67069d00fa795bc2b7738c5d757a384cc9f9",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-02/cli-verified/stage6-browser/cycle-1/devtools/network.json",
+      "archiveSha256": "0e4772a605e780eb90ce34f0918f67069d00fa795bc2b7738c5d757a384cc9f9",
+      "changes": []
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-211",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/stage6-browser/cycle-1/devtools/rendered.json",
+      "sourceSha256": "8f05e70427d5c8f194fb3d41264c722587f851e2bbc2ca70f010624a53681343",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-02/cli-verified/stage6-browser/cycle-1/devtools/rendered.json",
+      "archiveSha256": "8f05e70427d5c8f194fb3d41264c722587f851e2bbc2ca70f010624a53681343",
+      "changes": []
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-213",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/stage6-browser/cycle-1/http.json",
+      "sourceSha256": "cf2d6d9afbb24c22c7857650f821ba9651f623672fd2fac34e24d76d91817df7",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-02/cli-verified/stage6-browser/cycle-1/http.json",
+      "archiveSha256": "cf2d6d9afbb24c22c7857650f821ba9651f623672fd2fac34e24d76d91817df7",
+      "changes": []
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-219",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/stage6-jvm-recovery/capture.json",
+      "sourceSha256": "92d65dd3fd097dc53868286b933df42468845ac7ac467581e7b94bcccbb2656a",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-02/cli-verified/stage6-jvm-recovery/capture.json",
+      "archiveSha256": "1e90af4ef5f03ab26cd448cf0d6bebcee5b0adf063194ec94d310ce46197a96b",
+      "changes": [
+        "Replaced absolute scratch and executable paths with portable markers."
+      ]
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-222",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/stage6-jvm-recovery/cycle-1/assertions.json",
+      "sourceSha256": "47680300e91954e7f679733bfc76dc4982712439b601ee51124735b734e7d9b2",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-02/cli-verified/stage6-jvm-recovery/cycle-1/assertions.json",
+      "archiveSha256": "abc08d22f2421818354a31e8e3520191ff2882cc3c78d8324b73dbf0c5d4c019",
+      "changes": [
+        "Replaced absolute scratch and executable paths with portable markers."
+      ]
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-223",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/stage6-jvm-recovery/cycle-1/state.json",
+      "sourceSha256": "df6b194e23bfa3efd3cf5a6a9c5ee21307a6aaebdd7d54352b6f21e9388c8f7d",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-02/cli-verified/stage6-jvm-recovery/cycle-1/state.json",
+      "archiveSha256": "29f6436922c8dec5024ce7d3cb761cb53c9cbee53a7a94364b364e85b0f17bc7",
+      "changes": [
+        "Replaced absolute scratch and executable paths with portable markers."
+      ]
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-224",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/stage6-jvm-recovery/cycle-2/assertions.json",
+      "sourceSha256": "e8edbbf3fc709212b99f579071f660fd19bc201a906c0e4ad1b037403abc8249",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-02/cli-verified/stage6-jvm-recovery/cycle-2/assertions.json",
+      "archiveSha256": "5e4f2126eb77815f01f68222ad758f16e4b8e5f0ffec48b23f48d85201307c89",
+      "changes": [
+        "Replaced absolute scratch and executable paths with portable markers."
+      ]
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-225",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/stage6-jvm-recovery/cycle-2/state.json",
+      "sourceSha256": "840f466331cbbb38aa3669fab90d9ed413c33ffbd6018bea0d25718fc44c1268",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-02/cli-verified/stage6-jvm-recovery/cycle-2/state.json",
+      "archiveSha256": "58d34d1cb94ab80ddac9ae8aa876933c4937678909fa00885cf272f42adbc275",
+      "changes": [
+        "Replaced absolute scratch and executable paths with portable markers."
+      ]
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-268",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/cli-positive.json",
+      "sourceSha256": "3d5f637ce29fb7e2ec991eea43dc7ee7166d547905b0c863ecb9235a43dcff09",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-02/boundary-cli/cli-positive.json",
+      "archiveSha256": "3d5f637ce29fb7e2ec991eea43dc7ee7166d547905b0c863ecb9235a43dcff09",
+      "changes": []
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-281",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/sample-source/docs/development/acceptance/stage-06/attempt-01/evidence-index.json",
+      "sourceSha256": "6f59ef4b57d16905ec6f8bfee6797b4b0f8b52e96014c8af8e60be89f9537778",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-02/boundary-cli/sample-source/docs/development/acceptance/stage-06/attempt-01/evidence-index.json",
+      "archiveSha256": "a169f6487bd33cad891509dd06a56893add41a1d4f9e580f0bed34da069cf1c2",
+      "changes": [
+        "Replaced absolute scratch and executable paths with portable markers."
+      ]
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-285",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/sample-source/docs/development/acceptance/stage-06/candidate.json",
+      "sourceSha256": "65827943079c0c969e828bd79fbce73aba358240c554adf39e3781c6435d0e12",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-02/boundary-cli/sample-source/docs/development/acceptance/stage-06/candidate.json",
+      "archiveSha256": "65827943079c0c969e828bd79fbce73aba358240c554adf39e3781c6435d0e12",
+      "changes": []
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-287",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/sample-source/docs/development/acceptance/stage-06/check-manifest.json",
+      "sourceSha256": "171f6cd7df08752b824bc3a3b5c9937171dde1e52614d5c6b24f972bc7aa7841",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-02/boundary-cli/sample-source/docs/development/acceptance/stage-06/check-manifest.json",
+      "archiveSha256": "171f6cd7df08752b824bc3a3b5c9937171dde1e52614d5c6b24f972bc7aa7841",
+      "changes": []
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-297",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/stage6-browser/capture.json",
+      "sourceSha256": "41b5d6b73d239c65b551ccd32d016ff6e0346d59e639a9de05effcbdc06575fd",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-02/boundary-cli/stage6-browser/capture.json",
+      "archiveSha256": "c30474e8ff8917beb7527ab7cd08665785bea1090c02975443e28d8e8971cff6",
+      "changes": [
+        "Replaced absolute scratch and executable paths with portable markers."
+      ]
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-299",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/stage6-browser/cycle-1/assertions.json",
+      "sourceSha256": "8c1bc916d13ebba934e59624226772606973c754c5dd15c6ef2058dd948b634e",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-02/boundary-cli/stage6-browser/cycle-1/assertions.json",
+      "archiveSha256": "8c1bc916d13ebba934e59624226772606973c754c5dd15c6ef2058dd948b634e",
+      "changes": []
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-300",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/stage6-browser/cycle-1/browser.json",
+      "sourceSha256": "0a63c70bc09d17de5ccf66d182995ca214c92735379a5eb85e28d3c134fcf76a",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-02/boundary-cli/stage6-browser/cycle-1/browser.json",
+      "archiveSha256": "0a63c70bc09d17de5ccf66d182995ca214c92735379a5eb85e28d3c134fcf76a",
+      "changes": []
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-302",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/stage6-browser/cycle-1/devtools/network.json",
+      "sourceSha256": "7845b6892b3c73e87fe20b24d4864827edaad25df272779368fc3ef2fa0508b5",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-02/boundary-cli/stage6-browser/cycle-1/devtools/network.json",
+      "archiveSha256": "7845b6892b3c73e87fe20b24d4864827edaad25df272779368fc3ef2fa0508b5",
+      "changes": []
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-304",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/stage6-browser/cycle-1/devtools/rendered.json",
+      "sourceSha256": "90a4ef8417897a491e23e6e723264f9f9d2d2cb60437d3cc342e243502206e63",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-02/boundary-cli/stage6-browser/cycle-1/devtools/rendered.json",
+      "archiveSha256": "90a4ef8417897a491e23e6e723264f9f9d2d2cb60437d3cc342e243502206e63",
+      "changes": []
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-306",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/stage6-browser/cycle-1/http.json",
+      "sourceSha256": "b524971047ab95fad3dc9595d0e107e4642e98262e6b0b9a0e703eb5e05c6279",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-02/boundary-cli/stage6-browser/cycle-1/http.json",
+      "archiveSha256": "b524971047ab95fad3dc9595d0e107e4642e98262e6b0b9a0e703eb5e05c6279",
+      "changes": []
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-319",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/regression-trace-boundary/placeholder/fixture-review-bundle.json",
+      "sourceSha256": "b8f0a95701a9d3c3bf58847764c4f22f31695ae9ae99ce7ea0cd2694cfb10b06",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-02/regression-trace-boundary/placeholder/fixture-review-bundle.json",
+      "archiveSha256": "a598058c454bbe67bbbdfb77bc253cfd4e47c50c10e45dc4a9026c4fd1dccd8e",
+      "changes": [
+        "Replaced absolute scratch and executable paths with portable markers."
+      ]
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-320",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/regression-trace-boundary/placeholder/stage6-regression-proof/assertions.json",
+      "sourceSha256": "7f3eaf3b46508948535ee85900988c00b622ec9b4cfebd7047ba526cfe099416",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-02/regression-trace-boundary/placeholder/stage6-regression-proof/assertions.json",
+      "archiveSha256": "7f3eaf3b46508948535ee85900988c00b622ec9b4cfebd7047ba526cfe099416",
+      "changes": []
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-321",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/regression-trace-boundary/placeholder/stage6-regression-proof/capture.json",
+      "sourceSha256": "fdf6d5a9161e8dca16d5308a8e61b49acb075dc54e00589457f0ddfce8bf083d",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-02/regression-trace-boundary/placeholder/stage6-regression-proof/capture.json",
+      "archiveSha256": "f48ce9fcc51ac08acab91c25cff6e0d788a96f57a89253ffe67f5eebd0bc6a73",
+      "changes": [
+        "Replaced absolute scratch and executable paths with portable markers."
+      ]
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-323",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/regression-trace-boundary/placeholder/stage6-regression-proof/junit.xml",
+      "sourceSha256": "ff251702060402ab25767d5ef617a188d1b740769b3a90075d56ae0545be01a1",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-02/regression-trace-boundary/placeholder/stage6-regression-proof/junit.xml",
+      "archiveSha256": "ff251702060402ab25767d5ef617a188d1b740769b3a90075d56ae0545be01a1",
+      "changes": []
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-324",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/regression-trace-boundary/placeholder/stage6-regression-proof/state.json",
+      "sourceSha256": "757ca309d0be12b9eb5216325c457b6088eb8849d9c92a550ab7bbf0dc530e47",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-02/regression-trace-boundary/placeholder/stage6-regression-proof/state.json",
+      "archiveSha256": "757ca309d0be12b9eb5216325c457b6088eb8849d9c92a550ab7bbf0dc530e47",
+      "changes": []
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-325",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/regression-trace-boundary/sample/regression_fixture.py",
+      "sourceSha256": "7b8eb585bd333b7911cd8cbc55aabb198aa3b81a2e9eb1ce854ade2492631928",
+      "archive": "docs/development/review/stage-06-gate/fixtures/round-02/regression_fixture.py",
+      "archiveSha256": "7b8eb585bd333b7911cd8cbc55aabb198aa3b81a2e9eb1ce854ade2492631928",
+      "changes": []
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-326",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/regression-trace-boundary/true-state/fixture-review-bundle.json",
+      "sourceSha256": "41d9d8938d49542398ad52ea3c8e5fd55bc265c89784349a93d25f5425248425",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-02/regression-trace-boundary/true-state/fixture-review-bundle.json",
+      "archiveSha256": "bd44a6c30ea1ffa0fc34de1da041621ea3d791c4304f0b7c284110d6d44e0df3",
+      "changes": [
+        "Replaced absolute scratch and executable paths with portable markers."
+      ]
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-327",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/regression-trace-boundary/true-state/stage6-regression-proof/assertions.json",
+      "sourceSha256": "2ea7680eb51e71cfc3f5dbf3c0b921db6c5a55d60883314e82922da5f011619f",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-02/regression-trace-boundary/true-state/stage6-regression-proof/assertions.json",
+      "archiveSha256": "2ea7680eb51e71cfc3f5dbf3c0b921db6c5a55d60883314e82922da5f011619f",
+      "changes": []
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-328",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/regression-trace-boundary/true-state/stage6-regression-proof/capture.json",
+      "sourceSha256": "b3b54f8c6a2716cef4c81a9601a668ca74194ea0a049868245acf67deef073dc",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-02/regression-trace-boundary/true-state/stage6-regression-proof/capture.json",
+      "archiveSha256": "63dd18cbe4598470c4ffd8e7530fdf567f9893c96950eb99132095f2a4118759",
+      "changes": [
+        "Replaced absolute scratch and executable paths with portable markers."
+      ]
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-330",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/regression-trace-boundary/true-state/stage6-regression-proof/junit.xml",
+      "sourceSha256": "ff251702060402ab25767d5ef617a188d1b740769b3a90075d56ae0545be01a1",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-02/regression-trace-boundary/true-state/stage6-regression-proof/junit.xml",
+      "archiveSha256": "ff251702060402ab25767d5ef617a188d1b740769b3a90075d56ae0545be01a1",
+      "changes": []
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-331",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/regression-trace-boundary/true-state/stage6-regression-proof/state.json",
+      "sourceSha256": "c4f7a5e971db1beb5c901be9057579cf7eaada9fe8f481c7745082afb74fe690",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-02/regression-trace-boundary/true-state/stage6-regression-proof/state.json",
+      "archiveSha256": "c4f7a5e971db1beb5c901be9057579cf7eaada9fe8f481c7745082afb74fe690",
+      "changes": []
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-412",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/old-protocol-controls/stage6-live-llm/cycle-1/protocol.json",
+      "sourceSha256": "b04b244950b60b7113071d4e88b8b5fe289e8830bfadaaae417ed264b35bdba3",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-02/old-protocol-controls/stage6-live-llm/cycle-1/protocol.json",
+      "archiveSha256": "b04b244950b60b7113071d4e88b8b5fe289e8830bfadaaae417ed264b35bdba3",
+      "changes": []
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-418",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/old-protocol-controls/stage6-live-mcp/cycle-1/protocol.json",
+      "sourceSha256": "2e968d2ba6c91355bd1409c214a38334e45ad80c26f825889926559c3bda7a32",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-02/old-protocol-controls/stage6-live-mcp/cycle-1/protocol.json",
+      "archiveSha256": "2e968d2ba6c91355bd1409c214a38334e45ad80c26f825889926559c3bda7a32",
+      "changes": []
+    },
+    {
+      "round": "round-02",
+      "id": "REPORT",
+      "source": "docs/development/acceptance/stage-06/gate-verification-02/review.md",
+      "sourceSha256": "025db78e9c5117032a40517db0d1ebed39fca39ceeda4a01ea0ba61513a21777",
+      "archive": "docs/development/acceptance/stage-06/gate-verification-02/review.md",
+      "archiveSha256": "025db78e9c5117032a40517db0d1ebed39fca39ceeda4a01ea0ba61513a21777",
+      "changes": []
+    },
+    {
+      "round": "round-02",
+      "id": "EVIDENCE_INDEX",
+      "source": "docs/development/acceptance/stage-06/gate-verification-02/evidence-index.json",
+      "sourceSha256": "633d2479189ed0783ac34f1aeea95d9332e4b2eed2cb5d35d331377525afefc9",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-02/published-evidence-index.json",
+      "archiveSha256": "b313879eebafa2fdd108df48b097100b62e64b735fb23ba796d4a25e0667c4dc",
+      "changes": [
+        "Replaced absolute scratch and executable paths with portable markers."
+      ]
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-180",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/runner/browser.mjs",
+      "sourceSha256": "600619ceb11e58816048be786ab814654dc8a4af464d07cc520741eb1c709e60",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-02/cli-verified/runner/browser.mjs",
+      "archiveSha256": "600619ceb11e58816048be786ab814654dc8a4af464d07cc520741eb1c709e60",
+      "changes": []
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-214",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/stage6-browser/cycle-1/screen.png",
+      "sourceSha256": "87ae6691b2896a98faba6cbb4479e6ef6cb3468e235fb877dbfd2cac98ff7eba",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-02/cli-verified/stage6-browser/cycle-1/screen.png",
+      "archiveSha256": "87ae6691b2896a98faba6cbb4479e6ef6cb3468e235fb877dbfd2cac98ff7eba",
+      "changes": []
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-273",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/runner/browser.mjs",
+      "sourceSha256": "a5560107f6316386e7b7e1c4e1fdc2f62ff96c8315790cbf0394f9a27fa4844e",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-02/boundary-cli/runner/browser.mjs",
+      "archiveSha256": "a5560107f6316386e7b7e1c4e1fdc2f62ff96c8315790cbf0394f9a27fa4844e",
+      "changes": []
+    },
+    {
+      "round": "round-02",
+      "id": "R2-IV-307",
+      "source": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/stage6-browser/cycle-1/screen.png",
+      "sourceSha256": "87ae6691b2896a98faba6cbb4479e6ef6cb3468e235fb877dbfd2cac98ff7eba",
+      "archive": "docs/development/review/stage-06-gate/evidence/round-02/boundary-cli/stage6-browser/cycle-1/screen.png",
+      "archiveSha256": "87ae6691b2896a98faba6cbb4479e6ef6cb3468e235fb877dbfd2cac98ff7eba",
+      "changes": []
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-001",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/all-stage-tests-meta.json",
+      "sourceSha256": "e209b4e09356e597db602e94d9a137d20f3559e2aeed91d4de9bedc2800f5869",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/all-stage-tests-meta.json",
+      "archiveSha256": "8cda46a43071c2e2fbc858b172e402073ff62112bc3ee747397d6da6a91492e4",
+      "changes": [
+        "machine-specific path abstraction"
+      ]
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-005",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/candidate-build-artifacts.json",
+      "sourceSha256": "327232cf92c3bfe6868dfc26dc8dfe47663a54fbc694a9953010910e15050591",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/candidate-build-artifacts.json",
+      "archiveSha256": "ea9a031564bcb9a9d2f710da331f325a4fbeb88db7df7b121b857250db36942c",
+      "changes": [
+        "machine-specific path abstraction"
+      ]
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-006",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/candidate-format-meta.json",
+      "sourceSha256": "f6bc7081007a07c61dd0a1d1c77c601404d021568cd78995017329b6ad64a2db",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/candidate-format-meta.json",
+      "archiveSha256": "5e25486478bba5d8d6382e0bb773a1f37c9d158ad9a854ca9219e53d9421e0fd",
+      "changes": [
+        "machine-specific path abstraction"
+      ]
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-008",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/candidate-maven-meta.json",
+      "sourceSha256": "c24569b9c94b8f1fad018b9b69b6e25e4f424505c40a9ca40919192de722f5c5",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/candidate-maven-meta.json",
+      "archiveSha256": "45fb92cac212be790b4cd80cb30644ea1f1cba38e4f4c26cc5f11bea009a3038",
+      "changes": [
+        "machine-specific path abstraction"
+      ]
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-040",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/cli-matrix-results.json",
+      "sourceSha256": "c4c8971363af241b90809efd84f58074da93d185995667d2b4053cdaebffc4ce",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/cli-matrix-results.json",
+      "archiveSha256": "542e84affd9c79a9c218e82f7f0f95cea2b4b00955c081c019a70965b8aeb356",
+      "changes": [
+        "machine-specific path abstraction"
+      ]
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-176",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/current_command_controls.py",
+      "sourceSha256": "80ac8a9d208fe751155fc1a0b0b950d72f3f30866c21d2406ff7024ee5d556ed",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/fixtures/current_command_controls.py",
+      "archiveSha256": "80ac8a9d208fe751155fc1a0b0b950d72f3f30866c21d2406ff7024ee5d556ed",
+      "changes": []
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-180",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/first-two-review-audit.json",
+      "sourceSha256": "59b75c081c6ab8daf484d18d6c6844bd61f3805ce29937283cd0a67cd23cc043",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/first-two-review-audit.json",
+      "archiveSha256": "59b75c081c6ab8daf484d18d6c6844bd61f3805ce29937283cd0a67cd23cc043",
+      "changes": []
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-187",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/formal-state-boundary/source/receipt_fixture.py",
+      "sourceSha256": "be662e89fc5c0f84b24867fd1a1a123f45d67e196a1542025a21650c79d3a749",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/formal-state-boundary/source/receipt_fixture.py",
+      "archiveSha256": "be662e89fc5c0f84b24867fd1a1a123f45d67e196a1542025a21650c79d3a749",
+      "changes": []
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-194",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/formal-state-controls.json",
+      "sourceSha256": "db8f4192e216c8a9a7b0a5fd788b69e74f96ac0df9032c9d59259b7ecaa27b62",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/formal-state-controls.json",
+      "archiveSha256": "db8f4192e216c8a9a7b0a5fd788b69e74f96ac0df9032c9d59259b7ecaa27b62",
+      "changes": []
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-196",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/formal_state_r3.py",
+      "sourceSha256": "d3f85f292c926f5bd8f75944292d0761892363b23e5aef71864cfce36b4f64c8",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/fixtures/formal_state_r3.py",
+      "archiveSha256": "d3f85f292c926f5bd8f75944292d0761892363b23e5aef71864cfce36b4f64c8",
+      "changes": []
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-197",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/front-build-meta.json",
+      "sourceSha256": "cacfc5dd87c5ca4817d9fd813fd7199359fd895c0ec0de8881dcec57b90d542c",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/front-build-meta.json",
+      "archiveSha256": "e40d44c0ced09490625d6ebdaec6e3c1864d1444ae8502cd682be9387e0360b0",
+      "changes": [
+        "machine-specific path abstraction"
+      ]
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-201",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/front-test-meta.json",
+      "sourceSha256": "306164d7391610273caa7c187d41033b4d032bcaef2951c8a9e5923c904f447c",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/front-test-meta.json",
+      "archiveSha256": "30c19f9be5b062327f6faea6bff27361fcea925f19c273f54ecceb6e6e49a08a",
+      "changes": [
+        "machine-specific path abstraction"
+      ]
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-204",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/full-cli-refusal-controls.json",
+      "sourceSha256": "6626eafed63ebc83bf157f711d560f2548ffe5721a26063a9eea233d0748cf68",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/full-cli-refusal-controls.json",
+      "archiveSha256": "6626eafed63ebc83bf157f711d560f2548ffe5721a26063a9eea233d0748cf68",
+      "changes": []
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-245",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/historical-evidence-recovery.json",
+      "sourceSha256": "50497b8f15b7f408c603efba48357ff8a01115d0a93c76a882271450e259f5f5",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/historical-evidence-recovery.json",
+      "archiveSha256": "96dd656cff2ef3e44326afeb1eb2decdae25a14392c3138141e4fd61c7289065",
+      "changes": [
+        "machine-specific path abstraction"
+      ]
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-247",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/historical-replays.json",
+      "sourceSha256": "4f23e15413f9792736b4831a5ffb99dfd32f2e5703161eb0302097ce2720556d",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/historical-replays.json",
+      "archiveSha256": "d904caeb3c809acc6b664b586147e3329cb07a2dd461226552b9acf9122466df",
+      "changes": [
+        "machine-specific path abstraction"
+      ]
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-254",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/independent-cli-navigation-diagnostic.json",
+      "sourceSha256": "39c64a625f154c538648166690f5a65d35ad75adf57f3ecaccdc75737ee96ddf",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/independent-cli-navigation-diagnostic.json",
+      "archiveSha256": "39c64a625f154c538648166690f5a65d35ad75adf57f3ecaccdc75737ee96ddf",
+      "changes": []
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-256",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/independent-cli-summary.json",
+      "sourceSha256": "c0bc56b83b66179b8fbbde433680bf1deb535276935aa648aafd1084b9a5de6c",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/independent-cli-summary.json",
+      "archiveSha256": "c0bc56b83b66179b8fbbde433680bf1deb535276935aa648aafd1084b9a5de6c",
+      "changes": []
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-258",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/independent_cli_navigation_diagnostic.py",
+      "sourceSha256": "1bbedecfe286d2fd4b2e530c9b60461bac5cc31f12345982f8ad353cf9e8af55",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/fixtures/independent_cli_navigation_diagnostic.py",
+      "archiveSha256": "cdcd6c9b3dcbeca87eb34ab1e29ef8d7dec26dd9926cc242af2aa2f852d69b15",
+      "changes": [
+        "external tool paths supplied as environment variables"
+      ]
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-259",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/independent_cli_r3.py",
+      "sourceSha256": "babb37f0bda54734207b3f173465c3b1e84d2efa42815a07cb97e753f2fb3777",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/fixtures/independent_cli_r3.py",
+      "archiveSha256": "9a03cc6de6803596c9d96b29a519ccc1f5f14b986c364adb057795f8c32bd5f6",
+      "changes": [
+        "external tool paths supplied as environment variables"
+      ]
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-275",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/matrix-verified/out/exhaustive-coverage-removal.json",
+      "sourceSha256": "37656a981a66336acc4c5784edc52069c6b165e27dcb6e8626def553d4976cb4",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/matrix-verified/out/exhaustive-coverage-removal.json",
+      "archiveSha256": "37656a981a66336acc4c5784edc52069c6b165e27dcb6e8626def553d4976cb4",
+      "changes": []
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-308",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/new-gate-historical-comparison.json",
+      "sourceSha256": "f42b9f73cad5fe44637d619f13175a0c0f033227f2f1dd8a382c9aca17a61fc7",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/new-gate-historical-comparison.json",
+      "archiveSha256": "13e4e9224b755a96a98e9c9f62d01228b67f9e4dbfa876566beffe6151fbcf8e",
+      "changes": [
+        "machine-specific path abstraction"
+      ]
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-330",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/old-replay/conditional-mock-results.json",
+      "sourceSha256": "a6fb49a9d6f0fc7a72634c6e4469fe8bec4c6218ea72cbe193ffd684a10e6d15",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/old-replay/conditional-mock-results.json",
+      "archiveSha256": "a6fb49a9d6f0fc7a72634c6e4469fe8bec4c6218ea72cbe193ffd684a10e6d15",
+      "changes": []
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-332",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/old-replay/evidence-control-results.json",
+      "sourceSha256": "60704b6d470bd314cb27c9f822cb289e40c0adcc1f1a5c3fc0f2ef8f55433d6d",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/old-replay/evidence-control-results.json",
+      "archiveSha256": "60704b6d470bd314cb27c9f822cb289e40c0adcc1f1a5c3fc0f2ef8f55433d6d",
+      "changes": []
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-373",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/pinned-tool-exports.json",
+      "sourceSha256": "01c61fb8fd03857798647aa46200c3f761bfaecb91c50ad38b5efc2150ce0763",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/pinned-tool-exports.json",
+      "archiveSha256": "01c61fb8fd03857798647aa46200c3f761bfaecb91c50ad38b5efc2150ce0763",
+      "changes": []
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-459",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/previous-replay/boundary-two-cases.json",
+      "sourceSha256": "52e4b5970e797fd66c76fd37630fbca4781746c2740d974abc9b7adf8538bd17",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/previous-replay/boundary-two-cases.json",
+      "archiveSha256": "52e4b5970e797fd66c76fd37630fbca4781746c2740d974abc9b7adf8538bd17",
+      "changes": []
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-491",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/previous-replay/cli-verified/cli-positive.json",
+      "sourceSha256": "d5db03a7a4bd1a7adeb626cd0197d9f0ba66d8aeee4228b16ae0b70a794f7b50",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/previous-replay/cli-verified/cli-positive.json",
+      "archiveSha256": "d5db03a7a4bd1a7adeb626cd0197d9f0ba66d8aeee4228b16ae0b70a794f7b50",
+      "changes": []
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-509",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/previous-replay/regression-trace-boundary.json",
+      "sourceSha256": "045b7c3e93ef1975cef0e15ec2f2d2e9af40281bdb4effb2764ddc357d62f397",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/previous-replay/regression-trace-boundary.json",
+      "archiveSha256": "045b7c3e93ef1975cef0e15ec2f2d2e9af40281bdb4effb2764ddc357d62f397",
+      "changes": []
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-523",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/previous-replay/repaired-original-controls.json",
+      "sourceSha256": "53b1ae61c841e0b027cacbac2a01fd836c97809d8d195261329de753365151f3",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/previous-replay/repaired-original-controls.json",
+      "archiveSha256": "53b1ae61c841e0b027cacbac2a01fd836c97809d8d195261329de753365151f3",
+      "changes": []
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-543",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/protocol-observer-controls.json",
+      "sourceSha256": "c4236c5181d96f764e09900de5a3d3e3731fb642d79c7112bb5a98a782b18ecb",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/protocol-observer-controls.json",
+      "archiveSha256": "c4236c5181d96f764e09900de5a3d3e3731fb642d79c7112bb5a98a782b18ecb",
+      "changes": []
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-562",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/protocol_r3.py",
+      "sourceSha256": "c544c17ac75cf42a7596650016274e27155df761c563a820fc342488a1cf194f",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/fixtures/protocol_r3.py",
+      "archiveSha256": "9a61dfc19dc089946ee1243ab8b78983a85bce5f62581739e577801a13b1bd9e",
+      "changes": [
+        "external tool paths supplied as environment variables"
+      ]
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-588",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/reviewer-cli-final/cli-independent-positive.json",
+      "sourceSha256": "fe91d253115a618916084a091ef0320554799ce4ce92f61ce9e80a72569f2737",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/reviewer-cli-final/cli-independent-positive.json",
+      "archiveSha256": "fe91d253115a618916084a091ef0320554799ce4ce92f61ce9e80a72569f2737",
+      "changes": []
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-604",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/reviewer-cli-final/cli-original-http_sse_trace.json",
+      "sourceSha256": "0c65a74c808ea4e7d14a4da7aa5f4658217778c00a80413aeb7d09e0cf502bce",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/reviewer-cli-final/cli-original-http_sse_trace.json",
+      "archiveSha256": "0c65a74c808ea4e7d14a4da7aa5f4658217778c00a80413aeb7d09e0cf502bce",
+      "changes": []
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-606",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/reviewer-cli-final/cli-original-overall.json",
+      "sourceSha256": "77cd7c1903756cf842f04623e1aae4842875dd1ac54129d893754246b2455661",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/reviewer-cli-final/cli-original-overall.json",
+      "archiveSha256": "77cd7c1903756cf842f04623e1aae4842875dd1ac54129d893754246b2455661",
+      "changes": []
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-608",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/reviewer-cli-final/cli-original-state_trace.json",
+      "sourceSha256": "7caca0d11faa5b548386665628955246fe8a3b411e5a9fc64752de9169b69b59",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/reviewer-cli-final/cli-original-state_trace.json",
+      "archiveSha256": "7caca0d11faa5b548386665628955246fe8a3b411e5a9fc64752de9169b69b59",
+      "changes": []
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-612",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/reviewer-cli-final/sample-source/Sample.java",
+      "sourceSha256": "1a7a1ad94b6a23cd8a29ea15c5d9db4daa447ab22480319a128d4d6548ac1dae",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/reviewer-cli-final/sample-source/Sample.java",
+      "archiveSha256": "1a7a1ad94b6a23cd8a29ea15c5d9db4daa447ab22480319a128d4d6548ac1dae",
+      "changes": []
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-613",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/reviewer-cli-final/sample-source/browser.mjs",
+      "sourceSha256": "7fac3c17bb649236e0915a902ed581b82f2a826f1dad09a8ee5dfcac3f16c1c6",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/reviewer-cli-final/sample-source/browser.mjs",
+      "archiveSha256": "7fac3c17bb649236e0915a902ed581b82f2a826f1dad09a8ee5dfcac3f16c1c6",
+      "changes": []
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-614",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/reviewer-cli-final/sample-source/build_front.py",
+      "sourceSha256": "d6c2512ecb24cd9fa74a4b36619bf2ff8d6285474862c0ca83482e20d7ce0e4f",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/reviewer-cli-final/sample-source/build_front.py",
+      "archiveSha256": "d6c2512ecb24cd9fa74a4b36619bf2ff8d6285474862c0ca83482e20d7ce0e4f",
+      "changes": []
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-615",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/reviewer-cli-final/sample-source/docs/development/acceptance/stage-06/attempt-01/evidence-index.json",
+      "sourceSha256": "2db8216aa61f9d3c1dc80cca260b3b25cb08a8b904f447396b00190c67e5fc61",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/reviewer-cli-final/sample-source/docs/development/acceptance/stage-06/attempt-01/evidence-index.json",
+      "archiveSha256": "6e69689aeea9944dd5a96e3d43b76bf52479f78de2a53c693b482ce45cf050b2",
+      "changes": [
+        "machine-specific path abstraction"
+      ]
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-616",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/reviewer-cli-final/sample-source/docs/development/acceptance/stage-06/attempt-01/result.json",
+      "sourceSha256": "23ef7dffa55d06be5a1c3c2220fa75372a7b1c57589bba8abaa12c22e9807264",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/reviewer-cli-final/sample-source/docs/development/acceptance/stage-06/attempt-01/result.json",
+      "archiveSha256": "23ef7dffa55d06be5a1c3c2220fa75372a7b1c57589bba8abaa12c22e9807264",
+      "changes": []
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-617",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/reviewer-cli-final/sample-source/docs/development/acceptance/stage-06/attempt-01/review.md",
+      "sourceSha256": "0c64219b1f3f561e6b84be429c4497113241069111598d1a03b4ac882cb058f3",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/reviewer-cli-final/sample-source/docs/development/acceptance/stage-06/attempt-01/review.md",
+      "archiveSha256": "0c64219b1f3f561e6b84be429c4497113241069111598d1a03b4ac882cb058f3",
+      "changes": []
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-619",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/reviewer-cli-final/sample-source/docs/development/acceptance/stage-06/candidate.json",
+      "sourceSha256": "a6a398923a166935e85adc9629b9271251b42d64e812bd31cbeec36134adddd2",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/reviewer-cli-final/sample-source/docs/development/acceptance/stage-06/candidate.json",
+      "archiveSha256": "a6a398923a166935e85adc9629b9271251b42d64e812bd31cbeec36134adddd2",
+      "changes": []
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-620",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/reviewer-cli-final/sample-source/docs/development/acceptance/stage-06/check-manifest.draft.json",
+      "sourceSha256": "03e2a8cb60e267bf239bd64e77a493d447f0b62bea9041b48a9cb031a6d60878",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/reviewer-cli-final/sample-source/docs/development/acceptance/stage-06/check-manifest.draft.json",
+      "archiveSha256": "03e2a8cb60e267bf239bd64e77a493d447f0b62bea9041b48a9cb031a6d60878",
+      "changes": []
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-621",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/reviewer-cli-final/sample-source/docs/development/acceptance/stage-06/check-manifest.json",
+      "sourceSha256": "2ea25a037865dd733d2e2477553a1bae7686fc4a71c6f6f3b59ec5ed14145c5a",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/reviewer-cli-final/sample-source/docs/development/acceptance/stage-06/check-manifest.json",
+      "archiveSha256": "2ea25a037865dd733d2e2477553a1bae7686fc4a71c6f6f3b59ec5ed14145c5a",
+      "changes": []
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-622",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/reviewer-cli-final/sample-source/docs/development/acceptance/stage-06/check-manifest.sha256",
+      "sourceSha256": "8920606ca7bc69f6562893608f36cfc89835668196ff724e812c9602a7962bed",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/reviewer-cli-final/sample-source/docs/development/acceptance/stage-06/check-manifest.sha256",
+      "archiveSha256": "8920606ca7bc69f6562893608f36cfc89835668196ff724e812c9602a7962bed",
+      "changes": []
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-623",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/reviewer-cli-final/sample-source/index.html",
+      "sourceSha256": "de18b82afceafb9ccae1fa09010ce077f5d3927f47008dc0dc83005b2e1f8f79",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/reviewer-cli-final/sample-source/index.html",
+      "archiveSha256": "de18b82afceafb9ccae1fa09010ce077f5d3927f47008dc0dc83005b2e1f8f79",
+      "changes": []
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-624",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/reviewer-cli-final/sample-source/regression.py",
+      "sourceSha256": "6a5965741791d6d81ba2430fdb3a05a647c68b958ddaf9ef456c48534c765d32",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/reviewer-cli-final/sample-source/regression.py",
+      "archiveSha256": "6a5965741791d6d81ba2430fdb3a05a647c68b958ddaf9ef456c48534c765d32",
+      "changes": []
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-625",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/reviewer-cli-final/sample-source/restart.py",
+      "sourceSha256": "6ef02499e529812163aff38310d0624a76b2262e10bc0163766f4022b273af30",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/reviewer-cli-final/sample-source/restart.py",
+      "archiveSha256": "6ef02499e529812163aff38310d0624a76b2262e10bc0163766f4022b273af30",
+      "changes": []
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-630",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/reviewer-cli-final/stage6-browser/capture.json",
+      "sourceSha256": "3645ac96a0f23c6323f97634801323103ebca0ed1bb9f961d722f4140595bb6e",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/reviewer-cli-final/stage6-browser/capture.json",
+      "archiveSha256": "c5b5d805c4892467bf1c000824f401fbcdf51cb967096e7e422b45aa30af95d4",
+      "changes": [
+        "machine-specific path abstraction"
+      ]
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-633",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/reviewer-cli-final/stage6-browser/cycle-1/browser.json",
+      "sourceSha256": "fd012d29ec44dfcf3ffbf580431d0065c10f8ea86c4f57584ad0867728ef1280",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/reviewer-cli-final/stage6-browser/cycle-1/browser.json",
+      "archiveSha256": "fd012d29ec44dfcf3ffbf580431d0065c10f8ea86c4f57584ad0867728ef1280",
+      "changes": []
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-643",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/reviewer-cli-final/stage6-browser/cycle-1/devtools/windows.json",
+      "sourceSha256": "521a9a153d670e6b22138b7a8a4039478cbe3e2b0c5b999f025a8c359e351c5c",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/reviewer-cli-final/stage6-browser/cycle-1/devtools/windows.json",
+      "archiveSha256": "521a9a153d670e6b22138b7a8a4039478cbe3e2b0c5b999f025a8c359e351c5c",
+      "changes": []
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-644",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/reviewer-cli-final/stage6-browser/cycle-1/http.json",
+      "sourceSha256": "d5756bd76bf0793f70838d971272b1cd89c41dbcd3574d4dacb613b666773483",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/reviewer-cli-final/stage6-browser/cycle-1/http.json",
+      "archiveSha256": "d5756bd76bf0793f70838d971272b1cd89c41dbcd3574d4dacb613b666773483",
+      "changes": []
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-651",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/reviewer-cli-final/stage6-device-e2e/capture.json",
+      "sourceSha256": "a82c4dc5ea87d1cd4a32b8b5130a253c77aa527c761a5f5c69070e3f48a5acd7",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/reviewer-cli-final/stage6-device-e2e/capture.json",
+      "archiveSha256": "83920dc6635d18414019d1ac9367b02451919d573f6b3bfc7c077c87ff22d7e9",
+      "changes": [
+        "machine-specific path abstraction"
+      ]
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-654",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/reviewer-cli-final/stage6-device-e2e/cycle-1/browser.json",
+      "sourceSha256": "5fdf0c244611c63589072195dd05a92ae09ca9e382482138ea64ac5a9183673f",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/reviewer-cli-final/stage6-device-e2e/cycle-1/browser.json",
+      "archiveSha256": "5fdf0c244611c63589072195dd05a92ae09ca9e382482138ea64ac5a9183673f",
+      "changes": []
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-655",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/reviewer-cli-final/stage6-device-e2e/cycle-1/device-state.json",
+      "sourceSha256": "b502a52bb0062ae1900a810a6feca39ee2582b8aa0de5920f9cdca6db8772bef",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/reviewer-cli-final/stage6-device-e2e/cycle-1/device-state.json",
+      "archiveSha256": "c3aeeb90a2babd35eb330e4698d08174820cad97731280134ef8ab64bdb87338",
+      "changes": [
+        "machine-specific path abstraction"
+      ]
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-664",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/reviewer-cli-final/stage6-device-e2e/cycle-1/http.json",
+      "sourceSha256": "0534b8e72dd6c58733586aa8402b6de65a68e6dddf52056ebc05ab4fe3d1e214",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/reviewer-cli-final/stage6-device-e2e/cycle-1/http.json",
+      "archiveSha256": "0534b8e72dd6c58733586aa8402b6de65a68e6dddf52056ebc05ab4fe3d1e214",
+      "changes": []
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-670",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/reviewer-cli-final/stage6-jvm-recovery/capture.json",
+      "sourceSha256": "a429e65edd942b4fc7ca9f85bdba11b424eaebeaa71017ebcec77169760ac3ca",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/reviewer-cli-final/stage6-jvm-recovery/capture.json",
+      "archiveSha256": "48d6a8b4588d88c7622d22774107100fbca1a3eb50a2af0c1dee3a6f77fb32a6",
+      "changes": [
+        "machine-specific path abstraction"
+      ]
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-674",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/reviewer-cli-final/stage6-jvm-recovery/cycle-1/state.json",
+      "sourceSha256": "1d948e02cc82d1785b1128c68f7d95241d1777f4457efa7bcc47647d2a47f747",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/reviewer-cli-final/stage6-jvm-recovery/cycle-1/state.json",
+      "archiveSha256": "3012d29cfdc876eed57d2578b7de77ad31b4b4a61f74d4207148c843f2f0cc15",
+      "changes": [
+        "machine-specific path abstraction"
+      ]
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-676",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/reviewer-cli-final/stage6-jvm-recovery/cycle-2/state.json",
+      "sourceSha256": "ad21966850ed379e32ccf689cf960805a2b49768692bfa246bf24c65a3bfcbde",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/reviewer-cli-final/stage6-jvm-recovery/cycle-2/state.json",
+      "archiveSha256": "43f9b0b90959d273de33fb06e15d01d10c187b22c95fde392c5b97599d95070c",
+      "changes": [
+        "machine-specific path abstraction"
+      ]
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-677",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/reviewer-cli-final/stage6-regression-proof/assertions.json",
+      "sourceSha256": "6fd72e3f7f2350bc6cb6f38869ddb788bd1db30e19b8145e70d4f42933e859e2",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/reviewer-cli-final/stage6-regression-proof/assertions.json",
+      "archiveSha256": "6fd72e3f7f2350bc6cb6f38869ddb788bd1db30e19b8145e70d4f42933e859e2",
+      "changes": []
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-678",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/reviewer-cli-final/stage6-regression-proof/capture.json",
+      "sourceSha256": "a3b04d3964382ea35390f28f6081b7a13670b8da41a40a99b2f46cea3389ccff",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/reviewer-cli-final/stage6-regression-proof/capture.json",
+      "archiveSha256": "cce7213317b3cc0ddad7c93eb2e6b80d75333cffe8aeda8dd4bb05ef5298707e",
+      "changes": [
+        "machine-specific path abstraction"
+      ]
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-679",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/reviewer-cli-final/stage6-regression-proof/command.log",
+      "sourceSha256": "9a2fbda0950c84df29c9b8cd96756b2680166b563fca7b63d58ad361ebda17d8",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/reviewer-cli-final/stage6-regression-proof/command.log",
+      "archiveSha256": "9a2fbda0950c84df29c9b8cd96756b2680166b563fca7b63d58ad361ebda17d8",
+      "changes": []
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-680",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/reviewer-cli-final/stage6-regression-proof/state.json",
+      "sourceSha256": "9f8f3ed65f8aefc2f4291414d8969ad0bef71afaf77618542703295189570a68",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/reviewer-cli-final/stage6-regression-proof/state.json",
+      "archiveSha256": "9f8f3ed65f8aefc2f4291414d8969ad0bef71afaf77618542703295189570a68",
+      "changes": []
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-681",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/reviewer-cli-final/stage6-regression-proof/tests.xml",
+      "sourceSha256": "50b9ab2d1323b58b6c609c3535938d847d90851f49dccf94846b426ef3113e35",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/reviewer-cli-final/stage6-regression-proof/tests.xml",
+      "archiveSha256": "50b9ab2d1323b58b6c609c3535938d847d90851f49dccf94846b426ef3113e35",
+      "changes": []
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-685",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/reviewer-current-command-controls.json",
+      "sourceSha256": "8fcff81a8676ba4716a9b1c8c4e52b1ea25f231ddbaced427a56bfa459261389",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/reviewer-current-command-controls.json",
+      "archiveSha256": "8fcff81a8676ba4716a9b1c8c4e52b1ea25f231ddbaced427a56bfa459261389",
+      "changes": []
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-691",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/single-navigation/cli-single-navigation.json",
+      "sourceSha256": "04329a2d496ab8a657d852d87acb36f7db4b612e454a6f50d46ea31c1c9dd8e4",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/single-navigation/cli-single-navigation.json",
+      "archiveSha256": "04329a2d496ab8a657d852d87acb36f7db4b612e454a6f50d46ea31c1c9dd8e4",
+      "changes": []
+    },
+    {
+      "round": 3,
+      "id": "R3-IV-764",
+      "source": "docs/development/acceptance/stage-06/gate-verification-03/target/source-architecture-review.json",
+      "sourceSha256": "77310efaaafd81d970f2f1daf021d7dc67c46403a47b1361b99086776dc666de",
+      "archive": "docs/development/review/stage-06-gate/closeout/round-03/evidence/source-architecture-review.json",
+      "archiveSha256": "77310efaaafd81d970f2f1daf021d7dc67c46403a47b1361b99086776dc666de",
+      "changes": []
+    }
+  ]
+}

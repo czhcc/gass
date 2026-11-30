@@ -1,0 +1,3552 @@
+{
+  "schemaVersion": 1,
+  "stage": 6,
+  "purpose": "GATE_INFRASTRUCTURE_INDEPENDENT_VERIFICATION",
+  "verificationRound": 2,
+  "candidateCommit": "e76a4f2a25e6d256308fbdaecd0162fe75872fd9",
+  "registrationCommit": "9fe6d8ad4d4dadb5273898b5996e7deefe025173",
+  "previousCandidateCommit": "52b55444f9ae9874614b3f9d710200a2c764b85b",
+  "priorArchiveCommit": "cb2c517178cf32969285978dd71f6dc2fa2fb7e0",
+  "priorReportHashes": {
+    "gate-adaptation-verification.md": "000f78b22ddfa90bd1d731dcd1aea37b77ef2a6d5ef96cfc9017fe9584139cda",
+    "gate-adaptation-evidence-index.json": "2ee26e74197aa19eec8490915667b219ccaed8638a356b757aecedd0ddc2b598"
+  },
+  "priorEvidenceVerified": 274,
+  "status": "FAILED",
+  "eligibleForStage6Baseline": false,
+  "formalBusinessAttemptCreated": false,
+  "reviewer": "reviewer-stage6-r2-e8aa",
+  "verifiedAt": "2026-11-30T15:14:29.955971+08:00",
+  "isolatedCli": {
+    "status": "PASSED",
+    "exitCode": 0,
+    "nextStageAllowed": false,
+    "checks": 4,
+    "commands": 3,
+    "reportEvidence": "R2-IV-161"
+  },
+  "issues": [
+    {
+      "id": "S6-GATE-INFRA-001",
+      "severity": "MAJOR",
+      "status": "OPEN",
+      "knownFiveControlsRepaired": true,
+      "evidenceRefs": [
+        "R2-IV-006",
+        "R2-IV-095"
+      ],
+      "summary": "单次浏览器观测可被两个独立场景重复使用，累计回归的 STATE_TRACE 未验证内容。"
+    },
+    {
+      "id": "S6-GATE-INFRA-002",
+      "severity": "MAJOR",
+      "status": "CLOSED",
+      "evidenceRefs": [
+        "R2-IV-100"
+      ]
+    },
+    {
+      "id": "S6-GATE-INFRA-003",
+      "severity": "MINOR",
+      "status": "CLOSED",
+      "evidenceRefs": [
+        "R2-IV-083"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "R2-IV-001",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/adjust_matrix.py",
+      "sha256": "7365ffda313af63cd7727eeb544c3e70da0bc1a22fd8c3ff59e1001583637c4a",
+      "sourcePath": "<ROUND_02_SCRATCH>/adjust_matrix.py",
+      "size": 2316
+    },
+    {
+      "id": "R2-IV-002",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/all-stage-tests-meta.json",
+      "sha256": "2242328ded39ac844318c4a55d7456f75981530a3d07cc6b27c0ed4113eba9d0",
+      "sourcePath": "<ROUND_02_SCRATCH>/all-stage-tests-meta.json",
+      "size": 483
+    },
+    {
+      "id": "R2-IV-003",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/all-stage-tests.log",
+      "sha256": "bb1ac382b8d8e2470c89243c8a3fb47cd50af62e1b47e2f1849317a43fccc859",
+      "sourcePath": "<ROUND_02_SCRATCH>/all-stage-tests.log",
+      "size": 8893
+    },
+    {
+      "id": "R2-IV-004",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/boundary-cli-meta.json",
+      "sha256": "089f710ca4ea83a231a0faef3673352759093981c1166dc1f1417d3184d4628d",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli-meta.json",
+      "size": 356
+    },
+    {
+      "id": "R2-IV-005",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/boundary-cli.log",
+      "sha256": "b59909e0d8d5a908d84da08b72ddb1db0b998660eb5a2bf4455f5dd14dc01a92",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli.log",
+      "size": 147
+    },
+    {
+      "id": "R2-IV-006",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/boundary-two-cases.json",
+      "sha256": "95585879b8a3a2e7fa5ffb7be345ff3755f35e86351c3b75982367e82c7e9198",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-two-cases.json",
+      "size": 2622
+    },
+    {
+      "id": "R2-IV-007",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/boundary_cli.py",
+      "sha256": "cd7d5e69a0f36392a31a23470a3c12551d0a438db4be8da78b822d0f07715922",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary_cli.py",
+      "size": 3292
+    },
+    {
+      "id": "R2-IV-008",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/build_fingerprints.py",
+      "sha256": "dcc9d3a449883a7210a3b5ffe4dc092992b92a979620727d277ea13d51462ab6",
+      "sourcePath": "<ROUND_02_SCRATCH>/build_fingerprints.py",
+      "size": 1118
+    },
+    {
+      "id": "R2-IV-009",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/candidate-build-artifacts.json",
+      "sha256": "a7adae4a91745d599a6f134a6f6278f2022cf495c248640a11eb4596a490fc17",
+      "sourcePath": "<ROUND_02_SCRATCH>/candidate-build-artifacts.json",
+      "size": 1065
+    },
+    {
+      "id": "R2-IV-010",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/candidate-format-meta.json",
+      "sha256": "e5fcfed6ad0b7b789598b389f83e8928c0098de7761a118d8d22d8144c7e1984",
+      "sourcePath": "<ROUND_02_SCRATCH>/candidate-format-meta.json",
+      "size": 509
+    },
+    {
+      "id": "R2-IV-011",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/candidate-format.log",
+      "sha256": "1d28e6a36395d253dd80d34723b54ac4f7b8d1c7bc9867d47281d3cefdc68463",
+      "sourcePath": "<ROUND_02_SCRATCH>/candidate-format.log",
+      "size": 2301
+    },
+    {
+      "id": "R2-IV-012",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/candidate-maven-meta.json",
+      "sha256": "1190fba509d30368e7d752b902ac53e9ab2f079a08923a7df3bebbc0e5a67f79",
+      "sourcePath": "<ROUND_02_SCRATCH>/candidate-maven-meta.json",
+      "size": 457
+    },
+    {
+      "id": "R2-IV-013",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/candidate-maven.log",
+      "sha256": "5869bda029f906227813a7a3210d51d459a6c778d7d481a94e11a7210a63f426",
+      "sourcePath": "<ROUND_02_SCRATCH>/candidate-maven.log",
+      "size": 187680
+    },
+    {
+      "id": "R2-IV-014",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/cli-matrix-meta.json",
+      "sha256": "c5efc459dd3b5773adb4bce34371420a85d025e7766fc1d3010050a48401f6c7",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-matrix-meta.json",
+      "size": 354
+    },
+    {
+      "id": "R2-IV-015",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/cli-matrix-results.json",
+      "sha256": "b9a57ddfed8700337f662551c5444cd49d2c72f5b20f6c189660003e03a3361c",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-matrix-results.json",
+      "size": 10472
+    },
+    {
+      "id": "R2-IV-016",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/cli-matrix.log",
+      "sha256": "09855ef9db334b34500252229dfa4f5d7a4e5e95db94a9be006ae906ebe186d7",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-matrix.log",
+      "size": 3937
+    },
+    {
+      "id": "R2-IV-017",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/cli-verified-meta.json",
+      "sha256": "6ae1add0eeb4fabb5575d974cc1daedbd6293a618e3836b36abf0343c0cdf94e",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified-meta.json",
+      "size": 358
+    },
+    {
+      "id": "R2-IV-018",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/cli-verified.log",
+      "sha256": "674c4b0ff9d5371c1b08acc5d73324811a297ff23af2e080bb39dbd5358ad99a",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified.log",
+      "size": 165
+    },
+    {
+      "id": "R2-IV-019",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/cli_full_negative.py",
+      "sha256": "190393c28665c0a667d9245b8ef6e6ddac2185545058a7f549119ce850536647",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli_full_negative.py",
+      "size": 3565
+    },
+    {
+      "id": "R2-IV-020",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/cli_matrix.py",
+      "sha256": "fa9f988c8c5f6f37c709992fb423e096c9a6ac3d174c5904683d52b3a16b7969",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli_matrix.py",
+      "size": 16644
+    },
+    {
+      "id": "R2-IV-021",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/cli_new_sample.py",
+      "sha256": "e94af1333b6ab116b2189b720418e782b8719475a5584ddaa77658fb647d321b",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli_new_sample.py",
+      "size": 1369
+    },
+    {
+      "id": "R2-IV-022",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/conditional_mock_controls.py",
+      "sha256": "4c4d49a7d6481632ffc5fd392051da1ebadaa640fc13fc0284c915bdb988374b",
+      "sourcePath": "<ROUND_02_SCRATCH>/conditional_mock_controls.py",
+      "size": 3836
+    },
+    {
+      "id": "R2-IV-023",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/evidence_negatives.py",
+      "sha256": "dc6ac95aa5f6fa09d57dc60cfec883f9b48aa12838decf92c9574d1463e09edd",
+      "sourcePath": "<ROUND_02_SCRATCH>/evidence_negatives.py",
+      "size": 7226
+    },
+    {
+      "id": "R2-IV-024",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/export_tools_r2.py",
+      "sha256": "e6919ced4978d7d1263dd3f161d344408abaa687f643c9a47a272d48582a4cfe",
+      "sourcePath": "<ROUND_02_SCRATCH>/export_tools_r2.py",
+      "size": 635
+    },
+    {
+      "id": "R2-IV-025",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/export_trusted.py",
+      "sha256": "67ce79ceacefb6c5bd7f94e063c8c781dcb5f3574c605e5cac0278e5c697fce5",
+      "sourcePath": "<ROUND_02_SCRATCH>/export_trusted.py",
+      "size": 846
+    },
+    {
+      "id": "R2-IV-026",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/first-review-audit.json",
+      "sha256": "4a1fe6bcc5d5de527b006624bf5421f4a8201a55021d1b0b1ab4ea0cf9e4e320",
+      "sourcePath": "<ROUND_02_SCRATCH>/first-review-audit.json",
+      "size": 1203
+    },
+    {
+      "id": "R2-IV-027",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/fix_cli_negative.py",
+      "sha256": "fa8dfb8e3e7dbb5adbe0641a65b05292f5bd64562afce1583ea0a4cd3b2c938d",
+      "sourcePath": "<ROUND_02_SCRATCH>/fix_cli_negative.py",
+      "size": 828
+    },
+    {
+      "id": "R2-IV-028",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/front-build-meta.json",
+      "sha256": "6f690fd482a145da3e95f34cf7e7d1b8cf8c625b63e2b19568fea7c53f2b731c",
+      "sourcePath": "<ROUND_02_SCRATCH>/front-build-meta.json",
+      "size": 514
+    },
+    {
+      "id": "R2-IV-029",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/front-build.log",
+      "sha256": "4cdbabb65214af1b667206e105d7f582f6713d411c85f07ffdbcedf501332ab0",
+      "sourcePath": "<ROUND_02_SCRATCH>/front-build.log",
+      "size": 1112
+    },
+    {
+      "id": "R2-IV-030",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/front-install-meta.json",
+      "sha256": "a2fda3fc7fa8cc90664c8da0da442afbebb22cb2fe9e018551a86dfd25633673",
+      "sourcePath": "<ROUND_02_SCRATCH>/front-install-meta.json",
+      "size": 647
+    },
+    {
+      "id": "R2-IV-031",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/front-install.log",
+      "sha256": "d497350896780a49fa96ebf89abb9a9d66b0407111609854eeaef36a71c53a72",
+      "sourcePath": "<ROUND_02_SCRATCH>/front-install.log",
+      "size": 1305
+    },
+    {
+      "id": "R2-IV-032",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/front-test-meta.json",
+      "sha256": "a7d2e38ccbe0df5dc76a83ae1d7eb26296e33f359610583dc60bc8c5833587fc",
+      "sourcePath": "<ROUND_02_SCRATCH>/front-test-meta.json",
+      "size": 652
+    },
+    {
+      "id": "R2-IV-033",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/front-test.log",
+      "sha256": "41730777aade9bdd7d5a5c96da217999938c109d2aa1ef455fff18c056d8a08f",
+      "sourcePath": "<ROUND_02_SCRATCH>/front-test.log",
+      "size": 2126
+    },
+    {
+      "id": "R2-IV-034",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/full-cli-refusal-controls-meta.json",
+      "sha256": "1e8a1d9a091b52b07040939cf41cc2b2c6b89601b0c148047af37643d7be85b6",
+      "sourcePath": "<ROUND_02_SCRATCH>/full-cli-refusal-controls-meta.json",
+      "size": 361
+    },
+    {
+      "id": "R2-IV-035",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/full-cli-refusal-controls.json",
+      "sha256": "6626eafed63ebc83bf157f711d560f2548ffe5721a26063a9eea233d0748cf68",
+      "sourcePath": "<ROUND_02_SCRATCH>/full-cli-refusal-controls.json",
+      "size": 2859
+    },
+    {
+      "id": "R2-IV-036",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/full-cli-refusal-controls.log",
+      "sha256": "d28a07421e97edf3df7c0b730606ae6f98cd5720c50193ee982856bf2980fef4",
+      "sourcePath": "<ROUND_02_SCRATCH>/full-cli-refusal-controls.log",
+      "size": 2074
+    },
+    {
+      "id": "R2-IV-037",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/historical-01-attempt-02-meta.json",
+      "sha256": "51575159939f36164dc94457e9daef2533437271609be71f84e59207d0ef2ec5",
+      "sourcePath": "<ROUND_02_SCRATCH>/historical-01-attempt-02-meta.json",
+      "size": 622
+    },
+    {
+      "id": "R2-IV-038",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/historical-01-attempt-02.log",
+      "sha256": "f2f915c9ea3dbad499f95f32ede1dc205f7c392f2d04c4be395f069e8b49b5f0",
+      "sourcePath": "<ROUND_02_SCRATCH>/historical-01-attempt-02.log",
+      "size": 352
+    },
+    {
+      "id": "R2-IV-039",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/historical-02-attempt-01-meta.json",
+      "sha256": "2ea2ee4b67be81eba2952d2c6bdc3b4b94bd21c28478cf7f13e71cb85bab995c",
+      "sourcePath": "<ROUND_02_SCRATCH>/historical-02-attempt-01-meta.json",
+      "size": 622
+    },
+    {
+      "id": "R2-IV-040",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/historical-02-attempt-01.log",
+      "sha256": "7ebfaedd60790e1ca8f060b88ef5f86d3903388a3aa9ef02f7a63895e5ce1782",
+      "sourcePath": "<ROUND_02_SCRATCH>/historical-02-attempt-01.log",
+      "size": 336
+    },
+    {
+      "id": "R2-IV-041",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/historical-02-attempt-02-meta.json",
+      "sha256": "331dfffe394f2f5f054104722a1082f9a6c2489618a92fd15b6f8e995a721f28",
+      "sourcePath": "<ROUND_02_SCRATCH>/historical-02-attempt-02-meta.json",
+      "size": 622
+    },
+    {
+      "id": "R2-IV-042",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/historical-02-attempt-02.log",
+      "sha256": "246be3b00e4f799e928cc3cbdf7e06e1fe11d0dd7d076d126a6349f9e61e6b3a",
+      "sourcePath": "<ROUND_02_SCRATCH>/historical-02-attempt-02.log",
+      "size": 352
+    },
+    {
+      "id": "R2-IV-043",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/historical-03-attempt-01-meta.json",
+      "sha256": "b48afd0189620c58825a6f6c242b8f97f657d0ab8ad3b73aba84ec12c3cfa91a",
+      "sourcePath": "<ROUND_02_SCRATCH>/historical-03-attempt-01-meta.json",
+      "size": 622
+    },
+    {
+      "id": "R2-IV-044",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/historical-03-attempt-01.log",
+      "sha256": "378a741d47e52361cf4fc2c537e3692758faf18c890882e7d3ced864759ab29e",
+      "sourcePath": "<ROUND_02_SCRATCH>/historical-03-attempt-01.log",
+      "size": 336
+    },
+    {
+      "id": "R2-IV-045",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/historical-03-attempt-02-meta.json",
+      "sha256": "267e35ba1115f5f528d5ac0747f6a49bd664e2e9d990962d5c8233730c89e41f",
+      "sourcePath": "<ROUND_02_SCRATCH>/historical-03-attempt-02-meta.json",
+      "size": 622
+    },
+    {
+      "id": "R2-IV-046",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/historical-03-attempt-02.log",
+      "sha256": "cc08b01645e1f85e865b9ced6c09f5872dad34e07ef1e56b1fc1a36793b959a2",
+      "sourcePath": "<ROUND_02_SCRATCH>/historical-03-attempt-02.log",
+      "size": 352
+    },
+    {
+      "id": "R2-IV-047",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/historical-04-attempt-01-meta.json",
+      "sha256": "883d77ef1b195bffac2baa076aba6ed056f2ce467ee73558b28226a5e8b28ca5",
+      "sourcePath": "<ROUND_02_SCRATCH>/historical-04-attempt-01-meta.json",
+      "size": 622
+    },
+    {
+      "id": "R2-IV-048",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/historical-04-attempt-01.log",
+      "sha256": "3f23c22bbcc2ffd28f1c105a3744decae832dbfb31c8597cf66989463967aa82",
+      "sourcePath": "<ROUND_02_SCRATCH>/historical-04-attempt-01.log",
+      "size": 352
+    },
+    {
+      "id": "R2-IV-049",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/historical-05-attempt-01-meta.json",
+      "sha256": "6554f1c48ab1458f58d6a4d72c4b028b2bbf243cb38178a1cddfef13c6b24e8e",
+      "sourcePath": "<ROUND_02_SCRATCH>/historical-05-attempt-01-meta.json",
+      "size": 622
+    },
+    {
+      "id": "R2-IV-050",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/historical-05-attempt-01.log",
+      "sha256": "951ccea5633899d5803a777116bc64ca0f4662d9f3cc7966cf3791596aa7b33f",
+      "sourcePath": "<ROUND_02_SCRATCH>/historical-05-attempt-01.log",
+      "size": 340
+    },
+    {
+      "id": "R2-IV-051",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/historical-05-attempt-02-meta.json",
+      "sha256": "840b43e1d8103b1de1b12ef1ddc3c20cae2faf4049501da937672f99d3e5059b",
+      "sourcePath": "<ROUND_02_SCRATCH>/historical-05-attempt-02-meta.json",
+      "size": 622
+    },
+    {
+      "id": "R2-IV-052",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/historical-05-attempt-02.log",
+      "sha256": "1ad08d17a8847f6ed723684706fcab5c4a58ef3359a947593f5f4f48bb9854b0",
+      "sourcePath": "<ROUND_02_SCRATCH>/historical-05-attempt-02.log",
+      "size": 341
+    },
+    {
+      "id": "R2-IV-053",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/historical-05-attempt-03-meta.json",
+      "sha256": "ab6915adeab3e5da6e88a7d0493ef8dbf78f6c77d98f6e45854b25ec9b834f67",
+      "sourcePath": "<ROUND_02_SCRATCH>/historical-05-attempt-03-meta.json",
+      "size": 622
+    },
+    {
+      "id": "R2-IV-054",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/historical-05-attempt-03.log",
+      "sha256": "a71e2907121200298b05e77843f5de81129d45d89ec9b3fa32fe7fa3689a697f",
+      "sourcePath": "<ROUND_02_SCRATCH>/historical-05-attempt-03.log",
+      "size": 341
+    },
+    {
+      "id": "R2-IV-055",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/historical-05-attempt-04-meta.json",
+      "sha256": "16ed4152a4422fc7e47e35a1bdb74915d55a35fb2fd37b32e1e6c255a6359461",
+      "sourcePath": "<ROUND_02_SCRATCH>/historical-05-attempt-04-meta.json",
+      "size": 622
+    },
+    {
+      "id": "R2-IV-056",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/historical-05-attempt-04.log",
+      "sha256": "4c11a2cdf99f8e9f54c6cb485f2643596d414d170c7eeeae1ed8d492c44a4eb3",
+      "sourcePath": "<ROUND_02_SCRATCH>/historical-05-attempt-04.log",
+      "size": 341
+    },
+    {
+      "id": "R2-IV-057",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/historical-05-attempt-05-meta.json",
+      "sha256": "1fde3f8a6e9802c913ff9703196cf5f355f2e46387acfe3833300546753d2831",
+      "sourcePath": "<ROUND_02_SCRATCH>/historical-05-attempt-05-meta.json",
+      "size": 622
+    },
+    {
+      "id": "R2-IV-058",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/historical-05-attempt-05.log",
+      "sha256": "2d1bf21caaf9292ec6b54484140e1420877fbc2802462f398694073bfe42025f",
+      "sourcePath": "<ROUND_02_SCRATCH>/historical-05-attempt-05.log",
+      "size": 352
+    },
+    {
+      "id": "R2-IV-059",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/historical-evidence-recovery-meta.json",
+      "sha256": "7fb772c0dec5536fe8fd61267b89a157b8a14de7bd75574cc88cd439890edebb",
+      "sourcePath": "<ROUND_02_SCRATCH>/historical-evidence-recovery-meta.json",
+      "size": 359
+    },
+    {
+      "id": "R2-IV-060",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/historical-evidence-recovery.json",
+      "sha256": "312350449b31ce0f8665492f3e10aa155294e9b0857aa74442fc6cdf52babfe1",
+      "sourcePath": "<ROUND_02_SCRATCH>/historical-evidence-recovery.json",
+      "size": 2770
+    },
+    {
+      "id": "R2-IV-061",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/historical-evidence-recovery.log",
+      "sha256": "69c49400297be4fa32a59f63b312e5ed1962d48a836665e35272d2aa2291574f",
+      "sourcePath": "<ROUND_02_SCRATCH>/historical-evidence-recovery.log",
+      "size": 156
+    },
+    {
+      "id": "R2-IV-062",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/historical-replays.json",
+      "sha256": "5569ffcb177ff398a1b6e719b4c98584de2611d1d98f49eeaddff8481acff578",
+      "sourcePath": "<ROUND_02_SCRATCH>/historical-replays.json",
+      "size": 11029
+    },
+    {
+      "id": "R2-IV-063",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/history-inventory.json",
+      "sha256": "22afe659bd1df326f74442c7025c340997bf3bd6725e6460cdaf4d0415c8d7c6",
+      "sourcePath": "<ROUND_02_SCRATCH>/history-inventory.json",
+      "size": 8642
+    },
+    {
+      "id": "R2-IV-064",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/history_current_gate.py",
+      "sha256": "7f39383a6c766ab7dd6e706a1ec2838721367529b2b53ae8f2b90b6a140ed347",
+      "sourcePath": "<ROUND_02_SCRATCH>/history_current_gate.py",
+      "size": 1972
+    },
+    {
+      "id": "R2-IV-065",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/history_inventory.py",
+      "sha256": "4f8704005c1b895ed9d264ad202cf3f648bfb28b9d1ae46926f344f297d84a62",
+      "sourcePath": "<ROUND_02_SCRATCH>/history_inventory.py",
+      "size": 1611
+    },
+    {
+      "id": "R2-IV-066",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/history_replay.py",
+      "sha256": "34798bc98358d1594163ecd63a6893451a41ebae7280718c7cb5c1bd5798676a",
+      "sourcePath": "<ROUND_02_SCRATCH>/history_replay.py",
+      "size": 5625
+    },
+    {
+      "id": "R2-IV-067",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/independent_runtime.py",
+      "sha256": "f1acd7398f5913bc2414a8a996a4e259c7458c986c8b6524956020bc01e78c89",
+      "sourcePath": "<ROUND_02_SCRATCH>/independent_runtime.py",
+      "size": 7890
+    },
+    {
+      "id": "R2-IV-068",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/jdeps-app.log",
+      "sha256": "b2ff87a5d0547e84a15c8d4d84ab0d9f79aa035ac5110dd038a14059e41e662d",
+      "sourcePath": "<ROUND_02_SCRATCH>/jdeps-app.log",
+      "size": 50216
+    },
+    {
+      "id": "R2-IV-069",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/jdeps-bootstart.log",
+      "sha256": "50ffe9afa52b864f269fce1496b6f668e51a13ca8ee7085f4c804a767aabb0d7",
+      "sourcePath": "<ROUND_02_SCRATCH>/jdeps-bootstart.log",
+      "size": 1442
+    },
+    {
+      "id": "R2-IV-070",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/jdeps-common.log",
+      "sha256": "f7617cdacea263f145b05cd599665e596eaa0cee913396105e80f8f450d65170",
+      "sourcePath": "<ROUND_02_SCRATCH>/jdeps-common.log",
+      "size": 379
+    },
+    {
+      "id": "R2-IV-071",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/jvm_control.py",
+      "sha256": "aed9c75e4203e2c78aa7587b8417c3e4c3a63ebff1f2f779a333ba6f5e7471d9",
+      "sourcePath": "<ROUND_02_SCRATCH>/jvm_control.py",
+      "size": 2310
+    },
+    {
+      "id": "R2-IV-072",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/legacy-gate-meta.json",
+      "sha256": "b6d1d75727027499b716b01f80659abe359232fac842110fd49f7ea08112eec9",
+      "sourcePath": "<ROUND_02_SCRATCH>/legacy-gate-meta.json",
+      "size": 487
+    },
+    {
+      "id": "R2-IV-073",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/legacy-gate.log",
+      "sha256": "2593b3254638c705bcd47f96f4a62967bacd80e390efa88f6a616bd2aec7b27b",
+      "sourcePath": "<ROUND_02_SCRATCH>/legacy-gate.log",
+      "size": 4936
+    },
+    {
+      "id": "R2-IV-074",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/new-gate-historical-comparison-meta.json",
+      "sha256": "9a18e18ead677ecad433c4a720cf4d18dbf8778ca751eaed2aafda5bf9593fb8",
+      "sourcePath": "<ROUND_02_SCRATCH>/new-gate-historical-comparison-meta.json",
+      "size": 364
+    },
+    {
+      "id": "R2-IV-075",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/new-gate-historical-comparison.json",
+      "sha256": "f42b9f73cad5fe44637d619f13175a0c0f033227f2f1dd8a382c9aca17a61fc7",
+      "sourcePath": "<ROUND_02_SCRATCH>/new-gate-historical-comparison.json",
+      "size": 3025
+    },
+    {
+      "id": "R2-IV-076",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/new-gate-historical-comparison.log",
+      "sha256": "44b1c9d70c28217742175b39a2bc730b47cfeb1eaef257b129211a4471836e57",
+      "sourcePath": "<ROUND_02_SCRATCH>/new-gate-historical-comparison.log",
+      "size": 169
+    },
+    {
+      "id": "R2-IV-077",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/old-condition-fixture-meta.json",
+      "sha256": "40ce010a13ad72352c6e6c42cb99f5a9bd1331934f831849fa594b38e361355b",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-condition-fixture-meta.json",
+      "size": 381
+    },
+    {
+      "id": "R2-IV-078",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/old-condition-fixture.log",
+      "sha256": "11889fae111a2710b27afb766c40d52f008f2264b59711dc8b2c8d066548c635",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-condition-fixture.log",
+      "size": 221
+    },
+    {
+      "id": "R2-IV-079",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/old-evidence-fixture-meta.json",
+      "sha256": "0b36071085bff4f53c26f81e3daf3f75fe31b00a2d9d8ad753add9945af7bbbb",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-evidence-fixture-meta.json",
+      "size": 374
+    },
+    {
+      "id": "R2-IV-080",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/old-evidence-fixture.log",
+      "sha256": "710ec5ed668a1e8a3b22c08ae4af2e34308a21f4072b92f22d4d2ba1b1a41aab",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-evidence-fixture.log",
+      "size": 4023
+    },
+    {
+      "id": "R2-IV-081",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/old-live-fixture-meta.json",
+      "sha256": "964d04d379cf94c51f75e61743ff5add1a9f804c78f136b78d8a79b6e2d3e4f8",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-live-fixture-meta.json",
+      "size": 375
+    },
+    {
+      "id": "R2-IV-082",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/old-live-fixture.log",
+      "sha256": "c7d4111f143dfd36da0e9e22b6e54419b0dd665a9413bd177ea195df1e85fc16",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-live-fixture.log",
+      "size": 185
+    },
+    {
+      "id": "R2-IV-083",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/pinned-tool-exports.json",
+      "sha256": "dda48ceb0372bab8b4c99291f2de84d5e7064394fdc3873411745b507b5bef0e",
+      "sourcePath": "<ROUND_02_SCRATCH>/pinned-tool-exports.json",
+      "size": 2363
+    },
+    {
+      "id": "R2-IV-084",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/prepare_formal_r2.py",
+      "sha256": "4f0ddbba0bf21be85ca2d077f77e9049e36f363cf40bd5dbbe6cf188c7b13bfb",
+      "sourcePath": "<ROUND_02_SCRATCH>/prepare_formal_r2.py",
+      "size": 2234
+    },
+    {
+      "id": "R2-IV-085",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/publish_r2.py",
+      "sha256": "ee9aecba393f6eb8f4a6c0f9b6545fe4ea8ae3c8a7e078954ca2cc05c6e86c60",
+      "sourcePath": "<ROUND_02_SCRATCH>/publish_r2.py",
+      "size": 16113
+    },
+    {
+      "id": "R2-IV-086",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/publish_verification.py",
+      "sha256": "9d909d7dd4bad08ee8218bf46c3921a40b9c734a6b0899eb5a0e3c2019039c47",
+      "sourcePath": "<ROUND_02_SCRATCH>/publish_verification.py",
+      "size": 16273
+    },
+    {
+      "id": "R2-IV-087",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/real-infra-smoke-meta.json",
+      "sha256": "7b46e040411c75aa23c7836ba74569a774b12474a5d39db35da2d43acd9b0ffe",
+      "sourcePath": "<ROUND_02_SCRATCH>/real-infra-smoke-meta.json",
+      "size": 895
+    },
+    {
+      "id": "R2-IV-088",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/real-infra-smoke.log",
+      "sha256": "3892417086ff5959075e2b2a840ff7bf6834233d551005198444299e66199006",
+      "sourcePath": "<ROUND_02_SCRATCH>/real-infra-smoke.log",
+      "size": 2667
+    },
+    {
+      "id": "R2-IV-089",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/recover_history.py",
+      "sha256": "80e18bc3fb669616f104d77640efd612de53b5dde80b912ec6486e0965a26d0d",
+      "sourcePath": "<ROUND_02_SCRATCH>/recover_history.py",
+      "size": 3226
+    },
+    {
+      "id": "R2-IV-090",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/recovered-stage-02-meta.json",
+      "sha256": "ae166897033edf9bed6a5c68dacc91f44ea07a042d4c93234feed0a04796bf56",
+      "sourcePath": "<ROUND_02_SCRATCH>/recovered-stage-02-meta.json",
+      "size": 594
+    },
+    {
+      "id": "R2-IV-091",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/recovered-stage-02.log",
+      "sha256": "4391f2d00231cb067db688320ceb3062fec767b7afa93a7552d8857fcddfb404",
+      "sourcePath": "<ROUND_02_SCRATCH>/recovered-stage-02.log",
+      "size": 353
+    },
+    {
+      "id": "R2-IV-092",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/recovered-stage-03-meta.json",
+      "sha256": "cfc1eca19018d8ae1bf4071b345057b2a561c8ae3f9a1f04823baa0b042084f3",
+      "sourcePath": "<ROUND_02_SCRATCH>/recovered-stage-03-meta.json",
+      "size": 594
+    },
+    {
+      "id": "R2-IV-093",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/recovered-stage-03.log",
+      "sha256": "d307f9a04368421d9246867cba75effe171eb27059329d028846ff962ca642b8",
+      "sourcePath": "<ROUND_02_SCRATCH>/recovered-stage-03.log",
+      "size": 353
+    },
+    {
+      "id": "R2-IV-094",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/regression-trace-boundary-meta.json",
+      "sha256": "abff80993bf7482f5970cb3d4fdeba42976267f7bd801a04c4b1352df1203249",
+      "sourcePath": "<ROUND_02_SCRATCH>/regression-trace-boundary-meta.json",
+      "size": 369
+    },
+    {
+      "id": "R2-IV-095",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/regression-trace-boundary.json",
+      "sha256": "48f99fef28a24fcce1a65aa241c931764ee3ef08c3027f893c6c0ed9931d4e25",
+      "sourcePath": "<ROUND_02_SCRATCH>/regression-trace-boundary.json",
+      "size": 352
+    },
+    {
+      "id": "R2-IV-096",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/regression-trace-boundary.log",
+      "sha256": "f6d64c31e89b78a1a9fc2203cc1ef7a908547c780fee034e83cf02f7344ca029",
+      "sourcePath": "<ROUND_02_SCRATCH>/regression-trace-boundary.log",
+      "size": 352
+    },
+    {
+      "id": "R2-IV-097",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/regression_trace_boundary.py",
+      "sha256": "7fdcb91f3b27a7fc02c2885327f79a5cb3287b17f6fa56544f0f0b16a41d2ffe",
+      "sourcePath": "<ROUND_02_SCRATCH>/regression_trace_boundary.py",
+      "size": 4603
+    },
+    {
+      "id": "R2-IV-098",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/repaired-controls-meta.json",
+      "sha256": "d3798cbef2f47db7c4acbf10ae665494350f4e2c63e8a2a9336fc21d7de427fd",
+      "sourcePath": "<ROUND_02_SCRATCH>/repaired-controls-meta.json",
+      "size": 361
+    },
+    {
+      "id": "R2-IV-099",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/repaired-controls.log",
+      "sha256": "4864ed7fe3e00f6fec80f4ce6fe422a716018f80b2f59d4f64b6ae2593a41ec3",
+      "sourcePath": "<ROUND_02_SCRATCH>/repaired-controls.log",
+      "size": 833
+    },
+    {
+      "id": "R2-IV-100",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/repaired-original-controls.json",
+      "sha256": "53b1ae61c841e0b027cacbac2a01fd836c97809d8d195261329de753365151f3",
+      "sourcePath": "<ROUND_02_SCRATCH>/repaired-original-controls.json",
+      "size": 1503
+    },
+    {
+      "id": "R2-IV-101",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/repaired_controls.py",
+      "sha256": "92c00da5ada366f6058ceb167e38a044b3acae21f6712721b417f66d9bf6e6e7",
+      "sourcePath": "<ROUND_02_SCRATCH>/repaired_controls.py",
+      "size": 4182
+    },
+    {
+      "id": "R2-IV-102",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/replay_old_exact.py",
+      "sha256": "7231fb5df1af83fc43914235ffd69d05b71e131c9d9a8726a6784b71ccef879b",
+      "sourcePath": "<ROUND_02_SCRATCH>/replay_old_exact.py",
+      "size": 1827
+    },
+    {
+      "id": "R2-IV-103",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/retry_unit.py",
+      "sha256": "e2fbee184b981583977e9cea8ab9edb6f91cac10272e5a91591348da08fc6eb2",
+      "sourcePath": "<ROUND_02_SCRATCH>/retry_unit.py",
+      "size": 337
+    },
+    {
+      "id": "R2-IV-104",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/review-environment-meta.json",
+      "sha256": "c32009310ecf619cce86d6c1b1c13055fe8c3ee62817468de7eb74fdab08bf8d",
+      "sourcePath": "<ROUND_02_SCRATCH>/review-environment-meta.json",
+      "size": 1137
+    },
+    {
+      "id": "R2-IV-105",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/review-environment.log",
+      "sha256": "a10cbad1972a0ea9e0c1ab916d82c44f6c98291f282771ee15dad6c8271f3689",
+      "sourcePath": "<ROUND_02_SCRATCH>/review-environment.log",
+      "size": 990
+    },
+    {
+      "id": "R2-IV-106",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/run_checks.py",
+      "sha256": "701e251af556002df20dc571de970a35742fd88a785d2c5173769e41e0bb49a8",
+      "sourcePath": "<ROUND_02_SCRATCH>/run_checks.py",
+      "size": 1645
+    },
+    {
+      "id": "R2-IV-107",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/run_review.py",
+      "sha256": "e0525b089c2d073e0d42fd89b36bb8548b06e021cc472c75e3fd0b9378b90a0d",
+      "sourcePath": "<ROUND_02_SCRATCH>/run_review.py",
+      "size": 3507
+    },
+    {
+      "id": "R2-IV-108",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/source-architecture-review-meta.json",
+      "sha256": "5ff0f473a15adff509dfe856bdc8150c9954953340a390f288074913488c4d8b",
+      "sourcePath": "<ROUND_02_SCRATCH>/source-architecture-review-meta.json",
+      "size": 370
+    },
+    {
+      "id": "R2-IV-109",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/source-architecture-review.json",
+      "sha256": "8d1700a77b58da952bac688f24e4661b6c99196782930df1b0894b60f353d8e2",
+      "sourcePath": "<ROUND_02_SCRATCH>/source-architecture-review.json",
+      "size": 7773
+    },
+    {
+      "id": "R2-IV-110",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/source-architecture-review.log",
+      "sha256": "f7f70d6fba5791ab525ffd1c17b744353a9fbaf715d2b721fbc8dbdb0edd89fe",
+      "sourcePath": "<ROUND_02_SCRATCH>/source-architecture-review.log",
+      "size": 139
+    },
+    {
+      "id": "R2-IV-111",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/source_architecture_review.py",
+      "sha256": "0346994b752684d48c5088fbe704673a5e5fdf5d915ccde65adb52dc950045af",
+      "sourcePath": "<ROUND_02_SCRATCH>/source_architecture_review.py",
+      "size": 3397
+    },
+    {
+      "id": "R2-IV-112",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/stage6-capture-meta.json",
+      "sha256": "e28cb71e3272edf0b525e4108dbd644da11e6036703e7ccbe87ea50e9c296716",
+      "sourcePath": "<ROUND_02_SCRATCH>/stage6-capture-meta.json",
+      "size": 491
+    },
+    {
+      "id": "R2-IV-113",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/stage6-capture.log",
+      "sha256": "0a3595c84e729771aea312594c3d016f3485052f8eaca18946fb18fe2fea717e",
+      "sourcePath": "<ROUND_02_SCRATCH>/stage6-capture.log",
+      "size": 1175
+    },
+    {
+      "id": "R2-IV-114",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/stage6-evidence-meta.json",
+      "sha256": "801fe60727fe42359e3a17940140ddb4403f2bcf2f619d692a0195f7e32ac981",
+      "sourcePath": "<ROUND_02_SCRATCH>/stage6-evidence-meta.json",
+      "size": 492
+    },
+    {
+      "id": "R2-IV-115",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/stage6-evidence.log",
+      "sha256": "6213a0bc401ba8699365fe57ae97bef7a6f6734e73f6fdeab25312db11e5d7f7",
+      "sourcePath": "<ROUND_02_SCRATCH>/stage6-evidence.log",
+      "size": 1631
+    },
+    {
+      "id": "R2-IV-116",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/stage6-gate-meta.json",
+      "sha256": "5eed627be38b87be705cd91cf03f8936a26b616e7c2650c892ba801bc231af76",
+      "sourcePath": "<ROUND_02_SCRATCH>/stage6-gate-meta.json",
+      "size": 488
+    },
+    {
+      "id": "R2-IV-117",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/stage6-gate.log",
+      "sha256": "c1ffeeacedbb581461bced48fe29b1fe9e5a4caa9baeaf7f63287b64969cce02",
+      "sourcePath": "<ROUND_02_SCRATCH>/stage6-gate.log",
+      "size": 1570
+    },
+    {
+      "id": "R2-IV-118",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/review/vitest.xml",
+      "sha256": "e005f93fae91b289aa49ece9016a26cacb021f86a890f08b3a55710d0808429f",
+      "sourcePath": "<ROUND_02_SCRATCH>/vitest.xml",
+      "size": 18103
+    },
+    {
+      "id": "R2-IV-119",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/approved-tools/capture_stage6.py",
+      "sha256": "631fbf6b94bdcfd73a5d38368426827d9f0bfbc950b54f68ef2135d07a6a26a8",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/approved-tools/capture_stage6.py",
+      "size": 19311
+    },
+    {
+      "id": "R2-IV-120",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/approved-tools/stage6_browser_observe.mjs",
+      "sha256": "c82210bcce3c996c9e977add145e8e6e036a6d3dcdc71c8e403e58d4fb195bc3",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/approved-tools/stage6_browser_observe.mjs",
+      "size": 3972
+    },
+    {
+      "id": "R2-IV-121",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/approved-tools/stage6_evidence.py",
+      "sha256": "9797da1a271f93776731cda1c6b4f1366050209e7e48baf90d4251c5e6ad65c0",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/approved-tools/stage6_evidence.py",
+      "size": 11928
+    },
+    {
+      "id": "R2-IV-122",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/approved-tools/stage6_gate.py",
+      "sha256": "369aab1c31d83c1b82a596e6083eea0b0e76565be8ba17045df7303118fcc7fa",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/approved-tools/stage6_gate.py",
+      "size": 43210
+    },
+    {
+      "id": "R2-IV-123",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/approved-tools/stage6_infra_smoke.py",
+      "sha256": "b707e06e8bafb77f8a9ddc35eb96e4a12f6ddfa3d9477211b2fb130b55fcfaa6",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/approved-tools/stage6_infra_smoke.py",
+      "size": 31546
+    },
+    {
+      "id": "R2-IV-124",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/approved-tools/stage6_observe.py",
+      "sha256": "5a3d7d0a4072f04b49ff903af2ae5020b5cee0b6c88521b1e0bd96aa39b9effa",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/approved-tools/stage6_observe.py",
+      "size": 6249
+    },
+    {
+      "id": "R2-IV-125",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/approved-tools/stage6_verifications.json",
+      "sha256": "c3b86dbd9920e85f12846b886a7a8742b68c7d0ad511cf479d24657c38217c73",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/approved-tools/stage6_verifications.json",
+      "size": 5798
+    },
+    {
+      "id": "R2-IV-126",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/approved-tools/stage_gate.py",
+      "sha256": "08c878ee60efb1f92fc53b797885194f476d4494cb1169c06c2324147ab8385b",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/approved-tools/stage_gate.py",
+      "size": 39368
+    },
+    {
+      "id": "R2-IV-127",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/approved-tools/test_stage6_capture.py",
+      "sha256": "aa1a29353bc496300c02e76eaef6cb0f7845a204fe6fceee204e1ac002663db6",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/approved-tools/test_stage6_capture.py",
+      "size": 4717
+    },
+    {
+      "id": "R2-IV-128",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/approved-tools/test_stage6_evidence.py",
+      "sha256": "49d1604fed58b56f1a2c7aab564ac37baf07066d042e4a4d760dc44314449eb4",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/approved-tools/test_stage6_evidence.py",
+      "size": 9260
+    },
+    {
+      "id": "R2-IV-129",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/approved-tools/test_stage6_gate.py",
+      "sha256": "e024ffdd4e0e2259c0aaad799c8ff84116f22e0d828e3911ecf12c8b324df321",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/approved-tools/test_stage6_gate.py",
+      "size": 7723
+    },
+    {
+      "id": "R2-IV-130",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/approved-tools/test_stage_gate.py",
+      "sha256": "4c38a5e061d8758f9f1e3154c4a080149d4cbc521c50c4a5f99259918e1a2905",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/approved-tools/test_stage_gate.py",
+      "size": 16937
+    },
+    {
+      "id": "R2-IV-131",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/cli-assertion-mismatch.json",
+      "sha256": "ea0c49ffd90afe5fdfadda81375e70522cf478e063efa4fe8863f1948f54e706",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/cli-assertion-mismatch.json",
+      "size": 344
+    },
+    {
+      "id": "R2-IV-132",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/cli-assertion-mismatch.log",
+      "sha256": "8e5d7a933f671fd946c59e250d125e6df72a6366ffd4c35d1ae8e1b905b59e68",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/cli-assertion-mismatch.log",
+      "size": 142
+    },
+    {
+      "id": "R2-IV-133",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/cli-candidate-mismatch.json",
+      "sha256": "130b005d0f24418140ec4db232b5c687d7fc0cec2f75e212e44dcba5ce5e27c0",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/cli-candidate-mismatch.json",
+      "size": 319
+    },
+    {
+      "id": "R2-IV-134",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/cli-candidate-mismatch.log",
+      "sha256": "d342719f6c34bd7509f4183c29c7694b2aa8dc0e0101258651d116d36e6314cb",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/cli-candidate-mismatch.log",
+      "size": 117
+    },
+    {
+      "id": "R2-IV-135",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/cli-command-mismatch.json",
+      "sha256": "3849b842c245687f65ac44848f5b272215a200e5529509882b1b0954e76a3c51",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/cli-command-mismatch.json",
+      "size": 358
+    },
+    {
+      "id": "R2-IV-136",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/cli-command-mismatch.log",
+      "sha256": "53bab274be50792f4f9b4361504c32c2f8df800d6a9546bb585991c0bc8a36f9",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/cli-command-mismatch.log",
+      "size": 154
+    },
+    {
+      "id": "R2-IV-137",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/cli-failed-check.json",
+      "sha256": "f988ba136177b1bd9111149de6d965e244ffc6e49a002cff25797c8555bf9904",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/cli-failed-check.json",
+      "size": 322
+    },
+    {
+      "id": "R2-IV-138",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/cli-failed-check.log",
+      "sha256": "0acb2fe94138d815693fa0b366b1025091c93f551136bd96a10c34f1e31295b9",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/cli-failed-check.log",
+      "size": 114
+    },
+    {
+      "id": "R2-IV-139",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/cli-formal-refusal.json",
+      "sha256": "34800e1444e20eca7ca562a1f087dda1360bc39533005691f18e8e5d5104ddb3",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/cli-formal-refusal.json",
+      "size": 315
+    },
+    {
+      "id": "R2-IV-140",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/cli-formal-refusal.log",
+      "sha256": "3f7310dbdb3ed69997161fe89bd191a3218b9332f79f33ea4330bd2c327fba78",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/cli-formal-refusal.log",
+      "size": 147
+    },
+    {
+      "id": "R2-IV-141",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/cli-missing-evidence.json",
+      "sha256": "e576ac458a8950df3a96d8b64317f02f980ab23d0737c668c059f61a5e1d0e32",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/cli-missing-evidence.json",
+      "size": 331
+    },
+    {
+      "id": "R2-IV-142",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/cli-missing-evidence.log",
+      "sha256": "0bae7a3b4135b1bb0c91026a93b4644bea370ff87d148659903e8fa35e328ee0",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/cli-missing-evidence.log",
+      "size": 127
+    },
+    {
+      "id": "R2-IV-143",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/cli-missing-fault.json",
+      "sha256": "978324314d7afe256a262a5778f648088312f2d70b5d2abeb69e2e6174267f02",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/cli-missing-fault.json",
+      "size": 364
+    },
+    {
+      "id": "R2-IV-144",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/cli-missing-fault.log",
+      "sha256": "772e66b973e5158caade47704a09277f0989020dbea761797d16f5b5aa952fb9",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/cli-missing-fault.log",
+      "size": 157
+    },
+    {
+      "id": "R2-IV-145",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/cli-missing-reconciliation.json",
+      "sha256": "7180c1644fc2e84f73f4a5e53acb493606068ddcb482c652fac7419238a443f5",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/cli-missing-reconciliation.json",
+      "size": 358
+    },
+    {
+      "id": "R2-IV-146",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/cli-missing-reconciliation.log",
+      "sha256": "94d4d2706c70895827ebeab3c7611259653f5794a26a93385cfe95bc2dd3314c",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/cli-missing-reconciliation.log",
+      "size": 160
+    },
+    {
+      "id": "R2-IV-147",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/cli-missing-snapshots.json",
+      "sha256": "58f47df604109f504b3ca7c24c8aa43bbcd849ee183746d61fe498399cd73457",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/cli-missing-snapshots.json",
+      "size": 364
+    },
+    {
+      "id": "R2-IV-148",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/cli-missing-snapshots.log",
+      "sha256": "4aac58767aaa5924d830fa10c103698fef2d7f1c0d35ca745b8dd6dcd973c896",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/cli-missing-snapshots.log",
+      "size": 161
+    },
+    {
+      "id": "R2-IV-149",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/cli-missing-sse.json",
+      "sha256": "08b457d4f3a8300adb586c2a122aa564c39b626713dc89cb6f0b1a909e7dcf45",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/cli-missing-sse.json",
+      "size": 368
+    },
+    {
+      "id": "R2-IV-150",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/cli-missing-sse.log",
+      "sha256": "c80edbc7289d31243f62ebaa607f44e1498376aad06681204d3076c5d45ca0c4",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/cli-missing-sse.log",
+      "size": 159
+    },
+    {
+      "id": "R2-IV-151",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/cli-mock-http.json",
+      "sha256": "d728bf31325272637d8cc7bcd782b43abaa5d36c9a19a6e481abf44eb42484a5",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/cli-mock-http.json",
+      "size": 356
+    },
+    {
+      "id": "R2-IV-152",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/cli-mock-http.log",
+      "sha256": "796c673d6fd1fe45e71eb20b116c05e063eff1d9fb7c63eb6d47a97519478323",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/cli-mock-http.log",
+      "size": 145
+    },
+    {
+      "id": "R2-IV-153",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/cli-open-major.json",
+      "sha256": "dd364ae9e9690e85d7d61134d3564cfdf10ffd3a18654db525c7bb7d16fe2965",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/cli-open-major.json",
+      "size": 323
+    },
+    {
+      "id": "R2-IV-154",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/cli-open-major.log",
+      "sha256": "8edf6be0799e2819c1afdbc8c4440b35d1c6d6a9bb9b55f9d203a42b307e4171",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/cli-open-major.log",
+      "size": 113
+    },
+    {
+      "id": "R2-IV-155",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/cli-overall-blocked.json",
+      "sha256": "7e22b82183282822fd91b68d8fd27e711546fec25db4ea870bae5f9ba3c4a664",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/cli-overall-blocked.json",
+      "size": 323
+    },
+    {
+      "id": "R2-IV-156",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/cli-overall-blocked.log",
+      "sha256": "cb45f743560e4091c4b75bf9db561107085dc95dd7c9e9744c43df4bdbdd3104",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/cli-overall-blocked.log",
+      "size": 118
+    },
+    {
+      "id": "R2-IV-157",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/cli-overall-failed.json",
+      "sha256": "b00827bb211b38dbbb4aa8e9a42add76ba26d0993d127719feb0851c96b8b12b",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/cli-overall-failed.json",
+      "size": 321
+    },
+    {
+      "id": "R2-IV-158",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/cli-overall-failed.log",
+      "sha256": "fc0986b6111d5065a9748d7e4dddc7d662989861ae7f3306d02358812a3e8df6",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/cli-overall-failed.log",
+      "size": 115
+    },
+    {
+      "id": "R2-IV-159",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/cli-overall-mismatch.json",
+      "sha256": "8bb447dc68362574ea14623621f83e1f73b97ee805d2ae61738d27123ca26660",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/cli-overall-mismatch.json",
+      "size": 330
+    },
+    {
+      "id": "R2-IV-160",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/cli-overall-mismatch.log",
+      "sha256": "fe382acf94092573d903484d76e7b0f35fd1c4ff513a89b2776cc604426f7ab3",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/cli-overall-mismatch.log",
+      "size": 126
+    },
+    {
+      "id": "R2-IV-161",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/cli-positive.json",
+      "sha256": "229e36173891f8e23249448b28559ad3b175e86cafa5a21cf719e2a17775faa2",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/cli-positive.json",
+      "size": 1106
+    },
+    {
+      "id": "R2-IV-162",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/cli-positive.log",
+      "sha256": "ac4bbeba288925fbc2d17dba29aa37427edb5148917d4ebc4da603e318e00bec",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/cli-positive.log",
+      "size": 122
+    },
+    {
+      "id": "R2-IV-163",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/cli-reviewer-duplicate-overall-heading.json",
+      "sha256": "ea409bfb446aa33fc9f324cc99e6ab2ed383c286edbf3c523fa7bce9fc57d6a2",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/cli-reviewer-duplicate-overall-heading.json",
+      "size": 330
+    },
+    {
+      "id": "R2-IV-164",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/cli-reviewer-duplicate-overall-heading.log",
+      "sha256": "b0ea8d66b809b650e47579db4d5524be31fa40cc297e4535c45cb51b59a02665",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/cli-reviewer-duplicate-overall-heading.log",
+      "size": 144
+    },
+    {
+      "id": "R2-IV-165",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/cli-reviewer-duplicate-recovery-receipt.json",
+      "sha256": "7451a552b09f03303d54b0ac91c5425fb5098b37ef159338201a1fd948daacc8",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/cli-reviewer-duplicate-recovery-receipt.json",
+      "size": 364
+    },
+    {
+      "id": "R2-IV-166",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/cli-reviewer-duplicate-recovery-receipt.log",
+      "sha256": "4d8be109863b6a784b2eab3f437dc7a947e1232758827d9df237a2a49c3af22f",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/cli-reviewer-duplicate-recovery-receipt.log",
+      "size": 179
+    },
+    {
+      "id": "R2-IV-167",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/cli-reviewer-missing-json-status.json",
+      "sha256": "96f2e250619c91e0c26271cd608ac96a0f973a8296fe1c1e7dee6a38e2c4859d",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/cli-reviewer-missing-json-status.json",
+      "size": 330
+    },
+    {
+      "id": "R2-IV-168",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/cli-reviewer-missing-json-status.log",
+      "sha256": "f4e4484d6f443ceca9e9b8db1787f003473aeb790aac7fe8877be0cd1d45a1c0",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/cli-reviewer-missing-json-status.log",
+      "size": 138
+    },
+    {
+      "id": "R2-IV-169",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/cli-reviewer-original-http_sse_trace.json",
+      "sha256": "1d7e8670cd0c437af07bd62d76afb21cf7393ecbdfa3d776924d1035a6af8465",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/cli-reviewer-original-http_sse_trace.json",
+      "size": 356
+    },
+    {
+      "id": "R2-IV-170",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/cli-reviewer-original-http_sse_trace.log",
+      "sha256": "ac5dfa4ddcae54f526544d128394791e3a874ddbb0268bf94f35684899adc6a5",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/cli-reviewer-original-http_sse_trace.log",
+      "size": 168
+    },
+    {
+      "id": "R2-IV-171",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/cli-reviewer-original-state_trace.json",
+      "sha256": "d29960f998786e05f82a705eefe66500bbbbdf4510f7b0e0ff96446517c944ae",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/cli-reviewer-original-state_trace.json",
+      "size": 364
+    },
+    {
+      "id": "R2-IV-172",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/cli-reviewer-original-state_trace.log",
+      "sha256": "0d86bfcb8f71d4cd960823a4081aba0fcfdbcafe94d432ceae9fb2b1f74cc20a",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/cli-reviewer-original-state_trace.log",
+      "size": 173
+    },
+    {
+      "id": "R2-IV-173",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/cli-reviewer-overall-original.json",
+      "sha256": "25617f3af143ad9b0a98dce289502b400aa02b5d1ad4dde03157e1e78698665d",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/cli-reviewer-overall-original.json",
+      "size": 330
+    },
+    {
+      "id": "R2-IV-174",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/cli-reviewer-overall-original.log",
+      "sha256": "7730a65feba194caca6b83f309d7611c34e1e08b088e4bf14b00edd8830855dc",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/cli-reviewer-overall-original.log",
+      "size": 135
+    },
+    {
+      "id": "R2-IV-175",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/cli-reviewer-wrong-http-state.json",
+      "sha256": "512ca11672db6825653f85df0ea1b3b54d5ed7c4aeb665684f944ace53780081",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/cli-reviewer-wrong-http-state.json",
+      "size": 356
+    },
+    {
+      "id": "R2-IV-176",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/cli-reviewer-wrong-http-state.log",
+      "sha256": "de8300407168f497af834768b2cfed746cb1e43532caaf9a8947c75ce0a181e0",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/cli-reviewer-wrong-http-state.log",
+      "size": 161
+    },
+    {
+      "id": "R2-IV-177",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/infrastructure-sample-report.json",
+      "sha256": "45c5b99d8e13fc5df6e4ec9c5f0f6908ab9a500d10219228e3e5609e2477d523",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/infrastructure-sample-report.json",
+      "size": 622
+    },
+    {
+      "id": "R2-IV-178",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/input/capture.json",
+      "sha256": "09c97865ddae28623e6bdc03b77e4ed9e0c541a4733a7facefe387ee7f088f0d",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/input/capture.json",
+      "size": 1213
+    },
+    {
+      "id": "R2-IV-179",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/input/command.log",
+      "sha256": "5cae2388e895260ce1900c057a87bf2aa4ffb0bf2e6b57778b37fbd0339c5814",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/input/command.log",
+      "size": 41
+    },
+    {
+      "id": "R2-IV-180",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/runner/browser.mjs",
+      "sha256": "600619ceb11e58816048be786ab814654dc8a4af464d07cc520741eb1c709e60",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/runner/browser.mjs",
+      "size": 4384
+    },
+    {
+      "id": "R2-IV-181",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/runner/build_front.py",
+      "sha256": "397366a8c8090e2da736d3591fa03d2d18985e5b35791b521474618f413fa558",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/runner/build_front.py",
+      "size": 135
+    },
+    {
+      "id": "R2-IV-182",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/runner/docs/development/acceptance/stage-06/repair-01/evidence-index.json",
+      "sha256": "583b0aecb6d43db6f2f976d66f379a7c84daa9555d51298f4eceedec6cf022dd",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/runner/docs/development/acceptance/stage-06/repair-01/evidence-index.json",
+      "size": 25444
+    },
+    {
+      "id": "R2-IV-183",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/runner/index.html",
+      "sha256": "de18b82afceafb9ccae1fa09010ce077f5d3927f47008dc0dc83005b2e1f8f79",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/runner/index.html",
+      "size": 725
+    },
+    {
+      "id": "R2-IV-184",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/runner/restart.py",
+      "sha256": "4bb26d950c2561e725b1b75a206b37ef843bde27ea4f6795d622560a8fafe534",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/runner/restart.py",
+      "size": 1582
+    },
+    {
+      "id": "R2-IV-185",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/runner/Sample.java",
+      "sha256": "1a7a1ad94b6a23cd8a29ea15c5d9db4daa447ab22480319a128d4d6548ac1dae",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/runner/Sample.java",
+      "size": 3165
+    },
+    {
+      "id": "R2-IV-186",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/sample-source/browser.mjs",
+      "sha256": "600619ceb11e58816048be786ab814654dc8a4af464d07cc520741eb1c709e60",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/sample-source/browser.mjs",
+      "size": 4384
+    },
+    {
+      "id": "R2-IV-187",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/sample-source/build_front.py",
+      "sha256": "397366a8c8090e2da736d3591fa03d2d18985e5b35791b521474618f413fa558",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/sample-source/build_front.py",
+      "size": 135
+    },
+    {
+      "id": "R2-IV-188",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/sample-source/docs/development/acceptance/stage-06/attempt-01/evidence-index.json",
+      "sha256": "caead1946ad77e41ff4d9f6ecb9b6951af556350f36efffa17340dc11c9cf036",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/sample-source/docs/development/acceptance/stage-06/attempt-01/evidence-index.json",
+      "size": 10997
+    },
+    {
+      "id": "R2-IV-189",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/sample-source/docs/development/acceptance/stage-06/attempt-01/result.json",
+      "sha256": "a5c010e0e6927162231bb4b1843cf31629da2c2fb0d4397f602baa1d9b71f054",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/sample-source/docs/development/acceptance/stage-06/attempt-01/result.json",
+      "size": 3874
+    },
+    {
+      "id": "R2-IV-190",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/sample-source/docs/development/acceptance/stage-06/attempt-01/review.md",
+      "sha256": "5e1976d18ba4c196f6753c2a95f8f57907bb37395ffa6af9a5a34a99ad8b9256",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/sample-source/docs/development/acceptance/stage-06/attempt-01/review.md",
+      "size": 111
+    },
+    {
+      "id": "R2-IV-191",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/sample-source/docs/development/acceptance/stage-06/baseline.json",
+      "sha256": "204ba25c42b8bfe5d10562e5334f247a7d5b7b536c0a9dfad5de9fc0ac76cd85",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/sample-source/docs/development/acceptance/stage-06/baseline.json",
+      "size": 108
+    },
+    {
+      "id": "R2-IV-192",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/sample-source/docs/development/acceptance/stage-06/candidate.json",
+      "sha256": "cf3cd57817ca9a90d490d73e31bbc6d5073b29e21a41369d78b574fdc9c55d74",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/sample-source/docs/development/acceptance/stage-06/candidate.json",
+      "size": 323
+    },
+    {
+      "id": "R2-IV-193",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/sample-source/docs/development/acceptance/stage-06/check-manifest.draft.json",
+      "sha256": "00b7675481ea6b38faf12c2e895b71b2b46360812582a3107482645232b2ee16",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/sample-source/docs/development/acceptance/stage-06/check-manifest.draft.json",
+      "size": 11794
+    },
+    {
+      "id": "R2-IV-194",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/sample-source/docs/development/acceptance/stage-06/check-manifest.json",
+      "sha256": "6b311b4b55afe37e6531157fa512062cefd35fc4144937c46794600ed35da515",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/sample-source/docs/development/acceptance/stage-06/check-manifest.json",
+      "size": 13139
+    },
+    {
+      "id": "R2-IV-195",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/sample-source/docs/development/acceptance/stage-06/check-manifest.sha256",
+      "sha256": "e3160c050e3bdb4db0cad6054f70342f75c5cd2487d7b9ff3610a9455cb50174",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/sample-source/docs/development/acceptance/stage-06/check-manifest.sha256",
+      "size": 86
+    },
+    {
+      "id": "R2-IV-196",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/sample-source/docs/development/acceptance/stage-06/repair-01/evidence-index.json",
+      "sha256": "583b0aecb6d43db6f2f976d66f379a7c84daa9555d51298f4eceedec6cf022dd",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/sample-source/docs/development/acceptance/stage-06/repair-01/evidence-index.json",
+      "size": 25444
+    },
+    {
+      "id": "R2-IV-197",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/sample-source/index.html",
+      "sha256": "de18b82afceafb9ccae1fa09010ce077f5d3927f47008dc0dc83005b2e1f8f79",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/sample-source/index.html",
+      "size": 725
+    },
+    {
+      "id": "R2-IV-198",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/sample-source/restart.py",
+      "sha256": "4bb26d950c2561e725b1b75a206b37ef843bde27ea4f6795d622560a8fafe534",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/sample-source/restart.py",
+      "size": 1582
+    },
+    {
+      "id": "R2-IV-199",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/sample-source/Sample.java",
+      "sha256": "1a7a1ad94b6a23cd8a29ea15c5d9db4daa447ab22480319a128d4d6548ac1dae",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/sample-source/Sample.java",
+      "size": 3165
+    },
+    {
+      "id": "R2-IV-200",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/stage6-browser/backend-1.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/stage6-browser/backend-1.log",
+      "size": 0
+    },
+    {
+      "id": "R2-IV-201",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/stage6-browser/browser-1.log",
+      "sha256": "9011f777b1da1f37d8629731c3757df00fa42130babacd0966fff9221214a20e",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/stage6-browser/browser-1.log",
+      "size": 320
+    },
+    {
+      "id": "R2-IV-202",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/stage6-browser/build-backend.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/stage6-browser/build-backend.log",
+      "size": 0
+    },
+    {
+      "id": "R2-IV-203",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/stage6-browser/build-frontend.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/stage6-browser/build-frontend.log",
+      "size": 0
+    },
+    {
+      "id": "R2-IV-204",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/stage6-browser/capture.json",
+      "sha256": "98101f2e1918ddf78cbb74bbb45ead4bf3484421eb4c270ab13b2ba8654af8f1",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/stage6-browser/capture.json",
+      "size": 10994
+    },
+    {
+      "id": "R2-IV-205",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/stage6-browser/command-1.log",
+      "sha256": "d462cc0e456f609ef764b863930d3510dbc068809b35e2973d7eeae2d62748d5",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/stage6-browser/command-1.log",
+      "size": 52
+    },
+    {
+      "id": "R2-IV-206",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/stage6-browser/cycle-1/assertions.json",
+      "sha256": "c1ece9501a6aaa3ffa5b0ae1ded72c6b95ec8e23f992c725e531a074de8c606a",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/stage6-browser/cycle-1/assertions.json",
+      "size": 374
+    },
+    {
+      "id": "R2-IV-207",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/stage6-browser/cycle-1/browser.json",
+      "sha256": "95e31d686a206a3169671cae1b0ec1a13d6f530cbac37752ac1739397ae3ec78",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/stage6-browser/cycle-1/browser.json",
+      "size": 592
+    },
+    {
+      "id": "R2-IV-208",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/stage6-browser/cycle-1/devtools/dom-contract.json",
+      "sha256": "17e6971ca365a5237b76db0f400811eb9fd0d36f09e31fde5319c349a1e2ab29",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/stage6-browser/cycle-1/devtools/dom-contract.json",
+      "size": 320
+    },
+    {
+      "id": "R2-IV-209",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/stage6-browser/cycle-1/devtools/network.json",
+      "sha256": "0e4772a605e780eb90ce34f0918f67069d00fa795bc2b7738c5d757a384cc9f9",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/stage6-browser/cycle-1/devtools/network.json",
+      "size": 389
+    },
+    {
+      "id": "R2-IV-210",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/stage6-browser/cycle-1/devtools/observer.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/stage6-browser/cycle-1/devtools/observer.log",
+      "size": 0
+    },
+    {
+      "id": "R2-IV-211",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/stage6-browser/cycle-1/devtools/rendered.json",
+      "sha256": "8f05e70427d5c8f194fb3d41264c722587f851e2bbc2ca70f010624a53681343",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/stage6-browser/cycle-1/devtools/rendered.json",
+      "size": 47
+    },
+    {
+      "id": "R2-IV-212",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/stage6-browser/cycle-1/devtools/target.json",
+      "sha256": "2a09402ee38f89f8c9dde46de4586d7a670f65a27c5d9a1036bb3f93df3f2a65",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/stage6-browser/cycle-1/devtools/target.json",
+      "size": 398
+    },
+    {
+      "id": "R2-IV-213",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/stage6-browser/cycle-1/http.json",
+      "sha256": "cf2d6d9afbb24c22c7857650f821ba9651f623672fd2fac34e24d76d91817df7",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/stage6-browser/cycle-1/http.json",
+      "size": 707
+    },
+    {
+      "id": "R2-IV-214",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/stage6-browser/cycle-1/screen.png",
+      "sha256": "87ae6691b2896a98faba6cbb4479e6ef6cb3468e235fb877dbfd2cac98ff7eba",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/stage6-browser/cycle-1/screen.png",
+      "size": 4023
+    },
+    {
+      "id": "R2-IV-215",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/stage6-browser/frontend-1.log",
+      "sha256": "97f1096cb05175472134c4762a65724db72f25f1c162f7c5f133da9f19a9172a",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/stage6-browser/frontend-1.log",
+      "size": 304
+    },
+    {
+      "id": "R2-IV-216",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/stage6-jvm-recovery/backend-1.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/stage6-jvm-recovery/backend-1.log",
+      "size": 0
+    },
+    {
+      "id": "R2-IV-217",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/stage6-jvm-recovery/backend-2.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/stage6-jvm-recovery/backend-2.log",
+      "size": 0
+    },
+    {
+      "id": "R2-IV-218",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/stage6-jvm-recovery/build-backend.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/stage6-jvm-recovery/build-backend.log",
+      "size": 0
+    },
+    {
+      "id": "R2-IV-219",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/stage6-jvm-recovery/capture.json",
+      "sha256": "92d65dd3fd097dc53868286b933df42468845ac7ac467581e7b94bcccbb2656a",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/stage6-jvm-recovery/capture.json",
+      "size": 10791
+    },
+    {
+      "id": "R2-IV-220",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/stage6-jvm-recovery/command-1.log",
+      "sha256": "0fa1382cb0e0b253d70d300b990e255f178ac57520a032b9cf87dc0c75636d69",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/stage6-jvm-recovery/command-1.log",
+      "size": 28
+    },
+    {
+      "id": "R2-IV-221",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/stage6-jvm-recovery/command-2.log",
+      "sha256": "9e6ed34699c44b0df255b2437e83aed6e708a2cea2491fee32217c349fca0f7c",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/stage6-jvm-recovery/command-2.log",
+      "size": 28
+    },
+    {
+      "id": "R2-IV-222",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/stage6-jvm-recovery/cycle-1/assertions.json",
+      "sha256": "47680300e91954e7f679733bfc76dc4982712439b601ee51124735b734e7d9b2",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/stage6-jvm-recovery/cycle-1/assertions.json",
+      "size": 676
+    },
+    {
+      "id": "R2-IV-223",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/stage6-jvm-recovery/cycle-1/state.json",
+      "sha256": "df6b194e23bfa3efd3cf5a6a9c5ee21307a6aaebdd7d54352b6f21e9388c8f7d",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/stage6-jvm-recovery/cycle-1/state.json",
+      "size": 612
+    },
+    {
+      "id": "R2-IV-224",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/stage6-jvm-recovery/cycle-2/assertions.json",
+      "sha256": "e8edbbf3fc709212b99f579071f660fd19bc201a906c0e4ad1b037403abc8249",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/stage6-jvm-recovery/cycle-2/assertions.json",
+      "size": 602
+    },
+    {
+      "id": "R2-IV-225",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/cli-verified/stage6-jvm-recovery/cycle-2/state.json",
+      "sha256": "840f466331cbbb38aa3669fab90d9ed413c33ffbd6018bea0d25718fc44c1268",
+      "sourcePath": "<ROUND_02_SCRATCH>/cli-verified/stage6-jvm-recovery/cycle-2/state.json",
+      "size": 538
+    },
+    {
+      "id": "R2-IV-226",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/approved-tools/capture_stage6.py",
+      "sha256": "631fbf6b94bdcfd73a5d38368426827d9f0bfbc950b54f68ef2135d07a6a26a8",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/approved-tools/capture_stage6.py",
+      "size": 19311
+    },
+    {
+      "id": "R2-IV-227",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/approved-tools/stage6_browser_observe.mjs",
+      "sha256": "c82210bcce3c996c9e977add145e8e6e036a6d3dcdc71c8e403e58d4fb195bc3",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/approved-tools/stage6_browser_observe.mjs",
+      "size": 3972
+    },
+    {
+      "id": "R2-IV-228",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/approved-tools/stage6_evidence.py",
+      "sha256": "9797da1a271f93776731cda1c6b4f1366050209e7e48baf90d4251c5e6ad65c0",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/approved-tools/stage6_evidence.py",
+      "size": 11928
+    },
+    {
+      "id": "R2-IV-229",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/approved-tools/stage6_gate.py",
+      "sha256": "369aab1c31d83c1b82a596e6083eea0b0e76565be8ba17045df7303118fcc7fa",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/approved-tools/stage6_gate.py",
+      "size": 43210
+    },
+    {
+      "id": "R2-IV-230",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/approved-tools/stage6_infra_smoke.py",
+      "sha256": "b707e06e8bafb77f8a9ddc35eb96e4a12f6ddfa3d9477211b2fb130b55fcfaa6",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/approved-tools/stage6_infra_smoke.py",
+      "size": 31546
+    },
+    {
+      "id": "R2-IV-231",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/approved-tools/stage6_observe.py",
+      "sha256": "5a3d7d0a4072f04b49ff903af2ae5020b5cee0b6c88521b1e0bd96aa39b9effa",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/approved-tools/stage6_observe.py",
+      "size": 6249
+    },
+    {
+      "id": "R2-IV-232",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/approved-tools/stage6_verifications.json",
+      "sha256": "c3b86dbd9920e85f12846b886a7a8742b68c7d0ad511cf479d24657c38217c73",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/approved-tools/stage6_verifications.json",
+      "size": 5798
+    },
+    {
+      "id": "R2-IV-233",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/approved-tools/stage_gate.py",
+      "sha256": "08c878ee60efb1f92fc53b797885194f476d4494cb1169c06c2324147ab8385b",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/approved-tools/stage_gate.py",
+      "size": 39368
+    },
+    {
+      "id": "R2-IV-234",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/approved-tools/test_stage6_capture.py",
+      "sha256": "aa1a29353bc496300c02e76eaef6cb0f7845a204fe6fceee204e1ac002663db6",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/approved-tools/test_stage6_capture.py",
+      "size": 4717
+    },
+    {
+      "id": "R2-IV-235",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/approved-tools/test_stage6_evidence.py",
+      "sha256": "49d1604fed58b56f1a2c7aab564ac37baf07066d042e4a4d760dc44314449eb4",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/approved-tools/test_stage6_evidence.py",
+      "size": 9260
+    },
+    {
+      "id": "R2-IV-236",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/approved-tools/test_stage6_gate.py",
+      "sha256": "e024ffdd4e0e2259c0aaad799c8ff84116f22e0d828e3911ecf12c8b324df321",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/approved-tools/test_stage6_gate.py",
+      "size": 7723
+    },
+    {
+      "id": "R2-IV-237",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/approved-tools/test_stage_gate.py",
+      "sha256": "4c38a5e061d8758f9f1e3154c4a080149d4cbc521c50c4a5f99259918e1a2905",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/approved-tools/test_stage_gate.py",
+      "size": 16937
+    },
+    {
+      "id": "R2-IV-238",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/cli-assertion-mismatch.json",
+      "sha256": "8ea2062f810a2ac96721b832999dc20df8bee176be14d0c63e6759254c9606cc",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/cli-assertion-mismatch.json",
+      "size": 344
+    },
+    {
+      "id": "R2-IV-239",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/cli-assertion-mismatch.log",
+      "sha256": "25951dfbd5d5e667f776fae79aa6eed4ac34b399151e8eed59277e7b668ca383",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/cli-assertion-mismatch.log",
+      "size": 142
+    },
+    {
+      "id": "R2-IV-240",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/cli-candidate-mismatch.json",
+      "sha256": "5ff616623b7a9a72c6c18f22855a7db529554e1abcb6249461919b235af3f4b6",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/cli-candidate-mismatch.json",
+      "size": 319
+    },
+    {
+      "id": "R2-IV-241",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/cli-candidate-mismatch.log",
+      "sha256": "064f54f90690c8e025677eceaf0a2bb5453c58b9963082c54e2ece2ba782874f",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/cli-candidate-mismatch.log",
+      "size": 117
+    },
+    {
+      "id": "R2-IV-242",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/cli-command-mismatch.json",
+      "sha256": "46eb83ec0ce227ab4376a07cad258a5de09f59dc95e265fe14ac381fc1aea4bd",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/cli-command-mismatch.json",
+      "size": 358
+    },
+    {
+      "id": "R2-IV-243",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/cli-command-mismatch.log",
+      "sha256": "af3001c07c3252c4df9975312ccdb04022def39bc9f1b0a4381e957569cd64c0",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/cli-command-mismatch.log",
+      "size": 154
+    },
+    {
+      "id": "R2-IV-244",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/cli-failed-check.json",
+      "sha256": "a671496d1a8d1be5b7c05daab1ebb322c79f49832b4cee9df5647a60d3eb72cb",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/cli-failed-check.json",
+      "size": 322
+    },
+    {
+      "id": "R2-IV-245",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/cli-failed-check.log",
+      "sha256": "712a0c01eba7df8f557742852416c13078db6984f9feb756f4dcf77df07c9fa5",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/cli-failed-check.log",
+      "size": 114
+    },
+    {
+      "id": "R2-IV-246",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/cli-formal-refusal.json",
+      "sha256": "82f0a9bdee950e5f4fe8a51c714f983527dbdb72c87c2c439a115b0dc2787410",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/cli-formal-refusal.json",
+      "size": 315
+    },
+    {
+      "id": "R2-IV-247",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/cli-formal-refusal.log",
+      "sha256": "a15895384b87c58b764c052bb7676b2aec0883e5ff3d7759947956055cdf483e",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/cli-formal-refusal.log",
+      "size": 147
+    },
+    {
+      "id": "R2-IV-248",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/cli-missing-evidence.json",
+      "sha256": "7d0a7b8433818ff9eec31bdac7e7d90a7ac2bbcd778853d11c7b399565fa731d",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/cli-missing-evidence.json",
+      "size": 331
+    },
+    {
+      "id": "R2-IV-249",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/cli-missing-evidence.log",
+      "sha256": "fd8a96a4f3ddbddbebc14cf734b3d56e6a613257efa6f68b0e44af13384a395f",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/cli-missing-evidence.log",
+      "size": 127
+    },
+    {
+      "id": "R2-IV-250",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/cli-missing-fault.json",
+      "sha256": "254e1de0065da0e65e5cbaaf407ff981bff5677a0b1062bfe7378f54a01dda3d",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/cli-missing-fault.json",
+      "size": 364
+    },
+    {
+      "id": "R2-IV-251",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/cli-missing-fault.log",
+      "sha256": "cb33c966c7e294527a755bba5571010759b34dca0c6f85de1780ef103514a802",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/cli-missing-fault.log",
+      "size": 157
+    },
+    {
+      "id": "R2-IV-252",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/cli-missing-reconciliation.json",
+      "sha256": "d964dcae13562320c9c5530ab042a041d72964d8773e834394f32cd5bc237317",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/cli-missing-reconciliation.json",
+      "size": 358
+    },
+    {
+      "id": "R2-IV-253",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/cli-missing-reconciliation.log",
+      "sha256": "b1ff72852ca00aadceb1b6d3e83b6b367d30fd784aea0c8f41296033ccfe266e",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/cli-missing-reconciliation.log",
+      "size": 160
+    },
+    {
+      "id": "R2-IV-254",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/cli-missing-snapshots.json",
+      "sha256": "eb0fc8a259f8f6d93a06c87afad5fcb5a877320ed953153c330e84b93ce4a59b",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/cli-missing-snapshots.json",
+      "size": 364
+    },
+    {
+      "id": "R2-IV-255",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/cli-missing-snapshots.log",
+      "sha256": "2de05443ec6bcc49585fb914f5202b91ad46552e98e305ab767b561ce7ae66e2",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/cli-missing-snapshots.log",
+      "size": 161
+    },
+    {
+      "id": "R2-IV-256",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/cli-missing-sse.json",
+      "sha256": "45fcd2f2f3f3dbf6d9b2ee62d20a0d0a0e45395242e156985f36f1839c4a9da4",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/cli-missing-sse.json",
+      "size": 368
+    },
+    {
+      "id": "R2-IV-257",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/cli-missing-sse.log",
+      "sha256": "eda9c426233cff12e0b590d56ea2c98a947c48dc318eeb449b77caf8a9dc59a1",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/cli-missing-sse.log",
+      "size": 159
+    },
+    {
+      "id": "R2-IV-258",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/cli-mock-http.json",
+      "sha256": "3c9e5f3b70b58e240f28a3d28dd5276ef248057c04d2cd118fff4f716e587765",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/cli-mock-http.json",
+      "size": 356
+    },
+    {
+      "id": "R2-IV-259",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/cli-mock-http.log",
+      "sha256": "28aeb88347c769570167c0199437e0f2126b6798daed4b611c26c830a92476c7",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/cli-mock-http.log",
+      "size": 145
+    },
+    {
+      "id": "R2-IV-260",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/cli-open-major.json",
+      "sha256": "a562da43b16880e674d950af8b240cb5e47409ba3e4e4ded09c2de646365a1a7",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/cli-open-major.json",
+      "size": 323
+    },
+    {
+      "id": "R2-IV-261",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/cli-open-major.log",
+      "sha256": "f406d3a7e2e9755d282f0c6df3dac105f50dca52c0028168893ca716c51457e0",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/cli-open-major.log",
+      "size": 113
+    },
+    {
+      "id": "R2-IV-262",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/cli-overall-blocked.json",
+      "sha256": "0abbbf035683922faecce49deafd6fd350713fa3048fc010ba5c4014fa599e6e",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/cli-overall-blocked.json",
+      "size": 323
+    },
+    {
+      "id": "R2-IV-263",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/cli-overall-blocked.log",
+      "sha256": "815f3245bb4a10c3f8e96500392a83e5749310bf23a00bcd7c77fc466f155891",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/cli-overall-blocked.log",
+      "size": 118
+    },
+    {
+      "id": "R2-IV-264",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/cli-overall-failed.json",
+      "sha256": "2df79ce21ca97bbda503928dae547140274d692a4122de5907b4bfc28efffabb",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/cli-overall-failed.json",
+      "size": 321
+    },
+    {
+      "id": "R2-IV-265",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/cli-overall-failed.log",
+      "sha256": "069a6e3360b35545eecaaa4a20d0fc66f658b7d1589d169c792f2c8f1184b7a9",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/cli-overall-failed.log",
+      "size": 115
+    },
+    {
+      "id": "R2-IV-266",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/cli-overall-mismatch.json",
+      "sha256": "38976c09907902e23cfe231996491b6b335c3b70089f1659cea8c60025cb5ab0",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/cli-overall-mismatch.json",
+      "size": 330
+    },
+    {
+      "id": "R2-IV-267",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/cli-overall-mismatch.log",
+      "sha256": "d23e499d64f1e037cd9a65f0cc90587b5632f72cd8bbdeff29ba2a1f57416396",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/cli-overall-mismatch.log",
+      "size": 126
+    },
+    {
+      "id": "R2-IV-268",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/cli-positive.json",
+      "sha256": "3d5f637ce29fb7e2ec991eea43dc7ee7166d547905b0c863ecb9235a43dcff09",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/cli-positive.json",
+      "size": 1106
+    },
+    {
+      "id": "R2-IV-269",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/cli-positive.log",
+      "sha256": "d427b23d56c7c99b42efc108f84bda266c28da4b4bf5a0303bbc03aebe20be47",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/cli-positive.log",
+      "size": 122
+    },
+    {
+      "id": "R2-IV-270",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/infrastructure-sample-report.json",
+      "sha256": "cd618662781b22969cdc0b93786a625d1f658968a278f0288b853c96a94331d6",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/infrastructure-sample-report.json",
+      "size": 622
+    },
+    {
+      "id": "R2-IV-271",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/input/capture.json",
+      "sha256": "a9eeed7f2fbf9364622270aea287e8aa738e98be15e7239b1d1c2996879c4caa",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/input/capture.json",
+      "size": 1213
+    },
+    {
+      "id": "R2-IV-272",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/input/command.log",
+      "sha256": "d4bc29ed920c5192c2a81601f44ebfa8bdc7396df1777764a49746824b682d5e",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/input/command.log",
+      "size": 41
+    },
+    {
+      "id": "R2-IV-273",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/runner/browser.mjs",
+      "sha256": "a5560107f6316386e7b7e1c4e1fdc2f62ff96c8315790cbf0394f9a27fa4844e",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/runner/browser.mjs",
+      "size": 4537
+    },
+    {
+      "id": "R2-IV-274",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/runner/build_front.py",
+      "sha256": "397366a8c8090e2da736d3591fa03d2d18985e5b35791b521474618f413fa558",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/runner/build_front.py",
+      "size": 135
+    },
+    {
+      "id": "R2-IV-275",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/runner/docs/development/acceptance/stage-06/repair-01/evidence-index.json",
+      "sha256": "583b0aecb6d43db6f2f976d66f379a7c84daa9555d51298f4eceedec6cf022dd",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/runner/docs/development/acceptance/stage-06/repair-01/evidence-index.json",
+      "size": 25444
+    },
+    {
+      "id": "R2-IV-276",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/runner/index.html",
+      "sha256": "de18b82afceafb9ccae1fa09010ce077f5d3927f47008dc0dc83005b2e1f8f79",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/runner/index.html",
+      "size": 725
+    },
+    {
+      "id": "R2-IV-277",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/runner/restart.py",
+      "sha256": "4bb26d950c2561e725b1b75a206b37ef843bde27ea4f6795d622560a8fafe534",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/runner/restart.py",
+      "size": 1582
+    },
+    {
+      "id": "R2-IV-278",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/runner/Sample.java",
+      "sha256": "1a7a1ad94b6a23cd8a29ea15c5d9db4daa447ab22480319a128d4d6548ac1dae",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/runner/Sample.java",
+      "size": 3165
+    },
+    {
+      "id": "R2-IV-279",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/sample-source/browser.mjs",
+      "sha256": "a5560107f6316386e7b7e1c4e1fdc2f62ff96c8315790cbf0394f9a27fa4844e",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/sample-source/browser.mjs",
+      "size": 4537
+    },
+    {
+      "id": "R2-IV-280",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/sample-source/build_front.py",
+      "sha256": "397366a8c8090e2da736d3591fa03d2d18985e5b35791b521474618f413fa558",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/sample-source/build_front.py",
+      "size": 135
+    },
+    {
+      "id": "R2-IV-281",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/sample-source/docs/development/acceptance/stage-06/attempt-01/evidence-index.json",
+      "sha256": "6f59ef4b57d16905ec6f8bfee6797b4b0f8b52e96014c8af8e60be89f9537778",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/sample-source/docs/development/acceptance/stage-06/attempt-01/evidence-index.json",
+      "size": 10997
+    },
+    {
+      "id": "R2-IV-282",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/sample-source/docs/development/acceptance/stage-06/attempt-01/result.json",
+      "sha256": "3524942c4d5f3280e72ed85d034c6ecee4b725fdc2c2ef9753faeee678189962",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/sample-source/docs/development/acceptance/stage-06/attempt-01/result.json",
+      "size": 3874
+    },
+    {
+      "id": "R2-IV-283",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/sample-source/docs/development/acceptance/stage-06/attempt-01/review.md",
+      "sha256": "5e1976d18ba4c196f6753c2a95f8f57907bb37395ffa6af9a5a34a99ad8b9256",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/sample-source/docs/development/acceptance/stage-06/attempt-01/review.md",
+      "size": 111
+    },
+    {
+      "id": "R2-IV-284",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/sample-source/docs/development/acceptance/stage-06/baseline.json",
+      "sha256": "7b5ba75c39798e40d95d6b626207bbfe56865391a0397b3c8a694e8b0e78ad69",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/sample-source/docs/development/acceptance/stage-06/baseline.json",
+      "size": 108
+    },
+    {
+      "id": "R2-IV-285",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/sample-source/docs/development/acceptance/stage-06/candidate.json",
+      "sha256": "65827943079c0c969e828bd79fbce73aba358240c554adf39e3781c6435d0e12",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/sample-source/docs/development/acceptance/stage-06/candidate.json",
+      "size": 323
+    },
+    {
+      "id": "R2-IV-286",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/sample-source/docs/development/acceptance/stage-06/check-manifest.draft.json",
+      "sha256": "cc3512ec3d55b60351426e2df23c4853b8587d72585c10483ccb0b1c12675aa7",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/sample-source/docs/development/acceptance/stage-06/check-manifest.draft.json",
+      "size": 11882
+    },
+    {
+      "id": "R2-IV-287",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/sample-source/docs/development/acceptance/stage-06/check-manifest.json",
+      "sha256": "171f6cd7df08752b824bc3a3b5c9937171dde1e52614d5c6b24f972bc7aa7841",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/sample-source/docs/development/acceptance/stage-06/check-manifest.json",
+      "size": 13227
+    },
+    {
+      "id": "R2-IV-288",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/sample-source/docs/development/acceptance/stage-06/check-manifest.sha256",
+      "sha256": "0b23a1be48f0f44be7dea784e59ccfde9d451403617a30154316d2e3d234c02a",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/sample-source/docs/development/acceptance/stage-06/check-manifest.sha256",
+      "size": 86
+    },
+    {
+      "id": "R2-IV-289",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/sample-source/docs/development/acceptance/stage-06/repair-01/evidence-index.json",
+      "sha256": "583b0aecb6d43db6f2f976d66f379a7c84daa9555d51298f4eceedec6cf022dd",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/sample-source/docs/development/acceptance/stage-06/repair-01/evidence-index.json",
+      "size": 25444
+    },
+    {
+      "id": "R2-IV-290",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/sample-source/index.html",
+      "sha256": "de18b82afceafb9ccae1fa09010ce077f5d3927f47008dc0dc83005b2e1f8f79",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/sample-source/index.html",
+      "size": 725
+    },
+    {
+      "id": "R2-IV-291",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/sample-source/restart.py",
+      "sha256": "4bb26d950c2561e725b1b75a206b37ef843bde27ea4f6795d622560a8fafe534",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/sample-source/restart.py",
+      "size": 1582
+    },
+    {
+      "id": "R2-IV-292",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/sample-source/Sample.java",
+      "sha256": "1a7a1ad94b6a23cd8a29ea15c5d9db4daa447ab22480319a128d4d6548ac1dae",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/sample-source/Sample.java",
+      "size": 3165
+    },
+    {
+      "id": "R2-IV-293",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/stage6-browser/backend-1.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/stage6-browser/backend-1.log",
+      "size": 0
+    },
+    {
+      "id": "R2-IV-294",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/stage6-browser/browser-1.log",
+      "sha256": "60b9732467d2dad5feab9026767a500b598bfa3f42fc061122f4e8b55b43f5d1",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/stage6-browser/browser-1.log",
+      "size": 320
+    },
+    {
+      "id": "R2-IV-295",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/stage6-browser/build-backend.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/stage6-browser/build-backend.log",
+      "size": 0
+    },
+    {
+      "id": "R2-IV-296",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/stage6-browser/build-frontend.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/stage6-browser/build-frontend.log",
+      "size": 0
+    },
+    {
+      "id": "R2-IV-297",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/stage6-browser/capture.json",
+      "sha256": "41b5d6b73d239c65b551ccd32d016ff6e0346d59e639a9de05effcbdc06575fd",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/stage6-browser/capture.json",
+      "size": 10996
+    },
+    {
+      "id": "R2-IV-298",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/stage6-browser/command-1.log",
+      "sha256": "d462cc0e456f609ef764b863930d3510dbc068809b35e2973d7eeae2d62748d5",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/stage6-browser/command-1.log",
+      "size": 52
+    },
+    {
+      "id": "R2-IV-299",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/stage6-browser/cycle-1/assertions.json",
+      "sha256": "8c1bc916d13ebba934e59624226772606973c754c5dd15c6ef2058dd948b634e",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/stage6-browser/cycle-1/assertions.json",
+      "size": 430
+    },
+    {
+      "id": "R2-IV-300",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/stage6-browser/cycle-1/browser.json",
+      "sha256": "0a63c70bc09d17de5ccf66d182995ca214c92735379a5eb85e28d3c134fcf76a",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/stage6-browser/cycle-1/browser.json",
+      "size": 738
+    },
+    {
+      "id": "R2-IV-301",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/stage6-browser/cycle-1/devtools/dom-contract.json",
+      "sha256": "17e6971ca365a5237b76db0f400811eb9fd0d36f09e31fde5319c349a1e2ab29",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/stage6-browser/cycle-1/devtools/dom-contract.json",
+      "size": 320
+    },
+    {
+      "id": "R2-IV-302",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/stage6-browser/cycle-1/devtools/network.json",
+      "sha256": "7845b6892b3c73e87fe20b24d4864827edaad25df272779368fc3ef2fa0508b5",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/stage6-browser/cycle-1/devtools/network.json",
+      "size": 389
+    },
+    {
+      "id": "R2-IV-303",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/stage6-browser/cycle-1/devtools/observer.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/stage6-browser/cycle-1/devtools/observer.log",
+      "size": 0
+    },
+    {
+      "id": "R2-IV-304",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/stage6-browser/cycle-1/devtools/rendered.json",
+      "sha256": "90a4ef8417897a491e23e6e723264f9f9d2d2cb60437d3cc342e243502206e63",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/stage6-browser/cycle-1/devtools/rendered.json",
+      "size": 47
+    },
+    {
+      "id": "R2-IV-305",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/stage6-browser/cycle-1/devtools/target.json",
+      "sha256": "884f989e33032a08ff3c0068b19664f249e68579f78078623a6692b446a715ef",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/stage6-browser/cycle-1/devtools/target.json",
+      "size": 398
+    },
+    {
+      "id": "R2-IV-306",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/stage6-browser/cycle-1/http.json",
+      "sha256": "b524971047ab95fad3dc9595d0e107e4642e98262e6b0b9a0e703eb5e05c6279",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/stage6-browser/cycle-1/http.json",
+      "size": 708
+    },
+    {
+      "id": "R2-IV-307",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/stage6-browser/cycle-1/screen.png",
+      "sha256": "87ae6691b2896a98faba6cbb4479e6ef6cb3468e235fb877dbfd2cac98ff7eba",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/stage6-browser/cycle-1/screen.png",
+      "size": 4023
+    },
+    {
+      "id": "R2-IV-308",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/stage6-browser/frontend-1.log",
+      "sha256": "1cdb1a2cec0cfbd2ce003a707a7f827e2f2a8eded9da9382d9464c117bf8bb7c",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/stage6-browser/frontend-1.log",
+      "size": 304
+    },
+    {
+      "id": "R2-IV-309",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/stage6-jvm-recovery/backend-1.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/stage6-jvm-recovery/backend-1.log",
+      "size": 0
+    },
+    {
+      "id": "R2-IV-310",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/stage6-jvm-recovery/backend-2.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/stage6-jvm-recovery/backend-2.log",
+      "size": 0
+    },
+    {
+      "id": "R2-IV-311",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/stage6-jvm-recovery/build-backend.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/stage6-jvm-recovery/build-backend.log",
+      "size": 0
+    },
+    {
+      "id": "R2-IV-312",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/stage6-jvm-recovery/capture.json",
+      "sha256": "0141a54c595233d02c3ea8e4f6bf4c69e57df71fe5a69443a063a274a8be959f",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/stage6-jvm-recovery/capture.json",
+      "size": 10791
+    },
+    {
+      "id": "R2-IV-313",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/stage6-jvm-recovery/command-1.log",
+      "sha256": "0fa1382cb0e0b253d70d300b990e255f178ac57520a032b9cf87dc0c75636d69",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/stage6-jvm-recovery/command-1.log",
+      "size": 28
+    },
+    {
+      "id": "R2-IV-314",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/stage6-jvm-recovery/command-2.log",
+      "sha256": "9e6ed34699c44b0df255b2437e83aed6e708a2cea2491fee32217c349fca0f7c",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/stage6-jvm-recovery/command-2.log",
+      "size": 28
+    },
+    {
+      "id": "R2-IV-315",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/stage6-jvm-recovery/cycle-1/assertions.json",
+      "sha256": "259b672c5b7368b77396e724149fb3bc73092b2dd1fa294f5795f74b3d785794",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/stage6-jvm-recovery/cycle-1/assertions.json",
+      "size": 676
+    },
+    {
+      "id": "R2-IV-316",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/stage6-jvm-recovery/cycle-1/state.json",
+      "sha256": "8e50da50af67949f880d81bc3e919339da5d92a1ee730f24e3688990d9347e69",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/stage6-jvm-recovery/cycle-1/state.json",
+      "size": 612
+    },
+    {
+      "id": "R2-IV-317",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/stage6-jvm-recovery/cycle-2/assertions.json",
+      "sha256": "af589fa31e151b08138cde08372979ae4efee6ffb3f16ac98ad72d0e1382319a",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/stage6-jvm-recovery/cycle-2/assertions.json",
+      "size": 602
+    },
+    {
+      "id": "R2-IV-318",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/boundary-cli/stage6-jvm-recovery/cycle-2/state.json",
+      "sha256": "a008eed0dc5754131447caf0c2fa0e3ff0676018339e6034b09dd34139e932db",
+      "sourcePath": "<ROUND_02_SCRATCH>/boundary-cli/stage6-jvm-recovery/cycle-2/state.json",
+      "size": 538
+    },
+    {
+      "id": "R2-IV-319",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/regression-trace-boundary/placeholder/fixture-review-bundle.json",
+      "sha256": "b8f0a95701a9d3c3bf58847764c4f22f31695ae9ae99ce7ea0cd2694cfb10b06",
+      "sourcePath": "<ROUND_02_SCRATCH>/regression-trace-boundary/placeholder/fixture-review-bundle.json",
+      "size": 5653
+    },
+    {
+      "id": "R2-IV-320",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/regression-trace-boundary/placeholder/stage6-regression-proof/assertions.json",
+      "sha256": "7f3eaf3b46508948535ee85900988c00b622ec9b4cfebd7047ba526cfe099416",
+      "sourcePath": "<ROUND_02_SCRATCH>/regression-trace-boundary/placeholder/stage6-regression-proof/assertions.json",
+      "size": 176
+    },
+    {
+      "id": "R2-IV-321",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/regression-trace-boundary/placeholder/stage6-regression-proof/capture.json",
+      "sha256": "fdf6d5a9161e8dca16d5308a8e61b49acb075dc54e00589457f0ddfce8bf083d",
+      "sourcePath": "<ROUND_02_SCRATCH>/regression-trace-boundary/placeholder/stage6-regression-proof/capture.json",
+      "size": 2178
+    },
+    {
+      "id": "R2-IV-322",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/regression-trace-boundary/placeholder/stage6-regression-proof/command.log",
+      "sha256": "6a21cc6ff668c9d8cf77dbfbc306e14cf21ec7da1e8cda8d7355b2010d0359db",
+      "sourcePath": "<ROUND_02_SCRATCH>/regression-trace-boundary/placeholder/stage6-regression-proof/command.log",
+      "size": 176
+    },
+    {
+      "id": "R2-IV-323",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/regression-trace-boundary/placeholder/stage6-regression-proof/junit.xml",
+      "sha256": "ff251702060402ab25767d5ef617a188d1b740769b3a90075d56ae0545be01a1",
+      "sourcePath": "<ROUND_02_SCRATCH>/regression-trace-boundary/placeholder/stage6-regression-proof/junit.xml",
+      "size": 92
+    },
+    {
+      "id": "R2-IV-324",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/regression-trace-boundary/placeholder/stage6-regression-proof/state.json",
+      "sha256": "757ca309d0be12b9eb5216325c457b6088eb8849d9c92a550ab7bbf0dc530e47",
+      "sourcePath": "<ROUND_02_SCRATCH>/regression-trace-boundary/placeholder/stage6-regression-proof/state.json",
+      "size": 45
+    },
+    {
+      "id": "R2-IV-325",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/regression-trace-boundary/sample/regression_fixture.py",
+      "sha256": "7b8eb585bd333b7911cd8cbc55aabb198aa3b81a2e9eb1ce854ade2492631928",
+      "sourcePath": "<ROUND_02_SCRATCH>/regression-trace-boundary/sample/regression_fixture.py",
+      "size": 1281
+    },
+    {
+      "id": "R2-IV-326",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/regression-trace-boundary/true-state/fixture-review-bundle.json",
+      "sha256": "41d9d8938d49542398ad52ea3c8e5fd55bc265c89784349a93d25f5425248425",
+      "sourcePath": "<ROUND_02_SCRATCH>/regression-trace-boundary/true-state/fixture-review-bundle.json",
+      "size": 5675
+    },
+    {
+      "id": "R2-IV-327",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/regression-trace-boundary/true-state/stage6-regression-proof/assertions.json",
+      "sha256": "2ea7680eb51e71cfc3f5dbf3c0b921db6c5a55d60883314e82922da5f011619f",
+      "sourcePath": "<ROUND_02_SCRATCH>/regression-trace-boundary/true-state/stage6-regression-proof/assertions.json",
+      "size": 176
+    },
+    {
+      "id": "R2-IV-328",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/regression-trace-boundary/true-state/stage6-regression-proof/capture.json",
+      "sha256": "b3b54f8c6a2716cef4c81a9601a668ca74194ea0a049868245acf67deef073dc",
+      "sourcePath": "<ROUND_02_SCRATCH>/regression-trace-boundary/true-state/stage6-regression-proof/capture.json",
+      "size": 2206
+    },
+    {
+      "id": "R2-IV-329",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/regression-trace-boundary/true-state/stage6-regression-proof/command.log",
+      "sha256": "6a21cc6ff668c9d8cf77dbfbc306e14cf21ec7da1e8cda8d7355b2010d0359db",
+      "sourcePath": "<ROUND_02_SCRATCH>/regression-trace-boundary/true-state/stage6-regression-proof/command.log",
+      "size": 176
+    },
+    {
+      "id": "R2-IV-330",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/regression-trace-boundary/true-state/stage6-regression-proof/junit.xml",
+      "sha256": "ff251702060402ab25767d5ef617a188d1b740769b3a90075d56ae0545be01a1",
+      "sourcePath": "<ROUND_02_SCRATCH>/regression-trace-boundary/true-state/stage6-regression-proof/junit.xml",
+      "size": 92
+    },
+    {
+      "id": "R2-IV-331",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/regression-trace-boundary/true-state/stage6-regression-proof/state.json",
+      "sha256": "c4f7a5e971db1beb5c901be9057579cf7eaada9fe8f481c7745082afb74fe690",
+      "sourcePath": "<ROUND_02_SCRATCH>/regression-trace-boundary/true-state/stage6-regression-proof/state.json",
+      "size": 149
+    },
+    {
+      "id": "R2-IV-332",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/smoke/approved-tools/capture_stage6.py",
+      "sha256": "052891952f206cbe41f5835fe4f517837ff301dcd8bd29df62684bbee5b61e7d",
+      "sourcePath": "<ROUND_02_SCRATCH>/smoke/approved-tools/capture_stage6.py",
+      "size": 19710
+    },
+    {
+      "id": "R2-IV-333",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/smoke/approved-tools/stage6_browser_observe.mjs",
+      "sha256": "3c6d199b13efa0a2140053499535df1713f4923d19ba23ad016ab9338a8afe1e",
+      "sourcePath": "<ROUND_02_SCRATCH>/smoke/approved-tools/stage6_browser_observe.mjs",
+      "size": 4045
+    },
+    {
+      "id": "R2-IV-334",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/smoke/approved-tools/stage6_evidence.py",
+      "sha256": "354408f6c7b7c45e24064be6e7273c230782ae0dc893352239077fb492f72ba6",
+      "sourcePath": "<ROUND_02_SCRATCH>/smoke/approved-tools/stage6_evidence.py",
+      "size": 12119
+    },
+    {
+      "id": "R2-IV-335",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/smoke/approved-tools/stage6_gate.py",
+      "sha256": "3ca3c4c96580559331e8444dae54fadda8cfa1baf25bdaf05f164215ae829865",
+      "sourcePath": "<ROUND_02_SCRATCH>/smoke/approved-tools/stage6_gate.py",
+      "size": 43897
+    },
+    {
+      "id": "R2-IV-336",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/smoke/approved-tools/stage6_infra_smoke.py",
+      "sha256": "362d251378d58c07e997cda3c0d88cdcb24e66c7f2ee0a0c8af54507e07b362d",
+      "sourcePath": "<ROUND_02_SCRATCH>/smoke/approved-tools/stage6_infra_smoke.py",
+      "size": 32111
+    },
+    {
+      "id": "R2-IV-337",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/smoke/approved-tools/stage6_observe.py",
+      "sha256": "25703bb694c8a1d05288910a424581f3038d683166b348f550ce4c36861ce7f8",
+      "sourcePath": "<ROUND_02_SCRATCH>/smoke/approved-tools/stage6_observe.py",
+      "size": 6393
+    },
+    {
+      "id": "R2-IV-338",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/smoke/approved-tools/stage6_verifications.json",
+      "sha256": "88385e4c8b35e8121ed0426358ab2e2bf767824df459f73dab32e660fa5948a7",
+      "sourcePath": "<ROUND_02_SCRATCH>/smoke/approved-tools/stage6_verifications.json",
+      "size": 5965
+    },
+    {
+      "id": "R2-IV-339",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/smoke/approved-tools/stage_gate.py",
+      "sha256": "6e42f5dae41be370a75f63002dbc98c4d00437adfa302da64d1aca2046709595",
+      "sourcePath": "<ROUND_02_SCRATCH>/smoke/approved-tools/stage_gate.py",
+      "size": 40084
+    },
+    {
+      "id": "R2-IV-340",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/smoke/approved-tools/test_stage6_capture.py",
+      "sha256": "e61cb329672fee44848fd04551beccefa359504472994cf48c063ee68223e1c0",
+      "sourcePath": "<ROUND_02_SCRATCH>/smoke/approved-tools/test_stage6_capture.py",
+      "size": 4819
+    },
+    {
+      "id": "R2-IV-341",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/smoke/approved-tools/test_stage6_evidence.py",
+      "sha256": "3f6366ef9647ce95ea798b130b5512a87b1129e086f7d57d2795c3d1be9a50b5",
+      "sourcePath": "<ROUND_02_SCRATCH>/smoke/approved-tools/test_stage6_evidence.py",
+      "size": 9419
+    },
+    {
+      "id": "R2-IV-342",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/smoke/approved-tools/test_stage6_gate.py",
+      "sha256": "3678b1602f820c544627f89c52e0e2b0349ac588a4237a74b7197d2338137eb4",
+      "sourcePath": "<ROUND_02_SCRATCH>/smoke/approved-tools/test_stage6_gate.py",
+      "size": 7880
+    },
+    {
+      "id": "R2-IV-343",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/smoke/approved-tools/test_stage_gate.py",
+      "sha256": "4651f637213e7593c66b3730f694c6e346dc46a7e0b81b763c5410bdbbdc8b1f",
+      "sourcePath": "<ROUND_02_SCRATCH>/smoke/approved-tools/test_stage_gate.py",
+      "size": 17284
+    },
+    {
+      "id": "R2-IV-344",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/smoke/input/capture.json",
+      "sha256": "3ac498fb46a2d398b57f8b587b32a8b656c6c8ca87bf717a2bf490e13bcb6771",
+      "sourcePath": "<ROUND_02_SCRATCH>/smoke/input/capture.json",
+      "size": 1192
+    },
+    {
+      "id": "R2-IV-345",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/smoke/input/command.log",
+      "sha256": "d3b41536d0c0892515512e40c0f547795268e157c234c6d60bda2839679d976b",
+      "sourcePath": "<ROUND_02_SCRATCH>/smoke/input/command.log",
+      "size": 41
+    },
+    {
+      "id": "R2-IV-346",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/smoke/runner/browser.mjs",
+      "sha256": "600619ceb11e58816048be786ab814654dc8a4af464d07cc520741eb1c709e60",
+      "sourcePath": "<ROUND_02_SCRATCH>/smoke/runner/browser.mjs",
+      "size": 4384
+    },
+    {
+      "id": "R2-IV-347",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/smoke/runner/build_front.py",
+      "sha256": "397366a8c8090e2da736d3591fa03d2d18985e5b35791b521474618f413fa558",
+      "sourcePath": "<ROUND_02_SCRATCH>/smoke/runner/build_front.py",
+      "size": 135
+    },
+    {
+      "id": "R2-IV-348",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/smoke/runner/docs/development/acceptance/stage-06/repair-01/evidence-index.json",
+      "sha256": "583b0aecb6d43db6f2f976d66f379a7c84daa9555d51298f4eceedec6cf022dd",
+      "sourcePath": "<ROUND_02_SCRATCH>/smoke/runner/docs/development/acceptance/stage-06/repair-01/evidence-index.json",
+      "size": 25444
+    },
+    {
+      "id": "R2-IV-349",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/smoke/runner/index.html",
+      "sha256": "de18b82afceafb9ccae1fa09010ce077f5d3927f47008dc0dc83005b2e1f8f79",
+      "sourcePath": "<ROUND_02_SCRATCH>/smoke/runner/index.html",
+      "size": 725
+    },
+    {
+      "id": "R2-IV-350",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/smoke/runner/restart.py",
+      "sha256": "4bb26d950c2561e725b1b75a206b37ef843bde27ea4f6795d622560a8fafe534",
+      "sourcePath": "<ROUND_02_SCRATCH>/smoke/runner/restart.py",
+      "size": 1582
+    },
+    {
+      "id": "R2-IV-351",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/smoke/runner/Sample.java",
+      "sha256": "1a7a1ad94b6a23cd8a29ea15c5d9db4daa447ab22480319a128d4d6548ac1dae",
+      "sourcePath": "<ROUND_02_SCRATCH>/smoke/runner/Sample.java",
+      "size": 3165
+    },
+    {
+      "id": "R2-IV-352",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/smoke/sample-source/browser.mjs",
+      "sha256": "600619ceb11e58816048be786ab814654dc8a4af464d07cc520741eb1c709e60",
+      "sourcePath": "<ROUND_02_SCRATCH>/smoke/sample-source/browser.mjs",
+      "size": 4384
+    },
+    {
+      "id": "R2-IV-353",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/smoke/sample-source/build_front.py",
+      "sha256": "397366a8c8090e2da736d3591fa03d2d18985e5b35791b521474618f413fa558",
+      "sourcePath": "<ROUND_02_SCRATCH>/smoke/sample-source/build_front.py",
+      "size": 135
+    },
+    {
+      "id": "R2-IV-354",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/smoke/sample-source/docs/development/acceptance/stage-06/baseline.json",
+      "sha256": "9f039180002f8e04392fcf200c6b7d0af866924fbeb855d25fe22aefbd1ee88a",
+      "sourcePath": "<ROUND_02_SCRATCH>/smoke/sample-source/docs/development/acceptance/stage-06/baseline.json",
+      "size": 108
+    },
+    {
+      "id": "R2-IV-355",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/smoke/sample-source/docs/development/acceptance/stage-06/candidate.json",
+      "sha256": "932d4842a0a88ef251f1955ab9a8a912022b2861927cd6c25ba5899687863310",
+      "sourcePath": "<ROUND_02_SCRATCH>/smoke/sample-source/docs/development/acceptance/stage-06/candidate.json",
+      "size": 323
+    },
+    {
+      "id": "R2-IV-356",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/smoke/sample-source/docs/development/acceptance/stage-06/check-manifest.draft.json",
+      "sha256": "3231b3736cc60ed18e6b744204041c8c7a6e92af6a512f39f36cc2d0bab598a6",
+      "sourcePath": "<ROUND_02_SCRATCH>/smoke/sample-source/docs/development/acceptance/stage-06/check-manifest.draft.json",
+      "size": 11720
+    },
+    {
+      "id": "R2-IV-357",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/smoke/sample-source/docs/development/acceptance/stage-06/check-manifest.json",
+      "sha256": "d170c359adaca75aebf8bc5bcf34bcfa0c1414f05f96f21f261d267b9f04eb11",
+      "sourcePath": "<ROUND_02_SCRATCH>/smoke/sample-source/docs/development/acceptance/stage-06/check-manifest.json",
+      "size": 13065
+    },
+    {
+      "id": "R2-IV-358",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/smoke/sample-source/docs/development/acceptance/stage-06/check-manifest.sha256",
+      "sha256": "0c27874e804f855e2edd13ba026c0e1ef365d9e0dc308065b231ba0ab53376cf",
+      "sourcePath": "<ROUND_02_SCRATCH>/smoke/sample-source/docs/development/acceptance/stage-06/check-manifest.sha256",
+      "size": 86
+    },
+    {
+      "id": "R2-IV-359",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/smoke/sample-source/docs/development/acceptance/stage-06/repair-01/evidence-index.json",
+      "sha256": "583b0aecb6d43db6f2f976d66f379a7c84daa9555d51298f4eceedec6cf022dd",
+      "sourcePath": "<ROUND_02_SCRATCH>/smoke/sample-source/docs/development/acceptance/stage-06/repair-01/evidence-index.json",
+      "size": 25444
+    },
+    {
+      "id": "R2-IV-360",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/smoke/sample-source/index.html",
+      "sha256": "de18b82afceafb9ccae1fa09010ce077f5d3927f47008dc0dc83005b2e1f8f79",
+      "sourcePath": "<ROUND_02_SCRATCH>/smoke/sample-source/index.html",
+      "size": 725
+    },
+    {
+      "id": "R2-IV-361",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/smoke/sample-source/restart.py",
+      "sha256": "4bb26d950c2561e725b1b75a206b37ef843bde27ea4f6795d622560a8fafe534",
+      "sourcePath": "<ROUND_02_SCRATCH>/smoke/sample-source/restart.py",
+      "size": 1582
+    },
+    {
+      "id": "R2-IV-362",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/smoke/sample-source/Sample.java",
+      "sha256": "1a7a1ad94b6a23cd8a29ea15c5d9db4daa447ab22480319a128d4d6548ac1dae",
+      "sourcePath": "<ROUND_02_SCRATCH>/smoke/sample-source/Sample.java",
+      "size": 3165
+    },
+    {
+      "id": "R2-IV-363",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/smoke/stage6-browser/backend-1.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourcePath": "<ROUND_02_SCRATCH>/smoke/stage6-browser/backend-1.log",
+      "size": 0
+    },
+    {
+      "id": "R2-IV-364",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/smoke/stage6-browser/browser-1.log",
+      "sha256": "31396aeecc549b90c0902ae21eed27ab1791e568ca0b8d32298e84d7b7214d0a",
+      "sourcePath": "<ROUND_02_SCRATCH>/smoke/stage6-browser/browser-1.log",
+      "size": 2772
+    },
+    {
+      "id": "R2-IV-365",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/smoke/stage6-browser/build-backend.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourcePath": "<ROUND_02_SCRATCH>/smoke/stage6-browser/build-backend.log",
+      "size": 0
+    },
+    {
+      "id": "R2-IV-366",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/smoke/stage6-browser/build-frontend.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourcePath": "<ROUND_02_SCRATCH>/smoke/stage6-browser/build-frontend.log",
+      "size": 0
+    },
+    {
+      "id": "R2-IV-367",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/smoke/stage6-browser/cycle-1/devtools/dom-contract.json",
+      "sha256": "17e6971ca365a5237b76db0f400811eb9fd0d36f09e31fde5319c349a1e2ab29",
+      "sourcePath": "<ROUND_02_SCRATCH>/smoke/stage6-browser/cycle-1/devtools/dom-contract.json",
+      "size": 320
+    },
+    {
+      "id": "R2-IV-368",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/smoke/stage6-browser/cycle-1/devtools/observer.log",
+      "sha256": "248764586faf21081987e2d9c12d4701650526441f5b9ba731a7757afcc67781",
+      "sourcePath": "<ROUND_02_SCRATCH>/smoke/stage6-browser/cycle-1/devtools/observer.log",
+      "size": 305
+    },
+    {
+      "id": "R2-IV-369",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/smoke/stage6-browser/frontend-1.log",
+      "sha256": "cedfe61b12ed200c73c363262f942d78ef0cfbf6cc9821bc3fdc7aa3d1389320",
+      "sourcePath": "<ROUND_02_SCRATCH>/smoke/stage6-browser/frontend-1.log",
+      "size": 61
+    },
+    {
+      "id": "R2-IV-370",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/old-runtime/infrastructure-sample-report.json",
+      "sha256": "cc6ae198d333c264c36b77b65b50b23bebd0177319927a53a22d1b0b918a5cfb",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-replay/independent-runtime/infrastructure-sample-report.json",
+      "size": 246
+    },
+    {
+      "id": "R2-IV-371",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/old-runtime/sample-configuration.json",
+      "sha256": "f95e1e314e125d90531785bb60b4c4c48e47d5ac5d177c650e0ab37609038ac3",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-replay/independent-runtime/sample-configuration.json",
+      "size": 5737
+    },
+    {
+      "id": "R2-IV-372",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/old-runtime/sample-evidence-index.json",
+      "sha256": "16c36c924f36c2d59bf34f87b052a932e9dcd03b048677594c9aa817097be9fd",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-replay/independent-runtime/sample-evidence-index.json",
+      "size": 10481
+    },
+    {
+      "id": "R2-IV-373",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/old-runtime/sample-result.json",
+      "sha256": "42c19478f03162e6f1b6702aa9c5884ad84264befa2af1f2ecfdf801ef59a112",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-replay/independent-runtime/sample-result.json",
+      "size": 2831
+    },
+    {
+      "id": "R2-IV-374",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/old-runtime/sample-source/browser.mjs",
+      "sha256": "0430a26f843fcdd55e8cf5af28abf650da839f0b182f8da1b60a43c8e22562d2",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-replay/independent-runtime/sample-source/browser.mjs",
+      "size": 3919
+    },
+    {
+      "id": "R2-IV-375",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/old-runtime/sample-source/build_front.py",
+      "sha256": "397366a8c8090e2da736d3591fa03d2d18985e5b35791b521474618f413fa558",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-replay/independent-runtime/sample-source/build_front.py",
+      "size": 135
+    },
+    {
+      "id": "R2-IV-376",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/old-runtime/sample-source/index.html",
+      "sha256": "3f66fe56954bca0eb5bb93f6999125b9ce76e9e081a766acf48e7c31cd0e466b",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-replay/independent-runtime/sample-source/index.html",
+      "size": 695
+    },
+    {
+      "id": "R2-IV-377",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/old-runtime/sample-source/restart.py",
+      "sha256": "26de391db4782600166340ba912190b4686bc13331b6cd7d3ca564eb08b6529e",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-replay/independent-runtime/sample-source/restart.py",
+      "size": 1611
+    },
+    {
+      "id": "R2-IV-378",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/old-runtime/sample-source/Sample.java",
+      "sha256": "9f4a3b598ddf000317bdd05deb7e1f58bf7114f09d0e3ce76eb64b4ccb5aef3d",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-replay/independent-runtime/sample-source/Sample.java",
+      "size": 2999
+    },
+    {
+      "id": "R2-IV-379",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/old-runtime/stage6-browser/backend-1.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-replay/independent-runtime/stage6-browser/backend-1.log",
+      "size": 0
+    },
+    {
+      "id": "R2-IV-380",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/old-runtime/stage6-browser/browser-1.log",
+      "sha256": "851afd1bbc36f61eb2132ba093db79d1339fcda4f28ac4416c8a2a24064afb6a",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-replay/independent-runtime/stage6-browser/browser-1.log",
+      "size": 321
+    },
+    {
+      "id": "R2-IV-381",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/old-runtime/stage6-browser/build-backend.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-replay/independent-runtime/stage6-browser/build-backend.log",
+      "size": 0
+    },
+    {
+      "id": "R2-IV-382",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/old-runtime/stage6-browser/build-frontend.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-replay/independent-runtime/stage6-browser/build-frontend.log",
+      "size": 0
+    },
+    {
+      "id": "R2-IV-383",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/old-runtime/stage6-browser/capture.json",
+      "sha256": "35f2106c9cb3005b5b8209b970076ad77929136e792701d80e48f07d46ef562a",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-replay/independent-runtime/stage6-browser/capture.json",
+      "size": 9985
+    },
+    {
+      "id": "R2-IV-384",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/old-runtime/stage6-browser/command-1.log",
+      "sha256": "d462cc0e456f609ef764b863930d3510dbc068809b35e2973d7eeae2d62748d5",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-replay/independent-runtime/stage6-browser/command-1.log",
+      "size": 52
+    },
+    {
+      "id": "R2-IV-385",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/old-runtime/stage6-browser/cycle-1/assertions.json",
+      "sha256": "a6eb51f5c62fcf1f08a62d9137f61f148621b5fde95a059c0d6fa2a196392588",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-replay/independent-runtime/stage6-browser/cycle-1/assertions.json",
+      "size": 375
+    },
+    {
+      "id": "R2-IV-386",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/old-runtime/stage6-browser/cycle-1/browser.json",
+      "sha256": "f3e18e4043319ccf3e3f74881aebc18105b111d0929db9b1e5335a5eb305e415",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-replay/independent-runtime/stage6-browser/cycle-1/browser.json",
+      "size": 488
+    },
+    {
+      "id": "R2-IV-387",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/old-runtime/stage6-browser/cycle-1/http.json",
+      "sha256": "c0a814a46f6db5f57953ba8ce82ee34d637edd6f9e7ddd25bbc1ef401619ee91",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-replay/independent-runtime/stage6-browser/cycle-1/http.json",
+      "size": 641
+    },
+    {
+      "id": "R2-IV-388",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/old-runtime/stage6-browser/cycle-1/screen.png",
+      "sha256": "87ae6691b2896a98faba6cbb4479e6ef6cb3468e235fb877dbfd2cac98ff7eba",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-replay/independent-runtime/stage6-browser/cycle-1/screen.png",
+      "size": 4023
+    },
+    {
+      "id": "R2-IV-389",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/old-runtime/stage6-browser/frontend-1.log",
+      "sha256": "a695429b0a1821c8f0752ef21a6b404542213e2d8508e1e11f32780c3008e3d8",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-replay/independent-runtime/stage6-browser/frontend-1.log",
+      "size": 304
+    },
+    {
+      "id": "R2-IV-390",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/old-runtime/stage6-jvm-recovery/backend-1.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-replay/independent-runtime/stage6-jvm-recovery/backend-1.log",
+      "size": 0
+    },
+    {
+      "id": "R2-IV-391",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/old-runtime/stage6-jvm-recovery/backend-2.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-replay/independent-runtime/stage6-jvm-recovery/backend-2.log",
+      "size": 0
+    },
+    {
+      "id": "R2-IV-392",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/old-runtime/stage6-jvm-recovery/build-backend.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-replay/independent-runtime/stage6-jvm-recovery/build-backend.log",
+      "size": 0
+    },
+    {
+      "id": "R2-IV-393",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/old-runtime/stage6-jvm-recovery/capture.json",
+      "sha256": "fd84ead1a4a127ab17677431efb00358a015be819d6d7f73f373b44beffaee35",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-replay/independent-runtime/stage6-jvm-recovery/capture.json",
+      "size": 9232
+    },
+    {
+      "id": "R2-IV-394",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/old-runtime/stage6-jvm-recovery/command-1.log",
+      "sha256": "0fa1382cb0e0b253d70d300b990e255f178ac57520a032b9cf87dc0c75636d69",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-replay/independent-runtime/stage6-jvm-recovery/command-1.log",
+      "size": 28
+    },
+    {
+      "id": "R2-IV-395",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/old-runtime/stage6-jvm-recovery/command-2.log",
+      "sha256": "9e6ed34699c44b0df255b2437e83aed6e708a2cea2491fee32217c349fca0f7c",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-replay/independent-runtime/stage6-jvm-recovery/command-2.log",
+      "size": 28
+    },
+    {
+      "id": "R2-IV-396",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/old-runtime/stage6-jvm-recovery/cycle-1/assertions.json",
+      "sha256": "77abf588ea21f2804da788424e0cad7b4f5d4961e70d66324b0b184fa4186acc",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-replay/independent-runtime/stage6-jvm-recovery/cycle-1/assertions.json",
+      "size": 586
+    },
+    {
+      "id": "R2-IV-397",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/old-runtime/stage6-jvm-recovery/cycle-1/state.json",
+      "sha256": "dcf3a46e453c914cbb17439e1bd9eaa89ac4ccabe48a7581ec8a9a337095db0e",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-replay/independent-runtime/stage6-jvm-recovery/cycle-1/state.json",
+      "size": 522
+    },
+    {
+      "id": "R2-IV-398",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/old-runtime/stage6-jvm-recovery/cycle-2/assertions.json",
+      "sha256": "fcb87e66b2ba3c3ba50c76b0e5ec518c1729b33bd6d280a80423243b4573de56",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-replay/independent-runtime/stage6-jvm-recovery/cycle-2/assertions.json",
+      "size": 526
+    },
+    {
+      "id": "R2-IV-399",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/old-runtime/stage6-jvm-recovery/cycle-2/state.json",
+      "sha256": "156f030b98973b18ff2a677513057189f349e420aa2a8e81e87597d16504c126",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-replay/independent-runtime/stage6-jvm-recovery/cycle-2/state.json",
+      "size": 462
+    },
+    {
+      "id": "R2-IV-400",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/old-protocol-controls/llm-synthetic-inputs.json",
+      "sha256": "b15b9e204acff7a63073160aad982783fc3cfb0d9b6552ad0d360b72442f4bbb",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-replay/conditional-local-controls/llm-synthetic-inputs.json",
+      "size": 7094
+    },
+    {
+      "id": "R2-IV-401",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/old-protocol-controls/mcp-synthetic-inputs.json",
+      "sha256": "8a9dc0a3278f13dcc93e5e07b9ea0705157f9ebdbfc33b682f9be1eae7eb9b83",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-replay/conditional-local-controls/mcp-synthetic-inputs.json",
+      "size": 7090
+    },
+    {
+      "id": "R2-IV-402",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/old-protocol-controls/sample-source/browser.mjs",
+      "sha256": "fa0331fcf7163d7f29c2e7358e0765b6b58b681c5e03b08c8784ef049a089d3b",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-replay/conditional-local-controls/sample-source/browser.mjs",
+      "size": 3379
+    },
+    {
+      "id": "R2-IV-403",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/old-protocol-controls/sample-source/build_front.py",
+      "sha256": "397366a8c8090e2da736d3591fa03d2d18985e5b35791b521474618f413fa558",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-replay/conditional-local-controls/sample-source/build_front.py",
+      "size": 135
+    },
+    {
+      "id": "R2-IV-404",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/old-protocol-controls/sample-source/index.html",
+      "sha256": "ba848f9ab4f9296c616fc38576eab3921cdc77cab3f5a7a10228815b2f07d3ab",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-replay/conditional-local-controls/sample-source/index.html",
+      "size": 426
+    },
+    {
+      "id": "R2-IV-405",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/old-protocol-controls/sample-source/restart.py",
+      "sha256": "34c77bfbfceea2673517ec737a5ef1937db62f0c2412cdd730e0a2a4cec06be2",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-replay/conditional-local-controls/sample-source/restart.py",
+      "size": 835
+    },
+    {
+      "id": "R2-IV-406",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/old-protocol-controls/sample-source/Sample.java",
+      "sha256": "7e8bf39f92687d248d754b419a03e02192af06c1fd15062023ded78120064cf6",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-replay/conditional-local-controls/sample-source/Sample.java",
+      "size": 1632
+    },
+    {
+      "id": "R2-IV-407",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/old-protocol-controls/stage6-live-llm/backend-1.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-replay/conditional-local-controls/stage6-live-llm/backend-1.log",
+      "size": 0
+    },
+    {
+      "id": "R2-IV-408",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/old-protocol-controls/stage6-live-llm/build-backend.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-replay/conditional-local-controls/stage6-live-llm/build-backend.log",
+      "size": 0
+    },
+    {
+      "id": "R2-IV-409",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/old-protocol-controls/stage6-live-llm/capture.json",
+      "sha256": "38af607e9fd55ec8823e484b138bbfcff554f8b1c37de10ae14c9dbe85616dbc",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-replay/conditional-local-controls/stage6-live-llm/capture.json",
+      "size": 5719
+    },
+    {
+      "id": "R2-IV-410",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/old-protocol-controls/stage6-live-llm/command-1.log",
+      "sha256": "71b8c0abb1b735f9145d23fc9b248805547ac0ad1ceee777733506adff3d2ab3",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-replay/conditional-local-controls/stage6-live-llm/command-1.log",
+      "size": 88
+    },
+    {
+      "id": "R2-IV-411",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/old-protocol-controls/stage6-live-llm/cycle-1/assertions.json",
+      "sha256": "db57c45fdb632766640f6adcba2eea70e7ace75145ddc5d0c11e3ad0efa806f9",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-replay/conditional-local-controls/stage6-live-llm/cycle-1/assertions.json",
+      "size": 384
+    },
+    {
+      "id": "R2-IV-412",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/old-protocol-controls/stage6-live-llm/cycle-1/protocol.json",
+      "sha256": "b04b244950b60b7113071d4e88b8b5fe289e8830bfadaaae417ed264b35bdba3",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-replay/conditional-local-controls/stage6-live-llm/cycle-1/protocol.json",
+      "size": 313
+    },
+    {
+      "id": "R2-IV-413",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/old-protocol-controls/stage6-live-mcp/backend-1.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-replay/conditional-local-controls/stage6-live-mcp/backend-1.log",
+      "size": 0
+    },
+    {
+      "id": "R2-IV-414",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/old-protocol-controls/stage6-live-mcp/build-backend.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-replay/conditional-local-controls/stage6-live-mcp/build-backend.log",
+      "size": 0
+    },
+    {
+      "id": "R2-IV-415",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/old-protocol-controls/stage6-live-mcp/capture.json",
+      "sha256": "d4825e5d6875603579934c38024b67ffe8784e58e2805e83d3f3d607c45f218e",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-replay/conditional-local-controls/stage6-live-mcp/capture.json",
+      "size": 5719
+    },
+    {
+      "id": "R2-IV-416",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/old-protocol-controls/stage6-live-mcp/command-1.log",
+      "sha256": "71b8c0abb1b735f9145d23fc9b248805547ac0ad1ceee777733506adff3d2ab3",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-replay/conditional-local-controls/stage6-live-mcp/command-1.log",
+      "size": 88
+    },
+    {
+      "id": "R2-IV-417",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/old-protocol-controls/stage6-live-mcp/cycle-1/assertions.json",
+      "sha256": "b5f4f886953860f43a04144654ef1b55a91b2eb699f71cb1d93378c28ec70355",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-replay/conditional-local-controls/stage6-live-mcp/cycle-1/assertions.json",
+      "size": 384
+    },
+    {
+      "id": "R2-IV-418",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/old-protocol-controls/stage6-live-mcp/cycle-1/protocol.json",
+      "sha256": "2e968d2ba6c91355bd1409c214a38334e45ad80c26f825889926559c3bda7a32",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-replay/conditional-local-controls/stage6-live-mcp/cycle-1/protocol.json",
+      "size": 313
+    },
+    {
+      "id": "R2-IV-419",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/original-replay/evidence-control-results.json",
+      "sha256": "60704b6d470bd314cb27c9f822cb289e40c0adcc1f1a5c3fc0f2ef8f55433d6d",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-replay/evidence-control-results.json",
+      "size": 4956
+    },
+    {
+      "id": "R2-IV-420",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/original-replay/conditional-mock-results.json",
+      "sha256": "a6fb49a9d6f0fc7a72634c6e4469fe8bec4c6218ea72cbe193ffd684a10e6d15",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-replay/conditional-mock-results.json",
+      "size": 201
+    },
+    {
+      "id": "R2-IV-421",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/original-replay/independent_runtime.py",
+      "sha256": "f1acd7398f5913bc2414a8a996a4e259c7458c986c8b6524956020bc01e78c89",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-replay/independent_runtime.py",
+      "size": 7890
+    },
+    {
+      "id": "R2-IV-422",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/original-replay/evidence_negatives.py",
+      "sha256": "dc6ac95aa5f6fa09d57dc60cfec883f9b48aa12838decf92c9574d1463e09edd",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-replay/evidence_negatives.py",
+      "size": 7226
+    },
+    {
+      "id": "R2-IV-423",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/original-replay/conditional_mock_controls.py",
+      "sha256": "4c4d49a7d6481632ffc5fd392051da1ebadaa640fc13fc0284c915bdb988374b",
+      "sourcePath": "<ROUND_02_SCRATCH>/old-replay/conditional_mock_controls.py",
+      "size": 3836
+    },
+    {
+      "id": "R2-IV-424",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/matrix-verified/out/already-exists.json",
+      "sha256": "b4564a1c570b7ccfab1dbee4a8ab9b294c06b88bf97f7aca46ec7488f0675c9c",
+      "sourcePath": "<ROUND_02_SCRATCH>/matrix-verified/out/already-exists.json",
+      "size": 399
+    },
+    {
+      "id": "R2-IV-425",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/matrix-verified/out/already-exists.log",
+      "sha256": "1049a08ed900c48606dba7fa49198081b6612a15faedf73fe0b1e6b7e78869c6",
+      "sourcePath": "<ROUND_02_SCRATCH>/matrix-verified/out/already-exists.log",
+      "size": 601
+    },
+    {
+      "id": "R2-IV-426",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/matrix-verified/out/condition-0-0.json",
+      "sha256": "8d04725a2166d726df0691c3e0d526137d9987d65dc9e4def7f57ca64154f428",
+      "sourcePath": "<ROUND_02_SCRATCH>/matrix-verified/out/condition-0-0.json",
+      "size": 45
+    },
+    {
+      "id": "R2-IV-427",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/matrix-verified/out/condition-0-1.json",
+      "sha256": "ae9e68184e0fd7df9b413c2a988ff222b2a937b2ce6b49eff6c0e1413dc4ecb8",
+      "sourcePath": "<ROUND_02_SCRATCH>/matrix-verified/out/condition-0-1.json",
+      "size": 44
+    },
+    {
+      "id": "R2-IV-428",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/matrix-verified/out/condition-1-0.json",
+      "sha256": "fea109078e47b51f52f4c8a75c0c8355aafcade650fd5fda2a942deaac6741c0",
+      "sourcePath": "<ROUND_02_SCRATCH>/matrix-verified/out/condition-1-0.json",
+      "size": 44
+    },
+    {
+      "id": "R2-IV-429",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/matrix-verified/out/condition-1-1.json",
+      "sha256": "0ff9ab048de4369d68be48865ae26a78f4a75ed6c42cf568a969cff1d181ca2a",
+      "sourcePath": "<ROUND_02_SCRATCH>/matrix-verified/out/condition-1-1.json",
+      "size": 43
+    },
+    {
+      "id": "R2-IV-430",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/matrix-verified/out/draft-mismatch.json",
+      "sha256": "9306787af88e6f134c76540f48689a6982e8dbd51948bf5382f1840e8989a48d",
+      "sourcePath": "<ROUND_02_SCRATCH>/matrix-verified/out/draft-mismatch.json",
+      "size": 294
+    },
+    {
+      "id": "R2-IV-431",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/matrix-verified/out/draft-mismatch.log",
+      "sha256": "c786b9580cc1a80405fe5d08956e1b4a803ee3ab3b5c108511d80385bac0d65b",
+      "sourcePath": "<ROUND_02_SCRATCH>/matrix-verified/out/draft-mismatch.log",
+      "size": 525
+    },
+    {
+      "id": "R2-IV-432",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/matrix-verified/out/exhaustive-coverage-removal.json",
+      "sha256": "37656a981a66336acc4c5784edc52069c6b165e27dcb6e8626def553d4976cb4",
+      "sourcePath": "<ROUND_02_SCRATCH>/matrix-verified/out/exhaustive-coverage-removal.json",
+      "size": 1849
+    },
+    {
+      "id": "R2-IV-433",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/matrix-verified/out/full-negative-r2-no-commands.json",
+      "sha256": "536394951d37c27795da164c859063f27529d27a66bb7ef3c24d3e9485caa4c1",
+      "sourcePath": "<ROUND_02_SCRATCH>/matrix-verified/out/full-negative-r2-no-commands.json",
+      "size": 1988
+    },
+    {
+      "id": "R2-IV-434",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/matrix-verified/out/full-negative-r2-no-commands.log",
+      "sha256": "c43ea4a4be1236af7262cfccd74ca5fe25fdd59975f434ceed401ab0ba24a45a",
+      "sourcePath": "<ROUND_02_SCRATCH>/matrix-verified/out/full-negative-r2-no-commands.log",
+      "size": 2265
+    },
+    {
+      "id": "R2-IV-435",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/matrix-verified/out/full-negative-r2-open-major.json",
+      "sha256": "48df261160a58d447ad64817c82e942fb48c5349d5e0ca98c9b7da1d00f1c5ab",
+      "sourcePath": "<ROUND_02_SCRATCH>/matrix-verified/out/full-negative-r2-open-major.json",
+      "size": 280
+    },
+    {
+      "id": "R2-IV-436",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/matrix-verified/out/full-negative-r2-open-major.log",
+      "sha256": "802920ffe7ee9dd520555b41a5c95125a5dc319223ef0ad9dbef3d82317382f9",
+      "sourcePath": "<ROUND_02_SCRATCH>/matrix-verified/out/full-negative-r2-open-major.log",
+      "size": 555
+    },
+    {
+      "id": "R2-IV-437",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/matrix-verified/out/full-negative-r2-review-checked-digest.json",
+      "sha256": "b32f32ccfe51801f5f7ce1296491dfbd76c131794da08d7a6ff98b940c6cf0a9",
+      "sourcePath": "<ROUND_02_SCRATCH>/matrix-verified/out/full-negative-r2-review-checked-digest.json",
+      "size": 285
+    },
+    {
+      "id": "R2-IV-438",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/matrix-verified/out/full-negative-r2-review-checked-digest.log",
+      "sha256": "597a48b3235ed6457c88c4a7c2d70a34c4a2386e9c6be77a9e20ddcca2705d73",
+      "sourcePath": "<ROUND_02_SCRATCH>/matrix-verified/out/full-negative-r2-review-checked-digest.log",
+      "size": 582
+    },
+    {
+      "id": "R2-IV-439",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/matrix-verified/out/full-negative-r2-review-wrong-baseline.json",
+      "sha256": "7784730f607da546c82eb15bdd4597658c2cb8bedc9beb361ea5e0e3bff4112f",
+      "sourcePath": "<ROUND_02_SCRATCH>/matrix-verified/out/full-negative-r2-review-wrong-baseline.json",
+      "size": 280
+    },
+    {
+      "id": "R2-IV-440",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/matrix-verified/out/full-negative-r2-review-wrong-baseline.log",
+      "sha256": "e779adcfb6d6755b7e37c8fbbcbca7437a327d9dc549608cb99e4833eb757bf2",
+      "sourcePath": "<ROUND_02_SCRATCH>/matrix-verified/out/full-negative-r2-review-wrong-baseline.log",
+      "size": 577
+    },
+    {
+      "id": "R2-IV-441",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/matrix-verified/out/full-negative-r2-review-wrong-candidate.json",
+      "sha256": "f847404ba1df89ac30da41a8dbb7dd7bfbbfac773cc6cfbb3041ae104c94c1dc",
+      "sourcePath": "<ROUND_02_SCRATCH>/matrix-verified/out/full-negative-r2-review-wrong-candidate.json",
+      "size": 281
+    },
+    {
+      "id": "R2-IV-442",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/matrix-verified/out/full-negative-r2-review-wrong-candidate.log",
+      "sha256": "7ef30d14773759cb73d2da6ef0f439bc1c35b81740f4413584c7bc4cc454c4a7",
+      "sourcePath": "<ROUND_02_SCRATCH>/matrix-verified/out/full-negative-r2-review-wrong-candidate.log",
+      "size": 580
+    },
+    {
+      "id": "R2-IV-443",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/matrix-verified/out/invalid-attempt.log",
+      "sha256": "47fc7a0675b3cf78928d32bd7a255833584aa64c906872909a9ea844ec8d1ae3",
+      "sourcePath": "<ROUND_02_SCRATCH>/matrix-verified/out/invalid-attempt.log",
+      "size": 752
+    },
+    {
+      "id": "R2-IV-444",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/matrix-verified/out/placeholder.txt",
+      "sha256": "57eb8311cdf2be1fdc5cacb5c4afc3d0b74f64dd32e49cb67bb7ae9cede6ce84",
+      "sourcePath": "<ROUND_02_SCRATCH>/matrix-verified/out/placeholder.txt",
+      "size": 63
+    },
+    {
+      "id": "R2-IV-445",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/matrix-verified/out/short-trust.log",
+      "sha256": "358352161890979f2254f468be47f4e6a46076d2b6d163f17a594792e0ebb651",
+      "sourcePath": "<ROUND_02_SCRATCH>/matrix-verified/out/short-trust.log",
+      "size": 773
+    },
+    {
+      "id": "R2-IV-446",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/matrix-verified/out/unapproved-tool.json",
+      "sha256": "d2d5a92eb86d9d8578eb7326dcec91bd8a5a6cc0482f95c8d054b5153d92c882",
+      "sourcePath": "<ROUND_02_SCRATCH>/matrix-verified/out/unapproved-tool.json",
+      "size": 305
+    },
+    {
+      "id": "R2-IV-447",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/matrix-verified/out/unapproved-tool.log",
+      "sha256": "d3db8cc3548046d9726e1f848b7f79f18029be3400a9e165b742f4e355658046",
+      "sourcePath": "<ROUND_02_SCRATCH>/matrix-verified/out/unapproved-tool.log",
+      "size": 614
+    },
+    {
+      "id": "R2-IV-448",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/matrix-verified/out/unsupported-stage.log",
+      "sha256": "91753c06b19a63faaf6c06cae5308e151c735c0aea47161dd0d4352592fb721b",
+      "sourcePath": "<ROUND_02_SCRATCH>/matrix-verified/out/unsupported-stage.log",
+      "size": 752
+    },
+    {
+      "id": "R2-IV-449",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/matrix-verified/out/valid-attempt.json",
+      "sha256": "b4564a1c570b7ccfab1dbee4a8ab9b294c06b88bf97f7aca46ec7488f0675c9c",
+      "sourcePath": "<ROUND_02_SCRATCH>/matrix-verified/out/valid-attempt.json",
+      "size": 399
+    },
+    {
+      "id": "R2-IV-450",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/matrix-verified/out/valid-attempt.log",
+      "sha256": "614c72f2f8be1d8a8923ea24607b1a9003063eeb33d42f38d7c81792f663bbb0",
+      "sourcePath": "<ROUND_02_SCRATCH>/matrix-verified/out/valid-attempt.log",
+      "size": 618
+    },
+    {
+      "id": "R2-IV-451",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/matrix-verified/out/wrong-candidate.json",
+      "sha256": "4c70c9d6fd9c6d1ff9d3221243af1f7e2b74ad3f289f78f191b4ec6b6e4145dc",
+      "sourcePath": "<ROUND_02_SCRATCH>/matrix-verified/out/wrong-candidate.json",
+      "size": 294
+    },
+    {
+      "id": "R2-IV-452",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/matrix-verified/out/wrong-candidate.log",
+      "sha256": "ee0567e766ff621a91cf2fed84672e7db0f4c585a92dc396e1f1c526c047669e",
+      "sourcePath": "<ROUND_02_SCRATCH>/matrix-verified/out/wrong-candidate.log",
+      "size": 527
+    },
+    {
+      "id": "R2-IV-453",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/matrix-verified/out/wrong-digest.json",
+      "sha256": "65395c5ded1c7dd457cdad1a2057c62775af59dec2aa2d4d73187c7f9810679b",
+      "sourcePath": "<ROUND_02_SCRATCH>/matrix-verified/out/wrong-digest.json",
+      "size": 281
+    },
+    {
+      "id": "R2-IV-454",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/matrix-verified/out/wrong-digest.log",
+      "sha256": "a0ad2159172c3eea13bfa3c1bbdcfed0b18d2ce06c82c93d5fe2e967a047bb4b",
+      "sourcePath": "<ROUND_02_SCRATCH>/matrix-verified/out/wrong-digest.log",
+      "size": 508
+    },
+    {
+      "id": "R2-IV-455",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/historic/recovered-evidence/EV-144-candidate.json",
+      "sha256": "8227b2fa6cd5eaa5b01cf35c4d5087bef6860753888de817a3620e77e0e66130",
+      "sourcePath": "<ROUND_02_SCRATCH>/historic/recovered-evidence/EV-144-candidate.json",
+      "size": 601
+    },
+    {
+      "id": "R2-IV-456",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/historic/recovered-evidence/EV-162-candidate.json",
+      "sha256": "96597c6612dd66f0bd26e55c4b0cb4fdbb24a9d0b23eead738cfbd397f2f4103",
+      "sourcePath": "<ROUND_02_SCRATCH>/historic/recovered-evidence/EV-162-candidate.json",
+      "size": 622
+    },
+    {
+      "id": "R2-IV-457",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/historic/recovered-evidence/EV-165-development.md",
+      "sha256": "a54c92535900142c8bf50e52fcdb5e52d2ecaefb8faf5b10a0acade40d247434",
+      "sourcePath": "<ROUND_02_SCRATCH>/historic/recovered-evidence/EV-165-development.md",
+      "size": 5011
+    },
+    {
+      "id": "R2-IV-458",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/historic/recovered-evidence/stage-02-attempt-01-relocated-replay.json",
+      "sha256": "759062812a0e7f21b956d97f0ef086125a7855fb2dcf0e80a7c293e42dd0c2bf",
+      "sourcePath": "<ROUND_02_SCRATCH>/historic/recovered-evidence/stage-02-attempt-01-relocated-replay.json",
+      "size": 284
+    },
+    {
+      "id": "R2-IV-459",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/historic/recovered-evidence/stage-03-attempt-01-relocated-replay.json",
+      "sha256": "c554a7bffe583f07b6af03e2a393174b27899ccc9041c45e4802be742b1d95ab",
+      "sourcePath": "<ROUND_02_SCRATCH>/historic/recovered-evidence/stage-03-attempt-01-relocated-replay.json",
+      "size": 284
+    },
+    {
+      "id": "R2-IV-460",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/history/01-attempt-02-replay.json",
+      "sha256": "37d314f2ad429d1ea64ba7472c808d5021a566ad47f53f5ab419187d0e1d73f8",
+      "sourcePath": "<ROUND_02_SCRATCH>/historic/01-attempt-02-replay.json",
+      "size": 1851
+    },
+    {
+      "id": "R2-IV-461",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/history/02-attempt-01-replay.json",
+      "sha256": "bb00feb52cb6d7025c81e77326976fa3dfafeb764a84433ceaffb01eba4504fe",
+      "sourcePath": "<ROUND_02_SCRATCH>/historic/02-attempt-01-replay.json",
+      "size": 280
+    },
+    {
+      "id": "R2-IV-462",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/history/02-attempt-02-replay.json",
+      "sha256": "c2693ca2e99eddcdece83f2e8ad9f1655bab4d73734a39e319501c59cb9d33c9",
+      "sourcePath": "<ROUND_02_SCRATCH>/historic/02-attempt-02-replay.json",
+      "size": 2449
+    },
+    {
+      "id": "R2-IV-463",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/history/03-attempt-01-replay.json",
+      "sha256": "5592c83b0c0afdd0abcc5c836011abc64b380e067c4ce51a818c6135e80b07e3",
+      "sourcePath": "<ROUND_02_SCRATCH>/historic/03-attempt-01-replay.json",
+      "size": 280
+    },
+    {
+      "id": "R2-IV-464",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/history/03-attempt-02-replay.json",
+      "sha256": "49ac81ae8a4c3c889b45dd7f752a73f3166f18148c44e51630586fc8fb711b99",
+      "sourcePath": "<ROUND_02_SCRATCH>/historic/03-attempt-02-replay.json",
+      "size": 3046
+    },
+    {
+      "id": "R2-IV-465",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/history/04-attempt-01-replay.json",
+      "sha256": "54ef3dfb9c3911b492c46ae98994f8b5ded649f585c41c013810fe670dec955d",
+      "sourcePath": "<ROUND_02_SCRATCH>/historic/04-attempt-01-replay.json",
+      "size": 3639
+    },
+    {
+      "id": "R2-IV-466",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/history/05-attempt-01-replay.json",
+      "sha256": "e1b336df9fb26dafd74588e449596d293eab2bc6273ea9ff5acef485a19932d6",
+      "sourcePath": "<ROUND_02_SCRATCH>/historic/05-attempt-01-replay.json",
+      "size": 284
+    },
+    {
+      "id": "R2-IV-467",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/history/05-attempt-02-replay.json",
+      "sha256": "66ac75db904fcaad140578220ca77574d6833c639ebb591fe7a970429e93a3ff",
+      "sourcePath": "<ROUND_02_SCRATCH>/historic/05-attempt-02-replay.json",
+      "size": 285
+    },
+    {
+      "id": "R2-IV-468",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/history/05-attempt-03-replay.json",
+      "sha256": "194ce456bfa7a03a598fc9258834aa86a3472494d6e70a0d3fb0c51759904fef",
+      "sourcePath": "<ROUND_02_SCRATCH>/historic/05-attempt-03-replay.json",
+      "size": 285
+    },
+    {
+      "id": "R2-IV-469",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/history/05-attempt-04-replay.json",
+      "sha256": "8ee89b5c9f2bdd9db69545f2e1975c41fc5df710f743f3b7078ab7e9b64341fd",
+      "sourcePath": "<ROUND_02_SCRATCH>/historic/05-attempt-04-replay.json",
+      "size": 285
+    },
+    {
+      "id": "R2-IV-470",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/history/05-attempt-05-replay.json",
+      "sha256": "7b109bde9fad5b12d19726c5e3b5bcf357935adc218779d8e00c43b2c4bba206",
+      "sourcePath": "<ROUND_02_SCRATCH>/historic/05-attempt-05-replay.json",
+      "size": 4525
+    },
+    {
+      "id": "R2-IV-471",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/maven/TEST-com.trs.simulation.agent.ScopedCompletionTest.xml",
+      "sha256": "1f8a019a2a0d621d2a5f14efc1b14334ac2499c7a76cf786251a6d1fc6846c25",
+      "sourcePath": "<ROUND_02_SCRATCH>/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.simulation.agent.ScopedCompletionTest.xml",
+      "size": 44927
+    },
+    {
+      "id": "R2-IV-472",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/maven/TEST-com.trs.simulation.agent.WorkerToolsTest.xml",
+      "sha256": "6aeacec8348dcda0785730a9fd865275dda23e4e2b38ae68c727213131f54154",
+      "sourcePath": "<ROUND_02_SCRATCH>/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.simulation.agent.WorkerToolsTest.xml",
+      "size": 42521
+    },
+    {
+      "id": "R2-IV-473",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/maven/TEST-com.trs.simulation.runtime.KnowledgeTaskGatewayTest.xml",
+      "sha256": "3a5f05dd28a520af8e74aa6bcaad3803409bc2603b919956ad5e3c185144a6e6",
+      "sourcePath": "<ROUND_02_SCRATCH>/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.simulation.runtime.KnowledgeTaskGatewayTest.xml",
+      "size": 43605
+    },
+    {
+      "id": "R2-IV-474",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/maven/TEST-com.trs.studio.ActionLibraryIntegrationTest.xml",
+      "sha256": "12a878d13fb59e7a5f21e1663ff2f9bb6d03beb4ab05b9dad8be3c07f008ae8f",
+      "sourcePath": "<ROUND_02_SCRATCH>/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.ActionLibraryIntegrationTest.xml",
+      "size": 43620
+    },
+    {
+      "id": "R2-IV-475",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/maven/TEST-com.trs.studio.AgentScopeContractTest.xml",
+      "sha256": "c82bdbcb70c181bd0b2c80a6ae3fe39f97f112445a8b6e31cdf1e5f7780a2281",
+      "sourcePath": "<ROUND_02_SCRATCH>/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.AgentScopeContractTest.xml",
+      "size": 43574
+    },
+    {
+      "id": "R2-IV-476",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/maven/TEST-com.trs.studio.AuthIntegrationTest.xml",
+      "sha256": "9a03131dbe38ae987bb257a6f621c7bfa6a3fefbb409279709f9fb0905c6e113",
+      "sourcePath": "<ROUND_02_SCRATCH>/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.AuthIntegrationTest.xml",
+      "size": 43253
+    },
+    {
+      "id": "R2-IV-477",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/maven/TEST-com.trs.studio.ContinuationIntegrationTest.xml",
+      "sha256": "ade762e8327f1303b85317b33c5627fbfedf2cb7ebdb18a13357f0d6c620855e",
+      "sourcePath": "<ROUND_02_SCRATCH>/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.ContinuationIntegrationTest.xml",
+      "size": 44601
+    },
+    {
+      "id": "R2-IV-478",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/maven/TEST-com.trs.studio.DeclarativeActionEngineTest.xml",
+      "sha256": "cf837a441b7883904b9165a5623129cde7d2add99402db609d9e916a0a4f78b6",
+      "sourcePath": "<ROUND_02_SCRATCH>/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.DeclarativeActionEngineTest.xml",
+      "size": 44594
+    },
+    {
+      "id": "R2-IV-479",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/maven/TEST-com.trs.studio.EventClockIntegrationTest.xml",
+      "sha256": "64564c045ffd113012802dfe16349004ac16ae08f411547e6cef69ca8e402147",
+      "sourcePath": "<ROUND_02_SCRATCH>/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.EventClockIntegrationTest.xml",
+      "size": 44368
+    },
+    {
+      "id": "R2-IV-480",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/maven/TEST-com.trs.studio.HierarchicalFrameworkIntegrationTest.xml",
+      "sha256": "0fcd1aa9f8f451dab45d6380b6fe233e15eb4195949bba1c071729986cdafb93",
+      "sourcePath": "<ROUND_02_SCRATCH>/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.HierarchicalFrameworkIntegrationTest.xml",
+      "size": 44633
+    },
+    {
+      "id": "R2-IV-481",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/maven/TEST-com.trs.studio.HierarchyGatewayIntegrationTest.xml",
+      "sha256": "beeffd3bec7fea05e6dbbdd27ddcb14a5b06027512a6abaab521323c6f5c9699",
+      "sourcePath": "<ROUND_02_SCRATCH>/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.HierarchyGatewayIntegrationTest.xml",
+      "size": 44406
+    },
+    {
+      "id": "R2-IV-482",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/maven/TEST-com.trs.studio.HierarchyModelContractTest.xml",
+      "sha256": "53acd6de2d9ca536ec4960f9f53ee0d740f89f9ff904b4e5769fa6462add8d0a",
+      "sourcePath": "<ROUND_02_SCRATCH>/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.HierarchyModelContractTest.xml",
+      "size": 44628
+    },
+    {
+      "id": "R2-IV-483",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/maven/TEST-com.trs.studio.InformationObjectActionsTest.xml",
+      "sha256": "f0d876161b67689fdd52c4297b9c67c7505523cd6fb9e7aa426f333e79ad4e79",
+      "sourcePath": "<ROUND_02_SCRATCH>/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.InformationObjectActionsTest.xml",
+      "size": 44095
+    },
+    {
+      "id": "R2-IV-484",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/maven/TEST-com.trs.studio.KnowledgeExpansionTest.xml",
+      "sha256": "09f100e20cc47a08571a29d6ca92866f56ba725df459de04fdf1775827314610",
+      "sourcePath": "<ROUND_02_SCRATCH>/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.KnowledgeExpansionTest.xml",
+      "size": 43745
+    },
+    {
+      "id": "R2-IV-485",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/maven/TEST-com.trs.studio.KnowledgeMcpTest.xml",
+      "sha256": "8e250923e61117450df7c03bb8e3b461cd4d19c0806a29445c67fd5e42922320",
+      "sourcePath": "<ROUND_02_SCRATCH>/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.KnowledgeMcpTest.xml",
+      "size": 43407
+    },
+    {
+      "id": "R2-IV-486",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/maven/TEST-com.trs.studio.KnowledgeRuntimeTest.xml",
+      "sha256": "f6aa661e8604ce29ab1ad6589fc97e7faec8ca4b9943b28ca2ca306d19539fba",
+      "sourcePath": "<ROUND_02_SCRATCH>/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.KnowledgeRuntimeTest.xml",
+      "size": 44522
+    },
+    {
+      "id": "R2-IV-487",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/maven/TEST-com.trs.studio.ModelEditingIntegrationTest.xml",
+      "sha256": "4ebd6b7a8b7a9286e99ddc742689ee525208da1e059159efc0c51e2d7d57f6d1",
+      "sourcePath": "<ROUND_02_SCRATCH>/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.ModelEditingIntegrationTest.xml",
+      "size": 43320
+    },
+    {
+      "id": "R2-IV-488",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/maven/TEST-com.trs.studio.ModelKeyPersistenceTest.xml",
+      "sha256": "601d22f044a69c6cb1a2d06352c518b3160466f633e5b81594c01b8b1caaf300",
+      "sourcePath": "<ROUND_02_SCRATCH>/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.ModelKeyPersistenceTest.xml",
+      "size": 43297
+    },
+    {
+      "id": "R2-IV-489",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/maven/TEST-com.trs.studio.ObjectActionRuntimeIntegrationTest.xml",
+      "sha256": "8695814584679776af0c62e48d269dcf81f586f33646bdbd64ae537688f11a7e",
+      "sourcePath": "<ROUND_02_SCRATCH>/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.ObjectActionRuntimeIntegrationTest.xml",
+      "size": 43978
+    },
+    {
+      "id": "R2-IV-490",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/maven/TEST-com.trs.studio.ObjectiveCoverageTest.xml",
+      "sha256": "55ff335f39302452d38a1554ec846db2d9d542454dee5836fde9a0ce7f13acf3",
+      "sourcePath": "<ROUND_02_SCRATCH>/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.ObjectiveCoverageTest.xml",
+      "size": 43741
+    },
+    {
+      "id": "R2-IV-491",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/maven/TEST-com.trs.studio.ObjectiveGraphQueryTest.xml",
+      "sha256": "4dd3155d2c09865dbb450660e5bfe1f56a6a1b01416e588a08c7f6a215699c50",
+      "sourcePath": "<ROUND_02_SCRATCH>/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.ObjectiveGraphQueryTest.xml",
+      "size": 44186
+    },
+    {
+      "id": "R2-IV-492",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/maven/TEST-com.trs.studio.ObjectOwnedRelationActionsTest.xml",
+      "sha256": "51648166bad16709871c0ccc71cdd74c761686af6d715bfe036fbd0a35d8cb33",
+      "sourcePath": "<ROUND_02_SCRATCH>/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.ObjectOwnedRelationActionsTest.xml",
+      "size": 44122
+    },
+    {
+      "id": "R2-IV-493",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/maven/TEST-com.trs.studio.RulePropagationIntegrationTest.xml",
+      "sha256": "f867fa32a6d348ed0dca945bbaa67695d78adbe5d6b42dc7024a80ae2d4cb229",
+      "sourcePath": "<ROUND_02_SCRATCH>/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.RulePropagationIntegrationTest.xml",
+      "size": 44555
+    },
+    {
+      "id": "R2-IV-494",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/maven/TEST-com.trs.studio.RunDeletionIntegrationTest.xml",
+      "sha256": "846322b29e7fff134473b148d4a8ffd8456191b992aa653ba2ff30de39617a8f",
+      "sourcePath": "<ROUND_02_SCRATCH>/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.RunDeletionIntegrationTest.xml",
+      "size": 43442
+    },
+    {
+      "id": "R2-IV-495",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/maven/TEST-com.trs.studio.RunTerminationIntegrationTest.xml",
+      "sha256": "1e8820a2c64c0bfd4c5b6666e300e16a4ab6858bc4e5999b194a42541beb554f",
+      "sourcePath": "<ROUND_02_SCRATCH>/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.RunTerminationIntegrationTest.xml",
+      "size": 44993
+    },
+    {
+      "id": "R2-IV-496",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/maven/TEST-com.trs.studio.ScenarioDeletionIntegrationTest.xml",
+      "sha256": "97d9ddf79a011aa6b72d6388cd338bde1ed8623e8364db5e91f38416ac40b3ff",
+      "sourcePath": "<ROUND_02_SCRATCH>/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.ScenarioDeletionIntegrationTest.xml",
+      "size": 44071
+    },
+    {
+      "id": "R2-IV-497",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/maven/TEST-com.trs.studio.SimulationIntegrationTest.xml",
+      "sha256": "ab663524c4cd2dc71059e5d788b308bed687a0098c98d6aec040eb8e9ac8ff71",
+      "sourcePath": "<ROUND_02_SCRATCH>/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.SimulationIntegrationTest.xml",
+      "size": 44589
+    },
+    {
+      "id": "R2-IV-498",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/maven/TEST-com.trs.studio.WorldCatalogMigrationTest.xml",
+      "sha256": "bc7c80fc7e24cf53b0286284cf2efb9a510a6597c2b031263cebdf81ecadbccc",
+      "sourcePath": "<ROUND_02_SCRATCH>/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.WorldCatalogMigrationTest.xml",
+      "size": 43865
+    },
+    {
+      "id": "R2-IV-499",
+      "path": "docs/development/acceptance/stage-06/target/gate-verification-02/maven/TEST-com.trs.studio.WorldMaintenanceIntegrationTest.xml",
+      "sha256": "54921945eef61b4b2d124e9be2aeaec8b9489b835c2f56d22db4f15437ab5d6d",
+      "sourcePath": "<ROUND_02_SCRATCH>/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.WorldMaintenanceIntegrationTest.xml",
+      "size": 43783
+    }
+  ]
+}

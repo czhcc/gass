@@ -1,0 +1,389 @@
+[
+  {
+    "case": "full-frozen-metadata",
+    "expectedCode": 0,
+    "actualCode": 0,
+    "status": "PASSED",
+    "nextStageAllowed": true,
+    "reason": null,
+    "obligationMet": true
+  },
+  {
+    "case": "stage6-valid-attempt-missing-review",
+    "expectedCode": 2,
+    "actualCode": 2,
+    "status": "BLOCKED",
+    "nextStageAllowed": false,
+    "reason": "missing JSON file <TEMP>\\gass-stage6-infra-r3-a3ac\\matrix-verified\\test-graph\\docs\\development\\acceptance\\stage-06\\attempt-01\\result.json",
+    "obligationMet": true
+  },
+  {
+    "case": "unsupported-stage",
+    "expectedCode": 2,
+    "actualCode": 2,
+    "status": "CLI_REJECTED",
+    "nextStageAllowed": false,
+    "reason": "usage: stage_gate.py [-h] --stage STAGE [--attempt ATTEMPT] [--report REPORT]\n                     [--repo REPO]\n                     [--trusted-infrastructure-sha TRUSTED_INFRASTRUCTURE_SHA]\n                     [--infrastructure-fixture]\nstage_gate.py: error: supported attempts are stage 1 attempt 2+ and stages 2–6 attempt 1+",
+    "obligationMet": true
+  },
+  {
+    "case": "invalid-attempt",
+    "expectedCode": 2,
+    "actualCode": 2,
+    "status": "CLI_REJECTED",
+    "nextStageAllowed": false,
+    "reason": "usage: stage_gate.py [-h] --stage STAGE [--attempt ATTEMPT] [--report REPORT]\n                     [--repo REPO]\n                     [--trusted-infrastructure-sha TRUSTED_INFRASTRUCTURE_SHA]\n                     [--infrastructure-fixture]\nstage_gate.py: error: supported attempts are stage 1 attempt 2+ and stages 2–6 attempt 1+",
+    "obligationMet": true
+  },
+  {
+    "case": "unapproved-tool",
+    "expectedCode": 1,
+    "actualCode": 1,
+    "status": "FAILED",
+    "nextStageAllowed": false,
+    "reason": "an independently trusted infrastructure SHA is required",
+    "obligationMet": true
+  },
+  {
+    "case": "short-trust",
+    "expectedCode": 2,
+    "actualCode": 2,
+    "status": "CLI_REJECTED",
+    "nextStageAllowed": false,
+    "reason": "usage: stage_gate.py [-h] --stage STAGE [--attempt ATTEMPT] [--report REPORT]\n                     [--repo REPO]\n                     [--trusted-infrastructure-sha TRUSTED_INFRASTRUCTURE_SHA]\n                     [--infrastructure-fixture]\nstage_gate.py: error: stage 6 requires an explicit --repo and --trusted-infrastructure-sha",
+    "obligationMet": true
+  },
+  {
+    "case": "formal-version-absent",
+    "expectedCode": 1,
+    "actualCode": 1,
+    "status": "FAILED",
+    "nextStageAllowed": false,
+    "reason": "Stage 6 requires evidence contract version 2",
+    "obligationMet": true
+  },
+  {
+    "case": "formal-version-legacy",
+    "expectedCode": 1,
+    "actualCode": 1,
+    "status": "FAILED",
+    "nextStageAllowed": false,
+    "reason": "Stage 6 requires evidence contract version 2",
+    "obligationMet": true
+  },
+  {
+    "case": "formal-version-future",
+    "expectedCode": 1,
+    "actualCode": 1,
+    "status": "FAILED",
+    "nextStageAllowed": false,
+    "reason": "Stage 6 requires evidence contract version 2",
+    "obligationMet": true
+  },
+  {
+    "case": "formal-version-string",
+    "expectedCode": 1,
+    "actualCode": 1,
+    "status": "FAILED",
+    "nextStageAllowed": false,
+    "reason": "Stage 6 requires evidence contract version 2",
+    "obligationMet": true
+  },
+  {
+    "case": "missing-G-01",
+    "expectedCode": 2,
+    "actualCode": 2,
+    "status": "BLOCKED",
+    "nextStageAllowed": false,
+    "reason": "missing cumulative or Stage 6 checks: ['G-01']",
+    "obligationMet": true
+  },
+  {
+    "case": "missing-G-13",
+    "expectedCode": 2,
+    "actualCode": 2,
+    "status": "BLOCKED",
+    "nextStageAllowed": false,
+    "reason": "missing cumulative or Stage 6 checks: ['G-13']",
+    "obligationMet": true
+  },
+  {
+    "case": "missing-S6-01",
+    "expectedCode": 2,
+    "actualCode": 2,
+    "status": "BLOCKED",
+    "nextStageAllowed": false,
+    "reason": "missing cumulative or Stage 6 checks: ['S6-01']",
+    "obligationMet": true
+  },
+  {
+    "case": "missing-S6-38",
+    "expectedCode": 2,
+    "actualCode": 2,
+    "status": "BLOCKED",
+    "nextStageAllowed": false,
+    "reason": "missing cumulative or Stage 6 checks: ['S6-38']",
+    "obligationMet": true
+  },
+  {
+    "case": "missing-E2E-I",
+    "expectedCode": 2,
+    "actualCode": 2,
+    "status": "BLOCKED",
+    "nextStageAllowed": false,
+    "reason": "missing cumulative or Stage 6 checks: ['E2E-I']",
+    "obligationMet": true
+  },
+  {
+    "case": "missing-E2E-N",
+    "expectedCode": 2,
+    "actualCode": 2,
+    "status": "BLOCKED",
+    "nextStageAllowed": false,
+    "reason": "missing cumulative or Stage 6 checks: ['E2E-N']",
+    "obligationMet": true
+  },
+  {
+    "case": "missing-E2E-O",
+    "expectedCode": 2,
+    "actualCode": 2,
+    "status": "BLOCKED",
+    "nextStageAllowed": false,
+    "reason": "missing cumulative or Stage 6 checks: ['E2E-O']",
+    "obligationMet": true
+  },
+  {
+    "case": "missing-STAGE05-003",
+    "expectedCode": 2,
+    "actualCode": 2,
+    "status": "BLOCKED",
+    "nextStageAllowed": false,
+    "reason": "missing cumulative or Stage 6 checks: ['STAGE05-003']",
+    "obligationMet": true
+  },
+  {
+    "case": "missing-S5-18",
+    "expectedCode": 2,
+    "actualCode": 2,
+    "status": "BLOCKED",
+    "nextStageAllowed": false,
+    "reason": "missing cumulative or Stage 6 checks: ['S5-18']",
+    "obligationMet": true
+  },
+  {
+    "case": "duplicate-mandatory",
+    "expectedCode": 1,
+    "actualCode": 1,
+    "status": "FAILED",
+    "nextStageAllowed": false,
+    "reason": "missing or duplicate frozen check ID: E2E-A",
+    "obligationMet": true
+  },
+  {
+    "case": "required-tampered",
+    "expectedCode": 1,
+    "actualCode": 1,
+    "status": "FAILED",
+    "nextStageAllowed": false,
+    "reason": "invalid approved applicability or required flag for E2E-A",
+    "obligationMet": true
+  },
+  {
+    "case": "bad-baseline-record",
+    "expectedCode": 1,
+    "actualCode": 1,
+    "status": "FAILED",
+    "nextStageAllowed": false,
+    "reason": "baseline record hash mismatch",
+    "obligationMet": true
+  },
+  {
+    "case": "bad-approval",
+    "expectedCode": 1,
+    "actualCode": 1,
+    "status": "FAILED",
+    "nextStageAllowed": false,
+    "reason": "owner approval missing",
+    "obligationMet": true
+  },
+  {
+    "case": "bad-guide-lf",
+    "expectedCode": 1,
+    "actualCode": 1,
+    "status": "FAILED",
+    "nextStageAllowed": false,
+    "reason": "guide hash mismatch",
+    "obligationMet": true
+  },
+  {
+    "case": "missing-prior",
+    "expectedCode": 1,
+    "actualCode": 1,
+    "status": "FAILED",
+    "nextStageAllowed": false,
+    "reason": "Stage 6 requires all five approved historical records",
+    "obligationMet": true
+  },
+  {
+    "case": "registry-profile-to-legacy-browser",
+    "expectedCode": 1,
+    "actualCode": 1,
+    "status": "FAILED",
+    "nextStageAllowed": false,
+    "reason": "unknown or missing verification for a frozen check",
+    "obligationMet": true
+  },
+  {
+    "case": "bad-conditional-approval",
+    "expectedCode": 1,
+    "actualCode": 1,
+    "status": "FAILED",
+    "nextStageAllowed": false,
+    "reason": "independent owner applicability approval required for EXTERNAL-MODEL",
+    "obligationMet": true
+  },
+  {
+    "case": "bad-pinned-file",
+    "expectedCode": 1,
+    "actualCode": 1,
+    "status": "FAILED",
+    "nextStageAllowed": false,
+    "reason": "approved infrastructure hash mismatch: scripts/acceptance/stage_gate.py",
+    "obligationMet": true
+  },
+  {
+    "case": "draft-mismatch",
+    "expectedCode": 1,
+    "actualCode": 1,
+    "status": "FAILED",
+    "nextStageAllowed": false,
+    "reason": "frozen scope differs from the approved draft",
+    "obligationMet": true
+  },
+  {
+    "case": "wrong-candidate",
+    "expectedCode": 1,
+    "actualCode": 1,
+    "status": "FAILED",
+    "nextStageAllowed": false,
+    "reason": "baseline is not an ancestor of the candidate",
+    "obligationMet": true
+  },
+  {
+    "case": "wrong-digest",
+    "expectedCode": 1,
+    "actualCode": 1,
+    "status": "FAILED",
+    "nextStageAllowed": false,
+    "reason": "frozen manifest digest mismatch",
+    "obligationMet": true
+  },
+  {
+    "case": "conditions-0-0",
+    "expectedCode": 0,
+    "actualCode": 0,
+    "status": "PASSED",
+    "nextStageAllowed": true,
+    "reason": null,
+    "obligationMet": true
+  },
+  {
+    "case": "conditions-1-0",
+    "expectedCode": 0,
+    "actualCode": 0,
+    "status": "PASSED",
+    "nextStageAllowed": true,
+    "reason": null,
+    "obligationMet": true
+  },
+  {
+    "case": "conditions-0-1",
+    "expectedCode": 0,
+    "actualCode": 0,
+    "status": "PASSED",
+    "nextStageAllowed": true,
+    "reason": null,
+    "obligationMet": true
+  },
+  {
+    "case": "conditions-1-1",
+    "expectedCode": 0,
+    "actualCode": 0,
+    "status": "PASSED",
+    "nextStageAllowed": true,
+    "reason": null,
+    "obligationMet": true
+  },
+  {
+    "case": "already-exists",
+    "expectedCode": 2,
+    "actualCode": 2,
+    "status": "CLI_REFUSED_OVERWRITE",
+    "nextStageAllowed": false,
+    "reason": "BLOCKED: could not save <TEMP>\\gass-stage6-infra-r3-a3ac\\matrix-verified\\out\\already-exists.json: [Errno 17] File exists: '<TEMP>\\\\gass-stage6-infra-r3-a3ac\\\\matrix-verified\\\\out\\\\already-exists.json'",
+    "obligationMet": true
+  },
+  {
+    "case": "derivative-stage_gate.py",
+    "expectedCode": 1,
+    "actualCode": 1,
+    "status": "FAILED",
+    "nextStageAllowed": false,
+    "reason": "candidate infrastructure differs: scripts/acceptance/stage_gate.py",
+    "obligationMet": true
+  },
+  {
+    "case": "derivative-capture_stage6.py",
+    "expectedCode": 1,
+    "actualCode": 1,
+    "status": "FAILED",
+    "nextStageAllowed": false,
+    "reason": "candidate infrastructure differs: scripts/acceptance/capture_stage6.py",
+    "obligationMet": true
+  },
+  {
+    "case": "derivative-stage6_verifications.json",
+    "expectedCode": 1,
+    "actualCode": 1,
+    "status": "FAILED",
+    "nextStageAllowed": false,
+    "reason": "candidate infrastructure differs: scripts/acceptance/stage6_verifications.json",
+    "obligationMet": true
+  },
+  {
+    "case": "derivative-test_stage6_capture.py",
+    "expectedCode": 1,
+    "actualCode": 1,
+    "status": "FAILED",
+    "nextStageAllowed": false,
+    "reason": "candidate infrastructure differs: scripts/acceptance/test_stage6_capture.py",
+    "obligationMet": true
+  },
+  {
+    "case": "invalid-prior-report",
+    "expectedCode": 1,
+    "actualCode": 1,
+    "status": "FAILED",
+    "nextStageAllowed": false,
+    "reason": "prerequisite stage 5 has not passed",
+    "obligationMet": true
+  },
+  {
+    "case": "non-ancestor-prior",
+    "expectedCode": 1,
+    "actualCode": 1,
+    "status": "FAILED",
+    "nextStageAllowed": false,
+    "reason": "prerequisite stage 5 is not an ancestor of the candidate",
+    "obligationMet": true
+  },
+  {
+    "case": "candidate-self-asserted-trust",
+    "expectedCode": 1,
+    "actualCode": 1,
+    "status": "FAILED",
+    "nextStageAllowed": false,
+    "reason": "an independently trusted infrastructure SHA is required",
+    "obligationMet": true
+  }
+]

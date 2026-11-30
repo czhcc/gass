@@ -1,0 +1,263 @@
+{
+  "mode": "infrastructure",
+  "candidateCommit": "d7e1dab5a859e313f921c4a85a9a6f0c2a005094",
+  "sourceCommit": "d7e1dab5a859e313f921c4a85a9a6f0c2a005094",
+  "attempt": 1,
+  "sessionId": "developer-infrastructure-selftest",
+  "runId": "34b88c0e6765378709cf334a8755ac8a",
+  "verificationId": "STAGE6-BROWSER",
+  "target": "candidate",
+  "schemaVersion": 1,
+  "argv": [
+    "node",
+    "browser.mjs"
+  ],
+  "relativeCwd": ".",
+  "fixtures": {
+    "Sample.java": "1a7a1ad94b6a23cd8a29ea15c5d9db4daa447ab22480319a128d4d6548ac1dae",
+    "index.html": "de18b82afceafb9ccae1fa09010ce077f5d3927f47008dc0dc83005b2e1f8f79",
+    "browser.mjs": "600619ceb11e58816048be786ab814654dc8a4af464d07cc520741eb1c709e60",
+    "restart.py": "4bb26d950c2561e725b1b75a206b37ef843bde27ea4f6795d622560a8fafe534",
+    "build_front.py": "397366a8c8090e2da736d3591fa03d2d18985e5b35791b521474618f413fa558"
+  },
+  "started": "2026-11-30T07:07:57.601825+00:00",
+  "ended": "2026-11-30T07:08:16.855205+00:00",
+  "exitCode": 0,
+  "checkout": "<ROUND_02_SCRATCH>\\cli-verified\\runner",
+  "steps": [
+    {
+      "argv": [
+        "<NODE>",
+        "browser.mjs"
+      ],
+      "cwd": "<ROUND_02_SCRATCH>\\cli-verified\\runner",
+      "started": "2026-11-30T07:08:16.046196+00:00",
+      "ended": "2026-11-30T07:08:16.358821+00:00",
+      "exitCode": 0,
+      "log": "<ROUND_02_SCRATCH>\\cli-verified\\stage6-browser\\command-1.log",
+      "logSha256": "d462cc0e456f609ef764b863930d3510dbc068809b35e2973d7eeae2d62748d5"
+    }
+  ],
+  "reports": [
+    {
+      "kind": "ASSERTIONS",
+      "path": "<ROUND_02_SCRATCH>\\cli-verified\\stage6-browser\\cycle-1\\assertions.json",
+      "sha256": "c1ece9501a6aaa3ffa5b0ae1ded72c6b95ec8e23f992c725e531a074de8c606a"
+    },
+    {
+      "kind": "BROWSER_TRACE",
+      "path": "<ROUND_02_SCRATCH>\\cli-verified\\stage6-browser\\cycle-1\\browser.json",
+      "sha256": "95e31d686a206a3169671cae1b0ec1a13d6f530cbac37752ac1739397ae3ec78"
+    },
+    {
+      "kind": "HTTP_SSE_TRACE",
+      "path": "<ROUND_02_SCRATCH>\\cli-verified\\stage6-browser\\cycle-1\\http.json",
+      "sha256": "cf2d6d9afbb24c22c7857650f821ba9651f623672fd2fac34e24d76d91817df7"
+    },
+    {
+      "kind": "SCREENSHOT",
+      "path": "<ROUND_02_SCRATCH>\\cli-verified\\stage6-browser\\cycle-1\\screen.png",
+      "sha256": "87ae6691b2896a98faba6cbb4479e6ef6cb3468e235fb877dbfd2cac98ff7eba"
+    }
+  ],
+  "runtime": {
+    "schemaVersion": 1,
+    "builds": {
+      "backend": {
+        "sourceCommit": "d7e1dab5a859e313f921c4a85a9a6f0c2a005094",
+        "path": "<ROUND_02_SCRATCH>\\cli-verified\\runner\\java-build\\browser",
+        "sha256": "b181738d78086074dd11916d7501874598bb7d658962d4dab4db02750b27a418",
+        "command": {
+          "argv": [
+            "<JDK>/javac",
+            "-d",
+            "java-build/browser",
+            "Sample.java"
+          ],
+          "cwd": "<ROUND_02_SCRATCH>\\cli-verified\\runner",
+          "started": "2026-11-30T07:07:57.601825+00:00",
+          "ended": "2026-11-30T07:07:58.229075+00:00",
+          "exitCode": 0,
+          "log": "<ROUND_02_SCRATCH>\\cli-verified\\stage6-browser\\build-backend.log",
+          "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "frontend": {
+        "sourceCommit": "d7e1dab5a859e313f921c4a85a9a6f0c2a005094",
+        "path": "<ROUND_02_SCRATCH>\\cli-verified\\runner\\front-build",
+        "sha256": "0a7dc62795dc2530982dae055e0e26b978f3b4f82f1e2a83824a3c5b98f6c6a5",
+        "command": {
+          "argv": [
+            "<PYTHON>",
+            "build_front.py"
+          ],
+          "cwd": "<ROUND_02_SCRATCH>\\cli-verified\\runner",
+          "started": "2026-11-30T07:07:58.259369+00:00",
+          "ended": "2026-11-30T07:07:58.337465+00:00",
+          "exitCode": 0,
+          "log": "<ROUND_02_SCRATCH>\\cli-verified\\stage6-browser\\build-frontend.log",
+          "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "cycles": [
+      {
+        "number": 1,
+        "services": {
+          "backend": {
+            "role": "backend",
+            "pid": 64940,
+            "started": "2026-11-30T07:08:00.392435+00:00",
+            "readyAt": "2026-11-30T07:08:10.977388+00:00",
+            "argv": [
+              "<JDK>/java",
+              "-cp",
+              "<ROUND_02_SCRATCH>\\cli-verified\\runner\\java-build\\browser",
+              "Sample",
+              "59114",
+              "<ROUND_02_SCRATCH>\\cli-verified\\stage6-browser\\isolated.sqlite"
+            ],
+            "cwd": "<ROUND_02_SCRATCH>\\cli-verified\\runner",
+            "address": "http://127.0.0.1:59114",
+            "listenerPid": 64940,
+            "readyPath": "/state",
+            "readyBodySha256": "8f05e70427d5c8f194fb3d41264c722587f851e2bbc2ca70f010624a53681343",
+            "artifactSha256": "b181738d78086074dd11916d7501874598bb7d658962d4dab4db02750b27a418",
+            "ended": "2026-11-30T07:08:16.620220+00:00",
+            "processExitCode": 1,
+            "log": "<ROUND_02_SCRATCH>\\cli-verified\\stage6-browser\\backend-1.log",
+            "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "frontend": {
+            "role": "frontend",
+            "pid": 62620,
+            "started": "2026-11-30T07:08:13.024601+00:00",
+            "readyAt": "2026-11-30T07:08:13.314022+00:00",
+            "argv": [
+              "<PYTHON>",
+              "-m",
+              "http.server",
+              "55692",
+              "--bind",
+              "127.0.0.1",
+              "--directory",
+              "<ROUND_02_SCRATCH>\\cli-verified\\runner\\front-build"
+            ],
+            "cwd": "<ROUND_02_SCRATCH>\\cli-verified\\runner",
+            "address": "http://127.0.0.1:55692",
+            "listenerPid": 62620,
+            "readyPath": "/",
+            "readyBodySha256": "de18b82afceafb9ccae1fa09010ce077f5d3927f47008dc0dc83005b2e1f8f79",
+            "artifactSha256": "0a7dc62795dc2530982dae055e0e26b978f3b4f82f1e2a83824a3c5b98f6c6a5",
+            "ended": "2026-11-30T07:08:16.585100+00:00",
+            "processExitCode": 1,
+            "log": "<ROUND_02_SCRATCH>\\cli-verified\\stage6-browser\\frontend-1.log",
+            "logSha256": "97f1096cb05175472134c4762a65724db72f25f1c162f7c5f133da9f19a9172a"
+          },
+          "browser": {
+            "role": "browser",
+            "pid": 3100,
+            "started": "2026-11-30T07:08:15.343262+00:00",
+            "readyAt": "2026-11-30T07:08:15.879674+00:00",
+            "argv": [
+              "<CHROME>",
+              "--no-sandbox",
+              "--disable-extensions",
+              "--headless",
+              "--disable-gpu",
+              "--no-first-run",
+              "--no-default-browser-check",
+              "--disable-background-networking",
+              "--remote-debugging-port=55697",
+              "--user-data-dir=<ROUND_02_SCRATCH>\\cli-verified\\stage6-browser\\browser-profile",
+              "about:blank"
+            ],
+            "cwd": "<ROUND_02_SCRATCH>\\cli-verified\\runner",
+            "address": "http://127.0.0.1:55697",
+            "listenerPid": 3100,
+            "readyPath": "/json/version",
+            "readyBodySha256": "d4fb80ad15886343fb32d100d78b8ac2cf74c3c58c1e709d89d12a527bc13be9",
+            "browserVersion": "Chrome/158.0.8127.38",
+            "ended": "2026-11-30T07:08:16.551044+00:00",
+            "processExitCode": 1,
+            "log": "<ROUND_02_SCRATCH>\\cli-verified\\stage6-browser\\browser-1.log",
+            "logSha256": "9011f777b1da1f37d8629731c3757df00fa42130babacd0966fff9221214a20e"
+          }
+        },
+        "databaseBefore": null,
+        "observed": {
+          "browserNetwork": [
+            {
+              "id": "24912.2",
+              "kind": "HTTP",
+              "method": "GET",
+              "address": "http://127.0.0.1:59114/state",
+              "status": 200,
+              "body": {
+                "rows": 1,
+                "pid": 64940,
+                "receipts": [
+                  "receipt-1"
+                ]
+              }
+            },
+            {
+              "id": "message:24912.3:1",
+              "kind": "SSE",
+              "address": "http://127.0.0.1:59114/events",
+              "status": 200,
+              "mimeType": "text/event-stream",
+              "event": "proof",
+              "eventId": "1",
+              "requestId": "24912.3",
+              "data": {
+                "rows": 1,
+                "pid": 64940,
+                "receipts": [
+                  "receipt-1"
+                ]
+              }
+            }
+          ],
+          "browserDOM": {
+            "rows": 1,
+            "pid": 64940,
+            "receipts": [
+              "receipt-1"
+            ]
+          },
+          "browserState": {
+            "method": "GET",
+            "address": "http://127.0.0.1:59114/state",
+            "status": 200,
+            "sha256": "8f05e70427d5c8f194fb3d41264c722587f851e2bbc2ca70f010624a53681343",
+            "body": {
+              "rows": 1,
+              "pid": 64940,
+              "receipts": [
+                "receipt-1"
+              ]
+            }
+          }
+        },
+        "command": {
+          "argv": [
+            "<NODE>",
+            "browser.mjs"
+          ],
+          "cwd": "<ROUND_02_SCRATCH>\\cli-verified\\runner",
+          "started": "2026-11-30T07:08:16.046196+00:00",
+          "ended": "2026-11-30T07:08:16.358821+00:00",
+          "exitCode": 0,
+          "log": "<ROUND_02_SCRATCH>\\cli-verified\\stage6-browser\\command-1.log",
+          "logSha256": "d462cc0e456f609ef764b863930d3510dbc068809b35e2973d7eeae2d62748d5"
+        },
+        "databaseAfter": {
+          "path": "<ROUND_02_SCRATCH>\\cli-verified\\stage6-browser\\isolated.sqlite",
+          "device": 8814135919202905279,
+          "inode": 844424938955756
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "case": "cli-no-commands",
+    "expectedCode": 2,
+    "actualCode": 2,
+    "status": "BLOCKED",
+    "nextStageAllowed": false,
+    "reason": "missing required command runs: [('BROWSER', 'baseline'), ('BROWSER', 'candidate'), ('CONCURRENCY', 'baseline'), ('CONCURRENCY', 'candidate'), ('DB-REOPEN', 'comparison'), ('ENV', 'baseline'), ('ENV', 'candidate'), ('EVIDENCE', 'baseline'), ('EVIDENCE', 'candidate'), ('EVIDENCE-REVIEW', 'repo'), ('FORMAT', 'candidate'), ('FRONT-BUILD', 'baseline'), ('FRONT-BUILD', 'candidate'), ('FRONT-INSTALL', 'baseline'), ('FRONT-INSTALL', 'candidate'), ('FRONT-TEST', 'baseline'), ('FRONT-TEST', 'candidate'), ('GATE-TEST', 'candidate'), ('GRAPH', 'baseline'), ('GRAPH', 'candidate'), ('HTTP-COMPARE', 'comparison'), ('HTTP-SMOKE', 'baseline'), ('HTTP-SMOKE', 'candidate'), ('INPUT', 'repo'), ('MAVEN', 'baseline'), ('MAVEN', 'candidate'), ('OBJECTIVE-ALERT', 'baseline'), ('OBJECTIVE-ALERT', 'candidate'), ('STAGE2-COMMIT', 'candidate'), ('STAGE2-EVIDENCE', 'candidate'), ('STAGE2-ONTOLOGY', 'candidate'), ('STAGE2-VISIBILITY', 'candidate'), ('STAGE3-EVALUATION', 'candidate'), ('STAGE3-RECOVERY', 'candidate'), ('STAGE3-SCHEDULER', 'candidate'), ('STAGE3-TERMINATION-E2E', 'candidate'), ('STAGE4-MANAGEMENT', 'candidate'), ('STAGE4-PROPAGATION', 'candidate'), ('STAGE4-RECOVERY', 'candidate'), ('STAGE4-RULE-SAFETY', 'candidate'), ('STAGE5-AUTHORITY', 'candidate'), ('STAGE5-EVIDENCE', 'candidate'), ('STAGE5-IMPORT', 'candidate'), ('STAGE5-MCP-CONTRACT', 'candidate'), ('STAGE5-PROVIDER', 'candidate'), ('STAGE5-REPLAY', 'candidate'), ('STAGE6-ARCHITECTURE', 'candidate'), ('STAGE6-AUTHORITY', 'candidate'), ('STAGE6-BROWSER', 'candidate'), ('STAGE6-DEVICE-E2E', 'candidate'), ('STAGE6-GATE-TEST', 'candidate'), ('STAGE6-JVM-RECOVERY', 'candidate'), ('STAGE6-REGRESSION-PROOF', 'candidate'), ('STAGE6-REQUEST', 'candidate'), ('STATIC', 'repo')]",
+    "obligationMet": true
+  },
+  {
+    "case": "cli-open-major",
+    "expectedCode": 1,
+    "actualCode": 1,
+    "status": "FAILED",
+    "nextStageAllowed": false,
+    "reason": "unresolved MAJOR issue CONTROL",
+    "obligationMet": true
+  },
+  {
+    "case": "cli-review-wrong-candidate",
+    "expectedCode": 1,
+    "actualCode": 1,
+    "status": "FAILED",
+    "nextStageAllowed": false,
+    "reason": "review candidateCommit mismatch",
+    "obligationMet": true
+  },
+  {
+    "case": "cli-review-wrong-baseline",
+    "expectedCode": 1,
+    "actualCode": 1,
+    "status": "FAILED",
+    "nextStageAllowed": false,
+    "reason": "review baselineCommit mismatch",
+    "obligationMet": true
+  },
+  {
+    "case": "cli-review-checked-digest",
+    "expectedCode": 1,
+    "actualCode": 1,
+    "status": "FAILED",
+    "nextStageAllowed": false,
+    "reason": "review checkManifestSha256 mismatch",
+    "obligationMet": true
+  }
+]
