@@ -283,3 +283,9 @@
 - 三轮独立验证结果依次为 FAILED、FAILED、PASSED。通过候选为 `46b1164adda4b4a7b81ee2bb966fd212e13ab9bc`，S6-GATE-INFRA-001、002、003 均已关闭。
 - 项目负责人批准门禁基础设施纳入第六阶段正式开发基线。第六阶段尚未正式开工，基线登记、正式验收清单审批和冻结各循既定流程。 [基础设施总结](acceptance/stage-06/gate-adaptation-summary.md) · [最终证据归档](review/stage-06-gate/closeout/README.md)
 - 基础设施合并提交 `35c099363dd31bb5da3d1b46c3e1128c4404df02`。合并后核对 13 个受保护 Git blob 与通过候选一致，后端、前端、门禁、构建、格式、架构和历史回归通过。 [集成结果](review/stage-06-gate/closeout/integration-results.json)
+
+## 第六阶段正式开工准备（待批准和冻结）
+
+- 正式开发分支为 `feat/stage-06-task-agents-workbench`，基线为 `e5f717dd6725715609748ae30c9f5a715531c103`。已登记两份 V3.0 指南摘要、前五阶段准入、可信门禁 `46b1164adda4b4a7b81ee2bb966fd212e13ab9bc` 及证据契约 v2。 [基线与实际测试](acceptance/stage-06/baseline.json)
+- 基线实跑通过后端 175 项、前端 86 项、门禁 70 项、Spotless、生产构建、架构、五阶段历史重放及真实 Chrome/JVM 隔离 CLI。逐项核对 151 个生产最低覆盖；草案登记 154 条检查，含三项门禁缺陷专项回归。最终必验数量由批准的冻结清单确定。
+- 实施顺序为 6A 事件驱动任务智能体、6B 可视化推演工作台、6C 综合业务推演闭环，分别自测后统一独立验收。真实 LLM、真实业务 MCP、预算及独立夹具和报告绑定待确认。当前状态为开工准备，等待项目负责人批准最终草案并完成冻结。 [验收清单草案及待确认事项](acceptance/stage-06/check-manifest.draft.json)
