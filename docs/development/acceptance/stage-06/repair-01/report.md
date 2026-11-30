@@ -2,6 +2,8 @@
 
 状态为第一次缺陷修复完成，待第二次独立验证。失败候选为 `52b55444f9ae9874614b3f9d710200a2c764b85b`。[第一次独立验证](../gate-adaptation-verification.md)及其[原证据索引](../gate-adaptation-evidence-index.json)已归档于 `cb2c517178cf32969285978dd71f6dc2fa2fb7e0`。保留原三项独立发现及其判断。
 
+本次修复候选完整 Git SHA 为 `e76a4f2a25e6d256308fbdaecd0162fe75872fd9`，在本地分支 `docs/stage-06-gate-adaptation-plan` 登记。候选后续提交补充文档坐标，受保护工具摘要见 [修复证据索引](evidence-index.json) 的 `testedToolFiles`。
+
 ## 原样复现及修复
 
 先按独立索引逐文件核对 274 份 SHA-256。在隔离目录逐字节导出旧候选门禁，原样复制 IV-080、IV-029、IV-025 及其执行辅助文件。使用 Python `-B <夹具名>.py run` 依次复跑真实运行证据、运行反例和条件项反例。旧候选接受五个应拒绝的控制项。之后先加入回归测试，初次运行在适配模块尚未实现时退出 1。
