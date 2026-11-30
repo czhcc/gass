@@ -259,3 +259,8 @@
 - 适配已加入浏览器 HTTP/SSE 与后端对账、JVM 故障及业务收据恢复核验、真实 LLM/MCP 协议和审批绑定，以及总体结论核验。隔离样例的真实 CLI 正向退出 0，另外 15 项被拒绝，样例报告的准入字段为 false。
 - 门禁 62 项、后端 175 项、前端 86 项、Spotless、生产构建和架构检查通过，阶段1～5通过记录重放一致。两项重大缺陷待独立复核。[修复报告](acceptance/stage-06/repair-01/report.md) · [修复证据](acceptance/stage-06/repair-01/evidence-index.json)
 - 修复候选完整 SHA 为 `e76a4f2a25e6d256308fbdaecd0162fe75872fd9`。待负责人安排第二次独立验证。
+
+## 第六阶段门禁基础设施第二次专项修复
+
+- 第二次专项修复及开发自测完成，待第三次独立验证。第六阶段正式开发和正式验收清单仍待各自批准，`S6-GATE-INFRA-001` 的独立验证状态保持开放。
+- 证据契约 v2 增加浏览器实测场景绑定、无 runtime 的类型化状态校验和冻结断言匹配。隔离 CLI 正例通过，`nextStageAllowed=false`。 [批准记录](acceptance/stage-06/evidence-validation-redesign-approval.json) · [修复报告](acceptance/stage-06/repair-02/report.md) · [证据索引](acceptance/stage-06/repair-02/evidence-index.json)

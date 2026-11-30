@@ -95,7 +95,7 @@ Promise.all([fetch(endpoint + "/state").then(response => response.json()), live]
 
 BROWSER = r'''
 import { createHash } from "node:crypto"
-import { writeFile } from "node:fs/promises"
+import { access, writeFile } from "node:fs/promises"
 import { join } from "node:path"
 
 const env = process.env
@@ -131,6 +131,7 @@ function call(method, params = {}) {
   })
 }
 const timeout = setTimeout(() => process.exit(1), 25000)
+const hasFile = path => access(path).then(() => true, () => false)
 try {
   await new Promise((resolve, reject) => {
     socket.addEventListener("open", resolve, {once: true})
@@ -138,7 +139,10 @@ try {
   })
   await call("Network.enable")
   await call("Page.enable")
-  const front = env.STAGE6_FRONTEND_URL + "/?backend=" + encodeURIComponent(env.STAGE6_BACKEND_URL)
+  async function observeScene(number) {
+  responses.clear()
+  messages.length = 0
+  const front = env.STAGE6_FRONTEND_URL + "/?scene=" + number + "&backend=" + encodeURIComponent(env.STAGE6_BACKEND_URL)
   await call("Page.navigate", {url: front})
   let outcome
   for (let attempt = 0; attempt < 80; attempt++) {
@@ -155,29 +159,51 @@ try {
   if (outcome.rows !== 1 || outcome.pid !== Number(env.STAGE6_BACKEND_PID) || !http || !sse) {
     throw Error("Browser did not render the managed backend response")
   }
+  const [httpID, response] = http
+  const httpBody = JSON.parse((await call("Network.getResponseBody", {requestId: httpID})).body)
+  const sseResponse = responses.get(sse.requestId)
+  const messageID = "message:" + sse.requestId + ":" + sse.eventId
+  const checkpoints = env.STAGE6_BROWSER_CHECKPOINTS
+  await writeFile(join(checkpoints, "checkpoint-" + (number - 1)), "", {flag: "wx"})
+  while (!await hasFile(join(checkpoints, "observed-" + (number - 1)))) {
+    await new Promise(resolve => setTimeout(resolve, 30))
+  }
+  return {httpRef: httpID, sseRef: messageID, rendered: outcome, network: [
+    {id: httpID, kind: "HTTP", method: "GET", address: response.url, status: response.status, body: httpBody},
+    {id: messageID, kind: "SSE", address: sseResponse.url, status: sseResponse.status,
+     mimeType: sseResponse.mimeType, event: sse.eventName, eventId: sse.eventId, requestId: sse.requestId, data: JSON.parse(sse.data)}
+  ]}
+  }
+  const device = process.argv.includes("device")
+  const single = process.argv.includes("single-navigation")
+  const before = device ? await (await fetch(env.STAGE6_BACKEND_URL + "/state")).json() : null
+  const first = await observeScene(1)
+  const second = device || single ? first : await observeScene(2)
   const screenshot = Buffer.from((await call("Page.captureScreenshot")).data, "base64")
   const output = env.STAGE6_CYCLE_OUTPUT
   const services = Object.fromEntries(["backend", "frontend", "browser"].map(role =>
     [role, {address: env["STAGE6_" + role.toUpperCase() + "_URL"],
             pid: Number(env["STAGE6_" + role.toUpperCase() + "_PID"])}]))
   const trace = {runId: env.STAGE6_RUN_ID, sourceCommit: env.STAGE6_SOURCE_SHA, cycle: 1, services}
-  const [httpID, response] = http
-  const httpBody = JSON.parse((await call("Network.getResponseBody", {requestId: httpID})).body)
-  const sseResponse = responses.get(sse.requestId)
-  const messageID = "message:" + sse.requestId + ":" + sse.eventId
-  const observations = [
-    {id: httpID, kind: "HTTP", method: "GET", address: response.url, status: response.status, body: httpBody},
-    {id: messageID, kind: "SSE", address: sseResponse.url, status: sseResponse.status,
-     mimeType: sseResponse.mimeType, event: sse.eventName, eventId: sse.eventId, requestId: sse.requestId, data: JSON.parse(sse.data)}
-  ]
+  const firstId = "browser-reads-managed-backend"
+  const scenes = [[firstId, first, firstId]]
+  if (!device) scenes.push(["browser-navigation-two", second, "browser-navigation-two"], ["browser-shares-first", first, firstId])
+  const observations = scenes.map(([id, {httpRef, sseRef, rendered}]) => ({id, httpRef, sseRef, rendered}))
+  const assertions = scenes.map(([id, scene, slot]) => ({
+    id, status: "PASSED", observationRefs: ["browser:" + slot, scene.httpRef, scene.sseRef, ...(device ? ["state:" + slot] : [])]
+  }))
   await writeFile(join(output, "screen.png"), screenshot)
   await writeFile(join(output, "browser.json"), JSON.stringify({...trace,
-    observations: [{id: "browser-reads-managed-backend", httpRef: httpID, sseRef: messageID, rendered: outcome}],
+    observations,
     browserVersion: version.Browser, screenshotSha256: createHash("sha256").update(screenshot).digest("hex")}))
-  await writeFile(join(output, "http.json"), JSON.stringify({...trace, observations}))
-  await writeFile(join(output, "assertions.json"), JSON.stringify({...trace,
-    assertions: [{id: "browser-reads-managed-backend", status: "PASSED"}]}))
-  console.log("Real browser rendered the isolated service response")
+  await writeFile(join(output, "http.json"), JSON.stringify({...trace, observations: first === second ? first.network : [...first.network, ...second.network]}))
+  await writeFile(join(output, "assertions.json"), JSON.stringify({...trace, assertions}))
+  if (device) {
+    const proof = JSON.stringify({...trace, observations: [{id: firstId, before, after: first.rendered}]})
+    // Keep the collector's file identity as JSON to preserve Windows 64-bit inode values.
+    await writeFile(join(output, "device-state.json"), proof.slice(0, -1) + ',"database":' + env.STAGE6_DATABASE_IDENTITY + "}")
+  }
+  console.log("Real browser navigations:", first === second ? 1 : 2)
 } finally {
   clearTimeout(timeout)
   socket.close()
@@ -213,7 +239,8 @@ proof = {"runId": env["STAGE6_RUN_ID"], "sourceCommit": env["STAGE6_SOURCE_SHA"]
          "observations": [states], "database": {"path": str(path.resolve()), "device": stat.st_dev, "inode": stat.st_ino}}
 output = Path(env["STAGE6_CYCLE_OUTPUT"])
 (output / "state.json").write_text(json.dumps(proof), encoding="utf-8")
-proof["assertions"] = [{"id": "persisted-rows-" + str(cycle), "status": "PASSED"}]
+proof["assertions"] = [{"id": "persisted-rows-" + str(cycle), "status": "PASSED",
+                        "observationRefs": ["recovery:" + ("fault" if cycle == 1 else "recovered")]}]
 (output / "assertions.json").write_text(json.dumps(proof), encoding="utf-8")
 print("Verified persisted rows:", observed["rows"])
 '''
@@ -221,10 +248,46 @@ print("Verified persisted rows:", observed["rows"])
 BUILD_FRONT = r'''
 import shutil
 from pathlib import Path
+import sys
 
-target = Path("front-build")
-target.mkdir()
+target = Path("front-build") / sys.argv[1]
+target.mkdir(parents=True)
 shutil.copy2("index.html", target / "index.html")
+'''
+
+REGRESSION = r'''
+import json
+import os
+from pathlib import Path
+import sqlite3
+import unittest
+
+records = []
+
+class InfrastructureReceiptTest(unittest.TestCase):
+    def test_reads_actual_receipt(self):
+        with sqlite3.connect(":memory:") as database:
+            database.execute("CREATE TABLE effects (receipt TEXT)")
+            database.execute("INSERT INTO effects VALUES (?)", ("receipt-1",))
+            receipts = [row[0] for row in database.execute("SELECT receipt FROM effects")]
+        observation = {"id": "read-actual-receipt", "suite": type(self).__name__,
+                       "case": self._testMethodName, "fixture": "regression.py", "values": {"receipts": receipts}}
+        print("STAGE6_MEASUREMENT " + json.dumps(observation), flush=True)
+        records.append(observation)
+        self.assertEqual(["receipt-1"], receipts)
+
+result = unittest.TextTestRunner().run(unittest.defaultTestLoader.loadTestsFromTestCase(InfrastructureReceiptTest))
+if not result.wasSuccessful():
+    raise SystemExit(1)
+output = Path(os.environ["STAGE6_CAPTURE_OUTPUT"])
+trace = {"runId": os.environ["STAGE6_RUN_ID"], "sourceCommit": os.environ["STAGE6_SOURCE_SHA"]}
+(output / "state.json").write_text(json.dumps({**trace, "observations": records}), encoding="utf-8")
+(output / "assertions.json").write_text(json.dumps({**trace, "assertions": [{
+    "id": "actual-receipt", "status": "PASSED", "observationRefs": [records[0]["id"]]
+}]}), encoding="utf-8")
+(output / "tests.xml").write_text(
+    f'<testsuite name="InfrastructureReceiptTest" tests="{result.testsRun}" failures="0" errors="0" skipped="0">'
+    '<testcase name="test_reads_actual_receipt"/></testsuite>', encoding="utf-8")
 '''
 
 
@@ -248,7 +311,7 @@ def initialize(root, history):
         ignored.write("\n/java-build/\n/front-build/\n")
     (source / ".stage6-infrastructure-fixture").write_text(stage6.SAMPLE_MARKER + "\n", encoding="utf-8")
     fixtures = {"Sample.java": JAVA, "index.html": HTML, "browser.mjs": BROWSER,
-                "restart.py": RESTART, "build_front.py": BUILD_FRONT}
+                "restart.py": RESTART, "build_front.py": BUILD_FRONT, "regression.py": REGRESSION}
     for name, code in fixtures.items():
         (source / name).write_bytes(code.encode())
     gate.git(source, "-c", "core.autocrlf=false", "add", ".")
@@ -258,9 +321,18 @@ def initialize(root, history):
     return source, baseline, pin, {name: capture.file_digest(source / name) for name in fixtures}
 
 
-def definition_for(ident, fixtures):
-    browser = ident == "STAGE6-BROWSER"
-    suffix = "browser" if browser else "restart"
+def definition_for(ident, fixtures, *, single=False):
+    if ident == "STAGE6-REGRESSION-PROOF":
+        return {"argv": ["python", "regression.py"], "cwd": ".", "fixtures": fixtures,
+                "outputs": {"ASSERTIONS": ["assertions.json"], "STATE_TRACE": ["state.json"], "TEST_REPORT": ["tests.xml"]},
+                "suites": {"InfrastructureReceiptTest": ["test_reads_actual_receipt"]},
+                "proof": {"assertions": {"actual-receipt": {}},
+                          "state": {"kind": "sample-receipt", "cases": {"actual-receipt": {
+                              "suite": "InfrastructureReceiptTest", "case": "test_reads_actual_receipt",
+                              "fixture": "regression.py", "expected": {"receipts": ["receipt-1"]}}}}}}
+    device = ident == "STAGE6-DEVICE-E2E"
+    browser = ident == "STAGE6-BROWSER" or device
+    suffix = "device" if device else "browser" if browser else "restart"
     builds = {"backend": {"argv": ["javac", "-d", f"java-build/{suffix}", "Sample.java"],
                           "cwd": ".", "artifact": f"java-build/{suffix}"}}
     services = {"backend": {"argv": ["java", "-cp", "{backendArtifact}", "Sample", "{backendPort}", "{database}"],
@@ -268,27 +340,42 @@ def definition_for(ident, fixtures):
     cycles = 1 if browser else 2
     outputs = {"ASSERTIONS": [f"cycle-{i}/assertions.json" for i in range(1, cycles + 1)]}
     if browser:
-        builds["frontend"] = {"argv": ["python", "build_front.py"], "cwd": ".", "artifact": "front-build"}
+        builds["frontend"] = {"argv": ["python", "build_front.py", suffix], "cwd": ".", "artifact": f"front-build/{suffix}"}
         services["frontend"] = {"argv": ["python", "-m", "http.server", "{frontendPort}", "--bind",
                                          "127.0.0.1", "--directory", "{frontendArtifact}"], "readyPath": "/"}
         services["browser"] = {"argv": ["chrome", "--headless", "--disable-gpu", "--no-first-run",
                                         "--no-default-browser-check", "--disable-background-networking",
+                                        "--disable-features=ChromeWhatsNewUI", "--no-sandbox",
                                         "--remote-debugging-port={browserPort}",
                                         "--user-data-dir={browserProfile}", "about:blank"], "readyPath": "/json/version"}
         outputs.update(BROWSER_TRACE=["cycle-1/browser.json"], HTTP_SSE_TRACE=["cycle-1/http.json"],
                        SCREENSHOT=["cycle-1/screen.png"])
-        proof = {"browser": {"statePath": "/state", "httpPath": "/state", "ssePath": "/events",
+        first = "browser-reads-managed-backend"
+        scenes = [{"id": first, "strategy": "distinct", "navigationPath": "/?scene=1&backend={backendAddress}"}]
+        if not device:
+            scenes.extend([{"id": "browser-navigation-two", "strategy": "distinct",
+                            "navigationPath": "/?scene=2&backend={backendAddress}"},
+                           {"id": "browser-shares-first", "strategy": "reuse", "source": first}])
+        proof = {"assertions": {scene["id"]: {"scene": scene["id"], "expected": {"rows": 1}} for scene in scenes},
+                 "browser": {"statePath": "/state", "httpPath": "/state", "ssePath": "/events",
                              "event": "proof", "stateFields": ["rows", "pid", "receipts"],
                              "dom": {key: {"selector": "#proof", "attribute": "data-state", "jsonField": key}
                                      for key in ("rows", "pid", "receipts")},
-                             "scenarios": ["browser-reads-managed-backend"]}}
+                             "scenarios": scenes}}
+        if device:
+            outputs["STATE_TRACE"] = ["cycle-1/device-state.json"]
+            proof["state"] = {"kind": "device-state", "cases": {first: {
+                "expected": {"before": {"rows": 1}, "after": {"receipts": ["receipt-1"]}}, "preserve": ["receipts"]}}}
     else:
         outputs["STATE_TRACE"] = ["cycle-1/state.json", "cycle-2/state.json"]
-        proof = {"recovery": {"statePath": "/state", "faultPath": "/fault", "faultPoint": "after-insert-before-commit",
+        proof = {"assertions": {"persisted-rows-1": {"phase": "fault"}, "persisted-rows-2": {"phase": "recovered"}},
+                 "recovery": {"statePath": "/state", "faultPath": "/fault", "faultPoint": "after-insert-before-commit",
                               "faultStatus": 503, "receiptField": "receipts", "before": ["receipt-1"],
                               "after": ["receipt-1", "receipt-2"], "preserveFields": ["rows", "receipts"],
                               "recoveredFields": {"rows": 2}}}
-    return {"argv": ["node", "browser.mjs"] if browser else ["python", "restart.py"], "cwd": ".",
+    argv = (["node", "browser.mjs", *(["device"] if device else ["single-navigation"] if single else [])]
+            if browser else ["python", "restart.py"])
+    return {"argv": argv, "cwd": ".",
             "outputs": outputs, "proof": proof, "fixtures": fixtures,
             "runtime": {"cycles": cycles, "builds": builds, "services": services}}
 
@@ -311,6 +398,8 @@ def collect(source, root, request, tools, check_id):
                "sourceCommit": request["sourceCommit"], "exitCode": recorded["exitCode"], "status": "PASSED",
                "command": " ".join(request["definition"]["argv"]), "startedAt": recorded["started"], "endedAt": recorded["ended"],
                "evidenceRefs": [item["id"] for item in evidence]}
+    if request["verificationId"] == "STAGE6-REGRESSION-PROOF":
+        command["testCounts"] = {"total": 1, "failed": 0, "errors": 0, "skipped": 0, "suites": 1}
     return evidence, command
 
 
@@ -343,12 +432,16 @@ def reject_changed_runtime(root, source, definition):
     return verified
 
 
-def freeze_sample(source, baseline, pin, fixtures):
+def freeze_sample(source, baseline, pin, fixtures, *, single=False):
+    browser = definition_for("STAGE6-BROWSER", fixtures, single=single)
+    device = definition_for("STAGE6-DEVICE-E2E", fixtures)
     checks = [
         ("G-01", "INPUT", "repo", [], {"argv": ["git", "rev-parse", "HEAD"], "cwd": ".", "fixtures": {}, "outputs": {}}),
-        ("S6-04", "STAGE6-BROWSER", "candidate", ["browser-reads-managed-backend"], definition_for("STAGE6-BROWSER", fixtures)),
+        ("S6-04", "STAGE6-BROWSER", "candidate", ["browser-reads-managed-backend", "browser-navigation-two"], browser),
         ("S6-18", "STAGE6-JVM-RECOVERY", "candidate", ["persisted-rows-1", "persisted-rows-2"],
          definition_for("STAGE6-JVM-RECOVERY", fixtures)),
+        ("S6-37", "STAGE6-DEVICE-E2E", "candidate", list(device["proof"]["assertions"]), device),
+        ("S6-38", "STAGE6-REGRESSION-PROOF", "candidate", ["actual-receipt"], definition_for("STAGE6-REGRESSION-PROOF", fixtures)),
     ]
     area = source / "docs/development/acceptance/stage-06"
     capture.write_json(area / "baseline.json", {"baselineCommit": baseline, "scope": "infrastructure-fixture"})
@@ -367,7 +460,7 @@ def freeze_sample(source, baseline, pin, fixtures):
         "schemaVersion": 1, "manifestVersion": 1, "stage": 6, "status": "FROZEN", "frozenAt": frozen,
         "candidateCommit": None, "baselineCommit": baseline, "retrospective": False, "plans": plans,
         "scope": {"purpose": "Isolated infrastructure fixture only"},
-        "execution": {"mode": "infrastructure", "infrastructure": pin},
+        "execution": {"mode": "infrastructure", "infrastructure": pin, "evidenceContractVersion": 2},
         "previousStages": [1, 2, 3, 4, 5], "prerequisiteRecords": stage6.load_spec()["prerequisites"],
         "baselineRecord": {"path": (area / "baseline.json").relative_to(source).as_posix(),
                            "sha256": capture.file_digest(area / "baseline.json")},
@@ -379,6 +472,9 @@ def freeze_sample(source, baseline, pin, fixtures):
         "conditions": conditions,
     }
     manifest["checks"].append({"id": "G-13", "required": True, "applicability": "ALWAYS", "verificationIds": ["STAGE-GATE"]})
+    manifest["checks"].append({"id": "S6-05", "required": True, "applicability": "ALWAYS",
+                               "verificationIds": ["STAGE6-BROWSER"],
+                               "assertions": {"STAGE6-BROWSER": ["browser-shares-first"]}})
     manifest["verification"].append({"id": "STAGE-GATE", "required": True, "target": "gate"})
     draft = {**manifest, "status": "DRAFT", "conditions": [{"id": c["id"], "proposedEnabled": c["enabled"]} for c in conditions]}
     capture.write_json(area / "check-manifest.draft.json", draft)
@@ -432,9 +528,12 @@ def rewrite_indexed_output(index_path, index, outcome, edit, run):
                     and item["checkIds"] == outcome["checkIds"])
     metadata_path = Path(captured["path"])
     metadata = gate.load_json(metadata_path)
-    payload = gate.load_json(path)
-    edit(payload)
-    replacement = json_bytes(payload)
+    if isinstance(edit, bytes):
+        replacement = edit
+    else:
+        payload = gate.load_json(path)
+        edit(payload)
+        replacement = json_bytes(payload)
     checksum = stage6.digest(replacement)
     for entry in metadata["reports"]:
         if entry["path"] == outcome["path"]:
@@ -449,12 +548,12 @@ def rewrite_indexed_output(index_path, index, outcome, edit, run):
     ))
 
 
-def smoke(root, tools, history):
+def smoke(root, tools, history, *, single=False):
     if any(part.startswith("attempt-") for part in root.parts):
         raise ValueError("use a dedicated infrastructure directory")
     root.mkdir(parents=True)
     source, baseline, pin, fixtures = initialize(root, history)
-    area, manifest, manifest_hash, candidate, checks = freeze_sample(source, baseline, pin, fixtures)
+    area, manifest, manifest_hash, candidate, checks = freeze_sample(source, baseline, pin, fixtures, single=single)
     runner = root / "runner"
     clone(source, runner)
     (root / "approved-tools").mkdir()
@@ -475,9 +574,12 @@ def smoke(root, tools, history):
     index = {"schemaVersion": 1, "baselineCommit": baseline, "candidateCommit": candidate,
              "evidenceRoots": [str(root)], "evidence": evidence}
     actual_checks.append({"id": "G-13", "required": True, "status": "PASSED", "evidenceRefs": actual_checks[0]["evidenceRefs"]})
+    actual_checks.append({"id": "S6-05", "required": True, "status": "PASSED", "evidenceRefs": actual_checks[1]["evidenceRefs"]})
     for asset in evidence:
         if "G-01" in asset["checkIds"]:
             asset["checkIds"].append("G-13")
+        if "S6-04" in asset["checkIds"]:
+            asset["checkIds"].append("S6-05")
     result = {"schemaVersion": 1, "stage": 6, "attempt": 1, "baselineCommit": baseline, "candidateCommit": candidate,
               "status": "PASSED", "checkManifestSha256": manifest_hash,
               "planSha256": manifest["plans"]["development"]["sha256"],
@@ -495,6 +597,9 @@ def smoke(root, tools, history):
     table = "\n".join(f"| {entry['id']} | {entry['status']} |" for entry in actual_checks)
     review = report_input / "review.md"
     review.write_text("## Overall decision\n\nPASSED\n\n" + table + "\n", encoding="utf-8")
+    if single:
+        execute_cli(root, source, baseline, "cli-single-navigation", "browser execution boundary missing")
+        return
     positive = execute_cli(root, source, baseline, "cli-positive")
     negative = reject_changed_runtime(root, runner, definition_for("STAGE6-JVM-RECOVERY", fixtures))
     execute_cli(root, source, baseline, "cli-formal-refusal", "may not be mixed", fixture=False)
@@ -523,7 +628,7 @@ def smoke(root, tools, history):
     replace_control(result_path, changed, lambda: execute_cli(root, source, baseline, "cli-command-mismatch", "attested execution"))
     controls = [
         ("ASSERTIONS", "assertion-mismatch", lambda p: p["assertions"][0].update(id="different-case"), "observed browser scenario"),
-        ("HTTP_SSE_TRACE", "missing-sse", lambda p: p["observations"].pop(), "required HTTP/SSE observations"),
+        ("HTTP_SSE_TRACE", "missing-sse", lambda p: p["observations"].pop(1), "required HTTP/SSE observations"),
         ("HTTP_SSE_TRACE", "mock-http", lambda p: p.update(observations=[{"note": "ordinary local test response"}]),
          "independent DevTools observation"),
         ("BROWSER_TRACE", "missing-reconciliation", lambda p: p["observations"][0].pop("rendered"), "state reconciliation"),
@@ -534,6 +639,35 @@ def smoke(root, tools, history):
         outcome = next(item for item in evidence if item["kind"] == kind)
         rewrite_indexed_output(index_path, index, outcome, edit,
                                lambda: execute_cli(root, source, baseline, "cli-" + name, reason))
+    controls = [
+        ("S6-38", "STATE_TRACE", "regression-placeholder", b"placeholder", "state trace is not valid JSON"),
+        ("S6-38", "STATE_TRACE", "regression-empty", lambda p: p.update(observations=[]), "actual measured state"),
+        ("S6-38", "STATE_TRACE", "regression-disagrees", lambda p: p["observations"][0]["values"].update(receipts=["wrong"]),
+         "actual measured state"),
+        ("S6-38", "ASSERTIONS", "regression-unrelated-assertion", lambda p: p["assertions"][0].update(observationRefs=["other"]),
+         "verified observation"),
+        ("S6-37", "STATE_TRACE", "device-disagrees", lambda p: p["observations"][0]["after"].update(rows=17),
+         "independent before and after"),
+        ("S6-37", "HTTP_SSE_TRACE", "device-sse-missing", lambda p: p["observations"].pop(), "required HTTP/SSE observations"),
+        ("S6-04", "BROWSER_TRACE", "browser-crossed-scene", lambda p: p["observations"][1].update(
+            {key: p["observations"][0][key] for key in ("httpRef", "sseRef")}), "required HTTP/SSE observations"),
+    ]
+    for check, kind, name, edit, reason in controls:
+        outcome = next(item for item in evidence if item["kind"] == kind and check in item["checkIds"])
+        rewrite_indexed_output(index_path, index, outcome, edit,
+                               lambda: execute_cli(root, source, baseline, "cli-" + name, reason))
+    for version in (None, 1, 3):
+        changed = copy.deepcopy(manifest)
+        if version is None:
+            changed["execution"].pop("evidenceContractVersion")
+        else:
+            changed["execution"]["evidenceContractVersion"] = version
+        rewrite_freeze(area, changed, result_path, result,
+                       lambda: execute_cli(root, source, baseline, f"cli-evidence-version-{version}",
+                                           "evidence contract version"))
+    tool_path = root / "approved-tools" / "stage6_verifications.json"
+    replace_control(tool_path, tool_path.read_bytes() + b"\n",
+                    lambda: execute_cli(root, source, baseline, "cli-protected-content-modified", "executing infrastructure differs"))
     capture.write_json(root / "infrastructure-sample-report.json", {
         "schemaVersion": 1, "mode": "infrastructure", "nextStageAllowed": False,
         "sampleValidation": "PASSED", "businessChecks": None, "checkedSampleCases": positive["requiredChecks"],
@@ -541,6 +675,22 @@ def smoke(root, tools, history):
         "evidenceIndexSha256": capture.file_digest(index_path), "checkedCLI": len(list(root.glob("cli-*.json"))),
         "runId": identity["runId"], "rejectedNegativeControls": negative,
     })
+
+
+def rewrite_freeze(area, manifest, result_path, result, run):
+    draft_path = area / "check-manifest.draft.json"
+    draft = gate.load_json(draft_path)
+    draft["execution"] = manifest["execution"]
+    draft_data = json_bytes(draft)
+    manifest["approval"]["approvedDraftSha256"] = stage6.digest(draft_data)
+    manifest_data = json_bytes(manifest)
+    checksum = stage6.digest(manifest_data)
+    candidate_path = area / "candidate.json"
+    candidate = {**gate.load_json(candidate_path), "checkManifestSha256": checksum}
+    return replace_control(draft_path, draft_data, lambda: replace_control(
+        area / "check-manifest.json", manifest_data, lambda: replace_control(
+            area / "check-manifest.sha256", f"{checksum} check-manifest.json\n".encode(), lambda: replace_control(
+                candidate_path, candidate, lambda: replace_control(result_path, {**result, "checkManifestSha256": checksum}, run)))))
 
 
 def main():
@@ -551,13 +701,14 @@ def main():
     parser.add_argument("--node", required=True, type=Path)
     parser.add_argument("--sqlite-jar", required=True, type=Path)
     parser.add_argument("--history-repo", type=Path, default=Path(__file__).resolve().parents[2])
+    parser.add_argument("--single-navigation", action="store_true", help="run the real one-navigation rejection control")
     args = parser.parse_args()
     os.environ["SAMPLE_SQLITE_JAR"] = str(args.sqlite_jar.resolve())
     java = args.java.resolve()
     javac = java.with_name("javac" + java.suffix)
     smoke(args.output.resolve(), {"java": str(java), "javac": str(javac), "chrome": str(args.chrome), "node": str(args.node)},
-          args.history_repo.resolve())
-    print("Infrastructure sample passed; this report grants no stage admission.")
+          args.history_repo.resolve(), single=args.single_navigation)
+    print("Infrastructure control completed; this report grants no stage admission.")
     return 0
 
 

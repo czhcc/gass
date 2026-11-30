@@ -213,7 +213,12 @@ def launch(role, definition, repo, output, values, tools, env, suffix):
 @contextmanager
 def browser_observer(output, browser, backend, contract, tools, env):
     output.mkdir()
+    (output / "requests").mkdir()
     write_json(output / "dom-contract.json", contract["dom"])
+    write_json(output / "scene-contract.json", {
+        "slots": [row["id"] for row in contract["scenarios"] if row["strategy"] == "distinct"],
+        "state": backend + contract["statePath"],
+    })
     args = actual_argv(["node", str(Path(__file__).with_name("stage6_browser_observe.mjs")),
                         browser, str(output), backend + contract["httpPath"], backend + contract["ssePath"]], {}, tools)
     log = output / "observer.log"
@@ -293,10 +298,12 @@ def runtime_steps(repo, source, definition, output, values, tools, env, perform)
             if "browser" in contract:
                 devtools = values["cycleOutput"] / "devtools"
                 with browser_observer(devtools, cycle_env["STAGE6_BROWSER_URL"], backend, contract["browser"], tools, cycle_env) as target:
-                    step = perform(values, {**cycle_env, "STAGE6_BROWSER_TARGET": target}, output / f"command-{number}.log")
-                observations["browserNetwork"] = gate.load_json(devtools / "network.json")
-                observations["browserDOM"] = gate.load_json(devtools / "rendered.json")
-                observations["browserState"] = observe.snapshot(HTTP, backend, contract["browser"]["statePath"])
+                    browser_env = {**cycle_env, "STAGE6_BROWSER_TARGET": target,
+                                   "STAGE6_BROWSER_CHECKPOINTS": str(devtools / "requests")}
+                    if "state" in contract:
+                        browser_env["STAGE6_DATABASE_IDENTITY"] = json.dumps(database_identity(db))
+                    step = perform(values, browser_env, output / f"command-{number}.log")
+                observations["browserWindows"] = gate.load_json(devtools / "windows.json")
             else:
                 step = perform(values, cycle_env, output / f"command-{number}.log")
             if "recovery" in contract:

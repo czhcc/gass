@@ -189,3 +189,111 @@ def check_protocol(contract, transactions):
     gate.require(set(contract["operations"]) <= set(operations.values()),
                  "approved live protocol transactions or business operations are missing", 2)
     return set(operations)
+
+
+def browser_slots(scenarios):
+    gate.require(isinstance(scenarios, list) and scenarios, "missing approved browser scenes")
+    slots = {}
+    for ident, scene in gate.index_by_id(scenarios, "browser scene").items():
+        if scene.get("strategy") == "distinct":
+            gate.require(scene.keys() == {"id", "strategy", "navigationPath"} and local_path(scene["navigationPath"]),
+                         "distinct browser scene requires fresh navigation")
+            slots[ident] = ident
+        else:
+            source = scene.get("source")
+            gate.require(scene.keys() == {"id", "strategy", "source"} and scene["strategy"] == "reuse"
+                         and isinstance(source, str) and source in slots and slots[source] == source,
+                         "browser scene reuse requires an earlier distinct scene")
+            slots[ident] = source
+    return slots
+
+
+def verify_browser_window(window, address, previous_end, loaders):
+    start, end, navigation = window["start"], window["end"], window["navigation"]
+    gate.require(type(start) is type(end) is type(navigation["sequence"]) is int
+                 and previous_end <= start < navigation["sequence"] <= end
+                 and all(isinstance(navigation[key], str) and navigation[key] for key in ("frame", "loader"))
+                 and navigation["loader"] not in loaders and navigation["url"] == address,
+                 "browser execution boundary has no distinct observed navigation")
+    for row in window["network"]:
+        gate.require(row["frame"] == navigation["frame"] and row["loader"] == navigation["loader"]
+                     and start < row["requestSequence"] <= row["responseSequence"] <= row["sequence"] <= end,
+                     "browser observation crossed its execution boundary")
+    return end
+
+
+def projection(actual, expected):
+    if isinstance(expected, dict):
+        return required_fields(actual, expected) and all(projection(actual[key], value) for key, value in expected.items())
+    if isinstance(expected, list):
+        return isinstance(actual, list) and len(actual) == len(expected) and all(
+            projection(value, wanted) for value, wanted in zip(actual, expected, strict=True))
+    return type(actual) is type(expected) and actual == expected
+
+
+def protocol_result_rule(contract, rule):
+    expected = rule.get("expected")
+    if not isinstance(expected, dict) or not expected:
+        return False
+    if contract["mode"] == "REAL_LLM":
+        key = "choices" if contract["protocol"] == "OPENAI_CHAT" else "output"
+        return isinstance(expected.get(key), list) and bool(expected[key])
+    result = expected.get("result")
+    if not isinstance(result, dict):
+        return False
+    operation = rule.get("operation", "")
+    fields = ("content", "structuredContent") if operation.startswith("tools/call:") else (
+        ("protocolVersion", "serverInfo") if operation == "initialize" else ("tools",))
+    return any(result.get(key) for key in fields)
+
+
+def validate_state(contract, minimum, *, sample):
+    gate.require(required_fields(contract, {"kind", "cases"})
+                 and contract["kind"] in minimum["stateKinds"]["sample" if sample else "acceptance"]
+                 and isinstance(contract["cases"], dict) and contract["cases"], "invalid approved state profile")
+    for case in contract["cases"].values():
+        gate.require(required_fields(case, {"expected"}) and isinstance(case["expected"], dict) and case["expected"],
+                     "state profile requires frozen expected state")
+        if contract["kind"] != "device-state":
+            gate.require(all(isinstance(case.get(key), str) and case[key].strip() for key in ("suite", "case")),
+                         "state profile requires an approved JUnit suite and case")
+        expected = case["expected"]
+        if contract["kind"] == "sample-receipt":
+            gate.require(expected.keys() == {"receipts"} and valid_ids(expected["receipts"]),
+                         "sample state profile requires measured receipts")
+        elif contract["kind"] == "historical-regression":
+            gate.require(isinstance(expected.get("state"), dict) and expected["state"]
+                         and any(isinstance(expected.get(role), list) and expected[role]
+                                 for role in ("events", "receipts", "query")),
+                         "state measurement roles require a business state and a nonempty event, receipt or query")
+        else:
+            gate.require(all(isinstance(expected.get(phase), dict) and expected[phase]
+                             for phase in ("before", "after")) and expected.keys() == {"before", "after"}
+                         and any(isinstance(expected["after"].get(role), list) and expected["after"][role]
+                                 for role in ("events", "receipts", "query"))
+                         and valid_ids(case.get("preserve", []), allow_empty=True),
+                         "device state measurement roles require before and after observations")
+
+
+def check_regression_state(contract, actual, reported):
+    gate.require(isinstance(actual, list) and actual and isinstance(reported, list) and reported,
+                 "state trace or actual measured state is missing", 2)
+    gate.require(projection(actual, reported) and projection(reported, actual),
+                 "state trace differs from actual measured state")
+    measurements = gate.index_by_id(actual, "state observation")
+    facts = {}
+    for ident, case in contract["cases"].items():
+        rows = [row for row in measurements.values() if (row.get("suite"), row.get("case"), row.get("fixture"))
+                == (case["suite"], case["case"], case.get("fixture"))]
+        gate.require(len(rows) == 1, "state trace has no unique measurement for the frozen test case", 2)
+        row = rows[0]
+        gate.require(projection(row.get("values"), case["expected"]), f"frozen state differs for {ident}")
+        facts[ident] = {row["id"]}
+    return facts
+
+
+def match_facts(assertion, facts, *, subset=False):
+    refs = assertion.get("observationRefs")
+    verified = facts.get(assertion["id"], set())
+    gate.require(valid_ids(refs) and set(refs) <= verified and (subset or set(refs) == verified),
+                 f"assertion {assertion['id']} does not cite its verified observations")

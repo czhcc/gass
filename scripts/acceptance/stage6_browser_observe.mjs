@@ -10,13 +10,19 @@ const pending = new Map();
 const requests = new Map();
 const responses = new Map();
 const messages = [];
+const navigations = [];
 let sequence = 0;
+let ordinal = 0;
 socket.addEventListener("message", ({ data }) => {
     const event = JSON.parse(data);
     const params = event.params;
-    if (event.method === "Network.requestWillBeSent") requests.set(params.requestId, params.request);
-    if (event.method === "Network.responseReceived") responses.set(params.requestId, params.response);
-    if (event.method === "Network.eventSourceMessageReceived") messages.push(params);
+    ordinal++;
+    if (event.method === "Page.frameNavigated" && !params.frame.parentId) {
+        navigations.push({ frame: params.frame.id, loader: params.frame.loaderId, url: params.frame.url, sequence: ordinal });
+    }
+    if (event.method === "Network.requestWillBeSent") requests.set(params.requestId, { ...params, sequence: ordinal });
+    if (event.method === "Network.responseReceived") responses.set(params.requestId, { ...params, sequence: ordinal });
+    if (event.method === "Network.eventSourceMessageReceived") messages.push({ ...params, sequence: ordinal });
     if (pending.has(event.id)) {
         const { resolve, reject } = pending.get(event.id);
         pending.delete(event.id);
@@ -31,16 +37,16 @@ function call(method, params = {}) {
         socket.send(JSON.stringify({ id, method, params }));
     });
 }
-const deadline = setTimeout(() => process.exit(2), 120_000);
-try {
-    await new Promise((resolve, reject) => {
-        socket.addEventListener("open", resolve, { once: true });
-        socket.addEventListener("error", reject, { once: true });
-    });
-    await call("Network.enable");
-    await writeFile(join(output, "target.json"), JSON.stringify(target), { flag: "wx" });
-    while (!existsSync(join(output, "done"))) await new Promise(resolve => setTimeout(resolve, 50));
-    const selectors = JSON.parse(await readFile(join(output, "dom-contract.json"), "utf8"));
+
+async function snapshot(address) {
+    const result = await fetch(address, { redirect: "error", signal: AbortSignal.timeout(5000) });
+    return { method: "GET", address: result.url, status: result.status, body: await result.json() };
+}
+
+async function observeWindow(id, start, before, selectors, stateAddress) {
+    const navigation = navigations.at(-1);
+    if (!navigation || navigation.sequence <= start) return null;
+    const boundary = ordinal;
     const dom = await call("Runtime.evaluate", { expression: `Object.fromEntries(
         Object.entries(${JSON.stringify(selectors)}).map(([field, spec]) => {
             const node = document.querySelector(spec.selector);
@@ -49,24 +55,67 @@ try {
             return [field, spec.jsonField && value !== null ? value[spec.jsonField] : value];
         }))`, returnByValue: true });
     if (dom.exceptionDetails || !dom.result.value) throw Error("approved DOM snapshot failed");
-    await writeFile(join(output, "rendered.json"), JSON.stringify(dom.result.value), { flag: "wx" });
-    const actual = [];
-    for (const [id, response] of responses) {
-        if (response.url !== httpPath || response.status !== 200) continue;
-        const body = await call("Network.getResponseBody", { requestId: id });
+    const state = await snapshot(stateAddress);
+    const network = [];
+    const belongs = (request, response) => request && request.frameId === navigation.frame &&
+        request.loaderId === navigation.loader && response.loaderId === navigation.loader &&
+        request.sequence > start && response.sequence <= boundary;
+    const record = (request, response, sequence, value) => ({
+        frame: request.frameId, loader: request.loaderId, requestSequence: request.sequence,
+        responseSequence: response.sequence, sequence, value
+    });
+    for (const [requestId, entry] of responses) {
+        const request = requests.get(requestId);
+        const response = entry.response;
+        if (!belongs(request, entry) || response.url !== httpPath || response.status !== 200) continue;
+        const body = await call("Network.getResponseBody", { requestId });
         const contents = body.base64Encoded ? Buffer.from(body.body, "base64").toString("utf8") : body.body;
-        actual.push({ id, kind: "HTTP", method: requests.get(id)?.method, address: response.url,
-                      status: response.status, body: JSON.parse(contents) });
+        network.push(record(request, entry, entry.sequence, { id: requestId, kind: "HTTP",
+            method: request.request.method, address: response.url, status: response.status, body: JSON.parse(contents) }));
     }
     for (const message of messages) {
-        const response = responses.get(message.requestId);
-        if (response?.url !== ssePath || response.status !== 200) continue;
-        actual.push({ id: "message:" + message.requestId + ":" + message.eventId,
-                      kind: "SSE", address: response.url, status: response.status,
-                      mimeType: response.mimeType, event: message.eventName, eventId: message.eventId,
-                      requestId: message.requestId, data: JSON.parse(message.data) });
+        const entry = responses.get(message.requestId);
+        const request = requests.get(message.requestId);
+        if (!entry || !belongs(request, entry) || message.sequence > boundary) continue;
+        const response = entry.response;
+        if (response.url !== ssePath || response.status !== 200) continue;
+        network.push(record(request, entry, message.sequence, {
+            id: "message:" + message.requestId + ":" + message.eventId, kind: "SSE", address: response.url,
+            status: response.status, mimeType: response.mimeType, event: message.eventName,
+            eventId: message.eventId, requestId: message.requestId, data: JSON.parse(message.data)
+        }));
     }
-    await writeFile(join(output, "network.json"), JSON.stringify(actual), { flag: "wx" });
+    if (navigations.at(-1) !== navigation) throw Error("navigation changed during independent observation");
+    return { id, start, end: ordinal, navigation, network, dom: dom.result.value, before, state };
+}
+
+const deadline = setTimeout(() => process.exit(2), 120_000);
+try {
+    await new Promise((resolve, reject) => {
+        socket.addEventListener("open", resolve, { once: true });
+        socket.addEventListener("error", reject, { once: true });
+    });
+    await call("Page.enable");
+    await call("Network.enable");
+    const selectors = JSON.parse(await readFile(join(output, "dom-contract.json"), "utf8"));
+    const { slots, state } = JSON.parse(await readFile(join(output, "scene-contract.json"), "utf8"));
+    const windows = [];
+    let before = await snapshot(state);
+    let start = ordinal;
+    await writeFile(join(output, "target.json"), JSON.stringify(target), { flag: "wx" });
+    for (const [index, id] of slots.entries()) {
+        const request = join(output, "requests", `checkpoint-${index}`);
+        while (!existsSync(request) && !existsSync(join(output, "done"))) {
+            await new Promise(resolve => setTimeout(resolve, 30));
+        }
+        if (!existsSync(request)) break;
+        const window = await observeWindow(id, start, before, selectors, state);
+        if (window) windows.push(window);
+        if (index + 1 < slots.length) before = await snapshot(state);
+        start = ordinal;
+        await writeFile(join(output, "requests", `observed-${index}`), "", { flag: "wx" });
+    }
+    await writeFile(join(output, "windows.json"), JSON.stringify(windows), { flag: "wx" });
 } finally {
     clearTimeout(deadline);
     socket.close();

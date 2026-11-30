@@ -124,6 +124,7 @@
     "STAGE6-JVM-RECOVERY": {
       "drivers": ["python","node"],
       "evidence": ["ASSERTIONS","STATE_TRACE"],
+      "content": {"recovery": true},
       "fixtures": true,
       "services": ["backend"],
       "cycles": 2
@@ -131,6 +132,7 @@
     "STAGE6-BROWSER": {
       "drivers": ["node","python"],
       "evidence": ["ASSERTIONS","SCREENSHOT","HTTP_SSE_TRACE","BROWSER_TRACE"],
+      "content": {"browser": true},
       "fixtures": true,
       "services": ["backend","frontend","browser"],
       "cycles": 1
@@ -138,6 +140,7 @@
     "STAGE6-DEVICE-E2E": {
       "drivers": ["node","python"],
       "evidence": ["ASSERTIONS","SCREENSHOT","HTTP_SSE_TRACE","STATE_TRACE","BROWSER_TRACE"],
+      "content": {"browser": true, "stateKinds": {"sample": ["device-state"], "acceptance": ["device-state"]}},
       "fixtures": true,
       "services": ["backend","frontend","browser"],
       "cycles": 1
@@ -145,11 +148,13 @@
     "STAGE6-REGRESSION-PROOF": {
       "drivers": ["mvn","python"],
       "evidence": ["TEST_REPORT","ASSERTIONS","STATE_TRACE"],
+      "content": {"stateKinds": {"sample": ["sample-receipt","historical-regression"], "acceptance": ["historical-regression"]}},
       "fixtures": true
     },
     "STAGE6-LIVE-LLM": {
       "drivers": ["python","node","mvn"],
       "evidence": ["ASSERTIONS","PROTOCOL_TRACE"],
+      "content": {"protocol": true},
       "fixtures": true,
       "services": ["backend"],
       "cycles": 1,
@@ -158,6 +163,7 @@
     "STAGE6-LIVE-MCP": {
       "drivers": ["python","node","mvn"],
       "evidence": ["ASSERTIONS","PROTOCOL_TRACE"],
+      "content": {"protocol": true},
       "fixtures": true,
       "services": ["backend"],
       "cycles": 1,
