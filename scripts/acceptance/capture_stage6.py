@@ -1,0 +1,343 @@
+"""Capture Stage 6 command, build and service evidence in an isolated checkout."""
+
+import argparse
+from contextlib import contextmanager, ExitStack
+from datetime import datetime, timezone
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import socket
+import subprocess
+import sys
+import time
+from urllib.error import HTTPError, URLError
+from urllib.request import build_opener, HTTPRedirectHandler, ProxyHandler
+
+import stage_gate as gate
+
+
+IDENTITY_FIELDS = ("mode", "candidateCommit", "sourceCommit", "attempt", "sessionId",
+                   "runId", "verificationId", "target")
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, request, response, code, message, headers, new_url):
+        return None
+
+
+HTTP = build_opener(ProxyHandler({}), NoRedirect())
+
+
+def now():
+    return datetime.now(timezone.utc).isoformat()
+
+
+def write_json(path, value):
+    with path.open("x", encoding="utf-8") as stream:
+        json.dump(value, stream, ensure_ascii=False, indent=2)
+        stream.write("\n")
+
+
+def scoped(root, relative):
+    path = Path(relative)
+    resolved = (root / path).resolve()
+    if path.is_absolute() or not resolved.is_relative_to(root) or ".." in path.parts:
+        raise ValueError(f"path escapes the capture directory: {relative}")
+    return resolved
+
+
+def file_digest(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def artifact_digest(path):
+    if path.is_symlink():
+        raise ValueError("artifact must not contain symlinks")
+    if path.is_file():
+        return file_digest(path)
+    if not path.is_dir():
+        raise ValueError(f"missing build artifact: {path}")
+    files = []
+    for item in sorted(path.rglob("*"), key=lambda item: item.as_posix()):
+        if item.is_symlink():
+            raise ValueError("artifact must not contain symlinks")
+        if item.is_file():
+            files.append([item.relative_to(path).as_posix(), file_digest(item)])
+    if not files:
+        raise ValueError("build artifact directory is empty")
+    return hashlib.sha256(json.dumps(files, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
+
+
+def verify_artifact(path, expected):
+    if artifact_digest(path) != expected:
+        raise ValueError(f"artifact digest changed: {path}")
+
+
+def database_identity(path):
+    stat = path.stat()
+    if not path.is_file() or not stat.st_ino:
+        raise ValueError("isolated database identity unavailable")
+    return {"path": str(path.resolve()), "device": stat.st_dev, "inode": stat.st_ino}
+
+
+def check_source(repo, expected, fixtures):
+    found = gate.git(repo, "rev-parse", "HEAD").stdout.strip()
+    if not gate.HEX_40.fullmatch(expected) or found != expected:
+        raise ValueError("source SHA does not match the isolated checkout")
+    tracked = gate.git(repo, "diff", "--name-only", "-z", "HEAD").stdout
+    staged = gate.git(repo, "diff", "--cached", "--name-only", "-z", "HEAD").stdout
+    untracked = gate.git(repo, "ls-files", "--others", "--exclude-standard", "-z").stdout
+    if tracked or staged or set(untracked.split("\0")) - {""} - fixtures.keys():
+        raise ValueError("source checkout differs from the candidate or approved fixture overlay")
+    for relative, digest in fixtures.items():
+        if file_digest(scoped(repo, relative)) != digest:
+            raise ValueError(f"fixture digest differs: {relative}")
+
+
+def require_free_listener(port):
+    with socket.socket() as probe:
+        if probe.connect_ex(("127.0.0.1", port)) == 0:
+            raise ValueError(f"service already listening at port {port}")
+
+
+def free_port():
+    with socket.socket() as listener:
+        listener.bind(("127.0.0.1", 0))
+        return listener.getsockname()[1]
+
+
+def owns_listener(pid, port):
+    if os.name == "nt":
+        output = subprocess.check_output(["netstat", "-ano", "-p", "tcp"], errors="replace", text=True)
+        return any(len(row) >= 5 and row[1] == f"127.0.0.1:{port}" and row[2] == "0.0.0.0:0"
+                   and row[-1] == str(pid) for row in (line.split() for line in output.splitlines()))
+    inodes = set()
+    for row in Path("/proc/net/tcp").read_text().splitlines()[1:]:
+        fields = row.split()
+        if fields[1] == f"0100007F:{port:04X}" and fields[3] == "0A":
+            inodes.add(f"socket:[{fields[9]}]")
+    for fd in Path(f"/proc/{pid}/fd").glob("*"):
+        try:
+            if os.readlink(fd) in inodes:
+                return True
+        except FileNotFoundError:
+            continue
+    return False
+
+
+def actual_argv(template, values, tools):
+    # Substitution is limited to known whole placeholders in an argument, without shell expansion.
+    args = [re.sub(r"\{([A-Za-z][A-Za-z0-9]*)\}", lambda match: str(values[match[1]]), arg) for arg in template]
+    driver = args[0]
+    if driver not in {"python", "java", "javac", "jar", "node", "mvn", "pnpm", "git", "jdeps", "chrome"}:
+        raise ValueError(f"unsupported executable alias: {driver}")
+    executable = tools.get(driver) or (sys.executable if driver == "python" else shutil.which(driver))
+    if not executable:
+        raise ValueError(f"executable unavailable: {driver}")
+    if os.name == "nt" and Path(executable).suffix.lower() in {".cmd", ".bat"}:
+        if any(re.search(r'[&|<>^%!"\r\n]', arg) for arg in args[1:]):
+            raise ValueError("shell metacharacter in Windows launcher arguments")
+    return [str(Path(executable).resolve()), *args[1:]]
+
+
+def run(template, cwd, log, values, tools, env):
+    args = actual_argv(template, values, tools)
+    start = now()
+    with log.open("xb") as stream:
+        exit_code = subprocess.run(args, cwd=cwd, env=env, stdout=stream, stderr=subprocess.STDOUT,
+                                   timeout=1800, check=False).returncode
+    return {"argv": args, "cwd": str(cwd), "started": start, "ended": now(),
+            "exitCode": exit_code, "log": str(log), "logSha256": file_digest(log)}
+
+
+def probe_service(proc, port, path, status, timeout):
+    if not path.startswith("/") or path.startswith("//"):
+        raise ValueError("readiness path must belong to the managed loopback service")
+    url = f"http://127.0.0.1:{port}{path}"
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline and proc.poll() is None:
+        try:
+            if owns_listener(proc.pid, port):
+                with HTTP.open(url, timeout=2) as response:
+                    if response.status == status:
+                        return response.read(1024 * 1024)
+        except HTTPError as error:
+            if error.code == status:
+                return error.read(1024 * 1024)
+        except (URLError, TimeoutError, FileNotFoundError):
+            pass
+        time.sleep(0.2)
+    raise ValueError(f"started process {proc.pid} did not own and answer {url}")
+
+
+@contextmanager
+def launch(role, definition, repo, output, values, tools, env, suffix):
+    port = values[f"{role}Port"]
+    require_free_listener(port)
+    args = actual_argv(definition["argv"], values, tools)
+    cwd = scoped(repo, definition.get("cwd", "."))
+    log = output / f"{role}-{suffix}.log"
+    start = now()
+    with log.open("xb") as stream:
+        proc = subprocess.Popen(args, cwd=cwd, env=env, stdout=stream, stderr=subprocess.STDOUT,
+                                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        try:
+            payload = probe_service(proc, port, definition["readyPath"], definition.get("readyStatus", 200), 45)
+            record = {"role": role, "pid": proc.pid, "started": start, "readyAt": now(), "argv": args,
+                      "cwd": str(cwd), "address": f"http://127.0.0.1:{port}", "listenerPid": proc.pid,
+                      "readyPath": definition["readyPath"], "readyBodySha256": hashlib.sha256(payload).hexdigest()}
+            if role == "frontend" and record["readyBodySha256"] != file_digest(values["frontendArtifact"] / "index.html"):
+                raise ValueError("served frontend index does not match the candidate build")
+            if role == "browser":
+                version = json.loads(payload)
+                if not version.get("Browser", "").startswith(("Chrome/", "HeadlessChrome/", "Edg/")):
+                    raise ValueError("started browser did not report a Chromium version")
+                record["browserVersion"] = version["Browser"]
+            yield record
+            if proc.poll() is not None or not owns_listener(proc.pid, port):
+                raise ValueError(f"managed {role} stopped or was replaced during capture")
+        finally:
+            if proc.poll() is None:
+                proc.terminate()
+                try:
+                    proc.wait(timeout=15)
+                except subprocess.TimeoutExpired:
+                    proc.kill()
+                    proc.wait(timeout=10)
+    record.update(ended=now(), processExitCode=proc.returncode, log=str(log), logSha256=file_digest(log))
+
+
+def runtime_steps(repo, source, definition, output, values, tools, env, perform):
+    runtime = definition["runtime"]
+    record = {"schemaVersion": 1, "builds": {}, "cycles": []}
+    for role, config in runtime["builds"].items():
+        path = scoped(repo, config["artifact"])
+        if path.exists():
+            raise ValueError(f"old build artifact at {path}")
+        step = run(config["argv"], scoped(repo, config["cwd"]), output / f"build-{role}.log", values, tools, env)
+        if step["exitCode"] != 0:
+            raise ValueError(f"{role} build failed, see {step['log']}")
+        values[f"{role}Artifact"] = path
+        record["builds"][role] = {"sourceCommit": source, "path": str(path),
+                                  "sha256": artifact_digest(path), "command": step}
+    db = output / "isolated.sqlite"
+    values["database"] = db
+    values["browserProfile"] = output / "browser-profile"
+    exit_code = 0
+    for number in range(1, runtime["cycles"] + 1):
+        cycle = {"number": number, "services": {}, "databaseBefore": database_identity(db) if db.exists() else None}
+        values["cycle"] = number
+        values["cycleOutput"] = output / f"cycle-{number}"
+        values["cycleOutput"].mkdir()
+        cycle_env = {**env, "STAGE6_CYCLE": str(number), "STAGE6_CYCLE_OUTPUT": str(values["cycleOutput"]),
+                     "STAGE6_DATABASE": str(db)}
+        with ExitStack() as services:
+            for role in ("backend", "frontend", "browser"):
+                if role not in runtime["services"]:
+                    continue
+                config = runtime["services"][role]
+                if role in record["builds"]:
+                    build = record["builds"][role]
+                    verify_artifact(Path(build["path"]), build["sha256"])
+                values[f"{role}Port"] = free_port()
+                service = services.enter_context(launch(role, config, repo, output, values, tools, cycle_env, number))
+                cycle["services"][role] = service
+                cycle_env[f"STAGE6_{role.upper()}_URL"] = service["address"]
+                cycle_env[f"STAGE6_{role.upper()}_PID"] = str(service["pid"])
+                if role in record["builds"]:
+                    service["artifactSha256"] = record["builds"][role]["sha256"]
+            step = perform(values, cycle_env, output / f"command-{number}.log")
+            cycle["command"] = step
+            exit_code = step["exitCode"]
+        cycle["databaseAfter"] = database_identity(db) if db.exists() else None
+        if number > 1 and cycle["databaseBefore"] != record["cycles"][-1]["databaseAfter"]:
+            raise ValueError("JVM restart did not use the previous isolated database")
+        record["cycles"].append(cycle)
+        if exit_code:
+            break
+    return exit_code, record
+
+
+def execute(repo, request, output, tools):
+    repo, output = repo.resolve(), output.resolve()
+    if output.is_relative_to(repo):
+        raise ValueError("evidence output must be outside the isolated source checkout")
+    identity = {key: request[key] for key in IDENTITY_FIELDS}
+    if identity["mode"] not in {"acceptance", "infrastructure"}:
+        raise ValueError("unknown capture mode")
+    if identity["mode"] == "infrastructure" and any(re.fullmatch(r"attempt-\d+", part, re.I) for part in output.parts):
+        raise ValueError("infrastructure samples cannot write to formal acceptance attempt directories")
+    if not gate.HEX_40.fullmatch(identity["candidateCommit"]) or not re.fullmatch(r"[0-9a-f]{32}", identity["runId"]):
+        raise ValueError("candidate SHA or capture run ID invalid")
+    definition = request["definition"]
+    comparison = None
+    if identity["target"] == "comparison":
+        comparison = Path(request["baselineCheckout"]).resolve()
+        check_source(comparison, request["baselineCommit"], {})
+    check_source(repo, identity["sourceCommit"], definition["fixtures"])
+    output.mkdir(parents=True)
+    checkout_outputs = definition.get("checkoutOutputs", {})
+    for relative in checkout_outputs:
+        if scoped(repo, relative).exists():
+            raise ValueError(f"old test report in the isolated checkout: {relative}")
+    env = {**os.environ, "STAGE6_SOURCE_SHA": identity["sourceCommit"], "STAGE6_RUN_ID": identity["runId"],
+           "STAGE6_CAPTURE_OUTPUT": str(output)}
+    if comparison:
+        env["STAGE6_BASELINE_CHECKOUT"] = str(comparison)
+    cwd = scoped(repo, definition["cwd"])
+    values = {"checkout": repo, "output": output}
+
+    def perform(args, command_env, log):
+        return run(definition["argv"], cwd, log, args, tools, command_env)
+
+    started = now()
+    if "runtime" in definition:
+        exit_code, runtime = runtime_steps(repo, identity["sourceCommit"], definition, output, values, tools, env, perform)
+        steps = [cycle["command"] for cycle in runtime["cycles"]]
+    else:
+        step = perform(values, env, output / "command.log")
+        exit_code, steps, runtime = step["exitCode"], [step], None
+    check_source(repo, identity["sourceCommit"], definition["fixtures"])
+    if comparison:
+        check_source(comparison, request["baselineCommit"], {})
+    reports = []
+    if exit_code == 0:
+        for relative, destination in checkout_outputs.items():
+            target = scoped(output, destination)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            with scoped(repo, relative).open("rb") as source, target.open("xb") as target_file:
+                shutil.copyfileobj(source, target_file)
+        for kind, paths in definition["outputs"].items():
+            for relative in paths:
+                path = scoped(output, relative)
+                if not path.is_file():
+                    raise ValueError(f"missing output: {relative}")
+                reports.append({"kind": kind, "path": str(path), "sha256": file_digest(path)})
+    metadata = {**identity, "schemaVersion": 1, "argv": definition["argv"], "relativeCwd": definition["cwd"],
+                "fixtures": definition["fixtures"], "started": started, "ended": now(), "exitCode": exit_code,
+                "checkout": str(repo), "steps": steps, "reports": reports, "runtime": runtime}
+    if comparison:
+        metadata.update(baselineCommit=request["baselineCommit"], baselineCheckout=str(comparison))
+    write_json(output / "capture.json", metadata)
+    return exit_code
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--repo", required=True, type=Path)
+    parser.add_argument("--request", required=True, type=Path)
+    parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--tool", action="append", default=[], metavar="ALIAS=PATH")
+    args = parser.parse_args()
+    try:
+        tools = dict(item.split("=", 1) for item in args.tool)
+        return execute(args.repo, gate.load_json(args.request), args.output, tools)
+    except (gate.GateError, ValueError, OSError, KeyError, subprocess.SubprocessError) as error:
+        print(f"Capture stopped: {error}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

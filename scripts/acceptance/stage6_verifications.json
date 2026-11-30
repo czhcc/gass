@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "prerequisites": [
+    {
+      "stage": 1,
+      "candidateCommit": "2e3e8f048cfbbe76cd43b59f3eb6c47c352a63e0",
+      "gateReport": "docs/development/acceptance/stage-01/attempt-02/gate-report.json",
+      "gateReportSha256": "12b5438479d4ce38412f77f25705d138141c3b0678c84fe846e846b37ee20fe7"
+    },
+    {
+      "stage": 2,
+      "candidateCommit": "fc7b03d5fedce90b7fc0bf792ee0cb833a6f4d89",
+      "gateReport": "docs/development/acceptance/stage-02/attempt-02/gate-report.json",
+      "gateReportSha256": "65c137a6219fb1cba7fa25ab2f1e4b17c6a070625698c33394a795f7a9da3f3d"
+    },
+    {
+      "stage": 3,
+      "candidateCommit": "68898b543c680ea926b61b06569b2bd0c2c9a750",
+      "gateReport": "docs/development/acceptance/stage-03/attempt-02/gate-report.json",
+      "gateReportSha256": "7111733f32333e267acc09d8676827827489061e04be4f46c92435f21ab844ab"
+    },
+    {
+      "stage": 4,
+      "candidateCommit": "b7e2f1937f0791ad664f27b55555f3d21fdc9078",
+      "gateReport": "docs/development/acceptance/stage-04/attempt-01/gate-report.json",
+      "gateReportSha256": "4e739f8ebfd92c2bdaada2f98738cb958cc5e7af243aae414a25b32903f4a6e0"
+    },
+    {
+      "stage": 5,
+      "candidateCommit": "bc16eafe3e8a058310689cff88786e1fb55ab979",
+      "gateReport": "docs/development/acceptance/stage-05/attempt-05/gate-report.json",
+      "gateReportSha256": "1c9c151ef0e066bfd9803007564c5c3a4f34645633285a74a422b17f05b133c7"
+    }
+  ],
+  "conditions": {
+    "S5-C01": "EXTERNAL-MCP",
+    "S6-C01": "EXTERNAL-MODEL",
+    "S6-C02": "EXTERNAL-MCP"
+  },
+  "checks": {
+    "G-01": ["INPUT"],
+    "G-02": ["STATIC"],
+    "G-03": ["STAGE6-ARCHITECTURE"],
+    "G-04": ["STAGE6-GATE-TEST"],
+    "G-05": ["MAVEN"],
+    "G-06": ["FRONT-TEST","FRONT-BUILD"],
+    "G-07": ["DB-REOPEN"],
+    "G-08": ["HTTP-SMOKE"],
+    "G-09": ["STAGE6-AUTHORITY"],
+    "G-10": ["STAGE6-REQUEST"],
+    "G-11": ["STAGE6-REGRESSION-PROOF"],
+    "G-12": ["FORMAT"],
+    "G-13": ["STAGE-GATE"],
+    "E2E-I": ["STAGE6-BROWSER"],
+    "E2E-K": ["STAGE6-REGRESSION-PROOF"],
+    "E2E-N": ["STAGE6-DEVICE-E2E"],
+    "E2E-O": ["STAGE6-BROWSER","STAGE6-JVM-RECOVERY"],
+    "S5-C01": ["STAGE6-LIVE-MCP"],
+    "S6-C01": ["STAGE6-LIVE-LLM"],
+    "S6-C02": ["STAGE6-LIVE-MCP"],
+    "STAGE05-001": ["STAGE6-ARCHITECTURE"],
+    "STAGE05-002": ["STAGE6-REGRESSION-PROOF"],
+    "STAGE05-003": ["STAGE6-REGRESSION-PROOF"],
+    "S6-01": ["STAGE6-REQUEST"],
+    "S6-02": ["STAGE6-REQUEST"],
+    "S6-03": ["STAGE6-REQUEST","STAGE6-AUTHORITY"],
+    "S6-04": ["STAGE6-BROWSER"],
+    "S6-05": ["STAGE6-BROWSER"],
+    "S6-06": ["STAGE6-BROWSER"],
+    "S6-07": ["STAGE6-BROWSER"],
+    "S6-08": ["STAGE6-BROWSER"],
+    "S6-09": ["STAGE6-BROWSER"],
+    "S6-10": ["STAGE6-BROWSER"],
+    "S6-11": ["STAGE6-BROWSER"],
+    "S6-12": ["STAGE6-REQUEST"],
+    "S6-13": ["STAGE6-REQUEST"],
+    "S6-14": ["STAGE6-REQUEST"],
+    "S6-15": ["STAGE6-REQUEST"],
+    "S6-16": ["STAGE6-REQUEST"],
+    "S6-17": ["STAGE6-REQUEST","STAGE6-AUTHORITY"],
+    "S6-18": ["STAGE6-REQUEST","STAGE6-JVM-RECOVERY"],
+    "S6-19": ["STAGE6-REQUEST","STAGE6-JVM-RECOVERY"],
+    "S6-20": ["STAGE6-REQUEST","STAGE6-JVM-RECOVERY"],
+    "S6-21": ["STAGE6-REQUEST","STAGE6-JVM-RECOVERY"],
+    "S6-22": ["STAGE6-REQUEST","STAGE6-AUTHORITY"],
+    "S6-23": ["STAGE6-REQUEST"],
+    "S6-24": ["STAGE6-BROWSER"],
+    "S6-25": ["STAGE6-BROWSER"],
+    "S6-26": ["STAGE6-BROWSER"],
+    "S6-27": ["STAGE6-BROWSER"],
+    "S6-28": ["STAGE6-BROWSER"],
+    "S6-29": ["STAGE6-BROWSER"],
+    "S6-30": ["STAGE6-BROWSER"],
+    "S6-31": ["STAGE6-BROWSER"],
+    "S6-32": ["STAGE6-BROWSER"],
+    "S6-33": ["STAGE6-BROWSER"],
+    "S6-34": ["STAGE6-BROWSER"],
+    "S6-35": ["STAGE6-DEVICE-E2E"],
+    "S6-36": ["STAGE6-DEVICE-E2E","STAGE6-BROWSER"],
+    "S6-37": ["STAGE6-DEVICE-E2E","STAGE6-BROWSER","STAGE6-REGRESSION-PROOF"],
+    "S6-38": ["STAGE6-DEVICE-E2E","STAGE6-JVM-RECOVERY","STAGE6-BROWSER","STAGE6-REGRESSION-PROOF"]
+  },
+  "profiles": {
+    "STAGE6-ARCHITECTURE": {
+      "drivers": ["python","jdeps"],
+      "evidence": ["ASSERTIONS"],
+      "fixtures": false
+    },
+    "STAGE6-GATE-TEST": {
+      "drivers": ["python"],
+      "evidence": ["ASSERTIONS"],
+      "fixtures": false
+    },
+    "STAGE6-REQUEST": {
+      "drivers": ["mvn","python"],
+      "evidence": ["TEST_REPORT","ASSERTIONS"],
+      "fixtures": true
+    },
+    "STAGE6-AUTHORITY": {
+      "drivers": ["mvn","python"],
+      "evidence": ["TEST_REPORT","ASSERTIONS"],
+      "fixtures": true
+    },
+    "STAGE6-JVM-RECOVERY": {
+      "drivers": ["python","node"],
+      "evidence": ["ASSERTIONS","STATE_TRACE"],
+      "fixtures": true,
+      "services": ["backend"],
+      "cycles": 2
+    },
+    "STAGE6-BROWSER": {
+      "drivers": ["node","python"],
+      "evidence": ["ASSERTIONS","SCREENSHOT","HTTP_SSE_TRACE","BROWSER_TRACE"],
+      "fixtures": true,
+      "services": ["backend","frontend","browser"],
+      "cycles": 1
+    },
+    "STAGE6-DEVICE-E2E": {
+      "drivers": ["node","python"],
+      "evidence": ["ASSERTIONS","SCREENSHOT","HTTP_SSE_TRACE","STATE_TRACE","BROWSER_TRACE"],
+      "fixtures": true,
+      "services": ["backend","frontend","browser"],
+      "cycles": 1
+    },
+    "STAGE6-REGRESSION-PROOF": {
+      "drivers": ["mvn","python"],
+      "evidence": ["TEST_REPORT","ASSERTIONS","STATE_TRACE"],
+      "fixtures": true
+    },
+    "STAGE6-LIVE-LLM": {
+      "drivers": ["python","node","mvn"],
+      "evidence": ["ASSERTIONS","PROTOCOL_TRACE"],
+      "fixtures": true,
+      "services": ["backend"],
+      "cycles": 1,
+      "condition": "EXTERNAL-MODEL"
+    },
+    "STAGE6-LIVE-MCP": {
+      "drivers": ["python","node","mvn"],
+      "evidence": ["ASSERTIONS","PROTOCOL_TRACE"],
+      "fixtures": true,
+      "services": ["backend"],
+      "cycles": 1,
+      "condition": "EXTERNAL-MCP"
+    }
+  }
+}

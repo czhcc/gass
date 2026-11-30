@@ -239,3 +239,9 @@
 - 已核对第五阶段第五次正式门禁退出 0、`nextStageAllowed=true`，通过候选 `bc16eafe3e8a058310689cff88786e1fb55ab979` 为当前 `main` 的祖先。[正式准入报告](acceptance/stage-05/attempt-05/gate-report.json)
 - 准备检查使用 `main` 的 V3.0 文档修订提交 `c82a7d4f33de27acfe97b47ef28ee2d749ac4e0d`。现有门禁拒绝阶段6入口。现有门禁 37 项、后端 175 项、前端 86 项及独立输出目录的生产构建均通过。
 - [第六阶段 Stage Gate 门禁适配方案](acceptance/stage-06/gate-adaptation-plan.md)已提交项目负责人审阅。待批准、适配实现和独立验证通过后，登记正式开发基线并生成验收清单草案。
+
+## 第六阶段门禁适配完成（待独立验证）
+
+- 项目负责人批准门禁基础设施适配，补充了版本保护、实际执行绑定、样例隔离、累计回归和证据归档要求。[批准记录](acceptance/stage-06/gate-adaptation-approval.json)
+- 适配实现及开发自测完成。原门禁 37 项与扩展后 53 项均通过，阶段1～5正式通过记录复核一致。后端 175 项、前端 86 项及生产构建通过。真实 Chrome 和 JVM/SQLite 隔离样例通过。[实施报告](acceptance/stage-06/gate-adaptation-report.md) · [证据索引](acceptance/stage-06/gate-adaptation-evidence-index.json)
+- 独立验证待项目负责人安排。正式开发基线、验收清单草案和 6A 开发按独立验证结果与后续批准流程推进。[独立验证登记](acceptance/stage-06/gate-adaptation-verification.md)
