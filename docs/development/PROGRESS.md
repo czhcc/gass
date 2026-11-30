@@ -244,4 +244,4 @@
 
 - 项目负责人批准门禁基础设施适配，补充了版本保护、实际执行绑定、样例隔离、累计回归和证据归档要求。[批准记录](acceptance/stage-06/gate-adaptation-approval.json)
 - 适配实现及开发自测完成。原门禁 37 项与扩展后 53 项均通过，阶段1～5正式通过记录复核一致。后端 175 项、前端 86 项及生产构建通过。真实 Chrome 和 JVM/SQLite 隔离样例通过。[实施报告](acceptance/stage-06/gate-adaptation-report.md) · [证据索引](acceptance/stage-06/gate-adaptation-evidence-index.json)
-- 独立验证待项目负责人安排。正式开发基线、验收清单草案和 6A 开发按独立验证结果与后续批准流程推进。[独立验证登记](acceptance/stage-06/gate-adaptation-verification.md)
+- 门禁基础设施候选为 `52b55444f9ae9874614b3f9d710200a2c764b85b`，独立验证待项目负责人安排。正式开发基线、验收清单草案和 6A 开发按独立验证结果与后续批准流程推进。[独立验证登记](acceptance/stage-06/gate-adaptation-verification.md)
