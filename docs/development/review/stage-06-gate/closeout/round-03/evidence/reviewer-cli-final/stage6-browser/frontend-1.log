@@ -1,0 +1,26 @@
+127.0.0.1 - - [30/Nov/2026 16:51:10] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 16:51:13] "GET /?scene=1&backend=http%3A%2F%2F127.0.0.1%3A59764 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 16:51:13] code 404, message File not found
+127.0.0.1 - - [30/Nov/2026 16:51:13] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [30/Nov/2026 16:51:13] "GET /?scene=2&backend=http%3A%2F%2F127.0.0.1%3A59764 HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 59725)
+Traceback (most recent call last):
+  File "<TOOL_INSTALL>\miniconda3\Lib\socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "<TOOL_INSTALL>\miniconda3\Lib\http\server.py", line 1311, in finish_request
+    self.RequestHandlerClass(request, client_address, self,
+  File "<TOOL_INSTALL>\miniconda3\Lib\http\server.py", line 672, in __init__
+    super().__init__(*args, **kwargs)
+  File "<TOOL_INSTALL>\miniconda3\Lib\socketserver.py", line 761, in __init__
+    self.handle()
+  File "<TOOL_INSTALL>\miniconda3\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "<TOOL_INSTALL>\miniconda3\Lib\http\server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<TOOL_INSTALL>\miniconda3\Lib\socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] 远程主机强迫关闭了一个现有的连接。
+----------------------------------------

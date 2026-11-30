@@ -6,7 +6,7 @@
 
 - 首轮至第三轮分别核对 274、499、789 份在原索引登记的证据。独立报告、缺陷记录和证据索引保留在原目录。 [首轮](../../../acceptance/stage-06/gate-adaptation-verification.md) · [第二轮](../../../acceptance/stage-06/gate-verification-02/review.md) · [第三轮](../../../acceptance/stage-06/gate-verification-03/review.md)
 - 从 GitHub `review/stage-06-gate` 取回 `7e886460b95563bab8a82645657339c8d80b12b8`，确认其直接父提交为第二次失败候选。恢复原评审目录及其 71 份已编目夹具与证据。第三轮当时使用前两轮独立原始索引核验了 773 份摘要，仍按原报告保留该复现记录。远程评审分支的第二轮索引此前仅对 `sourcePath` 做过路径脱敏，本次保留本地独立原始索引的精确字节和已发布副本。 [原专项评审](../README.md) · [原归档索引](../archive-index.json) · [已发布的第二轮索引](round-02/published-evidence-index.json)
-- 本目录另保存第三轮 66 份关键夹具及证据，包括两个实测浏览器场景、合法共享、单次导航反例、双 JVM 同库恢复、无 runtime 状态、协议对照以及真实 CLI。索引登记每项原路径、原 SHA-256、归档路径、归档 SHA-256 和路径替换记录。原始目录保留。脱敏副本中的路径与原始运行摘要用于追溯，重新执行时会生成新的隔离身份和摘要。 [归档索引](archive-index.json) · [独立 CLI 正例](round-03/evidence/reviewer-cli-final/cli-independent-positive.json) · [单次导航反例](round-03/evidence/single-navigation/cli-single-navigation.json)
+- 本目录另保存第三轮 91 份关键夹具及证据。独立 CLI 正例的 40 个索引资产全部归档，另有独立浏览器、共享、单次导航反例、双 JVM 同库恢复、无 runtime 状态和协议对照。索引登记每项原路径、原 SHA-256、归档路径、归档 SHA-256 和路径替换记录。原始目录保留。脱敏副本中的路径与原始运行摘要用于追溯，重新执行时会生成新的隔离身份和摘要。 [归档索引](archive-index.json) · [独立 CLI 正例](round-03/evidence/reviewer-cli-final/cli-independent-positive.json) · [单次导航反例](round-03/evidence/single-navigation/cli-single-navigation.json)
 
 ## 重放
 

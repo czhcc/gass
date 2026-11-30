@@ -282,3 +282,4 @@
 
 - 三轮独立验证结果依次为 FAILED、FAILED、PASSED。通过候选为 `46b1164adda4b4a7b81ee2bb966fd212e13ab9bc`，S6-GATE-INFRA-001、002、003 均已关闭。
 - 项目负责人批准门禁基础设施纳入第六阶段正式开发基线。第六阶段尚未正式开工，基线登记、正式验收清单审批和冻结各循既定流程。 [基础设施总结](acceptance/stage-06/gate-adaptation-summary.md) · [最终证据归档](review/stage-06-gate/closeout/README.md)
+- 基础设施合并提交 `35c099363dd31bb5da3d1b46c3e1128c4404df02`。合并后核对 13 个受保护 Git blob 与通过候选一致，后端、前端、门禁、构建、格式、架构和历史回归通过。 [集成结果](review/stage-06-gate/closeout/integration-results.json)
