@@ -1,0 +1,15 @@
+<!doctype html><title>Stage Gate infrastructure sample</title>
+<main id="proof">Waiting for the isolated backend</main>
+<script>
+const endpoint = new URL(location.href).searchParams.get("backend")
+const source = new EventSource(endpoint + "/events")
+const live = new Promise(resolve => source.addEventListener("proof", event => {
+  resolve(JSON.parse(event.data))
+  source.close()
+}))
+Promise.all([fetch(endpoint + "/state").then(response => response.json()), live]).then(([http, event]) => {
+  if (http.pid !== event.pid || http.rows !== event.rows) return
+  document.querySelector("#proof").textContent = "Persisted rows: " + event.rows
+  document.querySelector("#proof").dataset.state = JSON.stringify(event)
+})
+</script>

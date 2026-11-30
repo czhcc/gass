@@ -233,3 +233,52 @@
 
 - 阶段五完成，通过候选 `bc16eafe3e8a058310689cff88786e1fb55ab979`。原始基线和冻结输入见总结。第五次验收为第六阶段准入依据。真实业务 MCP 条件沿用原批准。
 - 五轮正式记录保留，关键轨迹、依赖及恢复对照和独立夹具随收尾文档存档。验收 SHA 与文档合并提交分别追溯。[阶段总结](acceptance/stage-05/summary.md) · [最终架构评审](review/stage-05/final-architecture-review.md) · [关键证据](review/stage-05/closeout/README.md)
+
+## 第六阶段门禁适配准备（待批准）
+
+- 已核对第五阶段第五次正式门禁退出 0、`nextStageAllowed=true`，通过候选 `bc16eafe3e8a058310689cff88786e1fb55ab979` 为当前 `main` 的祖先。[正式准入报告](acceptance/stage-05/attempt-05/gate-report.json)
+- 准备检查使用 `main` 的 V3.0 文档修订提交 `c82a7d4f33de27acfe97b47ef28ee2d749ac4e0d`。现有门禁拒绝阶段6入口。现有门禁 37 项、后端 175 项、前端 86 项及独立输出目录的生产构建均通过。
+- [第六阶段 Stage Gate 门禁适配方案](acceptance/stage-06/gate-adaptation-plan.md)已提交项目负责人审阅。待批准、适配实现和独立验证通过后，登记正式开发基线并生成验收清单草案。
+
+## 第六阶段门禁适配完成（待独立验证）
+
+- 项目负责人批准门禁基础设施适配，补充了版本保护、实际执行绑定、样例隔离、累计回归和证据归档要求。[批准记录](acceptance/stage-06/gate-adaptation-approval.json)
+- 适配实现及开发自测完成。原门禁 37 项与扩展后 53 项均通过，阶段1～5正式通过记录复核一致。后端 175 项、前端 86 项及生产构建通过。真实 Chrome 和 JVM/SQLite 隔离样例通过。[实施报告](acceptance/stage-06/gate-adaptation-report.md) · [证据索引](acceptance/stage-06/gate-adaptation-evidence-index.json)
+- 门禁基础设施候选为 `52b55444f9ae9874614b3f9d710200a2c764b85b`，独立验证待项目负责人安排。正式开发基线、验收清单草案和 6A 开发按独立验证结果与后续批准流程推进。[独立验证登记](acceptance/stage-06/gate-adaptation-verification.md)
+
+
+## 第六阶段门禁基础设施独立验证（FAILED）
+
+- 独立验证候选 `52b55444f9ae9874614b3f9d710200a2c764b85b`。原有 37 项及扩展后 53 项门禁测试、后端 175 项、前端 86 项、Spotless、生产构建和依赖检查通过。阶段1～5原门禁兼容及历史冻结字节已核验。
+- 独立 Chrome HTTP/SSE、SQLite 事务回滚、双 JVM 与无故障对照样例通过。反向测试显示空泛轨迹可通过浏览器、JVM 与外部 LLM/MCP 检查，总体 FAILED 也可与全绿细项一同被接受。两项 MAJOR 开放，完整 CLI 正向准入链路未证实。
+- 结论为 FAILED，当前候选不得纳入第六阶段正式开发基线。[独立验证报告](acceptance/stage-06/gate-adaptation-verification.md) · [证据索引](acceptance/stage-06/gate-adaptation-evidence-index.json)
+
+## 第六阶段门禁第一次缺陷修复（待第二次独立验证）
+
+- 已在失败候选 `52b55444f9ae9874614b3f9d710200a2c764b85b` 上用原样夹具复现五个反例，第一次独立报告和 274 份原始证据摘要保留。
+- 适配已加入浏览器 HTTP/SSE 与后端对账、JVM 故障及业务收据恢复核验、真实 LLM/MCP 协议和审批绑定，以及总体结论核验。隔离样例的真实 CLI 正向退出 0，另外 15 项被拒绝，样例报告的准入字段为 false。
+- 门禁 62 项、后端 175 项、前端 86 项、Spotless、生产构建和架构检查通过，阶段1～5通过记录重放一致。两项重大缺陷待独立复核。[修复报告](acceptance/stage-06/repair-01/report.md) · [修复证据](acceptance/stage-06/repair-01/evidence-index.json)
+- 修复候选完整 SHA 为 `e76a4f2a25e6d256308fbdaecd0162fe75872fd9`。待负责人安排第二次独立验证。
+
+
+## 第六阶段门禁基础设施第二次独立验证（FAILED）
+
+- 待验候选 `e76a4f2a25e6d256308fbdaecd0162fe75872fd9`。首轮报告与 274 份摘要逐项通过。旧候选复现五个原样反例，新候选均拒绝。总体结论一致性缺陷关闭。
+- 完整冻结及真实 Chrome/JVM 样例经 Stage Gate CLI 退出 0，样例 `nextStageAllowed=false`。62 项门禁测试、后端 175 项、前端 86 项、构建、格式、架构和历史兼容回归通过。
+- 新边界用例复现单次 HTTP/SSE 占用两项独立浏览器场景，以及累计回归接受无状态占位证据。证据充分性 MAJOR 保持开放，候选不得纳入第六阶段正式开发基线。[独立验证报告](acceptance/stage-06/gate-verification-02/review.md) · [证据索引](acceptance/stage-06/gate-verification-02/evidence-index.json)
+
+## 第六阶段门禁基础设施第二次专项修复
+
+- 第二次专项修复及开发自测完成，待第三次独立验证。第六阶段正式开发和正式验收清单仍待各自批准，`S6-GATE-INFRA-001` 的独立验证状态保持开放。
+- 证据契约 v2 增加浏览器实测场景绑定、无 runtime 的类型化状态校验和冻结断言匹配。隔离 CLI 正例通过，`nextStageAllowed=false`。 [批准记录](acceptance/stage-06/evidence-validation-redesign-approval.json) · [修复报告](acceptance/stage-06/repair-02/report.md) · [证据索引](acceptance/stage-06/repair-02/evidence-index.json)
+
+## 第六阶段门禁基础设施第三次独立验证（PASSED）
+
+- 候选 `46b1164adda4b4a7b81ee2bb966fd212e13ab9bc` 通过第三次独立验证，允许纳入第六阶段正式开发基线。S6-GATE-INFRA-001 已关闭，S6-GATE-INFRA-002、003 保持关闭。
+- 前两轮七个原样反例在各自失败候选重现，本轮候选拒绝 v2 等价输入。独立 Chrome/JVM 等 5 条真实命令和 40 份绑定证据经隔离 Stage Gate CLI 退出 0，`nextStageAllowed=false`。后端 175 项、前端 86 项、门禁 70 项、构建、格式、架构及历史兼容均通过。
+- 前两轮报告和 773 份证据摘要核对一致。正式开发基线登记、业务清单审批及业务验收各循既定流程。[第三次独立验证报告](acceptance/stage-06/gate-verification-03/review.md) · [证据索引](acceptance/stage-06/gate-verification-03/evidence-index.json)
+
+## 第六阶段门禁基础设施正式完成
+
+- 三轮独立验证结果依次为 FAILED、FAILED、PASSED。通过候选为 `46b1164adda4b4a7b81ee2bb966fd212e13ab9bc`，S6-GATE-INFRA-001、002、003 均已关闭。
+- 项目负责人批准门禁基础设施纳入第六阶段正式开发基线。第六阶段尚未正式开工，基线登记、正式验收清单审批和冻结各循既定流程。 [基础设施总结](acceptance/stage-06/gate-adaptation-summary.md) · [最终证据归档](review/stage-06-gate/closeout/README.md)

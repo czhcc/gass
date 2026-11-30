@@ -1,0 +1,661 @@
+{
+  "stage": 6,
+  "schemaVersion": 1,
+  "purpose": "FIRST_INFRASTRUCTURE_REPAIR_DEVELOPER_SELFTEST",
+  "independentStatus": "PENDING_SECOND_VERIFICATION",
+  "firstIndependentEvidenceDigestsVerified": 274,
+  "originalFailedCandidate": "52b55444f9ae9874614b3f9d710200a2c764b85b",
+  "productionCatalogChecks": 151,
+  "infraSample": {
+    "schemaVersion": 1,
+    "mode": "infrastructure",
+    "nextStageAllowed": false,
+    "sampleValidation": "PASSED",
+    "businessChecks": null,
+    "checkedSampleCases": 4,
+    "checkedCommandRuns": 3,
+    "sourceCommit": "bdc576679e8fabb22ea4193aa0b58d343d3a4fcc",
+    "infrastructureFixtureCommit": "22b23da2f23d4da8584d10657e5489b4b03f89b7",
+    "evidenceIndexSha256": "469e3225be3ec55c5e4b226c3c55c6f6df96c31003239e14485db7613eded686",
+    "checkedCLI": 16,
+    "runId": "64396aa9f6a0f26a9cba5b2bd580bc67",
+    "rejectedNegativeControls": [
+      "stale artifact",
+      "listener does not match",
+      "same database"
+    ]
+  },
+  "cliControls": [
+    {
+      "id": "cli-assertion-mismatch",
+      "exitCode": 1,
+      "status": "FAILED",
+      "reason": "assertion was not backed by an observed browser scenario",
+      "nextStageAllowed": false
+    },
+    {
+      "id": "cli-candidate-mismatch",
+      "exitCode": 1,
+      "status": "FAILED",
+      "reason": "review candidateCommit mismatch",
+      "nextStageAllowed": false
+    },
+    {
+      "id": "cli-command-mismatch",
+      "exitCode": 1,
+      "status": "FAILED",
+      "reason": "command is not bound to the current attested execution: STAGE6-BROWSER",
+      "nextStageAllowed": false
+    },
+    {
+      "id": "cli-failed-check",
+      "exitCode": 1,
+      "status": "FAILED",
+      "reason": "required review check G-01: FAILED",
+      "nextStageAllowed": false
+    },
+    {
+      "id": "cli-formal-refusal",
+      "exitCode": 1,
+      "status": "FAILED",
+      "reason": "infrastructure fixture and formal Stage 6 inputs may not be mixed",
+      "nextStageAllowed": false
+    },
+    {
+      "id": "cli-missing-evidence",
+      "exitCode": 2,
+      "status": "BLOCKED",
+      "reason": "missing candidate-bound evidence for S6-04",
+      "nextStageAllowed": false
+    },
+    {
+      "id": "cli-missing-fault",
+      "exitCode": 1,
+      "status": "FAILED",
+      "reason": "recovery trace does not reconcile independently observed fault and snapshots",
+      "nextStageAllowed": false
+    },
+    {
+      "id": "cli-missing-reconciliation",
+      "exitCode": 2,
+      "status": "BLOCKED",
+      "reason": "browser case browser-reads-managed-backend lacks state reconciliation",
+      "nextStageAllowed": false
+    },
+    {
+      "id": "cli-missing-snapshots",
+      "exitCode": 1,
+      "status": "FAILED",
+      "reason": "recovery trace does not reconcile independently observed fault and snapshots",
+      "nextStageAllowed": false
+    },
+    {
+      "id": "cli-missing-sse",
+      "exitCode": 2,
+      "status": "BLOCKED",
+      "reason": "browser case browser-reads-managed-backend lacks required HTTP/SSE observations",
+      "nextStageAllowed": false
+    },
+    {
+      "id": "cli-mock-http",
+      "exitCode": 2,
+      "status": "BLOCKED",
+      "reason": "HTTP/SSE report does not match the independent DevTools observation",
+      "nextStageAllowed": false
+    },
+    {
+      "id": "cli-open-major",
+      "exitCode": 1,
+      "status": "FAILED",
+      "reason": "unresolved MAJOR issue SAMPLE-MAJOR",
+      "nextStageAllowed": false
+    },
+    {
+      "id": "cli-overall-blocked",
+      "exitCode": 2,
+      "status": "BLOCKED",
+      "reason": "reviewer overall status is BLOCKED",
+      "nextStageAllowed": false
+    },
+    {
+      "id": "cli-overall-failed",
+      "exitCode": 1,
+      "status": "FAILED",
+      "reason": "reviewer overall status is FAILED",
+      "nextStageAllowed": false
+    },
+    {
+      "id": "cli-overall-mismatch",
+      "exitCode": 1,
+      "status": "FAILED",
+      "reason": "Markdown and JSON overall decisions differ",
+      "nextStageAllowed": false
+    },
+    {
+      "id": "cli-positive",
+      "exitCode": 0,
+      "status": "PASSED",
+      "reason": null,
+      "nextStageAllowed": false
+    }
+  ],
+  "observedBrowser": {
+    "browser": "Chrome/158.0.8127.38",
+    "trafficKinds": [
+      "HTTP",
+      "SSE"
+    ],
+    "independentDOM": {
+      "rows": 1,
+      "pid": 40040,
+      "receipts": [
+        "receipt-1"
+      ]
+    }
+  },
+  "observedJvms": {
+    "pids": [
+      5260,
+      37968
+    ],
+    "sameDatabase": true,
+    "receipts": [
+      [
+        "receipt-1"
+      ],
+      [
+        "receipt-1",
+        "receipt-2"
+      ]
+    ]
+  },
+  "testedToolFiles": {
+    "scripts/acceptance/stage_gate.py": "08c878ee60efb1f92fc53b797885194f476d4494cb1169c06c2324147ab8385b",
+    "scripts/acceptance/stage6_gate.py": "369aab1c31d83c1b82a596e6083eea0b0e76565be8ba17045df7303118fcc7fa",
+    "scripts/acceptance/capture_stage6.py": "631fbf6b94bdcfd73a5d38368426827d9f0bfbc950b54f68ef2135d07a6a26a8",
+    "scripts/acceptance/stage6_verifications.json": "c3b86dbd9920e85f12846b886a7a8742b68c7d0ad511cf479d24657c38217c73",
+    "scripts/acceptance/test_stage_gate.py": "4c38a5e061d8758f9f1e3154c4a080149d4cbc521c50c4a5f99259918e1a2905",
+    "scripts/acceptance/test_stage6_gate.py": "e024ffdd4e0e2259c0aaad799c8ff84116f22e0d828e3911ecf12c8b324df321",
+    "scripts/acceptance/test_stage6_capture.py": "aa1a29353bc496300c02e76eaef6cb0f7845a204fe6fceee204e1ac002663db6",
+    "scripts/acceptance/stage6_infra_smoke.py": "b707e06e8bafb77f8a9ddc35eb96e4a12f6ddfa3d9477211b2fb130b55fcfaa6",
+    "scripts/acceptance/stage6_evidence.py": "9797da1a271f93776731cda1c6b4f1366050209e7e48baf90d4251c5e6ad65c0",
+    "scripts/acceptance/stage6_observe.py": "5a3d7d0a4072f04b49ff903af2ae5020b5cee0b6c88521b1e0bd96aa39b9effa",
+    "scripts/acceptance/stage6_browser_observe.mjs": "c82210bcce3c996c9e977add145e8e6e036a6d3dcdc71c8e403e58d4fb195bc3",
+    "scripts/acceptance/test_stage6_evidence.py": "49d1604fed58b56f1a2c7aab564ac37baf07066d042e4a4d760dc44314449eb4"
+  },
+  "evidence": [
+    {
+      "path": "docs/development/acceptance/stage-06/target/gate-repair-01/red.log",
+      "kind": "COMMAND_LOG",
+      "sha256": "a30dc735ba81272ea043889c3a23419b0659a571edf1575592d764c266c16b61",
+      "exitCode": 1
+    },
+    {
+      "path": "docs/development/acceptance/stage-06/target/gate-repair-01/dom-gate-tests.log",
+      "kind": "COMMAND_LOG",
+      "sha256": "64145de5d466387cc40b494c426e01f5e06fdd7e40ce3c41d4a0b2a3687c1d39",
+      "exitCode": 0
+    },
+    {
+      "path": "docs/development/acceptance/stage-06/target/gate-repair-01/maven-test.log",
+      "kind": "COMMAND_LOG",
+      "sha256": "046fd3ef1b4aec9854596a2952c793bed8e31412d5460c26246d6d62299592d7",
+      "exitCode": 0
+    },
+    {
+      "path": "docs/development/acceptance/stage-06/target/gate-repair-01/spotless.log",
+      "kind": "COMMAND_LOG",
+      "sha256": "e5a265eeeebbd9b762af4e13eeb5d6b1f6d3d8aa6c19bd80e106eb6d435c2c45",
+      "exitCode": 0
+    },
+    {
+      "path": "docs/development/acceptance/stage-06/target/gate-repair-01/frontend-test.log",
+      "kind": "COMMAND_LOG",
+      "sha256": "b5832541813b424f1538b51d837eff84474b7892567680da6efc46edecd2a910",
+      "exitCode": 0
+    },
+    {
+      "path": "docs/development/acceptance/stage-06/target/gate-repair-01/frontend-build.log",
+      "kind": "COMMAND_LOG",
+      "sha256": "ebf7de68cd408a799f1a9eb2930a5617b15cd80bf5303880fdd77de0077ac36b",
+      "exitCode": 0
+    },
+    {
+      "path": "docs/development/acceptance/stage-06/target/gate-repair-01/dom-cli.log",
+      "kind": "COMMAND_LOG",
+      "sha256": "5b435cff8e1a9ae21d6dc039e18bd3495183e30da1d911d859396df22f836ebc",
+      "exitCode": 0
+    },
+    {
+      "path": "docs/development/acceptance/stage-06/target/gate-repair-01/architecture.json",
+      "kind": "REGRESSION_EVIDENCE",
+      "sha256": "b8f364c29553810158d701995bd000b572e902aaafb80842a2aaa377b753f050",
+      "exitCode": 0
+    },
+    {
+      "path": "docs/development/acceptance/stage-06/target/gate-repair-01/jdeps-common.log",
+      "kind": "REGRESSION_EVIDENCE",
+      "sha256": "f7617cdacea263f145b05cd599665e596eaa0cee913396105e80f8f450d65170",
+      "exitCode": 0
+    },
+    {
+      "path": "docs/development/acceptance/stage-06/target/gate-repair-01/jdeps-app.log",
+      "kind": "REGRESSION_EVIDENCE",
+      "sha256": "b2ff87a5d0547e84a15c8d4d84ab0d9f79aa035ac5110dd038a14059e41e662d",
+      "exitCode": 0
+    },
+    {
+      "path": "docs/development/acceptance/stage-06/target/gate-repair-01/jdeps-bootstart.log",
+      "kind": "REGRESSION_EVIDENCE",
+      "sha256": "50ffe9afa52b864f269fce1496b6f668e51a13ca8ee7085f4c804a767aabb0d7",
+      "exitCode": 0
+    },
+    {
+      "path": "docs/development/acceptance/stage-06/target/gate-repair-01/historical-passed-replay.json",
+      "kind": "REGRESSION_EVIDENCE",
+      "sha256": "b170b4e4e139aa688ed366178051732260f230705c0f0e52a35e66b4e025f17a",
+      "exitCode": 0
+    },
+    {
+      "path": "docs/development/acceptance/stage-06/target/gate-repair-01/old-replay/evidence_negatives.replay.log",
+      "kind": "OLD_CANDIDATE_REPRODUCTION",
+      "sha256": "1d1893a5fff7e263d96a6aed1b8ab81164c035d95ea1d2fad4a15798b0ccdf9a",
+      "exitCode": 0
+    },
+    {
+      "path": "docs/development/acceptance/stage-06/target/gate-repair-01/old-replay/conditional_mock_controls.replay.log",
+      "kind": "OLD_CANDIDATE_REPRODUCTION",
+      "sha256": "e8a29e489825dbcd989c080bed82c05a50a0569e8a2dd594982620876b70ed50",
+      "exitCode": 0
+    },
+    {
+      "path": "docs/development/acceptance/stage-06/target/gate-repair-01/old-replay/independent_runtime.replay.log",
+      "kind": "OLD_CANDIDATE_REPRODUCTION",
+      "sha256": "0a91ed014f2ce0520efcc0ba56bc08c1ed1d2b2f8e29d40d0612538e1c4576ed",
+      "exitCode": 0
+    },
+    {
+      "path": "docs/development/acceptance/stage-06/target/gate-repair-01/old-replay/evidence-control-results.json",
+      "kind": "OLD_CANDIDATE_REPRODUCTION",
+      "sha256": "60704b6d470bd314cb27c9f822cb289e40c0adcc1f1a5c3fc0f2ef8f55433d6d"
+    },
+    {
+      "path": "docs/development/acceptance/stage-06/target/gate-repair-01/old-replay/conditional-mock-results.json",
+      "kind": "OLD_CANDIDATE_REPRODUCTION",
+      "sha256": "a6fb49a9d6f0fc7a72634c6e4469fe8bec4c6218ea72cbe193ffd684a10e6d15"
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/infrastructure-sample-report.json",
+      "kind": "INFRASTRUCTURE_SAMPLE",
+      "sha256": "7125771961087841994c09b050433c273c98aa186a6889df019034db90338062",
+      "exitCode": 0
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/sample-source/docs/development/acceptance/stage-06/baseline.json",
+      "kind": "ISOLATED_CLI_INPUT",
+      "sha256": "d4dbd7364e83f57937ce30f3ad17ea468219b6fc236d353741d0ce1aa5719139"
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/sample-source/docs/development/acceptance/stage-06/candidate.json",
+      "kind": "ISOLATED_CLI_INPUT",
+      "sha256": "7653e670ee19e55267013a2bb8a981ccb1d90c10acfeeddf831ba637919b75e7"
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/sample-source/docs/development/acceptance/stage-06/check-manifest.draft.json",
+      "kind": "ISOLATED_CLI_INPUT",
+      "sha256": "4fa766710caadf133dc6fd3a681a4c5290d43b9a486f27b81da9acda1ada0a1e"
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/sample-source/docs/development/acceptance/stage-06/check-manifest.json",
+      "kind": "ISOLATED_CLI_INPUT",
+      "sha256": "767db5bc14e70fd4eceb913bb35ba0f28ac6ab49ba5fde9e41d632593e944b30"
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/sample-source/docs/development/acceptance/stage-06/check-manifest.sha256",
+      "kind": "ISOLATED_CLI_INPUT",
+      "sha256": "c8ec8f0a32583315149208ea0381a6c09ce07e62b15e0e4911469996e27ebae2"
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/sample-source/docs/development/acceptance/stage-06/attempt-01/review.md",
+      "kind": "ISOLATED_CLI_INPUT",
+      "sha256": "5e1976d18ba4c196f6753c2a95f8f57907bb37395ffa6af9a5a34a99ad8b9256"
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/sample-source/docs/development/acceptance/stage-06/attempt-01/result.json",
+      "kind": "ISOLATED_CLI_INPUT",
+      "sha256": "4c1c01c2f29438d0c4ac40d2c77daa4d8722669823714cf20bc4213250f8d3a0"
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/sample-source/docs/development/acceptance/stage-06/attempt-01/evidence-index.json",
+      "kind": "ISOLATED_CLI_INPUT",
+      "sha256": "469e3225be3ec55c5e4b226c3c55c6f6df96c31003239e14485db7613eded686"
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/cli-assertion-mismatch.json",
+      "kind": "CLI_REPORT",
+      "sha256": "a4f2161b29b941321aefabbeb39b91b79277843eb2dcf29e5e934a451f806444",
+      "exitCode": 1
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/cli-assertion-mismatch.log",
+      "kind": "CLI_LOG",
+      "sha256": "e9ab0e7f797992bc37de00d3e01a00536eaad9e644eaf78823a5546377c4a980",
+      "exitCode": 1
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/cli-candidate-mismatch.json",
+      "kind": "CLI_REPORT",
+      "sha256": "15f6046ef27906632923203d94487259aaa14591cbd2b696ef0b5763e3c56db6",
+      "exitCode": 1
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/cli-candidate-mismatch.log",
+      "kind": "CLI_LOG",
+      "sha256": "dc49cd90c6a3ce84c4eb3ec6372fbf98247839930d98d9e69dd369f5bb6e4236",
+      "exitCode": 1
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/cli-command-mismatch.json",
+      "kind": "CLI_REPORT",
+      "sha256": "9085f412605b18910d04ab97d3aa64918e5849be7b5d26c95c50ff074b043ccd",
+      "exitCode": 1
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/cli-command-mismatch.log",
+      "kind": "CLI_LOG",
+      "sha256": "851d0c5e91babf1b2d7bbce97b5027b270bc75230504d9792eb8ce32503d6362",
+      "exitCode": 1
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/cli-failed-check.json",
+      "kind": "CLI_REPORT",
+      "sha256": "ac2e908876238e89505295f97dbfc3c3aee17fbbc10876c81656c09fd3ad049c",
+      "exitCode": 1
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/cli-failed-check.log",
+      "kind": "CLI_LOG",
+      "sha256": "3469a8cece5fb60718e733c364ea1aa83f51d2d4745f639deb839d03f896e77a",
+      "exitCode": 1
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/cli-formal-refusal.json",
+      "kind": "CLI_REPORT",
+      "sha256": "dcd5bc3b46dfc037c339dfcb829bad5ba4a41ab828dc95dc5eafb8a646e137c2",
+      "exitCode": 1
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/cli-formal-refusal.log",
+      "kind": "CLI_LOG",
+      "sha256": "cb7d5b7d696accc9dd3a83a8c1329255fa493098a1b566fcf6c6ec3241d381e5",
+      "exitCode": 1
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/cli-missing-evidence.json",
+      "kind": "CLI_REPORT",
+      "sha256": "e868e13d1e4336b9043503749556b039137b31dfc56487255cc514de520112c1",
+      "exitCode": 2
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/cli-missing-evidence.log",
+      "kind": "CLI_LOG",
+      "sha256": "faf3e74a590163ec6a1036d4b288cc7ed902923a1a073d3721bd0eb5204f7341",
+      "exitCode": 2
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/cli-missing-fault.json",
+      "kind": "CLI_REPORT",
+      "sha256": "d441b821eda478d0cb91698b86ad3010b549354bbddc11452fcaf830fbf84884",
+      "exitCode": 1
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/cli-missing-fault.log",
+      "kind": "CLI_LOG",
+      "sha256": "8efa1349744d7d2019fc00e39a5fc3bb008da6285677a82f316b8167bf9bd8a5",
+      "exitCode": 1
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/cli-missing-reconciliation.json",
+      "kind": "CLI_REPORT",
+      "sha256": "897c1bf62945cb2094f3e7add31f29987846538ffef4e8ef04d55e57682d9306",
+      "exitCode": 2
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/cli-missing-reconciliation.log",
+      "kind": "CLI_LOG",
+      "sha256": "f846cc97c74d404bdf1f51598ea2d4351d48950c90e1f21a44522255c3174ac0",
+      "exitCode": 2
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/cli-missing-snapshots.json",
+      "kind": "CLI_REPORT",
+      "sha256": "ecf7acc97f62dd24a2afda919c23cdeb8af0502c176524d3c2db36819635b704",
+      "exitCode": 1
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/cli-missing-snapshots.log",
+      "kind": "CLI_LOG",
+      "sha256": "88f719c959976a582126af7152f3cbea7ac1848f04402953f4c6490d71b72477",
+      "exitCode": 1
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/cli-missing-sse.json",
+      "kind": "CLI_REPORT",
+      "sha256": "cd426712dfcac37842a47d179618d83b33a63b2e16ab5913f22e22cd8cad520a",
+      "exitCode": 2
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/cli-missing-sse.log",
+      "kind": "CLI_LOG",
+      "sha256": "a71be10295f9ac683956731e2015d3509357b2a19423842d38749a9562dc4d2d",
+      "exitCode": 2
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/cli-mock-http.json",
+      "kind": "CLI_REPORT",
+      "sha256": "e6a7afab011bc88be424b4bb5a714a20f372dafba0e03af8cbd01c7b8a401cbd",
+      "exitCode": 2
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/cli-mock-http.log",
+      "kind": "CLI_LOG",
+      "sha256": "cd70ef55970b42eb6b20fcfddbf9a9c65809f1bfabdb95f55be2c74a20110f41",
+      "exitCode": 2
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/cli-open-major.json",
+      "kind": "CLI_REPORT",
+      "sha256": "6573cba867a0d254bfe6c072280d31ee980f67363698ca31e15b873fe128f76a",
+      "exitCode": 1
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/cli-open-major.log",
+      "kind": "CLI_LOG",
+      "sha256": "138e03d33331a3878362703c5e3d3031e587a86723cce1b0c83afd67734a538c",
+      "exitCode": 1
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/cli-overall-blocked.json",
+      "kind": "CLI_REPORT",
+      "sha256": "b95ad24788084b67e07c405ca37335f187236fbaa9b2a599599bd962424b940b",
+      "exitCode": 2
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/cli-overall-blocked.log",
+      "kind": "CLI_LOG",
+      "sha256": "df186a17208ff73ea703e71fe3353f112d98abbcf4b89787a3fd069c92621925",
+      "exitCode": 2
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/cli-overall-failed.json",
+      "kind": "CLI_REPORT",
+      "sha256": "615977384384bd663115cb51595da36fc35de63b4a8a311fe8dea167eee89918",
+      "exitCode": 1
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/cli-overall-failed.log",
+      "kind": "CLI_LOG",
+      "sha256": "fbabb28d34e0e1623144277488338dae400082d2cfb1c0e55d23dede31f81519",
+      "exitCode": 1
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/cli-overall-mismatch.json",
+      "kind": "CLI_REPORT",
+      "sha256": "cbfb957a25398725da42657adbeff9b1f57f591708417d0073ba67ff62c452b9",
+      "exitCode": 1
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/cli-overall-mismatch.log",
+      "kind": "CLI_LOG",
+      "sha256": "ae050d222c175fabe5253ab3491ff17d2c703e80b6786f135d91e3d64c83b55b",
+      "exitCode": 1
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/cli-positive.json",
+      "kind": "CLI_REPORT",
+      "sha256": "a6fef0bbf4f683cd30447bf5ab7b86219a91ad4e1dd9b6c10d151bd8cff207ae",
+      "exitCode": 0
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/cli-positive.log",
+      "kind": "CLI_LOG",
+      "sha256": "9a953b3077396db3d0ff934827cfc77c3fbc9bc8af3b760267cfc24cc010ccf9",
+      "exitCode": 0
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/input/capture.json",
+      "kind": "COMMAND_METADATA",
+      "sha256": "b8b013db6139024ff9f7cbf347108918e6bf208aa71e74082bbedb59ccb862c4"
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/input/command.log",
+      "kind": "COMMAND_LOG",
+      "sha256": "cb7e3f9d60594eaba4ec678c3fab695abc286c0d9b79325fe0b04ddce7952bf6"
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/stage6-browser/capture.json",
+      "kind": "COMMAND_METADATA",
+      "sha256": "37e727d01b0f99c3d225a52741d1bb9ef67fe3bd2273efcf4557d016619d9191"
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/stage6-browser/cycle-1/assertions.json",
+      "kind": "ASSERTIONS",
+      "sha256": "5dc0d9f292d039873fd8af8fb6e2457d1d29ef5750cdd59819f0a4ba1b976668"
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/stage6-browser/cycle-1/browser.json",
+      "kind": "BROWSER_TRACE",
+      "sha256": "6aceb4456ef98cb5c75917feba678a2333fe93ad641582244891ecec106057de"
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/stage6-browser/cycle-1/http.json",
+      "kind": "HTTP_SSE_TRACE",
+      "sha256": "6ebac245377217eb9e73a142b7b3f996badc97143cb08ec1d5912c8a1a29f846"
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/stage6-browser/cycle-1/screen.png",
+      "kind": "SCREENSHOT",
+      "sha256": "87ae6691b2896a98faba6cbb4479e6ef6cb3468e235fb877dbfd2cac98ff7eba"
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/stage6-browser/command-1.log",
+      "kind": "COMMAND_LOG",
+      "sha256": "d462cc0e456f609ef764b863930d3510dbc068809b35e2973d7eeae2d62748d5"
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/stage6-browser/build-backend.log",
+      "kind": "PROCESS_LOG",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/stage6-browser/build-frontend.log",
+      "kind": "PROCESS_LOG",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/stage6-browser/backend-1.log",
+      "kind": "PROCESS_LOG",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/stage6-browser/frontend-1.log",
+      "kind": "PROCESS_LOG",
+      "sha256": "009a520bb4b1157641b6ade2cb3e747352b5d34a59b2b55380962cee10d58fde"
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/stage6-browser/browser-1.log",
+      "kind": "PROCESS_LOG",
+      "sha256": "947d0a76ef09ee72164d60527f7c9dab67ca96db3cdae68e81cdd045f88e3c93"
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/stage6-jvm-recovery/capture.json",
+      "kind": "COMMAND_METADATA",
+      "sha256": "c20e9e250090ef1ab501520500e87a1687a20b5096fe5288418db7521b22b99b"
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/stage6-jvm-recovery/cycle-1/assertions.json",
+      "kind": "ASSERTIONS",
+      "sha256": "3d7c0f3dfc6f2601999f5df8b3145cd049a6b3104e621828d8c2b759f881048e"
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/stage6-jvm-recovery/cycle-2/assertions.json",
+      "kind": "ASSERTIONS",
+      "sha256": "ddd68ee25c55850ffaf54a02d3fa0e2768ef8905b50faf52a239fc80efd9fea4"
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/stage6-jvm-recovery/cycle-1/state.json",
+      "kind": "STATE_TRACE",
+      "sha256": "dbf6815195967321c1e182a877919f563d0c3df2456db96d8ec528ce44b6fcb3"
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/stage6-jvm-recovery/cycle-2/state.json",
+      "kind": "STATE_TRACE",
+      "sha256": "ce885252c85bf7406226f5429de749e8c89ee335a5927fbfba8255f448002f04"
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/stage6-jvm-recovery/command-1.log",
+      "kind": "COMMAND_LOG",
+      "sha256": "0fa1382cb0e0b253d70d300b990e255f178ac57520a032b9cf87dc0c75636d69"
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/stage6-jvm-recovery/command-2.log",
+      "kind": "COMMAND_LOG",
+      "sha256": "9e6ed34699c44b0df255b2437e83aed6e708a2cea2491fee32217c349fca0f7c"
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/stage6-jvm-recovery/build-backend.log",
+      "kind": "PROCESS_LOG",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/stage6-jvm-recovery/backend-1.log",
+      "kind": "PROCESS_LOG",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/stage6-jvm-recovery/backend-2.log",
+      "kind": "PROCESS_LOG",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/stage6-browser/cycle-1/devtools/network.json",
+      "kind": "INDEPENDENT_DEVTOOLS_TRACE",
+      "sha256": "b1398b19250c9b76b3e1b031e2d9c1b03907782b94fa8b3e05568c0a569b1257"
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/stage6-browser/cycle-1/devtools/observer.log",
+      "kind": "DEVTOOLS_LOG",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/stage6-browser/cycle-1/devtools/rendered.json",
+      "kind": "INDEPENDENT_DOM_TRACE",
+      "sha256": "50f9699b1668bdd346e90e4d32230f65f666d6712eff8f7c20b7043ccb875ca9"
+    },
+    {
+      "path": "backend/target/stage6-repair-cli-03/stage6-browser/cycle-1/devtools/dom-contract.json",
+      "kind": "OBSERVATION_CONTRACT",
+      "sha256": "17e6971ca365a5237b76db0f400811eb9fd0d36f09e31fde5319c349a1e2ab29"
+    }
+  ]
+}

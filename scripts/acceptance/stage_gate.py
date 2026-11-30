@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import sys
 import xml.etree.ElementTree as ET
 
 
@@ -15,6 +16,10 @@ HEX_40 = re.compile(r"[0-9a-f]{40}")
 HEX_64 = re.compile(r"[0-9a-f]{64}")
 CHECK_ROW = re.compile(r"^\|\s*([A-Z][A-Z0-9-]+)\s*\|.*?\b(PASSED|FAILED|BLOCKED|NOT_APPLICABLE|NOT_RUN)\s*\|$", re.M)
 INFRASTRUCTURE = {"scripts/acceptance/stage_gate.py", "scripts/acceptance/test_stage_gate.py"}
+STAGE_SIX_PROCESS_DOCS = {
+    "gate-adaptation-plan.md", "gate-adaptation-approval.json", "gate-adaptation-report.md",
+    "gate-adaptation-verification.md", "gate-adaptation-evidence-index.json",
+}
 STAGE_FIVE_SUITES = {
     "STAGE5-PROVIDER": "ReviewerStage5ProviderTest",
     "STAGE5-IMPORT": "ReviewerStage5ImportTest",
@@ -156,6 +161,8 @@ def verify_checkout(repo, stage, baseline, candidate):
         if not path.startswith(stage_prefix):
             return False
         name = path.removeprefix(stage_prefix)
+        if stage == 6 and name in STAGE_SIX_PROCESS_DOCS:
+            return True
         return name in {
             "check-manifest.json", "check-manifest.draft.json", "check-manifest.sha256",
             "baseline.json", "candidate.json", "development.md",
@@ -191,7 +198,7 @@ def resolve_candidate(stage_dir, manifest, digest):
     return registration["candidateCommit"]
 
 
-def verify_manifest(repo, stage_dir, stage):
+def verify_manifest(repo, stage_dir, stage, trusted_infrastructure=None, *, sample=False):
     path = stage_dir/"check-manifest.json"
     manifest = load_json(path)
     digest = sha256(path)
@@ -245,8 +252,8 @@ def verify_manifest(repo, stage_dir, stage):
     require(all(set(check["verificationIds"]) <= verification.keys() and check["verificationIds"]
                 for check in check_ids.values()), "unknown or missing verification for a frozen check")
     for ident, entry in verification.items():
-        require(type(entry["required"]) is bool and (ident in COMMAND_PATTERNS or ident in conditions),
-                f"unsupported verification {ident}")
+        require(type(entry["required"]) is bool
+                and (stage == 6 or ident in COMMAND_PATTERNS or ident in conditions), f"unsupported verification {ident}")
     gate = conditions["STAGE-GATE"]
     require(gate["enabled"] is True and gate["applicability"] == "REQUIRED"
             and verification["STAGE-GATE"]["required"] is True
@@ -263,6 +270,11 @@ def verify_manifest(repo, stage_dir, stage):
             require(command["required"] is not conditional
                     and command["target"] == ("conditional" if conditional else "candidate"),
                     f"invalid stage five verification {ident}")
+    if stage == 6:
+        import stage6_gate
+
+        stage6_gate.validate_frozen(repo, {**manifest, "candidateCommit": candidate}, check_ids, verification,
+                                   trusted_infrastructure, Path(__file__).resolve().parent, sample=sample)
     return {**manifest, "candidateCommit": candidate}, digest, head
 
 
@@ -300,6 +312,12 @@ def verify_check_status(manifest, frozen, check):
     if manifest["stage"] == 5 and ident == "S5-C01" and not live_mcp_enabled(manifest):
         require(status == "NOT_APPLICABLE", f"{ident} does not match approved applicability")
         return False
+    if manifest["stage"] == 6:
+        import stage6_gate
+
+        if not stage6_gate.check_enabled(manifest, frozen):
+            require(status == "NOT_APPLICABLE", f"{ident} does not match approved applicability")
+            return False
     if frozen["required"]:
         require(status == "PASSED", f"required review check {ident}: {status}",
                 2 if status in {"NOT_RUN", "BLOCKED"} else 1)
@@ -319,6 +337,10 @@ def verify_review(manifest, result, review, assets, digest, attempt):
     }
     for key, value in expected.items():
         require(result[key] == value, f"review {key} mismatch")
+    if manifest["stage"] == 6:
+        import stage6_evidence
+
+        stage6_evidence.verify_overall(result, review)
 
     reviewer = result["reviewer"]
     require(reviewer["role"] == "REVIEWER" and reviewer["sessionId"].strip()
@@ -358,7 +380,7 @@ def verify_review(manifest, result, review, assets, digest, attempt):
                 and issue["status"] in {"OPEN", "CLOSED", "DEFERRED"}, f"invalid issue {ident}")
         require(issue["severity"] not in {"BLOCKER", "MAJOR"} or issue["status"] == "CLOSED",
                 f"unresolved {issue['severity']} issue {ident}")
-    return applicable_checks if manifest["stage"] == 5 else len(checks)
+    return applicable_checks if manifest["stage"] in {5, 6} else len(checks)
 
 
 def match_commands(verification, commands):
@@ -580,14 +602,20 @@ def verify_first_attempt(stage_dir, result, assets):
 
 def reviewer_payload_sha256(result):
     # Publishing the gate decision only changes these three summary fields.
-    payload = {key: value for key, value in result.items() if key not in {"status", "gate", "nextStageAllowed"}}
+    generated = {"gate", "nextStageAllowed"}
+    if result.get("stage") != 6:
+        generated.add("status")
+    payload = {key: value for key, value in result.items() if key not in generated}
     return hashlib.sha256(json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
 
 
-def evaluate(repo, stage, attempt):
+def evaluate(repo, stage, attempt, trusted_infrastructure=None, *, sample=False):
     stage_dir = repo/f"docs/development/acceptance/stage-{stage:02}"
     attempt_dir = stage_dir/f"attempt-{attempt:02}"
-    manifest, digest, head = verify_manifest(repo, stage_dir, stage)
+    if stage == 6:
+        manifest, digest, head = verify_manifest(repo, stage_dir, stage, trusted_infrastructure, sample=sample)
+    else:
+        manifest, digest, head = verify_manifest(repo, stage_dir, stage)
     result = load_json(attempt_dir/"result.json")
     index = load_json(attempt_dir/"evidence-index.json")
     review = attempt_dir/"review.md"
@@ -599,7 +627,13 @@ def evaluate(repo, stage, attempt):
     required = manifest["previousStages"]
     previous = prerequisite_reports(repo, manifest)
     verify_prerequisites(repo, required, previous, manifest["candidateCommit"])
-    command_count, tests = verify_commands(manifest, result, assets)
+    if stage == 6:
+        import stage6_gate
+
+        command_count, tests = stage6_gate.verify_commands(manifest, result, assets,
+                                                          mode="infrastructure" if sample else "acceptance")
+    else:
+        command_count, tests = verify_commands(manifest, result, assets)
     return {
         "baselineCommit": manifest["baselineCommit"],
         "candidateCommit": manifest["candidateCommit"],
@@ -613,6 +647,8 @@ def evaluate(repo, stage, attempt):
         "requiredCommandRuns": command_count,
         "verifiedEvidenceFiles": len(assets),
         "testReports": tests,
+        **({"infrastructureCommit": trusted_infrastructure, "executionMode": "infrastructure" if sample else "acceptance"}
+           if stage == 6 else {}),
     }
 
 
@@ -621,17 +657,32 @@ def main():
     parser.add_argument("--stage", type=int, required=True)
     parser.add_argument("--attempt", type=int, default=2)
     parser.add_argument("--report", type=Path, help="alternate output file, useful for reruns")
+    parser.add_argument("--repo", type=Path, help="Stage 6 candidate repository for an independently exported gate")
+    parser.add_argument("--trusted-infrastructure-sha", help="Stage 6 infrastructure commit from the owner's approval")
+    parser.add_argument("--infrastructure-fixture", action="store_true", help="validate an isolated sample without granting admission")
     args = parser.parse_args()
-    if args.stage not in {1, 2, 3, 4, 5} or args.attempt < (2 if args.stage == 1 else 1):
-        parser.error("supported attempts are stage 1 attempt 2+ and stages 2–5 attempt 1+")
-    repo = Path(__file__).resolve().parents[2]
+    if args.stage not in {1, 2, 3, 4, 5, 6} or args.attempt < (2 if args.stage == 1 else 1):
+        parser.error("supported attempts are stage 1 attempt 2+ and stages 2–6 attempt 1+")
+    if args.stage == 6 and (args.repo is None or not HEX_40.fullmatch(args.trusted_infrastructure_sha or "")):
+        parser.error("stage 6 requires an explicit --repo and --trusted-infrastructure-sha")
+    if args.stage != 6 and (args.repo is not None or args.trusted_infrastructure_sha is not None or args.infrastructure_fixture):
+        parser.error("independent infrastructure options apply only to stage 6")
+    repo = args.repo.resolve() if args.repo else Path(__file__).resolve().parents[2]
+    if args.stage == 6 and Path(__file__).resolve().is_relative_to(repo):
+        parser.error("stage 6 must run from an independent export of the approved infrastructure")
+    if args.infrastructure_fixture and (not args.report or args.report.resolve().is_relative_to(repo)
+                                        or any(re.fullmatch(r"attempt-\d+", part, re.I) for part in args.report.resolve().parts)):
+        parser.error("infrastructure fixture requires a dedicated external report path")
     output = args.report or repo/f"docs/development/acceptance/stage-{args.stage:02}/attempt-{args.attempt:02}/gate-report.json"
     started = datetime.now(timezone.utc).isoformat()
     details = {}
     reason = None
     code = 0
     try:
-        details = evaluate(repo, args.stage, args.attempt)
+        if args.stage == 6:
+            details = evaluate(repo, args.stage, args.attempt, args.trusted_infrastructure_sha, sample=args.infrastructure_fixture)
+        else:
+            details = evaluate(repo, args.stage, args.attempt)
     except GateError as error:
         code, reason = error.exit_code, str(error)
     except (KeyError, ValueError, TypeError, AttributeError, ET.ParseError) as error:
@@ -641,10 +692,12 @@ def main():
     status = {0: "PASSED", 1: "FAILED", 2: "BLOCKED"}[code]
     report = {
         "schemaVersion": 1, "stage": args.stage, "attempt": args.attempt,
-        "status": status, "exitCode": code, "nextStageAllowed": code == 0,
+        "status": status, "exitCode": code, "nextStageAllowed": code == 0 and not args.infrastructure_fixture,
         "startedAt": started, "endedAt": datetime.now(timezone.utc).isoformat(),
         "reason": reason, **details,
     }
+    if args.infrastructure_fixture:
+        report["executionMode"] = "infrastructure"
     try:
         with output.open("x", encoding="utf-8") as out:
             json.dump(report, out, ensure_ascii=False, indent=2)
@@ -658,5 +711,6 @@ def main():
 
 
 if __name__ == "__main__":
+    sys.modules["stage_gate"] = sys.modules[__name__]
     raise SystemExit(main())
 

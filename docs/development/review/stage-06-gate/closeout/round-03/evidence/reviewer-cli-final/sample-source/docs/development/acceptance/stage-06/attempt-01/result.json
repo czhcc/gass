@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 1,
+  "stage": 6,
+  "attempt": 1,
+  "baselineCommit": "da790340acd6da57ff7c85840ca1fa216b9417d5",
+  "candidateCommit": "8be63e958af6ae1edde9a67bec0f733c2a9afa8b",
+  "status": "PASSED",
+  "checkManifestSha256": "2ea25a037865dd733d2e2477553a1bae7686fc4a71c6f6f3b59ec5ed14145c5a",
+  "planSha256": "ecd28ef55c442d3ae6472a274c7ad515ea7d7fbbb028f5727a9b4ed7b587c752",
+  "acceptanceSha256": "4a320377716bd4bab0a232b17311ee797c14b69fd40cf3821efc82bbdb65d9da",
+  "checks": [
+    {
+      "id": "G-01",
+      "required": true,
+      "status": "PASSED",
+      "evidenceRefs": [
+        "G-01-001",
+        "G-01-002"
+      ]
+    },
+    {
+      "id": "G-13",
+      "required": true,
+      "status": "PASSED",
+      "evidenceRefs": [
+        "G-01-001",
+        "G-01-002"
+      ]
+    },
+    {
+      "id": "S6-04",
+      "required": true,
+      "status": "PASSED",
+      "evidenceRefs": [
+        "S6-04-001",
+        "S6-04-002",
+        "S6-04-003",
+        "S6-04-004",
+        "S6-04-005",
+        "S6-04-006",
+        "S6-04-007",
+        "S6-04-008",
+        "S6-04-009",
+        "S6-04-010",
+        "S6-04-011"
+      ]
+    },
+    {
+      "id": "S6-05",
+      "required": true,
+      "status": "PASSED",
+      "evidenceRefs": [
+        "S6-04-001",
+        "S6-04-002",
+        "S6-04-003",
+        "S6-04-004",
+        "S6-04-005",
+        "S6-04-006",
+        "S6-04-007",
+        "S6-04-008",
+        "S6-04-009",
+        "S6-04-010",
+        "S6-04-011"
+      ]
+    },
+    {
+      "id": "S6-18",
+      "required": true,
+      "status": "PASSED",
+      "evidenceRefs": [
+        "S6-18-001",
+        "S6-18-002",
+        "S6-18-003",
+        "S6-18-004",
+        "S6-18-005",
+        "S6-18-006",
+        "S6-18-007",
+        "S6-18-008",
+        "S6-18-009",
+        "S6-18-010"
+      ]
+    },
+    {
+      "id": "S6-37",
+      "required": true,
+      "status": "PASSED",
+      "evidenceRefs": [
+        "S6-37-001",
+        "S6-37-002",
+        "S6-37-003",
+        "S6-37-004",
+        "S6-37-005",
+        "S6-37-006",
+        "S6-37-007",
+        "S6-37-008",
+        "S6-37-009",
+        "S6-37-010",
+        "S6-37-011",
+        "S6-37-012"
+      ]
+    },
+    {
+      "id": "S6-38",
+      "required": true,
+      "status": "PASSED",
+      "evidenceRefs": [
+        "S6-38-001",
+        "S6-38-002",
+        "S6-38-003",
+        "S6-38-004",
+        "S6-38-005"
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "id": "STAGE-GATE",
+      "status": "EVALUATED_BY_GATE"
+    },
+    {
+      "id": "EXTERNAL-MODEL",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "id": "EXTERNAL-MCP",
+      "status": "NOT_APPLICABLE"
+    }
+  ],
+  "issues": [],
+  "commands": [
+    {
+      "id": "INPUT-run",
+      "verificationId": "INPUT",
+      "target": "repo",
+      "sourceCommit": "8be63e958af6ae1edde9a67bec0f733c2a9afa8b",
+      "exitCode": 0,
+      "status": "PASSED",
+      "command": "git rev-parse HEAD",
+      "startedAt": "2026-11-30T08:50:56.227898+00:00",
+      "endedAt": "2026-11-30T08:50:56.561826+00:00",
+      "evidenceRefs": [
+        "G-01-001",
+        "G-01-002"
+      ]
+    },
+    {
+      "id": "STAGE6-BROWSER-run",
+      "verificationId": "STAGE6-BROWSER",
+      "target": "candidate",
+      "sourceCommit": "8be63e958af6ae1edde9a67bec0f733c2a9afa8b",
+      "exitCode": 0,
+      "status": "PASSED",
+      "command": "node browser.mjs",
+      "startedAt": "2026-11-30T08:50:56.954392+00:00",
+      "endedAt": "2026-11-30T08:51:14.270480+00:00",
+      "evidenceRefs": [
+        "S6-04-001",
+        "S6-04-002",
+        "S6-04-003",
+        "S6-04-004",
+        "S6-04-005",
+        "S6-04-006",
+        "S6-04-007",
+        "S6-04-008",
+        "S6-04-009",
+        "S6-04-010",
+        "S6-04-011"
+      ]
+    },
+    {
+      "id": "STAGE6-JVM-RECOVERY-run",
+      "verificationId": "STAGE6-JVM-RECOVERY",
+      "target": "candidate",
+      "sourceCommit": "8be63e958af6ae1edde9a67bec0f733c2a9afa8b",
+      "exitCode": 0,
+      "status": "PASSED",
+      "command": "python restart.py",
+      "startedAt": "2026-11-30T08:51:14.554692+00:00",
+      "endedAt": "2026-11-30T08:51:36.822818+00:00",
+      "evidenceRefs": [
+        "S6-18-001",
+        "S6-18-002",
+        "S6-18-003",
+        "S6-18-004",
+        "S6-18-005",
+        "S6-18-006",
+        "S6-18-007",
+        "S6-18-008",
+        "S6-18-009",
+        "S6-18-010"
+      ]
+    },
+    {
+      "id": "STAGE6-DEVICE-E2E-run",
+      "verificationId": "STAGE6-DEVICE-E2E",
+      "target": "candidate",
+      "sourceCommit": "8be63e958af6ae1edde9a67bec0f733c2a9afa8b",
+      "exitCode": 0,
+      "status": "PASSED",
+      "command": "node browser.mjs device",
+      "startedAt": "2026-11-30T08:51:37.116526+00:00",
+      "endedAt": "2026-11-30T08:51:54.138235+00:00",
+      "evidenceRefs": [
+        "S6-37-001",
+        "S6-37-002",
+        "S6-37-003",
+        "S6-37-004",
+        "S6-37-005",
+        "S6-37-006",
+        "S6-37-007",
+        "S6-37-008",
+        "S6-37-009",
+        "S6-37-010",
+        "S6-37-011",
+        "S6-37-012"
+      ]
+    },
+    {
+      "id": "STAGE6-REGRESSION-PROOF-run",
+      "verificationId": "STAGE6-REGRESSION-PROOF",
+      "target": "candidate",
+      "sourceCommit": "8be63e958af6ae1edde9a67bec0f733c2a9afa8b",
+      "exitCode": 0,
+      "status": "PASSED",
+      "command": "python regression.py",
+      "startedAt": "2026-11-30T08:51:54.496058+00:00",
+      "endedAt": "2026-11-30T08:51:54.955074+00:00",
+      "evidenceRefs": [
+        "S6-38-001",
+        "S6-38-002",
+        "S6-38-003",
+        "S6-38-004",
+        "S6-38-005"
+      ],
+      "testCounts": {
+        "total": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "suites": 1
+      }
+    }
+  ],
+  "execution": {
+    "runId": "2885eaae8aeb7fcf8ff1b73397d4df65",
+    "startedAt": "2026-11-30T08:50:55.925985+00:00"
+  },
+  "reviewer": {
+    "role": "REVIEWER",
+    "sessionId": "independent-review-03-7da25cefbc5ccaf4",
+    "attestedAt": "2026-11-30T08:51:54.972074+00:00"
+  }
+}

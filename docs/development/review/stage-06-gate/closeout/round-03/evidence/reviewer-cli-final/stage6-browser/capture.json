@@ -1,0 +1,392 @@
+{
+  "mode": "infrastructure",
+  "candidateCommit": "8be63e958af6ae1edde9a67bec0f733c2a9afa8b",
+  "sourceCommit": "8be63e958af6ae1edde9a67bec0f733c2a9afa8b",
+  "attempt": 1,
+  "sessionId": "independent-review-03-7da25cefbc5ccaf4",
+  "runId": "2885eaae8aeb7fcf8ff1b73397d4df65",
+  "verificationId": "STAGE6-BROWSER",
+  "target": "candidate",
+  "schemaVersion": 1,
+  "argv": [
+    "node",
+    "browser.mjs"
+  ],
+  "relativeCwd": ".",
+  "fixtures": {
+    "Sample.java": "1a7a1ad94b6a23cd8a29ea15c5d9db4daa447ab22480319a128d4d6548ac1dae",
+    "index.html": "de18b82afceafb9ccae1fa09010ce077f5d3927f47008dc0dc83005b2e1f8f79",
+    "browser.mjs": "7fac3c17bb649236e0915a902ed581b82f2a826f1dad09a8ee5dfcac3f16c1c6",
+    "restart.py": "6ef02499e529812163aff38310d0624a76b2262e10bc0163766f4022b273af30",
+    "build_front.py": "d6c2512ecb24cd9fa74a4b36619bf2ff8d6285474862c0ca83482e20d7ce0e4f",
+    "regression.py": "6a5965741791d6d81ba2430fdb3a05a647c68b958ddaf9ef456c48534c765d32"
+  },
+  "started": "2026-11-30T08:50:56.954392+00:00",
+  "ended": "2026-11-30T08:51:14.270480+00:00",
+  "exitCode": 0,
+  "checkout": "<TEMP>\\gass-stage6-infra-r3-a3ac\\reviewer-cli-final\\runner",
+  "steps": [
+    {
+      "argv": [
+        "<WORKSTATION_HOME>\\AppData\\Local\\JetBrains\\IntelliJIdea2026.3\\acp-agents\\.runtimes\\air\\node\\24.22.1\\node.exe",
+        "browser.mjs"
+      ],
+      "cwd": "<TEMP>\\gass-stage6-infra-r3-a3ac\\reviewer-cli-final\\runner",
+      "started": "2026-11-30T08:51:13.172398+00:00",
+      "ended": "2026-11-30T08:51:13.769180+00:00",
+      "exitCode": 0,
+      "log": "<TEMP>\\gass-stage6-infra-r3-a3ac\\reviewer-cli-final\\stage6-browser\\command-1.log",
+      "logSha256": "2c1c98b11d7c130d255394423604ad8089203c64a8ace89f4e618a78b3a02a35"
+    }
+  ],
+  "reports": [
+    {
+      "kind": "ASSERTIONS",
+      "path": "<TEMP>\\gass-stage6-infra-r3-a3ac\\reviewer-cli-final\\stage6-browser\\cycle-1\\assertions.json",
+      "sha256": "b4228c6794c69f9fd8ed16e2f18d6d6329331f3de0429085b236b923153188f4"
+    },
+    {
+      "kind": "BROWSER_TRACE",
+      "path": "<TEMP>\\gass-stage6-infra-r3-a3ac\\reviewer-cli-final\\stage6-browser\\cycle-1\\browser.json",
+      "sha256": "fd012d29ec44dfcf3ffbf580431d0065c10f8ea86c4f57584ad0867728ef1280"
+    },
+    {
+      "kind": "HTTP_SSE_TRACE",
+      "path": "<TEMP>\\gass-stage6-infra-r3-a3ac\\reviewer-cli-final\\stage6-browser\\cycle-1\\http.json",
+      "sha256": "d5756bd76bf0793f70838d971272b1cd89c41dbcd3574d4dacb613b666773483"
+    },
+    {
+      "kind": "SCREENSHOT",
+      "path": "<TEMP>\\gass-stage6-infra-r3-a3ac\\reviewer-cli-final\\stage6-browser\\cycle-1\\screen.png",
+      "sha256": "87ae6691b2896a98faba6cbb4479e6ef6cb3468e235fb877dbfd2cac98ff7eba"
+    }
+  ],
+  "runtime": {
+    "schemaVersion": 1,
+    "builds": {
+      "backend": {
+        "sourceCommit": "8be63e958af6ae1edde9a67bec0f733c2a9afa8b",
+        "path": "<TEMP>\\gass-stage6-infra-r3-a3ac\\reviewer-cli-final\\runner\\java-build\\browser",
+        "sha256": "b181738d78086074dd11916d7501874598bb7d658962d4dab4db02750b27a418",
+        "command": {
+          "argv": [
+            "<JDK_INSTALL>\\jdk-21\\bin\\javac.exe",
+            "-d",
+            "java-build/browser",
+            "Sample.java"
+          ],
+          "cwd": "<TEMP>\\gass-stage6-infra-r3-a3ac\\reviewer-cli-final\\runner",
+          "started": "2026-11-30T08:50:56.955167+00:00",
+          "ended": "2026-11-30T08:50:57.637881+00:00",
+          "exitCode": 0,
+          "log": "<TEMP>\\gass-stage6-infra-r3-a3ac\\reviewer-cli-final\\stage6-browser\\build-backend.log",
+          "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "frontend": {
+        "sourceCommit": "8be63e958af6ae1edde9a67bec0f733c2a9afa8b",
+        "path": "<TEMP>\\gass-stage6-infra-r3-a3ac\\reviewer-cli-final\\runner\\front-build\\browser",
+        "sha256": "0a7dc62795dc2530982dae055e0e26b978f3b4f82f1e2a83824a3c5b98f6c6a5",
+        "command": {
+          "argv": [
+            "<TOOL_INSTALL>\\miniconda3\\python.exe",
+            "build_front.py",
+            "browser"
+          ],
+          "cwd": "<TEMP>\\gass-stage6-infra-r3-a3ac\\reviewer-cli-final\\runner",
+          "started": "2026-11-30T08:50:57.640896+00:00",
+          "ended": "2026-11-30T08:50:57.736724+00:00",
+          "exitCode": 0,
+          "log": "<TEMP>\\gass-stage6-infra-r3-a3ac\\reviewer-cli-final\\stage6-browser\\build-frontend.log",
+          "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "cycles": [
+      {
+        "number": 1,
+        "services": {
+          "backend": {
+            "role": "backend",
+            "pid": 4920,
+            "started": "2026-11-30T08:50:59.782194+00:00",
+            "readyAt": "2026-11-30T08:51:08.191506+00:00",
+            "argv": [
+              "<JDK_INSTALL>\\jdk-21\\bin\\java.exe",
+              "-cp",
+              "<TEMP>\\gass-stage6-infra-r3-a3ac\\reviewer-cli-final\\runner\\java-build\\browser",
+              "Sample",
+              "59764",
+              "<TEMP>\\gass-stage6-infra-r3-a3ac\\reviewer-cli-final\\stage6-browser\\isolated.sqlite"
+            ],
+            "cwd": "<TEMP>\\gass-stage6-infra-r3-a3ac\\reviewer-cli-final\\runner",
+            "address": "http://127.0.0.1:59764",
+            "listenerPid": 4920,
+            "readyPath": "/state",
+            "readyBodySha256": "ecbc7047ffb9599105d2148fa2fbae4d672320779084d92f3719e4e8cf16b802",
+            "artifactSha256": "b181738d78086074dd11916d7501874598bb7d658962d4dab4db02750b27a418",
+            "ended": "2026-11-30T08:51:13.981736+00:00",
+            "processExitCode": 1,
+            "log": "<TEMP>\\gass-stage6-infra-r3-a3ac\\reviewer-cli-final\\stage6-browser\\backend-1.log",
+            "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "frontend": {
+            "role": "frontend",
+            "pid": 30728,
+            "started": "2026-11-30T08:51:10.207962+00:00",
+            "readyAt": "2026-11-30T08:51:10.501229+00:00",
+            "argv": [
+              "<TOOL_INSTALL>\\miniconda3\\python.exe",
+              "-m",
+              "http.server",
+              "59796",
+              "--bind",
+              "127.0.0.1",
+              "--directory",
+              "<TEMP>\\gass-stage6-infra-r3-a3ac\\reviewer-cli-final\\runner\\front-build\\browser"
+            ],
+            "cwd": "<TEMP>\\gass-stage6-infra-r3-a3ac\\reviewer-cli-final\\runner",
+            "address": "http://127.0.0.1:59796",
+            "listenerPid": 30728,
+            "readyPath": "/",
+            "readyBodySha256": "de18b82afceafb9ccae1fa09010ce077f5d3927f47008dc0dc83005b2e1f8f79",
+            "artifactSha256": "0a7dc62795dc2530982dae055e0e26b978f3b4f82f1e2a83824a3c5b98f6c6a5",
+            "ended": "2026-11-30T08:51:13.949786+00:00",
+            "processExitCode": 1,
+            "log": "<TEMP>\\gass-stage6-infra-r3-a3ac\\reviewer-cli-final\\stage6-browser\\frontend-1.log",
+            "logSha256": "cfd1746461413594c2f899b23e8ddfe2a517c3e781a037134f42ac8cdeac78f6"
+          },
+          "browser": {
+            "role": "browser",
+            "pid": 68248,
+            "started": "2026-11-30T08:51:12.529593+00:00",
+            "readyAt": "2026-11-30T08:51:13.009605+00:00",
+            "argv": [
+              "<PROGRAM_FILES>\\Google\\Chrome\\Application\\chrome.exe",
+              "--headless",
+              "--disable-gpu",
+              "--no-first-run",
+              "--no-default-browser-check",
+              "--disable-background-networking",
+              "--disable-features=ChromeWhatsNewUI",
+              "--no-sandbox",
+              "--remote-debugging-port=59799",
+              "--user-data-dir=<TEMP>\\gass-stage6-infra-r3-a3ac\\reviewer-cli-final\\stage6-browser\\browser-profile",
+              "about:blank"
+            ],
+            "cwd": "<TEMP>\\gass-stage6-infra-r3-a3ac\\reviewer-cli-final\\runner",
+            "address": "http://127.0.0.1:59799",
+            "listenerPid": 68248,
+            "readyPath": "/json/version",
+            "readyBodySha256": "428783f105389d26ea082efcf9ffb039e6b8d89bcd3cb7f38fe35ee787498a22",
+            "browserVersion": "Chrome/158.0.8127.38",
+            "ended": "2026-11-30T08:51:13.910505+00:00",
+            "processExitCode": 1,
+            "log": "<TEMP>\\gass-stage6-infra-r3-a3ac\\reviewer-cli-final\\stage6-browser\\browser-1.log",
+            "logSha256": "e3db6874f3f88d0617041d0eb6a4216a48d7163a4fb6dfc6b718f32628407ff1"
+          }
+        },
+        "databaseBefore": null,
+        "observed": {
+          "browserWindows": [
+            {
+              "id": "browser-reads-managed-backend",
+              "start": 2,
+              "end": 38,
+              "navigation": {
+                "frame": "170275BD4B10E22D7F5D2209A1CABF3C",
+                "loader": "451274096F91C9C00DA27AB35D2E9589",
+                "url": "http://127.0.0.1:59796/?scene=1&backend=http%3A%2F%2F127.0.0.1%3A59764",
+                "sequence": 9
+              },
+              "network": [
+                {
+                  "frame": "170275BD4B10E22D7F5D2209A1CABF3C",
+                  "loader": "451274096F91C9C00DA27AB35D2E9589",
+                  "requestSequence": 12,
+                  "responseSequence": 27,
+                  "sequence": 27,
+                  "value": {
+                    "id": "6516.2",
+                    "kind": "HTTP",
+                    "method": "GET",
+                    "address": "http://127.0.0.1:59764/state",
+                    "status": 200,
+                    "body": {
+                      "rows": 1,
+                      "pid": 4920,
+                      "receipts": [
+                        "receipt-1"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "frame": "170275BD4B10E22D7F5D2209A1CABF3C",
+                  "loader": "451274096F91C9C00DA27AB35D2E9589",
+                  "requestSequence": 14,
+                  "responseSequence": 22,
+                  "sequence": 24,
+                  "value": {
+                    "id": "message:6516.3:1",
+                    "kind": "SSE",
+                    "address": "http://127.0.0.1:59764/events",
+                    "status": 200,
+                    "mimeType": "text/event-stream",
+                    "event": "proof",
+                    "eventId": "1",
+                    "requestId": "6516.3",
+                    "data": {
+                      "rows": 1,
+                      "pid": 4920,
+                      "receipts": [
+                        "receipt-1"
+                      ]
+                    }
+                  }
+                }
+              ],
+              "dom": {
+                "rows": 1,
+                "pid": 4920,
+                "receipts": [
+                  "receipt-1"
+                ]
+              },
+              "before": {
+                "method": "GET",
+                "address": "http://127.0.0.1:59764/state",
+                "status": 200,
+                "body": {
+                  "rows": 1,
+                  "pid": 4920,
+                  "receipts": [
+                    "receipt-1"
+                  ]
+                }
+              },
+              "state": {
+                "method": "GET",
+                "address": "http://127.0.0.1:59764/state",
+                "status": 200,
+                "body": {
+                  "rows": 1,
+                  "pid": 4920,
+                  "receipts": [
+                    "receipt-1"
+                  ]
+                }
+              }
+            },
+            {
+              "id": "browser-navigation-two",
+              "start": 38,
+              "end": 67,
+              "navigation": {
+                "frame": "170275BD4B10E22D7F5D2209A1CABF3C",
+                "loader": "A853E6F7AE82934D6A2313999C55BD0C",
+                "url": "http://127.0.0.1:59796/?scene=2&backend=http%3A%2F%2F127.0.0.1%3A59764",
+                "sequence": 45
+              },
+              "network": [
+                {
+                  "frame": "170275BD4B10E22D7F5D2209A1CABF3C",
+                  "loader": "A853E6F7AE82934D6A2313999C55BD0C",
+                  "requestSequence": 48,
+                  "responseSequence": 59,
+                  "sequence": 59,
+                  "value": {
+                    "id": "6516.6",
+                    "kind": "HTTP",
+                    "method": "GET",
+                    "address": "http://127.0.0.1:59764/state",
+                    "status": 200,
+                    "body": {
+                      "rows": 1,
+                      "pid": 4920,
+                      "receipts": [
+                        "receipt-1"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "frame": "170275BD4B10E22D7F5D2209A1CABF3C",
+                  "loader": "A853E6F7AE82934D6A2313999C55BD0C",
+                  "requestSequence": 50,
+                  "responseSequence": 54,
+                  "sequence": 56,
+                  "value": {
+                    "id": "message:6516.7:1",
+                    "kind": "SSE",
+                    "address": "http://127.0.0.1:59764/events",
+                    "status": 200,
+                    "mimeType": "text/event-stream",
+                    "event": "proof",
+                    "eventId": "1",
+                    "requestId": "6516.7",
+                    "data": {
+                      "rows": 1,
+                      "pid": 4920,
+                      "receipts": [
+                        "receipt-1"
+                      ]
+                    }
+                  }
+                }
+              ],
+              "dom": {
+                "rows": 1,
+                "pid": 4920,
+                "receipts": [
+                  "receipt-1"
+                ]
+              },
+              "before": {
+                "method": "GET",
+                "address": "http://127.0.0.1:59764/state",
+                "status": 200,
+                "body": {
+                  "rows": 1,
+                  "pid": 4920,
+                  "receipts": [
+                    "receipt-1"
+                  ]
+                }
+              },
+              "state": {
+                "method": "GET",
+                "address": "http://127.0.0.1:59764/state",
+                "status": 200,
+                "body": {
+                  "rows": 1,
+                  "pid": 4920,
+                  "receipts": [
+                    "receipt-1"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "command": {
+          "argv": [
+            "<WORKSTATION_HOME>\\AppData\\Local\\JetBrains\\IntelliJIdea2026.3\\acp-agents\\.runtimes\\air\\node\\24.22.1\\node.exe",
+            "browser.mjs"
+          ],
+          "cwd": "<TEMP>\\gass-stage6-infra-r3-a3ac\\reviewer-cli-final\\runner",
+          "started": "2026-11-30T08:51:13.172398+00:00",
+          "ended": "2026-11-30T08:51:13.769180+00:00",
+          "exitCode": 0,
+          "log": "<TEMP>\\gass-stage6-infra-r3-a3ac\\reviewer-cli-final\\stage6-browser\\command-1.log",
+          "logSha256": "2c1c98b11d7c130d255394423604ad8089203c64a8ace89f4e618a78b3a02a35"
+        },
+        "databaseAfter": {
+          "path": "<TEMP>\\gass-stage6-infra-r3-a3ac\\reviewer-cli-final\\stage6-browser\\isolated.sqlite",
+          "device": 8814135919202905279,
+          "inode": 281474985761985
+        }
+      }
+    ]
+  }
+}
