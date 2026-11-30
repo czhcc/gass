@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "stage": 6,
   "purpose": "GATE_INFRASTRUCTURE_DEVELOPER_SELF_TEST",
-  "independentStatus": "PENDING",
+  "independentStatus": "FAILED",
   "nextStageAllowed": false,
   "rawEvidenceLocation": "LOCAL_IGNORED_OUTPUT",
   "evidence": [
@@ -403,5 +403,1981 @@
     "scripts/acceptance/test_stage6_gate.py": "e024ffdd4e0e2259c0aaad799c8ff84116f22e0d828e3911ecf12c8b324df321",
     "scripts/acceptance/test_stage6_capture.py": "aa1a29353bc496300c02e76eaef6cb0f7845a204fe6fceee204e1ac002663db6",
     "scripts/acceptance/stage6_infra_smoke.py": "53cf46132ba459f2ed8a392c445cd41d2dc8e9248144a50a1637ddb6851eb990"
+  },
+  "independentVerification": {
+    "schemaVersion": 1,
+    "stage": 6,
+    "purpose": "GATE_INFRASTRUCTURE_INDEPENDENT_VERIFICATION",
+    "status": "FAILED",
+    "eligibleForStage6Baseline": false,
+    "candidateCommit": "52b55444f9ae9874614b3f9d710200a2c764b85b",
+    "registrationCommit": "839ad192412cf3ced0fc576617cf990cf13fc667",
+    "reviewer": "reviewer-stage6-c4e1",
+    "verifiedAt": "2026-11-30T14:32:44.304778+08:00",
+    "approvedPlanSha256": "f670eb9ddbb944b37bf4fa965bd8b8e5a550e02cdfd690add6beb86d0ef19a5f",
+    "fullCliPositive": "UNVERIFIED",
+    "formalStage6AttemptCreated": false,
+    "verificationCounts": {
+      "frozenCoverageIdsValidated": 151,
+      "frozenCases": 39,
+      "completeCliRefusalCases": 5,
+      "evidenceControls": 30,
+      "evidenceUnexpectedAcceptances": 3,
+      "mockConditionalUnexpectedAcceptances": 2
+    },
+    "findings": [
+      {
+        "id": "S6-GATE-INFRA-001",
+        "severity": "MAJOR",
+        "status": "OPEN",
+        "title": "运行轨迹格式完整即可冒充业务观测，HTTP/SSE、JVM 恢复和外部联调缺少内容要求",
+        "source": "scripts/acceptance/stage6_gate.py:385",
+        "evidenceRefs": [
+          "IV-026",
+          "IV-024"
+        ]
+      },
+      {
+        "id": "S6-GATE-INFRA-002",
+        "severity": "MAJOR",
+        "status": "OPEN",
+        "title": "不一致的 Reviewer 总体结论未被拒绝",
+        "source": "scripts/acceptance/stage_gate.py:328",
+        "evidenceRefs": [
+          "IV-026"
+        ]
+      },
+      {
+        "id": "S6-GATE-INFRA-003",
+        "severity": "MINOR",
+        "status": "OPEN",
+        "title": "实施报告推荐的 git archive 在本机没有保留受保护文件的 Git blob 字节",
+        "source": "docs/development/acceptance/stage-06/gate-adaptation-report.md",
+        "evidenceRefs": [
+          "IV-115",
+          "IV-035"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "id": "IV-001",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/input/developer-evidence-index.original.json",
+        "sha256": "b58789bf52c889731b11d3662c8101baff8d5fee1dbf12fccdc368a254f69b8c",
+        "sourcePath": "D:/myprog/idea_21/gass/docs/development/acceptance/stage-06/gate-adaptation-evidence-index.json",
+        "size": 15118
+      },
+      {
+        "id": "IV-002",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/input/gate-adaptation-plan.md",
+        "sha256": "f670eb9ddbb944b37bf4fa965bd8b8e5a550e02cdfd690add6beb86d0ef19a5f",
+        "sourcePath": "D:/myprog/idea_21/gass/docs/development/acceptance/stage-06/gate-adaptation-plan.md",
+        "size": 22851
+      },
+      {
+        "id": "IV-003",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/input/gate-adaptation-approval.json",
+        "sha256": "896baa76f1903ff10539a6dc2f03fa9f3a1c56c58fab736233c82ecea9a2c398",
+        "sourcePath": "D:/myprog/idea_21/gass/docs/development/acceptance/stage-06/gate-adaptation-approval.json",
+        "size": 1763
+      },
+      {
+        "id": "IV-004",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/input/gate-adaptation-report.md",
+        "sha256": "512a08a5359e4d98d5a325bb0f7c16fae197068a16bafb12f1ea6e0283ee938b",
+        "sourcePath": "D:/myprog/idea_21/gass/docs/development/acceptance/stage-06/gate-adaptation-report.md",
+        "size": 7293
+      },
+      {
+        "id": "IV-005",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/input/gate-adaptation-verification.md",
+        "sha256": "17853df65929e3190b7d124512bb9757c5247ad8ebdcf2c47cef2cd70147071b",
+        "sourcePath": "D:/myprog/idea_21/gass/docs/development/acceptance/stage-06/gate-adaptation-verification.md",
+        "size": 1114
+      },
+      {
+        "id": "IV-006",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/adjust_matrix.py",
+        "sha256": "7365ffda313af63cd7727eeb544c3e70da0bc1a22fd8c3ff59e1001583637c4a",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/adjust_matrix.py",
+        "size": 2316
+      },
+      {
+        "id": "IV-007",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/all-stage-tests-meta.json",
+        "sha256": "165a89d1a00d3497971cfa304de96bc92a694fd827346658b8dc5d82349e7f70",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/all-stage-tests-meta.json",
+        "size": 487
+      },
+      {
+        "id": "IV-008",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/all-stage-tests-retry-meta.json",
+        "sha256": "a5232cb9cfd600d63426fff5b445e34dac1580e795c5d59ca46015d662de71ff",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/all-stage-tests-retry-meta.json",
+        "size": 491
+      },
+      {
+        "id": "IV-009",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/all-stage-tests-retry.log",
+        "sha256": "6756f1bfe6e8e5549ff2296dcb49a5de3ab665c2311b52b75640a1ddb63a55a2",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/all-stage-tests-retry.log",
+        "size": 7473
+      },
+      {
+        "id": "IV-010",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/all-stage-tests.log",
+        "sha256": "2c33b4ee5630dd8817b53024606a5b5fbe58fcbee8c570d58ef4516131474908",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/all-stage-tests.log",
+        "size": 11728
+      },
+      {
+        "id": "IV-011",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/build_fingerprints.py",
+        "sha256": "a8bcec4e09b3c5d3bff91b7a9c7c6d4433b2450605663c4eb71cbff712484b53",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/build_fingerprints.py",
+        "size": 1159
+      },
+      {
+        "id": "IV-012",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/candidate-build-artifacts.json",
+        "sha256": "435589336fa9253370778043cfd7a838622c080f8ac2deb6694000f6af9d2afe",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/candidate-build-artifacts.json",
+        "size": 1104
+      },
+      {
+        "id": "IV-013",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/candidate-format-meta.json",
+        "sha256": "77e227cd8ed2f39131d4b7f2214e9abec90ce980a83e266eada5e3b370bdd10c",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/candidate-format-meta.json",
+        "size": 513
+      },
+      {
+        "id": "IV-014",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/candidate-format.log",
+        "sha256": "569eaf8253416621461d9b34bdd310acd8f45341e8cc3be3bd53ba19f7f7881c",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/candidate-format.log",
+        "size": 2305
+      },
+      {
+        "id": "IV-015",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/candidate-maven-meta.json",
+        "sha256": "d3bb8d36c6233aab8d222b3951af484fade5bb6a371a50b9dd9f425fe833090e",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/candidate-maven-meta.json",
+        "size": 461
+      },
+      {
+        "id": "IV-016",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/candidate-maven.log",
+        "sha256": "9c4077dc756a1803a2ab70a08bf03c6d4a5a6fd4e27e070aaf590708291b56b1",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/candidate-maven.log",
+        "size": 187732
+      },
+      {
+        "id": "IV-017",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/cli-matrix-meta.json",
+        "sha256": "fade380c4a113e4c508c38c4d5e5cccabe7702d63f302f1d71933c82f0011cad",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/cli-matrix-meta.json",
+        "size": 358
+      },
+      {
+        "id": "IV-018",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/cli-matrix-results.json",
+        "sha256": "d345a572ac9a88b8afcdceaa769849cf43ead248bdb042362a4e5679c725ecfb",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/cli-matrix-results.json",
+        "size": 10337
+      },
+      {
+        "id": "IV-019",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/cli-matrix.log",
+        "sha256": "da01baca391771afab153ff8952d8ff77a0cd8b0f1b6d33caae29094d7017c7d",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/cli-matrix.log",
+        "size": 3802
+      },
+      {
+        "id": "IV-020",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/cli_full_negative.py",
+        "sha256": "24566b9faa1846058a11ece3c6dd7ff81092fa82245262bc9635ea61b0f8bf12",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/cli_full_negative.py",
+        "size": 3530
+      },
+      {
+        "id": "IV-021",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/cli_matrix.py",
+        "sha256": "cac61259a5d0b9ad83712930235503a187ea2729019cca2a1152584e65c31334",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/cli_matrix.py",
+        "size": 15142
+      },
+      {
+        "id": "IV-022",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/conditional-mock-controls-meta.json",
+        "sha256": "77ff55fb979abd433c887c0289d6aca4f234148231cbb786b62f6192b1f99d71",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/conditional-mock-controls-meta.json",
+        "size": 373
+      },
+      {
+        "id": "IV-023",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/conditional-mock-controls.log",
+        "sha256": "11889fae111a2710b27afb766c40d52f008f2264b59711dc8b2c8d066548c635",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/conditional-mock-controls.log",
+        "size": 221
+      },
+      {
+        "id": "IV-024",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/conditional-mock-results.json",
+        "sha256": "a6fb49a9d6f0fc7a72634c6e4469fe8bec4c6218ea72cbe193ffd684a10e6d15",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/conditional-mock-results.json",
+        "size": 201
+      },
+      {
+        "id": "IV-025",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/conditional_mock_controls.py",
+        "sha256": "4c4d49a7d6481632ffc5fd392051da1ebadaa640fc13fc0284c915bdb988374b",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/conditional_mock_controls.py",
+        "size": 3836
+      },
+      {
+        "id": "IV-026",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/evidence-control-results.json",
+        "sha256": "60704b6d470bd314cb27c9f822cb289e40c0adcc1f1a5c3fc0f2ef8f55433d6d",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/evidence-control-results.json",
+        "size": 4956
+      },
+      {
+        "id": "IV-027",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/evidence-controls-meta.json",
+        "sha256": "d24c9b8d87c42c28a7b58bed4e47d2ab2c126ac8747316eabaebb668bf648f78",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/evidence-controls-meta.json",
+        "size": 366
+      },
+      {
+        "id": "IV-028",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/evidence-controls.log",
+        "sha256": "710ec5ed668a1e8a3b22c08ae4af2e34308a21f4072b92f22d4d2ba1b1a41aab",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/evidence-controls.log",
+        "size": 4023
+      },
+      {
+        "id": "IV-029",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/evidence_negatives.py",
+        "sha256": "dc6ac95aa5f6fa09d57dc60cfec883f9b48aa12838decf92c9574d1463e09edd",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/evidence_negatives.py",
+        "size": 7226
+      },
+      {
+        "id": "IV-030",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/export_trusted.py",
+        "sha256": "67ce79ceacefb6c5bd7f94e063c8c781dcb5f3574c605e5cac0278e5c697fce5",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/export_trusted.py",
+        "size": 846
+      },
+      {
+        "id": "IV-031",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/fault-control-comparison-meta.json",
+        "sha256": "af6119573e000574347622a04ea53600e644d577861b84847ca6955d013148b9",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/fault-control-comparison-meta.json",
+        "size": 359
+      },
+      {
+        "id": "IV-032",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/fault-control-comparison.json",
+        "sha256": "87777e4a13d55153ceb4346ff6d680958f1d0814df04512d72f04b1eed645067",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/fault-control-comparison.json",
+        "size": 785
+      },
+      {
+        "id": "IV-033",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/fault-control-comparison.log",
+        "sha256": "6dafc7c4e9050eaebef189dbc6970a2d70a8dec073eac9cf18a25930fa15a12c",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/fault-control-comparison.log",
+        "size": 165
+      },
+      {
+        "id": "IV-034",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/first-cli-matrix-meta.json",
+        "sha256": "4d5944eae8bb4a9caae1995f34673fa0355f881bda9e16b245f9ed57e76604fe",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/first-cli-matrix-meta.json",
+        "size": 358
+      },
+      {
+        "id": "IV-035",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/first-cli-matrix.log",
+        "sha256": "afe5786b93b762287cd7044f8454adab4db5418e63790487c681bb1c3e4253ae",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/first-cli-matrix.log",
+        "size": 910
+      },
+      {
+        "id": "IV-036",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/first-full-cli-refusal-controls-meta.json",
+        "sha256": "9813e5b2a470926559df0f8a7d38fd399424fc697f0065f88c1a34883be6bc5f",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/first-full-cli-refusal-controls-meta.json",
+        "size": 365
+      },
+      {
+        "id": "IV-037",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/first-full-cli-refusal-controls.log",
+        "sha256": "8e4c2c0b42300f55b3a9d1ba8be2b327a111b6bef6c80e37e20ad51dbadbb242",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/first-full-cli-refusal-controls.log",
+        "size": 705
+      },
+      {
+        "id": "IV-038",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/fix_cli_negative.py",
+        "sha256": "fa8dfb8e3e7dbb5adbe0641a65b05292f5bd64562afce1583ea0a4cd3b2c938d",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/fix_cli_negative.py",
+        "size": 828
+      },
+      {
+        "id": "IV-039",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/front-build-meta.json",
+        "sha256": "e298fb599ac24e2afd39d8fc3e43fecabce2509f2c18895b9767b15324a9aac2",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/front-build-meta.json",
+        "size": 518
+      },
+      {
+        "id": "IV-040",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/front-build.log",
+        "sha256": "11e42056c0f2326a6eea46416504e967de9b11a1f7870be817632cf9fcedb3fe",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/front-build.log",
+        "size": 1112
+      },
+      {
+        "id": "IV-041",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/front-install-meta.json",
+        "sha256": "939b94793f4b0f1725f74b631152c0bc39bf488fe7bc8b695040e0466e039ea5",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/front-install-meta.json",
+        "size": 655
+      },
+      {
+        "id": "IV-042",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/front-install.log",
+        "sha256": "f52cb694a7a621c37ea39cdfcdf21bf4152ed3531da4aa52f6f9d6810054e3e9",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/front-install.log",
+        "size": 1313
+      },
+      {
+        "id": "IV-043",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/front-test-meta.json",
+        "sha256": "9691a8918665b3bcfa3b6a026ee18982a2f8289e6296a968dd4fdb87f97cb66d",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/front-test-meta.json",
+        "size": 660
+      },
+      {
+        "id": "IV-044",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/front-test.log",
+        "sha256": "48e6c98b412b82f6cf94f26726070a38b360740be26ab00f2d5c4616b101698a",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/front-test.log",
+        "size": 1779
+      },
+      {
+        "id": "IV-045",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/full-cli-refusal-controls-meta.json",
+        "sha256": "a458d75de681d600b282aaf21711ad99bf6699e05a63e4175ad863062b54850e",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/full-cli-refusal-controls-meta.json",
+        "size": 365
+      },
+      {
+        "id": "IV-046",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/full-cli-refusal-controls.json",
+        "sha256": "6626eafed63ebc83bf157f711d560f2548ffe5721a26063a9eea233d0748cf68",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/full-cli-refusal-controls.json",
+        "size": 2859
+      },
+      {
+        "id": "IV-047",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/full-cli-refusal-controls.log",
+        "sha256": "d28a07421e97edf3df7c0b730606ae6f98cd5720c50193ee982856bf2980fef4",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/full-cli-refusal-controls.log",
+        "size": 2074
+      },
+      {
+        "id": "IV-048",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/historical-01-attempt-02-meta.json",
+        "sha256": "c752ca3260f2f5aac595ef89b5d07efff8f81ad0977cf8965562dd7c111ccdf1",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/historical-01-attempt-02-meta.json",
+        "size": 634
+      },
+      {
+        "id": "IV-049",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/historical-01-attempt-02.log",
+        "sha256": "e15f5e387638704d614bc1b2f6a9e6d8fee0d235e76b51354731d94032d795b2",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/historical-01-attempt-02.log",
+        "size": 364
+      },
+      {
+        "id": "IV-050",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/historical-02-attempt-01-meta.json",
+        "sha256": "8954fdf80f69080b59fcbeaf5e4059efb11b4db3dfdafdae9fb347f275fa7e4a",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/historical-02-attempt-01-meta.json",
+        "size": 634
+      },
+      {
+        "id": "IV-051",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/historical-02-attempt-01.log",
+        "sha256": "acdf6d658d9880039cb10efb4a860b0288274ff225f9fe045aa313ca308eb74b",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/historical-02-attempt-01.log",
+        "size": 348
+      },
+      {
+        "id": "IV-052",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/historical-02-attempt-02-meta.json",
+        "sha256": "8269bf119d5f65f9584c0626e24246326b3e2608b3ff2c5ff1315b0351a250f3",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/historical-02-attempt-02-meta.json",
+        "size": 634
+      },
+      {
+        "id": "IV-053",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/historical-02-attempt-02.log",
+        "sha256": "13a560a91e48d1f5c7b34b062e528e7bde672ba20cc37af8d358203e7a09330b",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/historical-02-attempt-02.log",
+        "size": 364
+      },
+      {
+        "id": "IV-054",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/historical-03-attempt-01-meta.json",
+        "sha256": "f181e64d2bae9ff0becfd82ecbeef42304d67a2b96e5cbc44f1d5d019444f94e",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/historical-03-attempt-01-meta.json",
+        "size": 634
+      },
+      {
+        "id": "IV-055",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/historical-03-attempt-01.log",
+        "sha256": "1956f5abdad4607a8be3086b5ead2b0285b6dbaad56571a8430f7d02f04d5aa8",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/historical-03-attempt-01.log",
+        "size": 348
+      },
+      {
+        "id": "IV-056",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/historical-03-attempt-02-meta.json",
+        "sha256": "abacf3aebff4e0057d6652bcf8515105a5ddd5811e995f040a9439178cb8ff10",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/historical-03-attempt-02-meta.json",
+        "size": 634
+      },
+      {
+        "id": "IV-057",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/historical-03-attempt-02.log",
+        "sha256": "92ecfb22f84caeb30ed1cbe4b7214762fd341cb65ead43a5426e3b007f74a113",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/historical-03-attempt-02.log",
+        "size": 364
+      },
+      {
+        "id": "IV-058",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/historical-04-attempt-01-meta.json",
+        "sha256": "92129b857952a3f33b0f720ec953c9104b3b590959959528a99fb491517939f1",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/historical-04-attempt-01-meta.json",
+        "size": 634
+      },
+      {
+        "id": "IV-059",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/historical-04-attempt-01.log",
+        "sha256": "e3c0a87ceed2b649f6cb5ea735f95239db48420a7a7a9f956b6af9471e3dff0a",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/historical-04-attempt-01.log",
+        "size": 364
+      },
+      {
+        "id": "IV-060",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/historical-05-attempt-01-meta.json",
+        "sha256": "e82fe96b3a60826bcffdbd64da8038463d27612933df8bce8d110b992b85b02d",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/historical-05-attempt-01-meta.json",
+        "size": 634
+      },
+      {
+        "id": "IV-061",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/historical-05-attempt-01.log",
+        "sha256": "a0c70bf8387e619535a35be8abeb51cb8191c8f92c58737d8760d5b921b3288d",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/historical-05-attempt-01.log",
+        "size": 352
+      },
+      {
+        "id": "IV-062",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/historical-05-attempt-02-meta.json",
+        "sha256": "5a00fac6229f08823e27d75959df9edc6bd4751e7fc8358ff5316f70a73cbe6a",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/historical-05-attempt-02-meta.json",
+        "size": 634
+      },
+      {
+        "id": "IV-063",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/historical-05-attempt-02.log",
+        "sha256": "bd9ba61e013276352a7ffa4e003e48a39f4f2760706ade36ab36f3410ea3cd75",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/historical-05-attempt-02.log",
+        "size": 353
+      },
+      {
+        "id": "IV-064",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/historical-05-attempt-03-meta.json",
+        "sha256": "e38eb1e263af427707b80548d7916b41915e4e504e44934ca95cde2a7dcf0c6d",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/historical-05-attempt-03-meta.json",
+        "size": 634
+      },
+      {
+        "id": "IV-065",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/historical-05-attempt-03.log",
+        "sha256": "425ceb742397c94e3c8a2b3154935f2102a6a32807910f12c3b0bee49e462517",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/historical-05-attempt-03.log",
+        "size": 353
+      },
+      {
+        "id": "IV-066",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/historical-05-attempt-04-meta.json",
+        "sha256": "83e3d1eef34446ec0fd929b8a65efaeac353ac503386840dd3fb8ec3dc49a9de",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/historical-05-attempt-04-meta.json",
+        "size": 634
+      },
+      {
+        "id": "IV-067",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/historical-05-attempt-04.log",
+        "sha256": "b45a462cc7a7e601c3b6d7ffa6f443906201d24c33e8b84ba717ab85fd0e55d4",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/historical-05-attempt-04.log",
+        "size": 353
+      },
+      {
+        "id": "IV-068",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/historical-05-attempt-05-meta.json",
+        "sha256": "730d8872ff477385f256c9b3233da9ee64f1d655f7a7f3f634f70b8b7e3cec36",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/historical-05-attempt-05-meta.json",
+        "size": 634
+      },
+      {
+        "id": "IV-069",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/historical-05-attempt-05.log",
+        "sha256": "2952e0b39e27c1e4a6ca3c69be43f9353bec9af521a9211448348e542248ff89",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/historical-05-attempt-05.log",
+        "size": 364
+      },
+      {
+        "id": "IV-070",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/historical-evidence-recovery-meta.json",
+        "sha256": "8aa14f020504ca58021f569ef327e2a3e8e8069e350b99c81138ebea6f2a8960",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/historical-evidence-recovery-meta.json",
+        "size": 363
+      },
+      {
+        "id": "IV-071",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/historical-evidence-recovery.json",
+        "sha256": "a14e9ef239733666f3ffdf9c026dc046c08448cf4e27be6bdd41866c74093f9d",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/historical-evidence-recovery.json",
+        "size": 2790
+      },
+      {
+        "id": "IV-072",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/historical-evidence-recovery.log",
+        "sha256": "69c49400297be4fa32a59f63b312e5ed1962d48a836665e35272d2aa2291574f",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/historical-evidence-recovery.log",
+        "size": 156
+      },
+      {
+        "id": "IV-073",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/historical-replays.json",
+        "sha256": "063605932eced06143822b7446a27388cca90955c9841bf3068219d788c3c83c",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/historical-replays.json",
+        "size": 11073
+      },
+      {
+        "id": "IV-074",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/history-inventory.json",
+        "sha256": "22afe659bd1df326f74442c7025c340997bf3bd6725e6460cdaf4d0415c8d7c6",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/history-inventory.json",
+        "size": 8642
+      },
+      {
+        "id": "IV-075",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/history_current_gate.py",
+        "sha256": "e440ade6d0e9a515ddbe731c589fa8825fb63603952077339719829becffb73a",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/history_current_gate.py",
+        "size": 1975
+      },
+      {
+        "id": "IV-076",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/history_inventory.py",
+        "sha256": "4f8704005c1b895ed9d264ad202cf3f648bfb28b9d1ae46926f344f297d84a62",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/history_inventory.py",
+        "size": 1611
+      },
+      {
+        "id": "IV-077",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/history_replay.py",
+        "sha256": "34798bc98358d1594163ecd63a6893451a41ebae7280718c7cb5c1bd5798676a",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/history_replay.py",
+        "size": 5625
+      },
+      {
+        "id": "IV-078",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/independent-runtime-meta.json",
+        "sha256": "df26dfc3c569d693a36e146a7758dbb76fe7e7381176334aba451b1d1abc3a5f",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/independent-runtime-meta.json",
+        "size": 367
+      },
+      {
+        "id": "IV-079",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/independent-runtime.log",
+        "sha256": "c7d4111f143dfd36da0e9e22b6e54419b0dd665a9413bd177ea195df1e85fc16",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/independent-runtime.log",
+        "size": 185
+      },
+      {
+        "id": "IV-080",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/independent_runtime.py",
+        "sha256": "f1acd7398f5913bc2414a8a996a4e259c7458c986c8b6524956020bc01e78c89",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/independent_runtime.py",
+        "size": 7890
+      },
+      {
+        "id": "IV-081",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/jdeps-app.log",
+        "sha256": "b2ff87a5d0547e84a15c8d4d84ab0d9f79aa035ac5110dd038a14059e41e662d",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/jdeps-app.log",
+        "size": 50216
+      },
+      {
+        "id": "IV-082",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/jdeps-bootstart.log",
+        "sha256": "50ffe9afa52b864f269fce1496b6f668e51a13ca8ee7085f4c804a767aabb0d7",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/jdeps-bootstart.log",
+        "size": 1442
+      },
+      {
+        "id": "IV-083",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/jdeps-common.log",
+        "sha256": "f7617cdacea263f145b05cd599665e596eaa0cee913396105e80f8f450d65170",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/jdeps-common.log",
+        "size": 379
+      },
+      {
+        "id": "IV-084",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/jvm_control.py",
+        "sha256": "aed9c75e4203e2c78aa7587b8417c3e4c3a63ebff1f2f779a333ba6f5e7471d9",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/jvm_control.py",
+        "size": 2310
+      },
+      {
+        "id": "IV-085",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/legacy-gate-meta.json",
+        "sha256": "7ee1fff98bcde6d615d4444cbfa5a57227355130d14da3db16b8252a789aea29",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/legacy-gate-meta.json",
+        "size": 491
+      },
+      {
+        "id": "IV-086",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/legacy-gate.log",
+        "sha256": "abdb9a2665c6cb674dac5e71100b04b125f8456bc1cbeee56dbc3c3da09481ca",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/legacy-gate.log",
+        "size": 4936
+      },
+      {
+        "id": "IV-087",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/new-gate-historical-comparison-meta.json",
+        "sha256": "1b5d3beaa7eff073d7ca621aba8da44bde3e313c940d43adb968d07856b888b2",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/new-gate-historical-comparison-meta.json",
+        "size": 368
+      },
+      {
+        "id": "IV-088",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/new-gate-historical-comparison.json",
+        "sha256": "f42b9f73cad5fe44637d619f13175a0c0f033227f2f1dd8a382c9aca17a61fc7",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/new-gate-historical-comparison.json",
+        "size": 3025
+      },
+      {
+        "id": "IV-089",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/new-gate-historical-comparison.log",
+        "sha256": "44b1c9d70c28217742175b39a2bc730b47cfeb1eaef257b129211a4471836e57",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/new-gate-historical-comparison.log",
+        "size": 169
+      },
+      {
+        "id": "IV-090",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/publish_verification.py",
+        "sha256": "9d909d7dd4bad08ee8218bf46c3921a40b9c734a6b0899eb5a0e3c2019039c47",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/publish_verification.py",
+        "size": 16273
+      },
+      {
+        "id": "IV-091",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/real-infra-smoke-meta.json",
+        "sha256": "27735cacd1a6faa0b4c653528faa07cbaa2957a6309afe6395a59c7a96304f08",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/real-infra-smoke-meta.json",
+        "size": 903
+      },
+      {
+        "id": "IV-092",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/real-infra-smoke.log",
+        "sha256": "3a649ec8c72e0eb29b47e66346efaf6d724e03aa7c276853efed73313d9eb641",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/real-infra-smoke.log",
+        "size": 2635
+      },
+      {
+        "id": "IV-093",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/recover_history.py",
+        "sha256": "80e18bc3fb669616f104d77640efd612de53b5dde80b912ec6486e0965a26d0d",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/recover_history.py",
+        "size": 3226
+      },
+      {
+        "id": "IV-094",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/recovered-stage-02-meta.json",
+        "sha256": "8d88ad1a18be13a8dbe3fb52a3e6df6222ea04f5dc3ea68d6b6a42289967070f",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/recovered-stage-02-meta.json",
+        "size": 602
+      },
+      {
+        "id": "IV-095",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/recovered-stage-02.log",
+        "sha256": "611a938d6116c2ea011f5b69f4e5008545b564bf86cef737333352c5c7ddcd70",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/recovered-stage-02.log",
+        "size": 361
+      },
+      {
+        "id": "IV-096",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/recovered-stage-03-meta.json",
+        "sha256": "2ba91d3e2e31914f0fdcdf39be6b8a5221f543d2dd018d15dc1838ea61f28655",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/recovered-stage-03-meta.json",
+        "size": 602
+      },
+      {
+        "id": "IV-097",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/recovered-stage-03.log",
+        "sha256": "2a31b2b0064425eaf35796448cb43dc24f1f9bb7d3a7824f826d3322962a905a",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/recovered-stage-03.log",
+        "size": 361
+      },
+      {
+        "id": "IV-098",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/retry_unit.py",
+        "sha256": "e2fbee184b981583977e9cea8ab9edb6f91cac10272e5a91591348da08fc6eb2",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/retry_unit.py",
+        "size": 337
+      },
+      {
+        "id": "IV-099",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/review-environment-meta.json",
+        "sha256": "a6f1eccf98344a0234b63d8a17724b22c35bb0b325510c52adc264c6e7086bb6",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/review-environment-meta.json",
+        "size": 1145
+      },
+      {
+        "id": "IV-100",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/review-environment.log",
+        "sha256": "a10cbad1972a0ea9e0c1ab916d82c44f6c98291f282771ee15dad6c8271f3689",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/review-environment.log",
+        "size": 990
+      },
+      {
+        "id": "IV-101",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/run_checks.py",
+        "sha256": "bfb8688c6aec4bab381bdfc5200c4feb33ac93b05c07766bcc8a39bddc9c0b87",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/run_checks.py",
+        "size": 1599
+      },
+      {
+        "id": "IV-102",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/run_review.py",
+        "sha256": "e0525b089c2d073e0d42fd89b36bb8548b06e021cc472c75e3fd0b9378b90a0d",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/run_review.py",
+        "size": 3507
+      },
+      {
+        "id": "IV-103",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/second-cli-matrix-meta.json",
+        "sha256": "1119f3eccce3182f56655f9f81f6dd207a7635ceced34cb55a683c59f203ff09",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/second-cli-matrix-meta.json",
+        "size": 358
+      },
+      {
+        "id": "IV-104",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/second-cli-matrix.log",
+        "sha256": "c8a30871dc9c25930d41ef05ac04a5bf8438ad13198e17471df73f2a5233fa7d",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/second-cli-matrix.log",
+        "size": 3969
+      },
+      {
+        "id": "IV-105",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/source-architecture-review-meta.json",
+        "sha256": "7f9b725d973a649e3d18186a5522ddb0bedd13a7683c3a2ca50ccb779a6efaa0",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/source-architecture-review-meta.json",
+        "size": 374
+      },
+      {
+        "id": "IV-106",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/source-architecture-review.json",
+        "sha256": "77355373b321dde7da8351f60895b9857b0e54865d920070075dd27bbfc21bc4",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/source-architecture-review.json",
+        "size": 7437
+      },
+      {
+        "id": "IV-107",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/source-architecture-review.log",
+        "sha256": "f7f70d6fba5791ab525ffd1c17b744353a9fbaf715d2b721fbc8dbdb0edd89fe",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/source-architecture-review.log",
+        "size": 139
+      },
+      {
+        "id": "IV-108",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/source_architecture_review.py",
+        "sha256": "15a90555f158384d572e90919618e553a512f0a01b95330053eed6fb0cca0646",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/source_architecture_review.py",
+        "size": 3404
+      },
+      {
+        "id": "IV-109",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/stage6-capture-meta.json",
+        "sha256": "a87d36b16aff5ce8b3dafafda59f8d2785c2c4732c73913a2fb750b97f8cab1e",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/stage6-capture-meta.json",
+        "size": 495
+      },
+      {
+        "id": "IV-110",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/stage6-capture.log",
+        "sha256": "29397400e61fca8cd30460fd2d8b86a5629890579826417172844be171f75d22",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/stage6-capture.log",
+        "size": 1175
+      },
+      {
+        "id": "IV-111",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/stage6-gate-meta.json",
+        "sha256": "0042195d2a8d45a0eb2b990edb4f8c67c6daa74ed3811e91c530d7c8ca2ba8af",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/stage6-gate-meta.json",
+        "size": 492
+      },
+      {
+        "id": "IV-112",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/stage6-gate-retry-meta.json",
+        "sha256": "68bbd4cbf7c73a4f3ce66060f801ef7e9dcb244031d0defeb970217cf3b2e96f",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/stage6-gate-retry-meta.json",
+        "size": 496
+      },
+      {
+        "id": "IV-113",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/stage6-gate-retry.log",
+        "sha256": "b50a949c15fc91ffe7df5a54e4a81c8ab2a9d37445b51192a2a5375c849f8361",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/stage6-gate-retry.log",
+        "size": 1570
+      },
+      {
+        "id": "IV-114",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/stage6-gate.log",
+        "sha256": "d45a350f9727e36d6d5e1fe9e059b4c0f9672221929679a8bc0915def7727d63",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/stage6-gate.log",
+        "size": 5825
+      },
+      {
+        "id": "IV-115",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/tool-export-verification.json",
+        "sha256": "ab7b417256c51804d50f550fd6fe15589a35d64d52a17f0c4f4eb11130333d8e",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/tool-export-verification.json",
+        "size": 1930
+      },
+      {
+        "id": "IV-116",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/review/vitest.xml",
+        "sha256": "e120ca99ce6466372d10479d3673ff6875eba33af81bea748c46b807fed0349c",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/vitest.xml",
+        "size": 18107
+      },
+      {
+        "id": "IV-117",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/maven/TEST-com.trs.simulation.agent.ScopedCompletionTest.xml",
+        "sha256": "1ef8177f53b9f5996702a06eb579b86a6fe32f57d057a0c6fc73a8ff4c0961b4",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.simulation.agent.ScopedCompletionTest.xml",
+        "size": 44972
+      },
+      {
+        "id": "IV-118",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/maven/TEST-com.trs.simulation.agent.WorkerToolsTest.xml",
+        "sha256": "88bf1f5d7a93d5a79188ee83f5ea1578c18490b2cb25fb2b137078d346e2cff4",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.simulation.agent.WorkerToolsTest.xml",
+        "size": 42567
+      },
+      {
+        "id": "IV-119",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/maven/TEST-com.trs.simulation.runtime.KnowledgeTaskGatewayTest.xml",
+        "sha256": "eb533703f5ee21cdcf8a81cee40a7940faa296ac8990e8402da9c0cfb5a5a8f8",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.simulation.runtime.KnowledgeTaskGatewayTest.xml",
+        "size": 43651
+      },
+      {
+        "id": "IV-120",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/maven/TEST-com.trs.studio.ActionLibraryIntegrationTest.xml",
+        "sha256": "8430e2beab378be68ab3eb9d570c6cad3a724a16ac1948b538efb2bbf6bbdaab",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.ActionLibraryIntegrationTest.xml",
+        "size": 43665
+      },
+      {
+        "id": "IV-121",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/maven/TEST-com.trs.studio.AgentScopeContractTest.xml",
+        "sha256": "c03a5b08829c0b984466a4157e0e5deef6068fa3ed8d3fda3c8e8325a3ce1b21",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.AgentScopeContractTest.xml",
+        "size": 43618
+      },
+      {
+        "id": "IV-122",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/maven/TEST-com.trs.studio.AuthIntegrationTest.xml",
+        "sha256": "a6b4242c127c9cc6e8af859278d5c7bc4d71d734812537a927250d95ea4f1913",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.AuthIntegrationTest.xml",
+        "size": 43301
+      },
+      {
+        "id": "IV-123",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/maven/TEST-com.trs.studio.ContinuationIntegrationTest.xml",
+        "sha256": "6589b7fb9f111f9bd76238396ce36f8f72f81932483350c91d8a11e0239c1f2f",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.ContinuationIntegrationTest.xml",
+        "size": 44647
+      },
+      {
+        "id": "IV-124",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/maven/TEST-com.trs.studio.DeclarativeActionEngineTest.xml",
+        "sha256": "460bca2005facd0ae79a6a9e212272da162420df2e3fc21b79600b99fe11d182",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.DeclarativeActionEngineTest.xml",
+        "size": 44643
+      },
+      {
+        "id": "IV-125",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/maven/TEST-com.trs.studio.EventClockIntegrationTest.xml",
+        "sha256": "ff88a186b32cbc56df2903c96a0d16c434a84d07008bcd90c0fd8dd1ab095b5b",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.EventClockIntegrationTest.xml",
+        "size": 44415
+      },
+      {
+        "id": "IV-126",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/maven/TEST-com.trs.studio.HierarchicalFrameworkIntegrationTest.xml",
+        "sha256": "f61a1de55d3be38bcd1a397a559d8cbc03dd69facb721313cb2d30799144553c",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.HierarchicalFrameworkIntegrationTest.xml",
+        "size": 44679
+      },
+      {
+        "id": "IV-127",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/maven/TEST-com.trs.studio.HierarchyGatewayIntegrationTest.xml",
+        "sha256": "05f1b3929c1c48b3c6f0d5e5dfc2b491a84ffd29505b3a81e16a940ff2bfef2a",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.HierarchyGatewayIntegrationTest.xml",
+        "size": 44454
+      },
+      {
+        "id": "IV-128",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/maven/TEST-com.trs.studio.HierarchyModelContractTest.xml",
+        "sha256": "92ac7e961409ff3e2486351016dfe36e2ee75fb4926c5b4ac930e7da1010405b",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.HierarchyModelContractTest.xml",
+        "size": 44675
+      },
+      {
+        "id": "IV-129",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/maven/TEST-com.trs.studio.InformationObjectActionsTest.xml",
+        "sha256": "6f0273ccf6104d19d85241cb0c5fe71cf77e96ffecf71ef1b179180f61dc6e55",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.InformationObjectActionsTest.xml",
+        "size": 44137
+      },
+      {
+        "id": "IV-130",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/maven/TEST-com.trs.studio.KnowledgeExpansionTest.xml",
+        "sha256": "a540399a633753afba0a642c550e6c9934515c105623c443961578fc44a1c184",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.KnowledgeExpansionTest.xml",
+        "size": 43792
+      },
+      {
+        "id": "IV-131",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/maven/TEST-com.trs.studio.KnowledgeMcpTest.xml",
+        "sha256": "efd13302ba2272e81cebe9e7b2acdcdf41e8e1f96e1c5e8bca6ec5af89469095",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.KnowledgeMcpTest.xml",
+        "size": 43455
+      },
+      {
+        "id": "IV-132",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/maven/TEST-com.trs.studio.KnowledgeRuntimeTest.xml",
+        "sha256": "62c98a22f77b5f0f9aa57412a59aa0d4c6a225d053430f50c9c1d6ae0e80b14e",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.KnowledgeRuntimeTest.xml",
+        "size": 44568
+      },
+      {
+        "id": "IV-133",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/maven/TEST-com.trs.studio.ModelEditingIntegrationTest.xml",
+        "sha256": "69d54d5cf08465c079f0cbd9a104017c92a19249c9e77ec1ba2069112dc29c95",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.ModelEditingIntegrationTest.xml",
+        "size": 43366
+      },
+      {
+        "id": "IV-134",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/maven/TEST-com.trs.studio.ModelKeyPersistenceTest.xml",
+        "sha256": "8e4ae8d580bf9b9db57d8b40443ae29bb6a4afea9e2bb413af24afb62f39c058",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.ModelKeyPersistenceTest.xml",
+        "size": 43342
+      },
+      {
+        "id": "IV-135",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/maven/TEST-com.trs.studio.ObjectActionRuntimeIntegrationTest.xml",
+        "sha256": "bc41b5c5404bd0aa515434fe8f7f56a4a75e3655c5b8a982cda73057213a5950",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.ObjectActionRuntimeIntegrationTest.xml",
+        "size": 44024
+      },
+      {
+        "id": "IV-136",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/maven/TEST-com.trs.studio.ObjectiveCoverageTest.xml",
+        "sha256": "eee5e76368822460f8b7268d5244cb7b4fd16ab46b1935c8c95dfe5c07c210b3",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.ObjectiveCoverageTest.xml",
+        "size": 43785
+      },
+      {
+        "id": "IV-137",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/maven/TEST-com.trs.studio.ObjectiveGraphQueryTest.xml",
+        "sha256": "1447c65406c5be643bf6dabb7965991936153dabe48eb42fa22550902590f87e",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.ObjectiveGraphQueryTest.xml",
+        "size": 44230
+      },
+      {
+        "id": "IV-138",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/maven/TEST-com.trs.studio.ObjectOwnedRelationActionsTest.xml",
+        "sha256": "f039540cfba4f69d68eb9506f73c724faf42d8a0d9af93075fc7a1a035df70e3",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.ObjectOwnedRelationActionsTest.xml",
+        "size": 44167
+      },
+      {
+        "id": "IV-139",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/maven/TEST-com.trs.studio.RulePropagationIntegrationTest.xml",
+        "sha256": "79d35afd558c3d453152d088c64d46d28177445060107346624075d497d5a6e2",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.RulePropagationIntegrationTest.xml",
+        "size": 44602
+      },
+      {
+        "id": "IV-140",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/maven/TEST-com.trs.studio.RunDeletionIntegrationTest.xml",
+        "sha256": "7ee04f54582cf065375c260e6fb90812f938aaba6d01168be5cd754f1fa85fe1",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.RunDeletionIntegrationTest.xml",
+        "size": 43488
+      },
+      {
+        "id": "IV-141",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/maven/TEST-com.trs.studio.RunTerminationIntegrationTest.xml",
+        "sha256": "e01d22313efe499dd98748f6a3c46c008b94871e8cca88b473365dcfad87949e",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.RunTerminationIntegrationTest.xml",
+        "size": 45038
+      },
+      {
+        "id": "IV-142",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/maven/TEST-com.trs.studio.ScenarioDeletionIntegrationTest.xml",
+        "sha256": "df1add604da72c223a9956785204e89e9e07c992a4716cb919700db172aab2fe",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.ScenarioDeletionIntegrationTest.xml",
+        "size": 44115
+      },
+      {
+        "id": "IV-143",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/maven/TEST-com.trs.studio.SimulationIntegrationTest.xml",
+        "sha256": "68a9cfd0786a5f2783fdf6dccb743bab457653ed56d303ae76ff8fa08cb71582",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.SimulationIntegrationTest.xml",
+        "size": 44636
+      },
+      {
+        "id": "IV-144",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/maven/TEST-com.trs.studio.WorldCatalogMigrationTest.xml",
+        "sha256": "c6cb2e66365ac27c7b1ae5085114551c63ef71fa72ff31f72acac68dae732647",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.WorldCatalogMigrationTest.xml",
+        "size": 43911
+      },
+      {
+        "id": "IV-145",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/maven/TEST-com.trs.studio.WorldMaintenanceIntegrationTest.xml",
+        "sha256": "fa4c1470c9f26d2f4dc41dfd56f2b675a9a16ce8d75fc5a2473ed0e8e87564d3",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/candidate/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.WorldMaintenanceIntegrationTest.xml",
+        "size": 43831
+      },
+      {
+        "id": "IV-146",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/smoke/sample-source/browser.mjs",
+        "sha256": "fa0331fcf7163d7f29c2e7358e0765b6b58b681c5e03b08c8784ef049a089d3b",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/smoke/sample-source/browser.mjs",
+        "size": 3379
+      },
+      {
+        "id": "IV-147",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/smoke/sample-source/build_front.py",
+        "sha256": "397366a8c8090e2da736d3591fa03d2d18985e5b35791b521474618f413fa558",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/smoke/sample-source/build_front.py",
+        "size": 135
+      },
+      {
+        "id": "IV-148",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/smoke/sample-source/front-build/index.html",
+        "sha256": "ba848f9ab4f9296c616fc38576eab3921cdc77cab3f5a7a10228815b2f07d3ab",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/smoke/sample-source/front-build/index.html",
+        "size": 426
+      },
+      {
+        "id": "IV-149",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/smoke/sample-source/index.html",
+        "sha256": "ba848f9ab4f9296c616fc38576eab3921cdc77cab3f5a7a10228815b2f07d3ab",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/smoke/sample-source/index.html",
+        "size": 426
+      },
+      {
+        "id": "IV-150",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/smoke/sample-source/restart.py",
+        "sha256": "ef9568609d739cbe2b0aa8d0604cf029825bd70712a92457839b3b60106378a0",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/smoke/sample-source/restart.py",
+        "size": 1019
+      },
+      {
+        "id": "IV-151",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/smoke/sample-source/Sample.java",
+        "sha256": "7e8bf39f92687d248d754b419a03e02192af06c1fd15062023ded78120064cf6",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/smoke/sample-source/Sample.java",
+        "size": 1632
+      },
+      {
+        "id": "IV-152",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/smoke/stage6-browser/backend-1.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/smoke/stage6-browser/backend-1.log",
+        "size": 0
+      },
+      {
+        "id": "IV-153",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/smoke/stage6-browser/browser-1.log",
+        "sha256": "297223effa5e93b5e70a19c65d3353438894ee297a915e799112ec31c35055ae",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/smoke/stage6-browser/browser-1.log",
+        "size": 2784
+      },
+      {
+        "id": "IV-154",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/smoke/stage6-browser/build-backend.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/smoke/stage6-browser/build-backend.log",
+        "size": 0
+      },
+      {
+        "id": "IV-155",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/smoke/stage6-browser/build-frontend.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/smoke/stage6-browser/build-frontend.log",
+        "size": 0
+      },
+      {
+        "id": "IV-156",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/smoke/stage6-browser/command-1.log",
+        "sha256": "248764586faf21081987e2d9c12d4701650526441f5b9ba731a7757afcc67781",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/smoke/stage6-browser/command-1.log",
+        "size": 305
+      },
+      {
+        "id": "IV-157",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/smoke/stage6-browser/frontend-1.log",
+        "sha256": "2c977f883b329d5a4f9be43790f38b50e86c51b05f6e9eb3862c18c11a9a67f4",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/smoke/stage6-browser/frontend-1.log",
+        "size": 61
+      },
+      {
+        "id": "IV-158",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/independent-runtime/infrastructure-sample-report.json",
+        "sha256": "7a1bb22254cad7a0b9d1d2f7f1896c646c2d2b31b98f85f971a48087d93d4f1b",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/independent-runtime/infrastructure-sample-report.json",
+        "size": 246
+      },
+      {
+        "id": "IV-159",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/independent-runtime/sample-configuration.json",
+        "sha256": "c0b54e5c9b6be0591c01ef7f50afeba203a1901de3a32ed96c03d64955526079",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/independent-runtime/sample-configuration.json",
+        "size": 5737
+      },
+      {
+        "id": "IV-160",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/independent-runtime/sample-evidence-index.json",
+        "sha256": "d84b598d3304d347f7d70a43fc593d3d0a4ecec8025e8cc1a460af771f8f9264",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/independent-runtime/sample-evidence-index.json",
+        "size": 10305
+      },
+      {
+        "id": "IV-161",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/independent-runtime/sample-result.json",
+        "sha256": "b39d66d845b192883aa71439b14a3fdc760d8de4337004f5a74c7b2a4a367911",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/independent-runtime/sample-result.json",
+        "size": 2831
+      },
+      {
+        "id": "IV-162",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/independent-runtime/sample-source/browser.mjs",
+        "sha256": "0430a26f843fcdd55e8cf5af28abf650da839f0b182f8da1b60a43c8e22562d2",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/independent-runtime/sample-source/browser.mjs",
+        "size": 3919
+      },
+      {
+        "id": "IV-163",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/independent-runtime/sample-source/build_front.py",
+        "sha256": "397366a8c8090e2da736d3591fa03d2d18985e5b35791b521474618f413fa558",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/independent-runtime/sample-source/build_front.py",
+        "size": 135
+      },
+      {
+        "id": "IV-164",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/independent-runtime/sample-source/front-build/index.html",
+        "sha256": "3f66fe56954bca0eb5bb93f6999125b9ce76e9e081a766acf48e7c31cd0e466b",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/independent-runtime/sample-source/front-build/index.html",
+        "size": 695
+      },
+      {
+        "id": "IV-165",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/independent-runtime/sample-source/index.html",
+        "sha256": "3f66fe56954bca0eb5bb93f6999125b9ce76e9e081a766acf48e7c31cd0e466b",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/independent-runtime/sample-source/index.html",
+        "size": 695
+      },
+      {
+        "id": "IV-166",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/independent-runtime/sample-source/restart.py",
+        "sha256": "26de391db4782600166340ba912190b4686bc13331b6cd7d3ca564eb08b6529e",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/independent-runtime/sample-source/restart.py",
+        "size": 1611
+      },
+      {
+        "id": "IV-167",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/independent-runtime/sample-source/Sample.java",
+        "sha256": "9f4a3b598ddf000317bdd05deb7e1f58bf7114f09d0e3ce76eb64b4ccb5aef3d",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/independent-runtime/sample-source/Sample.java",
+        "size": 2999
+      },
+      {
+        "id": "IV-168",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/independent-runtime/stage6-browser/backend-1.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/independent-runtime/stage6-browser/backend-1.log",
+        "size": 0
+      },
+      {
+        "id": "IV-169",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/independent-runtime/stage6-browser/browser-1.log",
+        "sha256": "d1dcae177ddd3140d131acf63998abbe11d62ceba9ede01f53d6867568ca3235",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/independent-runtime/stage6-browser/browser-1.log",
+        "size": 321
+      },
+      {
+        "id": "IV-170",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/independent-runtime/stage6-browser/build-backend.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/independent-runtime/stage6-browser/build-backend.log",
+        "size": 0
+      },
+      {
+        "id": "IV-171",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/independent-runtime/stage6-browser/build-frontend.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/independent-runtime/stage6-browser/build-frontend.log",
+        "size": 0
+      },
+      {
+        "id": "IV-172",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/independent-runtime/stage6-browser/capture.json",
+        "sha256": "a1964c1c62a33c05ee9adc1c165fcf91378852a870a85874060b634577280ec9",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/independent-runtime/stage6-browser/capture.json",
+        "size": 9777
+      },
+      {
+        "id": "IV-173",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/independent-runtime/stage6-browser/command-1.log",
+        "sha256": "d462cc0e456f609ef764b863930d3510dbc068809b35e2973d7eeae2d62748d5",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/independent-runtime/stage6-browser/command-1.log",
+        "size": 52
+      },
+      {
+        "id": "IV-174",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/independent-runtime/stage6-browser/cycle-1/assertions.json",
+        "sha256": "f52eee34eb821faa11ce71cc1ad0df43f5d732f8131b9e2f9d9c5efd7bf0ddd8",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/independent-runtime/stage6-browser/cycle-1/assertions.json",
+        "size": 375
+      },
+      {
+        "id": "IV-175",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/independent-runtime/stage6-browser/cycle-1/browser.json",
+        "sha256": "1d43107172c31421957e1e149a2d6f0f1c2257352ac6474612a6fa0a0eeaf6dd",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/independent-runtime/stage6-browser/cycle-1/browser.json",
+        "size": 488
+      },
+      {
+        "id": "IV-176",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/independent-runtime/stage6-browser/cycle-1/http.json",
+        "sha256": "43d027e8c616701a37162d8dd01d0c771dc657f7ab3920c988269810756cf1b6",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/independent-runtime/stage6-browser/cycle-1/http.json",
+        "size": 641
+      },
+      {
+        "id": "IV-177",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/independent-runtime/stage6-browser/cycle-1/screen.png",
+        "sha256": "87ae6691b2896a98faba6cbb4479e6ef6cb3468e235fb877dbfd2cac98ff7eba",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/independent-runtime/stage6-browser/cycle-1/screen.png",
+        "size": 4023
+      },
+      {
+        "id": "IV-178",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/independent-runtime/stage6-browser/frontend-1.log",
+        "sha256": "11a8653d9441c6fff75119f44a0b44991384f8a2a749a5b4302d6aa65c6172c5",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/independent-runtime/stage6-browser/frontend-1.log",
+        "size": 304
+      },
+      {
+        "id": "IV-179",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/independent-runtime/stage6-jvm-recovery/backend-1.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/independent-runtime/stage6-jvm-recovery/backend-1.log",
+        "size": 0
+      },
+      {
+        "id": "IV-180",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/independent-runtime/stage6-jvm-recovery/backend-2.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/independent-runtime/stage6-jvm-recovery/backend-2.log",
+        "size": 0
+      },
+      {
+        "id": "IV-181",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/independent-runtime/stage6-jvm-recovery/build-backend.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/independent-runtime/stage6-jvm-recovery/build-backend.log",
+        "size": 0
+      },
+      {
+        "id": "IV-182",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/independent-runtime/stage6-jvm-recovery/capture.json",
+        "sha256": "d53cb1edc47c8f03da6c1c684b8f027195ff4067d0c35c8e06c3d48f6c94e4b6",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/independent-runtime/stage6-jvm-recovery/capture.json",
+        "size": 9013
+      },
+      {
+        "id": "IV-183",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/independent-runtime/stage6-jvm-recovery/command-1.log",
+        "sha256": "0fa1382cb0e0b253d70d300b990e255f178ac57520a032b9cf87dc0c75636d69",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/independent-runtime/stage6-jvm-recovery/command-1.log",
+        "size": 28
+      },
+      {
+        "id": "IV-184",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/independent-runtime/stage6-jvm-recovery/command-2.log",
+        "sha256": "9e6ed34699c44b0df255b2437e83aed6e708a2cea2491fee32217c349fca0f7c",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/independent-runtime/stage6-jvm-recovery/command-2.log",
+        "size": 28
+      },
+      {
+        "id": "IV-185",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/independent-runtime/stage6-jvm-recovery/cycle-1/assertions.json",
+        "sha256": "118901cfb09acd34c43d0799116a18ec65555792a4fcf711d3e18f7437988223",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/independent-runtime/stage6-jvm-recovery/cycle-1/assertions.json",
+        "size": 577
+      },
+      {
+        "id": "IV-186",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/independent-runtime/stage6-jvm-recovery/cycle-1/state.json",
+        "sha256": "03afa6719f8aa67fb4f8a80699d104a35e6d5f668d75d33e3dd676f9f511ad33",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/independent-runtime/stage6-jvm-recovery/cycle-1/state.json",
+        "size": 513
+      },
+      {
+        "id": "IV-187",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/independent-runtime/stage6-jvm-recovery/cycle-2/assertions.json",
+        "sha256": "5ec02a4bb529d3deb43dd4d4bbf08a8619c457ba7312fbdcca6aad530dcd481a",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/independent-runtime/stage6-jvm-recovery/cycle-2/assertions.json",
+        "size": 517
+      },
+      {
+        "id": "IV-188",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/independent-runtime/stage6-jvm-recovery/cycle-2/state.json",
+        "sha256": "a9995024c5a2ef24b53d21b50210fed5f27e3ed5a6e54ca526c37e6dd545eaef",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/independent-runtime/stage6-jvm-recovery/cycle-2/state.json",
+        "size": 453
+      },
+      {
+        "id": "IV-189",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/no-fault-control/sample-source/browser.mjs",
+        "sha256": "fa0331fcf7163d7f29c2e7358e0765b6b58b681c5e03b08c8784ef049a089d3b",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/no-fault-control/sample-source/browser.mjs",
+        "size": 3379
+      },
+      {
+        "id": "IV-190",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/no-fault-control/sample-source/build_front.py",
+        "sha256": "397366a8c8090e2da736d3591fa03d2d18985e5b35791b521474618f413fa558",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/no-fault-control/sample-source/build_front.py",
+        "size": 135
+      },
+      {
+        "id": "IV-191",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/no-fault-control/sample-source/index.html",
+        "sha256": "ba848f9ab4f9296c616fc38576eab3921cdc77cab3f5a7a10228815b2f07d3ab",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/no-fault-control/sample-source/index.html",
+        "size": 426
+      },
+      {
+        "id": "IV-192",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/no-fault-control/sample-source/restart.py",
+        "sha256": "ef9568609d739cbe2b0aa8d0604cf029825bd70712a92457839b3b60106378a0",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/no-fault-control/sample-source/restart.py",
+        "size": 1019
+      },
+      {
+        "id": "IV-193",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/no-fault-control/sample-source/Sample.java",
+        "sha256": "7e8bf39f92687d248d754b419a03e02192af06c1fd15062023ded78120064cf6",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/no-fault-control/sample-source/Sample.java",
+        "size": 1632
+      },
+      {
+        "id": "IV-194",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/no-fault-control/stage6-jvm-recovery/backend-1.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/no-fault-control/stage6-jvm-recovery/backend-1.log",
+        "size": 0
+      },
+      {
+        "id": "IV-195",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/no-fault-control/stage6-jvm-recovery/backend-2.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/no-fault-control/stage6-jvm-recovery/backend-2.log",
+        "size": 0
+      },
+      {
+        "id": "IV-196",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/no-fault-control/stage6-jvm-recovery/build-backend.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/no-fault-control/stage6-jvm-recovery/build-backend.log",
+        "size": 0
+      },
+      {
+        "id": "IV-197",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/no-fault-control/stage6-jvm-recovery/capture.json",
+        "sha256": "b369a4587a012017c465776f55eb5806a0e25e97a717495770a4a771df3d52c5",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/no-fault-control/stage6-jvm-recovery/capture.json",
+        "size": 8932
+      },
+      {
+        "id": "IV-198",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/no-fault-control/stage6-jvm-recovery/command-1.log",
+        "sha256": "0fa1382cb0e0b253d70d300b990e255f178ac57520a032b9cf87dc0c75636d69",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/no-fault-control/stage6-jvm-recovery/command-1.log",
+        "size": 28
+      },
+      {
+        "id": "IV-199",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/no-fault-control/stage6-jvm-recovery/command-2.log",
+        "sha256": "9e6ed34699c44b0df255b2437e83aed6e708a2cea2491fee32217c349fca0f7c",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/no-fault-control/stage6-jvm-recovery/command-2.log",
+        "size": 28
+      },
+      {
+        "id": "IV-200",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/no-fault-control/stage6-jvm-recovery/cycle-1/assertions.json",
+        "sha256": "30bb0c2fca9fde27da8828e123a9f2b66471baa3a2df8d895f605dbb313c9a75",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/no-fault-control/stage6-jvm-recovery/cycle-1/assertions.json",
+        "size": 482
+      },
+      {
+        "id": "IV-201",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/no-fault-control/stage6-jvm-recovery/cycle-1/state.json",
+        "sha256": "e02d98d562e9283d6c9154cd13ea35d0ee3c5b4c9f810d6e3bac8a673a67a124",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/no-fault-control/stage6-jvm-recovery/cycle-1/state.json",
+        "size": 418
+      },
+      {
+        "id": "IV-202",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/no-fault-control/stage6-jvm-recovery/cycle-2/assertions.json",
+        "sha256": "62aa7f137291f48029e6ffb7c07448cdf405295ad5a4f7c7e1146aebfe45b2df",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/no-fault-control/stage6-jvm-recovery/cycle-2/assertions.json",
+        "size": 482
+      },
+      {
+        "id": "IV-203",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/no-fault-control/stage6-jvm-recovery/cycle-2/state.json",
+        "sha256": "d4964e503151b3b094a9bace96e7be32b87a87668e150bbc5220c6e7afc88000",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/no-fault-control/stage6-jvm-recovery/cycle-2/state.json",
+        "size": 418
+      },
+      {
+        "id": "IV-204",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/conditional-local-controls/llm-synthetic-inputs.json",
+        "sha256": "e7efa8e288885d394b69e6d4e034447797284f89256332ad748ceb6a99d93636",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/conditional-local-controls/llm-synthetic-inputs.json",
+        "size": 7038
+      },
+      {
+        "id": "IV-205",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/conditional-local-controls/mcp-synthetic-inputs.json",
+        "sha256": "b3a088e463ad63b5179b4d8dfb38cfe99277f98914a34168b67806e5479040a4",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/conditional-local-controls/mcp-synthetic-inputs.json",
+        "size": 7034
+      },
+      {
+        "id": "IV-206",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/conditional-local-controls/sample-source/browser.mjs",
+        "sha256": "fa0331fcf7163d7f29c2e7358e0765b6b58b681c5e03b08c8784ef049a089d3b",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/conditional-local-controls/sample-source/browser.mjs",
+        "size": 3379
+      },
+      {
+        "id": "IV-207",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/conditional-local-controls/sample-source/build_front.py",
+        "sha256": "397366a8c8090e2da736d3591fa03d2d18985e5b35791b521474618f413fa558",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/conditional-local-controls/sample-source/build_front.py",
+        "size": 135
+      },
+      {
+        "id": "IV-208",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/conditional-local-controls/sample-source/index.html",
+        "sha256": "ba848f9ab4f9296c616fc38576eab3921cdc77cab3f5a7a10228815b2f07d3ab",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/conditional-local-controls/sample-source/index.html",
+        "size": 426
+      },
+      {
+        "id": "IV-209",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/conditional-local-controls/sample-source/restart.py",
+        "sha256": "34c77bfbfceea2673517ec737a5ef1937db62f0c2412cdd730e0a2a4cec06be2",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/conditional-local-controls/sample-source/restart.py",
+        "size": 835
+      },
+      {
+        "id": "IV-210",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/conditional-local-controls/sample-source/Sample.java",
+        "sha256": "7e8bf39f92687d248d754b419a03e02192af06c1fd15062023ded78120064cf6",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/conditional-local-controls/sample-source/Sample.java",
+        "size": 1632
+      },
+      {
+        "id": "IV-211",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/conditional-local-controls/stage6-live-llm/backend-1.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/conditional-local-controls/stage6-live-llm/backend-1.log",
+        "size": 0
+      },
+      {
+        "id": "IV-212",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/conditional-local-controls/stage6-live-llm/build-backend.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/conditional-local-controls/stage6-live-llm/build-backend.log",
+        "size": 0
+      },
+      {
+        "id": "IV-213",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/conditional-local-controls/stage6-live-llm/capture.json",
+        "sha256": "23f81301411e674071900ed681dc32c78c9cd9baee447e67a29c4c6281484ec4",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/conditional-local-controls/stage6-live-llm/capture.json",
+        "size": 5599
+      },
+      {
+        "id": "IV-214",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/conditional-local-controls/stage6-live-llm/command-1.log",
+        "sha256": "71b8c0abb1b735f9145d23fc9b248805547ac0ad1ceee777733506adff3d2ab3",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/conditional-local-controls/stage6-live-llm/command-1.log",
+        "size": 88
+      },
+      {
+        "id": "IV-215",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/conditional-local-controls/stage6-live-llm/cycle-1/assertions.json",
+        "sha256": "b2567a63c92012c0b402462f21299e5466e0fb2331195298a4ff4269983e68bb",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/conditional-local-controls/stage6-live-llm/cycle-1/assertions.json",
+        "size": 384
+      },
+      {
+        "id": "IV-216",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/conditional-local-controls/stage6-live-llm/cycle-1/protocol.json",
+        "sha256": "d0e2e974a61656e5f9bf9e6ecf82d060402214d57377a1d1167eb1673f7d581b",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/conditional-local-controls/stage6-live-llm/cycle-1/protocol.json",
+        "size": 313
+      },
+      {
+        "id": "IV-217",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/conditional-local-controls/stage6-live-mcp/backend-1.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/conditional-local-controls/stage6-live-mcp/backend-1.log",
+        "size": 0
+      },
+      {
+        "id": "IV-218",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/conditional-local-controls/stage6-live-mcp/build-backend.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/conditional-local-controls/stage6-live-mcp/build-backend.log",
+        "size": 0
+      },
+      {
+        "id": "IV-219",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/conditional-local-controls/stage6-live-mcp/capture.json",
+        "sha256": "ebf4dcaccee40380a4a1719cc32891e89316ae468d380a50bf41902ff909e722",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/conditional-local-controls/stage6-live-mcp/capture.json",
+        "size": 5599
+      },
+      {
+        "id": "IV-220",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/conditional-local-controls/stage6-live-mcp/command-1.log",
+        "sha256": "71b8c0abb1b735f9145d23fc9b248805547ac0ad1ceee777733506adff3d2ab3",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/conditional-local-controls/stage6-live-mcp/command-1.log",
+        "size": 88
+      },
+      {
+        "id": "IV-221",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/conditional-local-controls/stage6-live-mcp/cycle-1/assertions.json",
+        "sha256": "0827b08662ee3ed9d55d62012c9a6cef9c4be1b31012ab72ecf2e59831210c80",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/conditional-local-controls/stage6-live-mcp/cycle-1/assertions.json",
+        "size": 384
+      },
+      {
+        "id": "IV-222",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/conditional-local-controls/stage6-live-mcp/cycle-1/protocol.json",
+        "sha256": "45597d24c69c3c73c467dd7d9434bb27481254810cb65210fbfd19baed5b1a68",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/conditional-local-controls/stage6-live-mcp/cycle-1/protocol.json",
+        "size": 313
+      },
+      {
+        "id": "IV-223",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/matrix/already-exists.json",
+        "sha256": "532e4a88a4c6e04f92f0b7251a5a62d746d09483164826d283f7e089fb29e367",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/matrix-verified/out/already-exists.json",
+        "size": 403
+      },
+      {
+        "id": "IV-224",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/matrix/already-exists.log",
+        "sha256": "7f9172f6043dd4fa10ddbbd3ae0f67687eea088bf873ed58c2984b4e07743efd",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/matrix-verified/out/already-exists.log",
+        "size": 621
+      },
+      {
+        "id": "IV-225",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/matrix/condition-0-0.json",
+        "sha256": "8d04725a2166d726df0691c3e0d526137d9987d65dc9e4def7f57ca64154f428",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/matrix-verified/out/condition-0-0.json",
+        "size": 45
+      },
+      {
+        "id": "IV-226",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/matrix/condition-0-1.json",
+        "sha256": "ae9e68184e0fd7df9b413c2a988ff222b2a937b2ce6b49eff6c0e1413dc4ecb8",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/matrix-verified/out/condition-0-1.json",
+        "size": 44
+      },
+      {
+        "id": "IV-227",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/matrix/condition-1-0.json",
+        "sha256": "fea109078e47b51f52f4c8a75c0c8355aafcade650fd5fda2a942deaac6741c0",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/matrix-verified/out/condition-1-0.json",
+        "size": 44
+      },
+      {
+        "id": "IV-228",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/matrix/condition-1-1.json",
+        "sha256": "0ff9ab048de4369d68be48865ae26a78f4a75ed6c42cf568a969cff1d181ca2a",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/matrix-verified/out/condition-1-1.json",
+        "size": 43
+      },
+      {
+        "id": "IV-229",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/matrix/draft-mismatch.json",
+        "sha256": "592f4fb63a259d865f30ee75bfc10c5614dab92b14c7613b83a03f6c222f0712",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/matrix-verified/out/draft-mismatch.json",
+        "size": 294
+      },
+      {
+        "id": "IV-230",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/matrix/draft-mismatch.log",
+        "sha256": "c6bf86bfa3b8e7a1c5284c24ada4af6efb237849b2ec7c188c07cf3ab8d0a6ba",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/matrix-verified/out/draft-mismatch.log",
+        "size": 541
+      },
+      {
+        "id": "IV-231",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/matrix/exhaustive-coverage-removal.json",
+        "sha256": "37656a981a66336acc4c5784edc52069c6b165e27dcb6e8626def553d4976cb4",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/matrix-verified/out/exhaustive-coverage-removal.json",
+        "size": 1849
+      },
+      {
+        "id": "IV-232",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/matrix/full-negative-no-commands.json",
+        "sha256": "5be45e0071f399ec37c0be7d2938dbf9e63a3e43bcf87b1e416b2edc610d1401",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/matrix-verified/out/full-negative-no-commands.json",
+        "size": 294
+      },
+      {
+        "id": "IV-233",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/matrix/full-negative-no-commands.log",
+        "sha256": "0334f390d5b65f368af92ab33357db07e2345e80b1f48b88187da3acce44379a",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/matrix-verified/out/full-negative-no-commands.log",
+        "size": 563
+      },
+      {
+        "id": "IV-234",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/matrix/full-negative-r2-no-commands.json",
+        "sha256": "8650c8c9177f329e22e80516b7cf708f2aa2a78ac2246445c944c0080c2184fa",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/matrix-verified/out/full-negative-r2-no-commands.json",
+        "size": 1988
+      },
+      {
+        "id": "IV-235",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/matrix/full-negative-r2-no-commands.log",
+        "sha256": "384afa594d466ead7e785d83a08b0b1ceb680d50c0e2dc86a1b58622c5503e47",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/matrix-verified/out/full-negative-r2-no-commands.log",
+        "size": 2281
+      },
+      {
+        "id": "IV-236",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/matrix/full-negative-r2-open-major.json",
+        "sha256": "ca2ee79b0646712e63d569d6f83150c420e5c806cbbd9c792a11686261cfbfa2",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/matrix-verified/out/full-negative-r2-open-major.json",
+        "size": 280
+      },
+      {
+        "id": "IV-237",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/matrix/full-negative-r2-open-major.log",
+        "sha256": "f6e2be61780aaaf8d8e7a33c455b855bd48122d3da668c3e08802e3e0214a774",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/matrix-verified/out/full-negative-r2-open-major.log",
+        "size": 571
+      },
+      {
+        "id": "IV-238",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/matrix/full-negative-r2-review-checked-digest.json",
+        "sha256": "88c74a069ee8fdaf2854509b3264fba0096d66bb61d3f7fb31d4d5d7f2a63bfc",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/matrix-verified/out/full-negative-r2-review-checked-digest.json",
+        "size": 285
+      },
+      {
+        "id": "IV-239",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/matrix/full-negative-r2-review-checked-digest.log",
+        "sha256": "89d7c5074099037c6903b78a01ff835d6b36e555f2aff8091e934b5e6d408dce",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/matrix-verified/out/full-negative-r2-review-checked-digest.log",
+        "size": 598
+      },
+      {
+        "id": "IV-240",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/matrix/full-negative-r2-review-wrong-baseline.json",
+        "sha256": "f279a01611d59851edc5246fb7f52694805cff743db83b557760a3f7ec2c746a",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/matrix-verified/out/full-negative-r2-review-wrong-baseline.json",
+        "size": 280
+      },
+      {
+        "id": "IV-241",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/matrix/full-negative-r2-review-wrong-baseline.log",
+        "sha256": "8006c1fa1bf19c5e626d7bd8ead7d572a0f97638d6699c5152c7b540ef37e05a",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/matrix-verified/out/full-negative-r2-review-wrong-baseline.log",
+        "size": 593
+      },
+      {
+        "id": "IV-242",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/matrix/full-negative-r2-review-wrong-candidate.json",
+        "sha256": "f27e638f2f9692e8de0f375cdac1c8e9b0f1dd5e347989a9e23213cc441b8b04",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/matrix-verified/out/full-negative-r2-review-wrong-candidate.json",
+        "size": 281
+      },
+      {
+        "id": "IV-243",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/matrix/full-negative-r2-review-wrong-candidate.log",
+        "sha256": "09c96c63e89dca1d8cb3928d144862be3fa589e93f6e1bcc2ed7d7224b39c6f2",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/matrix-verified/out/full-negative-r2-review-wrong-candidate.log",
+        "size": 596
+      },
+      {
+        "id": "IV-244",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/matrix/invalid-attempt.log",
+        "sha256": "c70e60597aa9a5f10b546058fabadc59bff62c972553cb27888b00db8c11db20",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/matrix-verified/out/invalid-attempt.log",
+        "size": 715
+      },
+      {
+        "id": "IV-245",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/matrix/placeholder.txt",
+        "sha256": "57eb8311cdf2be1fdc5cacb5c4afc3d0b74f64dd32e49cb67bb7ae9cede6ce84",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/matrix-verified/out/placeholder.txt",
+        "size": 63
+      },
+      {
+        "id": "IV-246",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/matrix/short-trust.log",
+        "sha256": "b5788385ea8cda199048ad6e6b8d516127ef1449676a84373b3e4de84501aea7",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/matrix-verified/out/short-trust.log",
+        "size": 736
+      },
+      {
+        "id": "IV-247",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/matrix/unapproved-tool.json",
+        "sha256": "32dc37783d06b13c9d5b74c7a7c1e8541f84a8f9a78e7f0a1a2062006cd9fbf7",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/matrix-verified/out/unapproved-tool.json",
+        "size": 305
+      },
+      {
+        "id": "IV-248",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/matrix/unapproved-tool.log",
+        "sha256": "cb84d8ef57ae54a06648f2c80378db81090b444a2bdeef481eabe42069cbb38f",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/matrix-verified/out/unapproved-tool.log",
+        "size": 630
+      },
+      {
+        "id": "IV-249",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/matrix/unsupported-stage.log",
+        "sha256": "3d4034e6767bf77938940581d70b42ec0b8c54ec93310acbcc82f26a13f83e10",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/matrix-verified/out/unsupported-stage.log",
+        "size": 715
+      },
+      {
+        "id": "IV-250",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/matrix/valid-attempt.json",
+        "sha256": "532e4a88a4c6e04f92f0b7251a5a62d746d09483164826d283f7e089fb29e367",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/matrix-verified/out/valid-attempt.json",
+        "size": 403
+      },
+      {
+        "id": "IV-251",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/matrix/valid-attempt.log",
+        "sha256": "62470c05ecb0889046cf661edea0d1db9ce93540032523e9c8fd76250cb6e13d",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/matrix-verified/out/valid-attempt.log",
+        "size": 638
+      },
+      {
+        "id": "IV-252",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/matrix/wrong-candidate.json",
+        "sha256": "4c135a3c54d2d09c66eba89a290ff94b822898b263591376dc9ec7ec74cc80bd",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/matrix-verified/out/wrong-candidate.json",
+        "size": 294
+      },
+      {
+        "id": "IV-253",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/matrix/wrong-candidate.log",
+        "sha256": "6fce73565d7edf6bed089dbe338567876cefc523b237fc42e9bcdabe73fb4510",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/matrix-verified/out/wrong-candidate.log",
+        "size": 543
+      },
+      {
+        "id": "IV-254",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/matrix/wrong-digest.json",
+        "sha256": "73b1bfb3dd944e1813fb98f6915325060ca390faa1caa9d622ac8536d2e1dfd5",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/matrix-verified/out/wrong-digest.json",
+        "size": 281
+      },
+      {
+        "id": "IV-255",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/matrix/wrong-digest.log",
+        "sha256": "f5acf2e6d418a7078d40aab09f3cb7a3c18a8f5f4043d3a6ff4074353c31d40e",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/matrix-verified/out/wrong-digest.log",
+        "size": 524
+      },
+      {
+        "id": "IV-256",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/history/01-attempt-02-replay.json",
+        "sha256": "df0daf4f43c039284b724acadf4301c11d5f98ae905bc0b4ac6424e2e6c4373f",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/historic/01-attempt-02-replay.json",
+        "size": 1851
+      },
+      {
+        "id": "IV-257",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/history/02-attempt-01-replay.json",
+        "sha256": "5aff39363cabf67df0f77e69a3c7bfb79c45efbefa7835e2b267a97a2877ef77",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/historic/02-attempt-01-replay.json",
+        "size": 280
+      },
+      {
+        "id": "IV-258",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/history/02-attempt-02-replay.json",
+        "sha256": "0931b52843a6b6bf05a35d13b73b922eb81a2105a5db3edfe49be85f5ff102ff",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/historic/02-attempt-02-replay.json",
+        "size": 2449
+      },
+      {
+        "id": "IV-259",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/history/03-attempt-01-replay.json",
+        "sha256": "025db441cf039aa93eba5c56ceb5eba7b6fcd8109e2f8cd578cd36235b5a28c8",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/historic/03-attempt-01-replay.json",
+        "size": 280
+      },
+      {
+        "id": "IV-260",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/history/03-attempt-02-replay.json",
+        "sha256": "45a8ca7f3044aa1390bca7993714665ef64c513ea0133f83f6ea980189537bcd",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/historic/03-attempt-02-replay.json",
+        "size": 3046
+      },
+      {
+        "id": "IV-261",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/history/04-attempt-01-replay.json",
+        "sha256": "716c26aa667790112f8c4e1ff799d43097c7c8f2ce8856e6b5acff7ebc3cf38b",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/historic/04-attempt-01-replay.json",
+        "size": 3639
+      },
+      {
+        "id": "IV-262",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/history/05-attempt-01-replay.json",
+        "sha256": "b6388fa877a7bf6b3e12bbdae7487236c0f3bfbf6d0acf76df0b3ad2b488e8dd",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/historic/05-attempt-01-replay.json",
+        "size": 284
+      },
+      {
+        "id": "IV-263",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/history/05-attempt-02-replay.json",
+        "sha256": "7c38b546eec9612a41f29c96d874a8bd1f3f44aeb7c4e71bbf9c5bd064661bee",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/historic/05-attempt-02-replay.json",
+        "size": 285
+      },
+      {
+        "id": "IV-264",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/history/05-attempt-03-replay.json",
+        "sha256": "4faf41959dd0ebe6f28cc8de1a0cadb32867529a72de5c2d619d94cb729b37ba",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/historic/05-attempt-03-replay.json",
+        "size": 285
+      },
+      {
+        "id": "IV-265",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/history/05-attempt-04-replay.json",
+        "sha256": "47f9de1c6fb4fa00f6cb0d9f562a27e6e4da395bfeed554b53d6424d535aa9be",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/historic/05-attempt-04-replay.json",
+        "size": 285
+      },
+      {
+        "id": "IV-266",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/history/05-attempt-05-replay.json",
+        "sha256": "75c9b81fb723aeb3eb6ace256f53b9f32ca989d6720721a2fccfe985cff3fdce",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/historic/05-attempt-05-replay.json",
+        "size": 4525
+      },
+      {
+        "id": "IV-267",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/history/recovered/EV-144-candidate.json",
+        "sha256": "8227b2fa6cd5eaa5b01cf35c4d5087bef6860753888de817a3620e77e0e66130",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/historic/recovered-evidence/EV-144-candidate.json",
+        "size": 601
+      },
+      {
+        "id": "IV-268",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/history/recovered/EV-162-candidate.json",
+        "sha256": "96597c6612dd66f0bd26e55c4b0cb4fdbb24a9d0b23eead738cfbd397f2f4103",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/historic/recovered-evidence/EV-162-candidate.json",
+        "size": 622
+      },
+      {
+        "id": "IV-269",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/history/recovered/EV-165-development.md",
+        "sha256": "a54c92535900142c8bf50e52fcdb5e52d2ecaefb8faf5b10a0acade40d247434",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/historic/recovered-evidence/EV-165-development.md",
+        "size": 5011
+      },
+      {
+        "id": "IV-270",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/history/recovered/stage-02-attempt-01-relocated-replay.json",
+        "sha256": "884e2e8f4df7f082cd87396ada7a9c2786f233a6d3a222d5332295a5177795fd",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/historic/recovered-evidence/stage-02-attempt-01-relocated-replay.json",
+        "size": 284
+      },
+      {
+        "id": "IV-271",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/history/recovered/stage-03-attempt-01-relocated-replay.json",
+        "sha256": "7bfebed503f1d005d1d66bfa4fd2baa6b166514f40cd02f78b62e9217fe8d6b5",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/historic/recovered-evidence/stage-03-attempt-01-relocated-replay.json",
+        "size": 284
+      },
+      {
+        "id": "IV-272",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/controlled-cases/http_sse_trace-1-original.json",
+        "sha256": "43d027e8c616701a37162d8dd01d0c771dc657f7ab3920c988269810756cf1b6",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/evidence-controls/http_sse_trace-1-original.json",
+        "size": 641
+      },
+      {
+        "id": "IV-273",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/controlled-cases/junit.xml",
+        "sha256": "42313dde47bddf6bc6f45ac00daa8258b96168a0fa5266d8102e582263f0201b",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/evidence-controls/junit.xml",
+        "size": 133
+      },
+      {
+        "id": "IV-274",
+        "path": "docs/development/acceptance/stage-06/target/gate-adaptation-independent/controlled-cases/state_trace-1-original.json",
+        "sha256": "03afa6719f8aa67fb4f8a80699d104a35e6d5f668d75d33e3dd676f9f511ad33",
+        "sourcePath": "D:/temp/gass-stage6-infra-review-c4e1/evidence-controls/state_trace-1-original.json",
+        "size": 513
+      }
+    ]
   }
 }

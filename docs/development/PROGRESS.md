@@ -245,3 +245,10 @@
 - 项目负责人批准门禁基础设施适配，补充了版本保护、实际执行绑定、样例隔离、累计回归和证据归档要求。[批准记录](acceptance/stage-06/gate-adaptation-approval.json)
 - 适配实现及开发自测完成。原门禁 37 项与扩展后 53 项均通过，阶段1～5正式通过记录复核一致。后端 175 项、前端 86 项及生产构建通过。真实 Chrome 和 JVM/SQLite 隔离样例通过。[实施报告](acceptance/stage-06/gate-adaptation-report.md) · [证据索引](acceptance/stage-06/gate-adaptation-evidence-index.json)
 - 门禁基础设施候选为 `52b55444f9ae9874614b3f9d710200a2c764b85b`，独立验证待项目负责人安排。正式开发基线、验收清单草案和 6A 开发按独立验证结果与后续批准流程推进。[独立验证登记](acceptance/stage-06/gate-adaptation-verification.md)
+
+
+## 第六阶段门禁基础设施独立验证（FAILED）
+
+- 独立验证候选 `52b55444f9ae9874614b3f9d710200a2c764b85b`。原有 37 项及扩展后 53 项门禁测试、后端 175 项、前端 86 项、Spotless、生产构建和依赖检查通过。阶段1～5原门禁兼容及历史冻结字节已核验。
+- 独立 Chrome HTTP/SSE、SQLite 事务回滚、双 JVM 与无故障对照样例通过。反向测试显示空泛轨迹可通过浏览器、JVM 与外部 LLM/MCP 检查，总体 FAILED 也可与全绿细项一同被接受。两项 MAJOR 开放，完整 CLI 正向准入链路未证实。
+- 结论为 FAILED，当前候选不得纳入第六阶段正式开发基线。[独立验证报告](acceptance/stage-06/gate-adaptation-verification.md) · [证据索引](acceptance/stage-06/gate-adaptation-evidence-index.json)
