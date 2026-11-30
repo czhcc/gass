@@ -233,3 +233,9 @@
 
 - 阶段五完成，通过候选 `bc16eafe3e8a058310689cff88786e1fb55ab979`。原始基线和冻结输入见总结。第五次验收为第六阶段准入依据。真实业务 MCP 条件沿用原批准。
 - 五轮正式记录保留，关键轨迹、依赖及恢复对照和独立夹具随收尾文档存档。验收 SHA 与文档合并提交分别追溯。[阶段总结](acceptance/stage-05/summary.md) · [最终架构评审](review/stage-05/final-architecture-review.md) · [关键证据](review/stage-05/closeout/README.md)
+
+## 第六阶段门禁适配准备（待批准）
+
+- 已核对第五阶段第五次正式门禁退出 0、`nextStageAllowed=true`，通过候选 `bc16eafe3e8a058310689cff88786e1fb55ab979` 为当前 `main` 的祖先。[正式准入报告](acceptance/stage-05/attempt-05/gate-report.json)
+- 准备检查使用 `main` 的 V3.0 文档修订提交 `c82a7d4f33de27acfe97b47ef28ee2d749ac4e0d`。现有门禁拒绝阶段6入口。现有门禁 37 项、后端 175 项、前端 86 项及独立输出目录的生产构建均通过。
+- [第六阶段 Stage Gate 门禁适配方案](acceptance/stage-06/gate-adaptation-plan.md)已提交项目负责人审阅。待批准、适配实现和独立验证通过后，登记正式开发基线并生成验收清单草案。
