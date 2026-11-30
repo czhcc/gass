@@ -8,12 +8,14 @@ import subprocess
 import xml.etree.ElementTree as ET
 
 import stage_gate as gate
+import stage6_evidence as evidence
 from capture_stage6 import IDENTITY_FIELDS, artifact_digest, database_identity, scoped
 
 
 PROTECTED_FILES = (
     "stage_gate.py", "stage6_gate.py", "capture_stage6.py", "stage6_verifications.json",
     "test_stage_gate.py", "test_stage6_gate.py", "test_stage6_capture.py", "stage6_infra_smoke.py",
+    "stage6_evidence.py", "stage6_observe.py", "stage6_browser_observe.mjs", "test_stage6_evidence.py",
 )
 RUN_ID = re.compile(r"[0-9a-f]{32}")
 LEGACY_COMPARISONS = {"HTTP-COMPARE", "DB-REOPEN"}
@@ -133,7 +135,7 @@ def profile_for(ident, spec):
     return legacy_profile(ident)
 
 
-def verify_definition(entry, profile):
+def verify_definition(entry, profile, *, sample=False):
     ident = entry["id"]
     definition = entry["capture"]
     argv = definition["argv"]
@@ -164,8 +166,24 @@ def verify_definition(entry, profile):
                      and all(isinstance(cases, list) and cases and len(set(cases)) == len(cases) for cases in suites.values()),
                      f"required suite or test cases missing from {ident}")
     gate.require(("runtime" in definition) == bool(profile.get("services")), f"incorrect runtime binding for {ident}")
-    if "runtime" in definition:
+    if "runtime" in definition and not sample:
         verify_service_definition(definition["runtime"], profile)
+    verify_content_definition(ident, definition)
+
+
+
+def verify_content_definition(ident, definition):
+    required = {
+        "STAGE6-BROWSER": {"browser"}, "STAGE6-DEVICE-E2E": {"browser"},
+        "STAGE6-JVM-RECOVERY": {"recovery"}, "STAGE6-LIVE-LLM": {"protocol"},
+        "STAGE6-LIVE-MCP": {"protocol"},
+    }.get(ident, set())
+    proof = definition.get("proof", {})
+    gate.require(proof.keys() == required, f"missing approved evidence content contract for {ident}")
+    validators = {"browser": evidence.validate_browser, "recovery": evidence.validate_recovery,
+                  "protocol": evidence.validate_protocol}
+    for key, spec in proof.items():
+        validators[key](spec)
 
 
 def verify_service_definition(runtime, profile):
@@ -207,7 +225,12 @@ def verify_service_definition(runtime, profile):
                      "frontend acceptance build must execute the production build")
 
 
-def validate_frozen(repo, manifest, checks, verification, trusted_sha, tools):
+SAMPLE_MARKER = "STAGE6_INFRASTRUCTURE_FIXTURE_V1"
+SAMPLE_COVERAGE = {"G-01": {"INPUT"}, "G-13": {"STAGE-GATE"},
+                   "S6-04": {"STAGE6-BROWSER"}, "S6-18": {"STAGE6-JVM-RECOVERY"}}
+
+
+def validate_frozen(repo, manifest, checks, verification, trusted_sha, tools, *, sample=False):
     spec = load_spec()
     approval = manifest["approval"]
     frozen_at = gate.timestamp(manifest["frozenAt"])
@@ -215,13 +238,23 @@ def validate_frozen(repo, manifest, checks, verification, trusted_sha, tools):
     verify_infrastructure(repo, manifest["baselineCommit"], manifest["candidateCommit"], infrastructure, trusted_sha, tools)
     gate.require(spec["schemaVersion"] == infrastructure["schemaVersion"] and manifest["retrospective"] is False,
                  "Stage 6 requires a prospective freeze and current reviewed specification")
+    is_sample = manifest["execution"].get("mode") == "infrastructure"
+    gate.require(sample == is_sample, "infrastructure fixture and formal Stage 6 inputs may not be mixed")
+    if sample:
+        for revision in (manifest["baselineCommit"], manifest["candidateCommit"]):
+            stamp = git_blob(repo, revision, ".stage6-infrastructure-fixture").decode().strip()
+            gate.require(stamp == SAMPLE_MARKER, "isolated infrastructure fixture marker missing")
+        gate.require(checks.keys() == SAMPLE_COVERAGE.keys()
+                     and verification.keys() == set.union(*SAMPLE_COVERAGE.values()),
+                     "incomplete infrastructure sample freeze")
     gate.require(manifest["previousStages"] == [1, 2, 3, 4, 5]
                  and manifest["prerequisiteRecords"] == spec["prerequisites"],
                  "Stage 6 requires all five approved historical records")
     for reference in spec["prerequisites"]:
         gate.require(gate.git_ancestor(repo, reference["candidateCommit"], manifest["baselineCommit"]),
                      f"historical candidate is not in baseline history for stage {reference['stage']}")
-    verify_coverage(checks, required_coverage(spec, historical_coverage(repo, trusted_sha, spec)))
+    historical = historical_coverage(repo, trusted_sha, spec)
+    verify_coverage(checks, SAMPLE_COVERAGE if sample else required_coverage(spec, historical))
     conditions = gate.index_by_id(manifest["conditions"], "Stage 6 condition")
     for ident in {"EXTERNAL-MODEL", "EXTERNAL-MCP"}:
         condition = conditions[ident]
@@ -231,6 +264,8 @@ def validate_frozen(repo, manifest, checks, verification, trusted_sha, tools):
                      and decision["enabled"] is condition["enabled"]
                      and gate.timestamp(decision["approvedAt"]) <= frozen_at,
                      f"independent owner applicability approval required for {ident}")
+        if sample:
+            gate.require(condition["enabled"] is False, "infrastructure fixture does not use live provider approvals")
     for ident, entry in verification.items():
         if ident == "STAGE-GATE":
             continue
@@ -245,7 +280,15 @@ def validate_frozen(repo, manifest, checks, verification, trusted_sha, tools):
             target = ("both" if ident in LEGACY_BOTH else "comparison" if ident in LEGACY_COMPARISONS
                       else "repo" if ident in LEGACY_REPO else "candidate")
             gate.require(entry["target"] == target, f"legacy verification target differs for {ident}")
-        verify_definition(entry, profile)
+        if condition and not conditions[condition]["enabled"]:
+            continue
+        verify_definition(entry, profile, sample=sample)
+        if condition and conditions[condition]["enabled"]:
+            approved = conditions[condition]["approval"].get("service")
+            observed = entry["capture"]["proof"]["protocol"]
+            kind = "REAL_LLM" if condition == "EXTERNAL-MODEL" else "REAL_MCP"
+            gate.require(approved == observed and observed["mode"] == kind,
+                         f"frozen live service does not match separate owner approval for {ident}")
         if ident in gate.COMMAND_PATTERNS and ident not in {"ENV", "EVIDENCE-REVIEW"}:
             gate.require(re.search(gate.COMMAND_PATTERNS[ident], " ".join(entry["capture"]["argv"]), re.I),
                          f"registered Stage 6 execution differs from historical command contract for {ident}")
@@ -257,6 +300,12 @@ def validate_frozen(repo, manifest, checks, verification, trusted_sha, tools):
             isinstance(ids, list) and ids and len(set(ids)) == len(ids)
             and all(isinstance(item, str) and item.strip() for item in ids) for ids in assertions.values()),
             f"case IDs must bind the frozen profile for {ident}")
+    for entry in verification.values():
+        browser = entry.get("capture", {}).get("proof", {}).get("browser")
+        if browser:
+            case_ids = {case for check in checks.values() for case in check.get("assertions", {}).get(entry["id"], [])}
+            gate.require(case_ids == set(browser["scenarios"]),
+                         f"frozen browser scenarios do not cover the required assertions for {entry['id']}")
 
 
 def verify_capture_binding(capture, definition, identity):
@@ -382,10 +431,11 @@ def verify_runtime(runtime, definition, context, checkout, capture_dir):
     return contexts, artifacts
 
 
-def verify_runtime_reports(capture, reports):
+def verify_runtime_reports(capture, reports, definition):
     if capture["runtime"] is None:
-        return
+        return {}
     cycles = {entry["number"]: entry for entry in capture["runtime"]["cycles"]}
+    validated = {}
     screenshot_hashes = set()
     for path in reports.get("SCREENSHOT", []):
         with path.open("rb") as stream:
@@ -410,7 +460,65 @@ def verify_runtime_reports(capture, reports):
                 gate.require(proof["browserVersion"] == cycle["services"]["browser"]["browserVersion"] and
                              proof["screenshotSha256"] in screenshot_hashes, "browser trace does not bind the browser and screenshot")
             seen.add(proof["cycle"])
+            validated.setdefault(kind, {}).setdefault(proof["cycle"], []).extend(proof["observations"])
         gate.require(seen == cycles.keys(), f"{kind} is missing a required runtime phase", 2)
+    verify_content_definition(capture["verificationId"], definition)
+    contract = definition.get("proof", {})
+    allowed = {}
+    if "browser" in contract:
+        allowed["cases"] = set()
+        for number, cycle in cycles.items():
+            observed = cycle.get("observed", {})
+            state = observed.get("browserState", {})
+            validate_snapshot(cycle, state, contract["browser"]["statePath"])
+            network_reports = validated.get("HTTP_SSE_TRACE", {}).get(number, [])
+            network = observed.get("browserNetwork", [])
+            gate.require(network_reports and all(row in network for row in network_reports),
+                         "HTTP/SSE report does not match the independent DevTools observation", 2)
+            allowed["cases"].update(evidence.check_browser(
+                contract["browser"], cycle["services"]["backend"]["address"], state["body"],
+                network_reports, validated.get("BROWSER_TRACE", {}).get(number, []), observed.get("browserDOM"),
+            ))
+    if "recovery" in contract:
+        proof_cycles = []
+        for number, cycle in cycles.items():
+            measured = cycle.get("observed", {})
+            gate.require({"before", "after"} <= measured.keys(), "missing observed snapshots for JVM recovery", 2)
+            states = {"before": measured["before"]["body"], "after": measured["after"]["body"]}
+            for phase in states:
+                validate_snapshot(cycle, measured[phase], contract["recovery"]["statePath"])
+            if "fault" in measured:
+                fault = measured["fault"]
+                gate.require(fault.get("method") == "POST" and fault.get("address") ==
+                             cycle["services"]["backend"]["address"] + contract["recovery"]["faultPath"],
+                             "fault was not injected on the captured JVM")
+                states["fault"] = {"status": fault["status"], "body": fault["body"]}
+            gate.require(states in validated.get("STATE_TRACE", {}).get(number, []),
+                         "recovery trace does not reconcile independently observed fault and snapshots")
+            proof_cycles.append(states)
+        evidence.check_recovery(contract["recovery"], proof_cycles)
+    if "protocol" in contract:
+        allowed["transactions"] = set()
+        for number, cycle in cycles.items():
+            measured = cycle.get("observed", {}).get("transactions", [])
+            fingerprint = evidence.protocol_fingerprint(contract["protocol"])
+            gate.require(all(row.get("providerId") == contract["protocol"]["providerId"]
+                             and row.get("configurationSha256") == fingerprint
+                             and gate.HEX_64.fullmatch(row.get("requestSha256", ""))
+                             and gate.HEX_64.fullmatch(row.get("responseSha256", "")) for row in measured),
+                         "independently observed service identity differs from owner approval")
+            actual = evidence.check_protocol(contract["protocol"], measured)
+            reported = validated.get("PROTOCOL_TRACE", {}).get(number, [])
+            gate.require({row.get("transactionId") for row in reported} == actual,
+                         "protocol report does not bind the independently observed transactions")
+            allowed["transactions"].update(actual)
+    return allowed
+
+
+def validate_snapshot(cycle, observation, path):
+    gate.require(observation.get("method") == "GET" and observation.get("status") == 200
+                 and observation.get("address") == cycle["services"]["backend"]["address"] + path
+                 and isinstance(observation.get("body"), dict), "missing independently captured application state", 2)
 
 
 def verify_legacy_reports(ident, logs, reports, totals):
@@ -524,7 +632,15 @@ def verify_command_record(manifest, result, entry, command, target, assets, used
     gate.require(reports == approved, "capture omitted or replaced approved reports", 2)
     assertions = verify_assertions(identity, reports["ASSERTIONS"]) if "ASSERTIONS" in reports else {}
     totals = verify_suite(reports["TEST_REPORT"], definition["suites"], command) if "TEST_REPORT" in reports else None
-    verify_runtime_reports(capture, reports)
+    content = verify_runtime_reports(capture, reports, definition)
+    if "cases" in content:
+        gate.require(set(assertions) <= content["cases"], "assertion was not backed by an observed browser scenario")
+    if "transactions" in content:
+        for path in reports["ASSERTIONS"]:
+            for assertion in gate.load_json(path)["assertions"]:
+                refs = assertion.get("transactionIds")
+                gate.require(evidence.valid_ids(refs) and set(refs) <= content["transactions"],
+                             "business assertion does not cite actual approved protocol transactions")
     verify_legacy_reports(ident, logs, reports, totals)
     return assertions, totals, {item["id"] for item in evidence}, entries
 

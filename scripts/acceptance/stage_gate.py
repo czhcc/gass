@@ -198,7 +198,7 @@ def resolve_candidate(stage_dir, manifest, digest):
     return registration["candidateCommit"]
 
 
-def verify_manifest(repo, stage_dir, stage, trusted_infrastructure=None):
+def verify_manifest(repo, stage_dir, stage, trusted_infrastructure=None, *, sample=False):
     path = stage_dir/"check-manifest.json"
     manifest = load_json(path)
     digest = sha256(path)
@@ -274,7 +274,7 @@ def verify_manifest(repo, stage_dir, stage, trusted_infrastructure=None):
         import stage6_gate
 
         stage6_gate.validate_frozen(repo, {**manifest, "candidateCommit": candidate}, check_ids, verification,
-                                   trusted_infrastructure, Path(__file__).resolve().parent)
+                                   trusted_infrastructure, Path(__file__).resolve().parent, sample=sample)
     return {**manifest, "candidateCommit": candidate}, digest, head
 
 
@@ -337,6 +337,10 @@ def verify_review(manifest, result, review, assets, digest, attempt):
     }
     for key, value in expected.items():
         require(result[key] == value, f"review {key} mismatch")
+    if manifest["stage"] == 6:
+        import stage6_evidence
+
+        stage6_evidence.verify_overall(result, review)
 
     reviewer = result["reviewer"]
     require(reviewer["role"] == "REVIEWER" and reviewer["sessionId"].strip()
@@ -598,15 +602,18 @@ def verify_first_attempt(stage_dir, result, assets):
 
 def reviewer_payload_sha256(result):
     # Publishing the gate decision only changes these three summary fields.
-    payload = {key: value for key, value in result.items() if key not in {"status", "gate", "nextStageAllowed"}}
+    generated = {"gate", "nextStageAllowed"}
+    if result.get("stage") != 6:
+        generated.add("status")
+    payload = {key: value for key, value in result.items() if key not in generated}
     return hashlib.sha256(json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
 
 
-def evaluate(repo, stage, attempt, trusted_infrastructure=None):
+def evaluate(repo, stage, attempt, trusted_infrastructure=None, *, sample=False):
     stage_dir = repo/f"docs/development/acceptance/stage-{stage:02}"
     attempt_dir = stage_dir/f"attempt-{attempt:02}"
     if stage == 6:
-        manifest, digest, head = verify_manifest(repo, stage_dir, stage, trusted_infrastructure)
+        manifest, digest, head = verify_manifest(repo, stage_dir, stage, trusted_infrastructure, sample=sample)
     else:
         manifest, digest, head = verify_manifest(repo, stage_dir, stage)
     result = load_json(attempt_dir/"result.json")
@@ -623,7 +630,8 @@ def evaluate(repo, stage, attempt, trusted_infrastructure=None):
     if stage == 6:
         import stage6_gate
 
-        command_count, tests = stage6_gate.verify_commands(manifest, result, assets)
+        command_count, tests = stage6_gate.verify_commands(manifest, result, assets,
+                                                          mode="infrastructure" if sample else "acceptance")
     else:
         command_count, tests = verify_commands(manifest, result, assets)
     return {
@@ -639,7 +647,7 @@ def evaluate(repo, stage, attempt, trusted_infrastructure=None):
         "requiredCommandRuns": command_count,
         "verifiedEvidenceFiles": len(assets),
         "testReports": tests,
-        **({"infrastructureCommit": trusted_infrastructure, "executionMode": "acceptance"}
+        **({"infrastructureCommit": trusted_infrastructure, "executionMode": "infrastructure" if sample else "acceptance"}
            if stage == 6 else {}),
     }
 
@@ -651,16 +659,20 @@ def main():
     parser.add_argument("--report", type=Path, help="alternate output file, useful for reruns")
     parser.add_argument("--repo", type=Path, help="Stage 6 candidate repository for an independently exported gate")
     parser.add_argument("--trusted-infrastructure-sha", help="Stage 6 infrastructure commit from the owner's approval")
+    parser.add_argument("--infrastructure-fixture", action="store_true", help="validate an isolated sample without granting admission")
     args = parser.parse_args()
     if args.stage not in {1, 2, 3, 4, 5, 6} or args.attempt < (2 if args.stage == 1 else 1):
         parser.error("supported attempts are stage 1 attempt 2+ and stages 2–6 attempt 1+")
     if args.stage == 6 and (args.repo is None or not HEX_40.fullmatch(args.trusted_infrastructure_sha or "")):
         parser.error("stage 6 requires an explicit --repo and --trusted-infrastructure-sha")
-    if args.stage != 6 and (args.repo is not None or args.trusted_infrastructure_sha is not None):
+    if args.stage != 6 and (args.repo is not None or args.trusted_infrastructure_sha is not None or args.infrastructure_fixture):
         parser.error("independent infrastructure options apply only to stage 6")
     repo = args.repo.resolve() if args.repo else Path(__file__).resolve().parents[2]
     if args.stage == 6 and Path(__file__).resolve().is_relative_to(repo):
         parser.error("stage 6 must run from an independent export of the approved infrastructure")
+    if args.infrastructure_fixture and (not args.report or args.report.resolve().is_relative_to(repo)
+                                        or any(re.fullmatch(r"attempt-\d+", part, re.I) for part in args.report.resolve().parts)):
+        parser.error("infrastructure fixture requires a dedicated external report path")
     output = args.report or repo/f"docs/development/acceptance/stage-{args.stage:02}/attempt-{args.attempt:02}/gate-report.json"
     started = datetime.now(timezone.utc).isoformat()
     details = {}
@@ -668,7 +680,7 @@ def main():
     code = 0
     try:
         if args.stage == 6:
-            details = evaluate(repo, args.stage, args.attempt, args.trusted_infrastructure_sha)
+            details = evaluate(repo, args.stage, args.attempt, args.trusted_infrastructure_sha, sample=args.infrastructure_fixture)
         else:
             details = evaluate(repo, args.stage, args.attempt)
     except GateError as error:
@@ -680,10 +692,12 @@ def main():
     status = {0: "PASSED", 1: "FAILED", 2: "BLOCKED"}[code]
     report = {
         "schemaVersion": 1, "stage": args.stage, "attempt": args.attempt,
-        "status": status, "exitCode": code, "nextStageAllowed": code == 0,
+        "status": status, "exitCode": code, "nextStageAllowed": code == 0 and not args.infrastructure_fixture,
         "startedAt": started, "endedAt": datetime.now(timezone.utc).isoformat(),
         "reason": reason, **details,
     }
+    if args.infrastructure_fixture:
+        report["executionMode"] = "infrastructure"
     try:
         with output.open("x", encoding="utf-8") as out:
             json.dump(report, out, ensure_ascii=False, indent=2)

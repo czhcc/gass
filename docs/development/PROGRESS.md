@@ -252,3 +252,9 @@
 - 独立验证候选 `52b55444f9ae9874614b3f9d710200a2c764b85b`。原有 37 项及扩展后 53 项门禁测试、后端 175 项、前端 86 项、Spotless、生产构建和依赖检查通过。阶段1～5原门禁兼容及历史冻结字节已核验。
 - 独立 Chrome HTTP/SSE、SQLite 事务回滚、双 JVM 与无故障对照样例通过。反向测试显示空泛轨迹可通过浏览器、JVM 与外部 LLM/MCP 检查，总体 FAILED 也可与全绿细项一同被接受。两项 MAJOR 开放，完整 CLI 正向准入链路未证实。
 - 结论为 FAILED，当前候选不得纳入第六阶段正式开发基线。[独立验证报告](acceptance/stage-06/gate-adaptation-verification.md) · [证据索引](acceptance/stage-06/gate-adaptation-evidence-index.json)
+
+## 第六阶段门禁第一次缺陷修复（待第二次独立验证）
+
+- 已在失败候选 `52b55444f9ae9874614b3f9d710200a2c764b85b` 上用原样夹具复现五个反例，第一次独立报告和 274 份原始证据摘要保留。
+- 适配已加入浏览器 HTTP/SSE 与后端对账、JVM 故障及业务收据恢复核验、真实 LLM/MCP 协议和审批绑定，以及总体结论核验。隔离样例的真实 CLI 正向退出 0，另外 15 项被拒绝，样例报告的准入字段为 false。
+- 门禁 62 项、后端 175 项、前端 86 项、Spotless、生产构建和架构检查通过，阶段1～5通过记录重放一致。两项重大缺陷待独立复核。[修复报告](acceptance/stage-06/repair-01/report.md) · [修复证据](acceptance/stage-06/repair-01/evidence-index.json)

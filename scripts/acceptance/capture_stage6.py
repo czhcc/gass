@@ -17,6 +17,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import build_opener, HTTPRedirectHandler, ProxyHandler
 
 import stage_gate as gate
+import stage6_observe as observe
 
 
 IDENTITY_FIELDS = ("mode", "candidateCommit", "sourceCommit", "attempt", "sessionId",
@@ -209,8 +210,35 @@ def launch(role, definition, repo, output, values, tools, env, suffix):
     record.update(ended=now(), processExitCode=proc.returncode, log=str(log), logSha256=file_digest(log))
 
 
+@contextmanager
+def browser_observer(output, browser, backend, contract, tools, env):
+    output.mkdir()
+    write_json(output / "dom-contract.json", contract["dom"])
+    args = actual_argv(["node", str(Path(__file__).with_name("stage6_browser_observe.mjs")),
+                        browser, str(output), backend + contract["httpPath"], backend + contract["ssePath"]], {}, tools)
+    log = output / "observer.log"
+    with log.open("xb") as stream:
+        process = subprocess.Popen(args, cwd=output, env=env, stdout=stream, stderr=subprocess.STDOUT)
+        try:
+            target_path = output / "target.json"
+            limit = time.monotonic() + 20
+            while not target_path.is_file() and process.poll() is None and time.monotonic() < limit:
+                time.sleep(0.05)
+            if not target_path.is_file():
+                raise ValueError(f"DevTools capture did not start: {log}")
+            yield gate.load_json(target_path)["id"]
+            (output / "done").touch(exist_ok=False)
+            if process.wait(timeout=15) != 0:
+                raise ValueError(f"DevTools capture failed: {log}")
+        finally:
+            if process.poll() is None:
+                process.kill()
+                process.wait(timeout=10)
+
+
 def runtime_steps(repo, source, definition, output, values, tools, env, perform):
     runtime = definition["runtime"]
+    contract = definition.get("proof", {})
     record = {"schemaVersion": 1, "builds": {}, "cycles": []}
     for role, config in runtime["builds"].items():
         path = scoped(repo, config["artifact"])
@@ -234,6 +262,13 @@ def runtime_steps(repo, source, definition, output, values, tools, env, perform)
         cycle_env = {**env, "STAGE6_CYCLE": str(number), "STAGE6_CYCLE_OUTPUT": str(values["cycleOutput"]),
                      "STAGE6_DATABASE": str(db)}
         with ExitStack() as services:
+            transactions = []
+            if "protocol" in contract:
+                ledger = values["cycleOutput"] / "transaction-ids"
+                endpoint, transactions = services.enter_context(observe.protocol_proxy(
+                    HTTP, contract["protocol"], ledger, env.get("STAGE6_UPSTREAM_TOKEN")
+                ))
+                cycle_env.update(STAGE6_PROTOCOL_ENDPOINT=endpoint, STAGE6_PROTOCOL_LEDGER=str(ledger))
             for role in ("backend", "frontend", "browser"):
                 if role not in runtime["services"]:
                     continue
@@ -248,7 +283,28 @@ def runtime_steps(repo, source, definition, output, values, tools, env, perform)
                 cycle_env[f"STAGE6_{role.upper()}_PID"] = str(service["pid"])
                 if role in record["builds"]:
                     service["artifactSha256"] = record["builds"][role]["sha256"]
-            step = perform(values, cycle_env, output / f"command-{number}.log")
+            backend = cycle_env["STAGE6_BACKEND_URL"]
+            observations = {}
+            if "recovery" in contract:
+                recovery = contract["recovery"]
+                observations["before"] = observe.snapshot(HTTP, backend, recovery["statePath"])
+                if number == 1:
+                    observations["fault"] = observe.json_exchange(HTTP, backend + recovery["faultPath"], "POST")
+            if "browser" in contract:
+                devtools = values["cycleOutput"] / "devtools"
+                with browser_observer(devtools, cycle_env["STAGE6_BROWSER_URL"], backend, contract["browser"], tools, cycle_env) as target:
+                    step = perform(values, {**cycle_env, "STAGE6_BROWSER_TARGET": target}, output / f"command-{number}.log")
+                observations["browserNetwork"] = gate.load_json(devtools / "network.json")
+                observations["browserDOM"] = gate.load_json(devtools / "rendered.json")
+                observations["browserState"] = observe.snapshot(HTTP, backend, contract["browser"]["statePath"])
+            else:
+                step = perform(values, cycle_env, output / f"command-{number}.log")
+            if "recovery" in contract:
+                observations["after"] = observe.snapshot(HTTP, backend, contract["recovery"]["statePath"])
+            if "protocol" in contract:
+                observations["transactions"] = list(transactions)
+            if observations:
+                cycle["observed"] = observations
             cycle["command"] = step
             exit_code = step["exitCode"]
         cycle["databaseAfter"] = database_identity(db) if db.exists() else None

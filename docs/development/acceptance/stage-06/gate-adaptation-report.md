@@ -18,7 +18,7 @@
 
 阶段6未来的 `execution.infrastructure` 采用 `{schemaVersion, commit, files}`。完整 Git SHA 来自负责人批准的基础设施版本，`files` 用仓库相对路径映射精确 Git blob SHA-256。保护范围以 `stage6_gate.PROTECTED_FILES` 为准，覆盖门禁入口、阶段6规则、注册规格、采集器、测试及样例。批准草案与冻结清单的 `execution` 一致。候选、基线的受保护文件都要匹配原哈希，获批基础设施提交还必须是基线祖先。
 
-独立 Reviewer 从批准记录取得 SHA 和文件摘要，先核对 Git 对象和外部导出目录内实际文件，再从这个独立目录执行门禁或采集。可用 `git archive <获批SHA> scripts/acceptance` 导出原始字节。门禁再次核对运行中的工具、批准提交、基线与候选。阶段6入口命令为：
+独立 Reviewer 从批准记录取得 SHA 和文件摘要，先核对 Git 对象和外部导出目录内实际文件，再从这个独立目录执行门禁或采集。使用 `git show <获批SHA>:<仓库相对路径>`，以二进制方式逐文件保存标准输出并核对 SHA-256。Windows 上的 `git archive` 或文本重定向可能转换换行。门禁再次核对运行中的工具、批准提交、基线与候选。阶段6入口命令为：
 
 ```text
 python -B <获批工具目录>/stage_gate.py --stage 6 --attempt <轮次> --repo <候选仓库> --trusted-infrastructure-sha <获批基础设施完整SHA>
@@ -58,3 +58,7 @@ python -B <获批工具目录>/capture_stage6.py --repo <隔离源码目录> --r
 - 项目负责人安排独立会话复核运行工具、原有和新增断言、临时目录证据链及历史冻结字节一致性。核心业务专项仍按未来批准的验收清单执行。
 - 历史重放依赖本机可读原证据，仓库保留摘要与开发自测摘要。独立环境需要按历史归档或可用的原证据重新取得输入。
 - 已实测 Windows。Linux 的监听探测为 `/proc` 路径，需要相应独立运行验证后再声明跨平台通过。
+
+## 第一次独立验证缺陷修复
+
+第一次独立验证对 `52b55444f9ae9874614b3f9d710200a2c764b85b` 的结论为 FAILED。修复以新候选待第二次独立验证，缺陷状态由独立 Reviewer 复核。[第一次独立验证原报告](gate-adaptation-verification.md) · [修复报告](repair-01/report.md) · [修复轮次证据](repair-01/evidence-index.json)

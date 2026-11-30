@@ -2,9 +2,12 @@
 
 import argparse
 import copy
+from datetime import datetime, timezone
 import os
 from pathlib import Path
 import secrets
+import subprocess
+import sys
 
 import capture_stage6 as capture
 import stage_gate as gate
@@ -17,31 +20,56 @@ import java.net.*;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.sql.*;
+import java.util.ArrayList;
 import java.util.Properties;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 class Sample {
+    static void send(com.sun.net.httpserver.HttpExchange exchange, int status, String contentType, String payload) throws java.io.IOException {
+        byte[] body = payload.getBytes(StandardCharsets.UTF_8);
+        exchange.getResponseHeaders().add("Content-Type", contentType);
+        exchange.getResponseHeaders().add("Access-Control-Allow-Origin", "*");
+        exchange.sendResponseHeaders(status, body.length);
+        try (var stream = exchange.getResponseBody()) { stream.write(body); }
+    }
     public static void main(String[] args) throws Exception {
         var loader = new URLClassLoader(new URL[]{Path.of(System.getenv("SAMPLE_SQLITE_JAR")).toUri().toURL()});
         var driver = (Driver) loader.loadClass("org.sqlite.JDBC").getConstructor().newInstance();
-        int count;
+        var receipts = new ArrayList<String>();
         try (var db = driver.connect("jdbc:sqlite:" + args[1], new Properties());
              var sql = db.createStatement()) {
             sql.execute("CREATE TABLE IF NOT EXISTS proof (id INTEGER PRIMARY KEY)");
             sql.execute("INSERT INTO proof DEFAULT VALUES");
-            try (var rows = sql.executeQuery("SELECT COUNT(*) FROM proof")) {
-                rows.next();
-                count = rows.getInt(1);
+            try (var rows = sql.executeQuery("SELECT id FROM proof ORDER BY id")) {
+                while (rows.next()) receipts.add("\"receipt-" + rows.getInt(1) + "\"");
             }
         }
-        int persisted = count;
+        String state = "{\"rows\":" + receipts.size() + ",\"pid\":" + ProcessHandle.current().pid()
+                       + ",\"receipts\":[" + String.join(",", receipts) + "]}";
+        String fault = "{\"faultPoint\":\"after-insert-before-commit\",\"rolledBack\":true}";
+        var injected = new AtomicBoolean();
         var server = HttpServer.create(new InetSocketAddress("127.0.0.1", Integer.parseInt(args[0])), 0);
-        server.createContext("/state", exchange -> {
-            byte[] body = ("{\"rows\":" + persisted + ",\"pid\":" + ProcessHandle.current().pid() + "}")
-                .getBytes(StandardCharsets.UTF_8);
-            exchange.getResponseHeaders().add("Content-Type", "application/json");
-            exchange.getResponseHeaders().add("Access-Control-Allow-Origin", "*");
-            exchange.sendResponseHeaders(200, body.length);
-            try (var stream = exchange.getResponseBody()) { stream.write(body); }
+        server.createContext("/state", exchange -> send(exchange, 200, "application/json", state));
+        server.createContext("/events", exchange ->
+            send(exchange, 200, "text/event-stream", "id: 1\nevent: proof\ndata: " + state + "\n\n"));
+        server.createContext("/fault-result", exchange ->
+            send(exchange, 200, "application/json", injected.get() ? fault : "{}"));
+        server.createContext("/fault", exchange -> {
+            if (!exchange.getRequestMethod().equals("POST")) {
+                send(exchange, 405, "application/json", "{}");
+                return;
+            }
+            try (var db = driver.connect("jdbc:sqlite:" + args[1], new Properties());
+                 var sql = db.createStatement()) {
+                db.setAutoCommit(false);
+                sql.execute("INSERT INTO proof DEFAULT VALUES");
+                db.rollback();
+                injected.set(true);
+            } catch (SQLException error) {
+                send(exchange, 500, "application/json", "{}");
+                return;
+            }
+            send(exchange, 503, "application/json", fault);
         });
         server.start();
     }
@@ -52,9 +80,15 @@ HTML = r'''<!doctype html><title>Stage Gate infrastructure sample</title>
 <main id="proof">Waiting for the isolated backend</main>
 <script>
 const endpoint = new URL(location.href).searchParams.get("backend")
-fetch(endpoint + "/state").then(res => res.json()).then(data => {
-  document.querySelector("#proof").textContent = "Persisted rows: " + data.rows
-  document.querySelector("#proof").dataset.backend = String(data.pid)
+const source = new EventSource(endpoint + "/events")
+const live = new Promise(resolve => source.addEventListener("proof", event => {
+  resolve(JSON.parse(event.data))
+  source.close()
+}))
+Promise.all([fetch(endpoint + "/state").then(response => response.json()), live]).then(([http, event]) => {
+  if (http.pid !== event.pid || http.rows !== event.rows) return
+  document.querySelector("#proof").textContent = "Persisted rows: " + event.rows
+  document.querySelector("#proof").dataset.state = JSON.stringify(event)
 })
 </script>
 '''
@@ -67,16 +101,21 @@ import { join } from "node:path"
 const env = process.env
 const browser = env.STAGE6_BROWSER_URL
 const version = await (await fetch(browser + "/json/version")).json()
-const tab = await (await fetch(browser + "/json/new?about:blank", { method: "PUT" })).json()
+const targets = await (await fetch(browser + "/json/list")).json()
+const tab = targets.find(target => target.id === env.STAGE6_BROWSER_TARGET)
+if (!tab) throw Error("independent DevTools target not available")
 const socket = new WebSocket(tab.webSocketDebuggerUrl)
 const pending = new Map()
-const responses = []
+const responses = new Map()
+const messages = []
 let id = 0
 socket.addEventListener("message", ({data}) => {
   const event = JSON.parse(data)
   if (event.method === "Network.responseReceived") {
-    const {url, status} = event.params.response
-    responses.push({url, status})
+    responses.set(event.params.requestId, event.params.response)
+  }
+  if (event.method === "Network.eventSourceMessageReceived") {
+    messages.push(event.params)
   }
   if (pending.has(event.id)) {
     const [resolve, reject] = pending.get(event.id)
@@ -104,15 +143,16 @@ try {
   let outcome
   for (let attempt = 0; attempt < 80; attempt++) {
     const {result} = await call("Runtime.evaluate", {
-      expression: "JSON.stringify([document.querySelector('#proof')?.textContent, document.querySelector('#proof')?.dataset.backend])",
+      expression: "document.querySelector('#proof')?.dataset.state",
       returnByValue: true
     })
-    outcome = JSON.parse(result.value ?? "[]")
-    if (outcome[0] === "Persisted rows: 1" && outcome[1] === env.STAGE6_BACKEND_PID) break
+    outcome = JSON.parse(result.value ?? "{}")
+    if (outcome.rows === 1 && outcome.pid === Number(env.STAGE6_BACKEND_PID)) break
     await new Promise(resolve => setTimeout(resolve, 150))
   }
-  if (outcome[0] !== "Persisted rows: 1" || outcome[1] !== env.STAGE6_BACKEND_PID ||
-      !responses.some(row => row.status === 200 && row.url === env.STAGE6_BACKEND_URL + "/state")) {
+  const http = [...responses].find(([, row]) => row.status === 200 && row.url === env.STAGE6_BACKEND_URL + "/state")
+  const sse = messages.find(row => row.eventName === "proof" && responses.get(row.requestId)?.url === env.STAGE6_BACKEND_URL + "/events")
+  if (outcome.rows !== 1 || outcome.pid !== Number(env.STAGE6_BACKEND_PID) || !http || !sse) {
     throw Error("Browser did not render the managed backend response")
   }
   const screenshot = Buffer.from((await call("Page.captureScreenshot")).data, "base64")
@@ -121,10 +161,20 @@ try {
     [role, {address: env["STAGE6_" + role.toUpperCase() + "_URL"],
             pid: Number(env["STAGE6_" + role.toUpperCase() + "_PID"])}]))
   const trace = {runId: env.STAGE6_RUN_ID, sourceCommit: env.STAGE6_SOURCE_SHA, cycle: 1, services}
+  const [httpID, response] = http
+  const httpBody = JSON.parse((await call("Network.getResponseBody", {requestId: httpID})).body)
+  const sseResponse = responses.get(sse.requestId)
+  const messageID = "message:" + sse.requestId + ":" + sse.eventId
+  const observations = [
+    {id: httpID, kind: "HTTP", method: "GET", address: response.url, status: response.status, body: httpBody},
+    {id: messageID, kind: "SSE", address: sseResponse.url, status: sseResponse.status,
+     mimeType: sseResponse.mimeType, event: sse.eventName, eventId: sse.eventId, requestId: sse.requestId, data: JSON.parse(sse.data)}
+  ]
   await writeFile(join(output, "screen.png"), screenshot)
-  await writeFile(join(output, "browser.json"), JSON.stringify({...trace, observations: [outcome],
+  await writeFile(join(output, "browser.json"), JSON.stringify({...trace,
+    observations: [{id: "browser-reads-managed-backend", httpRef: httpID, sseRef: messageID, rendered: outcome}],
     browserVersion: version.Browser, screenshotSha256: createHash("sha256").update(screenshot).digest("hex")}))
-  await writeFile(join(output, "http.json"), JSON.stringify({...trace, observations: responses}))
+  await writeFile(join(output, "http.json"), JSON.stringify({...trace, observations}))
   await writeFile(join(output, "assertions.json"), JSON.stringify({...trace,
     assertions: [{id: "browser-reads-managed-backend", status: "PASSED"}]}))
   console.log("Real browser rendered the isolated service response")
@@ -138,6 +188,7 @@ RESTART = r'''
 import json
 import os
 from pathlib import Path
+import sqlite3
 from urllib.request import urlopen
 
 env = os.environ
@@ -145,12 +196,21 @@ cycle = int(env["STAGE6_CYCLE"])
 address = env["STAGE6_BACKEND_URL"]
 with urlopen(address + "/state") as response:
     observed = json.load(response)
-assert observed == {"rows": cycle, "pid": int(env["STAGE6_BACKEND_PID"])}, observed
 path = Path(env["STAGE6_DATABASE"])
+with sqlite3.connect(path.as_uri() + "?mode=ro", uri=True) as db:
+    receipts = [f"receipt-{r[0]}" for r in db.execute("SELECT id FROM proof ORDER BY id").fetchall()]
+assert observed == {"rows": cycle, "pid": int(env["STAGE6_BACKEND_PID"]), "receipts": receipts}, observed
+assert receipts == [f"receipt-{i}" for i in range(1, cycle + 1)]
+states = {"before": observed, "after": observed}
+if cycle == 1:
+    with urlopen(address + "/fault-result") as response:
+        fault = json.load(response)
+    assert fault == {"faultPoint": "after-insert-before-commit", "rolledBack": True}
+    states["fault"] = {"status": 503, "body": fault}
 stat = path.stat()
 proof = {"runId": env["STAGE6_RUN_ID"], "sourceCommit": env["STAGE6_SOURCE_SHA"], "cycle": cycle,
          "services": {"backend": {"address": address, "pid": observed["pid"]}},
-         "observations": [observed], "database": {"path": str(path.resolve()), "device": stat.st_dev, "inode": stat.st_ino}}
+         "observations": [states], "database": {"path": str(path.resolve()), "device": stat.st_dev, "inode": stat.st_ino}}
 output = Path(env["STAGE6_CYCLE_OUTPUT"])
 (output / "state.json").write_text(json.dumps(proof), encoding="utf-8")
 proof["assertions"] = [{"id": "persisted-rows-" + str(cycle), "status": "PASSED"}]
@@ -168,11 +228,15 @@ shutil.copy2("index.html", target / "index.html")
 '''
 
 
-def initialize(root):
+def clone(source, target):
+    gate.git(source, "clone", "--quiet", "--shared", "--no-checkout", str(source), str(target))
+    gate.git(target, "-c", "core.autocrlf=false", "checkout", "--quiet", "--detach", "HEAD")
+
+
+def initialize(root, history):
     source = root / "sample-source"
+    clone(history, source)
     tools = source / "scripts/acceptance"
-    tools.mkdir(parents=True)
-    gate.git(source, "init", "-q")
     gate.git(source, "config", "user.name", "Infrastructure Fixture")
     gate.git(source, "config", "user.email", "fixture@example.invalid")
     hashes = {}
@@ -180,20 +244,18 @@ def initialize(root):
         original = Path(__file__).with_name(name).read_bytes()
         (tools / name).write_bytes(original)
         hashes[f"scripts/acceptance/{name}"] = stage6.digest(original)
-    (source / ".gitignore").write_text("/java-build/\n/front-build/\n", encoding="utf-8")
-    gate.git(source, "-c", "core.autocrlf=false", "add", ".")
-    gate.git(source, "commit", "-qm", "Pin sample infrastructure")
-    baseline = gate.git(source, "rev-parse", "HEAD").stdout.strip()
+    with (source / ".gitignore").open("a", encoding="utf-8") as ignored:
+        ignored.write("\n/java-build/\n/front-build/\n")
+    (source / ".stage6-infrastructure-fixture").write_text(stage6.SAMPLE_MARKER + "\n", encoding="utf-8")
     fixtures = {"Sample.java": JAVA, "index.html": HTML, "browser.mjs": BROWSER,
                 "restart.py": RESTART, "build_front.py": BUILD_FRONT}
     for name, code in fixtures.items():
         (source / name).write_bytes(code.encode())
     gate.git(source, "-c", "core.autocrlf=false", "add", ".")
-    gate.git(source, "commit", "-qm", "Isolated sample candidate")
-    candidate = gate.git(source, "rev-parse", "HEAD").stdout.strip()
+    gate.git(source, "commit", "-qm", "Pin sample infrastructure and fixture source")
+    baseline = gate.git(source, "rev-parse", "HEAD").stdout.strip()
     pin = {"schemaVersion": 1, "commit": baseline, "files": hashes}
-    stage6.verify_infrastructure(source, baseline, candidate, pin, baseline, Path(__file__).resolve().parent)
-    return source, baseline, candidate, {name: capture.file_digest(source / name) for name in fixtures}
+    return source, baseline, pin, {name: capture.file_digest(source / name) for name in fixtures}
 
 
 def definition_for(ident, fixtures):
@@ -215,10 +277,20 @@ def definition_for(ident, fixtures):
                                         "--user-data-dir={browserProfile}", "about:blank"], "readyPath": "/json/version"}
         outputs.update(BROWSER_TRACE=["cycle-1/browser.json"], HTTP_SSE_TRACE=["cycle-1/http.json"],
                        SCREENSHOT=["cycle-1/screen.png"])
+        proof = {"browser": {"statePath": "/state", "httpPath": "/state", "ssePath": "/events",
+                             "event": "proof", "stateFields": ["rows", "pid", "receipts"],
+                             "dom": {key: {"selector": "#proof", "attribute": "data-state", "jsonField": key}
+                                     for key in ("rows", "pid", "receipts")},
+                             "scenarios": ["browser-reads-managed-backend"]}}
     else:
         outputs["STATE_TRACE"] = ["cycle-1/state.json", "cycle-2/state.json"]
+        proof = {"recovery": {"statePath": "/state", "faultPath": "/fault", "faultPoint": "after-insert-before-commit",
+                              "faultStatus": 503, "receiptField": "receipts", "before": ["receipt-1"],
+                              "after": ["receipt-1", "receipt-2"], "preserveFields": ["rows", "receipts"],
+                              "recoveredFields": {"rows": 2}}}
     return {"argv": ["node", "browser.mjs"] if browser else ["python", "restart.py"], "cwd": ".",
-            "outputs": outputs, "fixtures": fixtures, "runtime": {"cycles": cycles, "builds": builds, "services": services}}
+            "outputs": outputs, "proof": proof, "fixtures": fixtures,
+            "runtime": {"cycles": cycles, "builds": builds, "services": services}}
 
 
 def collect(source, root, request, tools, check_id):
@@ -228,14 +300,14 @@ def collect(source, root, request, tools, check_id):
     metadata = output / "capture.json"
     recorded = gate.load_json(metadata)
     paths = [("COMMAND_METADATA", metadata), *[(item["kind"], Path(item["path"])) for item in recorded["reports"]]]
-    runtime = recorded["runtime"]
+    runtime = recorded["runtime"] or {"builds": {}, "cycles": []}
     paths.extend(("COMMAND_LOG", Path(item["log"])) for item in recorded["steps"])
     paths.extend(("PROCESS_LOG", Path(item["command"]["log"])) for item in runtime["builds"].values())
     paths.extend(("PROCESS_LOG", Path(service["log"])) for cycle in runtime["cycles"] for service in cycle["services"].values())
     evidence = [{"id": f"{check_id}-{count:03}", "kind": kind, "path": str(path), "sha256": capture.file_digest(path),
                  "sourceCommits": [request["sourceCommit"]], "candidateCommit": request["candidateCommit"],
                  "checkIds": [check_id]} for count, (kind, path) in enumerate(paths, 1)]
-    command = {"id": request["verificationId"] + "-run", "verificationId": request["verificationId"], "target": "candidate",
+    command = {"id": request["verificationId"] + "-run", "verificationId": request["verificationId"], "target": request["target"],
                "sourceCommit": request["sourceCommit"], "exitCode": recorded["exitCode"], "status": "PASSED",
                "command": " ".join(request["definition"]["argv"]), "startedAt": recorded["started"], "endedAt": recorded["ended"],
                "evidenceRefs": [item["id"] for item in evidence]}
@@ -271,54 +343,202 @@ def reject_changed_runtime(root, source, definition):
     return verified
 
 
-def smoke(root, tools):
+def freeze_sample(source, baseline, pin, fixtures):
+    checks = [
+        ("G-01", "INPUT", "repo", [], {"argv": ["git", "rev-parse", "HEAD"], "cwd": ".", "fixtures": {}, "outputs": {}}),
+        ("S6-04", "STAGE6-BROWSER", "candidate", ["browser-reads-managed-backend"], definition_for("STAGE6-BROWSER", fixtures)),
+        ("S6-18", "STAGE6-JVM-RECOVERY", "candidate", ["persisted-rows-1", "persisted-rows-2"],
+         definition_for("STAGE6-JVM-RECOVERY", fixtures)),
+    ]
+    area = source / "docs/development/acceptance/stage-06"
+    capture.write_json(area / "baseline.json", {"baselineCommit": baseline, "scope": "infrastructure-fixture"})
+    frozen = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    conditions = []
+    for ident, enabled in (("STAGE-GATE", True), ("EXTERNAL-MODEL", False), ("EXTERNAL-MCP", False)):
+        conditions.append({"id": ident, "enabled": enabled, "approvalStatus": "APPROVED",
+                           "applicability": "REQUIRED" if enabled else "NOT_APPLICABLE",
+                           "reason": "Synthetic infrastructure selftest only",
+                           "approval": {"approverRole": "项目负责人", "source": "Synthetic fixture approval fixture",
+                                        "approvedAt": frozen, "enabled": enabled}})
+    guides = sorted((source / "docs").glob("GASS_AI*.md"))
+    plans = {role: {"path": path.relative_to(source).as_posix(), "sha256": capture.file_digest(path)}
+             for role, path in zip(("development", "acceptance"), guides, strict=True)}
+    manifest = {
+        "schemaVersion": 1, "manifestVersion": 1, "stage": 6, "status": "FROZEN", "frozenAt": frozen,
+        "candidateCommit": None, "baselineCommit": baseline, "retrospective": False, "plans": plans,
+        "scope": {"purpose": "Isolated infrastructure fixture only"},
+        "execution": {"mode": "infrastructure", "infrastructure": pin},
+        "previousStages": [1, 2, 3, 4, 5], "prerequisiteRecords": stage6.load_spec()["prerequisites"],
+        "baselineRecord": {"path": (area / "baseline.json").relative_to(source).as_posix(),
+                           "sha256": capture.file_digest(area / "baseline.json")},
+        "checks": [{"id": check_id, "required": True, "applicability": "ALWAYS",
+                    "verificationIds": [ident], "assertions": {ident: cases} if cases else {}}
+                   for check_id, ident, _, cases, _ in checks],
+        "verification": [{"id": ident, "target": target, "required": True, "capture": definition}
+                         for _, ident, target, _, definition in checks],
+        "conditions": conditions,
+    }
+    manifest["checks"].append({"id": "G-13", "required": True, "applicability": "ALWAYS", "verificationIds": ["STAGE-GATE"]})
+    manifest["verification"].append({"id": "STAGE-GATE", "required": True, "target": "gate"})
+    draft = {**manifest, "status": "DRAFT", "conditions": [{"id": c["id"], "proposedEnabled": c["enabled"]} for c in conditions]}
+    capture.write_json(area / "check-manifest.draft.json", draft)
+    manifest["approval"] = {"status": "APPROVED", "approverRole": "项目负责人", "approvedAt": frozen,
+                            "source": "Infrastructure fixture only", "statement": "Synthetic end-to-end gate test",
+                            "approvedDraftSha256": capture.file_digest(area / "check-manifest.draft.json")}
+    path = area / "check-manifest.json"
+    capture.write_json(path, manifest)
+    checksum = capture.file_digest(path)
+    (area / "check-manifest.sha256").write_text(f"{checksum} check-manifest.json\n", encoding="utf-8")
+    gate.git(source, "commit", "-qm", "Register isolated sample candidate", "--allow-empty")
+    candidate = gate.git(source, "rev-parse", "HEAD").stdout.strip()
+    capture.write_json(area / "candidate.json", {"schemaVersion": 1, "stage": 6, "baselineCommit": baseline,
+                                               "candidateCommit": candidate, "checkManifestSha256": checksum,
+                                               "registeredAt": capture.now()})
+    return area, manifest, checksum, candidate, checks
+
+
+def execute_cli(root, source, trusted, report_name, expected=None, *, fixture=True):
+    profile = ["--infrastructure-fixture"] if fixture else []
+    output = root / (report_name + ".json")
+    argv = [sys.executable, "-B", str(root / "approved-tools/stage_gate.py"), "--stage", "6", "--attempt", "1",
+            "--repo", str(source), "--trusted-infrastructure-sha", trusted, "--report", str(output), *profile]
+    with (root / (report_name + ".log")).open("xb") as stream:
+        process = subprocess.run(argv, stdout=stream, stderr=subprocess.STDOUT, check=False)
+    report = gate.load_json(output)
+    if report["nextStageAllowed"] or report["exitCode"] != process.returncode or (
+            (expected is None and process.returncode != 0) or
+            (expected is not None and (process.returncode == 0 or expected not in report["reason"]))):
+        raise ValueError(f"infrastructure CLI control failed: {report_name}: {report}")
+    return report
+
+
+def replace_control(path, value, run):
+    original = path.read_bytes()
+    try:
+        path.write_bytes(json_bytes(value) if isinstance(value, dict) else value)
+        return run()
+    finally:
+        path.write_bytes(original)
+
+
+def json_bytes(value):
+    import json
+    return (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode()
+
+
+def rewrite_indexed_output(index_path, index, outcome, edit, run):
+    path = Path(outcome["path"])
+    captured = next(item for item in index["evidence"] if item["kind"] == "COMMAND_METADATA"
+                    and item["checkIds"] == outcome["checkIds"])
+    metadata_path = Path(captured["path"])
+    metadata = gate.load_json(metadata_path)
+    payload = gate.load_json(path)
+    edit(payload)
+    replacement = json_bytes(payload)
+    checksum = stage6.digest(replacement)
+    for entry in metadata["reports"]:
+        if entry["path"] == outcome["path"]:
+            entry["sha256"] = checksum
+    revised = copy.deepcopy(index)
+    updates = {outcome["id"]: checksum, captured["id"]: stage6.digest(json_bytes(metadata))}
+    for entry in revised["evidence"]:
+        if entry["id"] in updates:
+            entry["sha256"] = updates[entry["id"]]
+    return replace_control(path, replacement, lambda: replace_control(
+        metadata_path, metadata, lambda: replace_control(index_path, revised, run)
+    ))
+
+
+def smoke(root, tools, history):
     if any(part.startswith("attempt-") for part in root.parts):
         raise ValueError("use a dedicated infrastructure directory")
     root.mkdir(parents=True)
-    source, baseline, candidate, fixtures = initialize(root)
-    manifest = {"stage": 6, "frozenAt": capture.now(), "candidateCommit": candidate, "baselineCommit": baseline,
-                "checks": [], "verification": [], "conditions": [],
-                "plans": {"development": {"sha256": fixtures["Sample.java"]}, "acceptance": {"sha256": fixtures["browser.mjs"]}}}
+    source, baseline, pin, fixtures = initialize(root, history)
+    area, manifest, manifest_hash, candidate, checks = freeze_sample(source, baseline, pin, fixtures)
+    runner = root / "runner"
+    clone(source, runner)
+    (root / "approved-tools").mkdir()
+    for name in stage6.PROTECTED_FILES:
+        (root / "approved-tools" / name).write_bytes(stage6.git_blob(source, baseline, f"scripts/acceptance/{name}"))
     identity = {"mode": "infrastructure", "attempt": 1, "runId": secrets.token_hex(16),
                 "sessionId": "developer-infrastructure-selftest", "candidateCommit": candidate,
                 "sourceCommit": candidate, "target": "candidate"}
     started = capture.now()
     evidence, commands, actual_checks = [], [], []
-    for ident, check_id, cases in [
-        ("STAGE6-BROWSER", "S6-04", ["browser-reads-managed-backend"]),
-        ("STAGE6-JVM-RECOVERY", "S6-18", ["persisted-rows-1", "persisted-rows-2"]),
-    ]:
-        definition = definition_for(ident, fixtures)
-        manifest["verification"].append({"id": ident, "target": "candidate", "required": True, "capture": definition})
-        manifest["checks"].append({"id": check_id, "required": True, "applicability": "ALWAYS",
-                                   "verificationIds": [ident], "assertions": {ident: cases}})
-        paths, command = collect(source, root, {**identity, "verificationId": ident, "definition": definition}, tools, check_id)
+    for check_id, ident, target, _, definition in checks:
+        paths, command = collect(runner, root, {**identity, "verificationId": ident, "definition": definition, "target": target},
+                                 tools, check_id)
         evidence.extend(paths)
         commands.append(command)
         actual_checks.append({"id": check_id, "required": True, "status": "PASSED",
                               "evidenceRefs": [item["id"] for item in paths]})
     index = {"schemaVersion": 1, "baselineCommit": baseline, "candidateCommit": candidate,
              "evidenceRoots": [str(root)], "evidence": evidence}
-    capture.write_json(root / "sample-evidence-index.json", index)
-    capture.write_json(root / "sample-configuration.json", manifest)
-    manifest_hash = capture.file_digest(root / "sample-configuration.json")
+    actual_checks.append({"id": "G-13", "required": True, "status": "PASSED", "evidenceRefs": actual_checks[0]["evidenceRefs"]})
+    for asset in evidence:
+        if "G-01" in asset["checkIds"]:
+            asset["checkIds"].append("G-13")
     result = {"schemaVersion": 1, "stage": 6, "attempt": 1, "baselineCommit": baseline, "candidateCommit": candidate,
-              "checkManifestSha256": manifest_hash, "planSha256": fixtures["Sample.java"],
-              "acceptanceSha256": fixtures["browser.mjs"], "checks": actual_checks, "conditions": [], "issues": [],
+              "status": "PASSED", "checkManifestSha256": manifest_hash,
+              "planSha256": manifest["plans"]["development"]["sha256"],
+              "acceptanceSha256": manifest["plans"]["acceptance"]["sha256"], "checks": actual_checks,
+              "conditions": [{"id": c["id"], "status": "EVALUATED_BY_GATE" if c["enabled"] else "NOT_APPLICABLE"}
+                             for c in manifest["conditions"]], "issues": [],
               "commands": commands, "execution": {"runId": identity["runId"], "startedAt": started},
               "reviewer": {"role": "REVIEWER", "sessionId": identity["sessionId"], "attestedAt": capture.now()}}
-    index_assets = gate.verify_index(index, baseline, candidate)
+    report_input = area / "attempt-01"
+    report_input.mkdir()
+    result_path = report_input / "result.json"
+    index_path = report_input / "evidence-index.json"
+    capture.write_json(result_path, result)
+    capture.write_json(index_path, index)
     table = "\n".join(f"| {entry['id']} | {entry['status']} |" for entry in actual_checks)
-    count = gate.verify_review(manifest, result, table, index_assets, manifest_hash, 1)
-    commands_checked, _ = stage6.verify_commands(manifest, result, index_assets, mode="infrastructure")
-    negative = reject_changed_runtime(root, source, definition_for("STAGE6-JVM-RECOVERY", fixtures))
-    negative.append(expect_rejection(lambda: stage6.verify_commands(manifest, result, index_assets),
-                                     "capture differs from candidate"))
+    review = report_input / "review.md"
+    review.write_text("## Overall decision\n\nPASSED\n\n" + table + "\n", encoding="utf-8")
+    positive = execute_cli(root, source, baseline, "cli-positive")
+    negative = reject_changed_runtime(root, runner, definition_for("STAGE6-JVM-RECOVERY", fixtures))
+    execute_cli(root, source, baseline, "cli-formal-refusal", "may not be mixed", fixture=False)
+    missing = next(item for item in evidence if item["kind"] == "HTTP_SSE_TRACE")
+    replace_control(index_path, {**index, "evidence": [item for item in evidence if item != missing]},
+                    lambda: execute_cli(root, source, baseline, "cli-missing-evidence", "evidence"))
+    replace_control(result_path, {**result, "status": "FAILED"},
+                    lambda: execute_cli(root, source, baseline, "cli-overall-mismatch", "overall decisions differ"))
+    for decision in ("FAILED", "BLOCKED"):
+        text = f"## Overall decision\n\n{decision}\n\n{table}\n".encode()
+        replace_control(result_path, {**result, "status": decision}, lambda: replace_control(
+            review, text, lambda: execute_cli(root, source, baseline, f"cli-overall-{decision.lower()}",
+                                              f"reviewer overall status is {decision}")
+        ))
+    failed = copy.deepcopy(result)
+    failed["checks"][0]["status"] = "FAILED"
+    replace_control(result_path, failed, lambda: execute_cli(
+        root, source, baseline, "cli-failed-check", "required review check G-01: FAILED"
+    ))
+    major = {**result, "issues": [{"id": "SAMPLE-MAJOR", "severity": "MAJOR", "status": "OPEN", "checkId": "G-01"}]}
+    replace_control(result_path, major, lambda: execute_cli(root, source, baseline, "cli-open-major", "unresolved MAJOR"))
+    replace_control(result_path, {**result, "candidateCommit": baseline},
+                    lambda: execute_cli(root, source, baseline, "cli-candidate-mismatch", "candidateCommit mismatch"))
+    changed = copy.deepcopy(result)
+    changed["commands"][1]["command"] += " --different"
+    replace_control(result_path, changed, lambda: execute_cli(root, source, baseline, "cli-command-mismatch", "attested execution"))
+    controls = [
+        ("ASSERTIONS", "assertion-mismatch", lambda p: p["assertions"][0].update(id="different-case"), "observed browser scenario"),
+        ("HTTP_SSE_TRACE", "missing-sse", lambda p: p["observations"].pop(), "required HTTP/SSE observations"),
+        ("HTTP_SSE_TRACE", "mock-http", lambda p: p.update(observations=[{"note": "ordinary local test response"}]),
+         "independent DevTools observation"),
+        ("BROWSER_TRACE", "missing-reconciliation", lambda p: p["observations"][0].pop("rendered"), "state reconciliation"),
+        ("STATE_TRACE", "missing-fault", lambda p: p["observations"][0].pop("fault"), "does not reconcile"),
+        ("STATE_TRACE", "missing-snapshots", lambda p: p["observations"][0].pop("before"), "does not reconcile"),
+    ]
+    for kind, name, edit, reason in controls:
+        outcome = next(item for item in evidence if item["kind"] == kind)
+        rewrite_indexed_output(index_path, index, outcome, edit,
+                               lambda: execute_cli(root, source, baseline, "cli-" + name, reason))
     capture.write_json(root / "infrastructure-sample-report.json", {
         "schemaVersion": 1, "mode": "infrastructure", "nextStageAllowed": False,
-        "sampleValidation": "PASSED", "businessChecks": None, "checkedSampleCases": count,
-        "checkedCommandRuns": commands_checked, "sourceCommit": candidate, "infrastructureFixtureCommit": baseline,
-        "evidenceIndexSha256": capture.file_digest(root / "sample-evidence-index.json"),
+        "sampleValidation": "PASSED", "businessChecks": None, "checkedSampleCases": positive["requiredChecks"],
+        "checkedCommandRuns": positive["requiredCommandRuns"], "sourceCommit": candidate, "infrastructureFixtureCommit": baseline,
+        "evidenceIndexSha256": capture.file_digest(index_path), "checkedCLI": len(list(root.glob("cli-*.json"))),
         "runId": identity["runId"], "rejectedNegativeControls": negative,
     })
 
@@ -330,11 +550,13 @@ def main():
     parser.add_argument("--chrome", required=True, type=Path)
     parser.add_argument("--node", required=True, type=Path)
     parser.add_argument("--sqlite-jar", required=True, type=Path)
+    parser.add_argument("--history-repo", type=Path, default=Path(__file__).resolve().parents[2])
     args = parser.parse_args()
     os.environ["SAMPLE_SQLITE_JAR"] = str(args.sqlite_jar.resolve())
     java = args.java.resolve()
     javac = java.with_name("javac" + java.suffix)
-    smoke(args.output.resolve(), {"java": str(java), "javac": str(javac), "chrome": str(args.chrome), "node": str(args.node)})
+    smoke(args.output.resolve(), {"java": str(java), "javac": str(javac), "chrome": str(args.chrome), "node": str(args.node)},
+          args.history_repo.resolve())
     print("Infrastructure sample passed; this report grants no stage admission.")
     return 0
 
