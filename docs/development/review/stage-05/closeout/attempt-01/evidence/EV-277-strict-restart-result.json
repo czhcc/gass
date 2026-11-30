@@ -1,0 +1,569 @@
+{
+  "restarted": true,
+  "deliveries": [
+    [
+      3,
+      "at3"
+    ],
+    [
+      83,
+      "at83"
+    ]
+  ],
+  "resendingCommittedCommandUnchanged": true,
+  "terminalReason": "QUIESCENT",
+  "events": [
+    {
+      "runId": "7770fe83-0b64-4ed7-9ab5-f9618d723a4c",
+      "sequence": 1,
+      "eventType": "RUN_STARTED",
+      "simulationTime": 0,
+      "agentId": null,
+      "payload": {
+        "outputVersion": 0,
+        "actionOrigin": "INITIALIZATION",
+        "mode": "EVENT_DRIVEN",
+        "status": "PAUSED"
+      }
+    },
+    {
+      "runId": "7770fe83-0b64-4ed7-9ab5-f9618d723a4c",
+      "sequence": 2,
+      "eventType": "SIMULATION_EVENT_SCHEDULED",
+      "simulationTime": 0,
+      "agentId": null,
+      "payload": {
+        "dueTime": 3,
+        "scheduledEventId": "at3",
+        "priority": 0,
+        "input": {
+          "eventType": "USER_NOTE",
+          "targetId": "document_f",
+          "simulationTime": 3,
+          "parameters": {
+            "note": "review sample"
+          }
+        }
+      }
+    },
+    {
+      "runId": "7770fe83-0b64-4ed7-9ab5-f9618d723a4c",
+      "sequence": 3,
+      "eventType": "SIMULATION_EVENT_SCHEDULED",
+      "simulationTime": 0,
+      "agentId": null,
+      "payload": {
+        "dueTime": 83,
+        "scheduledEventId": "at83",
+        "priority": 0,
+        "input": {
+          "eventType": "USER_NOTE",
+          "targetId": "document_f",
+          "simulationTime": 83,
+          "parameters": {
+            "note": "review sample"
+          }
+        }
+      }
+    },
+    {
+      "runId": "7770fe83-0b64-4ed7-9ab5-f9618d723a4c",
+      "sequence": 4,
+      "eventType": "SIMULATION_CLOCK_ADVANCED",
+      "simulationTime": 3,
+      "agentId": null,
+      "payload": {
+        "previousTime": 0,
+        "stateVersion": 0
+      }
+    },
+    {
+      "runId": "7770fe83-0b64-4ed7-9ab5-f9618d723a4c",
+      "sequence": 5,
+      "eventType": "SIMULATION_EVENT_CREATED",
+      "simulationTime": 3,
+      "agentId": null,
+      "payload": {
+        "eventType": "USER_NOTE",
+        "targetId": "document_f",
+        "simulationTime": 3,
+        "parameters": {
+          "note": "review sample"
+        },
+        "scheduledEventId": "at3",
+        "dueTime": 3,
+        "enqueueSequence": 1,
+        "priority": 0
+      }
+    },
+    {
+      "runId": "7770fe83-0b64-4ed7-9ab5-f9618d723a4c",
+      "sequence": 6,
+      "eventType": "REASONING_ROUND_STARTED",
+      "simulationTime": 3,
+      "agentId": null,
+      "payload": {
+        "inputVersion": 0,
+        "round": 1
+      }
+    },
+    {
+      "runId": "7770fe83-0b64-4ed7-9ab5-f9618d723a4c",
+      "sequence": 7,
+      "eventType": "AGENT_STARTED",
+      "simulationTime": 3,
+      "agentId": "observer",
+      "payload": {
+        "modelMode": "MOCK",
+        "round": 1
+      }
+    },
+    {
+      "runId": "7770fe83-0b64-4ed7-9ab5-f9618d723a4c",
+      "sequence": 8,
+      "eventType": "AGENT_OBSERVATION",
+      "simulationTime": 3,
+      "agentId": "observer",
+      "payload": {
+        "observation": {
+          "runId": "7770fe83-0b64-4ed7-9ab5-f9618d723a4c",
+          "simulationTime": 3,
+          "version": 0,
+          "entities": [
+            {
+              "id": "document_f",
+              "type": "DOCUMENT",
+              "name": "文件 F",
+              "properties": {
+                "reviewed": false
+              }
+            }
+          ],
+          "relations": [],
+          "feedback": [],
+          "visibleEvents": [
+            {
+              "eventType": "USER_NOTE",
+              "targetId": "document_f",
+              "simulationTime": 3,
+              "parameters": {
+                "note": "review sample"
+              },
+              "scheduledEventId": "at3",
+              "dueTime": 3,
+              "enqueueSequence": 1,
+              "priority": 0
+            }
+          ],
+          "availableActions": [
+            {
+              "targetKind": "ENTITY",
+              "targetId": "document_f",
+              "targetName": "文件 F",
+              "type": "DOCUMENT",
+              "action": {
+                "actionType": "ANALYZE_RELATIONS",
+                "nameZh": "分析关系",
+                "nameEn": "Analyze relations",
+                "description": "只读分析当前对象的关系，不修改图谱；路径可达不代表已经发生泄密。",
+                "parametersSchema": {
+                  "required": [],
+                  "additionalProperties": false,
+                  "properties": {},
+                  "type": "object"
+                },
+                "preconditions": [],
+                "effect": "READ_ONLY",
+                "program": {
+                  "version": 1,
+                  "conditions": [],
+                  "operations": [],
+                  "parameterOptions": {}
+                }
+              },
+              "available": true,
+              "unavailableReason": "",
+              "sourceIds": [],
+              "parameterOptions": {}
+            }
+          ],
+          "domainCode": "information"
+        }
+      }
+    },
+    {
+      "runId": "7770fe83-0b64-4ed7-9ab5-f9618d723a4c",
+      "sequence": 9,
+      "eventType": "AGENT_TOOL_CALL",
+      "simulationTime": 3,
+      "agentId": "observer",
+      "payload": {
+        "tool": "graph_search_entity",
+        "query": "document_f"
+      }
+    },
+    {
+      "runId": "7770fe83-0b64-4ed7-9ab5-f9618d723a4c",
+      "sequence": 10,
+      "eventType": "AGENT_DECISION",
+      "simulationTime": 3,
+      "agentId": "observer",
+      "payload": {
+        "runId": "7770fe83-0b64-4ed7-9ab5-f9618d723a4c",
+        "actionRunId": "23299feb-69f9-4a8f-acf9-dc7cab607c14",
+        "commandId": "legacy:3:1:observer",
+        "actorId": "observer",
+        "actionOrigin": "AGENT_ACTION",
+        "inputVersion": 0,
+        "outputVersion": 0,
+        "relatedIds": [
+          "document_f"
+        ],
+        "evidence": "HYPOTHESIS",
+        "decision": {
+          "actionType": "ANALYZE_RELATIONS",
+          "targetId": "document_f",
+          "parameters": {},
+          "reason": "Mock: choose a currently available type-owned action",
+          "targetKind": "ENTITY"
+        },
+        "origin": "AGENT"
+      }
+    },
+    {
+      "runId": "7770fe83-0b64-4ed7-9ab5-f9618d723a4c",
+      "sequence": 11,
+      "eventType": "ACTION_PROPOSED",
+      "simulationTime": 3,
+      "agentId": "observer",
+      "payload": {
+        "runId": "7770fe83-0b64-4ed7-9ab5-f9618d723a4c",
+        "actionRunId": "23299feb-69f9-4a8f-acf9-dc7cab607c14",
+        "commandId": "legacy:3:1:observer",
+        "actorId": "observer",
+        "actionOrigin": "AGENT_ACTION",
+        "inputVersion": 0,
+        "outputVersion": 0,
+        "relatedIds": [
+          "document_f"
+        ],
+        "action": {
+          "actionType": "ANALYZE_RELATIONS",
+          "targetId": "document_f",
+          "parameters": {},
+          "reason": "Mock: choose a currently available type-owned action",
+          "targetKind": "ENTITY"
+        }
+      }
+    },
+    {
+      "runId": "7770fe83-0b64-4ed7-9ab5-f9618d723a4c",
+      "sequence": 12,
+      "eventType": "ACTION_ACCEPTED",
+      "simulationTime": 3,
+      "agentId": "observer",
+      "payload": {
+        "runId": "7770fe83-0b64-4ed7-9ab5-f9618d723a4c",
+        "actionRunId": "23299feb-69f9-4a8f-acf9-dc7cab607c14",
+        "commandId": "legacy:3:1:observer",
+        "actorId": "observer",
+        "actionOrigin": "AGENT_ACTION",
+        "inputVersion": 0,
+        "outputVersion": 0,
+        "relatedIds": [
+          "document_f"
+        ],
+        "affectedRelationIds": [],
+        "targetId": "document_f",
+        "targetKind": "ENTITY",
+        "code": "ACTION_ACCEPTED",
+        "reason": "Read-only analysis recorded; connectivity is not propagation evidence",
+        "actionType": "ANALYZE_RELATIONS"
+      }
+    },
+    {
+      "runId": "7770fe83-0b64-4ed7-9ab5-f9618d723a4c",
+      "sequence": 13,
+      "eventType": "REASONING_ROUND_FINISHED",
+      "simulationTime": 3,
+      "agentId": null,
+      "payload": {
+        "round": 1,
+        "stateVersion": 0,
+        "inputVersion": 0
+      }
+    },
+    {
+      "runId": "7770fe83-0b64-4ed7-9ab5-f9618d723a4c",
+      "sequence": 14,
+      "eventType": "SIMULATION_CLOCK_ADVANCED",
+      "simulationTime": 83,
+      "agentId": null,
+      "payload": {
+        "previousTime": 3,
+        "stateVersion": 0
+      }
+    },
+    {
+      "runId": "7770fe83-0b64-4ed7-9ab5-f9618d723a4c",
+      "sequence": 15,
+      "eventType": "SIMULATION_EVENT_CREATED",
+      "simulationTime": 83,
+      "agentId": null,
+      "payload": {
+        "eventType": "USER_NOTE",
+        "targetId": "document_f",
+        "simulationTime": 83,
+        "parameters": {
+          "note": "review sample"
+        },
+        "scheduledEventId": "at83",
+        "dueTime": 83,
+        "enqueueSequence": 2,
+        "priority": 0
+      }
+    },
+    {
+      "runId": "7770fe83-0b64-4ed7-9ab5-f9618d723a4c",
+      "sequence": 16,
+      "eventType": "REASONING_ROUND_STARTED",
+      "simulationTime": 83,
+      "agentId": null,
+      "payload": {
+        "inputVersion": 0,
+        "round": 2
+      }
+    },
+    {
+      "runId": "7770fe83-0b64-4ed7-9ab5-f9618d723a4c",
+      "sequence": 17,
+      "eventType": "AGENT_STARTED",
+      "simulationTime": 83,
+      "agentId": "observer",
+      "payload": {
+        "modelMode": "MOCK",
+        "round": 2
+      }
+    },
+    {
+      "runId": "7770fe83-0b64-4ed7-9ab5-f9618d723a4c",
+      "sequence": 18,
+      "eventType": "AGENT_OBSERVATION",
+      "simulationTime": 83,
+      "agentId": "observer",
+      "payload": {
+        "observation": {
+          "runId": "7770fe83-0b64-4ed7-9ab5-f9618d723a4c",
+          "simulationTime": 83,
+          "version": 0,
+          "entities": [
+            {
+              "id": "document_f",
+              "type": "DOCUMENT",
+              "name": "文件 F",
+              "properties": {
+                "reviewed": false
+              }
+            }
+          ],
+          "relations": [],
+          "feedback": [
+            "{\"runId\":\"7770fe83-0b64-4ed7-9ab5-f9618d723a4c\",\"actionRunId\":\"23299feb-69f9-4a8f-acf9-dc7cab607c14\",\"commandId\":\"legacy:3:1:observer\",\"actorId\":\"observer\",\"actionOrigin\":\"AGENT_ACTION\",\"inputVersion\":0,\"outputVersion\":0,\"relatedIds\":[\"document_f\"],\"affectedRelationIds\":[],\"targetId\":\"document_f\",\"targetKind\":\"ENTITY\",\"code\":\"ACTION_ACCEPTED\",\"reason\":\"Read-only analysis recorded; connectivity is not propagation evidence\",\"actionType\":\"ANALYZE_RELATIONS\"}"
+          ],
+          "visibleEvents": [
+            {
+              "eventType": "USER_NOTE",
+              "targetId": "document_f",
+              "simulationTime": 3,
+              "parameters": {
+                "note": "review sample"
+              },
+              "scheduledEventId": "at3",
+              "dueTime": 3,
+              "enqueueSequence": 1,
+              "priority": 0
+            },
+            {
+              "eventType": "USER_NOTE",
+              "targetId": "document_f",
+              "simulationTime": 83,
+              "parameters": {
+                "note": "review sample"
+              },
+              "scheduledEventId": "at83",
+              "dueTime": 83,
+              "enqueueSequence": 2,
+              "priority": 0
+            }
+          ],
+          "availableActions": [
+            {
+              "targetKind": "ENTITY",
+              "targetId": "document_f",
+              "targetName": "文件 F",
+              "type": "DOCUMENT",
+              "action": {
+                "actionType": "ANALYZE_RELATIONS",
+                "nameZh": "分析关系",
+                "nameEn": "Analyze relations",
+                "description": "只读分析当前对象的关系，不修改图谱；路径可达不代表已经发生泄密。",
+                "parametersSchema": {
+                  "required": [],
+                  "additionalProperties": false,
+                  "properties": {},
+                  "type": "object"
+                },
+                "preconditions": [],
+                "effect": "READ_ONLY",
+                "program": {
+                  "version": 1,
+                  "conditions": [],
+                  "operations": [],
+                  "parameterOptions": {}
+                }
+              },
+              "available": true,
+              "unavailableReason": "",
+              "sourceIds": [],
+              "parameterOptions": {}
+            }
+          ],
+          "domainCode": "information"
+        }
+      }
+    },
+    {
+      "runId": "7770fe83-0b64-4ed7-9ab5-f9618d723a4c",
+      "sequence": 19,
+      "eventType": "AGENT_TOOL_CALL",
+      "simulationTime": 83,
+      "agentId": "observer",
+      "payload": {
+        "tool": "graph_search_entity",
+        "query": "document_f"
+      }
+    },
+    {
+      "runId": "7770fe83-0b64-4ed7-9ab5-f9618d723a4c",
+      "sequence": 20,
+      "eventType": "AGENT_DECISION",
+      "simulationTime": 83,
+      "agentId": "observer",
+      "payload": {
+        "runId": "7770fe83-0b64-4ed7-9ab5-f9618d723a4c",
+        "actionRunId": "a9544f2c-8354-4d37-b4a2-87b125f6f4bc",
+        "commandId": "legacy:83:2:observer",
+        "actorId": "observer",
+        "actionOrigin": "AGENT_ACTION",
+        "inputVersion": 0,
+        "outputVersion": 0,
+        "relatedIds": [
+          "document_f"
+        ],
+        "decision": {
+          "actionType": "ANALYZE_RELATIONS",
+          "targetId": "document_f",
+          "parameters": {},
+          "reason": "Mock: choose a currently available type-owned action",
+          "targetKind": "ENTITY"
+        },
+        "origin": "AGENT",
+        "evidence": "HYPOTHESIS"
+      }
+    },
+    {
+      "runId": "7770fe83-0b64-4ed7-9ab5-f9618d723a4c",
+      "sequence": 21,
+      "eventType": "ACTION_PROPOSED",
+      "simulationTime": 83,
+      "agentId": "observer",
+      "payload": {
+        "runId": "7770fe83-0b64-4ed7-9ab5-f9618d723a4c",
+        "actionRunId": "a9544f2c-8354-4d37-b4a2-87b125f6f4bc",
+        "commandId": "legacy:83:2:observer",
+        "actorId": "observer",
+        "actionOrigin": "AGENT_ACTION",
+        "inputVersion": 0,
+        "outputVersion": 0,
+        "relatedIds": [
+          "document_f"
+        ],
+        "action": {
+          "actionType": "ANALYZE_RELATIONS",
+          "targetId": "document_f",
+          "parameters": {},
+          "reason": "Mock: choose a currently available type-owned action",
+          "targetKind": "ENTITY"
+        }
+      }
+    },
+    {
+      "runId": "7770fe83-0b64-4ed7-9ab5-f9618d723a4c",
+      "sequence": 22,
+      "eventType": "ACTION_ACCEPTED",
+      "simulationTime": 83,
+      "agentId": "observer",
+      "payload": {
+        "runId": "7770fe83-0b64-4ed7-9ab5-f9618d723a4c",
+        "actionRunId": "a9544f2c-8354-4d37-b4a2-87b125f6f4bc",
+        "commandId": "legacy:83:2:observer",
+        "actorId": "observer",
+        "actionOrigin": "AGENT_ACTION",
+        "inputVersion": 0,
+        "outputVersion": 0,
+        "relatedIds": [
+          "document_f"
+        ],
+        "affectedRelationIds": [],
+        "targetId": "document_f",
+        "targetKind": "ENTITY",
+        "code": "ACTION_ACCEPTED",
+        "reason": "Read-only analysis recorded; connectivity is not propagation evidence",
+        "actionType": "ANALYZE_RELATIONS"
+      }
+    },
+    {
+      "runId": "7770fe83-0b64-4ed7-9ab5-f9618d723a4c",
+      "sequence": 23,
+      "eventType": "REASONING_ROUND_FINISHED",
+      "simulationTime": 83,
+      "agentId": null,
+      "payload": {
+        "round": 2,
+        "stateVersion": 0,
+        "inputVersion": 0
+      }
+    },
+    {
+      "runId": "7770fe83-0b64-4ed7-9ab5-f9618d723a4c",
+      "sequence": 24,
+      "eventType": "SCENARIO_EVALUATED",
+      "simulationTime": 83,
+      "agentId": null,
+      "payload": {
+        "pendingWork": 0,
+        "queueState": "QUIESCENT",
+        "objectiveStatus": "UNVERIFIABLE",
+        "outcome": {
+          "result": "NO_CONDITIONS",
+          "evaluatedRound": 2,
+          "version": 0,
+          "conditions": []
+        }
+      }
+    },
+    {
+      "runId": "7770fe83-0b64-4ed7-9ab5-f9618d723a4c",
+      "sequence": 25,
+      "eventType": "RUN_COMPLETED",
+      "simulationTime": 83,
+      "agentId": null,
+      "payload": {
+        "reasonCode": "QUIESCENT",
+        "queueState": "QUIESCENT",
+        "objectiveStatus": "UNVERIFIABLE",
+        "pendingWork": 0
+      }
+    }
+  ]
+}

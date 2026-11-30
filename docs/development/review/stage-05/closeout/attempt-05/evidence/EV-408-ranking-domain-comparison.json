@@ -1,0 +1,628 @@
+[
+  {
+    "case": "all-paths-no-target",
+    "goal": "Rank all paths from document_f within the current authorized run graph.",
+    "contract": {
+      "schemaVersion": 1,
+      "parserVersion": 1,
+      "objectiveSha256": "6deb47d785cb179830b84d3e25228b584ebf4a6b2768db572f1fac672f5f757b",
+      "resolution": "RESOLVED",
+      "scope": "RUN_GRAPH",
+      "completeness": "DOMAIN",
+      "proof": "PATH_RANKING",
+      "binding": {
+        "from": "document_f",
+        "pathRanking": {
+          "endpointMode": "ALL_REACHABLE_ENDPOINTS",
+          "metric": "DISTINCT_OBJECT_COUNT",
+          "chooseOrigin": false,
+          "allowedTypes": [
+            "DOCUMENT",
+            "ORGANIZATION",
+            "PERSON",
+            "SYSTEM"
+          ]
+        }
+      }
+    },
+    "graphQuery": {
+      "from": "document_f",
+      "rankByType": "PERSON"
+    },
+    "scopeIds": [
+      "document_f",
+      "organization_d",
+      "person_a",
+      "person_b",
+      "person_c",
+      "system_s",
+      "system_t"
+    ],
+    "pathRanking": {
+      "maxCount": 2,
+      "depthLimited": false,
+      "candidatePaths": 6,
+      "from": "document_f",
+      "to": "",
+      "rankByType": "PERSON",
+      "paths": [
+        [
+          "document_f",
+          "person_a",
+          "person_c"
+        ],
+        [
+          "document_f",
+          "person_a",
+          "person_c",
+          "organization_d"
+        ]
+      ],
+      "searchBudgetExhausted": false,
+      "complete": true,
+      "tieCount": 2,
+      "maxDepth": 64,
+      "tiesTruncated": false,
+      "metric": "DISTINCT_OBJECT_COUNT"
+    },
+    "graphSequence": 10,
+    "simulationTime": 0,
+    "savedCompletion": [
+      {
+        "runId": "0cd87c65-3be0-4df3-8be1-947e15388926",
+        "sequence": 14,
+        "eventType": "OBJECTIVE_COMPLETION_RECORDED",
+        "simulationTime": 0,
+        "agentId": "lead",
+        "payload": {
+          "evidenceSequences": [
+            10
+          ],
+          "summary": "在当前授权运行图谱中，从 document_f 出发，按 PERSON 类型，路径排名的最高计数为 2，路径示例 [[\"document_f\",\"person_a\",\"person_c\"],[\"document_f\",\"person_a\",\"person_c\",\"organization_d\"]]。外部全量数据未验证。",
+          "round": 1,
+          "version": 0,
+          "goalScope": "RUN_GRAPH",
+          "objectiveContractSha256": "c4b3d1eb96fd014b3c2890d00ca8248aa0e13bd1930bc8372b3906f5f06a985f",
+          "coverageRevision": 0
+        }
+      }
+    ],
+    "deferred": [],
+    "evaluations": [
+      {
+        "runId": "0cd87c65-3be0-4df3-8be1-947e15388926",
+        "sequence": 19,
+        "eventType": "SCENARIO_EVALUATED",
+        "simulationTime": 0,
+        "agentId": null,
+        "payload": {
+          "objectiveStatus": "ANSWERED",
+          "queueState": "QUIESCENT",
+          "pendingWork": 0,
+          "outcome": {
+            "result": "NO_CONDITIONS",
+            "evaluatedRound": 1,
+            "version": 0,
+            "conditions": []
+          }
+        }
+      }
+    ],
+    "terminationReason": "OBJECTIVE_REVIEW_COMPLETED"
+  },
+  {
+    "case": "all-paths-one-target",
+    "goal": "Rank all paths from document_f within the current authorized run graph.",
+    "contract": {
+      "schemaVersion": 1,
+      "parserVersion": 1,
+      "objectiveSha256": "6deb47d785cb179830b84d3e25228b584ebf4a6b2768db572f1fac672f5f757b",
+      "resolution": "RESOLVED",
+      "scope": "RUN_GRAPH",
+      "completeness": "DOMAIN",
+      "proof": "PATH_RANKING",
+      "binding": {
+        "from": "document_f",
+        "pathRanking": {
+          "endpointMode": "ALL_REACHABLE_ENDPOINTS",
+          "metric": "DISTINCT_OBJECT_COUNT",
+          "chooseOrigin": false,
+          "allowedTypes": [
+            "DOCUMENT",
+            "ORGANIZATION",
+            "PERSON",
+            "SYSTEM"
+          ]
+        }
+      }
+    },
+    "graphQuery": {
+      "from": "document_f",
+      "rankByType": "PERSON",
+      "to": "person_a"
+    },
+    "scopeIds": [
+      "document_f",
+      "organization_d",
+      "person_a",
+      "person_b",
+      "person_c",
+      "system_s",
+      "system_t"
+    ],
+    "pathRanking": {
+      "maxCount": 1,
+      "depthLimited": false,
+      "candidatePaths": 1,
+      "from": "document_f",
+      "to": "person_a",
+      "rankByType": "PERSON",
+      "paths": [
+        [
+          "document_f",
+          "person_a"
+        ]
+      ],
+      "searchBudgetExhausted": false,
+      "complete": true,
+      "tieCount": 1,
+      "maxDepth": 64,
+      "tiesTruncated": false,
+      "metric": "DISTINCT_OBJECT_COUNT"
+    },
+    "graphSequence": 10,
+    "simulationTime": 0,
+    "savedCompletion": [],
+    "deferred": [
+      {
+        "runId": "3b0ac26f-e9a2-46ea-b400-e2fbac7f8070",
+        "sequence": 14,
+        "eventType": "OBJECTIVE_COMPLETION_DEFERRED",
+        "simulationTime": 0,
+        "agentId": "lead",
+        "payload": {
+          "version": 0,
+          "goalScope": "RUN_GRAPH",
+          "objectiveContractSha256": "c4b3d1eb96fd014b3c2890d00ca8248aa0e13bd1930bc8372b3906f5f06a985f",
+          "reasonCode": "EVIDENCE_UNAVAILABLE",
+          "round": 1,
+          "remediation": "Omit to in graph_path to rank paths to all reachable endpoints.",
+          "coverageRevision": 0
+        }
+      }
+    ],
+    "evaluations": [
+      {
+        "runId": "3b0ac26f-e9a2-46ea-b400-e2fbac7f8070",
+        "sequence": 19,
+        "eventType": "SCENARIO_EVALUATED",
+        "simulationTime": 0,
+        "agentId": null,
+        "payload": {
+          "objectiveStatus": "UNVERIFIABLE",
+          "queueState": "QUIESCENT",
+          "pendingWork": 0,
+          "outcome": {
+            "result": "NO_CONDITIONS",
+            "evaluatedRound": 1,
+            "version": 0,
+            "conditions": []
+          }
+        }
+      }
+    ],
+    "terminationReason": "OBJECTIVE_NOT_VERIFIABLE"
+  },
+  {
+    "case": "targeted-match",
+    "goal": "Rank paths from document_f to person_a within the current authorized run graph.",
+    "contract": {
+      "schemaVersion": 1,
+      "parserVersion": 1,
+      "objectiveSha256": "71fc012baf00f4e12fab065297a36d6252bb944adbe83bcd70bd2dea78cce554",
+      "resolution": "RESOLVED",
+      "scope": "RUN_GRAPH",
+      "completeness": "QUERY",
+      "proof": "PATH_RANKING",
+      "binding": {
+        "from": "document_f",
+        "to": "person_a",
+        "pathRanking": {
+          "endpointMode": "FIXED_ENDPOINT",
+          "metric": "DISTINCT_OBJECT_COUNT",
+          "chooseOrigin": false,
+          "allowedTypes": [
+            "DOCUMENT",
+            "ORGANIZATION",
+            "PERSON",
+            "SYSTEM"
+          ]
+        }
+      }
+    },
+    "graphQuery": {
+      "from": "document_f",
+      "rankByType": "PERSON",
+      "to": "person_a"
+    },
+    "scopeIds": [
+      "document_f",
+      "organization_d",
+      "person_a",
+      "person_b",
+      "person_c",
+      "system_s",
+      "system_t"
+    ],
+    "pathRanking": {
+      "maxCount": 1,
+      "depthLimited": false,
+      "candidatePaths": 1,
+      "from": "document_f",
+      "to": "person_a",
+      "rankByType": "PERSON",
+      "paths": [
+        [
+          "document_f",
+          "person_a"
+        ]
+      ],
+      "searchBudgetExhausted": false,
+      "complete": true,
+      "tieCount": 1,
+      "maxDepth": 64,
+      "tiesTruncated": false,
+      "metric": "DISTINCT_OBJECT_COUNT"
+    },
+    "graphSequence": 10,
+    "simulationTime": 0,
+    "savedCompletion": [
+      {
+        "runId": "a96334f8-2a5d-44f3-8092-87a59c755e18",
+        "sequence": 14,
+        "eventType": "OBJECTIVE_COMPLETION_RECORDED",
+        "simulationTime": 0,
+        "agentId": "lead",
+        "payload": {
+          "evidenceSequences": [
+            10
+          ],
+          "summary": "在当前授权运行图谱中，从 document_f 出发，按 PERSON 类型，路径排名的最高计数为 1，路径示例 [[\"document_f\",\"person_a\"]]。外部全量数据未验证。",
+          "round": 1,
+          "version": 0,
+          "goalScope": "RUN_GRAPH",
+          "objectiveContractSha256": "6ee4f1b4eb240fec2b468211cb0f31743e16a5f30a809cb91a2c58130dafab69",
+          "coverageRevision": 0
+        }
+      }
+    ],
+    "deferred": [],
+    "evaluations": [
+      {
+        "runId": "a96334f8-2a5d-44f3-8092-87a59c755e18",
+        "sequence": 19,
+        "eventType": "SCENARIO_EVALUATED",
+        "simulationTime": 0,
+        "agentId": null,
+        "payload": {
+          "objectiveStatus": "ANSWERED",
+          "queueState": "QUIESCENT",
+          "pendingWork": 0,
+          "outcome": {
+            "result": "NO_CONDITIONS",
+            "evaluatedRound": 1,
+            "version": 0,
+            "conditions": []
+          }
+        }
+      }
+    ],
+    "terminationReason": "OBJECTIVE_REVIEW_COMPLETED"
+  },
+  {
+    "case": "targeted-mismatch",
+    "goal": "Rank paths from document_f to person_c within the current authorized run graph.",
+    "contract": {
+      "schemaVersion": 1,
+      "parserVersion": 1,
+      "objectiveSha256": "e5d44cd5ca2b14813540a969db93220e37a39ec80b22f0e27c24126c6af7dce2",
+      "resolution": "RESOLVED",
+      "scope": "RUN_GRAPH",
+      "completeness": "QUERY",
+      "proof": "PATH_RANKING",
+      "binding": {
+        "from": "document_f",
+        "to": "person_c",
+        "pathRanking": {
+          "endpointMode": "FIXED_ENDPOINT",
+          "metric": "DISTINCT_OBJECT_COUNT",
+          "chooseOrigin": false,
+          "allowedTypes": [
+            "DOCUMENT",
+            "ORGANIZATION",
+            "PERSON",
+            "SYSTEM"
+          ]
+        }
+      }
+    },
+    "graphQuery": {
+      "from": "document_f",
+      "rankByType": "PERSON",
+      "to": "person_a"
+    },
+    "scopeIds": [
+      "document_f",
+      "organization_d",
+      "person_a",
+      "person_b",
+      "person_c",
+      "system_s",
+      "system_t"
+    ],
+    "pathRanking": {
+      "maxCount": 1,
+      "depthLimited": false,
+      "candidatePaths": 1,
+      "from": "document_f",
+      "to": "person_a",
+      "rankByType": "PERSON",
+      "paths": [
+        [
+          "document_f",
+          "person_a"
+        ]
+      ],
+      "searchBudgetExhausted": false,
+      "complete": true,
+      "tieCount": 1,
+      "maxDepth": 64,
+      "tiesTruncated": false,
+      "metric": "DISTINCT_OBJECT_COUNT"
+    },
+    "graphSequence": 10,
+    "simulationTime": 0,
+    "savedCompletion": [],
+    "deferred": [
+      {
+        "runId": "747fef86-aa0d-422c-a14f-be6ec5342e24",
+        "sequence": 14,
+        "eventType": "OBJECTIVE_COMPLETION_DEFERRED",
+        "simulationTime": 0,
+        "agentId": "lead",
+        "payload": {
+          "version": 0,
+          "goalScope": "RUN_GRAPH",
+          "objectiveContractSha256": "bdb2d0c8c55bb3a9c6c4dff5cff2d4476cf592aa08098ffddf8e895acf1240f4",
+          "reasonCode": "EVIDENCE_UNAVAILABLE",
+          "round": 1,
+          "remediation": "Run graph_path with to set to the endpoint fixed in the objective.",
+          "coverageRevision": 0
+        }
+      }
+    ],
+    "evaluations": [
+      {
+        "runId": "747fef86-aa0d-422c-a14f-be6ec5342e24",
+        "sequence": 19,
+        "eventType": "SCENARIO_EVALUATED",
+        "simulationTime": 0,
+        "agentId": null,
+        "payload": {
+          "objectiveStatus": "UNVERIFIABLE",
+          "queueState": "QUIESCENT",
+          "pendingWork": 0,
+          "outcome": {
+            "result": "NO_CONDITIONS",
+            "evaluatedRound": 1,
+            "version": 0,
+            "conditions": []
+          }
+        }
+      }
+    ],
+    "terminationReason": "OBJECTIVE_NOT_VERIFIABLE"
+  },
+  {
+    "case": "timed-positive",
+    "goal": "At tick 0, rank paths from document_f to person_a within the current authorized run graph.",
+    "contract": {
+      "schemaVersion": 1,
+      "parserVersion": 1,
+      "objectiveSha256": "57f9f9a7b8be4deee990c559301f7a6b6a3bc80d2a611695c0333de9e1105041",
+      "resolution": "RESOLVED",
+      "scope": "RUN_GRAPH",
+      "completeness": "QUERY",
+      "proof": "PATH_RANKING",
+      "binding": {
+        "from": "document_f",
+        "to": "person_a",
+        "pathRanking": {
+          "endpointMode": "FIXED_ENDPOINT",
+          "metric": "DISTINCT_OBJECT_COUNT",
+          "chooseOrigin": false,
+          "allowedTypes": [
+            "DOCUMENT",
+            "ORGANIZATION",
+            "PERSON",
+            "SYSTEM"
+          ]
+        }
+      },
+      "timing": {
+        "observationTick": 0
+      }
+    },
+    "graphQuery": {
+      "from": "document_f",
+      "rankByType": "PERSON",
+      "to": "person_a"
+    },
+    "scopeIds": [
+      "document_f",
+      "organization_d",
+      "person_a",
+      "person_b",
+      "person_c",
+      "system_s",
+      "system_t"
+    ],
+    "pathRanking": {
+      "maxCount": 1,
+      "depthLimited": false,
+      "candidatePaths": 1,
+      "from": "document_f",
+      "to": "person_a",
+      "rankByType": "PERSON",
+      "paths": [
+        [
+          "document_f",
+          "person_a"
+        ]
+      ],
+      "searchBudgetExhausted": false,
+      "complete": true,
+      "tieCount": 1,
+      "maxDepth": 64,
+      "tiesTruncated": false,
+      "metric": "DISTINCT_OBJECT_COUNT"
+    },
+    "graphSequence": 10,
+    "simulationTime": 0,
+    "savedCompletion": [
+      {
+        "runId": "782db738-52dc-438c-8951-7d8bc47cf99e",
+        "sequence": 14,
+        "eventType": "OBJECTIVE_COMPLETION_RECORDED",
+        "simulationTime": 0,
+        "agentId": "lead",
+        "payload": {
+          "evidenceSequences": [
+            10
+          ],
+          "summary": "在当前授权运行图谱中，从 document_f 出发，按 PERSON 类型，路径排名的最高计数为 1，路径示例 [[\"document_f\",\"person_a\"]]。外部全量数据未验证。",
+          "round": 1,
+          "version": 0,
+          "goalScope": "RUN_GRAPH",
+          "objectiveContractSha256": "c1f602b84ef3fbef97b7b72a024a2754f1c0a7bd5b176cca3b896547c7a770a1",
+          "coverageRevision": 0
+        }
+      }
+    ],
+    "deferred": [],
+    "evaluations": [
+      {
+        "runId": "782db738-52dc-438c-8951-7d8bc47cf99e",
+        "sequence": 19,
+        "eventType": "SCENARIO_EVALUATED",
+        "simulationTime": 0,
+        "agentId": null,
+        "payload": {
+          "objectiveStatus": "ANSWERED",
+          "queueState": "QUIESCENT",
+          "pendingWork": 0,
+          "outcome": {
+            "result": "NO_CONDITIONS",
+            "evaluatedRound": 1,
+            "version": 0,
+            "conditions": []
+          }
+        }
+      }
+    ],
+    "terminationReason": "OBJECTIVE_REVIEW_COMPLETED"
+  },
+  {
+    "case": "unresolved-extended-domain",
+    "goal": "Rank paths from document_f within the current authorized run graph, then include entries we do not hold locally.",
+    "contract": {
+      "schemaVersion": 1,
+      "parserVersion": 1,
+      "objectiveSha256": "262e3449fb8cee732aca7bee93d5c1a35a7084c35e4cd8f792dcef2fac678fe7",
+      "resolution": "UNDETERMINED",
+      "scope": "UNDETERMINED",
+      "reason": "GOAL_SCOPE_UNDETERMINED"
+    },
+    "graphQuery": {
+      "from": "document_f",
+      "rankByType": "PERSON"
+    },
+    "scopeIds": [
+      "document_f",
+      "organization_d",
+      "person_a",
+      "person_b",
+      "person_c",
+      "system_s",
+      "system_t"
+    ],
+    "pathRanking": {
+      "maxCount": 2,
+      "depthLimited": false,
+      "candidatePaths": 6,
+      "from": "document_f",
+      "to": "",
+      "rankByType": "PERSON",
+      "paths": [
+        [
+          "document_f",
+          "person_a",
+          "person_c"
+        ],
+        [
+          "document_f",
+          "person_a",
+          "person_c",
+          "organization_d"
+        ]
+      ],
+      "searchBudgetExhausted": false,
+      "complete": true,
+      "tieCount": 2,
+      "maxDepth": 64,
+      "tiesTruncated": false,
+      "metric": "DISTINCT_OBJECT_COUNT"
+    },
+    "graphSequence": 10,
+    "simulationTime": 0,
+    "savedCompletion": [],
+    "deferred": [
+      {
+        "runId": "91abf182-30e4-4bd7-b7e1-57ecc7047e20",
+        "sequence": 14,
+        "eventType": "OBJECTIVE_COMPLETION_DEFERRED",
+        "simulationTime": 0,
+        "agentId": "lead",
+        "payload": {
+          "version": 0,
+          "goalScope": "UNDETERMINED",
+          "objectiveContractSha256": "d1d156a0f4eff953b7081bee094c6e12d3b0482946c614f695acbe04ac52b4b6",
+          "reasonCode": "GOAL_SCOPE_UNDETERMINED",
+          "round": 1,
+          "coverageRevision": 0
+        }
+      }
+    ],
+    "evaluations": [
+      {
+        "runId": "91abf182-30e4-4bd7-b7e1-57ecc7047e20",
+        "sequence": 19,
+        "eventType": "SCENARIO_EVALUATED",
+        "simulationTime": 0,
+        "agentId": null,
+        "payload": {
+          "objectiveStatus": "GOAL_SCOPE_UNDETERMINED",
+          "queueState": "QUIESCENT",
+          "pendingWork": 0,
+          "outcome": {
+            "result": "NO_CONDITIONS",
+            "evaluatedRound": 1,
+            "version": 0,
+            "conditions": []
+          }
+        }
+      }
+    ],
+    "terminationReason": "OBJECTIVE_NOT_VERIFIABLE"
+  }
+]

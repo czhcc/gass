@@ -228,3 +228,8 @@
 - STAGE05-001、STAGE05-002 复验通过，STAGE05-003 关闭。第四轮原样 6 项和新增的 19 项证明对照均通过。单终点证据被拒用于全终点目标，匹配终点和全终点查询可分别完成相应目标。
 - Stage Gate 退出 `0`，`nextStageAllowed=true`，第五阶段验收通过并获准进入第六阶段。
 - [独立验收报告](acceptance/stage-05/attempt-05/review.md) · [机器可读结果](acceptance/stage-05/attempt-05/result.json) · [证据索引](acceptance/stage-05/attempt-05/evidence-index.json) · [Stage Gate 报告](acceptance/stage-05/attempt-05/gate-report.json)
+
+## 第五阶段收尾与准入登记
+
+- 阶段五完成，通过候选 `bc16eafe3e8a058310689cff88786e1fb55ab979`。原始基线和冻结输入见总结。第五次验收为第六阶段准入依据。真实业务 MCP 条件沿用原批准。
+- 五轮正式记录保留，关键轨迹、依赖及恢复对照和独立夹具随收尾文档存档。验收 SHA 与文档合并提交分别追溯。[阶段总结](acceptance/stage-05/summary.md) · [最终架构评审](review/stage-05/final-architecture-review.md) · [关键证据](review/stage-05/closeout/README.md)

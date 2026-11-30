@@ -1,6 +1,6 @@
 # 第五阶段开发进展
 
-状态为待第五次独立验收。修复候选的完整 Git SHA 在同目录 candidate.json 单独登记。
+第五阶段已完成。第五次独立验收通过 `bc16eafe3e8a058310689cff88786e1fb55ab979`，100 项适用必验及 47 条冻结命令全部通过。三项重大缺陷已关闭，Stage Gate 退出 `0`，`nextStageAllowed=true`。真实业务 MCP 按原批准为不适用。[第五次验收](attempt-05/review.md) · [门禁](attempt-05/gate-report.json) · [阶段总结](summary.md)
 
 ## 实施范围
 

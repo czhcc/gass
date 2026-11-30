@@ -1,0 +1,5513 @@
+{
+  "pids": [
+    30120,
+    69052
+  ],
+  "runs": {
+    "/runs/2ae13be0-3532-4877-9f44-9b2a3d3d0237": {
+      "cut": "RULE_ACTION_SCHEDULED",
+      "status": 500,
+      "key": "matching",
+      "before": {
+        "state": {
+          "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+          "simulationTime": 0,
+          "version": 1,
+          "entities": [
+            {
+              "id": "A",
+              "type": "DEVICE",
+              "name": "A",
+              "properties": {
+                "status": "FAILED",
+                "simulationEvidence": "SIMULATED"
+              }
+            },
+            {
+              "id": "B",
+              "type": "SYSTEM",
+              "name": "B",
+              "properties": {
+                "status": "AVAILABLE",
+                "hasBackup": false
+              }
+            },
+            {
+              "id": "C",
+              "type": "PROCESS",
+              "name": "C",
+              "properties": {
+                "status": "RUNNING"
+              }
+            },
+            {
+              "id": "D",
+              "type": "PROCESS",
+              "name": "D",
+              "properties": {
+                "status": "RUNNING"
+              }
+            },
+            {
+              "id": "E",
+              "type": "PROCESS",
+              "name": "E",
+              "properties": {
+                "status": "RUNNING"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "BA",
+              "sourceId": "B",
+              "targetId": "A",
+              "relationType": "DEPENDS_ON",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "synthetic"
+            },
+            {
+              "id": "CB",
+              "sourceId": "C",
+              "targetId": "B",
+              "relationType": "DEPENDS_ON",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "synthetic"
+            },
+            {
+              "id": "DB",
+              "sourceId": "D",
+              "targetId": "B",
+              "relationType": "DEPENDS_ON",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "synthetic"
+            }
+          ]
+        },
+        "events": [
+          {
+            "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+            "sequence": 1,
+            "eventType": "RUN_STARTED",
+            "simulationTime": 0,
+            "agentId": null,
+            "payload": {
+              "actionOrigin": "INITIALIZATION",
+              "outputVersion": 0,
+              "status": "PAUSED",
+              "mode": "EVENT_DRIVEN"
+            }
+          },
+          {
+            "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+            "sequence": 2,
+            "eventType": "USER_INTERVENTION",
+            "simulationTime": 0,
+            "agentId": "operator",
+            "payload": {
+              "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+              "actionRunId": "df5adaaa-8d5d-4787-88d9-966b8224af4e",
+              "commandId": "initial",
+              "actorId": "operator",
+              "actionOrigin": "USER_INTERVENTION",
+              "inputVersion": 0,
+              "outputVersion": 1,
+              "relatedIds": [
+                "A"
+              ],
+              "decision": {
+                "actionType": "FAIL_DEVICE",
+                "targetId": "A",
+                "parameters": {},
+                "reason": "synthetic review",
+                "targetKind": "ENTITY"
+              },
+              "evidence": "HYPOTHESIS",
+              "origin": "USER"
+            }
+          },
+          {
+            "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+            "sequence": 3,
+            "eventType": "ACTION_PROPOSED",
+            "simulationTime": 0,
+            "agentId": "operator",
+            "payload": {
+              "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+              "actionRunId": "df5adaaa-8d5d-4787-88d9-966b8224af4e",
+              "commandId": "initial",
+              "actorId": "operator",
+              "actionOrigin": "USER_INTERVENTION",
+              "inputVersion": 0,
+              "outputVersion": 1,
+              "relatedIds": [
+                "A"
+              ],
+              "action": {
+                "actionType": "FAIL_DEVICE",
+                "targetId": "A",
+                "parameters": {},
+                "reason": "synthetic review",
+                "targetKind": "ENTITY"
+              }
+            }
+          },
+          {
+            "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+            "sequence": 4,
+            "eventType": "ACTION_ACCEPTED",
+            "simulationTime": 0,
+            "agentId": "operator",
+            "payload": {
+              "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+              "actionRunId": "df5adaaa-8d5d-4787-88d9-966b8224af4e",
+              "commandId": "initial",
+              "actorId": "operator",
+              "actionOrigin": "USER_INTERVENTION",
+              "inputVersion": 0,
+              "outputVersion": 1,
+              "relatedIds": [
+                "A"
+              ],
+              "reason": "Declarative CEL action committed as SIMULATED",
+              "code": "ACTION_ACCEPTED",
+              "targetKind": "ENTITY",
+              "targetId": "A",
+              "affectedRelationIds": [],
+              "actionType": "FAIL_DEVICE"
+            }
+          },
+          {
+            "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+            "sequence": 5,
+            "eventType": "WORLD_STATE_CHANGED",
+            "simulationTime": 0,
+            "agentId": "operator",
+            "payload": {
+              "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+              "actionRunId": "df5adaaa-8d5d-4787-88d9-966b8224af4e",
+              "commandId": "initial",
+              "actorId": "operator",
+              "actionOrigin": "USER_INTERVENTION",
+              "inputVersion": 0,
+              "outputVersion": 1,
+              "relatedIds": [
+                "A"
+              ],
+              "stateDiff": [
+                {
+                  "kind": "ENTITY",
+                  "id": "A",
+                  "operation": "UPDATED",
+                  "fields": [
+                    {
+                      "code": "properties.simulationEvidence",
+                      "beforePresent": false,
+                      "before": null,
+                      "afterPresent": true,
+                      "after": "SIMULATED"
+                    },
+                    {
+                      "code": "properties.status",
+                      "beforePresent": true,
+                      "before": "NORMAL",
+                      "afterPresent": true,
+                      "after": "FAILED"
+                    }
+                  ]
+                }
+              ],
+              "after": {
+                "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+                "simulationTime": 0,
+                "version": 1,
+                "entities": [
+                  {
+                    "id": "A",
+                    "type": "DEVICE",
+                    "name": "A",
+                    "properties": {
+                      "status": "FAILED",
+                      "simulationEvidence": "SIMULATED"
+                    }
+                  },
+                  {
+                    "id": "B",
+                    "type": "SYSTEM",
+                    "name": "B",
+                    "properties": {
+                      "status": "AVAILABLE",
+                      "hasBackup": false
+                    }
+                  },
+                  {
+                    "id": "C",
+                    "type": "PROCESS",
+                    "name": "C",
+                    "properties": {
+                      "status": "RUNNING"
+                    }
+                  },
+                  {
+                    "id": "D",
+                    "type": "PROCESS",
+                    "name": "D",
+                    "properties": {
+                      "status": "RUNNING"
+                    }
+                  },
+                  {
+                    "id": "E",
+                    "type": "PROCESS",
+                    "name": "E",
+                    "properties": {
+                      "status": "RUNNING"
+                    }
+                  }
+                ],
+                "relations": [
+                  {
+                    "id": "BA",
+                    "sourceId": "B",
+                    "targetId": "A",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  },
+                  {
+                    "id": "CB",
+                    "sourceId": "C",
+                    "targetId": "B",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  },
+                  {
+                    "id": "DB",
+                    "sourceId": "D",
+                    "targetId": "B",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  }
+                ]
+              },
+              "before": {
+                "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+                "simulationTime": 0,
+                "version": 0,
+                "entities": [
+                  {
+                    "id": "A",
+                    "type": "DEVICE",
+                    "name": "A",
+                    "properties": {
+                      "status": "NORMAL"
+                    }
+                  },
+                  {
+                    "id": "B",
+                    "type": "SYSTEM",
+                    "name": "B",
+                    "properties": {
+                      "status": "AVAILABLE",
+                      "hasBackup": false
+                    }
+                  },
+                  {
+                    "id": "C",
+                    "type": "PROCESS",
+                    "name": "C",
+                    "properties": {
+                      "status": "RUNNING"
+                    }
+                  },
+                  {
+                    "id": "D",
+                    "type": "PROCESS",
+                    "name": "D",
+                    "properties": {
+                      "status": "RUNNING"
+                    }
+                  },
+                  {
+                    "id": "E",
+                    "type": "PROCESS",
+                    "name": "E",
+                    "properties": {
+                      "status": "RUNNING"
+                    }
+                  }
+                ],
+                "relations": [
+                  {
+                    "id": "BA",
+                    "sourceId": "B",
+                    "targetId": "A",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  },
+                  {
+                    "id": "CB",
+                    "sourceId": "C",
+                    "targetId": "B",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  },
+                  {
+                    "id": "DB",
+                    "sourceId": "D",
+                    "targetId": "B",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  }
+                ]
+              },
+              "evidence": "SIMULATED",
+              "version": 1
+            }
+          },
+          {
+            "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+            "sequence": 6,
+            "eventType": "DOMAIN_EVENT_SCHEDULED",
+            "simulationTime": 0,
+            "agentId": null,
+            "payload": {
+              "priority": 0,
+              "scheduledEventId": "domain:df5adaaa-8d5d-4787-88d9-966b8224af4e",
+              "dueTime": 0,
+              "input": {
+                "stateVersion": 1,
+                "actionRunId": "df5adaaa-8d5d-4787-88d9-966b8224af4e",
+                "sourceEventRef": {
+                  "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+                  "sequence": 5
+                }
+              }
+            }
+          }
+        ],
+        "scheduling": {
+          "evaluationPolicy": {
+            "mode": "TEXT_ONLY",
+            "earliestRound": 0,
+            "earliestSimulationTime": 0,
+            "horizonSimulationTime": null,
+            "horizonRound": null,
+            "requireQuiescence": true,
+            "completionMode": "QUIESCENCE"
+          },
+          "round": 0,
+          "queueState": "PENDING",
+          "work": [
+            {
+              "id": "domain:df5adaaa-8d5d-4787-88d9-966b8224af4e",
+              "type": "DOMAIN_EVENT",
+              "dueTime": 0,
+              "priority": 0,
+              "enqueueSequence": 1,
+              "status": "PENDING",
+              "attempts": 0
+            }
+          ],
+          "policy": {
+            "contractVersion": 1,
+            "mode": "EVENT_DRIVEN",
+            "timeUnit": "TICK",
+            "maxWorkPerTime": 80
+          },
+          "mode": "EVENT_DRIVEN",
+          "simulationTime": 0,
+          "stateVersion": 1
+        },
+        "frozen": {
+          "rules": [
+            {
+              "id": "35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+              "revision": 1,
+              "worldId": "49b808e7-87bb-4bfa-869e-2bbb3998b2cc",
+              "name": "INTERRUPT_PROCESS",
+              "scope": "WORLD",
+              "scopeId": null,
+              "enabled": true,
+              "priority": 10,
+              "trigger": {
+                "eventType": "PROPERTY_CHANGED",
+                "objectType": "SYSTEM",
+                "property": "status"
+              },
+              "conditionExpression": "event.newValue == 'UNAVAILABLE'",
+              "actions": [
+                {
+                  "actionType": "INTERRUPT_PROCESS",
+                  "targetType": "PROCESS",
+                  "targetExpression": "relations.filter(r,r.enabled && r.relationType=='DEPENDS_ON' && r.targetId==event.objectId).map(r,r.sourceId)",
+                  "parameterExpressions": {},
+                  "delayExpression": "1"
+                }
+              ],
+              "allowedOrigins": [
+                "AGENT_ACTION",
+                "USER_INTERVENTION",
+                "SYSTEM_RULE",
+                "SIMULATION_AGENT"
+              ],
+              "grant": {
+                "visibleEntityIds": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ],
+                "targetTypes": [
+                  "PROCESS"
+                ],
+                "allowedActions": [
+                  "INTERRUPT_PROCESS"
+                ]
+              }
+            },
+            {
+              "id": "a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+              "revision": 1,
+              "worldId": "49b808e7-87bb-4bfa-869e-2bbb3998b2cc",
+              "name": "MARK_UNAVAILABLE",
+              "scope": "WORLD",
+              "scopeId": null,
+              "enabled": true,
+              "priority": 10,
+              "trigger": {
+                "eventType": "PROPERTY_CHANGED",
+                "objectType": "DEVICE",
+                "property": "status"
+              },
+              "conditionExpression": "event.newValue == 'FAILED'",
+              "actions": [
+                {
+                  "actionType": "MARK_UNAVAILABLE",
+                  "targetType": "SYSTEM",
+                  "targetExpression": "relations.filter(r,r.enabled && r.relationType=='DEPENDS_ON' && r.targetId==event.objectId).map(r,r.sourceId)",
+                  "parameterExpressions": {},
+                  "delayExpression": "1"
+                }
+              ],
+              "allowedOrigins": [
+                "AGENT_ACTION",
+                "USER_INTERVENTION",
+                "SYSTEM_RULE",
+                "SIMULATION_AGENT"
+              ],
+              "grant": {
+                "visibleEntityIds": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ],
+                "targetTypes": [
+                  "SYSTEM"
+                ],
+                "allowedActions": [
+                  "MARK_UNAVAILABLE"
+                ]
+              }
+            }
+          ]
+        },
+        "work": [
+          {
+            "event_id": "domain:df5adaaa-8d5d-4787-88d9-966b8224af4e",
+            "work_status": "PENDING",
+            "auto_action": 0,
+            "simulation_time": 0,
+            "created_sequence": 5,
+            "completed_sequence": null
+          }
+        ],
+        "receipts": [
+          {
+            "origin": "USER_INTERVENTION",
+            "command_id": "initial",
+            "action_run_id": "df5adaaa-8d5d-4787-88d9-966b8224af4e",
+            "state_version": 1,
+            "simulation_time": 0
+          }
+        ]
+      },
+      "after": {
+        "state": {
+          "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+          "simulationTime": 2,
+          "version": 4,
+          "entities": [
+            {
+              "id": "A",
+              "type": "DEVICE",
+              "name": "A",
+              "properties": {
+                "status": "FAILED",
+                "simulationEvidence": "SIMULATED"
+              }
+            },
+            {
+              "id": "B",
+              "type": "SYSTEM",
+              "name": "B",
+              "properties": {
+                "status": "UNAVAILABLE",
+                "hasBackup": false,
+                "simulationEvidence": "SIMULATED"
+              }
+            },
+            {
+              "id": "C",
+              "type": "PROCESS",
+              "name": "C",
+              "properties": {
+                "status": "INTERRUPTED",
+                "simulationEvidence": "SIMULATED"
+              }
+            },
+            {
+              "id": "D",
+              "type": "PROCESS",
+              "name": "D",
+              "properties": {
+                "status": "INTERRUPTED",
+                "simulationEvidence": "SIMULATED"
+              }
+            },
+            {
+              "id": "E",
+              "type": "PROCESS",
+              "name": "E",
+              "properties": {
+                "status": "RUNNING"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "BA",
+              "sourceId": "B",
+              "targetId": "A",
+              "relationType": "DEPENDS_ON",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "synthetic"
+            },
+            {
+              "id": "CB",
+              "sourceId": "C",
+              "targetId": "B",
+              "relationType": "DEPENDS_ON",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "synthetic"
+            },
+            {
+              "id": "DB",
+              "sourceId": "D",
+              "targetId": "B",
+              "relationType": "DEPENDS_ON",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "synthetic"
+            }
+          ]
+        },
+        "events": [
+          {
+            "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+            "sequence": 1,
+            "eventType": "RUN_STARTED",
+            "simulationTime": 0,
+            "agentId": null,
+            "payload": {
+              "actionOrigin": "INITIALIZATION",
+              "outputVersion": 0,
+              "status": "PAUSED",
+              "mode": "EVENT_DRIVEN"
+            }
+          },
+          {
+            "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+            "sequence": 2,
+            "eventType": "USER_INTERVENTION",
+            "simulationTime": 0,
+            "agentId": "operator",
+            "payload": {
+              "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+              "actionRunId": "df5adaaa-8d5d-4787-88d9-966b8224af4e",
+              "commandId": "initial",
+              "actorId": "operator",
+              "actionOrigin": "USER_INTERVENTION",
+              "inputVersion": 0,
+              "outputVersion": 1,
+              "relatedIds": [
+                "A"
+              ],
+              "decision": {
+                "actionType": "FAIL_DEVICE",
+                "targetId": "A",
+                "parameters": {},
+                "reason": "synthetic review",
+                "targetKind": "ENTITY"
+              },
+              "evidence": "HYPOTHESIS",
+              "origin": "USER"
+            }
+          },
+          {
+            "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+            "sequence": 3,
+            "eventType": "ACTION_PROPOSED",
+            "simulationTime": 0,
+            "agentId": "operator",
+            "payload": {
+              "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+              "actionRunId": "df5adaaa-8d5d-4787-88d9-966b8224af4e",
+              "commandId": "initial",
+              "actorId": "operator",
+              "actionOrigin": "USER_INTERVENTION",
+              "inputVersion": 0,
+              "outputVersion": 1,
+              "relatedIds": [
+                "A"
+              ],
+              "action": {
+                "actionType": "FAIL_DEVICE",
+                "targetId": "A",
+                "parameters": {},
+                "reason": "synthetic review",
+                "targetKind": "ENTITY"
+              }
+            }
+          },
+          {
+            "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+            "sequence": 4,
+            "eventType": "ACTION_ACCEPTED",
+            "simulationTime": 0,
+            "agentId": "operator",
+            "payload": {
+              "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+              "actionRunId": "df5adaaa-8d5d-4787-88d9-966b8224af4e",
+              "commandId": "initial",
+              "actorId": "operator",
+              "actionOrigin": "USER_INTERVENTION",
+              "inputVersion": 0,
+              "outputVersion": 1,
+              "relatedIds": [
+                "A"
+              ],
+              "reason": "Declarative CEL action committed as SIMULATED",
+              "code": "ACTION_ACCEPTED",
+              "targetKind": "ENTITY",
+              "targetId": "A",
+              "affectedRelationIds": [],
+              "actionType": "FAIL_DEVICE"
+            }
+          },
+          {
+            "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+            "sequence": 5,
+            "eventType": "WORLD_STATE_CHANGED",
+            "simulationTime": 0,
+            "agentId": "operator",
+            "payload": {
+              "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+              "actionRunId": "df5adaaa-8d5d-4787-88d9-966b8224af4e",
+              "commandId": "initial",
+              "actorId": "operator",
+              "actionOrigin": "USER_INTERVENTION",
+              "inputVersion": 0,
+              "outputVersion": 1,
+              "relatedIds": [
+                "A"
+              ],
+              "stateDiff": [
+                {
+                  "kind": "ENTITY",
+                  "id": "A",
+                  "operation": "UPDATED",
+                  "fields": [
+                    {
+                      "code": "properties.simulationEvidence",
+                      "beforePresent": false,
+                      "before": null,
+                      "afterPresent": true,
+                      "after": "SIMULATED"
+                    },
+                    {
+                      "code": "properties.status",
+                      "beforePresent": true,
+                      "before": "NORMAL",
+                      "afterPresent": true,
+                      "after": "FAILED"
+                    }
+                  ]
+                }
+              ],
+              "after": {
+                "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+                "simulationTime": 0,
+                "version": 1,
+                "entities": [
+                  {
+                    "id": "A",
+                    "type": "DEVICE",
+                    "name": "A",
+                    "properties": {
+                      "status": "FAILED",
+                      "simulationEvidence": "SIMULATED"
+                    }
+                  },
+                  {
+                    "id": "B",
+                    "type": "SYSTEM",
+                    "name": "B",
+                    "properties": {
+                      "status": "AVAILABLE",
+                      "hasBackup": false
+                    }
+                  },
+                  {
+                    "id": "C",
+                    "type": "PROCESS",
+                    "name": "C",
+                    "properties": {
+                      "status": "RUNNING"
+                    }
+                  },
+                  {
+                    "id": "D",
+                    "type": "PROCESS",
+                    "name": "D",
+                    "properties": {
+                      "status": "RUNNING"
+                    }
+                  },
+                  {
+                    "id": "E",
+                    "type": "PROCESS",
+                    "name": "E",
+                    "properties": {
+                      "status": "RUNNING"
+                    }
+                  }
+                ],
+                "relations": [
+                  {
+                    "id": "BA",
+                    "sourceId": "B",
+                    "targetId": "A",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  },
+                  {
+                    "id": "CB",
+                    "sourceId": "C",
+                    "targetId": "B",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  },
+                  {
+                    "id": "DB",
+                    "sourceId": "D",
+                    "targetId": "B",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  }
+                ]
+              },
+              "before": {
+                "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+                "simulationTime": 0,
+                "version": 0,
+                "entities": [
+                  {
+                    "id": "A",
+                    "type": "DEVICE",
+                    "name": "A",
+                    "properties": {
+                      "status": "NORMAL"
+                    }
+                  },
+                  {
+                    "id": "B",
+                    "type": "SYSTEM",
+                    "name": "B",
+                    "properties": {
+                      "status": "AVAILABLE",
+                      "hasBackup": false
+                    }
+                  },
+                  {
+                    "id": "C",
+                    "type": "PROCESS",
+                    "name": "C",
+                    "properties": {
+                      "status": "RUNNING"
+                    }
+                  },
+                  {
+                    "id": "D",
+                    "type": "PROCESS",
+                    "name": "D",
+                    "properties": {
+                      "status": "RUNNING"
+                    }
+                  },
+                  {
+                    "id": "E",
+                    "type": "PROCESS",
+                    "name": "E",
+                    "properties": {
+                      "status": "RUNNING"
+                    }
+                  }
+                ],
+                "relations": [
+                  {
+                    "id": "BA",
+                    "sourceId": "B",
+                    "targetId": "A",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  },
+                  {
+                    "id": "CB",
+                    "sourceId": "C",
+                    "targetId": "B",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  },
+                  {
+                    "id": "DB",
+                    "sourceId": "D",
+                    "targetId": "B",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  }
+                ]
+              },
+              "evidence": "SIMULATED",
+              "version": 1
+            }
+          },
+          {
+            "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+            "sequence": 6,
+            "eventType": "DOMAIN_EVENT_SCHEDULED",
+            "simulationTime": 0,
+            "agentId": null,
+            "payload": {
+              "priority": 0,
+              "scheduledEventId": "domain:df5adaaa-8d5d-4787-88d9-966b8224af4e",
+              "dueTime": 0,
+              "input": {
+                "stateVersion": 1,
+                "actionRunId": "df5adaaa-8d5d-4787-88d9-966b8224af4e",
+                "sourceEventRef": {
+                  "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+                  "sequence": 5
+                }
+              }
+            }
+          },
+          {
+            "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+            "sequence": 7,
+            "eventType": "RULE_MATCH_RECORDED",
+            "simulationTime": 0,
+            "agentId": "rule:35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+            "payload": {
+              "actionOrigin": "SYSTEM_RULE",
+              "ruleRevision": 1,
+              "ruleId": "35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+              "causeEventRef": {
+                "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+                "sequence": 5
+              },
+              "code": "NO_MATCH_OR_TARGET",
+              "matchCount": 0
+            }
+          },
+          {
+            "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+            "sequence": 8,
+            "eventType": "RULE_MATCH_RECORDED",
+            "simulationTime": 0,
+            "agentId": "rule:a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+            "payload": {
+              "actionOrigin": "SYSTEM_RULE",
+              "ruleRevision": 1,
+              "ruleId": "a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+              "causeEventRef": {
+                "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+                "sequence": 5
+              },
+              "code": "MATCHED",
+              "matchCount": 1
+            }
+          },
+          {
+            "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+            "sequence": 9,
+            "eventType": "RULE_ACTION_SCHEDULED",
+            "simulationTime": 0,
+            "agentId": null,
+            "payload": {
+              "input": {
+                "cause": {
+                  "causeEventRef": {
+                    "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+                    "sequence": 5
+                  },
+                  "ruleId": "a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+                  "ruleRevision": 1,
+                  "causeDepth": 1,
+                  "correlationId": "df5adaaa-8d5d-4787-88d9-966b8224af4e"
+                },
+                "targetType": "SYSTEM",
+                "decision": {
+                  "actionType": "MARK_UNAVAILABLE",
+                  "targetId": "B",
+                  "parameters": {},
+                  "reason": "Triggered by rule",
+                  "targetKind": "ENTITY"
+                }
+              },
+              "dueTime": 1,
+              "scheduledEventId": "auto:1ada9d06463a1d515846c9d161f7b6445ee59c54d2527dc16fcb3b1b8961687d",
+              "priority": 10,
+              "causeEventRef": {
+                "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+                "sequence": 5
+              },
+              "ruleId": "a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+              "ruleRevision": 1,
+              "actionOrigin": "SYSTEM_RULE"
+            }
+          },
+          {
+            "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+            "sequence": 10,
+            "eventType": "DOMAIN_EVENT_PROCESSED",
+            "simulationTime": 0,
+            "agentId": null,
+            "payload": {
+              "stateVersion": 1,
+              "actionRunId": "df5adaaa-8d5d-4787-88d9-966b8224af4e",
+              "sourceEventRef": {
+                "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+                "sequence": 5
+              },
+              "scheduledEventId": "domain:df5adaaa-8d5d-4787-88d9-966b8224af4e",
+              "dueTime": 0,
+              "enqueueSequence": 1,
+              "priority": 0
+            }
+          },
+          {
+            "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+            "sequence": 11,
+            "eventType": "SIMULATION_CLOCK_ADVANCED",
+            "simulationTime": 1,
+            "agentId": null,
+            "payload": {
+              "previousTime": 0,
+              "stateVersion": 1
+            }
+          },
+          {
+            "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+            "sequence": 12,
+            "eventType": "RULE_ACTION_DECISION",
+            "simulationTime": 1,
+            "agentId": "rule:a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+            "payload": {
+              "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+              "actionRunId": "5499394e-0290-48f0-bd2c-62b09287b03a",
+              "commandId": "auto:1ada9d06463a1d515846c9d161f7b6445ee59c54d2527dc16fcb3b1b8961687d",
+              "actorId": "rule:a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+              "actionOrigin": "SYSTEM_RULE",
+              "causeEventRef": {
+                "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+                "sequence": 5
+              },
+              "ruleId": "a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+              "ruleRevision": 1,
+              "causeDepth": 1,
+              "correlationId": "df5adaaa-8d5d-4787-88d9-966b8224af4e",
+              "inputVersion": 1,
+              "outputVersion": 2,
+              "relatedIds": [
+                "B"
+              ],
+              "origin": "RULE",
+              "evidence": "HYPOTHESIS",
+              "decision": {
+                "actionType": "MARK_UNAVAILABLE",
+                "targetId": "B",
+                "parameters": {},
+                "reason": "Triggered by rule",
+                "targetKind": "ENTITY"
+              }
+            }
+          },
+          {
+            "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+            "sequence": 13,
+            "eventType": "ACTION_PROPOSED",
+            "simulationTime": 1,
+            "agentId": "rule:a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+            "payload": {
+              "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+              "actionRunId": "5499394e-0290-48f0-bd2c-62b09287b03a",
+              "commandId": "auto:1ada9d06463a1d515846c9d161f7b6445ee59c54d2527dc16fcb3b1b8961687d",
+              "actorId": "rule:a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+              "actionOrigin": "SYSTEM_RULE",
+              "causeEventRef": {
+                "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+                "sequence": 5
+              },
+              "ruleId": "a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+              "ruleRevision": 1,
+              "causeDepth": 1,
+              "correlationId": "df5adaaa-8d5d-4787-88d9-966b8224af4e",
+              "inputVersion": 1,
+              "outputVersion": 2,
+              "relatedIds": [
+                "B"
+              ],
+              "action": {
+                "actionType": "MARK_UNAVAILABLE",
+                "targetId": "B",
+                "parameters": {},
+                "reason": "Triggered by rule",
+                "targetKind": "ENTITY"
+              }
+            }
+          },
+          {
+            "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+            "sequence": 14,
+            "eventType": "ACTION_ACCEPTED",
+            "simulationTime": 1,
+            "agentId": "rule:a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+            "payload": {
+              "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+              "actionRunId": "5499394e-0290-48f0-bd2c-62b09287b03a",
+              "commandId": "auto:1ada9d06463a1d515846c9d161f7b6445ee59c54d2527dc16fcb3b1b8961687d",
+              "actorId": "rule:a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+              "actionOrigin": "SYSTEM_RULE",
+              "causeEventRef": {
+                "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+                "sequence": 5
+              },
+              "ruleId": "a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+              "ruleRevision": 1,
+              "causeDepth": 1,
+              "correlationId": "df5adaaa-8d5d-4787-88d9-966b8224af4e",
+              "inputVersion": 1,
+              "outputVersion": 2,
+              "relatedIds": [
+                "B"
+              ],
+              "actionType": "MARK_UNAVAILABLE",
+              "affectedRelationIds": [],
+              "targetId": "B",
+              "targetKind": "ENTITY",
+              "code": "ACTION_ACCEPTED",
+              "reason": "Declarative CEL action committed as SIMULATED"
+            }
+          },
+          {
+            "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+            "sequence": 15,
+            "eventType": "WORLD_STATE_CHANGED",
+            "simulationTime": 1,
+            "agentId": "rule:a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+            "payload": {
+              "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+              "actionRunId": "5499394e-0290-48f0-bd2c-62b09287b03a",
+              "commandId": "auto:1ada9d06463a1d515846c9d161f7b6445ee59c54d2527dc16fcb3b1b8961687d",
+              "actorId": "rule:a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+              "actionOrigin": "SYSTEM_RULE",
+              "causeEventRef": {
+                "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+                "sequence": 5
+              },
+              "ruleId": "a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+              "ruleRevision": 1,
+              "causeDepth": 1,
+              "correlationId": "df5adaaa-8d5d-4787-88d9-966b8224af4e",
+              "inputVersion": 1,
+              "outputVersion": 2,
+              "relatedIds": [
+                "B"
+              ],
+              "version": 2,
+              "evidence": "SIMULATED",
+              "before": {
+                "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+                "simulationTime": 1,
+                "version": 1,
+                "entities": [
+                  {
+                    "id": "A",
+                    "type": "DEVICE",
+                    "name": "A",
+                    "properties": {
+                      "status": "FAILED",
+                      "simulationEvidence": "SIMULATED"
+                    }
+                  },
+                  {
+                    "id": "B",
+                    "type": "SYSTEM",
+                    "name": "B",
+                    "properties": {
+                      "status": "AVAILABLE",
+                      "hasBackup": false
+                    }
+                  },
+                  {
+                    "id": "C",
+                    "type": "PROCESS",
+                    "name": "C",
+                    "properties": {
+                      "status": "RUNNING"
+                    }
+                  },
+                  {
+                    "id": "D",
+                    "type": "PROCESS",
+                    "name": "D",
+                    "properties": {
+                      "status": "RUNNING"
+                    }
+                  },
+                  {
+                    "id": "E",
+                    "type": "PROCESS",
+                    "name": "E",
+                    "properties": {
+                      "status": "RUNNING"
+                    }
+                  }
+                ],
+                "relations": [
+                  {
+                    "id": "BA",
+                    "sourceId": "B",
+                    "targetId": "A",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  },
+                  {
+                    "id": "CB",
+                    "sourceId": "C",
+                    "targetId": "B",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  },
+                  {
+                    "id": "DB",
+                    "sourceId": "D",
+                    "targetId": "B",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  }
+                ]
+              },
+              "after": {
+                "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+                "simulationTime": 1,
+                "version": 2,
+                "entities": [
+                  {
+                    "id": "A",
+                    "type": "DEVICE",
+                    "name": "A",
+                    "properties": {
+                      "status": "FAILED",
+                      "simulationEvidence": "SIMULATED"
+                    }
+                  },
+                  {
+                    "id": "B",
+                    "type": "SYSTEM",
+                    "name": "B",
+                    "properties": {
+                      "status": "UNAVAILABLE",
+                      "hasBackup": false,
+                      "simulationEvidence": "SIMULATED"
+                    }
+                  },
+                  {
+                    "id": "C",
+                    "type": "PROCESS",
+                    "name": "C",
+                    "properties": {
+                      "status": "RUNNING"
+                    }
+                  },
+                  {
+                    "id": "D",
+                    "type": "PROCESS",
+                    "name": "D",
+                    "properties": {
+                      "status": "RUNNING"
+                    }
+                  },
+                  {
+                    "id": "E",
+                    "type": "PROCESS",
+                    "name": "E",
+                    "properties": {
+                      "status": "RUNNING"
+                    }
+                  }
+                ],
+                "relations": [
+                  {
+                    "id": "BA",
+                    "sourceId": "B",
+                    "targetId": "A",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  },
+                  {
+                    "id": "CB",
+                    "sourceId": "C",
+                    "targetId": "B",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  },
+                  {
+                    "id": "DB",
+                    "sourceId": "D",
+                    "targetId": "B",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  }
+                ]
+              },
+              "stateDiff": [
+                {
+                  "kind": "ENTITY",
+                  "id": "B",
+                  "operation": "UPDATED",
+                  "fields": [
+                    {
+                      "code": "properties.simulationEvidence",
+                      "beforePresent": false,
+                      "before": null,
+                      "afterPresent": true,
+                      "after": "SIMULATED"
+                    },
+                    {
+                      "code": "properties.status",
+                      "beforePresent": true,
+                      "before": "AVAILABLE",
+                      "afterPresent": true,
+                      "after": "UNAVAILABLE"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+            "sequence": 16,
+            "eventType": "DOMAIN_EVENT_SCHEDULED",
+            "simulationTime": 1,
+            "agentId": null,
+            "payload": {
+              "input": {
+                "actionRunId": "5499394e-0290-48f0-bd2c-62b09287b03a",
+                "stateVersion": 2,
+                "sourceEventRef": {
+                  "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+                  "sequence": 15
+                }
+              },
+              "dueTime": 1,
+              "scheduledEventId": "domain:5499394e-0290-48f0-bd2c-62b09287b03a",
+              "priority": 0
+            }
+          },
+          {
+            "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+            "sequence": 17,
+            "eventType": "RULE_ACTION_PROCESSED",
+            "simulationTime": 1,
+            "agentId": "rule:a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+            "payload": {
+              "ruleId": "a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+              "causeEventRef": {
+                "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+                "sequence": 5
+              },
+              "actionRunId": "5499394e-0290-48f0-bd2c-62b09287b03a",
+              "code": "ACTION_ACCEPTED",
+              "actionOrigin": "SYSTEM_RULE",
+              "accepted": true,
+              "ruleRevision": 1,
+              "scheduledEventId": "auto:1ada9d06463a1d515846c9d161f7b6445ee59c54d2527dc16fcb3b1b8961687d"
+            }
+          },
+          {
+            "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+            "sequence": 18,
+            "eventType": "RULE_MATCH_RECORDED",
+            "simulationTime": 1,
+            "agentId": "rule:35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+            "payload": {
+              "actionOrigin": "SYSTEM_RULE",
+              "ruleRevision": 1,
+              "ruleId": "35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+              "causeEventRef": {
+                "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+                "sequence": 15
+              },
+              "code": "MATCHED",
+              "matchCount": 2
+            }
+          },
+          {
+            "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+            "sequence": 19,
+            "eventType": "RULE_MATCH_RECORDED",
+            "simulationTime": 1,
+            "agentId": "rule:a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+            "payload": {
+              "actionOrigin": "SYSTEM_RULE",
+              "ruleRevision": 1,
+              "ruleId": "a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+              "causeEventRef": {
+                "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+                "sequence": 15
+              },
+              "code": "NO_MATCH_OR_TARGET",
+              "matchCount": 0
+            }
+          },
+          {
+            "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+            "sequence": 20,
+            "eventType": "RULE_ACTION_SCHEDULED",
+            "simulationTime": 1,
+            "agentId": null,
+            "payload": {
+              "input": {
+                "cause": {
+                  "causeEventRef": {
+                    "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+                    "sequence": 15
+                  },
+                  "ruleId": "35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+                  "ruleRevision": 1,
+                  "causeDepth": 2,
+                  "correlationId": "df5adaaa-8d5d-4787-88d9-966b8224af4e"
+                },
+                "targetType": "PROCESS",
+                "decision": {
+                  "actionType": "INTERRUPT_PROCESS",
+                  "targetId": "C",
+                  "parameters": {},
+                  "reason": "Triggered by rule",
+                  "targetKind": "ENTITY"
+                }
+              },
+              "dueTime": 2,
+              "scheduledEventId": "auto:26719b996ee1b5adabd21da07c3ac57b4175df1792a38160b793bc1d3f8008b7",
+              "priority": 10,
+              "causeEventRef": {
+                "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+                "sequence": 15
+              },
+              "ruleId": "35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+              "ruleRevision": 1,
+              "actionOrigin": "SYSTEM_RULE"
+            }
+          },
+          {
+            "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+            "sequence": 21,
+            "eventType": "RULE_ACTION_SCHEDULED",
+            "simulationTime": 1,
+            "agentId": null,
+            "payload": {
+              "input": {
+                "cause": {
+                  "causeEventRef": {
+                    "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+                    "sequence": 15
+                  },
+                  "ruleId": "35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+                  "ruleRevision": 1,
+                  "causeDepth": 2,
+                  "correlationId": "df5adaaa-8d5d-4787-88d9-966b8224af4e"
+                },
+                "targetType": "PROCESS",
+                "decision": {
+                  "actionType": "INTERRUPT_PROCESS",
+                  "targetId": "D",
+                  "parameters": {},
+                  "reason": "Triggered by rule",
+                  "targetKind": "ENTITY"
+                }
+              },
+              "dueTime": 2,
+              "scheduledEventId": "auto:219afcd63a9a5e83e0ea9bfa39ce4f325dc762b4801822177e16b80f202134db",
+              "priority": 10,
+              "causeEventRef": {
+                "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+                "sequence": 15
+              },
+              "ruleId": "35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+              "ruleRevision": 1,
+              "actionOrigin": "SYSTEM_RULE"
+            }
+          },
+          {
+            "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+            "sequence": 22,
+            "eventType": "DOMAIN_EVENT_PROCESSED",
+            "simulationTime": 1,
+            "agentId": null,
+            "payload": {
+              "actionRunId": "5499394e-0290-48f0-bd2c-62b09287b03a",
+              "stateVersion": 2,
+              "sourceEventRef": {
+                "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+                "sequence": 15
+              },
+              "scheduledEventId": "domain:5499394e-0290-48f0-bd2c-62b09287b03a",
+              "dueTime": 1,
+              "enqueueSequence": 3,
+              "priority": 0
+            }
+          },
+          {
+            "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+            "sequence": 23,
+            "eventType": "SIMULATION_CLOCK_ADVANCED",
+            "simulationTime": 2,
+            "agentId": null,
+            "payload": {
+              "previousTime": 1,
+              "stateVersion": 2
+            }
+          },
+          {
+            "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+            "sequence": 24,
+            "eventType": "RULE_ACTION_DECISION",
+            "simulationTime": 2,
+            "agentId": "rule:35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+            "payload": {
+              "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+              "actionRunId": "10e5cc4a-6eba-4ebd-bce0-2a4f3d4f81d7",
+              "commandId": "auto:26719b996ee1b5adabd21da07c3ac57b4175df1792a38160b793bc1d3f8008b7",
+              "actorId": "rule:35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+              "actionOrigin": "SYSTEM_RULE",
+              "causeEventRef": {
+                "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+                "sequence": 15
+              },
+              "ruleId": "35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+              "ruleRevision": 1,
+              "causeDepth": 2,
+              "correlationId": "df5adaaa-8d5d-4787-88d9-966b8224af4e",
+              "inputVersion": 2,
+              "outputVersion": 3,
+              "relatedIds": [
+                "C"
+              ],
+              "origin": "RULE",
+              "evidence": "HYPOTHESIS",
+              "decision": {
+                "actionType": "INTERRUPT_PROCESS",
+                "targetId": "C",
+                "parameters": {},
+                "reason": "Triggered by rule",
+                "targetKind": "ENTITY"
+              }
+            }
+          },
+          {
+            "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+            "sequence": 25,
+            "eventType": "ACTION_PROPOSED",
+            "simulationTime": 2,
+            "agentId": "rule:35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+            "payload": {
+              "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+              "actionRunId": "10e5cc4a-6eba-4ebd-bce0-2a4f3d4f81d7",
+              "commandId": "auto:26719b996ee1b5adabd21da07c3ac57b4175df1792a38160b793bc1d3f8008b7",
+              "actorId": "rule:35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+              "actionOrigin": "SYSTEM_RULE",
+              "causeEventRef": {
+                "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+                "sequence": 15
+              },
+              "ruleId": "35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+              "ruleRevision": 1,
+              "causeDepth": 2,
+              "correlationId": "df5adaaa-8d5d-4787-88d9-966b8224af4e",
+              "inputVersion": 2,
+              "outputVersion": 3,
+              "relatedIds": [
+                "C"
+              ],
+              "action": {
+                "actionType": "INTERRUPT_PROCESS",
+                "targetId": "C",
+                "parameters": {},
+                "reason": "Triggered by rule",
+                "targetKind": "ENTITY"
+              }
+            }
+          },
+          {
+            "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+            "sequence": 26,
+            "eventType": "ACTION_ACCEPTED",
+            "simulationTime": 2,
+            "agentId": "rule:35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+            "payload": {
+              "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+              "actionRunId": "10e5cc4a-6eba-4ebd-bce0-2a4f3d4f81d7",
+              "commandId": "auto:26719b996ee1b5adabd21da07c3ac57b4175df1792a38160b793bc1d3f8008b7",
+              "actorId": "rule:35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+              "actionOrigin": "SYSTEM_RULE",
+              "causeEventRef": {
+                "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+                "sequence": 15
+              },
+              "ruleId": "35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+              "ruleRevision": 1,
+              "causeDepth": 2,
+              "correlationId": "df5adaaa-8d5d-4787-88d9-966b8224af4e",
+              "inputVersion": 2,
+              "outputVersion": 3,
+              "relatedIds": [
+                "C"
+              ],
+              "actionType": "INTERRUPT_PROCESS",
+              "affectedRelationIds": [],
+              "targetId": "C",
+              "targetKind": "ENTITY",
+              "code": "ACTION_ACCEPTED",
+              "reason": "Declarative CEL action committed as SIMULATED"
+            }
+          },
+          {
+            "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+            "sequence": 27,
+            "eventType": "WORLD_STATE_CHANGED",
+            "simulationTime": 2,
+            "agentId": "rule:35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+            "payload": {
+              "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+              "actionRunId": "10e5cc4a-6eba-4ebd-bce0-2a4f3d4f81d7",
+              "commandId": "auto:26719b996ee1b5adabd21da07c3ac57b4175df1792a38160b793bc1d3f8008b7",
+              "actorId": "rule:35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+              "actionOrigin": "SYSTEM_RULE",
+              "causeEventRef": {
+                "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+                "sequence": 15
+              },
+              "ruleId": "35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+              "ruleRevision": 1,
+              "causeDepth": 2,
+              "correlationId": "df5adaaa-8d5d-4787-88d9-966b8224af4e",
+              "inputVersion": 2,
+              "outputVersion": 3,
+              "relatedIds": [
+                "C"
+              ],
+              "version": 3,
+              "evidence": "SIMULATED",
+              "before": {
+                "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+                "simulationTime": 2,
+                "version": 2,
+                "entities": [
+                  {
+                    "id": "A",
+                    "type": "DEVICE",
+                    "name": "A",
+                    "properties": {
+                      "status": "FAILED",
+                      "simulationEvidence": "SIMULATED"
+                    }
+                  },
+                  {
+                    "id": "B",
+                    "type": "SYSTEM",
+                    "name": "B",
+                    "properties": {
+                      "status": "UNAVAILABLE",
+                      "hasBackup": false,
+                      "simulationEvidence": "SIMULATED"
+                    }
+                  },
+                  {
+                    "id": "C",
+                    "type": "PROCESS",
+                    "name": "C",
+                    "properties": {
+                      "status": "RUNNING"
+                    }
+                  },
+                  {
+                    "id": "D",
+                    "type": "PROCESS",
+                    "name": "D",
+                    "properties": {
+                      "status": "RUNNING"
+                    }
+                  },
+                  {
+                    "id": "E",
+                    "type": "PROCESS",
+                    "name": "E",
+                    "properties": {
+                      "status": "RUNNING"
+                    }
+                  }
+                ],
+                "relations": [
+                  {
+                    "id": "BA",
+                    "sourceId": "B",
+                    "targetId": "A",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  },
+                  {
+                    "id": "CB",
+                    "sourceId": "C",
+                    "targetId": "B",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  },
+                  {
+                    "id": "DB",
+                    "sourceId": "D",
+                    "targetId": "B",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  }
+                ]
+              },
+              "after": {
+                "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+                "simulationTime": 2,
+                "version": 3,
+                "entities": [
+                  {
+                    "id": "A",
+                    "type": "DEVICE",
+                    "name": "A",
+                    "properties": {
+                      "status": "FAILED",
+                      "simulationEvidence": "SIMULATED"
+                    }
+                  },
+                  {
+                    "id": "B",
+                    "type": "SYSTEM",
+                    "name": "B",
+                    "properties": {
+                      "status": "UNAVAILABLE",
+                      "hasBackup": false,
+                      "simulationEvidence": "SIMULATED"
+                    }
+                  },
+                  {
+                    "id": "C",
+                    "type": "PROCESS",
+                    "name": "C",
+                    "properties": {
+                      "status": "INTERRUPTED",
+                      "simulationEvidence": "SIMULATED"
+                    }
+                  },
+                  {
+                    "id": "D",
+                    "type": "PROCESS",
+                    "name": "D",
+                    "properties": {
+                      "status": "RUNNING"
+                    }
+                  },
+                  {
+                    "id": "E",
+                    "type": "PROCESS",
+                    "name": "E",
+                    "properties": {
+                      "status": "RUNNING"
+                    }
+                  }
+                ],
+                "relations": [
+                  {
+                    "id": "BA",
+                    "sourceId": "B",
+                    "targetId": "A",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  },
+                  {
+                    "id": "CB",
+                    "sourceId": "C",
+                    "targetId": "B",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  },
+                  {
+                    "id": "DB",
+                    "sourceId": "D",
+                    "targetId": "B",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  }
+                ]
+              },
+              "stateDiff": [
+                {
+                  "kind": "ENTITY",
+                  "id": "C",
+                  "operation": "UPDATED",
+                  "fields": [
+                    {
+                      "code": "properties.simulationEvidence",
+                      "beforePresent": false,
+                      "before": null,
+                      "afterPresent": true,
+                      "after": "SIMULATED"
+                    },
+                    {
+                      "code": "properties.status",
+                      "beforePresent": true,
+                      "before": "RUNNING",
+                      "afterPresent": true,
+                      "after": "INTERRUPTED"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+            "sequence": 28,
+            "eventType": "DOMAIN_EVENT_SCHEDULED",
+            "simulationTime": 2,
+            "agentId": null,
+            "payload": {
+              "input": {
+                "actionRunId": "10e5cc4a-6eba-4ebd-bce0-2a4f3d4f81d7",
+                "stateVersion": 3,
+                "sourceEventRef": {
+                  "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+                  "sequence": 27
+                }
+              },
+              "dueTime": 2,
+              "scheduledEventId": "domain:10e5cc4a-6eba-4ebd-bce0-2a4f3d4f81d7",
+              "priority": 0
+            }
+          },
+          {
+            "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+            "sequence": 29,
+            "eventType": "RULE_ACTION_PROCESSED",
+            "simulationTime": 2,
+            "agentId": "rule:35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+            "payload": {
+              "ruleId": "35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+              "causeEventRef": {
+                "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+                "sequence": 15
+              },
+              "actionRunId": "10e5cc4a-6eba-4ebd-bce0-2a4f3d4f81d7",
+              "code": "ACTION_ACCEPTED",
+              "actionOrigin": "SYSTEM_RULE",
+              "accepted": true,
+              "ruleRevision": 1,
+              "scheduledEventId": "auto:26719b996ee1b5adabd21da07c3ac57b4175df1792a38160b793bc1d3f8008b7"
+            }
+          },
+          {
+            "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+            "sequence": 30,
+            "eventType": "RULE_ACTION_DECISION",
+            "simulationTime": 2,
+            "agentId": "rule:35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+            "payload": {
+              "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+              "actionRunId": "9fc1ca01-6154-4203-94f6-4a07acc34586",
+              "commandId": "auto:219afcd63a9a5e83e0ea9bfa39ce4f325dc762b4801822177e16b80f202134db",
+              "actorId": "rule:35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+              "actionOrigin": "SYSTEM_RULE",
+              "causeEventRef": {
+                "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+                "sequence": 15
+              },
+              "ruleId": "35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+              "ruleRevision": 1,
+              "causeDepth": 2,
+              "correlationId": "df5adaaa-8d5d-4787-88d9-966b8224af4e",
+              "inputVersion": 3,
+              "outputVersion": 4,
+              "relatedIds": [
+                "D"
+              ],
+              "origin": "RULE",
+              "evidence": "HYPOTHESIS",
+              "decision": {
+                "actionType": "INTERRUPT_PROCESS",
+                "targetId": "D",
+                "parameters": {},
+                "reason": "Triggered by rule",
+                "targetKind": "ENTITY"
+              }
+            }
+          },
+          {
+            "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+            "sequence": 31,
+            "eventType": "ACTION_PROPOSED",
+            "simulationTime": 2,
+            "agentId": "rule:35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+            "payload": {
+              "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+              "actionRunId": "9fc1ca01-6154-4203-94f6-4a07acc34586",
+              "commandId": "auto:219afcd63a9a5e83e0ea9bfa39ce4f325dc762b4801822177e16b80f202134db",
+              "actorId": "rule:35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+              "actionOrigin": "SYSTEM_RULE",
+              "causeEventRef": {
+                "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+                "sequence": 15
+              },
+              "ruleId": "35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+              "ruleRevision": 1,
+              "causeDepth": 2,
+              "correlationId": "df5adaaa-8d5d-4787-88d9-966b8224af4e",
+              "inputVersion": 3,
+              "outputVersion": 4,
+              "relatedIds": [
+                "D"
+              ],
+              "action": {
+                "actionType": "INTERRUPT_PROCESS",
+                "targetId": "D",
+                "parameters": {},
+                "reason": "Triggered by rule",
+                "targetKind": "ENTITY"
+              }
+            }
+          },
+          {
+            "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+            "sequence": 32,
+            "eventType": "ACTION_ACCEPTED",
+            "simulationTime": 2,
+            "agentId": "rule:35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+            "payload": {
+              "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+              "actionRunId": "9fc1ca01-6154-4203-94f6-4a07acc34586",
+              "commandId": "auto:219afcd63a9a5e83e0ea9bfa39ce4f325dc762b4801822177e16b80f202134db",
+              "actorId": "rule:35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+              "actionOrigin": "SYSTEM_RULE",
+              "causeEventRef": {
+                "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+                "sequence": 15
+              },
+              "ruleId": "35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+              "ruleRevision": 1,
+              "causeDepth": 2,
+              "correlationId": "df5adaaa-8d5d-4787-88d9-966b8224af4e",
+              "inputVersion": 3,
+              "outputVersion": 4,
+              "relatedIds": [
+                "D"
+              ],
+              "actionType": "INTERRUPT_PROCESS",
+              "affectedRelationIds": [],
+              "targetId": "D",
+              "targetKind": "ENTITY",
+              "code": "ACTION_ACCEPTED",
+              "reason": "Declarative CEL action committed as SIMULATED"
+            }
+          },
+          {
+            "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+            "sequence": 33,
+            "eventType": "WORLD_STATE_CHANGED",
+            "simulationTime": 2,
+            "agentId": "rule:35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+            "payload": {
+              "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+              "actionRunId": "9fc1ca01-6154-4203-94f6-4a07acc34586",
+              "commandId": "auto:219afcd63a9a5e83e0ea9bfa39ce4f325dc762b4801822177e16b80f202134db",
+              "actorId": "rule:35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+              "actionOrigin": "SYSTEM_RULE",
+              "causeEventRef": {
+                "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+                "sequence": 15
+              },
+              "ruleId": "35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+              "ruleRevision": 1,
+              "causeDepth": 2,
+              "correlationId": "df5adaaa-8d5d-4787-88d9-966b8224af4e",
+              "inputVersion": 3,
+              "outputVersion": 4,
+              "relatedIds": [
+                "D"
+              ],
+              "version": 4,
+              "evidence": "SIMULATED",
+              "before": {
+                "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+                "simulationTime": 2,
+                "version": 3,
+                "entities": [
+                  {
+                    "id": "A",
+                    "type": "DEVICE",
+                    "name": "A",
+                    "properties": {
+                      "status": "FAILED",
+                      "simulationEvidence": "SIMULATED"
+                    }
+                  },
+                  {
+                    "id": "B",
+                    "type": "SYSTEM",
+                    "name": "B",
+                    "properties": {
+                      "status": "UNAVAILABLE",
+                      "hasBackup": false,
+                      "simulationEvidence": "SIMULATED"
+                    }
+                  },
+                  {
+                    "id": "C",
+                    "type": "PROCESS",
+                    "name": "C",
+                    "properties": {
+                      "status": "INTERRUPTED",
+                      "simulationEvidence": "SIMULATED"
+                    }
+                  },
+                  {
+                    "id": "D",
+                    "type": "PROCESS",
+                    "name": "D",
+                    "properties": {
+                      "status": "RUNNING"
+                    }
+                  },
+                  {
+                    "id": "E",
+                    "type": "PROCESS",
+                    "name": "E",
+                    "properties": {
+                      "status": "RUNNING"
+                    }
+                  }
+                ],
+                "relations": [
+                  {
+                    "id": "BA",
+                    "sourceId": "B",
+                    "targetId": "A",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  },
+                  {
+                    "id": "CB",
+                    "sourceId": "C",
+                    "targetId": "B",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  },
+                  {
+                    "id": "DB",
+                    "sourceId": "D",
+                    "targetId": "B",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  }
+                ]
+              },
+              "after": {
+                "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+                "simulationTime": 2,
+                "version": 4,
+                "entities": [
+                  {
+                    "id": "A",
+                    "type": "DEVICE",
+                    "name": "A",
+                    "properties": {
+                      "status": "FAILED",
+                      "simulationEvidence": "SIMULATED"
+                    }
+                  },
+                  {
+                    "id": "B",
+                    "type": "SYSTEM",
+                    "name": "B",
+                    "properties": {
+                      "status": "UNAVAILABLE",
+                      "hasBackup": false,
+                      "simulationEvidence": "SIMULATED"
+                    }
+                  },
+                  {
+                    "id": "C",
+                    "type": "PROCESS",
+                    "name": "C",
+                    "properties": {
+                      "status": "INTERRUPTED",
+                      "simulationEvidence": "SIMULATED"
+                    }
+                  },
+                  {
+                    "id": "D",
+                    "type": "PROCESS",
+                    "name": "D",
+                    "properties": {
+                      "status": "INTERRUPTED",
+                      "simulationEvidence": "SIMULATED"
+                    }
+                  },
+                  {
+                    "id": "E",
+                    "type": "PROCESS",
+                    "name": "E",
+                    "properties": {
+                      "status": "RUNNING"
+                    }
+                  }
+                ],
+                "relations": [
+                  {
+                    "id": "BA",
+                    "sourceId": "B",
+                    "targetId": "A",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  },
+                  {
+                    "id": "CB",
+                    "sourceId": "C",
+                    "targetId": "B",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  },
+                  {
+                    "id": "DB",
+                    "sourceId": "D",
+                    "targetId": "B",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  }
+                ]
+              },
+              "stateDiff": [
+                {
+                  "kind": "ENTITY",
+                  "id": "D",
+                  "operation": "UPDATED",
+                  "fields": [
+                    {
+                      "code": "properties.simulationEvidence",
+                      "beforePresent": false,
+                      "before": null,
+                      "afterPresent": true,
+                      "after": "SIMULATED"
+                    },
+                    {
+                      "code": "properties.status",
+                      "beforePresent": true,
+                      "before": "RUNNING",
+                      "afterPresent": true,
+                      "after": "INTERRUPTED"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+            "sequence": 34,
+            "eventType": "DOMAIN_EVENT_SCHEDULED",
+            "simulationTime": 2,
+            "agentId": null,
+            "payload": {
+              "input": {
+                "actionRunId": "9fc1ca01-6154-4203-94f6-4a07acc34586",
+                "stateVersion": 4,
+                "sourceEventRef": {
+                  "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+                  "sequence": 33
+                }
+              },
+              "dueTime": 2,
+              "scheduledEventId": "domain:9fc1ca01-6154-4203-94f6-4a07acc34586",
+              "priority": 0
+            }
+          },
+          {
+            "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+            "sequence": 35,
+            "eventType": "RULE_ACTION_PROCESSED",
+            "simulationTime": 2,
+            "agentId": "rule:35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+            "payload": {
+              "ruleId": "35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+              "causeEventRef": {
+                "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+                "sequence": 15
+              },
+              "actionRunId": "9fc1ca01-6154-4203-94f6-4a07acc34586",
+              "code": "ACTION_ACCEPTED",
+              "actionOrigin": "SYSTEM_RULE",
+              "accepted": true,
+              "ruleRevision": 1,
+              "scheduledEventId": "auto:219afcd63a9a5e83e0ea9bfa39ce4f325dc762b4801822177e16b80f202134db"
+            }
+          },
+          {
+            "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+            "sequence": 36,
+            "eventType": "RULE_MATCH_RECORDED",
+            "simulationTime": 2,
+            "agentId": "rule:35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+            "payload": {
+              "actionOrigin": "SYSTEM_RULE",
+              "ruleRevision": 1,
+              "ruleId": "35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+              "causeEventRef": {
+                "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+                "sequence": 27
+              },
+              "code": "NO_MATCH_OR_TARGET",
+              "matchCount": 0
+            }
+          },
+          {
+            "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+            "sequence": 37,
+            "eventType": "RULE_MATCH_RECORDED",
+            "simulationTime": 2,
+            "agentId": "rule:a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+            "payload": {
+              "actionOrigin": "SYSTEM_RULE",
+              "ruleRevision": 1,
+              "ruleId": "a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+              "causeEventRef": {
+                "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+                "sequence": 27
+              },
+              "code": "NO_MATCH_OR_TARGET",
+              "matchCount": 0
+            }
+          },
+          {
+            "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+            "sequence": 38,
+            "eventType": "DOMAIN_EVENT_PROCESSED",
+            "simulationTime": 2,
+            "agentId": null,
+            "payload": {
+              "actionRunId": "10e5cc4a-6eba-4ebd-bce0-2a4f3d4f81d7",
+              "stateVersion": 3,
+              "sourceEventRef": {
+                "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+                "sequence": 27
+              },
+              "scheduledEventId": "domain:10e5cc4a-6eba-4ebd-bce0-2a4f3d4f81d7",
+              "dueTime": 2,
+              "enqueueSequence": 6,
+              "priority": 0
+            }
+          },
+          {
+            "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+            "sequence": 39,
+            "eventType": "RULE_MATCH_RECORDED",
+            "simulationTime": 2,
+            "agentId": "rule:35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+            "payload": {
+              "actionOrigin": "SYSTEM_RULE",
+              "ruleRevision": 1,
+              "ruleId": "35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+              "causeEventRef": {
+                "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+                "sequence": 33
+              },
+              "code": "NO_MATCH_OR_TARGET",
+              "matchCount": 0
+            }
+          },
+          {
+            "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+            "sequence": 40,
+            "eventType": "RULE_MATCH_RECORDED",
+            "simulationTime": 2,
+            "agentId": "rule:a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+            "payload": {
+              "actionOrigin": "SYSTEM_RULE",
+              "ruleRevision": 1,
+              "ruleId": "a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+              "causeEventRef": {
+                "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+                "sequence": 33
+              },
+              "code": "NO_MATCH_OR_TARGET",
+              "matchCount": 0
+            }
+          },
+          {
+            "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+            "sequence": 41,
+            "eventType": "DOMAIN_EVENT_PROCESSED",
+            "simulationTime": 2,
+            "agentId": null,
+            "payload": {
+              "actionRunId": "9fc1ca01-6154-4203-94f6-4a07acc34586",
+              "stateVersion": 4,
+              "sourceEventRef": {
+                "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+                "sequence": 33
+              },
+              "scheduledEventId": "domain:9fc1ca01-6154-4203-94f6-4a07acc34586",
+              "dueTime": 2,
+              "enqueueSequence": 7,
+              "priority": 0
+            }
+          },
+          {
+            "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+            "sequence": 42,
+            "eventType": "SCENARIO_EVALUATED",
+            "simulationTime": 2,
+            "agentId": null,
+            "payload": {
+              "objectiveStatus": "UNVERIFIABLE",
+              "outcome": {
+                "result": "NO_CONDITIONS",
+                "evaluatedRound": 0,
+                "version": 4,
+                "conditions": []
+              },
+              "pendingWork": 0,
+              "queueState": "QUIESCENT"
+            }
+          },
+          {
+            "runId": "2ae13be0-3532-4877-9f44-9b2a3d3d0237",
+            "sequence": 43,
+            "eventType": "RUN_COMPLETED",
+            "simulationTime": 2,
+            "agentId": null,
+            "payload": {
+              "objectiveStatus": "UNVERIFIABLE",
+              "pendingWork": 0,
+              "reasonCode": "QUIESCENT",
+              "queueState": "QUIESCENT"
+            }
+          }
+        ],
+        "scheduling": {
+          "stateVersion": 4,
+          "simulationTime": 2,
+          "mode": "EVENT_DRIVEN",
+          "policy": {
+            "contractVersion": 1,
+            "mode": "EVENT_DRIVEN",
+            "timeUnit": "TICK",
+            "maxWorkPerTime": 80
+          },
+          "work": [
+            {
+              "id": "domain:df5adaaa-8d5d-4787-88d9-966b8224af4e",
+              "type": "DOMAIN_EVENT",
+              "dueTime": 0,
+              "priority": 0,
+              "enqueueSequence": 1,
+              "status": "COMPLETED",
+              "attempts": 1
+            },
+            {
+              "id": "auto:1ada9d06463a1d515846c9d161f7b6445ee59c54d2527dc16fcb3b1b8961687d",
+              "type": "AUTO_ACTION",
+              "dueTime": 1,
+              "priority": 10,
+              "enqueueSequence": 2,
+              "status": "COMPLETED",
+              "attempts": 1
+            },
+            {
+              "id": "domain:5499394e-0290-48f0-bd2c-62b09287b03a",
+              "type": "DOMAIN_EVENT",
+              "dueTime": 1,
+              "priority": 0,
+              "enqueueSequence": 3,
+              "status": "COMPLETED",
+              "attempts": 1
+            },
+            {
+              "id": "auto:26719b996ee1b5adabd21da07c3ac57b4175df1792a38160b793bc1d3f8008b7",
+              "type": "AUTO_ACTION",
+              "dueTime": 2,
+              "priority": 10,
+              "enqueueSequence": 4,
+              "status": "COMPLETED",
+              "attempts": 1
+            },
+            {
+              "id": "auto:219afcd63a9a5e83e0ea9bfa39ce4f325dc762b4801822177e16b80f202134db",
+              "type": "AUTO_ACTION",
+              "dueTime": 2,
+              "priority": 10,
+              "enqueueSequence": 5,
+              "status": "COMPLETED",
+              "attempts": 1
+            },
+            {
+              "id": "domain:10e5cc4a-6eba-4ebd-bce0-2a4f3d4f81d7",
+              "type": "DOMAIN_EVENT",
+              "dueTime": 2,
+              "priority": 0,
+              "enqueueSequence": 6,
+              "status": "COMPLETED",
+              "attempts": 1
+            },
+            {
+              "id": "domain:9fc1ca01-6154-4203-94f6-4a07acc34586",
+              "type": "DOMAIN_EVENT",
+              "dueTime": 2,
+              "priority": 0,
+              "enqueueSequence": 7,
+              "status": "COMPLETED",
+              "attempts": 1
+            }
+          ],
+          "queueState": "QUIESCENT",
+          "round": 0,
+          "evaluationPolicy": {
+            "mode": "TEXT_ONLY",
+            "earliestRound": 0,
+            "earliestSimulationTime": 0,
+            "horizonSimulationTime": null,
+            "horizonRound": null,
+            "requireQuiescence": true,
+            "completionMode": "QUIESCENCE"
+          }
+        },
+        "frozen": {
+          "rules": [
+            {
+              "id": "35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+              "revision": 1,
+              "worldId": "49b808e7-87bb-4bfa-869e-2bbb3998b2cc",
+              "name": "INTERRUPT_PROCESS",
+              "scope": "WORLD",
+              "scopeId": null,
+              "enabled": true,
+              "priority": 10,
+              "trigger": {
+                "eventType": "PROPERTY_CHANGED",
+                "objectType": "SYSTEM",
+                "property": "status"
+              },
+              "conditionExpression": "event.newValue == 'UNAVAILABLE'",
+              "actions": [
+                {
+                  "actionType": "INTERRUPT_PROCESS",
+                  "targetType": "PROCESS",
+                  "targetExpression": "relations.filter(r,r.enabled && r.relationType=='DEPENDS_ON' && r.targetId==event.objectId).map(r,r.sourceId)",
+                  "parameterExpressions": {},
+                  "delayExpression": "1"
+                }
+              ],
+              "allowedOrigins": [
+                "AGENT_ACTION",
+                "USER_INTERVENTION",
+                "SYSTEM_RULE",
+                "SIMULATION_AGENT"
+              ],
+              "grant": {
+                "visibleEntityIds": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ],
+                "targetTypes": [
+                  "PROCESS"
+                ],
+                "allowedActions": [
+                  "INTERRUPT_PROCESS"
+                ]
+              }
+            },
+            {
+              "id": "a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+              "revision": 1,
+              "worldId": "49b808e7-87bb-4bfa-869e-2bbb3998b2cc",
+              "name": "MARK_UNAVAILABLE",
+              "scope": "WORLD",
+              "scopeId": null,
+              "enabled": true,
+              "priority": 10,
+              "trigger": {
+                "eventType": "PROPERTY_CHANGED",
+                "objectType": "DEVICE",
+                "property": "status"
+              },
+              "conditionExpression": "event.newValue == 'FAILED'",
+              "actions": [
+                {
+                  "actionType": "MARK_UNAVAILABLE",
+                  "targetType": "SYSTEM",
+                  "targetExpression": "relations.filter(r,r.enabled && r.relationType=='DEPENDS_ON' && r.targetId==event.objectId).map(r,r.sourceId)",
+                  "parameterExpressions": {},
+                  "delayExpression": "1"
+                }
+              ],
+              "allowedOrigins": [
+                "AGENT_ACTION",
+                "USER_INTERVENTION",
+                "SYSTEM_RULE",
+                "SIMULATION_AGENT"
+              ],
+              "grant": {
+                "visibleEntityIds": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ],
+                "targetTypes": [
+                  "SYSTEM"
+                ],
+                "allowedActions": [
+                  "MARK_UNAVAILABLE"
+                ]
+              }
+            }
+          ]
+        },
+        "work": [
+          {
+            "event_id": "domain:df5adaaa-8d5d-4787-88d9-966b8224af4e",
+            "work_status": "COMPLETED",
+            "auto_action": 0,
+            "simulation_time": 0,
+            "created_sequence": 5,
+            "completed_sequence": 10
+          },
+          {
+            "event_id": "auto:1ada9d06463a1d515846c9d161f7b6445ee59c54d2527dc16fcb3b1b8961687d",
+            "work_status": "COMPLETED",
+            "auto_action": 1,
+            "simulation_time": 1,
+            "created_sequence": 9,
+            "completed_sequence": 15
+          },
+          {
+            "event_id": "domain:5499394e-0290-48f0-bd2c-62b09287b03a",
+            "work_status": "COMPLETED",
+            "auto_action": 0,
+            "simulation_time": 1,
+            "created_sequence": 15,
+            "completed_sequence": 22
+          },
+          {
+            "event_id": "auto:26719b996ee1b5adabd21da07c3ac57b4175df1792a38160b793bc1d3f8008b7",
+            "work_status": "COMPLETED",
+            "auto_action": 1,
+            "simulation_time": 2,
+            "created_sequence": 20,
+            "completed_sequence": 27
+          },
+          {
+            "event_id": "auto:219afcd63a9a5e83e0ea9bfa39ce4f325dc762b4801822177e16b80f202134db",
+            "work_status": "COMPLETED",
+            "auto_action": 1,
+            "simulation_time": 2,
+            "created_sequence": 21,
+            "completed_sequence": 33
+          },
+          {
+            "event_id": "domain:10e5cc4a-6eba-4ebd-bce0-2a4f3d4f81d7",
+            "work_status": "COMPLETED",
+            "auto_action": 0,
+            "simulation_time": 2,
+            "created_sequence": 27,
+            "completed_sequence": 38
+          },
+          {
+            "event_id": "domain:9fc1ca01-6154-4203-94f6-4a07acc34586",
+            "work_status": "COMPLETED",
+            "auto_action": 0,
+            "simulation_time": 2,
+            "created_sequence": 33,
+            "completed_sequence": 41
+          }
+        ],
+        "receipts": [
+          {
+            "origin": "USER_INTERVENTION",
+            "command_id": "initial",
+            "action_run_id": "df5adaaa-8d5d-4787-88d9-966b8224af4e",
+            "state_version": 1,
+            "simulation_time": 0
+          },
+          {
+            "origin": "SYSTEM_RULE",
+            "command_id": "auto:1ada9d06463a1d515846c9d161f7b6445ee59c54d2527dc16fcb3b1b8961687d",
+            "action_run_id": "5499394e-0290-48f0-bd2c-62b09287b03a",
+            "state_version": 2,
+            "simulation_time": 1
+          },
+          {
+            "origin": "SYSTEM_RULE",
+            "command_id": "auto:26719b996ee1b5adabd21da07c3ac57b4175df1792a38160b793bc1d3f8008b7",
+            "action_run_id": "10e5cc4a-6eba-4ebd-bce0-2a4f3d4f81d7",
+            "state_version": 3,
+            "simulation_time": 2
+          },
+          {
+            "origin": "SYSTEM_RULE",
+            "command_id": "auto:219afcd63a9a5e83e0ea9bfa39ce4f325dc762b4801822177e16b80f202134db",
+            "action_run_id": "9fc1ca01-6154-4203-94f6-4a07acc34586",
+            "state_version": 4,
+            "simulation_time": 2
+          }
+        ]
+      }
+    },
+    "/runs/2596e4c5-05fa-4a34-9d6e-54b64189a979": {
+      "cut": "RULE_ACTION_PROCESSED",
+      "status": 500,
+      "key": "apply-b",
+      "before": {
+        "state": {
+          "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+          "simulationTime": 0,
+          "version": 1,
+          "entities": [
+            {
+              "id": "A",
+              "type": "DEVICE",
+              "name": "A",
+              "properties": {
+                "status": "FAILED",
+                "simulationEvidence": "SIMULATED"
+              }
+            },
+            {
+              "id": "B",
+              "type": "SYSTEM",
+              "name": "B",
+              "properties": {
+                "status": "AVAILABLE",
+                "hasBackup": false
+              }
+            },
+            {
+              "id": "C",
+              "type": "PROCESS",
+              "name": "C",
+              "properties": {
+                "status": "RUNNING"
+              }
+            },
+            {
+              "id": "D",
+              "type": "PROCESS",
+              "name": "D",
+              "properties": {
+                "status": "RUNNING"
+              }
+            },
+            {
+              "id": "E",
+              "type": "PROCESS",
+              "name": "E",
+              "properties": {
+                "status": "RUNNING"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "BA",
+              "sourceId": "B",
+              "targetId": "A",
+              "relationType": "DEPENDS_ON",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "synthetic"
+            },
+            {
+              "id": "CB",
+              "sourceId": "C",
+              "targetId": "B",
+              "relationType": "DEPENDS_ON",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "synthetic"
+            },
+            {
+              "id": "DB",
+              "sourceId": "D",
+              "targetId": "B",
+              "relationType": "DEPENDS_ON",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "synthetic"
+            }
+          ]
+        },
+        "events": [
+          {
+            "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+            "sequence": 1,
+            "eventType": "RUN_STARTED",
+            "simulationTime": 0,
+            "agentId": null,
+            "payload": {
+              "actionOrigin": "INITIALIZATION",
+              "outputVersion": 0,
+              "status": "PAUSED",
+              "mode": "EVENT_DRIVEN"
+            }
+          },
+          {
+            "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+            "sequence": 2,
+            "eventType": "USER_INTERVENTION",
+            "simulationTime": 0,
+            "agentId": "operator",
+            "payload": {
+              "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+              "actionRunId": "bfada6d7-3dc0-49ef-a2f2-5c6439d3aa04",
+              "commandId": "initial",
+              "actorId": "operator",
+              "actionOrigin": "USER_INTERVENTION",
+              "inputVersion": 0,
+              "outputVersion": 1,
+              "relatedIds": [
+                "A"
+              ],
+              "decision": {
+                "actionType": "FAIL_DEVICE",
+                "targetId": "A",
+                "parameters": {},
+                "reason": "synthetic review",
+                "targetKind": "ENTITY"
+              },
+              "evidence": "HYPOTHESIS",
+              "origin": "USER"
+            }
+          },
+          {
+            "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+            "sequence": 3,
+            "eventType": "ACTION_PROPOSED",
+            "simulationTime": 0,
+            "agentId": "operator",
+            "payload": {
+              "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+              "actionRunId": "bfada6d7-3dc0-49ef-a2f2-5c6439d3aa04",
+              "commandId": "initial",
+              "actorId": "operator",
+              "actionOrigin": "USER_INTERVENTION",
+              "inputVersion": 0,
+              "outputVersion": 1,
+              "relatedIds": [
+                "A"
+              ],
+              "action": {
+                "actionType": "FAIL_DEVICE",
+                "targetId": "A",
+                "parameters": {},
+                "reason": "synthetic review",
+                "targetKind": "ENTITY"
+              }
+            }
+          },
+          {
+            "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+            "sequence": 4,
+            "eventType": "ACTION_ACCEPTED",
+            "simulationTime": 0,
+            "agentId": "operator",
+            "payload": {
+              "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+              "actionRunId": "bfada6d7-3dc0-49ef-a2f2-5c6439d3aa04",
+              "commandId": "initial",
+              "actorId": "operator",
+              "actionOrigin": "USER_INTERVENTION",
+              "inputVersion": 0,
+              "outputVersion": 1,
+              "relatedIds": [
+                "A"
+              ],
+              "reason": "Declarative CEL action committed as SIMULATED",
+              "code": "ACTION_ACCEPTED",
+              "targetKind": "ENTITY",
+              "targetId": "A",
+              "affectedRelationIds": [],
+              "actionType": "FAIL_DEVICE"
+            }
+          },
+          {
+            "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+            "sequence": 5,
+            "eventType": "WORLD_STATE_CHANGED",
+            "simulationTime": 0,
+            "agentId": "operator",
+            "payload": {
+              "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+              "actionRunId": "bfada6d7-3dc0-49ef-a2f2-5c6439d3aa04",
+              "commandId": "initial",
+              "actorId": "operator",
+              "actionOrigin": "USER_INTERVENTION",
+              "inputVersion": 0,
+              "outputVersion": 1,
+              "relatedIds": [
+                "A"
+              ],
+              "stateDiff": [
+                {
+                  "kind": "ENTITY",
+                  "id": "A",
+                  "operation": "UPDATED",
+                  "fields": [
+                    {
+                      "code": "properties.simulationEvidence",
+                      "beforePresent": false,
+                      "before": null,
+                      "afterPresent": true,
+                      "after": "SIMULATED"
+                    },
+                    {
+                      "code": "properties.status",
+                      "beforePresent": true,
+                      "before": "NORMAL",
+                      "afterPresent": true,
+                      "after": "FAILED"
+                    }
+                  ]
+                }
+              ],
+              "after": {
+                "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+                "simulationTime": 0,
+                "version": 1,
+                "entities": [
+                  {
+                    "id": "A",
+                    "type": "DEVICE",
+                    "name": "A",
+                    "properties": {
+                      "status": "FAILED",
+                      "simulationEvidence": "SIMULATED"
+                    }
+                  },
+                  {
+                    "id": "B",
+                    "type": "SYSTEM",
+                    "name": "B",
+                    "properties": {
+                      "status": "AVAILABLE",
+                      "hasBackup": false
+                    }
+                  },
+                  {
+                    "id": "C",
+                    "type": "PROCESS",
+                    "name": "C",
+                    "properties": {
+                      "status": "RUNNING"
+                    }
+                  },
+                  {
+                    "id": "D",
+                    "type": "PROCESS",
+                    "name": "D",
+                    "properties": {
+                      "status": "RUNNING"
+                    }
+                  },
+                  {
+                    "id": "E",
+                    "type": "PROCESS",
+                    "name": "E",
+                    "properties": {
+                      "status": "RUNNING"
+                    }
+                  }
+                ],
+                "relations": [
+                  {
+                    "id": "BA",
+                    "sourceId": "B",
+                    "targetId": "A",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  },
+                  {
+                    "id": "CB",
+                    "sourceId": "C",
+                    "targetId": "B",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  },
+                  {
+                    "id": "DB",
+                    "sourceId": "D",
+                    "targetId": "B",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  }
+                ]
+              },
+              "before": {
+                "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+                "simulationTime": 0,
+                "version": 0,
+                "entities": [
+                  {
+                    "id": "A",
+                    "type": "DEVICE",
+                    "name": "A",
+                    "properties": {
+                      "status": "NORMAL"
+                    }
+                  },
+                  {
+                    "id": "B",
+                    "type": "SYSTEM",
+                    "name": "B",
+                    "properties": {
+                      "status": "AVAILABLE",
+                      "hasBackup": false
+                    }
+                  },
+                  {
+                    "id": "C",
+                    "type": "PROCESS",
+                    "name": "C",
+                    "properties": {
+                      "status": "RUNNING"
+                    }
+                  },
+                  {
+                    "id": "D",
+                    "type": "PROCESS",
+                    "name": "D",
+                    "properties": {
+                      "status": "RUNNING"
+                    }
+                  },
+                  {
+                    "id": "E",
+                    "type": "PROCESS",
+                    "name": "E",
+                    "properties": {
+                      "status": "RUNNING"
+                    }
+                  }
+                ],
+                "relations": [
+                  {
+                    "id": "BA",
+                    "sourceId": "B",
+                    "targetId": "A",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  },
+                  {
+                    "id": "CB",
+                    "sourceId": "C",
+                    "targetId": "B",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  },
+                  {
+                    "id": "DB",
+                    "sourceId": "D",
+                    "targetId": "B",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  }
+                ]
+              },
+              "evidence": "SIMULATED",
+              "version": 1
+            }
+          },
+          {
+            "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+            "sequence": 6,
+            "eventType": "DOMAIN_EVENT_SCHEDULED",
+            "simulationTime": 0,
+            "agentId": null,
+            "payload": {
+              "priority": 0,
+              "scheduledEventId": "domain:bfada6d7-3dc0-49ef-a2f2-5c6439d3aa04",
+              "dueTime": 0,
+              "input": {
+                "stateVersion": 1,
+                "actionRunId": "bfada6d7-3dc0-49ef-a2f2-5c6439d3aa04",
+                "sourceEventRef": {
+                  "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+                  "sequence": 5
+                }
+              }
+            }
+          },
+          {
+            "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+            "sequence": 7,
+            "eventType": "RULE_MATCH_RECORDED",
+            "simulationTime": 0,
+            "agentId": "rule:35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+            "payload": {
+              "matchCount": 0,
+              "code": "NO_MATCH_OR_TARGET",
+              "causeEventRef": {
+                "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+                "sequence": 5
+              },
+              "ruleId": "35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+              "ruleRevision": 1,
+              "actionOrigin": "SYSTEM_RULE"
+            }
+          },
+          {
+            "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+            "sequence": 8,
+            "eventType": "RULE_MATCH_RECORDED",
+            "simulationTime": 0,
+            "agentId": "rule:a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+            "payload": {
+              "matchCount": 1,
+              "code": "MATCHED",
+              "causeEventRef": {
+                "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+                "sequence": 5
+              },
+              "ruleId": "a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+              "ruleRevision": 1,
+              "actionOrigin": "SYSTEM_RULE"
+            }
+          },
+          {
+            "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+            "sequence": 9,
+            "eventType": "RULE_ACTION_SCHEDULED",
+            "simulationTime": 0,
+            "agentId": null,
+            "payload": {
+              "priority": 10,
+              "scheduledEventId": "auto:be63564e06b21eecae2851311317978f22d1ea1033610328f62390f167b37b68",
+              "dueTime": 1,
+              "input": {
+                "cause": {
+                  "causeEventRef": {
+                    "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+                    "sequence": 5
+                  },
+                  "ruleId": "a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+                  "ruleRevision": 1,
+                  "causeDepth": 1,
+                  "correlationId": "bfada6d7-3dc0-49ef-a2f2-5c6439d3aa04"
+                },
+                "targetType": "SYSTEM",
+                "decision": {
+                  "actionType": "MARK_UNAVAILABLE",
+                  "targetId": "B",
+                  "parameters": {},
+                  "reason": "Triggered by rule",
+                  "targetKind": "ENTITY"
+                }
+              },
+              "causeEventRef": {
+                "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+                "sequence": 5
+              },
+              "ruleId": "a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+              "ruleRevision": 1,
+              "actionOrigin": "SYSTEM_RULE"
+            }
+          },
+          {
+            "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+            "sequence": 10,
+            "eventType": "DOMAIN_EVENT_PROCESSED",
+            "simulationTime": 0,
+            "agentId": null,
+            "payload": {
+              "stateVersion": 1,
+              "actionRunId": "bfada6d7-3dc0-49ef-a2f2-5c6439d3aa04",
+              "sourceEventRef": {
+                "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+                "sequence": 5
+              },
+              "scheduledEventId": "domain:bfada6d7-3dc0-49ef-a2f2-5c6439d3aa04",
+              "dueTime": 0,
+              "enqueueSequence": 1,
+              "priority": 0
+            }
+          }
+        ],
+        "scheduling": {
+          "evaluationPolicy": {
+            "mode": "TEXT_ONLY",
+            "earliestRound": 0,
+            "earliestSimulationTime": 0,
+            "horizonSimulationTime": null,
+            "horizonRound": null,
+            "requireQuiescence": true,
+            "completionMode": "QUIESCENCE"
+          },
+          "round": 0,
+          "queueState": "PENDING",
+          "work": [
+            {
+              "id": "domain:bfada6d7-3dc0-49ef-a2f2-5c6439d3aa04",
+              "type": "DOMAIN_EVENT",
+              "dueTime": 0,
+              "priority": 0,
+              "enqueueSequence": 1,
+              "status": "COMPLETED",
+              "attempts": 1
+            },
+            {
+              "id": "auto:be63564e06b21eecae2851311317978f22d1ea1033610328f62390f167b37b68",
+              "type": "AUTO_ACTION",
+              "dueTime": 1,
+              "priority": 10,
+              "enqueueSequence": 2,
+              "status": "PENDING",
+              "attempts": 0
+            }
+          ],
+          "policy": {
+            "contractVersion": 1,
+            "mode": "EVENT_DRIVEN",
+            "timeUnit": "TICK",
+            "maxWorkPerTime": 80
+          },
+          "mode": "EVENT_DRIVEN",
+          "simulationTime": 0,
+          "stateVersion": 1
+        },
+        "frozen": {
+          "rules": [
+            {
+              "id": "35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+              "revision": 1,
+              "worldId": "49b808e7-87bb-4bfa-869e-2bbb3998b2cc",
+              "name": "INTERRUPT_PROCESS",
+              "scope": "WORLD",
+              "scopeId": null,
+              "enabled": true,
+              "priority": 10,
+              "trigger": {
+                "eventType": "PROPERTY_CHANGED",
+                "objectType": "SYSTEM",
+                "property": "status"
+              },
+              "conditionExpression": "event.newValue == 'UNAVAILABLE'",
+              "actions": [
+                {
+                  "actionType": "INTERRUPT_PROCESS",
+                  "targetType": "PROCESS",
+                  "targetExpression": "relations.filter(r,r.enabled && r.relationType=='DEPENDS_ON' && r.targetId==event.objectId).map(r,r.sourceId)",
+                  "parameterExpressions": {},
+                  "delayExpression": "1"
+                }
+              ],
+              "allowedOrigins": [
+                "AGENT_ACTION",
+                "USER_INTERVENTION",
+                "SYSTEM_RULE",
+                "SIMULATION_AGENT"
+              ],
+              "grant": {
+                "visibleEntityIds": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ],
+                "targetTypes": [
+                  "PROCESS"
+                ],
+                "allowedActions": [
+                  "INTERRUPT_PROCESS"
+                ]
+              }
+            },
+            {
+              "id": "a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+              "revision": 1,
+              "worldId": "49b808e7-87bb-4bfa-869e-2bbb3998b2cc",
+              "name": "MARK_UNAVAILABLE",
+              "scope": "WORLD",
+              "scopeId": null,
+              "enabled": true,
+              "priority": 10,
+              "trigger": {
+                "eventType": "PROPERTY_CHANGED",
+                "objectType": "DEVICE",
+                "property": "status"
+              },
+              "conditionExpression": "event.newValue == 'FAILED'",
+              "actions": [
+                {
+                  "actionType": "MARK_UNAVAILABLE",
+                  "targetType": "SYSTEM",
+                  "targetExpression": "relations.filter(r,r.enabled && r.relationType=='DEPENDS_ON' && r.targetId==event.objectId).map(r,r.sourceId)",
+                  "parameterExpressions": {},
+                  "delayExpression": "1"
+                }
+              ],
+              "allowedOrigins": [
+                "AGENT_ACTION",
+                "USER_INTERVENTION",
+                "SYSTEM_RULE",
+                "SIMULATION_AGENT"
+              ],
+              "grant": {
+                "visibleEntityIds": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ],
+                "targetTypes": [
+                  "SYSTEM"
+                ],
+                "allowedActions": [
+                  "MARK_UNAVAILABLE"
+                ]
+              }
+            }
+          ]
+        },
+        "work": [
+          {
+            "event_id": "domain:bfada6d7-3dc0-49ef-a2f2-5c6439d3aa04",
+            "work_status": "COMPLETED",
+            "auto_action": 0,
+            "simulation_time": 0,
+            "created_sequence": 5,
+            "completed_sequence": 10
+          },
+          {
+            "event_id": "auto:be63564e06b21eecae2851311317978f22d1ea1033610328f62390f167b37b68",
+            "work_status": "PENDING",
+            "auto_action": 1,
+            "simulation_time": 1,
+            "created_sequence": 9,
+            "completed_sequence": null
+          }
+        ],
+        "receipts": [
+          {
+            "origin": "USER_INTERVENTION",
+            "command_id": "initial",
+            "action_run_id": "bfada6d7-3dc0-49ef-a2f2-5c6439d3aa04",
+            "state_version": 1,
+            "simulation_time": 0
+          }
+        ]
+      },
+      "after": {
+        "state": {
+          "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+          "simulationTime": 2,
+          "version": 4,
+          "entities": [
+            {
+              "id": "A",
+              "type": "DEVICE",
+              "name": "A",
+              "properties": {
+                "status": "FAILED",
+                "simulationEvidence": "SIMULATED"
+              }
+            },
+            {
+              "id": "B",
+              "type": "SYSTEM",
+              "name": "B",
+              "properties": {
+                "status": "UNAVAILABLE",
+                "hasBackup": false,
+                "simulationEvidence": "SIMULATED"
+              }
+            },
+            {
+              "id": "C",
+              "type": "PROCESS",
+              "name": "C",
+              "properties": {
+                "status": "INTERRUPTED",
+                "simulationEvidence": "SIMULATED"
+              }
+            },
+            {
+              "id": "D",
+              "type": "PROCESS",
+              "name": "D",
+              "properties": {
+                "status": "INTERRUPTED",
+                "simulationEvidence": "SIMULATED"
+              }
+            },
+            {
+              "id": "E",
+              "type": "PROCESS",
+              "name": "E",
+              "properties": {
+                "status": "RUNNING"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "BA",
+              "sourceId": "B",
+              "targetId": "A",
+              "relationType": "DEPENDS_ON",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "synthetic"
+            },
+            {
+              "id": "CB",
+              "sourceId": "C",
+              "targetId": "B",
+              "relationType": "DEPENDS_ON",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "synthetic"
+            },
+            {
+              "id": "DB",
+              "sourceId": "D",
+              "targetId": "B",
+              "relationType": "DEPENDS_ON",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "synthetic"
+            }
+          ]
+        },
+        "events": [
+          {
+            "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+            "sequence": 1,
+            "eventType": "RUN_STARTED",
+            "simulationTime": 0,
+            "agentId": null,
+            "payload": {
+              "actionOrigin": "INITIALIZATION",
+              "outputVersion": 0,
+              "status": "PAUSED",
+              "mode": "EVENT_DRIVEN"
+            }
+          },
+          {
+            "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+            "sequence": 2,
+            "eventType": "USER_INTERVENTION",
+            "simulationTime": 0,
+            "agentId": "operator",
+            "payload": {
+              "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+              "actionRunId": "bfada6d7-3dc0-49ef-a2f2-5c6439d3aa04",
+              "commandId": "initial",
+              "actorId": "operator",
+              "actionOrigin": "USER_INTERVENTION",
+              "inputVersion": 0,
+              "outputVersion": 1,
+              "relatedIds": [
+                "A"
+              ],
+              "decision": {
+                "actionType": "FAIL_DEVICE",
+                "targetId": "A",
+                "parameters": {},
+                "reason": "synthetic review",
+                "targetKind": "ENTITY"
+              },
+              "evidence": "HYPOTHESIS",
+              "origin": "USER"
+            }
+          },
+          {
+            "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+            "sequence": 3,
+            "eventType": "ACTION_PROPOSED",
+            "simulationTime": 0,
+            "agentId": "operator",
+            "payload": {
+              "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+              "actionRunId": "bfada6d7-3dc0-49ef-a2f2-5c6439d3aa04",
+              "commandId": "initial",
+              "actorId": "operator",
+              "actionOrigin": "USER_INTERVENTION",
+              "inputVersion": 0,
+              "outputVersion": 1,
+              "relatedIds": [
+                "A"
+              ],
+              "action": {
+                "actionType": "FAIL_DEVICE",
+                "targetId": "A",
+                "parameters": {},
+                "reason": "synthetic review",
+                "targetKind": "ENTITY"
+              }
+            }
+          },
+          {
+            "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+            "sequence": 4,
+            "eventType": "ACTION_ACCEPTED",
+            "simulationTime": 0,
+            "agentId": "operator",
+            "payload": {
+              "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+              "actionRunId": "bfada6d7-3dc0-49ef-a2f2-5c6439d3aa04",
+              "commandId": "initial",
+              "actorId": "operator",
+              "actionOrigin": "USER_INTERVENTION",
+              "inputVersion": 0,
+              "outputVersion": 1,
+              "relatedIds": [
+                "A"
+              ],
+              "reason": "Declarative CEL action committed as SIMULATED",
+              "code": "ACTION_ACCEPTED",
+              "targetKind": "ENTITY",
+              "targetId": "A",
+              "affectedRelationIds": [],
+              "actionType": "FAIL_DEVICE"
+            }
+          },
+          {
+            "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+            "sequence": 5,
+            "eventType": "WORLD_STATE_CHANGED",
+            "simulationTime": 0,
+            "agentId": "operator",
+            "payload": {
+              "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+              "actionRunId": "bfada6d7-3dc0-49ef-a2f2-5c6439d3aa04",
+              "commandId": "initial",
+              "actorId": "operator",
+              "actionOrigin": "USER_INTERVENTION",
+              "inputVersion": 0,
+              "outputVersion": 1,
+              "relatedIds": [
+                "A"
+              ],
+              "stateDiff": [
+                {
+                  "kind": "ENTITY",
+                  "id": "A",
+                  "operation": "UPDATED",
+                  "fields": [
+                    {
+                      "code": "properties.simulationEvidence",
+                      "beforePresent": false,
+                      "before": null,
+                      "afterPresent": true,
+                      "after": "SIMULATED"
+                    },
+                    {
+                      "code": "properties.status",
+                      "beforePresent": true,
+                      "before": "NORMAL",
+                      "afterPresent": true,
+                      "after": "FAILED"
+                    }
+                  ]
+                }
+              ],
+              "after": {
+                "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+                "simulationTime": 0,
+                "version": 1,
+                "entities": [
+                  {
+                    "id": "A",
+                    "type": "DEVICE",
+                    "name": "A",
+                    "properties": {
+                      "status": "FAILED",
+                      "simulationEvidence": "SIMULATED"
+                    }
+                  },
+                  {
+                    "id": "B",
+                    "type": "SYSTEM",
+                    "name": "B",
+                    "properties": {
+                      "status": "AVAILABLE",
+                      "hasBackup": false
+                    }
+                  },
+                  {
+                    "id": "C",
+                    "type": "PROCESS",
+                    "name": "C",
+                    "properties": {
+                      "status": "RUNNING"
+                    }
+                  },
+                  {
+                    "id": "D",
+                    "type": "PROCESS",
+                    "name": "D",
+                    "properties": {
+                      "status": "RUNNING"
+                    }
+                  },
+                  {
+                    "id": "E",
+                    "type": "PROCESS",
+                    "name": "E",
+                    "properties": {
+                      "status": "RUNNING"
+                    }
+                  }
+                ],
+                "relations": [
+                  {
+                    "id": "BA",
+                    "sourceId": "B",
+                    "targetId": "A",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  },
+                  {
+                    "id": "CB",
+                    "sourceId": "C",
+                    "targetId": "B",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  },
+                  {
+                    "id": "DB",
+                    "sourceId": "D",
+                    "targetId": "B",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  }
+                ]
+              },
+              "before": {
+                "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+                "simulationTime": 0,
+                "version": 0,
+                "entities": [
+                  {
+                    "id": "A",
+                    "type": "DEVICE",
+                    "name": "A",
+                    "properties": {
+                      "status": "NORMAL"
+                    }
+                  },
+                  {
+                    "id": "B",
+                    "type": "SYSTEM",
+                    "name": "B",
+                    "properties": {
+                      "status": "AVAILABLE",
+                      "hasBackup": false
+                    }
+                  },
+                  {
+                    "id": "C",
+                    "type": "PROCESS",
+                    "name": "C",
+                    "properties": {
+                      "status": "RUNNING"
+                    }
+                  },
+                  {
+                    "id": "D",
+                    "type": "PROCESS",
+                    "name": "D",
+                    "properties": {
+                      "status": "RUNNING"
+                    }
+                  },
+                  {
+                    "id": "E",
+                    "type": "PROCESS",
+                    "name": "E",
+                    "properties": {
+                      "status": "RUNNING"
+                    }
+                  }
+                ],
+                "relations": [
+                  {
+                    "id": "BA",
+                    "sourceId": "B",
+                    "targetId": "A",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  },
+                  {
+                    "id": "CB",
+                    "sourceId": "C",
+                    "targetId": "B",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  },
+                  {
+                    "id": "DB",
+                    "sourceId": "D",
+                    "targetId": "B",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  }
+                ]
+              },
+              "evidence": "SIMULATED",
+              "version": 1
+            }
+          },
+          {
+            "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+            "sequence": 6,
+            "eventType": "DOMAIN_EVENT_SCHEDULED",
+            "simulationTime": 0,
+            "agentId": null,
+            "payload": {
+              "priority": 0,
+              "scheduledEventId": "domain:bfada6d7-3dc0-49ef-a2f2-5c6439d3aa04",
+              "dueTime": 0,
+              "input": {
+                "stateVersion": 1,
+                "actionRunId": "bfada6d7-3dc0-49ef-a2f2-5c6439d3aa04",
+                "sourceEventRef": {
+                  "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+                  "sequence": 5
+                }
+              }
+            }
+          },
+          {
+            "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+            "sequence": 7,
+            "eventType": "RULE_MATCH_RECORDED",
+            "simulationTime": 0,
+            "agentId": "rule:35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+            "payload": {
+              "matchCount": 0,
+              "code": "NO_MATCH_OR_TARGET",
+              "causeEventRef": {
+                "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+                "sequence": 5
+              },
+              "ruleId": "35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+              "ruleRevision": 1,
+              "actionOrigin": "SYSTEM_RULE"
+            }
+          },
+          {
+            "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+            "sequence": 8,
+            "eventType": "RULE_MATCH_RECORDED",
+            "simulationTime": 0,
+            "agentId": "rule:a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+            "payload": {
+              "matchCount": 1,
+              "code": "MATCHED",
+              "causeEventRef": {
+                "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+                "sequence": 5
+              },
+              "ruleId": "a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+              "ruleRevision": 1,
+              "actionOrigin": "SYSTEM_RULE"
+            }
+          },
+          {
+            "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+            "sequence": 9,
+            "eventType": "RULE_ACTION_SCHEDULED",
+            "simulationTime": 0,
+            "agentId": null,
+            "payload": {
+              "priority": 10,
+              "scheduledEventId": "auto:be63564e06b21eecae2851311317978f22d1ea1033610328f62390f167b37b68",
+              "dueTime": 1,
+              "input": {
+                "cause": {
+                  "causeEventRef": {
+                    "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+                    "sequence": 5
+                  },
+                  "ruleId": "a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+                  "ruleRevision": 1,
+                  "causeDepth": 1,
+                  "correlationId": "bfada6d7-3dc0-49ef-a2f2-5c6439d3aa04"
+                },
+                "targetType": "SYSTEM",
+                "decision": {
+                  "actionType": "MARK_UNAVAILABLE",
+                  "targetId": "B",
+                  "parameters": {},
+                  "reason": "Triggered by rule",
+                  "targetKind": "ENTITY"
+                }
+              },
+              "causeEventRef": {
+                "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+                "sequence": 5
+              },
+              "ruleId": "a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+              "ruleRevision": 1,
+              "actionOrigin": "SYSTEM_RULE"
+            }
+          },
+          {
+            "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+            "sequence": 10,
+            "eventType": "DOMAIN_EVENT_PROCESSED",
+            "simulationTime": 0,
+            "agentId": null,
+            "payload": {
+              "stateVersion": 1,
+              "actionRunId": "bfada6d7-3dc0-49ef-a2f2-5c6439d3aa04",
+              "sourceEventRef": {
+                "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+                "sequence": 5
+              },
+              "scheduledEventId": "domain:bfada6d7-3dc0-49ef-a2f2-5c6439d3aa04",
+              "dueTime": 0,
+              "enqueueSequence": 1,
+              "priority": 0
+            }
+          },
+          {
+            "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+            "sequence": 11,
+            "eventType": "SIMULATION_CLOCK_ADVANCED",
+            "simulationTime": 1,
+            "agentId": null,
+            "payload": {
+              "previousTime": 0,
+              "stateVersion": 1
+            }
+          },
+          {
+            "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+            "sequence": 12,
+            "eventType": "RULE_ACTION_DECISION",
+            "simulationTime": 1,
+            "agentId": "rule:a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+            "payload": {
+              "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+              "actionRunId": "5dff11f7-41f9-4a0a-b8b0-4487011f90c0",
+              "commandId": "auto:be63564e06b21eecae2851311317978f22d1ea1033610328f62390f167b37b68",
+              "actorId": "rule:a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+              "actionOrigin": "SYSTEM_RULE",
+              "causeEventRef": {
+                "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+                "sequence": 5
+              },
+              "ruleId": "a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+              "ruleRevision": 1,
+              "causeDepth": 1,
+              "correlationId": "bfada6d7-3dc0-49ef-a2f2-5c6439d3aa04",
+              "inputVersion": 1,
+              "outputVersion": 2,
+              "relatedIds": [
+                "B"
+              ],
+              "origin": "RULE",
+              "evidence": "HYPOTHESIS",
+              "decision": {
+                "actionType": "MARK_UNAVAILABLE",
+                "targetId": "B",
+                "parameters": {},
+                "reason": "Triggered by rule",
+                "targetKind": "ENTITY"
+              }
+            }
+          },
+          {
+            "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+            "sequence": 13,
+            "eventType": "ACTION_PROPOSED",
+            "simulationTime": 1,
+            "agentId": "rule:a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+            "payload": {
+              "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+              "actionRunId": "5dff11f7-41f9-4a0a-b8b0-4487011f90c0",
+              "commandId": "auto:be63564e06b21eecae2851311317978f22d1ea1033610328f62390f167b37b68",
+              "actorId": "rule:a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+              "actionOrigin": "SYSTEM_RULE",
+              "causeEventRef": {
+                "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+                "sequence": 5
+              },
+              "ruleId": "a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+              "ruleRevision": 1,
+              "causeDepth": 1,
+              "correlationId": "bfada6d7-3dc0-49ef-a2f2-5c6439d3aa04",
+              "inputVersion": 1,
+              "outputVersion": 2,
+              "relatedIds": [
+                "B"
+              ],
+              "action": {
+                "actionType": "MARK_UNAVAILABLE",
+                "targetId": "B",
+                "parameters": {},
+                "reason": "Triggered by rule",
+                "targetKind": "ENTITY"
+              }
+            }
+          },
+          {
+            "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+            "sequence": 14,
+            "eventType": "ACTION_ACCEPTED",
+            "simulationTime": 1,
+            "agentId": "rule:a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+            "payload": {
+              "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+              "actionRunId": "5dff11f7-41f9-4a0a-b8b0-4487011f90c0",
+              "commandId": "auto:be63564e06b21eecae2851311317978f22d1ea1033610328f62390f167b37b68",
+              "actorId": "rule:a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+              "actionOrigin": "SYSTEM_RULE",
+              "causeEventRef": {
+                "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+                "sequence": 5
+              },
+              "ruleId": "a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+              "ruleRevision": 1,
+              "causeDepth": 1,
+              "correlationId": "bfada6d7-3dc0-49ef-a2f2-5c6439d3aa04",
+              "inputVersion": 1,
+              "outputVersion": 2,
+              "relatedIds": [
+                "B"
+              ],
+              "actionType": "MARK_UNAVAILABLE",
+              "affectedRelationIds": [],
+              "targetId": "B",
+              "targetKind": "ENTITY",
+              "code": "ACTION_ACCEPTED",
+              "reason": "Declarative CEL action committed as SIMULATED"
+            }
+          },
+          {
+            "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+            "sequence": 15,
+            "eventType": "WORLD_STATE_CHANGED",
+            "simulationTime": 1,
+            "agentId": "rule:a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+            "payload": {
+              "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+              "actionRunId": "5dff11f7-41f9-4a0a-b8b0-4487011f90c0",
+              "commandId": "auto:be63564e06b21eecae2851311317978f22d1ea1033610328f62390f167b37b68",
+              "actorId": "rule:a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+              "actionOrigin": "SYSTEM_RULE",
+              "causeEventRef": {
+                "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+                "sequence": 5
+              },
+              "ruleId": "a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+              "ruleRevision": 1,
+              "causeDepth": 1,
+              "correlationId": "bfada6d7-3dc0-49ef-a2f2-5c6439d3aa04",
+              "inputVersion": 1,
+              "outputVersion": 2,
+              "relatedIds": [
+                "B"
+              ],
+              "version": 2,
+              "evidence": "SIMULATED",
+              "before": {
+                "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+                "simulationTime": 1,
+                "version": 1,
+                "entities": [
+                  {
+                    "id": "A",
+                    "type": "DEVICE",
+                    "name": "A",
+                    "properties": {
+                      "status": "FAILED",
+                      "simulationEvidence": "SIMULATED"
+                    }
+                  },
+                  {
+                    "id": "B",
+                    "type": "SYSTEM",
+                    "name": "B",
+                    "properties": {
+                      "status": "AVAILABLE",
+                      "hasBackup": false
+                    }
+                  },
+                  {
+                    "id": "C",
+                    "type": "PROCESS",
+                    "name": "C",
+                    "properties": {
+                      "status": "RUNNING"
+                    }
+                  },
+                  {
+                    "id": "D",
+                    "type": "PROCESS",
+                    "name": "D",
+                    "properties": {
+                      "status": "RUNNING"
+                    }
+                  },
+                  {
+                    "id": "E",
+                    "type": "PROCESS",
+                    "name": "E",
+                    "properties": {
+                      "status": "RUNNING"
+                    }
+                  }
+                ],
+                "relations": [
+                  {
+                    "id": "BA",
+                    "sourceId": "B",
+                    "targetId": "A",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  },
+                  {
+                    "id": "CB",
+                    "sourceId": "C",
+                    "targetId": "B",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  },
+                  {
+                    "id": "DB",
+                    "sourceId": "D",
+                    "targetId": "B",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  }
+                ]
+              },
+              "after": {
+                "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+                "simulationTime": 1,
+                "version": 2,
+                "entities": [
+                  {
+                    "id": "A",
+                    "type": "DEVICE",
+                    "name": "A",
+                    "properties": {
+                      "status": "FAILED",
+                      "simulationEvidence": "SIMULATED"
+                    }
+                  },
+                  {
+                    "id": "B",
+                    "type": "SYSTEM",
+                    "name": "B",
+                    "properties": {
+                      "status": "UNAVAILABLE",
+                      "hasBackup": false,
+                      "simulationEvidence": "SIMULATED"
+                    }
+                  },
+                  {
+                    "id": "C",
+                    "type": "PROCESS",
+                    "name": "C",
+                    "properties": {
+                      "status": "RUNNING"
+                    }
+                  },
+                  {
+                    "id": "D",
+                    "type": "PROCESS",
+                    "name": "D",
+                    "properties": {
+                      "status": "RUNNING"
+                    }
+                  },
+                  {
+                    "id": "E",
+                    "type": "PROCESS",
+                    "name": "E",
+                    "properties": {
+                      "status": "RUNNING"
+                    }
+                  }
+                ],
+                "relations": [
+                  {
+                    "id": "BA",
+                    "sourceId": "B",
+                    "targetId": "A",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  },
+                  {
+                    "id": "CB",
+                    "sourceId": "C",
+                    "targetId": "B",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  },
+                  {
+                    "id": "DB",
+                    "sourceId": "D",
+                    "targetId": "B",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  }
+                ]
+              },
+              "stateDiff": [
+                {
+                  "kind": "ENTITY",
+                  "id": "B",
+                  "operation": "UPDATED",
+                  "fields": [
+                    {
+                      "code": "properties.simulationEvidence",
+                      "beforePresent": false,
+                      "before": null,
+                      "afterPresent": true,
+                      "after": "SIMULATED"
+                    },
+                    {
+                      "code": "properties.status",
+                      "beforePresent": true,
+                      "before": "AVAILABLE",
+                      "afterPresent": true,
+                      "after": "UNAVAILABLE"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+            "sequence": 16,
+            "eventType": "DOMAIN_EVENT_SCHEDULED",
+            "simulationTime": 1,
+            "agentId": null,
+            "payload": {
+              "input": {
+                "actionRunId": "5dff11f7-41f9-4a0a-b8b0-4487011f90c0",
+                "stateVersion": 2,
+                "sourceEventRef": {
+                  "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+                  "sequence": 15
+                }
+              },
+              "dueTime": 1,
+              "scheduledEventId": "domain:5dff11f7-41f9-4a0a-b8b0-4487011f90c0",
+              "priority": 0
+            }
+          },
+          {
+            "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+            "sequence": 17,
+            "eventType": "RULE_ACTION_PROCESSED",
+            "simulationTime": 1,
+            "agentId": "rule:a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+            "payload": {
+              "ruleId": "a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+              "causeEventRef": {
+                "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+                "sequence": 5
+              },
+              "actionRunId": "5dff11f7-41f9-4a0a-b8b0-4487011f90c0",
+              "code": "ACTION_ACCEPTED",
+              "actionOrigin": "SYSTEM_RULE",
+              "accepted": true,
+              "ruleRevision": 1,
+              "scheduledEventId": "auto:be63564e06b21eecae2851311317978f22d1ea1033610328f62390f167b37b68"
+            }
+          },
+          {
+            "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+            "sequence": 18,
+            "eventType": "RULE_MATCH_RECORDED",
+            "simulationTime": 1,
+            "agentId": "rule:35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+            "payload": {
+              "actionOrigin": "SYSTEM_RULE",
+              "ruleRevision": 1,
+              "ruleId": "35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+              "causeEventRef": {
+                "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+                "sequence": 15
+              },
+              "code": "MATCHED",
+              "matchCount": 2
+            }
+          },
+          {
+            "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+            "sequence": 19,
+            "eventType": "RULE_MATCH_RECORDED",
+            "simulationTime": 1,
+            "agentId": "rule:a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+            "payload": {
+              "actionOrigin": "SYSTEM_RULE",
+              "ruleRevision": 1,
+              "ruleId": "a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+              "causeEventRef": {
+                "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+                "sequence": 15
+              },
+              "code": "NO_MATCH_OR_TARGET",
+              "matchCount": 0
+            }
+          },
+          {
+            "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+            "sequence": 20,
+            "eventType": "RULE_ACTION_SCHEDULED",
+            "simulationTime": 1,
+            "agentId": null,
+            "payload": {
+              "input": {
+                "cause": {
+                  "causeEventRef": {
+                    "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+                    "sequence": 15
+                  },
+                  "ruleId": "35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+                  "ruleRevision": 1,
+                  "causeDepth": 2,
+                  "correlationId": "bfada6d7-3dc0-49ef-a2f2-5c6439d3aa04"
+                },
+                "targetType": "PROCESS",
+                "decision": {
+                  "actionType": "INTERRUPT_PROCESS",
+                  "targetId": "C",
+                  "parameters": {},
+                  "reason": "Triggered by rule",
+                  "targetKind": "ENTITY"
+                }
+              },
+              "dueTime": 2,
+              "scheduledEventId": "auto:e416e5f475358b404a58d21790d4688a327ba5edbbfd7e0915d2257d57688d01",
+              "priority": 10,
+              "causeEventRef": {
+                "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+                "sequence": 15
+              },
+              "ruleId": "35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+              "ruleRevision": 1,
+              "actionOrigin": "SYSTEM_RULE"
+            }
+          },
+          {
+            "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+            "sequence": 21,
+            "eventType": "RULE_ACTION_SCHEDULED",
+            "simulationTime": 1,
+            "agentId": null,
+            "payload": {
+              "input": {
+                "cause": {
+                  "causeEventRef": {
+                    "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+                    "sequence": 15
+                  },
+                  "ruleId": "35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+                  "ruleRevision": 1,
+                  "causeDepth": 2,
+                  "correlationId": "bfada6d7-3dc0-49ef-a2f2-5c6439d3aa04"
+                },
+                "targetType": "PROCESS",
+                "decision": {
+                  "actionType": "INTERRUPT_PROCESS",
+                  "targetId": "D",
+                  "parameters": {},
+                  "reason": "Triggered by rule",
+                  "targetKind": "ENTITY"
+                }
+              },
+              "dueTime": 2,
+              "scheduledEventId": "auto:9afffa3f6c6ce3d762a4995c54091d27447c883a442e243babac87ed4b51d2ba",
+              "priority": 10,
+              "causeEventRef": {
+                "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+                "sequence": 15
+              },
+              "ruleId": "35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+              "ruleRevision": 1,
+              "actionOrigin": "SYSTEM_RULE"
+            }
+          },
+          {
+            "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+            "sequence": 22,
+            "eventType": "DOMAIN_EVENT_PROCESSED",
+            "simulationTime": 1,
+            "agentId": null,
+            "payload": {
+              "actionRunId": "5dff11f7-41f9-4a0a-b8b0-4487011f90c0",
+              "stateVersion": 2,
+              "sourceEventRef": {
+                "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+                "sequence": 15
+              },
+              "scheduledEventId": "domain:5dff11f7-41f9-4a0a-b8b0-4487011f90c0",
+              "dueTime": 1,
+              "enqueueSequence": 3,
+              "priority": 0
+            }
+          },
+          {
+            "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+            "sequence": 23,
+            "eventType": "SIMULATION_CLOCK_ADVANCED",
+            "simulationTime": 2,
+            "agentId": null,
+            "payload": {
+              "previousTime": 1,
+              "stateVersion": 2
+            }
+          },
+          {
+            "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+            "sequence": 24,
+            "eventType": "RULE_ACTION_DECISION",
+            "simulationTime": 2,
+            "agentId": "rule:35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+            "payload": {
+              "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+              "actionRunId": "c71f7f02-12d9-4b32-af46-3aeb6abbd399",
+              "commandId": "auto:e416e5f475358b404a58d21790d4688a327ba5edbbfd7e0915d2257d57688d01",
+              "actorId": "rule:35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+              "actionOrigin": "SYSTEM_RULE",
+              "causeEventRef": {
+                "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+                "sequence": 15
+              },
+              "ruleId": "35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+              "ruleRevision": 1,
+              "causeDepth": 2,
+              "correlationId": "bfada6d7-3dc0-49ef-a2f2-5c6439d3aa04",
+              "inputVersion": 2,
+              "outputVersion": 3,
+              "relatedIds": [
+                "C"
+              ],
+              "origin": "RULE",
+              "evidence": "HYPOTHESIS",
+              "decision": {
+                "actionType": "INTERRUPT_PROCESS",
+                "targetId": "C",
+                "parameters": {},
+                "reason": "Triggered by rule",
+                "targetKind": "ENTITY"
+              }
+            }
+          },
+          {
+            "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+            "sequence": 25,
+            "eventType": "ACTION_PROPOSED",
+            "simulationTime": 2,
+            "agentId": "rule:35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+            "payload": {
+              "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+              "actionRunId": "c71f7f02-12d9-4b32-af46-3aeb6abbd399",
+              "commandId": "auto:e416e5f475358b404a58d21790d4688a327ba5edbbfd7e0915d2257d57688d01",
+              "actorId": "rule:35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+              "actionOrigin": "SYSTEM_RULE",
+              "causeEventRef": {
+                "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+                "sequence": 15
+              },
+              "ruleId": "35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+              "ruleRevision": 1,
+              "causeDepth": 2,
+              "correlationId": "bfada6d7-3dc0-49ef-a2f2-5c6439d3aa04",
+              "inputVersion": 2,
+              "outputVersion": 3,
+              "relatedIds": [
+                "C"
+              ],
+              "action": {
+                "actionType": "INTERRUPT_PROCESS",
+                "targetId": "C",
+                "parameters": {},
+                "reason": "Triggered by rule",
+                "targetKind": "ENTITY"
+              }
+            }
+          },
+          {
+            "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+            "sequence": 26,
+            "eventType": "ACTION_ACCEPTED",
+            "simulationTime": 2,
+            "agentId": "rule:35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+            "payload": {
+              "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+              "actionRunId": "c71f7f02-12d9-4b32-af46-3aeb6abbd399",
+              "commandId": "auto:e416e5f475358b404a58d21790d4688a327ba5edbbfd7e0915d2257d57688d01",
+              "actorId": "rule:35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+              "actionOrigin": "SYSTEM_RULE",
+              "causeEventRef": {
+                "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+                "sequence": 15
+              },
+              "ruleId": "35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+              "ruleRevision": 1,
+              "causeDepth": 2,
+              "correlationId": "bfada6d7-3dc0-49ef-a2f2-5c6439d3aa04",
+              "inputVersion": 2,
+              "outputVersion": 3,
+              "relatedIds": [
+                "C"
+              ],
+              "actionType": "INTERRUPT_PROCESS",
+              "affectedRelationIds": [],
+              "targetId": "C",
+              "targetKind": "ENTITY",
+              "code": "ACTION_ACCEPTED",
+              "reason": "Declarative CEL action committed as SIMULATED"
+            }
+          },
+          {
+            "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+            "sequence": 27,
+            "eventType": "WORLD_STATE_CHANGED",
+            "simulationTime": 2,
+            "agentId": "rule:35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+            "payload": {
+              "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+              "actionRunId": "c71f7f02-12d9-4b32-af46-3aeb6abbd399",
+              "commandId": "auto:e416e5f475358b404a58d21790d4688a327ba5edbbfd7e0915d2257d57688d01",
+              "actorId": "rule:35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+              "actionOrigin": "SYSTEM_RULE",
+              "causeEventRef": {
+                "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+                "sequence": 15
+              },
+              "ruleId": "35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+              "ruleRevision": 1,
+              "causeDepth": 2,
+              "correlationId": "bfada6d7-3dc0-49ef-a2f2-5c6439d3aa04",
+              "inputVersion": 2,
+              "outputVersion": 3,
+              "relatedIds": [
+                "C"
+              ],
+              "version": 3,
+              "evidence": "SIMULATED",
+              "before": {
+                "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+                "simulationTime": 2,
+                "version": 2,
+                "entities": [
+                  {
+                    "id": "A",
+                    "type": "DEVICE",
+                    "name": "A",
+                    "properties": {
+                      "status": "FAILED",
+                      "simulationEvidence": "SIMULATED"
+                    }
+                  },
+                  {
+                    "id": "B",
+                    "type": "SYSTEM",
+                    "name": "B",
+                    "properties": {
+                      "status": "UNAVAILABLE",
+                      "hasBackup": false,
+                      "simulationEvidence": "SIMULATED"
+                    }
+                  },
+                  {
+                    "id": "C",
+                    "type": "PROCESS",
+                    "name": "C",
+                    "properties": {
+                      "status": "RUNNING"
+                    }
+                  },
+                  {
+                    "id": "D",
+                    "type": "PROCESS",
+                    "name": "D",
+                    "properties": {
+                      "status": "RUNNING"
+                    }
+                  },
+                  {
+                    "id": "E",
+                    "type": "PROCESS",
+                    "name": "E",
+                    "properties": {
+                      "status": "RUNNING"
+                    }
+                  }
+                ],
+                "relations": [
+                  {
+                    "id": "BA",
+                    "sourceId": "B",
+                    "targetId": "A",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  },
+                  {
+                    "id": "CB",
+                    "sourceId": "C",
+                    "targetId": "B",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  },
+                  {
+                    "id": "DB",
+                    "sourceId": "D",
+                    "targetId": "B",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  }
+                ]
+              },
+              "after": {
+                "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+                "simulationTime": 2,
+                "version": 3,
+                "entities": [
+                  {
+                    "id": "A",
+                    "type": "DEVICE",
+                    "name": "A",
+                    "properties": {
+                      "status": "FAILED",
+                      "simulationEvidence": "SIMULATED"
+                    }
+                  },
+                  {
+                    "id": "B",
+                    "type": "SYSTEM",
+                    "name": "B",
+                    "properties": {
+                      "status": "UNAVAILABLE",
+                      "hasBackup": false,
+                      "simulationEvidence": "SIMULATED"
+                    }
+                  },
+                  {
+                    "id": "C",
+                    "type": "PROCESS",
+                    "name": "C",
+                    "properties": {
+                      "status": "INTERRUPTED",
+                      "simulationEvidence": "SIMULATED"
+                    }
+                  },
+                  {
+                    "id": "D",
+                    "type": "PROCESS",
+                    "name": "D",
+                    "properties": {
+                      "status": "RUNNING"
+                    }
+                  },
+                  {
+                    "id": "E",
+                    "type": "PROCESS",
+                    "name": "E",
+                    "properties": {
+                      "status": "RUNNING"
+                    }
+                  }
+                ],
+                "relations": [
+                  {
+                    "id": "BA",
+                    "sourceId": "B",
+                    "targetId": "A",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  },
+                  {
+                    "id": "CB",
+                    "sourceId": "C",
+                    "targetId": "B",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  },
+                  {
+                    "id": "DB",
+                    "sourceId": "D",
+                    "targetId": "B",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  }
+                ]
+              },
+              "stateDiff": [
+                {
+                  "kind": "ENTITY",
+                  "id": "C",
+                  "operation": "UPDATED",
+                  "fields": [
+                    {
+                      "code": "properties.simulationEvidence",
+                      "beforePresent": false,
+                      "before": null,
+                      "afterPresent": true,
+                      "after": "SIMULATED"
+                    },
+                    {
+                      "code": "properties.status",
+                      "beforePresent": true,
+                      "before": "RUNNING",
+                      "afterPresent": true,
+                      "after": "INTERRUPTED"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+            "sequence": 28,
+            "eventType": "DOMAIN_EVENT_SCHEDULED",
+            "simulationTime": 2,
+            "agentId": null,
+            "payload": {
+              "input": {
+                "actionRunId": "c71f7f02-12d9-4b32-af46-3aeb6abbd399",
+                "stateVersion": 3,
+                "sourceEventRef": {
+                  "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+                  "sequence": 27
+                }
+              },
+              "dueTime": 2,
+              "scheduledEventId": "domain:c71f7f02-12d9-4b32-af46-3aeb6abbd399",
+              "priority": 0
+            }
+          },
+          {
+            "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+            "sequence": 29,
+            "eventType": "RULE_ACTION_PROCESSED",
+            "simulationTime": 2,
+            "agentId": "rule:35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+            "payload": {
+              "ruleId": "35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+              "causeEventRef": {
+                "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+                "sequence": 15
+              },
+              "actionRunId": "c71f7f02-12d9-4b32-af46-3aeb6abbd399",
+              "code": "ACTION_ACCEPTED",
+              "actionOrigin": "SYSTEM_RULE",
+              "accepted": true,
+              "ruleRevision": 1,
+              "scheduledEventId": "auto:e416e5f475358b404a58d21790d4688a327ba5edbbfd7e0915d2257d57688d01"
+            }
+          },
+          {
+            "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+            "sequence": 30,
+            "eventType": "RULE_ACTION_DECISION",
+            "simulationTime": 2,
+            "agentId": "rule:35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+            "payload": {
+              "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+              "actionRunId": "b8754f08-328d-4267-9e4c-b49de3d8f9dd",
+              "commandId": "auto:9afffa3f6c6ce3d762a4995c54091d27447c883a442e243babac87ed4b51d2ba",
+              "actorId": "rule:35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+              "actionOrigin": "SYSTEM_RULE",
+              "causeEventRef": {
+                "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+                "sequence": 15
+              },
+              "ruleId": "35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+              "ruleRevision": 1,
+              "causeDepth": 2,
+              "correlationId": "bfada6d7-3dc0-49ef-a2f2-5c6439d3aa04",
+              "inputVersion": 3,
+              "outputVersion": 4,
+              "relatedIds": [
+                "D"
+              ],
+              "origin": "RULE",
+              "evidence": "HYPOTHESIS",
+              "decision": {
+                "actionType": "INTERRUPT_PROCESS",
+                "targetId": "D",
+                "parameters": {},
+                "reason": "Triggered by rule",
+                "targetKind": "ENTITY"
+              }
+            }
+          },
+          {
+            "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+            "sequence": 31,
+            "eventType": "ACTION_PROPOSED",
+            "simulationTime": 2,
+            "agentId": "rule:35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+            "payload": {
+              "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+              "actionRunId": "b8754f08-328d-4267-9e4c-b49de3d8f9dd",
+              "commandId": "auto:9afffa3f6c6ce3d762a4995c54091d27447c883a442e243babac87ed4b51d2ba",
+              "actorId": "rule:35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+              "actionOrigin": "SYSTEM_RULE",
+              "causeEventRef": {
+                "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+                "sequence": 15
+              },
+              "ruleId": "35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+              "ruleRevision": 1,
+              "causeDepth": 2,
+              "correlationId": "bfada6d7-3dc0-49ef-a2f2-5c6439d3aa04",
+              "inputVersion": 3,
+              "outputVersion": 4,
+              "relatedIds": [
+                "D"
+              ],
+              "action": {
+                "actionType": "INTERRUPT_PROCESS",
+                "targetId": "D",
+                "parameters": {},
+                "reason": "Triggered by rule",
+                "targetKind": "ENTITY"
+              }
+            }
+          },
+          {
+            "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+            "sequence": 32,
+            "eventType": "ACTION_ACCEPTED",
+            "simulationTime": 2,
+            "agentId": "rule:35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+            "payload": {
+              "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+              "actionRunId": "b8754f08-328d-4267-9e4c-b49de3d8f9dd",
+              "commandId": "auto:9afffa3f6c6ce3d762a4995c54091d27447c883a442e243babac87ed4b51d2ba",
+              "actorId": "rule:35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+              "actionOrigin": "SYSTEM_RULE",
+              "causeEventRef": {
+                "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+                "sequence": 15
+              },
+              "ruleId": "35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+              "ruleRevision": 1,
+              "causeDepth": 2,
+              "correlationId": "bfada6d7-3dc0-49ef-a2f2-5c6439d3aa04",
+              "inputVersion": 3,
+              "outputVersion": 4,
+              "relatedIds": [
+                "D"
+              ],
+              "actionType": "INTERRUPT_PROCESS",
+              "affectedRelationIds": [],
+              "targetId": "D",
+              "targetKind": "ENTITY",
+              "code": "ACTION_ACCEPTED",
+              "reason": "Declarative CEL action committed as SIMULATED"
+            }
+          },
+          {
+            "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+            "sequence": 33,
+            "eventType": "WORLD_STATE_CHANGED",
+            "simulationTime": 2,
+            "agentId": "rule:35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+            "payload": {
+              "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+              "actionRunId": "b8754f08-328d-4267-9e4c-b49de3d8f9dd",
+              "commandId": "auto:9afffa3f6c6ce3d762a4995c54091d27447c883a442e243babac87ed4b51d2ba",
+              "actorId": "rule:35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+              "actionOrigin": "SYSTEM_RULE",
+              "causeEventRef": {
+                "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+                "sequence": 15
+              },
+              "ruleId": "35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+              "ruleRevision": 1,
+              "causeDepth": 2,
+              "correlationId": "bfada6d7-3dc0-49ef-a2f2-5c6439d3aa04",
+              "inputVersion": 3,
+              "outputVersion": 4,
+              "relatedIds": [
+                "D"
+              ],
+              "version": 4,
+              "evidence": "SIMULATED",
+              "before": {
+                "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+                "simulationTime": 2,
+                "version": 3,
+                "entities": [
+                  {
+                    "id": "A",
+                    "type": "DEVICE",
+                    "name": "A",
+                    "properties": {
+                      "status": "FAILED",
+                      "simulationEvidence": "SIMULATED"
+                    }
+                  },
+                  {
+                    "id": "B",
+                    "type": "SYSTEM",
+                    "name": "B",
+                    "properties": {
+                      "status": "UNAVAILABLE",
+                      "hasBackup": false,
+                      "simulationEvidence": "SIMULATED"
+                    }
+                  },
+                  {
+                    "id": "C",
+                    "type": "PROCESS",
+                    "name": "C",
+                    "properties": {
+                      "status": "INTERRUPTED",
+                      "simulationEvidence": "SIMULATED"
+                    }
+                  },
+                  {
+                    "id": "D",
+                    "type": "PROCESS",
+                    "name": "D",
+                    "properties": {
+                      "status": "RUNNING"
+                    }
+                  },
+                  {
+                    "id": "E",
+                    "type": "PROCESS",
+                    "name": "E",
+                    "properties": {
+                      "status": "RUNNING"
+                    }
+                  }
+                ],
+                "relations": [
+                  {
+                    "id": "BA",
+                    "sourceId": "B",
+                    "targetId": "A",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  },
+                  {
+                    "id": "CB",
+                    "sourceId": "C",
+                    "targetId": "B",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  },
+                  {
+                    "id": "DB",
+                    "sourceId": "D",
+                    "targetId": "B",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  }
+                ]
+              },
+              "after": {
+                "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+                "simulationTime": 2,
+                "version": 4,
+                "entities": [
+                  {
+                    "id": "A",
+                    "type": "DEVICE",
+                    "name": "A",
+                    "properties": {
+                      "status": "FAILED",
+                      "simulationEvidence": "SIMULATED"
+                    }
+                  },
+                  {
+                    "id": "B",
+                    "type": "SYSTEM",
+                    "name": "B",
+                    "properties": {
+                      "status": "UNAVAILABLE",
+                      "hasBackup": false,
+                      "simulationEvidence": "SIMULATED"
+                    }
+                  },
+                  {
+                    "id": "C",
+                    "type": "PROCESS",
+                    "name": "C",
+                    "properties": {
+                      "status": "INTERRUPTED",
+                      "simulationEvidence": "SIMULATED"
+                    }
+                  },
+                  {
+                    "id": "D",
+                    "type": "PROCESS",
+                    "name": "D",
+                    "properties": {
+                      "status": "INTERRUPTED",
+                      "simulationEvidence": "SIMULATED"
+                    }
+                  },
+                  {
+                    "id": "E",
+                    "type": "PROCESS",
+                    "name": "E",
+                    "properties": {
+                      "status": "RUNNING"
+                    }
+                  }
+                ],
+                "relations": [
+                  {
+                    "id": "BA",
+                    "sourceId": "B",
+                    "targetId": "A",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  },
+                  {
+                    "id": "CB",
+                    "sourceId": "C",
+                    "targetId": "B",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  },
+                  {
+                    "id": "DB",
+                    "sourceId": "D",
+                    "targetId": "B",
+                    "relationType": "DEPENDS_ON",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "synthetic"
+                  }
+                ]
+              },
+              "stateDiff": [
+                {
+                  "kind": "ENTITY",
+                  "id": "D",
+                  "operation": "UPDATED",
+                  "fields": [
+                    {
+                      "code": "properties.simulationEvidence",
+                      "beforePresent": false,
+                      "before": null,
+                      "afterPresent": true,
+                      "after": "SIMULATED"
+                    },
+                    {
+                      "code": "properties.status",
+                      "beforePresent": true,
+                      "before": "RUNNING",
+                      "afterPresent": true,
+                      "after": "INTERRUPTED"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+            "sequence": 34,
+            "eventType": "DOMAIN_EVENT_SCHEDULED",
+            "simulationTime": 2,
+            "agentId": null,
+            "payload": {
+              "input": {
+                "actionRunId": "b8754f08-328d-4267-9e4c-b49de3d8f9dd",
+                "stateVersion": 4,
+                "sourceEventRef": {
+                  "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+                  "sequence": 33
+                }
+              },
+              "dueTime": 2,
+              "scheduledEventId": "domain:b8754f08-328d-4267-9e4c-b49de3d8f9dd",
+              "priority": 0
+            }
+          },
+          {
+            "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+            "sequence": 35,
+            "eventType": "RULE_ACTION_PROCESSED",
+            "simulationTime": 2,
+            "agentId": "rule:35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+            "payload": {
+              "ruleId": "35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+              "causeEventRef": {
+                "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+                "sequence": 15
+              },
+              "actionRunId": "b8754f08-328d-4267-9e4c-b49de3d8f9dd",
+              "code": "ACTION_ACCEPTED",
+              "actionOrigin": "SYSTEM_RULE",
+              "accepted": true,
+              "ruleRevision": 1,
+              "scheduledEventId": "auto:9afffa3f6c6ce3d762a4995c54091d27447c883a442e243babac87ed4b51d2ba"
+            }
+          },
+          {
+            "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+            "sequence": 36,
+            "eventType": "RULE_MATCH_RECORDED",
+            "simulationTime": 2,
+            "agentId": "rule:35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+            "payload": {
+              "actionOrigin": "SYSTEM_RULE",
+              "ruleRevision": 1,
+              "ruleId": "35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+              "causeEventRef": {
+                "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+                "sequence": 27
+              },
+              "code": "NO_MATCH_OR_TARGET",
+              "matchCount": 0
+            }
+          },
+          {
+            "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+            "sequence": 37,
+            "eventType": "RULE_MATCH_RECORDED",
+            "simulationTime": 2,
+            "agentId": "rule:a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+            "payload": {
+              "actionOrigin": "SYSTEM_RULE",
+              "ruleRevision": 1,
+              "ruleId": "a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+              "causeEventRef": {
+                "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+                "sequence": 27
+              },
+              "code": "NO_MATCH_OR_TARGET",
+              "matchCount": 0
+            }
+          },
+          {
+            "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+            "sequence": 38,
+            "eventType": "DOMAIN_EVENT_PROCESSED",
+            "simulationTime": 2,
+            "agentId": null,
+            "payload": {
+              "actionRunId": "c71f7f02-12d9-4b32-af46-3aeb6abbd399",
+              "stateVersion": 3,
+              "sourceEventRef": {
+                "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+                "sequence": 27
+              },
+              "scheduledEventId": "domain:c71f7f02-12d9-4b32-af46-3aeb6abbd399",
+              "dueTime": 2,
+              "enqueueSequence": 6,
+              "priority": 0
+            }
+          },
+          {
+            "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+            "sequence": 39,
+            "eventType": "RULE_MATCH_RECORDED",
+            "simulationTime": 2,
+            "agentId": "rule:35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+            "payload": {
+              "actionOrigin": "SYSTEM_RULE",
+              "ruleRevision": 1,
+              "ruleId": "35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+              "causeEventRef": {
+                "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+                "sequence": 33
+              },
+              "code": "NO_MATCH_OR_TARGET",
+              "matchCount": 0
+            }
+          },
+          {
+            "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+            "sequence": 40,
+            "eventType": "RULE_MATCH_RECORDED",
+            "simulationTime": 2,
+            "agentId": "rule:a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+            "payload": {
+              "actionOrigin": "SYSTEM_RULE",
+              "ruleRevision": 1,
+              "ruleId": "a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+              "causeEventRef": {
+                "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+                "sequence": 33
+              },
+              "code": "NO_MATCH_OR_TARGET",
+              "matchCount": 0
+            }
+          },
+          {
+            "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+            "sequence": 41,
+            "eventType": "DOMAIN_EVENT_PROCESSED",
+            "simulationTime": 2,
+            "agentId": null,
+            "payload": {
+              "actionRunId": "b8754f08-328d-4267-9e4c-b49de3d8f9dd",
+              "stateVersion": 4,
+              "sourceEventRef": {
+                "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+                "sequence": 33
+              },
+              "scheduledEventId": "domain:b8754f08-328d-4267-9e4c-b49de3d8f9dd",
+              "dueTime": 2,
+              "enqueueSequence": 7,
+              "priority": 0
+            }
+          },
+          {
+            "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+            "sequence": 42,
+            "eventType": "SCENARIO_EVALUATED",
+            "simulationTime": 2,
+            "agentId": null,
+            "payload": {
+              "objectiveStatus": "UNVERIFIABLE",
+              "outcome": {
+                "result": "NO_CONDITIONS",
+                "evaluatedRound": 0,
+                "version": 4,
+                "conditions": []
+              },
+              "pendingWork": 0,
+              "queueState": "QUIESCENT"
+            }
+          },
+          {
+            "runId": "2596e4c5-05fa-4a34-9d6e-54b64189a979",
+            "sequence": 43,
+            "eventType": "RUN_COMPLETED",
+            "simulationTime": 2,
+            "agentId": null,
+            "payload": {
+              "objectiveStatus": "UNVERIFIABLE",
+              "pendingWork": 0,
+              "reasonCode": "QUIESCENT",
+              "queueState": "QUIESCENT"
+            }
+          }
+        ],
+        "scheduling": {
+          "stateVersion": 4,
+          "simulationTime": 2,
+          "mode": "EVENT_DRIVEN",
+          "policy": {
+            "contractVersion": 1,
+            "mode": "EVENT_DRIVEN",
+            "timeUnit": "TICK",
+            "maxWorkPerTime": 80
+          },
+          "work": [
+            {
+              "id": "domain:bfada6d7-3dc0-49ef-a2f2-5c6439d3aa04",
+              "type": "DOMAIN_EVENT",
+              "dueTime": 0,
+              "priority": 0,
+              "enqueueSequence": 1,
+              "status": "COMPLETED",
+              "attempts": 1
+            },
+            {
+              "id": "auto:be63564e06b21eecae2851311317978f22d1ea1033610328f62390f167b37b68",
+              "type": "AUTO_ACTION",
+              "dueTime": 1,
+              "priority": 10,
+              "enqueueSequence": 2,
+              "status": "COMPLETED",
+              "attempts": 1
+            },
+            {
+              "id": "domain:5dff11f7-41f9-4a0a-b8b0-4487011f90c0",
+              "type": "DOMAIN_EVENT",
+              "dueTime": 1,
+              "priority": 0,
+              "enqueueSequence": 3,
+              "status": "COMPLETED",
+              "attempts": 1
+            },
+            {
+              "id": "auto:e416e5f475358b404a58d21790d4688a327ba5edbbfd7e0915d2257d57688d01",
+              "type": "AUTO_ACTION",
+              "dueTime": 2,
+              "priority": 10,
+              "enqueueSequence": 4,
+              "status": "COMPLETED",
+              "attempts": 1
+            },
+            {
+              "id": "auto:9afffa3f6c6ce3d762a4995c54091d27447c883a442e243babac87ed4b51d2ba",
+              "type": "AUTO_ACTION",
+              "dueTime": 2,
+              "priority": 10,
+              "enqueueSequence": 5,
+              "status": "COMPLETED",
+              "attempts": 1
+            },
+            {
+              "id": "domain:c71f7f02-12d9-4b32-af46-3aeb6abbd399",
+              "type": "DOMAIN_EVENT",
+              "dueTime": 2,
+              "priority": 0,
+              "enqueueSequence": 6,
+              "status": "COMPLETED",
+              "attempts": 1
+            },
+            {
+              "id": "domain:b8754f08-328d-4267-9e4c-b49de3d8f9dd",
+              "type": "DOMAIN_EVENT",
+              "dueTime": 2,
+              "priority": 0,
+              "enqueueSequence": 7,
+              "status": "COMPLETED",
+              "attempts": 1
+            }
+          ],
+          "queueState": "QUIESCENT",
+          "round": 0,
+          "evaluationPolicy": {
+            "mode": "TEXT_ONLY",
+            "earliestRound": 0,
+            "earliestSimulationTime": 0,
+            "horizonSimulationTime": null,
+            "horizonRound": null,
+            "requireQuiescence": true,
+            "completionMode": "QUIESCENCE"
+          }
+        },
+        "frozen": {
+          "rules": [
+            {
+              "id": "35b1aa4e-0316-46f5-9ebc-3a5625f1e16d",
+              "revision": 1,
+              "worldId": "49b808e7-87bb-4bfa-869e-2bbb3998b2cc",
+              "name": "INTERRUPT_PROCESS",
+              "scope": "WORLD",
+              "scopeId": null,
+              "enabled": true,
+              "priority": 10,
+              "trigger": {
+                "eventType": "PROPERTY_CHANGED",
+                "objectType": "SYSTEM",
+                "property": "status"
+              },
+              "conditionExpression": "event.newValue == 'UNAVAILABLE'",
+              "actions": [
+                {
+                  "actionType": "INTERRUPT_PROCESS",
+                  "targetType": "PROCESS",
+                  "targetExpression": "relations.filter(r,r.enabled && r.relationType=='DEPENDS_ON' && r.targetId==event.objectId).map(r,r.sourceId)",
+                  "parameterExpressions": {},
+                  "delayExpression": "1"
+                }
+              ],
+              "allowedOrigins": [
+                "AGENT_ACTION",
+                "USER_INTERVENTION",
+                "SYSTEM_RULE",
+                "SIMULATION_AGENT"
+              ],
+              "grant": {
+                "visibleEntityIds": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ],
+                "targetTypes": [
+                  "PROCESS"
+                ],
+                "allowedActions": [
+                  "INTERRUPT_PROCESS"
+                ]
+              }
+            },
+            {
+              "id": "a2777f3e-cd35-4857-a3e3-4d523f7be7ea",
+              "revision": 1,
+              "worldId": "49b808e7-87bb-4bfa-869e-2bbb3998b2cc",
+              "name": "MARK_UNAVAILABLE",
+              "scope": "WORLD",
+              "scopeId": null,
+              "enabled": true,
+              "priority": 10,
+              "trigger": {
+                "eventType": "PROPERTY_CHANGED",
+                "objectType": "DEVICE",
+                "property": "status"
+              },
+              "conditionExpression": "event.newValue == 'FAILED'",
+              "actions": [
+                {
+                  "actionType": "MARK_UNAVAILABLE",
+                  "targetType": "SYSTEM",
+                  "targetExpression": "relations.filter(r,r.enabled && r.relationType=='DEPENDS_ON' && r.targetId==event.objectId).map(r,r.sourceId)",
+                  "parameterExpressions": {},
+                  "delayExpression": "1"
+                }
+              ],
+              "allowedOrigins": [
+                "AGENT_ACTION",
+                "USER_INTERVENTION",
+                "SYSTEM_RULE",
+                "SIMULATION_AGENT"
+              ],
+              "grant": {
+                "visibleEntityIds": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ],
+                "targetTypes": [
+                  "SYSTEM"
+                ],
+                "allowedActions": [
+                  "MARK_UNAVAILABLE"
+                ]
+              }
+            }
+          ]
+        },
+        "work": [
+          {
+            "event_id": "domain:bfada6d7-3dc0-49ef-a2f2-5c6439d3aa04",
+            "work_status": "COMPLETED",
+            "auto_action": 0,
+            "simulation_time": 0,
+            "created_sequence": 5,
+            "completed_sequence": 10
+          },
+          {
+            "event_id": "auto:be63564e06b21eecae2851311317978f22d1ea1033610328f62390f167b37b68",
+            "work_status": "COMPLETED",
+            "auto_action": 1,
+            "simulation_time": 1,
+            "created_sequence": 9,
+            "completed_sequence": 15
+          },
+          {
+            "event_id": "domain:5dff11f7-41f9-4a0a-b8b0-4487011f90c0",
+            "work_status": "COMPLETED",
+            "auto_action": 0,
+            "simulation_time": 1,
+            "created_sequence": 15,
+            "completed_sequence": 22
+          },
+          {
+            "event_id": "auto:e416e5f475358b404a58d21790d4688a327ba5edbbfd7e0915d2257d57688d01",
+            "work_status": "COMPLETED",
+            "auto_action": 1,
+            "simulation_time": 2,
+            "created_sequence": 20,
+            "completed_sequence": 27
+          },
+          {
+            "event_id": "auto:9afffa3f6c6ce3d762a4995c54091d27447c883a442e243babac87ed4b51d2ba",
+            "work_status": "COMPLETED",
+            "auto_action": 1,
+            "simulation_time": 2,
+            "created_sequence": 21,
+            "completed_sequence": 33
+          },
+          {
+            "event_id": "domain:c71f7f02-12d9-4b32-af46-3aeb6abbd399",
+            "work_status": "COMPLETED",
+            "auto_action": 0,
+            "simulation_time": 2,
+            "created_sequence": 27,
+            "completed_sequence": 38
+          },
+          {
+            "event_id": "domain:b8754f08-328d-4267-9e4c-b49de3d8f9dd",
+            "work_status": "COMPLETED",
+            "auto_action": 0,
+            "simulation_time": 2,
+            "created_sequence": 33,
+            "completed_sequence": 41
+          }
+        ],
+        "receipts": [
+          {
+            "origin": "USER_INTERVENTION",
+            "command_id": "initial",
+            "action_run_id": "bfada6d7-3dc0-49ef-a2f2-5c6439d3aa04",
+            "state_version": 1,
+            "simulation_time": 0
+          },
+          {
+            "origin": "SYSTEM_RULE",
+            "command_id": "auto:be63564e06b21eecae2851311317978f22d1ea1033610328f62390f167b37b68",
+            "action_run_id": "5dff11f7-41f9-4a0a-b8b0-4487011f90c0",
+            "state_version": 2,
+            "simulation_time": 1
+          },
+          {
+            "origin": "SYSTEM_RULE",
+            "command_id": "auto:e416e5f475358b404a58d21790d4688a327ba5edbbfd7e0915d2257d57688d01",
+            "action_run_id": "c71f7f02-12d9-4b32-af46-3aeb6abbd399",
+            "state_version": 3,
+            "simulation_time": 2
+          },
+          {
+            "origin": "SYSTEM_RULE",
+            "command_id": "auto:9afffa3f6c6ce3d762a4995c54091d27447c883a442e243babac87ed4b51d2ba",
+            "action_run_id": "b8754f08-328d-4267-9e4c-b49de3d8f9dd",
+            "state_version": 4,
+            "simulation_time": 2
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,726 @@
+{
+  "pids": [
+    32252,
+    23036
+  ],
+  "modelRequests": [
+    [
+      "fixture",
+      "/v1/chat/completions"
+    ],
+    [
+      "fixture",
+      "/v1/chat/completions"
+    ]
+  ],
+  "beforeTasks": [
+    {
+      "runId": "a1d3e2f4-59b4-425c-a374-83eb71f15677",
+      "taskId": "4356bedb-3433-4a26-bb2e-08e6eb8c8db6",
+      "parentTaskId": null,
+      "agentId": "lead",
+      "round": 1,
+      "status": "RUNNING",
+      "inputVersion": 0,
+      "outputVersion": 0,
+      "request": {
+        "goal": "Review draft findings",
+        "scopeIds": [],
+        "allowedActions": [],
+        "inputEventId": null
+      },
+      "result": {},
+      "createdSequence": 6,
+      "completedSequence": null
+    }
+  ],
+  "afterStartupTasks": [
+    {
+      "runId": "a1d3e2f4-59b4-425c-a374-83eb71f15677",
+      "taskId": "4356bedb-3433-4a26-bb2e-08e6eb8c8db6",
+      "parentTaskId": null,
+      "agentId": "lead",
+      "round": 1,
+      "status": "CANCELLED",
+      "inputVersion": 0,
+      "outputVersion": 0,
+      "request": {
+        "goal": "Review draft findings",
+        "scopeIds": [],
+        "allowedActions": [],
+        "inputEventId": null
+      },
+      "result": {
+        "receipts": [],
+        "message": "Task cancelled after application restart",
+        "inputEventId": ""
+      },
+      "createdSequence": 6,
+      "completedSequence": 8
+    }
+  ],
+  "afterRetryTasks": [
+    {
+      "runId": "a1d3e2f4-59b4-425c-a374-83eb71f15677",
+      "taskId": "4356bedb-3433-4a26-bb2e-08e6eb8c8db6",
+      "parentTaskId": null,
+      "agentId": "lead",
+      "round": 1,
+      "status": "CANCELLED",
+      "inputVersion": 0,
+      "outputVersion": 0,
+      "request": {
+        "goal": "Review draft findings",
+        "scopeIds": [],
+        "allowedActions": [],
+        "inputEventId": null
+      },
+      "result": {
+        "receipts": [],
+        "message": "Task cancelled after application restart",
+        "inputEventId": ""
+      },
+      "createdSequence": 6,
+      "completedSequence": 8
+    },
+    {
+      "runId": "a1d3e2f4-59b4-425c-a374-83eb71f15677",
+      "taskId": "44d7fd9b-73c7-41c0-a691-0a8bd1f3a0e3",
+      "parentTaskId": null,
+      "agentId": "lead",
+      "round": 1,
+      "status": "SUCCEEDED",
+      "inputVersion": 0,
+      "outputVersion": 0,
+      "request": {
+        "goal": "Review draft findings",
+        "scopeIds": [],
+        "allowedActions": [],
+        "inputEventId": null
+      },
+      "result": {
+        "reportSource": "MODEL",
+        "childTaskIds": [],
+        "report": {
+          "summary": "Reviewed using the local fixture",
+          "findings": [],
+          "nextTasks": []
+        }
+      },
+      "createdSequence": 10,
+      "completedSequence": 12
+    }
+  ],
+  "beforeAudit": [
+    {
+      "runId": "a1d3e2f4-59b4-425c-a374-83eb71f15677",
+      "sequence": 1,
+      "eventType": "RUN_STARTED",
+      "simulationTime": 0,
+      "agentId": null,
+      "payload": {
+        "status": "PAUSED",
+        "outputVersion": 0,
+        "actionOrigin": "INITIALIZATION",
+        "mode": "EVENT_DRIVEN"
+      }
+    },
+    {
+      "runId": "a1d3e2f4-59b4-425c-a374-83eb71f15677",
+      "sequence": 2,
+      "eventType": "SIMULATION_EVENT_SCHEDULED",
+      "simulationTime": 0,
+      "agentId": null,
+      "payload": {
+        "input": {
+          "eventType": "USER_NOTE",
+          "targetId": "document_f",
+          "simulationTime": 7,
+          "parameters": {}
+        },
+        "dueTime": 7,
+        "scheduledEventId": "future",
+        "priority": 0
+      }
+    },
+    {
+      "runId": "a1d3e2f4-59b4-425c-a374-83eb71f15677",
+      "sequence": 3,
+      "eventType": "REASONING_ROUND_QUEUED",
+      "simulationTime": 0,
+      "agentId": null,
+      "payload": {
+        "inputVersion": 0,
+        "round": 1
+      }
+    },
+    {
+      "runId": "a1d3e2f4-59b4-425c-a374-83eb71f15677",
+      "sequence": 4,
+      "eventType": "REASONING_ROUND_STARTED",
+      "simulationTime": 0,
+      "agentId": null,
+      "payload": {
+        "inputVersion": 0,
+        "round": 1
+      }
+    },
+    {
+      "runId": "a1d3e2f4-59b4-425c-a374-83eb71f15677",
+      "sequence": 5,
+      "eventType": "AGENT_STARTED",
+      "simulationTime": 0,
+      "agentId": "lead",
+      "payload": {
+        "taskId": "4356bedb-3433-4a26-bb2e-08e6eb8c8db6",
+        "modelMode": "LLM",
+        "role": "MASTER"
+      }
+    },
+    {
+      "runId": "a1d3e2f4-59b4-425c-a374-83eb71f15677",
+      "sequence": 6,
+      "eventType": "MASTER_TASK_STARTED",
+      "simulationTime": 0,
+      "agentId": "lead",
+      "payload": {
+        "parentTaskId": "",
+        "taskId": "4356bedb-3433-4a26-bb2e-08e6eb8c8db6",
+        "request": {
+          "goal": "Review draft findings",
+          "scopeIds": [],
+          "allowedActions": [],
+          "inputEventId": null
+        },
+        "inputVersion": 0
+      }
+    },
+    {
+      "runId": "a1d3e2f4-59b4-425c-a374-83eb71f15677",
+      "sequence": 7,
+      "eventType": "MODEL_REQUESTED",
+      "simulationTime": 0,
+      "agentId": "lead",
+      "payload": {
+        "taskId": "4356bedb-3433-4a26-bb2e-08e6eb8c8db6",
+        "modelMode": "LLM",
+        "reservedOutputTokens": 1024,
+        "requestNumber": 1,
+        "modelId": "347ef089-42ce-4bda-9e9a-9e506c88f521"
+      }
+    }
+  ],
+  "afterRetryAudit": [
+    {
+      "runId": "a1d3e2f4-59b4-425c-a374-83eb71f15677",
+      "sequence": 1,
+      "eventType": "RUN_STARTED",
+      "simulationTime": 0,
+      "agentId": null,
+      "payload": {
+        "status": "PAUSED",
+        "outputVersion": 0,
+        "actionOrigin": "INITIALIZATION",
+        "mode": "EVENT_DRIVEN"
+      }
+    },
+    {
+      "runId": "a1d3e2f4-59b4-425c-a374-83eb71f15677",
+      "sequence": 2,
+      "eventType": "SIMULATION_EVENT_SCHEDULED",
+      "simulationTime": 0,
+      "agentId": null,
+      "payload": {
+        "input": {
+          "eventType": "USER_NOTE",
+          "targetId": "document_f",
+          "simulationTime": 7,
+          "parameters": {}
+        },
+        "dueTime": 7,
+        "scheduledEventId": "future",
+        "priority": 0
+      }
+    },
+    {
+      "runId": "a1d3e2f4-59b4-425c-a374-83eb71f15677",
+      "sequence": 3,
+      "eventType": "REASONING_ROUND_QUEUED",
+      "simulationTime": 0,
+      "agentId": null,
+      "payload": {
+        "inputVersion": 0,
+        "round": 1
+      }
+    },
+    {
+      "runId": "a1d3e2f4-59b4-425c-a374-83eb71f15677",
+      "sequence": 4,
+      "eventType": "REASONING_ROUND_STARTED",
+      "simulationTime": 0,
+      "agentId": null,
+      "payload": {
+        "inputVersion": 0,
+        "round": 1
+      }
+    },
+    {
+      "runId": "a1d3e2f4-59b4-425c-a374-83eb71f15677",
+      "sequence": 5,
+      "eventType": "AGENT_STARTED",
+      "simulationTime": 0,
+      "agentId": "lead",
+      "payload": {
+        "taskId": "4356bedb-3433-4a26-bb2e-08e6eb8c8db6",
+        "modelMode": "LLM",
+        "role": "MASTER"
+      }
+    },
+    {
+      "runId": "a1d3e2f4-59b4-425c-a374-83eb71f15677",
+      "sequence": 6,
+      "eventType": "MASTER_TASK_STARTED",
+      "simulationTime": 0,
+      "agentId": "lead",
+      "payload": {
+        "parentTaskId": "",
+        "taskId": "4356bedb-3433-4a26-bb2e-08e6eb8c8db6",
+        "request": {
+          "goal": "Review draft findings",
+          "scopeIds": [],
+          "allowedActions": [],
+          "inputEventId": null
+        },
+        "inputVersion": 0
+      }
+    },
+    {
+      "runId": "a1d3e2f4-59b4-425c-a374-83eb71f15677",
+      "sequence": 7,
+      "eventType": "MODEL_REQUESTED",
+      "simulationTime": 0,
+      "agentId": "lead",
+      "payload": {
+        "taskId": "4356bedb-3433-4a26-bb2e-08e6eb8c8db6",
+        "modelMode": "LLM",
+        "reservedOutputTokens": 1024,
+        "requestNumber": 1,
+        "modelId": "347ef089-42ce-4bda-9e9a-9e506c88f521"
+      }
+    },
+    {
+      "runId": "a1d3e2f4-59b4-425c-a374-83eb71f15677",
+      "sequence": 8,
+      "eventType": "MASTER_TASK_COMPLETED",
+      "simulationTime": 0,
+      "agentId": "lead",
+      "payload": {
+        "result": {
+          "receipts": [],
+          "message": "Task cancelled after application restart",
+          "inputEventId": ""
+        },
+        "status": "CANCELLED",
+        "parentTaskId": "",
+        "taskId": "4356bedb-3433-4a26-bb2e-08e6eb8c8db6"
+      }
+    },
+    {
+      "runId": "a1d3e2f4-59b4-425c-a374-83eb71f15677",
+      "sequence": 9,
+      "eventType": "AGENT_STARTED",
+      "simulationTime": 0,
+      "agentId": "lead",
+      "payload": {
+        "modelMode": "LLM",
+        "role": "MASTER",
+        "taskId": "44d7fd9b-73c7-41c0-a691-0a8bd1f3a0e3"
+      }
+    },
+    {
+      "runId": "a1d3e2f4-59b4-425c-a374-83eb71f15677",
+      "sequence": 10,
+      "eventType": "MASTER_TASK_STARTED",
+      "simulationTime": 0,
+      "agentId": "lead",
+      "payload": {
+        "parentTaskId": "",
+        "taskId": "44d7fd9b-73c7-41c0-a691-0a8bd1f3a0e3",
+        "request": {
+          "goal": "Review draft findings",
+          "scopeIds": [],
+          "allowedActions": [],
+          "inputEventId": null
+        },
+        "inputVersion": 0
+      }
+    },
+    {
+      "runId": "a1d3e2f4-59b4-425c-a374-83eb71f15677",
+      "sequence": 11,
+      "eventType": "MODEL_REQUESTED",
+      "simulationTime": 0,
+      "agentId": "lead",
+      "payload": {
+        "modelId": "347ef089-42ce-4bda-9e9a-9e506c88f521",
+        "taskId": "44d7fd9b-73c7-41c0-a691-0a8bd1f3a0e3",
+        "modelMode": "LLM",
+        "reservedOutputTokens": 1024,
+        "requestNumber": 2
+      }
+    },
+    {
+      "runId": "a1d3e2f4-59b4-425c-a374-83eb71f15677",
+      "sequence": 12,
+      "eventType": "MASTER_TASK_COMPLETED",
+      "simulationTime": 0,
+      "agentId": "lead",
+      "payload": {
+        "result": {
+          "reportSource": "MODEL",
+          "childTaskIds": [],
+          "report": {
+            "summary": "Reviewed using the local fixture",
+            "findings": [],
+            "nextTasks": []
+          }
+        },
+        "status": "SUCCEEDED",
+        "parentTaskId": "",
+        "taskId": "44d7fd9b-73c7-41c0-a691-0a8bd1f3a0e3"
+      }
+    },
+    {
+      "runId": "a1d3e2f4-59b4-425c-a374-83eb71f15677",
+      "sequence": 13,
+      "eventType": "MASTER_REVIEW",
+      "simulationTime": 0,
+      "agentId": "lead",
+      "payload": {
+        "reportSource": "MODEL",
+        "version": 0,
+        "report": {
+          "summary": "Reviewed using the local fixture",
+          "findings": [],
+          "nextTasks": []
+        },
+        "taskId": "44d7fd9b-73c7-41c0-a691-0a8bd1f3a0e3",
+        "scopeIds": [
+          "document_f",
+          "organization_d",
+          "person_a",
+          "person_b",
+          "person_c",
+          "system_s",
+          "system_t"
+        ]
+      }
+    },
+    {
+      "runId": "a1d3e2f4-59b4-425c-a374-83eb71f15677",
+      "sequence": 14,
+      "eventType": "REASONING_ROUND_FINISHED",
+      "simulationTime": 0,
+      "agentId": null,
+      "payload": {
+        "round": 1,
+        "stateVersion": 0,
+        "inputVersion": 0
+      }
+    }
+  ],
+  "state": {
+    "before": {
+      "runId": "a1d3e2f4-59b4-425c-a374-83eb71f15677",
+      "simulationTime": 0,
+      "version": 0,
+      "entities": [
+        {
+          "id": "document_f",
+          "type": "DOCUMENT",
+          "name": "文件 F",
+          "properties": {
+            "reviewed": false
+          }
+        },
+        {
+          "id": "person_a",
+          "type": "PERSON",
+          "name": "人员 A",
+          "properties": {
+            "reviewed": false
+          }
+        },
+        {
+          "id": "person_b",
+          "type": "PERSON",
+          "name": "人员 B",
+          "properties": {
+            "reviewed": false
+          }
+        },
+        {
+          "id": "person_c",
+          "type": "PERSON",
+          "name": "人员 C",
+          "properties": {
+            "reviewed": false
+          }
+        },
+        {
+          "id": "system_s",
+          "type": "SYSTEM",
+          "name": "系统 S",
+          "properties": {
+            "reviewed": false
+          }
+        },
+        {
+          "id": "system_t",
+          "type": "SYSTEM",
+          "name": "系统 T",
+          "properties": {
+            "reviewed": false
+          }
+        },
+        {
+          "id": "organization_d",
+          "type": "ORGANIZATION",
+          "name": "机构 D",
+          "properties": {
+            "reviewed": false
+          }
+        }
+      ],
+      "relations": [
+        {
+          "id": "access_a",
+          "sourceId": "document_f",
+          "targetId": "person_a",
+          "relationType": "ACCESSED_BY",
+          "properties": {},
+          "enabled": true,
+          "evidence": "FACT",
+          "source": "example input; connectivity is not propagation evidence"
+        },
+        {
+          "id": "access_b",
+          "sourceId": "document_f",
+          "targetId": "person_b",
+          "relationType": "ACCESSED_BY",
+          "properties": {},
+          "enabled": true,
+          "evidence": "FACT",
+          "source": "example input; connectivity is not propagation evidence"
+        },
+        {
+          "id": "stored_s",
+          "sourceId": "document_f",
+          "targetId": "system_s",
+          "relationType": "STORED_IN",
+          "properties": {},
+          "enabled": true,
+          "evidence": "FACT",
+          "source": "example input; connectivity is not propagation evidence"
+        },
+        {
+          "id": "share_ac",
+          "sourceId": "person_a",
+          "targetId": "person_c",
+          "relationType": "SHARED_WITH",
+          "properties": {},
+          "enabled": true,
+          "evidence": "FACT",
+          "source": "example input; connectivity is not propagation evidence"
+        },
+        {
+          "id": "sync_st",
+          "sourceId": "system_s",
+          "targetId": "system_t",
+          "relationType": "SYNCS_TO",
+          "properties": {},
+          "enabled": true,
+          "evidence": "FACT",
+          "source": "example input; connectivity is not propagation evidence"
+        },
+        {
+          "id": "contact_cd",
+          "sourceId": "person_c",
+          "targetId": "organization_d",
+          "relationType": "CONTACTS",
+          "properties": {},
+          "enabled": true,
+          "evidence": "FACT",
+          "source": "example input; connectivity is not propagation evidence"
+        }
+      ]
+    },
+    "afterRetry": {
+      "runId": "a1d3e2f4-59b4-425c-a374-83eb71f15677",
+      "simulationTime": 0,
+      "version": 0,
+      "entities": [
+        {
+          "id": "document_f",
+          "type": "DOCUMENT",
+          "name": "文件 F",
+          "properties": {
+            "reviewed": false
+          }
+        },
+        {
+          "id": "person_a",
+          "type": "PERSON",
+          "name": "人员 A",
+          "properties": {
+            "reviewed": false
+          }
+        },
+        {
+          "id": "person_b",
+          "type": "PERSON",
+          "name": "人员 B",
+          "properties": {
+            "reviewed": false
+          }
+        },
+        {
+          "id": "person_c",
+          "type": "PERSON",
+          "name": "人员 C",
+          "properties": {
+            "reviewed": false
+          }
+        },
+        {
+          "id": "system_s",
+          "type": "SYSTEM",
+          "name": "系统 S",
+          "properties": {
+            "reviewed": false
+          }
+        },
+        {
+          "id": "system_t",
+          "type": "SYSTEM",
+          "name": "系统 T",
+          "properties": {
+            "reviewed": false
+          }
+        },
+        {
+          "id": "organization_d",
+          "type": "ORGANIZATION",
+          "name": "机构 D",
+          "properties": {
+            "reviewed": false
+          }
+        }
+      ],
+      "relations": [
+        {
+          "id": "access_a",
+          "sourceId": "document_f",
+          "targetId": "person_a",
+          "relationType": "ACCESSED_BY",
+          "properties": {},
+          "enabled": true,
+          "evidence": "FACT",
+          "source": "example input; connectivity is not propagation evidence"
+        },
+        {
+          "id": "access_b",
+          "sourceId": "document_f",
+          "targetId": "person_b",
+          "relationType": "ACCESSED_BY",
+          "properties": {},
+          "enabled": true,
+          "evidence": "FACT",
+          "source": "example input; connectivity is not propagation evidence"
+        },
+        {
+          "id": "stored_s",
+          "sourceId": "document_f",
+          "targetId": "system_s",
+          "relationType": "STORED_IN",
+          "properties": {},
+          "enabled": true,
+          "evidence": "FACT",
+          "source": "example input; connectivity is not propagation evidence"
+        },
+        {
+          "id": "share_ac",
+          "sourceId": "person_a",
+          "targetId": "person_c",
+          "relationType": "SHARED_WITH",
+          "properties": {},
+          "enabled": true,
+          "evidence": "FACT",
+          "source": "example input; connectivity is not propagation evidence"
+        },
+        {
+          "id": "sync_st",
+          "sourceId": "system_s",
+          "targetId": "system_t",
+          "relationType": "SYNCS_TO",
+          "properties": {},
+          "enabled": true,
+          "evidence": "FACT",
+          "source": "example input; connectivity is not propagation evidence"
+        },
+        {
+          "id": "contact_cd",
+          "sourceId": "person_c",
+          "targetId": "organization_d",
+          "relationType": "CONTACTS",
+          "properties": {},
+          "enabled": true,
+          "evidence": "FACT",
+          "source": "example input; connectivity is not propagation evidence"
+        }
+      ]
+    }
+  },
+  "scheduling": {
+    "stateVersion": 0,
+    "simulationTime": 0,
+    "mode": "EVENT_DRIVEN",
+    "policy": {
+      "contractVersion": 1,
+      "mode": "EVENT_DRIVEN",
+      "timeUnit": "TICK",
+      "maxWorkPerTime": 100
+    },
+    "work": [
+      {
+        "id": "future",
+        "type": "EXTERNAL_INPUT",
+        "dueTime": 7,
+        "priority": 0,
+        "enqueueSequence": 1,
+        "status": "PENDING",
+        "attempts": 0
+      }
+    ],
+    "queueState": "PENDING",
+    "round": 1,
+    "evaluationPolicy": {
+      "mode": "TEXT_ONLY",
+      "earliestRound": 0,
+      "earliestSimulationTime": 0,
+      "horizonSimulationTime": null,
+      "horizonRound": null,
+      "requireQuiescence": true,
+      "completionMode": "QUIESCENCE",
+      "objectiveContract": {
+        "schemaVersion": 1,
+        "parserVersion": 1,
+        "objectiveSha256": "732284a26df3c90e8422a902c8b151ac3a1ea8f63d4288261cab4a811507ec87",
+        "resolution": "RESOLVED",
+        "scope": "RUN_GRAPH",
+        "completeness": "QUERY",
+        "proof": "LOCAL_RESULT"
+      }
+    }
+  }
+}
