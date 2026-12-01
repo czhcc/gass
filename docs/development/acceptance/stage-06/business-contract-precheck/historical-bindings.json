@@ -1,0 +1,699 @@
+{
+  "draftSha256": "bd2b5d30b93aa05a7c0ad4c449ceb8d891a5faee8b4775058921a56c52bb1f92",
+  "verifications": [
+    {
+      "id": "OBJECTIVE-ALERT",
+      "argv": [
+        "mvn",
+        "-B",
+        "-Dtest=ReviewerQueryObjectiveTest#routesAUserObjectiveAndReusesOnlyCurrentGraphEvidenceAcrossRounds",
+        "-Dsurefire.failIfNoSpecifiedTests=false",
+        "test"
+      ],
+      "cwd": "backend",
+      "target": "both",
+      "outputs": {
+        "TEST_REPORT": [
+          "TEST-com.trs.studio.ReviewerQueryObjectiveTest.xml"
+        ]
+      },
+      "fixtures": {
+        "backend/bootstart/src/test/java/com/trs/studio/ReviewerQueryObjectiveTest.java": {
+          "source": "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-112-ReviewerQueryObjectiveTest.java",
+          "sha256": "883400ae2c479b13b23ce48191c40e6ebbadb06d70efea3ce26aeb9d8e4e0f85"
+        }
+      },
+      "suites": {
+        "com.trs.studio.ReviewerQueryObjectiveTest": {
+          "methods": [
+            "routesAUserObjectiveAndReusesOnlyCurrentGraphEvidenceAcrossRounds"
+          ],
+          "historicalReport": "docs/development/acceptance/stage-03/attempt-02/target/evidence/EV-054-TEST-com.trs.studio.ReviewerQueryObjectiveTest.xml",
+          "reportSha256": "9969e5c0fb2299fb690defd729bcda01cb98fe75f2e5ff5c3debfd2ca728d67d"
+        }
+      }
+    },
+    {
+      "id": "STAGE2-COMMIT",
+      "argv": [
+        "mvn",
+        "-B",
+        "-Dtest=ReviewerStage2CommitTest",
+        "-Dsurefire.failIfNoSpecifiedTests=false",
+        "test"
+      ],
+      "cwd": "backend",
+      "target": "candidate",
+      "outputs": {
+        "TEST_REPORT": [
+          "TEST-com.trs.studio.ReviewerStage2CommitTest.xml"
+        ]
+      },
+      "fixtures": {
+        "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage2CommitTest.java": {
+          "source": "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-120-ReviewerStage2CommitTest.java",
+          "sha256": "4b5b723aff13197bf0ff798311bcda7467d3779c629e89600343faafb5f9a306"
+        }
+      },
+      "suites": {
+        "com.trs.studio.ReviewerStage2CommitTest": {
+          "methods": [
+            "auditWriteFailureRollsBackSnapshotAndReceiptThenSameKeyCanRetry",
+            "finalDiffDistinguishesNullFromMissingAndTreatsNumericRepresentationsAsEqual"
+          ],
+          "historicalReport": "docs/development/acceptance/stage-03/attempt-02/target/evidence/EV-111-TEST-com.trs.studio.ReviewerStage2CommitTest.xml",
+          "reportSha256": "35476d044db685e6d95e5fcf97f4b40d9a82a887ff4ce51039a85c92edf18584"
+        }
+      }
+    },
+    {
+      "id": "STAGE2-EVIDENCE",
+      "argv": [
+        "mvn",
+        "-B",
+        "-Dtest=ReviewerStage2EvidenceTest",
+        "-Dsurefire.failIfNoSpecifiedTests=false",
+        "test"
+      ],
+      "cwd": "backend",
+      "target": "candidate",
+      "outputs": {
+        "TEST_REPORT": [
+          "TEST-com.trs.studio.ReviewerStage2EvidenceTest.xml"
+        ]
+      },
+      "fixtures": {
+        "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage2EvidenceTest.java": {
+          "source": "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-128-ReviewerStage2EvidenceTest.java",
+          "sha256": "284caa113e9b7804cd805c951cb45861b9f796e4bbcf3b669a9f7c7484d6c46f"
+        }
+      },
+      "suites": {
+        "com.trs.studio.ReviewerStage2EvidenceTest": {
+          "methods": [
+            "explicitIdentityMatchesAcrossUnrelatedEvents",
+            "completeSearchWithUnreturnedTiesIsInsufficientForObjective"
+          ],
+          "historicalReport": "docs/development/acceptance/stage-03/attempt-02/target/evidence/EV-119-TEST-com.trs.studio.ReviewerStage2EvidenceTest.xml",
+          "reportSha256": "e419bdba85572af9aabb7c24d6db21bff38e8db6e3c4bb9c527773e9ac3bd291"
+        }
+      }
+    },
+    {
+      "id": "STAGE2-ONTOLOGY",
+      "argv": [
+        "mvn",
+        "-B",
+        "-Dtest=ReviewerStage2OntologyTest",
+        "-Dsurefire.failIfNoSpecifiedTests=false",
+        "test"
+      ],
+      "cwd": "backend",
+      "target": "candidate",
+      "outputs": {
+        "TEST_REPORT": [
+          "TEST-com.trs.studio.ReviewerStage2OntologyTest.xml"
+        ]
+      },
+      "fixtures": {
+        "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage2OntologyTest.java": {
+          "source": "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-116-ReviewerStage2OntologyTest.java",
+          "sha256": "cfc62d56bc28e48065ab5f0c3fdc7194cc78c0a7ba1d7338d1edc3d3747acf19"
+        }
+      },
+      "suites": {
+        "com.trs.studio.ReviewerStage2OntologyTest": {
+          "methods": [
+            "checksDefaultsRangeExactTypeImmutabilityUnknownAndCardinality",
+            "legalLegacyTransferAtTemplateBalanceBoundaryStillExecutes"
+          ],
+          "historicalReport": "docs/development/acceptance/stage-03/attempt-02/target/evidence/EV-107-TEST-com.trs.studio.ReviewerStage2OntologyTest.xml",
+          "reportSha256": "f817c5539a74967f7aea0a124c35587fa6e6e0f52bba6c6a64314799be040a7a"
+        }
+      }
+    },
+    {
+      "id": "STAGE2-VISIBILITY",
+      "argv": [
+        "mvn",
+        "-B",
+        "-Dtest=ReviewerStage2VisibilityTest",
+        "-Dsurefire.failIfNoSpecifiedTests=false",
+        "test"
+      ],
+      "cwd": "backend",
+      "target": "candidate",
+      "outputs": {
+        "TEST_REPORT": [
+          "TEST-com.trs.studio.ReviewerStage2VisibilityTest.xml"
+        ]
+      },
+      "fixtures": {
+        "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage2VisibilityTest.java": {
+          "source": "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-124-ReviewerStage2VisibilityTest.java",
+          "sha256": "90bf7717a23365857a644177c24df6541eda035ca1ae32799cba434047e5d915"
+        }
+      },
+      "suites": {
+        "com.trs.studio.ReviewerStage2VisibilityTest": {
+          "methods": [
+            "explicitTaskScopeDoesNotReintroduceDerivedTransaction",
+            "unknownHistoricalScopeAndHiddenNestedReferencesStayRestricted"
+          ],
+          "historicalReport": "docs/development/acceptance/stage-03/attempt-02/target/evidence/EV-115-TEST-com.trs.studio.ReviewerStage2VisibilityTest.xml",
+          "reportSha256": "9cafab6f7a69323cc41f91dfc0609f046579edba76fd6d222edcd5eaf0b333f1"
+        }
+      }
+    },
+    {
+      "id": "STAGE3-EVALUATION",
+      "argv": [
+        "mvn",
+        "-B",
+        "-Dtest=ReviewerStage3EvaluationTest",
+        "-Dsurefire.failIfNoSpecifiedTests=false",
+        "test"
+      ],
+      "cwd": "backend",
+      "target": "candidate",
+      "outputs": {
+        "TEST_REPORT": [
+          "TEST-com.trs.studio.ReviewerStage3EvaluationTest.xml"
+        ]
+      },
+      "fixtures": {
+        "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage3EvaluationTest.java": {
+          "source": "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-140-ReviewerStage3EvaluationTest.java",
+          "sha256": "c81efe206e99f2c90f716b42fde2820c3f07e5732ebb8a342e68611ad45d5810"
+        },
+        "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage3Support.java": {
+          "source": "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-238-ReviewerStage3Support.java",
+          "sha256": "9cfe2c08a3750efd0f1c896258e6444a91b6c5bb2987c8880d28dbfbd0478ed6"
+        }
+      },
+      "suites": {
+        "com.trs.studio.ReviewerStage3EvaluationTest": {
+          "methods": [
+            "anAnswerCannotBypassConfiguredTimeAndFutureWorkRemainsExplicit",
+            "horizonStopsWithFutureWorkWhileEmptyQueueIsQuiescent",
+            "conditionFailureAndEvaluationErrorAreDistinctDurableVerdicts",
+            "refusesConflictingPolicyAndFreezesPerRunCutoffAcrossScenarioEdits"
+          ],
+          "historicalReport": "docs/development/acceptance/stage-03/attempt-02/target/evidence/EV-131-TEST-com.trs.studio.ReviewerStage3EvaluationTest.xml",
+          "reportSha256": "b7b36ff4c3a2700498f0b4d9a6ca3489c979e91469ad22edd19c6d8d88c5aa08"
+        }
+      }
+    },
+    {
+      "id": "STAGE3-RECOVERY",
+      "argv": [
+        "mvn",
+        "-B",
+        "-Dtest=ReviewerStage3RecoveryTest",
+        "-Dsurefire.failIfNoSpecifiedTests=false",
+        "test"
+      ],
+      "cwd": "backend",
+      "target": "candidate",
+      "outputs": {
+        "TEST_REPORT": [
+          "TEST-com.trs.studio.ReviewerStage3RecoveryTest.xml"
+        ]
+      },
+      "fixtures": {
+        "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage3RecoveryTest.java": {
+          "source": "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-136-ReviewerStage3RecoveryTest.java",
+          "sha256": "b20501a6ed136cad7a78b1fcb8b5569cdce19d1dae708799f65281d1c682f5a3"
+        },
+        "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage3Support.java": {
+          "source": "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-238-ReviewerStage3Support.java",
+          "sha256": "9cfe2c08a3750efd0f1c896258e6444a91b6c5bb2987c8880d28dbfbd0478ed6"
+        }
+      },
+      "suites": {
+        "com.trs.studio.ReviewerStage3RecoveryTest": {
+          "methods": [
+            "recoversDeliveryTransactionAndForksCorrectClockAndPendingQueue",
+            "replaysInterruptedReasoningWhenDeliveryAndStepKeyHaveAlreadyCommitted"
+          ],
+          "historicalReport": "docs/development/acceptance/stage-03/attempt-02/target/evidence/EV-127-TEST-com.trs.studio.ReviewerStage3RecoveryTest.xml",
+          "reportSha256": "cd504afb3e8a60e23243ffb36ebfecaaf635b349dc1b1582bf5925023cec8d98"
+        }
+      }
+    },
+    {
+      "id": "STAGE3-SCHEDULER",
+      "argv": [
+        "mvn",
+        "-B",
+        "-Dtest=ReviewerStage3SchedulerTest",
+        "-Dsurefire.failIfNoSpecifiedTests=false",
+        "test"
+      ],
+      "cwd": "backend",
+      "target": "candidate",
+      "outputs": {
+        "TEST_REPORT": [
+          "TEST-com.trs.studio.ReviewerStage3SchedulerTest.xml"
+        ]
+      },
+      "fixtures": {
+        "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage3SchedulerTest.java": {
+          "source": "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-132-ReviewerStage3SchedulerTest.java",
+          "sha256": "ba41b96b25345b6387be20a854cd6beb6779a01997a09bb97973eadec9a1b090"
+        },
+        "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage3Support.java": {
+          "source": "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-238-ReviewerStage3Support.java",
+          "sha256": "9cfe2c08a3750efd0f1c896258e6444a91b6c5bb2987c8880d28dbfbd0478ed6"
+        }
+      },
+      "suites": {
+        "com.trs.studio.ReviewerStage3SchedulerTest": {
+          "methods": [
+            "drainsSameTimeAndJumpsWithoutEmptyRounds",
+            "clockIsUnaffectedByInFlightModelAndStopCancelsItsCommit",
+            "workBudgetStopsAtSameTimeAndLegacyStillUsesRounds"
+          ],
+          "historicalReport": "docs/development/acceptance/stage-03/attempt-02/target/evidence/EV-123-TEST-com.trs.studio.ReviewerStage3SchedulerTest.xml",
+          "reportSha256": "cd942cde092a80e09fd95d5d0392bc477308949e354c3b71873d982058f3a56b"
+        }
+      }
+    },
+    {
+      "id": "STAGE3-TERMINATION-E2E",
+      "argv": [
+        "mvn",
+        "-B",
+        "-Dtest=ReviewerStage3TerminationFlowTest",
+        "-Dsurefire.failIfNoSpecifiedTests=false",
+        "test"
+      ],
+      "cwd": "backend",
+      "target": "candidate",
+      "outputs": {
+        "TEST_REPORT": [
+          "TEST-com.trs.studio.ReviewerStage3TerminationFlowTest.xml"
+        ]
+      },
+      "fixtures": {
+        "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage3TerminationFlowTest.java": {
+          "source": "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-144-ReviewerStage3TerminationFlowTest.java",
+          "sha256": "9ea48ad8664c564469f8d890fbcf4a42e982890e2d54fa5f023a55ce6f801f79"
+        }
+      },
+      "suites": {
+        "com.trs.studio.ReviewerStage3TerminationFlowTest": {
+          "methods": [
+            "sdkAnswerIsRevalidatedAfterAnActionAndWaitsForRequiredWork(boolean)[1]",
+            "sdkAnswerIsRevalidatedAfterAnActionAndWaitsForRequiredWork(boolean)[2]"
+          ],
+          "historicalReport": "docs/development/acceptance/stage-03/attempt-02/target/evidence/EV-135-TEST-com.trs.studio.ReviewerStage3TerminationFlowTest.xml",
+          "reportSha256": "13c8814dd97ccafe15b06f11f91405562bec3396c81cabb0154c4b6a0e92bd4a"
+        }
+      }
+    },
+    {
+      "id": "STAGE4-MANAGEMENT",
+      "argv": [
+        "mvn",
+        "-B",
+        "-Dtest=ReviewerStage4ManagementTest",
+        "-Dsurefire.failIfNoSpecifiedTests=false",
+        "test"
+      ],
+      "cwd": "backend",
+      "target": "candidate",
+      "outputs": {
+        "TEST_REPORT": [
+          "TEST-com.trs.studio.ReviewerStage4ManagementTest.xml"
+        ]
+      },
+      "fixtures": {
+        "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage4ManagementTest.java": {
+          "source": "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-164-ReviewerStage4ManagementTest.java",
+          "sha256": "6b0aa605175b56a2a89dc6dfac043e910cdb90478b708c5df866e2b548453c6a"
+        },
+        "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage4Support.java": {
+          "source": "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-239-ReviewerStage4Support.java",
+          "sha256": "1613bd196cd03733b0360c462d200aeb88cad3ce60e06e4561075ae3ffd4b372"
+        }
+      },
+      "suites": {
+        "com.trs.studio.ReviewerStage4ManagementTest": {
+          "methods": [
+            "draftsValidatePreviewAndPublishWithoutEditingFrozenRuns",
+            "validatesParametersAndRejectsExternalSystemRuleOrigin"
+          ],
+          "historicalReport": "docs/development/acceptance/stage-04/attempt-01/target/evidence/EV-156-TEST-com.trs.studio.ReviewerStage4ManagementTest.xml",
+          "reportSha256": "0cf45ab665a85de74a624810f026f438815e53a4037275986a719c49e7cbe52e"
+        }
+      }
+    },
+    {
+      "id": "STAGE4-PROPAGATION",
+      "argv": [
+        "mvn",
+        "-B",
+        "-Dtest=ReviewerStage4PropagationTest",
+        "-Dsurefire.failIfNoSpecifiedTests=false",
+        "test"
+      ],
+      "cwd": "backend",
+      "target": "candidate",
+      "outputs": {
+        "TEST_REPORT": [
+          "TEST-com.trs.studio.ReviewerStage4PropagationTest.xml"
+        ]
+      },
+      "fixtures": {
+        "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage4PropagationTest.java": {
+          "source": "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-152-ReviewerStage4PropagationTest.java",
+          "sha256": "e0a5681464e453d70d3243aa5b4671df72d33564f047a6eb9f3b665ce997b786"
+        },
+        "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage4Support.java": {
+          "source": "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-239-ReviewerStage4Support.java",
+          "sha256": "1613bd196cd03733b0360c462d200aeb88cad3ce60e06e4561075ae3ffd4b372"
+        }
+      },
+      "suites": {
+        "com.trs.studio.ReviewerStage4PropagationTest": {
+          "methods": [
+            "deterministicDeviceChainRunsWithoutModelsAndRetainsExplicitCausality",
+            "backupEdgeDirectionAndBindingsHaveIndependentControls",
+            "configuredHorizonLeavesRequiredFutureRuleWorkVisible"
+          ],
+          "historicalReport": "docs/development/acceptance/stage-04/attempt-01/target/evidence/EV-144-TEST-com.trs.studio.ReviewerStage4PropagationTest.xml",
+          "reportSha256": "163c34adcb2873f9272fcb8e51bcba7cc2cf5227a98d46bd1fbf29f75b8d52cd"
+        }
+      }
+    },
+    {
+      "id": "STAGE4-RECOVERY",
+      "argv": [
+        "mvn",
+        "-B",
+        "-Dtest=ReviewerStage4RecoveryTest",
+        "-Dsurefire.failIfNoSpecifiedTests=false",
+        "test"
+      ],
+      "cwd": "backend",
+      "target": "candidate",
+      "outputs": {
+        "TEST_REPORT": [
+          "TEST-com.trs.studio.ReviewerStage4RecoveryTest.xml"
+        ]
+      },
+      "fixtures": {
+        "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage4RecoveryTest.java": {
+          "source": "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-160-ReviewerStage4RecoveryTest.java",
+          "sha256": "d0a7dd9004d3ad0226624c43eff75abdf3aa67f4a035ad2e9f1bdd2c96288d22"
+        },
+        "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage4Support.java": {
+          "source": "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-239-ReviewerStage4Support.java",
+          "sha256": "1613bd196cd03733b0360c462d200aeb88cad3ce60e06e4561075ae3ffd4b372"
+        }
+      },
+      "suites": {
+        "com.trs.studio.ReviewerStage4RecoveryTest": {
+          "methods": [
+            "failuresRollbackMatchAndAutomaticCommitThenExactRedeliveryIsIdempotent",
+            "pauseAtDepthFanoutAndSameTickBudgetRetainsWork",
+            "forksBeforeMatchAfterMatchAndAfterEffectWithIndependentState",
+            "branchBudgetsPreserveFiniteWorkAndLimitCrossObjectCycles",
+            "sameTickFifteenExternalEntriesAndRulesKeepTheirDeterministicOrder",
+            "ruleResponsesWithEquivalentNumericParametersUseOneWorkAndOneReceipt",
+            "sameHistoricalCheckpointWithOneBackupProducesTheExpectedCounterfactual"
+          ],
+          "historicalReport": "docs/development/acceptance/stage-04/attempt-01/target/evidence/EV-152-TEST-com.trs.studio.ReviewerStage4RecoveryTest.xml",
+          "reportSha256": "b9f5afe7e21fcf622d6f7d431141b2f5f507da99d339922198b6f70ad0bc355b"
+        }
+      }
+    },
+    {
+      "id": "STAGE4-RULE-SAFETY",
+      "argv": [
+        "mvn",
+        "-B",
+        "-Dtest=ReviewerStage4RuleSafetyTest",
+        "-Dsurefire.failIfNoSpecifiedTests=false",
+        "test"
+      ],
+      "cwd": "backend",
+      "target": "candidate",
+      "outputs": {
+        "TEST_REPORT": [
+          "TEST-com.trs.studio.ReviewerStage4RuleSafetyTest.xml"
+        ]
+      },
+      "fixtures": {
+        "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage4RuleSafetyTest.java": {
+          "source": "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-156-ReviewerStage4RuleSafetyTest.java",
+          "sha256": "00af994d4507d404ac547000c2a1eae7bee1bd0f80770440869dc51ee985cdc0"
+        },
+        "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage4Support.java": {
+          "source": "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-239-ReviewerStage4Support.java",
+          "sha256": "1613bd196cd03733b0360c462d200aeb88cad3ce60e06e4561075ae3ffd4b372"
+        }
+      },
+      "suites": {
+        "com.trs.studio.ReviewerStage4RuleSafetyTest": {
+          "methods": [
+            "noOpAndRejectedActionDoNotAdvanceVersionOrQueueMoreWork",
+            "beforeExecutionRechecksBackupAndKeepsParentAction",
+            "validationAndPureEvaluationEnforceDeclaredTypesBudgetsAndRange",
+            "initializationReplayAndImportedSourceDoNotPropagate",
+            "equivalentNumericRelationPropertyIsNotAStateChange"
+          ],
+          "historicalReport": "docs/development/acceptance/stage-04/attempt-01/target/evidence/EV-148-TEST-com.trs.studio.ReviewerStage4RuleSafetyTest.xml",
+          "reportSha256": "67ee83920330c223423141972b02f50c40c72f911d3c2def2ff658cb75394859"
+        }
+      }
+    },
+    {
+      "id": "STAGE5-AUTHORITY",
+      "argv": [
+        "mvn",
+        "-B",
+        "-Dtest=ReviewerStage5AuthorityTest",
+        "-Dsurefire.failIfNoSpecifiedTests=false",
+        "test"
+      ],
+      "cwd": "backend",
+      "target": "candidate",
+      "outputs": {
+        "TEST_REPORT": [
+          "TEST-com.trs.studio.ReviewerStage5AuthorityTest.xml"
+        ]
+      },
+      "fixtures": {
+        "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage5AuthorityTest.java": {
+          "source": "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-180-ReviewerStage5AuthorityTest.java",
+          "sha256": "eba2f601dac1e3455d9badc5eeafd88a1cb52b2cf9d8bba21ad06990e30b4913"
+        },
+        "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage5Support.java": {
+          "source": "docs/development/review/stage-05/closeout/attempt-01/fixtures/EV-233-ReviewerStage5Support.java",
+          "sha256": "77fd4553a7528e7ce3a0526ebdf5b567c505776fa62db4d5a048cb016871461a"
+        },
+        "backend/bootstart/src/test/java/com/trs/simulation/runtime/ReviewerStage5TaskProbe.java": {
+          "source": "docs/development/review/stage-05/closeout/attempt-01/fixtures/EV-234-ReviewerStage5TaskProbe.java",
+          "sha256": "66a760f117ce141398884639676751e4836272f269e6af33dfb340ce4791a696"
+        }
+      },
+      "suites": {
+        "com.trs.studio.ReviewerStage5AuthorityTest": {
+          "methods": [
+            "frozenReadWriteAndExplicitTaskIntersectionAgree",
+            "revokePersistsAcrossNoOpReimportAndHistoryKeepsEarlierScope",
+            "workerUsesApprovalWithoutWideningAnExplicitTaskScope"
+          ],
+          "historicalReport": "docs/development/acceptance/stage-05/attempt-01/target/evidence/EV-177-TEST-com.trs.studio.ReviewerStage5AuthorityTest.xml",
+          "reportSha256": "0bd7683750ef09109854a488dd4b4a20c04a623828c31b76a4dd5232fbcf5a4b"
+        }
+      }
+    },
+    {
+      "id": "STAGE5-EVIDENCE",
+      "argv": [
+        "mvn",
+        "-B",
+        "-Dtest=ReviewerStage5EvidenceTest",
+        "-Dsurefire.failIfNoSpecifiedTests=false",
+        "test"
+      ],
+      "cwd": "backend",
+      "target": "candidate",
+      "outputs": {
+        "TEST_REPORT": [
+          "TEST-com.trs.studio.ReviewerStage5EvidenceTest.xml"
+        ]
+      },
+      "fixtures": {
+        "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage5EvidenceTest.java": {
+          "source": "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-189-ReviewerStage5EvidenceTest.java",
+          "sha256": "45f3534260134cba7eafdc95105356830da0d0f06f617f66015ded801ec6d108"
+        },
+        "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage5Support.java": {
+          "source": "docs/development/review/stage-05/closeout/attempt-01/fixtures/EV-233-ReviewerStage5Support.java",
+          "sha256": "77fd4553a7528e7ce3a0526ebdf5b567c505776fa62db4d5a048cb016871461a"
+        }
+      },
+      "suites": {
+        "com.trs.studio.ReviewerStage5EvidenceTest": {
+          "methods": [
+            "cachedGraphResultAndCitationExpireOnNoOpCoverageRevision",
+            "keepsCurrenciesSeparateAndProvenanceAuditable"
+          ],
+          "historicalReport": "docs/development/acceptance/stage-05/attempt-01/target/evidence/EV-186-TEST-com.trs.studio.ReviewerStage5EvidenceTest.xml",
+          "reportSha256": "77c29f1aeea66f8b33bc2414731af14ba5d26229c9f4b442c40aa1912a9931df"
+        }
+      }
+    },
+    {
+      "id": "STAGE5-IMPORT",
+      "argv": [
+        "mvn",
+        "-B",
+        "-Dtest=ReviewerStage5ImportTest",
+        "-Dsurefire.failIfNoSpecifiedTests=false",
+        "test"
+      ],
+      "cwd": "backend",
+      "target": "candidate",
+      "outputs": {
+        "TEST_REPORT": [
+          "TEST-com.trs.studio.ReviewerStage5ImportTest.xml"
+        ]
+      },
+      "fixtures": {
+        "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage5ImportTest.java": {
+          "source": "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-176-ReviewerStage5ImportTest.java",
+          "sha256": "5cc0925bf2874812b7efe8849437a30d408f0fb8894af5b231ea44797a87fac0"
+        },
+        "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage5Support.java": {
+          "source": "docs/development/review/stage-05/closeout/attempt-01/fixtures/EV-233-ReviewerStage5Support.java",
+          "sha256": "77fd4553a7528e7ce3a0526ebdf5b567c505776fa62db4d5a048cb016871461a"
+        }
+      },
+      "suites": {
+        "com.trs.studio.ReviewerStage5ImportTest": {
+          "methods": [
+            "fixedTransferAndTwoImportsKeepEditedBalanceAndDisabledRelationship",
+            "rejectsInvalidBatchAndRollsBackWhenReceiptCannotCommit",
+            "keepsSeparateProviderIdentitiesAndEnforcesTotalLimit"
+          ],
+          "historicalReport": "docs/development/acceptance/stage-05/attempt-01/target/evidence/EV-173-TEST-com.trs.studio.ReviewerStage5ImportTest.xml",
+          "reportSha256": "771a9534b67ebb78aec82f7d895971d87052d9c2aaa829036bf2a92e1838291b"
+        }
+      }
+    },
+    {
+      "id": "STAGE5-MCP-CONTRACT",
+      "argv": [
+        "mvn",
+        "-B",
+        "-Dtest=ReviewerStage5McpContractTest",
+        "-Dsurefire.failIfNoSpecifiedTests=false",
+        "test"
+      ],
+      "cwd": "backend",
+      "target": "candidate",
+      "outputs": {
+        "TEST_REPORT": [
+          "TEST-com.trs.studio.ReviewerStage5McpContractTest.xml"
+        ]
+      },
+      "fixtures": {
+        "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage5McpContractTest.java": {
+          "source": "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-193-ReviewerStage5McpContractTest.java",
+          "sha256": "b247055bbbd3b4634c30d974dbc72ea1e644501b58b8bad9dbef0faf1a1e1844"
+        }
+      },
+      "suites": {
+        "com.trs.studio.ReviewerStage5McpContractTest": {
+          "methods": [
+            "mapsOnlyConfiguredReadsAndPreservesStructuredScope",
+            "redirectAndProtocolSizeAreRefusedByLocalAdapter"
+          ],
+          "historicalReport": "docs/development/acceptance/stage-05/attempt-01/target/evidence/EV-190-TEST-com.trs.studio.ReviewerStage5McpContractTest.xml",
+          "reportSha256": "29afff683ed715e1c7133f95ada386bd601f56491bfa95892ac26a738ea1ace2"
+        }
+      }
+    },
+    {
+      "id": "STAGE5-PROVIDER",
+      "argv": [
+        "mvn",
+        "-B",
+        "-Dtest=ReviewerStage5ProviderTest",
+        "-Dsurefire.failIfNoSpecifiedTests=false",
+        "test"
+      ],
+      "cwd": "backend",
+      "target": "candidate",
+      "outputs": {
+        "TEST_REPORT": [
+          "TEST-com.trs.studio.ReviewerStage5ProviderTest.xml"
+        ]
+      },
+      "fixtures": {
+        "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage5ProviderTest.java": {
+          "source": "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-172-ReviewerStage5ProviderTest.java",
+          "sha256": "7bff1f161efe96a6a08b3121067819872a0d52f5fcf8aa038750a93a7956eae2"
+        },
+        "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage5Support.java": {
+          "source": "docs/development/review/stage-05/closeout/attempt-01/fixtures/EV-233-ReviewerStage5Support.java",
+          "sha256": "77fd4553a7528e7ce3a0526ebdf5b567c505776fa62db4d5a048cb016871461a"
+        }
+      },
+      "suites": {
+        "com.trs.studio.ReviewerStage5ProviderTest": {
+          "methods": [
+            "fixedReadDoesNotChangeGraphAndDescribesIncompleteAndEmptyScopes",
+            "candidateIsBoundToRunOwnerAndExpiry",
+            "reservesBoundedCallsAndRefusesExcessiveResult",
+            "otherWriteCompletesWhileExternalIoWaitsAndInvalidatesResult"
+          ],
+          "historicalReport": "docs/development/acceptance/stage-05/attempt-01/target/evidence/EV-169-TEST-com.trs.studio.ReviewerStage5ProviderTest.xml",
+          "reportSha256": "bab19d3c42b4d06855afde26f69545b9949f5b3d891db77a7b8906e05e47ba7a"
+        }
+      }
+    },
+    {
+      "id": "STAGE5-REPLAY",
+      "argv": [
+        "mvn",
+        "-B",
+        "-Dtest=ReviewerStage5ReplayTest",
+        "-Dsurefire.failIfNoSpecifiedTests=false",
+        "test"
+      ],
+      "cwd": "backend",
+      "target": "candidate",
+      "outputs": {
+        "TEST_REPORT": [
+          "TEST-com.trs.studio.ReviewerStage5ReplayTest.xml"
+        ]
+      },
+      "fixtures": {
+        "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage5ReplayTest.java": {
+          "source": "docs/development/review/stage-05/closeout/attempt-01/fixtures/EV-182-ReviewerStage5ReplayTest.java",
+          "sha256": "42d312489e341edd7936540590a17352d8dfdf85a89bb97715ab1bddca48c47b"
+        },
+        "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage5Support.java": {
+          "source": "docs/development/review/stage-05/closeout/attempt-01/fixtures/EV-233-ReviewerStage5Support.java",
+          "sha256": "77fd4553a7528e7ce3a0526ebdf5b567c505776fa62db4d5a048cb016871461a"
+        }
+      },
+      "suites": {
+        "com.trs.studio.ReviewerStage5ReplayTest": {
+          "methods": [
+            "forkUsesHistoricalIdentitySourceAndPermissionsWithoutExternalRead",
+            "forkRetainsFieldProvenanceForInheritedSimulatedWrite"
+          ],
+          "historicalReport": "docs/development/acceptance/stage-05/attempt-02/target/evidence/EV-182-TEST-com.trs.studio.ReviewerStage5ReplayTest.xml",
+          "reportSha256": "9f3e6483e153b82f6f26b63aafc47671396c95a24096d1459e12ef344f906df4"
+        }
+      }
+    }
+  ]
+}

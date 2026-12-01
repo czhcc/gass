@@ -1,37 +1,44 @@
 {
   "schemaVersion": 1,
   "stage": 6,
-  "status": "BASELINE_REGISTERED_PENDING_MANIFEST_APPROVAL",
-  "registeredAt": "2026-11-30T17:47:13+08:00",
-  "baselineCommit": "e5f717dd6725715609748ae30c9f5a715531c103",
+  "status": "BASELINE_REGISTERED_PENDING_FIRST_LAYER_APPROVAL",
+  "registeredAt": "2026-12-01T13:44:40.536872+08:00",
+  "baselineCommit": "7b113cf277e854fdbc2e142af984dfdd8efa60b8",
   "baselineSource": "refs/heads/main",
-  "localOriginMainTrackingCommit": "e5f717dd6725715609748ae30c9f5a715531c103",
+  "remoteOriginMainCommitVerified": "7b113cf277e854fdbc2e142af984dfdd8efa60b8",
   "developmentBranch": "feat/stage-06-task-agents-workbench",
+  "prepHistory": {
+    "originalCommit": "91015bff64055bceef2365ab16c66e317e8a0ec1",
+    "baselineProposalCommit": "5f15f009dff256ed114f889fc488e7c2716f8b32",
+    "strategy": "EXISTING_DESCENDANT_NO_REBASE"
+  },
   "plans": {
     "development": {
       "path": "docs/GASS_AI开发实施指南.md",
-      "version": "V3.0",
-      "sha256": "ecd28ef55c442d3ae6472a274c7ad515ea7d7fbbb028f5727a9b4ed7b587c752"
+      "version": "V3.1",
+      "sha256": "9c889bac605aad78cdbc7de3be68c957c55321d4366dedd4f9e94b072524dc15"
     },
     "acceptance": {
       "path": "docs/GASS_AI独立验收指南.md",
-      "version": "V3.0",
-      "sha256": "4a320377716bd4bab0a232b17311ee797c14b69fd40cf3821efc82bbdb65d9da"
+      "version": "V3.1",
+      "sha256": "1dd28dfc9b5ab1d92eee667ddcac80c550c2dc2e46b697b528d42eefac19f888"
     }
   },
-  "guideBytePolicy": "plans.sha256 绑定门禁实际读取的文件字节。在隔离检出保留已登记换行，独立核对 Git blob 摘要。",
   "guideDigests": {
     "development": {
-      "workingTreeSha256": "ecd28ef55c442d3ae6472a274c7ad515ea7d7fbbb028f5727a9b4ed7b587c752",
-      "gitBlobSha256": "2a2986184ca9eecf55a68598779484c8fece09f23d5239cdccdd454cde9492b0",
-      "workingTreeLineEndings": "CRLF"
+      "gitBlobSha256": "9c889bac605aad78cdbc7de3be68c957c55321d4366dedd4f9e94b072524dc15",
+      "workingTreeSha256AtRegistration": "aa74798965613f83255a269f24ea48334b69fa336612d4637e604ce59675b4ee",
+      "workingTreeLineEndings": "CRLF",
+      "formalIsolatedCheckoutSha256": "9c889bac605aad78cdbc7de3be68c957c55321d4366dedd4f9e94b072524dc15"
     },
     "acceptance": {
-      "workingTreeSha256": "4a320377716bd4bab0a232b17311ee797c14b69fd40cf3821efc82bbdb65d9da",
-      "gitBlobSha256": "8c7b7ddabcfe1a149121a024636318cfcee4ca486f7f1afc897ccd3479a779de",
-      "workingTreeLineEndings": "CRLF"
+      "gitBlobSha256": "1dd28dfc9b5ab1d92eee667ddcac80c550c2dc2e46b697b528d42eefac19f888",
+      "workingTreeSha256AtRegistration": "bd6a69f680464a29106d22c6d18458d62b147616bc8534f7735b47e8b8186b01",
+      "workingTreeLineEndings": "CRLF",
+      "formalIsolatedCheckoutSha256": "1dd28dfc9b5ab1d92eee667ddcac80c550c2dc2e46b697b528d42eefac19f888"
     }
   },
+  "guideBytePolicy": "正式隔离检出按 Git blob 原始字节读指南和工具。Windows 自动换行的本地摘要另列。",
   "previousStages": [
     1,
     2,
@@ -113,267 +120,147 @@
   ],
   "infrastructure": {
     "schemaVersion": 1,
-    "commit": "46b1164adda4b4a7b81ee2bb966fd212e13ab9bc",
+    "commit": "efa1ae32c09978991cdfe97b0434555fc0e2aee1",
     "files": {
-      "scripts/acceptance/stage_gate.py": "08c878ee60efb1f92fc53b797885194f476d4494cb1169c06c2324147ab8385b",
-      "scripts/acceptance/stage6_gate.py": "ed6953d7af02bb09a5bd4708dcbaddfd61ab8bef48438e597d35e80f95bf1ea0",
-      "scripts/acceptance/capture_stage6.py": "914a1136ba2b4d4e4148c17abc03512ec7fe944f996e78c56f82103dda5cd2c5",
-      "scripts/acceptance/stage6_verifications.json": "db79f57bc9f9ffa2ec5a27ac467cce389df131125b0b035368dcf52606eda974",
-      "scripts/acceptance/test_stage_gate.py": "4c38a5e061d8758f9f1e3154c4a080149d4cbc521c50c4a5f99259918e1a2905",
-      "scripts/acceptance/test_stage6_gate.py": "e024ffdd4e0e2259c0aaad799c8ff84116f22e0d828e3911ecf12c8b324df321",
-      "scripts/acceptance/test_stage6_capture.py": "aa1a29353bc496300c02e76eaef6cb0f7845a204fe6fceee204e1ac002663db6",
-      "scripts/acceptance/stage6_infra_smoke.py": "abd2f789d50ecfce9b9a7fffdb072e76914ec809f26c71296f406cb10e8f07b1",
+      "scripts/acceptance/capture_stage6.py": "ee273a29bb58ad8f32759d41822347c0feb218e1ec253d784828a7136cec6bff",
+      "scripts/acceptance/stage6_binding.py": "90bd6f9985d1b2a9fe9a544f9f664309d463d38bfdabb307f48405e791ff842c",
+      "scripts/acceptance/stage6_browser_observe.mjs": "1a136a048f7338b0811d99ea2e137d261e277e395ba17024b60bd8f6c3e8bf8e",
       "scripts/acceptance/stage6_evidence.py": "595f07405905e813831c60794eb64608eee27819c7547122b3de253428c8d782",
+      "scripts/acceptance/stage6_gate.py": "a3d6c2952371db5807b52869f6b26dc0442f499d2998256a59cd4dca56955ccf",
+      "scripts/acceptance/stage6_infra_smoke.py": "316c92c588a59a76f9fac7ec036269b2ba82e224ee3adad2efa88893f57c64bc",
       "scripts/acceptance/stage6_observe.py": "5a3d7d0a4072f04b49ff903af2ae5020b5cee0b6c88521b1e0bd96aa39b9effa",
-      "scripts/acceptance/stage6_browser_observe.mjs": "e0e95b2735ee54bfb031870ffbe3ab2c8c15a554c0a9c5aeac67f9b99e2b0381",
+      "scripts/acceptance/stage6_product.py": "39224679b161efc650775b78ab079b0ede8b4e1912ed128fe952a74a0c673e67",
+      "scripts/acceptance/stage6_product_proxy.py": "22a521b7ad51f8639e39ee7efef7b463b1109a64be18f92da398f3effba82fcd",
+      "scripts/acceptance/stage6_verifications.json": "3c67e213df591ad3822ecf19f249f393d9f41ff05d6c491d84fa0ec28fd10215",
+      "scripts/acceptance/stage_gate.py": "08c878ee60efb1f92fc53b797885194f476d4494cb1169c06c2324147ab8385b",
+      "scripts/acceptance/test_stage6_binding.py": "81c3d91ebd8c5b95f1f8573ad8a344c74449b7cf15044c22c1a59e702543dd18",
+      "scripts/acceptance/test_stage6_capture.py": "aa1a29353bc496300c02e76eaef6cb0f7845a204fe6fceee204e1ac002663db6",
       "scripts/acceptance/test_stage6_evidence.py": "49d1604fed58b56f1a2c7aab564ac37baf07066d042e4a4d760dc44314449eb4",
-      "scripts/acceptance/test_stage6_redesign.py": "7c832d760fa7db6cf06cd80e178bf18bbe82df4264522946494a1a421a54b604"
-    },
-    "evidenceContractVersion": 2,
-    "mergeCommit": "35c099363dd31bb5da3d1b46c3e1128c4404df02",
-    "independentReviewRound": 3,
-    "independentReviewStatus": "PASSED",
-    "closedIssues": [
-      "S6-GATE-INFRA-001",
-      "S6-GATE-INFRA-002",
-      "S6-GATE-INFRA-003"
-    ],
-    "review": {
-      "path": "docs/development/acceptance/stage-06/gate-verification-03/review.md",
-      "sha256": "1885242e1c4486cc3f56dd7b7127cd634f5b58cfffc76c1a1c092c03ec59469d"
-    },
-    "reviewEvidenceIndex": {
-      "path": "docs/development/acceptance/stage-06/gate-verification-03/evidence-index.json",
-      "sha256": "0c1476e63c635c0e88bd65b35bb7a4d2153a9618ad5a9f7a41e85555714826cf"
-    },
-    "closeoutArchive": {
-      "path": "docs/development/review/stage-06-gate/closeout/archive-index.json",
-      "sha256": "9a03645d97f5da835318912a2a4e5e030e2ba66c28ae709bcb1e4f889bddbfa2"
+      "scripts/acceptance/test_stage6_gate.py": "e024ffdd4e0e2259c0aaad799c8ff84116f22e0d828e3911ecf12c8b324df321",
+      "scripts/acceptance/test_stage6_product.py": "3ea68e215147ccfc5adb2f2fc297402ec96bae9330e461c6e04e2a227e99e6fe",
+      "scripts/acceptance/test_stage6_redesign.py": "7c832d760fa7db6cf06cd80e178bf18bbe82df4264522946494a1a421a54b604",
+      "scripts/acceptance/test_stage_gate.py": "4c38a5e061d8758f9f1e3154c4a080149d4cbc521c50c4a5f99259918e1a2905"
     }
   },
-  "baselineTests": {
-    "scope": "开工前基线和隔离门禁复现",
-    "baselineCommit": "e5f717dd6725715609748ae30c9f5a715531c103",
-    "environment": {
-      "os": "Windows NT 10.0.26300",
-      "shell": "Windows PowerShell 5.1",
-      "timezone": "Asia/Shanghai",
-      "java": "21.0.8",
-      "maven": "3.9.16",
-      "node": "24.22.1",
-      "pnpm": "11.25.0",
-      "python": "3.12.7",
-      "chrome": "158.0.8127.38",
-      "applicationSqliteJdbc": "3.51.0.0",
-      "isolatedFixtureSqliteJdbc": "3.53.4.0"
+  "infrastructureRegistration": {
+    "path": "docs/development/acceptance/stage-06/trusted-infrastructure.json",
+    "sha256": "5ff6160c584acd6051a43a3ce1c942ec0b5a8070ce70cf64802ea795a9b1a474"
+  },
+  "evidenceContractVersion": 2,
+  "productObservationProfile": "gass-workbench-v2",
+  "independentInfrastructurePasses": [
+    {
+      "candidateCommit": "46b1164adda4b4a7b81ee2bb966fd212e13ab9bc",
+      "status": "PASSED",
+      "scope": "INFRASTRUCTURE_ONLY",
+      "review": {
+        "path": "docs/development/acceptance/stage-06/gate-verification-03/review.md",
+        "sha256": "1885242e1c4486cc3f56dd7b7127cd634f5b58cfffc76c1a1c092c03ec59469d"
+      },
+      "evidenceIndex": {
+        "path": "docs/development/acceptance/stage-06/gate-verification-03/evidence-index.json",
+        "sha256": "0c1476e63c635c0e88bd65b35bb7a4d2153a9618ad5a9f7a41e85555714826cf"
+      },
+      "stage6BusinessAdmission": false
     },
-    "evidenceRetention": "日志位于本机隔离目录；本记录保存命令、结果和 SHA-256。",
-    "results": [
-      {
-        "cwd": "backend",
-        "command": "mvn -o -B -s <离线设置> -Dmaven.repo.local=<本机缓存> test",
-        "exitCode": 0,
-        "passed": 175,
-        "failures": 0,
-        "errors": 0,
-        "skipped": 0,
-        "evidence": {
-          "path": "backend/target/stage06-formal-baseline/maven-test.log",
-          "sha256": "d907390339b2b47d1c7ee8b1dbf477432a1239907e9cf311560ebc4a62231596"
-        }
+    {
+      "candidateCommit": "efa1ae32c09978991cdfe97b0434555fc0e2aee1",
+      "status": "PASSED",
+      "scope": "INFRASTRUCTURE_ONLY",
+      "review": {
+        "path": "docs/development/acceptance/stage-06/pre-freeze-resolution-review-03/review.md",
+        "sha256": "08b1635d15424949af23a50d44db27ebeb1c378d3546cd79e5842f539acf4cf3"
       },
-      {
-        "cwd": "backend",
-        "command": "mvn -o -B -s <离线设置> -Dmaven.repo.local=<本机缓存> spotless:check",
-        "exitCode": 0,
-        "reactor": [
-          "studio",
-          "common",
-          "app",
-          "bootstart"
-        ],
-        "evidence": {
-          "path": "backend/target/stage06-formal-baseline/spotless.log",
-          "sha256": "c5d9de9e8e55666c0fcd499af454bda13e89e354145e7e3e6e365257cbbcecc7"
-        }
+      "evidenceIndex": {
+        "path": "docs/development/acceptance/stage-06/pre-freeze-resolution-review-03/evidence-index.json",
+        "sha256": "d6c7c93b0bda068c9c58621f8a9df392be84467620680c8c2b7edbded59b559e"
       },
+      "stage6BusinessAdmission": false
+    }
+  ],
+  "baselineTests": {
+    "reference": {
+      "path": "docs/development/acceptance/stage-06/business-contract-precheck/baseline-tests.json",
+      "sha256": "d7497dd6896be301a886e82d2e9328e2e4c2927af30f9712a1d8f9d522e17673"
+    },
+    "fresh": [
       {
-        "cwd": "frontend",
-        "command": "node <Corepack缓存的pnpm 11.25.0入口> test",
+        "command": "mvn -B -o -s <本机设置> verify",
         "exitCode": 0,
-        "passed": 86,
-        "testFiles": 14,
-        "evidence": {
-          "path": "backend/target/stage06-formal-baseline/frontend-test.log",
-          "sha256": "3292a9297f9ca7c794053bd41116f9bb371377b6f80669edb1a91fd811ef4737"
-        }
-      },
-      {
-        "cwd": "frontend",
-        "command": "node <Corepack缓存的pnpm 11.25.0入口> build --outDir <隔离目录>",
-        "exitCode": 0,
-        "warnings": [
-          "Comparison 分块超过 500 kB"
-        ],
-        "evidence": {
-          "path": "backend/target/stage06-formal-baseline/frontend-build.log",
-          "sha256": "0cb260e47725e4815d990c77aea0f65d091ff28b2e96daf7aed3cac288b524d3"
-        }
-      },
-      {
-        "cwd": ".",
-        "command": "python -B -m unittest discover -s scripts/acceptance -p 'test_stage*.py'",
-        "exitCode": 0,
-        "passed": 70,
-        "evidence": {
-          "path": "backend/target/stage06-formal-baseline/gate-tests.log",
-          "sha256": "baf5725340babaa92c35044eb936daeef23f59ca657b0e802ee85c63e9862dd6"
-        }
-      },
-      {
-        "cwd": ".",
-        "command": "python -B docs/development/review/stage-06-gate/closeout/reproduce-v2.py --case positive --output <隔离目录> --java <JDK> --node <Node> --chrome <Chrome> --sqlite-jar <SQLite JDBC>",
-        "exitCode": 0,
-        "testedInfrastructureCommit": "46b1164adda4b4a7b81ee2bb966fd212e13ab9bc",
-        "executionMode": "infrastructure",
-        "nextStageAllowed": false,
-        "requiredChecks": 7,
-        "requiredCommandRuns": 5,
-        "verifiedEvidenceFiles": 40,
-        "evidence": {
-          "path": "backend/target/stage06-formal-baseline/independent-cli/reviewer-cli-final/cli-independent-positive.json",
-          "sha256": "e7d9b024aa743d69ca8e77ef9bba2cdd23068dc0748f4fd614228d40b35d6129"
-        }
-      },
-      {
-        "cwd": "backend",
-        "command": "jdeps --ignore-missing-deps -verbose:package -filter:none <模块>/target/classes",
-        "exitCode": 0,
-        "projectModuleEdges": [
-          [
-            "app",
-            "common"
-          ],
-          [
-            "bootstart",
-            "app"
-          ]
-        ],
-        "simulationPackages": 24,
-        "simulationPackageCycles": false,
-        "evidence": {
-          "path": "backend/target/stage06-formal-baseline/architecture.json",
-          "sha256": "518b920e261d179887d3e42c94790b9a44a4652325f2b68e4e402dd15d974d35"
-        }
-      },
-      {
-        "cwd": "frontend",
-        "command": "node <Corepack缓存的pnpm 11.25.0入口> test --reporter=default --reporter=junit --outputFile.junit=<隔离目录>/frontend-junit.xml",
-        "exitCode": 0,
-        "testCounts": {
-          "total": 86,
+        "results": {
+          "tests": 175,
           "failed": 0,
           "errors": 0,
           "skipped": 0,
-          "suites": 14
+          "spotlessReactors": 4,
+          "backendPackage": "PASSED"
         },
-        "evidence": {
-          "path": "backend/target/stage06-formal-baseline/frontend-junit.xml",
-          "sha256": "d952e22dd6c10fba5df0d6918c73158b334ad112dc05377e2098b353fe2cdfb6"
-        },
-        "log": {
-          "path": "backend/target/stage06-formal-baseline/frontend-junit.log",
-          "sha256": "0f4a657e6a77828ddb5754de056b4de7397562b8bc2ef8f2ed757424444bac10"
-        }
+        "logSha256": "acd47844076d00f295ed879f5d053902c092f701d19547f1eb9b4c5da03d4e11",
+        "localEvidence": "docs/development/acceptance/stage-06/target/business-baseline/backend.log"
       },
       {
-        "cwd": ".",
-        "command": "python -B backend/target/stage06-formal-baseline/history-check.py",
+        "command": "pnpm test",
         "exitCode": 0,
-        "historicalReplays": [
-          {
-            "stage": 1,
-            "attempt": 2,
-            "exitCode": 0,
-            "requiredChecks": 31,
-            "requiredCommandRuns": 28,
-            "candidateCommit": "2e3e8f048cfbbe76cd43b59f3eb6c47c352a63e0",
-            "checkManifestSha256": "30abec244e90fbbd4fc8f4a6b473ab8b796a306da27839e1dac31baf5eb9e4ad",
-            "evidenceIndexSha256": "61d899fe14d106b3eeb88c6e9515ebd3ca60f32b300e7eef0f76cc2126219c64",
-            "reviewerPayloadSha256": "d60c9cc6b86bde67f6a1b8ff2d07c9206331ea1e7ab12dd5c150faf3b66600b3"
-          },
-          {
-            "stage": 2,
-            "attempt": 2,
-            "exitCode": 0,
-            "requiredChecks": 46,
-            "requiredCommandRuns": 33,
-            "candidateCommit": "fc7b03d5fedce90b7fc0bf792ee0cb833a6f4d89",
-            "checkManifestSha256": "ad0697d6c94a929d51c1a09317d9517993e4307383c469c6129c371bd111121b",
-            "evidenceIndexSha256": "63d860ac9337c4ed6558c824daa484143358a6ea54ba41f0c24d0c33ccf0a26d",
-            "reviewerPayloadSha256": "a00e5955472f517bebd5eee7997c23279ab4df1d1c9fd688758276129ef07488"
-          },
-          {
-            "stage": 3,
-            "attempt": 2,
-            "exitCode": 0,
-            "requiredChecks": 60,
-            "requiredCommandRuns": 37,
-            "candidateCommit": "68898b543c680ea926b61b06569b2bd0c2c9a750",
-            "checkManifestSha256": "3ce65d029034063d1761976e4d6d7dfa7528f3b4efc9750192a03decb7647c3b",
-            "evidenceIndexSha256": "18bf9bd53687fa8467b7efabde07172006fdc408c76d3639ea7b63cd92f613cc",
-            "reviewerPayloadSha256": "1ab32f2ee2853eda3454d5a64abdbb3ccd17bf8af5e3a8f73a8bb6a005d0dcd3"
-          },
-          {
-            "stage": 4,
-            "attempt": 1,
-            "exitCode": 0,
-            "requiredChecks": 79,
-            "requiredCommandRuns": 41,
-            "candidateCommit": "b7e2f1937f0791ad664f27b55555f3d21fdc9078",
-            "checkManifestSha256": "7daf69e50b80012ea9876a28605a57b9240cc092678456ad01b84805383e50a0",
-            "evidenceIndexSha256": "79c8e53ae583a7b698fe01d9bda4abd7e1e72b7a17bcad1271cbf90752e6dded",
-            "reviewerPayloadSha256": "8323c9ea23a7c5fe4bd485cb519794f21be9286933d66387ad7c4cd8b030d192"
-          },
-          {
-            "stage": 5,
-            "attempt": 5,
-            "exitCode": 0,
-            "requiredChecks": 100,
-            "requiredCommandRuns": 47,
-            "candidateCommit": "bc16eafe3e8a058310689cff88786e1fb55ab979",
-            "checkManifestSha256": "4a9da357bc353a32c41635f86b7dad51f767106b2380d39905728bcb4e71fbad",
-            "evidenceIndexSha256": "8aa2d3ecedd2c4b035bd833b001a9f413335de35bc088afb10ec22fbf4dcdeec",
-            "reviewerPayloadSha256": "a08360b259b91bf149163c323e5b42648d406987be35eae79882942be57a1213"
-          }
-        ],
-        "eachOf151OmissionsRejected": true,
-        "evidence": {
-          "path": "backend/target/stage06-formal-baseline/historical-passed-replay.json",
-          "sha256": "cd73fbbfa9fb9e09c7792511a37fca28d461b965ae32241d619450a12cd5f83e"
+        "results": {
+          "tests": 86,
+          "files": 14
         },
-        "coverageEvidence": {
-          "path": "backend/target/stage06-formal-baseline/coverage-151.json",
-          "sha256": "81511ec3ab0ef5defebc0e9b9a7a6a40b75bc8a7ecb2cba196a54b870e06d603"
-        }
+        "logSha256": "70604a93abe18b5ed7fae038777028579978ec55f5e6e27868265398f1bbc034",
+        "localEvidence": "docs/development/acceptance/stage-06/target/business-baseline/frontend.log"
+      },
+      {
+        "command": "pnpm build --outDir <隔离目录>",
+        "exitCode": 0,
+        "results": {
+          "build": "PASSED"
+        },
+        "logSha256": "58e803ca2e6548e83ff0bd7333ef012e1d333952907378ea1b583f0cdcdbd546",
+        "localEvidence": "docs/development/acceptance/stage-06/target/business-baseline/build.log"
+      },
+      {
+        "command": "python -B docs/development/acceptance/stage-06/resolution-evidence/architecture.py",
+        "exitCode": 0,
+        "results": {
+          "moduleGraph": {
+            "common": [],
+            "app": [
+              "common"
+            ],
+            "bootstart": [
+              "app"
+            ]
+          },
+          "stage05CycleCheck": "PASSED"
+        },
+        "logSha256": "1be803559a91bb60bd61d105a16f38be25506b04b0d4056957d0b7b06d86df0a",
+        "localEvidence": "docs/development/acceptance/stage-06/target/business-baseline/architecture.log"
       }
-    ]
+    ],
+    "verifiedIntegrationEvidence": {
+      "reference": {
+        "path": "docs/development/review/stage-06-pre-freeze/closeout/integration-results.json",
+        "sha256": "df445f1c7cd0ea6da396bc30b42528ccac50df74a89a1b2e00489f3ac7e775a9"
+      },
+      "testedCommit": "bc0ae28ba1594b94b5f2176baec745fe6a45d550",
+      "gateTestCount": 95,
+      "historicalGateReplays": 11,
+      "historicalJavaMethods": 59,
+      "productSmoke": {
+        "mode": "infrastructure",
+        "exitCode": 0,
+        "nextStageAllowed": false
+      },
+      "relation": "合并实测与正式基线之间只有开发文档及证据归档，两次专项独立报告历史保留。"
+    }
   },
-  "baselineBudgetReference": {
-    "path": "backend/bootstart/src/main/resources/application.yml",
-    "maxDecisions": 50,
-    "maxModelRequests": 300,
-    "maxActiveRuntimeSeconds": 600,
-    "enforceTotalOutputTokenBudget": false,
-    "configuredTotalOutputTokensWhenEnabled": 307200,
-    "perRequestOutputTokens": "按被批准的模型配置；应用校验范围 64～8192。验收预算和真实配置仍待批准。"
-  },
-  "worktreeAtBaseline": {
-    "trackedChanges": [],
-    "localUntrackedExcluded": [
-      ".idea/"
-    ]
+  "previousBaseline": {
+    "commit": "e5f717dd6725715609748ae30c9f5a715531c103",
+    "path": "docs/development/acceptance/stage-06/pre-freeze/baseline-v3.0.json",
+    "sha256": "45e1785da9ca8921bbe138d34e7f9ab695f66457aa49f44896945215bf2ad111",
+    "oldRecordAtGitCommit": "7b113cf277e854fdbc2e142af984dfdd8efa60b8"
   },
   "formalStage6CandidateRegistered": false,
-  "formalStage6ManifestFrozen": false
+  "formalStage6ManifestFrozen": false,
+  "businessContractFrozen": false,
+  "formalStage6AStartApproved": false
 }

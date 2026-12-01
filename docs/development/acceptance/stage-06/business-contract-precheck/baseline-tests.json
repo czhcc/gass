@@ -1,0 +1,84 @@
+{
+  "recordedAt": "2026-12-01T13:44:40.536872+08:00",
+  "baselineCommit": "7b113cf277e854fdbc2e142af984dfdd8efa60b8",
+  "testedCheckoutCommit": "5f15f009dff256ed114f889fc488e7c2716f8b32",
+  "gitDiffFromBaseline": [
+    "docs/development/acceptance/stage-06/baseline-proposal.json"
+  ],
+  "environment": {
+    "java": "21.0.8",
+    "maven": "3.9.16",
+    "pnpm": "11.25.0",
+    "frontend": "原锁文件及已安装依赖",
+    "os": "Windows"
+  },
+  "fresh": [
+    {
+      "command": "mvn -B -o -s <本机设置> verify",
+      "exitCode": 0,
+      "results": {
+        "tests": 175,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "spotlessReactors": 4,
+        "backendPackage": "PASSED"
+      },
+      "logSha256": "acd47844076d00f295ed879f5d053902c092f701d19547f1eb9b4c5da03d4e11",
+      "localEvidence": "docs/development/acceptance/stage-06/target/business-baseline/backend.log"
+    },
+    {
+      "command": "pnpm test",
+      "exitCode": 0,
+      "results": {
+        "tests": 86,
+        "files": 14
+      },
+      "logSha256": "70604a93abe18b5ed7fae038777028579978ec55f5e6e27868265398f1bbc034",
+      "localEvidence": "docs/development/acceptance/stage-06/target/business-baseline/frontend.log"
+    },
+    {
+      "command": "pnpm build --outDir <隔离目录>",
+      "exitCode": 0,
+      "results": {
+        "build": "PASSED"
+      },
+      "logSha256": "58e803ca2e6548e83ff0bd7333ef012e1d333952907378ea1b583f0cdcdbd546",
+      "localEvidence": "docs/development/acceptance/stage-06/target/business-baseline/build.log"
+    },
+    {
+      "command": "python -B docs/development/acceptance/stage-06/resolution-evidence/architecture.py",
+      "exitCode": 0,
+      "results": {
+        "moduleGraph": {
+          "common": [],
+          "app": [
+            "common"
+          ],
+          "bootstart": [
+            "app"
+          ]
+        },
+        "stage05CycleCheck": "PASSED"
+      },
+      "logSha256": "1be803559a91bb60bd61d105a16f38be25506b04b0d4056957d0b7b06d86df0a",
+      "localEvidence": "docs/development/acceptance/stage-06/target/business-baseline/architecture.log"
+    }
+  ],
+  "verifiedIntegrationEvidence": {
+    "reference": {
+      "path": "docs/development/review/stage-06-pre-freeze/closeout/integration-results.json",
+      "sha256": "df445f1c7cd0ea6da396bc30b42528ccac50df74a89a1b2e00489f3ac7e775a9"
+    },
+    "testedCommit": "bc0ae28ba1594b94b5f2176baec745fe6a45d550",
+    "gateTestCount": 95,
+    "historicalGateReplays": 11,
+    "historicalJavaMethods": 59,
+    "productSmoke": {
+      "mode": "infrastructure",
+      "exitCode": 0,
+      "nextStageAllowed": false
+    },
+    "relation": "合并实测与正式基线之间只有开发文档及证据归档，两次专项独立报告历史保留。"
+  }
+}

@@ -319,3 +319,10 @@
 - 专项保留 154 项检查、358 条原关联、65 个场景变体及 151 项最低覆盖。三轮独立报告、原反例、真实 GASS 夹具和关键证据均已归档。正式基线的拟登记值为集成验证后的实际 `main`，原基线与原可信登记继续保留。 [专项总结](acceptance/stage-06/pre-freeze-resolution-summary.md) · [证据归档](review/stage-06-pre-freeze/closeout/README.md)
 - 集成复跑通过后端 175 项、前端 86 项、门禁 95 项、生产构建、格式和架构。11 份历史门禁结果与 59 个原独立 Java 用例复验一致，真实工作台和双 JVM 同库恢复的隔离 CLI 退出 0，`nextStageAllowed=false`。 [集成证据](review/stage-06-pre-freeze/closeout/integration-results.json)
 - 正式开工继续等待基线登记、真实 LLM/MCP 适用性及预算决定、第一层契约批准和冻结、6A 开工授权。第二层清单的正式冻结仍在 6A～6C 完成后办理。
+
+## 第六阶段第一层业务验收契约准备
+
+- 正式业务基线重登记为 GitHub `main` 的 `7b113cf277e854fdbc2e142af984dfdd8efa60b8`。原开发分支是新基线的后代，保留原准备提交 `91015bff64055bceef2365ab16c66e317e8a0ec1` 及拟登记提交。新登记引用 V3.1 指南、可信门禁 `efa1ae32c09978991cdfe97b0434555fc0e2aee1`、18 个保护文件、前五阶段准入及两次基础设施独立通过记录。 [业务基线](acceptance/stage-06/baseline.json) · [V3.0 基线](acceptance/stage-06/pre-freeze/baseline-v3.0.json) · [原测试证据索引](acceptance/stage-06/pre-freeze/baseline-v3.0-evidence/index.json)
+- 当前基线复跑通过后端 175 项、前端 86 项、生产构建、Spotless 和架构。集成已有的 95 项门禁、11 份历史门禁、59 项历史 Java 和真实产品隔离结果按同代码树关联。 [基线测试记录](acceptance/stage-06/business-contract-precheck/baseline-tests.json)
+- 第一层草案保留 154 项检查、358 条原验证关联、65 个场景变体和 151 项生产最低覆盖。固定既有历史输入及最低证据，后续按 6A、6B、6C 分批绑定实际接口、测试方法和 DOM，并保留独立审查链。 [草案](acceptance/stage-06/business-contract.draft.json) · [摘要](acceptance/stage-06/business-contract.draft.sha256) · [绑定计划](acceptance/stage-06/business-contract-precheck/execution-binding.md)
+- 状态为待第一层冻结准备。首层仍需完成真实服务与预算决定、受保护的浏览器和设备类型化语义预期，之后方可批准冻结并另行授权 6A。 [独立预检](acceptance/stage-06/business-contract-precheck/review.md) · [负责人决策材料](acceptance/stage-06/business-contract-precheck/owner-decisions.md)
