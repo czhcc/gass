@@ -306,3 +306,9 @@
 
 - 第一次专项独立验证为 FAILED。候选 `82ac18503f4df0e7beedb76808ed97e727684538` 的 S6-PREFREEZE-001、002 保持待独立验证。原可信门禁仍为 `46b1164adda4b4a7b81ee2bb966fd212e13ab9bc`。 [独立报告](acceptance/stage-06/pre-freeze-resolution-review/review.md)
 - 定向修复候选 `8f647d8bc9c91030c47b0c6b8add08f3d87a8dcc` 已完成开发自测。真实产品和原隔离 CLI 均退出 0，`nextStageAllowed=false`。两个原始重大反例、本轮实际历史写请求及清册负例均由完整 CLI 拒绝。85 项门禁和架构回归、175 项后端、86 项前端通过。正式开工状态仍为阻塞。 [实施报告](acceptance/stage-06/pre-freeze-resolution-repair-01/report.md) · [实际证据索引](acceptance/stage-06/pre-freeze-resolution-repair-01/evidence-index.json)
+
+## 第六阶段专项适配第二次定向修复（待第三次独立验证）
+
+- 第二次专项独立验证为 FAILED。S6-PREFREEZE-001 和 S6-34 历史只读证据缺口已关闭，S6-PREFREEZE-002 保持开放。原组合反例在失败候选 `8f647d8bc9c91030c47b0c6b8add08f3d87a8dcc` 原样重放仍误退出 0。 [第二次独立报告](acceptance/stage-06/pre-freeze-resolution-review-02/review.md) · [原样重放](acceptance/stage-06/pre-freeze-resolution-repair-02/reproduction.md)
+- 定向修复候选 `efa1ae32c09978991cdfe97b0434555fc0e2aee1` 开发自测完成。真实 Chrome 重连及双 JVM 同库恢复的完整 CLI 退出 0，`nextStageAllowed=false`。T04、T05、T06 的完整 CLI 均依据终止缺失或续读位置不符退出 1。全量门禁 95 项、后端 175 项、前端 86 项、Spotless、架构、生产构建及阶段 1～5 兼容回归通过。 [实施报告](acceptance/stage-06/pre-freeze-resolution-repair-02/report.md) · [证据索引](acceptance/stage-06/pre-freeze-resolution-repair-02/evidence-index.json)
+- 可信门禁继续使用 `46b1164adda4b4a7b81ee2bb966fd212e13ab9bc`，正式基线保持 `e5f717dd6725715609748ae30c9f5a715531c103`。正式开工仍为阻塞，等待第三次专项独立验证及负责人后续决定。

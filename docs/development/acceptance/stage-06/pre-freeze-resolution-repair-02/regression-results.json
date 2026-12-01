@@ -1,0 +1,293 @@
+{
+  "candidate": "efa1ae32c09978991cdfe97b0434555fc0e2aee1",
+  "productsFromFormalBaseline": "e5f717dd6725715609748ae30c9f5a715531c103",
+  "environment": {
+    "os": "Windows",
+    "jdk": 21,
+    "node": "24.22.1",
+    "pnpm": "11.25.0",
+    "maven": "3.9.16",
+    "python": "3.12.7",
+    "network": "isolated loopback; offline Maven; dependency lock unchanged; no approved external services invoked"
+  },
+  "localOutput": "backend/target/stage06-resolution-repair-02",
+  "regression": [
+    {
+      "check": "red-first",
+      "command": "python -B -m unittest discover -v -s scripts/acceptance -p test_stage6_product.py",
+      "exitCode": 1,
+      "outputs": [
+        "tests-red.log"
+      ],
+      "observed": {
+        "tests": 18,
+        "errorsBeforeImplementation": 8
+      }
+    },
+    {
+      "check": "gate",
+      "command": "python -B -m unittest discover -v -s scripts/acceptance -p test_stage*.py",
+      "exitCode": 0,
+      "outputs": [
+        "units.log"
+      ],
+      "observed": {
+        "tests": 95,
+        "retained": 85,
+        "新增": 10
+      }
+    },
+    {
+      "check": "maven",
+      "command": "mvn -B verify (backend reactor, local cache and JDK 21)",
+      "exitCode": 0,
+      "outputs": [
+        "backend-verify.log"
+      ],
+      "observed": {
+        "tests": 175,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "suites": 29,
+        "spotlessModules": [
+          "studio",
+          "common",
+          "app",
+          "bootstart"
+        ]
+      }
+    },
+    {
+      "check": "frontend-test",
+      "command": "pnpm test --reporter=default --reporter=junit --outputFile.junit=../backend/target/stage06-resolution-repair-02/frontend.xml",
+      "exitCode": 0,
+      "outputs": [
+        "frontend-test.log",
+        "frontend.xml"
+      ],
+      "observed": {
+        "tests": 86,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "suites": 14
+      }
+    },
+    {
+      "check": "frontend-build",
+      "command": "pnpm build --outDir ../backend/target/stage06-resolution-repair-02/frontend-build",
+      "exitCode": 0,
+      "outputs": [
+        "frontend-build.log"
+      ],
+      "observed": {
+        "warning": "existing Vite chunk-size warning"
+      }
+    },
+    {
+      "check": "architecture",
+      "command": "python -B docs/development/acceptance/stage-06/resolution-evidence/architecture.py (JDK 21 jdeps)",
+      "exitCode": 0,
+      "outputs": [
+        "architecture.log"
+      ],
+      "observed": {
+        "edges": {
+          "common": [],
+          "app": [
+            "common"
+          ],
+          "bootstart": [
+            "app"
+          ]
+        }
+      }
+    },
+    {
+      "check": "history",
+      "command": "stage6_gate.historical_coverage / stage6_gate.verify_coverage / stage_gate.evaluate on 11 archived inputs",
+      "exitCode": 0,
+      "outputs": [
+        "historical-and-scope.json"
+      ],
+      "observed": {
+        "scope": {
+          "checkCount": 154,
+          "associations": 358,
+          "scenarioVariants": 65,
+          "minimumCoverage": 151,
+          "draftSha256": "bd2b5d30b93aa05a7c0ad4c449ceb8d891a5faee8b4775058921a56c52bb1f92",
+          "trustedInfrastructure": "46b1164adda4b4a7b81ee2bb966fd212e13ab9bc",
+          "historicalRequired": 107
+        },
+        "historicalAttempts": [
+          {
+            "stage": 1,
+            "attempt": 2,
+            "decision": "PASSED"
+          },
+          {
+            "stage": 2,
+            "attempt": 1,
+            "decision": "FAILED"
+          },
+          {
+            "stage": 2,
+            "attempt": 2,
+            "decision": "PASSED"
+          },
+          {
+            "stage": 3,
+            "attempt": 1,
+            "decision": "FAILED"
+          },
+          {
+            "stage": 3,
+            "attempt": 2,
+            "decision": "PASSED"
+          },
+          {
+            "stage": 4,
+            "attempt": 1,
+            "decision": "PASSED"
+          },
+          {
+            "stage": 5,
+            "attempt": 1,
+            "decision": "FAILED"
+          },
+          {
+            "stage": 5,
+            "attempt": 2,
+            "decision": "FAILED"
+          },
+          {
+            "stage": 5,
+            "attempt": 3,
+            "decision": "FAILED"
+          },
+          {
+            "stage": 5,
+            "attempt": 4,
+            "decision": "FAILED"
+          },
+          {
+            "stage": 5,
+            "attempt": 5,
+            "decision": "PASSED"
+          }
+        ],
+        "decisions": {
+          "PASSED": 5,
+          "FAILED": 6
+        }
+      }
+    },
+    {
+      "check": "original-seven",
+      "command": "python -B <review archive>/reproduce.py --case all --output <isolated directory> --java <JDK 21> --node <Node> --chrome <Chrome> --sqlite-jar <jar>",
+      "exitCode": 0,
+      "outputs": [
+        "original-seven.log"
+      ],
+      "observed": {
+        "oldInputs": 7
+      }
+    },
+    {
+      "check": "trusted-v2",
+      "command": "python -B <review archive>/closeout/reproduce-v2.py --case all --output <isolated directory> --java <JDK 21> --node <Node> --chrome <Chrome> --sqlite-jar <jar>",
+      "exitCode": 0,
+      "outputs": [
+        "trusted-v2.log"
+      ],
+      "observed": {
+        "suites": [
+          "full CLI",
+          "runtime-free STATE_TRACE",
+          "protocol observer"
+        ]
+      }
+    },
+    {
+      "check": "legacy",
+      "command": "python -B scripts/acceptance/stage6_infra_smoke.py --history-repo <history> --output <isolated directory> --java <JDK 21> --node <Node> --chrome <Chrome> --sqlite-jar <jar>",
+      "exitCode": 0,
+      "outputs": [
+        "legacy.log",
+        "legacy/cli-positive.json"
+      ],
+      "observed": {
+        "rejectionControls": 26
+      }
+    },
+    {
+      "check": "legacy-single",
+      "command": "same isolated run with --single-navigation",
+      "exitCode": 0,
+      "outputs": [
+        "single.log",
+        "single/cli-single-navigation.json"
+      ],
+      "observed": {
+        "gateExitCode": 2,
+        "nextStageAllowed": false
+      }
+    },
+    {
+      "check": "real-product",
+      "command": "python -B scripts/acceptance/stage6_infra_smoke.py --real-product --history-repo <history> --output <isolated directory> --java <JDK 21> --node <Node> --chrome <Chrome> --mvn <Maven> --pnpm <pnpm> --frontend-dependencies <same-lockfile node_modules>",
+      "exitCode": 0,
+      "outputs": [
+        "product-live/cli-positive.json"
+      ],
+      "observed": {
+        "gateExitCode": 0,
+        "nextStageAllowed": false
+      }
+    },
+    {
+      "check": "supplemental-cli",
+      "command": "python -B docs/development/acceptance/stage-06/pre-freeze-resolution-repair-02/recheck-cli.py <real-product sample> <isolated output>",
+      "exitCode": 0,
+      "outputs": [
+        "supplemental-cli/t02-native-arrival-inversion.json",
+        "supplemental-cli/t04-missing-browser-terminal.json",
+        "supplemental-cli/t08-missing-resumed-event.json",
+        "supplemental-cli/t09-other-connection-terminal.json"
+      ],
+      "observed": {
+        "negativeControls": 4
+      }
+    },
+    {
+      "check": "original-replay",
+      "command": "python -B docs/development/acceptance/stage-06/pre-freeze-resolution-repair-02/reproduce-original.py <Reviewer archive target> <isolated output>",
+      "exitCode": 0,
+      "outputs": [
+        "replayed-original/results.json"
+      ],
+      "observed": {
+        "cliExitCodes": [
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "check": "history-actual-write",
+      "command": "same real-product isolated run with --history-write-control",
+      "exitCode": 0,
+      "outputs": [
+        "product-write/cli-history-write-rejected.json"
+      ],
+      "observed": {
+        "gateExitCode": 1,
+        "nextStageAllowed": false,
+        "browserHttpStatus": 405
+      }
+    }
+  ]
+}
