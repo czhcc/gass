@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "stage": 6,
-  "status": "DRAFT_PENDING_DEVICE_BEFORE_STATE_BINDING",
+  "status": "READY_FOR_OWNER_APPROVAL",
   "preparedAt": "2026-12-01T13:44:40.536872+08:00",
   "frozenAt": null,
   "sourceDraft": {
@@ -14,10 +14,10 @@
     "schemaVersion": 1,
     "manifestVersion": 1,
     "stage": 6,
-    "baselineCommit": "879110c4ca9a4dab42dafd6a69b7b53cf279e378",
+    "baselineCommit": "6e35ba3cbbf98395efb6d10c3029e453784a04fd",
     "baselineRecord": {
-      "path": "docs/development/acceptance/stage-06/business-contract-precheck/device-events-baseline-proposal.json",
-      "sha256": "cd120687a86e3ac6d0762fc82ff685dd0954c524c3681a71e4f298944797f5dc"
+      "path": "docs/development/acceptance/stage-06/business-contract-precheck/device-window-baseline-proposal.json",
+      "sha256": "1523f9dd47602262c9b5bc8f7b3897db457a63601eac85c4bc78dd74ccd83e2e"
     },
     "plans": {
       "development": {
@@ -66,7 +66,7 @@
       "admissionMode": "REQUIRED_STAGE_GATE_AND_INDEPENDENT_REVIEW",
       "substageSelfTestGrantsAdmission": false,
       "unifiedAcceptance": "6A、6B、6C完成后由独立 Reviewer 统一验收，核对累计及关闭缺陷，适用必验全部通过且无开放 BLOCKER/MAJOR，再执行正式 Stage Gate。",
-      "firstLayerDecisions": "三项外部适用性及专项预算已批准。关键事件匹配技术候选通过，真实设备多运行前态采集冲突待负责人处理，首层尚不可冻结。",
+      "firstLayerDecisions": "原业务输入、预期、证据、条件和预算完整。待负责人确认可信版本及正式基线，批准并冻结第一层及授权 6A。",
       "independentVerificationPolicy": {
         "minimumEvidenceSources": {
           "BROWSER_TRACE": "真实 Chrome CDP、原生 EventSource、实际同源代理与同一 run 的独立 DOM 快照",
@@ -166,11 +166,10 @@
             "controlledWitness": "???????????????????????????"
           }
         },
-        "deviceBeforeObservationGap": {
+        "deviceBeforeObservation": {
           "verificationId": "STAGE6-DEVICE-E2E",
-          "issue": "真实产品采集器只为 information-demo 预置运行。当前 null seed 使首窗 before 缺失。后续窗口读取上一窗 runId，跨独立设备、旧银行、排名及回放运行时无同运行前态。",
-          "required": "每个独立场景在业务操作前通过受管理的认证观测取得该运行前态，再与同一运行的后态和事件对账。",
-          "scopeDecision": "该问题与已批准的事件匹配不同；不以放松相同运行校验、变更强制用例或伪造前态绕过。"
+          "required": "每个设备场景从待观察的实际运行取得独立前态，再对账同一运行的后态、原始事件、逻辑位置及持久化数据库。前态须在业务操作前获取，缺失或跨运行拒绝。",
+          "executionBinding": "第二层独立驱动接入既有 begin/ready/checkpoint。实际运行 UUID、场景操作、接口路径、DOM 及测试方法随实施绑定。"
         }
       }
     },
@@ -22693,16 +22692,16 @@
       "evidenceContractVersion": 2,
       "infrastructure": {
         "schemaVersion": 1,
-        "commit": "879110c4ca9a4dab42dafd6a69b7b53cf279e378",
+        "commit": "6e35ba3cbbf98395efb6d10c3029e453784a04fd",
         "files": {
-          "scripts/acceptance/capture_stage6.py": "ee273a29bb58ad8f32759d41822347c0feb218e1ec253d784828a7136cec6bff",
+          "scripts/acceptance/capture_stage6.py": "2c900b865c5034a442b4a830877f4039b9ca524d58de7d87a67f73292e70d49b",
           "scripts/acceptance/stage6_binding.py": "90bd6f9985d1b2a9fe9a544f9f664309d463d38bfdabb307f48405e791ff842c",
-          "scripts/acceptance/stage6_browser_observe.mjs": "1a136a048f7338b0811d99ea2e137d261e277e395ba17024b60bd8f6c3e8bf8e",
+          "scripts/acceptance/stage6_browser_observe.mjs": "40c765be57c586a85a6da272929730c2eef85bc58a4840498d0ebf5828c057cf",
           "scripts/acceptance/stage6_evidence.py": "3c35eae0742d47b75ae54b9baa8c325a46eddcbc17970a0b9e2f2c6826553d26",
           "scripts/acceptance/stage6_gate.py": "9be970fbd9a4aaa4f280012dc76840453f4c44b5bb62737fa8072efca6a43fe6",
-          "scripts/acceptance/stage6_infra_smoke.py": "f3306494ee1518b26b4790eb679c4e5f79f0126460f2086d892461563d77ca32",
+          "scripts/acceptance/stage6_infra_smoke.py": "da53335da494f78a42891f8360659910452e1bc2266be68e87203b5efb71b759",
           "scripts/acceptance/stage6_observe.py": "5a3d7d0a4072f04b49ff903af2ae5020b5cee0b6c88521b1e0bd96aa39b9effa",
-          "scripts/acceptance/stage6_product.py": "9ce374819c916126aec6c537eecd1726084072101b26b31bcd01704fc340f12f",
+          "scripts/acceptance/stage6_product.py": "9a413fe6ffc6e1863325cba03ee698ed06cc7fcd3bac602577005a264734324d",
           "scripts/acceptance/stage6_product_proxy.py": "22a521b7ad51f8639e39ee7efef7b463b1109a64be18f92da398f3effba82fcd",
           "scripts/acceptance/stage6_verifications.json": "3c67e213df591ad3822ecf19f249f393d9f41ff05d6c491d84fa0ec28fd10215",
           "scripts/acceptance/stage_gate.py": "08c878ee60efb1f92fc53b797885194f476d4494cb1169c06c2324147ab8385b",
@@ -22710,7 +22709,7 @@
           "scripts/acceptance/test_stage6_capture.py": "aa1a29353bc496300c02e76eaef6cb0f7845a204fe6fceee204e1ac002663db6",
           "scripts/acceptance/test_stage6_evidence.py": "49d1604fed58b56f1a2c7aab564ac37baf07066d042e4a4d760dc44314449eb4",
           "scripts/acceptance/test_stage6_gate.py": "e024ffdd4e0e2259c0aaad799c8ff84116f22e0d828e3911ecf12c8b324df321",
-          "scripts/acceptance/test_stage6_product.py": "2ecdfc6f2c58595cfa3a54f2a7085c3845e6cc6ba1f566666db57e4672d4d205",
+          "scripts/acceptance/test_stage6_product.py": "191748cbdef3c7705e617070a4edb8b8eb2b2bcbe01150aee148b2c46037e514",
           "scripts/acceptance/test_stage6_redesign.py": "7c832d760fa7db6cf06cd80e178bf18bbe82df4264522946494a1a421a54b604",
           "scripts/acceptance/test_stage_gate.py": "4c38a5e061d8758f9f1e3154c4a080149d4cbc521c50c4a5f99259918e1a2905"
         }
@@ -26431,10 +26430,10 @@
     "sha256": "3785c77685a5a3df91ccdcd216fe457c0188c69822f26b33962361eadd1662bc"
   },
   "revisionSource": {
-    "parentDraftSha256": "e44de65176d581cd75498962e09885da1093f9ca7f915983dc7c05c09a9c33b2",
-    "preparedCommit": "5226e8447ca16e3a1b21a275b10ea3c0ad06e95c",
-    "approvalScope": "本会话项目负责人指令《GASS 第六阶段最后阻塞处理及开工准备》第 2、3 节",
-    "infrastructureCandidate": "879110c4ca9a4dab42dafd6a69b7b53cf279e378",
-    "recordedAt": "2026-12-01T15:06:14.851986+08:00"
+    "parentDraftSha256": "53cd7791f3bb84510b9ea5ee86535b399cd735abdbfd0943269541c40fe621cc",
+    "preparedCommit": "14f9bfcd178edd1a065e2fc4b16c43729577ecdd",
+    "previousReviewedEventCandidate": "879110c4ca9a4dab42dafd6a69b7b53cf279e378",
+    "infrastructureCandidate": "6e35ba3cbbf98395efb6d10c3029e453784a04fd",
+    "approvalScope": "本会话《GASS 第六阶段开工阻塞最终收敛指令》明确批准多运行前态采集修复。"
   }
 }

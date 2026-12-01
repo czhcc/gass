@@ -342,3 +342,8 @@
 
 - 固定技术候选 `879110c4ca9a4dab42dafd6a69b7b53cf279e378` 通过定向独立验证。100 项门禁测试通过，含原 95 项，两层冻结保护保持。真实 GASS 设备隔离 CLI 正例退出 0，四项反例退出 1，全部 `nextStageAllowed=false`。完整设备原始事件及独立 SQLite 对账证据已归档。 [专项报告](acceptance/stage-06/business-contract-precheck/device-events-review.md) · [证据索引](acceptance/stage-06/business-contract-precheck/device-events-evidence/index.json)
 - 草案 SHA-256 `53cd7791f3bb84510b9ea5ee86535b399cd735abdbfd0943269541c40fe621cc`。12 项关键事件及两项精确模式、原验收范围、448 个延期路径及已批专项预算均已登记。在正式设备多运行场景下，受保护观察器仍缺同运行前态采集路径，首层仍未满足冻结条件。原可信和正式基线保留，新版本和基线待负责人确认，两层未冻结，6A 未开工。 [草案](acceptance/stage-06/business-contract.draft.json) · [拟登记](acceptance/stage-06/business-contract-precheck/device-events-baseline-proposal.json) · [批准材料](acceptance/stage-06/business-contract-precheck/owner-decisions.md)
+
+## 第六阶段设备前态采集收尾
+
+- 最终可信候选 `6e35ba3cbbf98395efb6d10c3029e453784a04fd` 通过前态定向独立验证。原 100 项门禁及新增回归通过。真实基线的两个独立运行均在业务操作前取得各自前态，首窗前态缺失及第二窗借用第一窗前态均由完整隔离 CLI 拒绝。 [专项复验](acceptance/stage-06/business-contract-precheck/device-window-review.md) · [可信及正式基线拟登记](acceptance/stage-06/business-contract-precheck/device-window-baseline-proposal.json)
+- 草案 SHA-256 为 `ba5573d9f7c71a7a86f46a0eb1d624de4a7eaa47a5ea54c77618bf03d2a260d2`，状态 `READY_FOR_OWNER_APPROVAL`。原 151 项适用、3 项不适用、业务预期、预算及 448 项绑定保留。实际 6A～6C 驱动按实施检查点绑定。原可信工具和正式基线保留，等待负责人确认可信版本及基线、批准并冻结第一层、明确授权 6A。 [最终审批材料](acceptance/stage-06/business-contract-precheck/owner-decisions.md)

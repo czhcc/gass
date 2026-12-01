@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "status": "DRAFT_PENDING_REVIEW",
-  "contractSha256": "53cd7791f3bb84510b9ea5ee86535b399cd735abdbfd0943269541c40fe621cc",
+  "contractSha256": "ba5573d9f7c71a7a86f46a0eb1d624de4a7eaa47a5ea54c77618bf03d2a260d2",
   "phaseRules": {
     "BASELINE": "锁定已恢复的历史 fixture 摘要、最小方法、工具及独立实测。后续仅补隔离输出和实际候选的执行证据。",
     "6A": "后端 API、队列、收据、研判、权限、服务故障和本地协议的物理执行绑定",
@@ -3918,8 +3918,7 @@
     }
   ],
   "preFreezeBlockers": [
-    "解决 STAGE6-DEVICE-E2E 多运行前态采集冲突：现有 null seed 首窗没有前态，后续切换运行时前态属于上一运行。这不是允许的 448 个物理绑定路径能解决的事项。",
-    "确认可信版本和技术基线并批准最终草案；记录首层正式冻结及明确 6A 授权。"
+    "待负责人确认可信版本及正式技术基线，明确批准首层冻结并授权 6A。"
   ],
   "secondLayerRequired": [
     "捕获定义和已启用 profile 全量结构校验",
@@ -3930,5 +3929,6 @@
   "scenarioOracleIndex": {
     "path": "docs/development/acceptance/stage-06/business-contract-precheck/scene-oracles.json",
     "sha256": "b5882001dd5fd6190c8e8ea54ac677389c74eb002940ee6d1daff69325eb2e83"
-  }
+  },
+  "deviceBeforeExecution": "现有 begin/ready/checkpoint 已支持逐场景同运行前态。独立驱动与实际运行 ID 在相应实施检查点绑定。"
 }
