@@ -14,4 +14,19 @@
 
 ## 候选与验证记录
 
-候选及完整执行结果以本轮交付登记为准。业务代码、两层冻结验证、V3.1 指南、AGENTS.md、原阶段历史冻结资料、原草案检查项及已批准标准均未修改。样例验收报告仅存在于独立运行目录。
+修复候选为 `8f647d8bc9c91030c47b0c6b8add08f3d87a8dcc`。真实产品正例和真实写请求负例均使用从本候选逐字节核对的 18 个受保护文件。7 个受保护文件和 1 个隔离产品驱动有变化。 [保护文件差异](protected-diff.json) · [候选 Git blob 摘要](artifacts/current/candidate-source.json)
+
+| 实际执行 | 结果 |
+| --- | --- |
+| `stage6_infra_smoke.py --real-product` | 完整 CLI 退出 0，`executionMode=infrastructure`，`nextStageAllowed=false`。通过原真实认证、同源转发、两个文档导航、同文档操作、合法共享、同库双 JVM 及新历史和传输验证。 [CLI](artifacts/current/product-live/cli-positive.json) |
+| 原 `product_controls_repeat.py` 在修复候选重新执行 | 两个重大反例分别退出 1。REST 拒绝原时点不一致，SSE 拒绝原到达顺序不一致。原数据变异方式及预期不变。脚本内另有正例及原错窗口、DOM、游标、批准与冻结对照，均符合预期。 [对照结果](artifacts/current/original-controls/results.json) |
+| 真实故障注入及恢复 | 收到持久事件 112、113 后，按冻结对照实际送达 113、112、113，随即断开。Chrome 实际以 Last-Event-ID 113 重连。随后恢复到该窗口的持久事件 147，DOM 去重、顺序及完整性验证通过。 |
+| 历史窗口及负例 | 正例实际记录 16 条业务 API、5 条同源静态请求。历史位置为 1，前后运行快照、队列、收据与调用计数一致。本轮该窗口的模型请求计数保持 36，外部查询计数保持 0。负例实际发送 POST 并收到 405，前后只读快照仍一致，完整 CLI 退出 1 并定位到写请求。删除清册、变更窗口归属也各退出 1。 [实际观测摘要](artifacts/current/runtime-summary.json) · [405 写请求 CLI](artifacts/current/final-write/cli-history-write-rejected.json) |
+| 原隔离 CLI 和单次导航反例 | 正例退出 0，26 个原拒绝对照保留。真实单次导航冒充两场景退出 2。全部隔离报告保持 `nextStageAllowed=false`。 [隔离正例](artifacts/current/legacy/cli-positive.json) · [单次导航](artifacts/current/legacy-single/cli-single-navigation.json) |
+| 原七个独立反例与可信 v2 | 原 `reproduce.py --case all` 退出 0，在各自固定候选复现缺陷行为。可信 v2 独立重放的完整隔离 CLI、无 runtime 状态及协议对照均退出 0。原阶段1～5入口及其历史文件字节保持不变。 [重放记录](artifacts/current/legacy-replays/replay-execution.json) |
+| 后端、前端、构建、格式与架构 | 后端实际 `mvn -B verify` 退出 0，175 项且无失败、错误或跳过，Spotless 覆盖 reactor。前端实际 14 套件、86 项通过，生产构建退出 0。POM、JDK 依赖方向及历史无环断言退出 0。 |
+| 门禁全量及范围 | 85 项通过，保留原 81 项和断言，新增 4 组对照。按原可信版本和历史索引核对 154 项检查、358 条关联、65 个变体及 151 项最低覆盖。 [回归记录](regression-results.json) |
+
+在隔离环境用 `stage6_infra_smoke.py --real-product` 重跑真实正例，另用 `--history-write-control` 运行真实写请求负例。两个旧重大反例使用与[原样复现](reproduction.md)相同的 Reviewer 脚本。完整报告、运行产物、索引及原/归档 SHA-256 见 [证据索引](evidence-index.json)。
+
+业务代码、两层冻结验证、V3.1 指南、AGENTS.md、原阶段历史冻结资料、原草案检查项及已批准标准均未修改。阶段6正式开工仍待第二次独立验证及负责人后续决定。样例验收报告仅存在于独立运行目录。

@@ -1,0 +1,92 @@
+{
+  "expected": "reject second navigation without independent execution",
+  "actualCli": {
+    "schemaVersion": 1,
+    "stage": 6,
+    "attempt": 1,
+    "status": "PASSED",
+    "exitCode": 0,
+    "nextStageAllowed": false,
+    "startedAt": "2026-12-01T03:10:47.817184+00:00",
+    "endedAt": "2026-12-01T03:10:51.581909+00:00",
+    "reason": null,
+    "baselineCommit": "bc2dd2c73e707526d1613ea2635ce1ba7f0e0b2e",
+    "candidateCommit": "9c69dddb71522a23789e70eebbde8bef0f97808f",
+    "checkoutHead": "9c69dddb71522a23789e70eebbde8bef0f97808f",
+    "checkManifestSha256": "45609c6c29183433b9f2da8c939b9898b384d9b3fc639f82a0a1371ad840f536",
+    "evidenceIndexSha256": "ff5b55ff54febadd8f8da5e833306f163b2382ed50bf548faed15216e9b3c04c",
+    "reviewerPayloadSha256": "f2019df17030ba3ad338883ac055e67785a129d83f48790165ef4b344d09d4d2",
+    "gateImplementationSha256": "08c878ee60efb1f92fc53b797885194f476d4494cb1169c06c2324147ab8385b",
+    "reviewerSessionId": "developer-infrastructure-selftest",
+    "requiredChecks": 4,
+    "requiredCommandRuns": 3,
+    "verifiedEvidenceFiles": 23,
+    "testReports": {},
+    "infrastructureCommit": "bc2dd2c73e707526d1613ea2635ce1ba7f0e0b2e",
+    "executionMode": "infrastructure"
+  },
+  "frozenScenarios": [
+    "browser-reads-managed-backend",
+    "second-navigation-fresh-sse"
+  ],
+  "claimedScenarios": [
+    {
+      "id": "browser-reads-managed-backend",
+      "httpRef": "31452.2",
+      "sseRef": "message:31452.3:1",
+      "rendered": {
+        "rows": 1,
+        "pid": 56920,
+        "receipts": [
+          "receipt-1"
+        ]
+      }
+    },
+    {
+      "id": "second-navigation-fresh-sse",
+      "httpRef": "31452.2",
+      "sseRef": "message:31452.3:1",
+      "rendered": {
+        "rows": 1,
+        "pid": 56920,
+        "receipts": [
+          "receipt-1"
+        ]
+      }
+    }
+  ],
+  "observed": [
+    {
+      "id": "31452.2",
+      "kind": "HTTP",
+      "method": "GET",
+      "address": "http://127.0.0.1:53250/state",
+      "status": 200,
+      "body": {
+        "rows": 1,
+        "pid": 56920,
+        "receipts": [
+          "receipt-1"
+        ]
+      }
+    },
+    {
+      "id": "message:31452.3:1",
+      "kind": "SSE",
+      "address": "http://127.0.0.1:53250/events",
+      "status": 200,
+      "mimeType": "text/event-stream",
+      "event": "proof",
+      "eventId": "1",
+      "requestId": "31452.3",
+      "data": {
+        "rows": 1,
+        "pid": 56920,
+        "receipts": [
+          "receipt-1"
+        ]
+      }
+    }
+  ],
+  "fixturePageNavigations": 1
+}

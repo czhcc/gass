@@ -301,3 +301,8 @@
 - 负责人批准两层冻结流程及真实产品最小门禁适配。指南升级 V3.1，保留 V3.0 原字节、154 项检查、358 条原关联、65 个场景变体及 151 项最低覆盖。 [批准记录](acceptance/stage-06/pre-freeze-resolution-approval.json)
 - 基础设施候选为 `82ac18503f4df0e7beedb76808ed97e727684538`，两套完整 CLI 已用与该提交逐字节一致的 18 个保护文件复跑。81 项门禁和架构回归、175 项后端、86 项前端及 53 个独立历史用例通过。
 - 本轮开发自测完成两层冻结保护、真实认证和动态浏览器观测、真实 SQLite 故障回滚及双 JVM 同库恢复。隔离真实产品 CLI 与原隔离 CLI 均退出 0，`nextStageAllowed=false`。正式开工仍待独立验证、负责人对真实服务与预算的决定、重新登记及第一层批准。 [实施报告](acceptance/stage-06/pre-freeze-resolution-implementation.md) · [证据索引](acceptance/stage-06/resolution-evidence/evidence-index.json)
+
+## 第六阶段专项适配第一次定向修复（待第二次独立验证）
+
+- 第一次专项独立验证为 FAILED。候选 `82ac18503f4df0e7beedb76808ed97e727684538` 的 S6-PREFREEZE-001、002 保持待独立验证。原可信门禁仍为 `46b1164adda4b4a7b81ee2bb966fd212e13ab9bc`。 [独立报告](acceptance/stage-06/pre-freeze-resolution-review/review.md)
+- 定向修复候选 `8f647d8bc9c91030c47b0c6b8add08f3d87a8dcc` 已完成开发自测。真实产品和原隔离 CLI 均退出 0，`nextStageAllowed=false`。两个原始重大反例、本轮实际历史写请求及清册负例均由完整 CLI 拒绝。85 项门禁和架构回归、175 项后端、86 项前端通过。正式开工状态仍为阻塞。 [实施报告](acceptance/stage-06/pre-freeze-resolution-repair-01/report.md) · [实际证据索引](acceptance/stage-06/pre-freeze-resolution-repair-01/evidence-index.json)
