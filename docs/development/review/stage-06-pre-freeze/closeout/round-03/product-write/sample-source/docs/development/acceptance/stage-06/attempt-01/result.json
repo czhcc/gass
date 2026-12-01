@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "stage": 6,
+  "attempt": 1,
+  "baselineCommit": "2e39b83e2fa015c0b71f4049296f174193e92ab7",
+  "candidateCommit": "7f7611f2241684c67ca3c97642de04fb2feae73c",
+  "status": "PASSED",
+  "checkManifestSha256": "f8bea960f9bdb8ab2f160b47e8937eb430f8ec10bef4420083ff91895546d6cc",
+  "planSha256": "ecd28ef55c442d3ae6472a274c7ad515ea7d7fbbb028f5727a9b4ed7b587c752",
+  "acceptanceSha256": "4a320377716bd4bab0a232b17311ee797c14b69fd40cf3821efc82bbdb65d9da",
+  "checks": [
+    {
+      "id": "G-01",
+      "required": true,
+      "status": "PASSED",
+      "evidenceRefs": [
+        "G-01-001",
+        "G-01-002"
+      ]
+    },
+    {
+      "id": "S6-04",
+      "required": true,
+      "status": "PASSED",
+      "evidenceRefs": [
+        "S6-04-001",
+        "S6-04-002",
+        "S6-04-003",
+        "S6-04-004",
+        "S6-04-005",
+        "S6-04-006",
+        "S6-04-007",
+        "S6-04-008",
+        "S6-04-009",
+        "S6-04-010",
+        "S6-04-011"
+      ]
+    },
+    {
+      "id": "S6-18",
+      "required": true,
+      "status": "PASSED",
+      "evidenceRefs": [
+        "S6-18-001",
+        "S6-18-002",
+        "S6-18-003",
+        "S6-18-004",
+        "S6-18-005",
+        "S6-18-006",
+        "S6-18-007",
+        "S6-18-008",
+        "S6-18-009",
+        "S6-18-010"
+      ]
+    },
+    {
+      "id": "G-13",
+      "required": true,
+      "status": "PASSED",
+      "evidenceRefs": [
+        "G-01-001",
+        "G-01-002"
+      ]
+    },
+    {
+      "id": "S6-05",
+      "required": true,
+      "status": "PASSED",
+      "evidenceRefs": [
+        "S6-04-001",
+        "S6-04-002",
+        "S6-04-003",
+        "S6-04-004",
+        "S6-04-005",
+        "S6-04-006",
+        "S6-04-007",
+        "S6-04-008",
+        "S6-04-009",
+        "S6-04-010",
+        "S6-04-011"
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "id": "STAGE-GATE",
+      "status": "EVALUATED_BY_GATE"
+    },
+    {
+      "id": "EXTERNAL-MODEL",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "id": "EXTERNAL-MCP",
+      "status": "NOT_APPLICABLE"
+    }
+  ],
+  "issues": [],
+  "commands": [
+    {
+      "id": "INPUT-run",
+      "verificationId": "INPUT",
+      "target": "repo",
+      "sourceCommit": "7f7611f2241684c67ca3c97642de04fb2feae73c",
+      "exitCode": 0,
+      "status": "PASSED",
+      "command": "git rev-parse HEAD",
+      "startedAt": "2026-12-01T04:50:56.208417+00:00",
+      "endedAt": "2026-12-01T04:50:56.736785+00:00",
+      "evidenceRefs": [
+        "G-01-001",
+        "G-01-002"
+      ]
+    },
+    {
+      "id": "STAGE6-BROWSER-run",
+      "verificationId": "STAGE6-BROWSER",
+      "target": "candidate",
+      "sourceCommit": "7f7611f2241684c67ca3c97642de04fb2feae73c",
+      "exitCode": 0,
+      "status": "PASSED",
+      "command": "node scripts/acceptance/stage6_product_fixture.mjs --history-write-control",
+      "startedAt": "2026-12-01T04:50:58.622108+00:00",
+      "endedAt": "2026-12-01T04:53:33.458584+00:00",
+      "evidenceRefs": [
+        "S6-04-001",
+        "S6-04-002",
+        "S6-04-003",
+        "S6-04-004",
+        "S6-04-005",
+        "S6-04-006",
+        "S6-04-007",
+        "S6-04-008",
+        "S6-04-009",
+        "S6-04-010",
+        "S6-04-011"
+      ]
+    },
+    {
+      "id": "STAGE6-JVM-RECOVERY-run",
+      "verificationId": "STAGE6-JVM-RECOVERY",
+      "target": "candidate",
+      "sourceCommit": "7f7611f2241684c67ca3c97642de04fb2feae73c",
+      "exitCode": 0,
+      "status": "PASSED",
+      "command": "python scripts/acceptance/stage6_product_recovery_fixture.py",
+      "startedAt": "2026-12-01T04:53:35.050296+00:00",
+      "endedAt": "2026-12-01T04:55:51.421666+00:00",
+      "evidenceRefs": [
+        "S6-18-001",
+        "S6-18-002",
+        "S6-18-003",
+        "S6-18-004",
+        "S6-18-005",
+        "S6-18-006",
+        "S6-18-007",
+        "S6-18-008",
+        "S6-18-009",
+        "S6-18-010"
+      ]
+    }
+  ],
+  "execution": {
+    "runId": "1d4ab377bbdc821ac2a0d5ab2ca63f67",
+    "startedAt": "2026-12-01T04:50:55.809132+00:00"
+  },
+  "reviewer": {
+    "role": "REVIEWER",
+    "sessionId": "developer-infrastructure-selftest",
+    "attestedAt": "2026-12-01T04:55:51.447051+00:00"
+  }
+}

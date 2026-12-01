@@ -1,0 +1,733 @@
+{
+  "candidate": "efa1ae32c09978991cdfe97b0434555fc0e2aee1",
+  "failedCandidate": "8f647d8bc9c91030c47b0c6b8add08f3d87a8dcc",
+  "delivery": "a083406370b557ad75ad441b6d5a18c90862c35c",
+  "priorSessions": [
+    {
+      "round": 1,
+      "evidence": 773,
+      "reportSHA256": "e52ee5dcafa6b16f348bd42f237642ae364eecf2c2d523c2ae418e7411d24ad6",
+      "indexSHA256": "24742df07c314f941cae80dd2367e3d6822da9039e70140d1f774a7c22661072"
+    },
+    {
+      "round": 2,
+      "evidence": 1173,
+      "reportSHA256": "547aff878a4f2796cb90e6f0c8f1496cb04f3652a525c26cff0a374d3d928fb0",
+      "indexSHA256": "08232c49a31e08c08efd2a22a812c10bd2fbaa99f5c68fee9c6e4844a23dbba7"
+    }
+  ],
+  "protectedFiles": {
+    "stage_gate.py": "08c878ee60efb1f92fc53b797885194f476d4494cb1169c06c2324147ab8385b",
+    "stage6_gate.py": "a3d6c2952371db5807b52869f6b26dc0442f499d2998256a59cd4dca56955ccf",
+    "capture_stage6.py": "ee273a29bb58ad8f32759d41822347c0feb218e1ec253d784828a7136cec6bff",
+    "stage6_verifications.json": "3c67e213df591ad3822ecf19f249f393d9f41ff05d6c491d84fa0ec28fd10215",
+    "test_stage_gate.py": "4c38a5e061d8758f9f1e3154c4a080149d4cbc521c50c4a5f99259918e1a2905",
+    "test_stage6_gate.py": "e024ffdd4e0e2259c0aaad799c8ff84116f22e0d828e3911ecf12c8b324df321",
+    "test_stage6_capture.py": "aa1a29353bc496300c02e76eaef6cb0f7845a204fe6fceee204e1ac002663db6",
+    "stage6_infra_smoke.py": "316c92c588a59a76f9fac7ec036269b2ba82e224ee3adad2efa88893f57c64bc",
+    "stage6_evidence.py": "595f07405905e813831c60794eb64608eee27819c7547122b3de253428c8d782",
+    "stage6_observe.py": "5a3d7d0a4072f04b49ff903af2ae5020b5cee0b6c88521b1e0bd96aa39b9effa",
+    "stage6_browser_observe.mjs": "1a136a048f7338b0811d99ea2e137d261e277e395ba17024b60bd8f6c3e8bf8e",
+    "test_stage6_evidence.py": "49d1604fed58b56f1a2c7aab564ac37baf07066d042e4a4d760dc44314449eb4",
+    "test_stage6_redesign.py": "7c832d760fa7db6cf06cd80e178bf18bbe82df4264522946494a1a421a54b604",
+    "stage6_binding.py": "90bd6f9985d1b2a9fe9a544f9f664309d463d38bfdabb307f48405e791ff842c",
+    "test_stage6_binding.py": "81c3d91ebd8c5b95f1f8573ad8a344c74449b7cf15044c22c1a59e702543dd18",
+    "stage6_product.py": "39224679b161efc650775b78ab079b0ede8b4e1912ed128fe952a74a0c673e67",
+    "test_stage6_product.py": "3ea68e215147ccfc5adb2f2fc297402ec96bae9330e461c6e04e2a227e99e6fe",
+    "stage6_product_proxy.py": "22a521b7ad51f8639e39ee7efef7b463b1109a64be18f92da398f3effba82fcd"
+  },
+  "changedFiles": [
+    "docs/development/PROGRESS.md",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/candidate-source.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/final-write/cli-history-write-rejected.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/legacy-replays/boundary-two-cases.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/legacy-replays/regression-trace-boundary.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/legacy-replays/repaired-original-controls.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/legacy-replays/replay-execution.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/legacy-single/cli-single-navigation.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/legacy/cli-assertion-mismatch.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/legacy/cli-browser-crossed-scene.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/legacy/cli-candidate-mismatch.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/legacy/cli-command-mismatch.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/legacy/cli-device-disagrees.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/legacy/cli-device-sse-missing.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/legacy/cli-evidence-version-1.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/legacy/cli-evidence-version-3.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/legacy/cli-evidence-version-None.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/legacy/cli-failed-check.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/legacy/cli-formal-refusal.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/legacy/cli-missing-evidence.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/legacy/cli-missing-fault.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/legacy/cli-missing-reconciliation.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/legacy/cli-missing-snapshots.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/legacy/cli-missing-sse.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/legacy/cli-mock-http.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/legacy/cli-open-major.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/legacy/cli-overall-blocked.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/legacy/cli-overall-failed.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/legacy/cli-overall-mismatch.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/legacy/cli-positive.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/legacy/cli-protected-content-modified.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/legacy/cli-regression-disagrees.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/legacy/cli-regression-empty.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/legacy/cli-regression-placeholder.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/legacy/cli-regression-unrelated-assertion.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/original-controls/positive-repeat.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/original-controls/rest-conflicting-version-time-delta.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/original-controls/rest-conflicting-version-time.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/original-controls/results.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/original-controls/sse-reversed-persisted-order-delta.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/original-controls/sse-reversed-persisted-order.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/product-live/cli-formal-refusal.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/product-live/cli-owner-mismatch.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/product-live/cli-positive.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/product-live/cli-product-fault-not-triggered.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/product-live/cli-product-history-window-mismatch.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/product-live/cli-product-missing-history-requests.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/product-live/cli-product-scene-reuse.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/product-live/cli-product-untrusted-session.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/product-live/cli-product-wrong-database.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/product-live/cli-product-wrong-run.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/product-live/cli-product-wrong-upstream.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/runtime-summary.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/runtime/rejected-write/capture.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/runtime/stage6-browser/capture.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/runtime/stage6-browser/cycle-1/assertions.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/runtime/stage6-browser/cycle-1/browser.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/runtime/stage6-browser/cycle-1/http.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/runtime/stage6-browser/cycle-1/screen.png",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/current/runtime/stage6-jvm-recovery/capture.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/original/rest-conflicting-version-time-input/capture.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/original/rest-conflicting-version-time-input/evidence-index.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/original/rest-conflicting-version-time-input/http.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/original/sse-reversed-persisted-order-input/capture.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/original/sse-reversed-persisted-order-input/evidence-index.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/artifacts/original/sse-reversed-persisted-order-input/http.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/evidence-index.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/regression-results.json",
+    "docs/development/acceptance/stage-06/pre-freeze-resolution-repair-01/report.md",
+    "scripts/acceptance/stage6_browser_observe.mjs",
+    "scripts/acceptance/stage6_infra_smoke.py",
+    "scripts/acceptance/stage6_product.py",
+    "scripts/acceptance/test_stage6_product.py"
+  ],
+  "counts": [
+    154,
+    358,
+    65,
+    151
+  ],
+  "coverageOmission": {
+    "G-01": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['G-01']"
+    },
+    "G-02": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['G-02']"
+    },
+    "G-03": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['G-03']"
+    },
+    "G-04": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['G-04']"
+    },
+    "G-05": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['G-05']"
+    },
+    "G-06": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['G-06']"
+    },
+    "G-07": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['G-07']"
+    },
+    "G-08": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['G-08']"
+    },
+    "G-09": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['G-09']"
+    },
+    "G-10": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['G-10']"
+    },
+    "G-11": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['G-11']"
+    },
+    "G-12": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['G-12']"
+    },
+    "G-13": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['G-13']"
+    },
+    "S1-01": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S1-01']"
+    },
+    "S1-02": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S1-02']"
+    },
+    "S1-03": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S1-03']"
+    },
+    "S1-04": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S1-04']"
+    },
+    "S1-05": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S1-05']"
+    },
+    "S1-06": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S1-06']"
+    },
+    "S1-07": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S1-07']"
+    },
+    "S1-08": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S1-08']"
+    },
+    "S1-09": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S1-09']"
+    },
+    "S1-10": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S1-10']"
+    },
+    "S1-11": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S1-11']"
+    },
+    "S1-12": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S1-12']"
+    },
+    "S1-13": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S1-13']"
+    },
+    "S1-14": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S1-14']"
+    },
+    "S1-15": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S1-15']"
+    },
+    "S1-16": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S1-16']"
+    },
+    "E2E-A": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['E2E-A']"
+    },
+    "E2E-K": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['E2E-K']"
+    },
+    "STAGE01-001": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['STAGE01-001']"
+    },
+    "S2-01": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S2-01']"
+    },
+    "S2-02": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S2-02']"
+    },
+    "S2-03": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S2-03']"
+    },
+    "S2-04": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S2-04']"
+    },
+    "S2-05": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S2-05']"
+    },
+    "S2-06": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S2-06']"
+    },
+    "S2-07": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S2-07']"
+    },
+    "S2-08": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S2-08']"
+    },
+    "S2-09": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S2-09']"
+    },
+    "S2-10": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S2-10']"
+    },
+    "S2-11": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S2-11']"
+    },
+    "S2-12": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S2-12']"
+    },
+    "S2-13": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S2-13']"
+    },
+    "S2-14": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S2-14']"
+    },
+    "E2E-M": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['E2E-M']"
+    },
+    "STAGE02-001": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['STAGE02-001']"
+    },
+    "STAGE02-002": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['STAGE02-002']"
+    },
+    "S3-01": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S3-01']"
+    },
+    "S3-02": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S3-02']"
+    },
+    "S3-03": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S3-03']"
+    },
+    "S3-04": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S3-04']"
+    },
+    "S3-05": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S3-05']"
+    },
+    "S3-06": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S3-06']"
+    },
+    "S3-07": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S3-07']"
+    },
+    "S3-08": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S3-08']"
+    },
+    "S3-09": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S3-09']"
+    },
+    "S3-10": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S3-10']"
+    },
+    "S3-11": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S3-11']"
+    },
+    "S3-12": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S3-12']"
+    },
+    "S3-13": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S3-13']"
+    },
+    "E2E-L": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['E2E-L']"
+    },
+    "STAGE03-001": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['STAGE03-001']"
+    },
+    "S4-01": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S4-01']"
+    },
+    "S4-02": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S4-02']"
+    },
+    "S4-03": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S4-03']"
+    },
+    "S4-04": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S4-04']"
+    },
+    "S4-05": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S4-05']"
+    },
+    "S4-06": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S4-06']"
+    },
+    "S4-07": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S4-07']"
+    },
+    "S4-08": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S4-08']"
+    },
+    "S4-09": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S4-09']"
+    },
+    "S4-10": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S4-10']"
+    },
+    "S4-11": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S4-11']"
+    },
+    "S4-12": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S4-12']"
+    },
+    "S4-13": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S4-13']"
+    },
+    "S4-14": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S4-14']"
+    },
+    "E2E-B": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['E2E-B']"
+    },
+    "E2E-C": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['E2E-C']"
+    },
+    "E2E-F": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['E2E-F']"
+    },
+    "E2E-G": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['E2E-G']"
+    },
+    "E2E-H": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['E2E-H']"
+    },
+    "S5-01": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S5-01']"
+    },
+    "S5-02": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S5-02']"
+    },
+    "S5-03": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S5-03']"
+    },
+    "S5-04": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S5-04']"
+    },
+    "S5-05": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S5-05']"
+    },
+    "S5-06": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S5-06']"
+    },
+    "S5-07": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S5-07']"
+    },
+    "S5-08": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S5-08']"
+    },
+    "S5-09": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S5-09']"
+    },
+    "S5-10": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S5-10']"
+    },
+    "S5-11": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S5-11']"
+    },
+    "S5-12": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S5-12']"
+    },
+    "S5-13": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S5-13']"
+    },
+    "S5-14": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S5-14']"
+    },
+    "S5-15": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S5-15']"
+    },
+    "S5-16": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S5-16']"
+    },
+    "S5-17": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S5-17']"
+    },
+    "S5-18": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S5-18']"
+    },
+    "E2E-D": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['E2E-D']"
+    },
+    "E2E-E": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['E2E-E']"
+    },
+    "E2E-J": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['E2E-J']"
+    },
+    "STAGE05-001": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['STAGE05-001']"
+    },
+    "STAGE05-002": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['STAGE05-002']"
+    },
+    "STAGE05-003": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['STAGE05-003']"
+    },
+    "E2E-I": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['E2E-I']"
+    },
+    "E2E-N": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['E2E-N']"
+    },
+    "E2E-O": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['E2E-O']"
+    },
+    "S5-C01": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S5-C01']"
+    },
+    "S6-C01": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S6-C01']"
+    },
+    "S6-C02": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S6-C02']"
+    },
+    "S6-01": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S6-01']"
+    },
+    "S6-02": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S6-02']"
+    },
+    "S6-03": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S6-03']"
+    },
+    "S6-04": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S6-04']"
+    },
+    "S6-05": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S6-05']"
+    },
+    "S6-06": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S6-06']"
+    },
+    "S6-07": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S6-07']"
+    },
+    "S6-08": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S6-08']"
+    },
+    "S6-09": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S6-09']"
+    },
+    "S6-10": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S6-10']"
+    },
+    "S6-11": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S6-11']"
+    },
+    "S6-12": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S6-12']"
+    },
+    "S6-13": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S6-13']"
+    },
+    "S6-14": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S6-14']"
+    },
+    "S6-15": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S6-15']"
+    },
+    "S6-16": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S6-16']"
+    },
+    "S6-17": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S6-17']"
+    },
+    "S6-18": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S6-18']"
+    },
+    "S6-19": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S6-19']"
+    },
+    "S6-20": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S6-20']"
+    },
+    "S6-21": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S6-21']"
+    },
+    "S6-22": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S6-22']"
+    },
+    "S6-23": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S6-23']"
+    },
+    "S6-24": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S6-24']"
+    },
+    "S6-25": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S6-25']"
+    },
+    "S6-26": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S6-26']"
+    },
+    "S6-27": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S6-27']"
+    },
+    "S6-28": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S6-28']"
+    },
+    "S6-29": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S6-29']"
+    },
+    "S6-30": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S6-30']"
+    },
+    "S6-31": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S6-31']"
+    },
+    "S6-32": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S6-32']"
+    },
+    "S6-33": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S6-33']"
+    },
+    "S6-34": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S6-34']"
+    },
+    "S6-35": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S6-35']"
+    },
+    "S6-36": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S6-36']"
+    },
+    "S6-37": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S6-37']"
+    },
+    "S6-38": {
+      "exitCode": 2,
+      "reason": "missing cumulative or Stage 6 checks: ['S6-38']"
+    }
+  },
+  "approvedInputs": {
+    "check-manifest.draft.json": "bd2b5d30b93aa05a7c0ad4c449ceb8d891a5faee8b4775058921a56c52bb1f92",
+    "pre-freeze-resolution.md": "22c3f6a121446e4a33f58b53647a7816bd779ec1061af95a0e7f1e804010481d",
+    "pre-freeze-resolution-approval.json": "7ec47aad5edf7e7008e7f9ea6e8020a90f0e1a96135615ecf83f3b0a32acb227",
+    "baseline.json": "45e1785da9ca8921bbe138d34e7f9ab695f66457aa49f44896945215bf2ad111",
+    "pre-freeze/original-draft.json": "baf783acc7a1cac892030e6657c42d11e328232999de5ae2c916350666aeca26"
+  }
+}

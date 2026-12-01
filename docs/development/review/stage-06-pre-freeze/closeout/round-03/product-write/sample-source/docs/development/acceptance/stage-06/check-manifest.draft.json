@@ -1,0 +1,493 @@
+{
+  "schemaVersion": 1,
+  "manifestVersion": 1,
+  "stage": 6,
+  "status": "DRAFT",
+  "frozenAt": "2026-12-01T04:50:53+00:00",
+  "candidateCommit": null,
+  "baselineCommit": "2e39b83e2fa015c0b71f4049296f174193e92ab7",
+  "retrospective": false,
+  "plans": {
+    "development": {
+      "path": "docs/GASS_AI开发实施指南.md",
+      "sha256": "ecd28ef55c442d3ae6472a274c7ad515ea7d7fbbb028f5727a9b4ed7b587c752"
+    },
+    "acceptance": {
+      "path": "docs/GASS_AI独立验收指南.md",
+      "sha256": "4a320377716bd4bab0a232b17311ee797c14b69fd40cf3821efc82bbdb65d9da"
+    }
+  },
+  "scope": {
+    "purpose": "Isolated infrastructure fixture only"
+  },
+  "execution": {
+    "mode": "infrastructure",
+    "infrastructure": {
+      "schemaVersion": 1,
+      "commit": "2e39b83e2fa015c0b71f4049296f174193e92ab7",
+      "files": {
+        "scripts/acceptance/stage_gate.py": "08c878ee60efb1f92fc53b797885194f476d4494cb1169c06c2324147ab8385b",
+        "scripts/acceptance/stage6_gate.py": "a3d6c2952371db5807b52869f6b26dc0442f499d2998256a59cd4dca56955ccf",
+        "scripts/acceptance/capture_stage6.py": "ee273a29bb58ad8f32759d41822347c0feb218e1ec253d784828a7136cec6bff",
+        "scripts/acceptance/stage6_verifications.json": "3c67e213df591ad3822ecf19f249f393d9f41ff05d6c491d84fa0ec28fd10215",
+        "scripts/acceptance/test_stage_gate.py": "4c38a5e061d8758f9f1e3154c4a080149d4cbc521c50c4a5f99259918e1a2905",
+        "scripts/acceptance/test_stage6_gate.py": "e024ffdd4e0e2259c0aaad799c8ff84116f22e0d828e3911ecf12c8b324df321",
+        "scripts/acceptance/test_stage6_capture.py": "aa1a29353bc496300c02e76eaef6cb0f7845a204fe6fceee204e1ac002663db6",
+        "scripts/acceptance/stage6_infra_smoke.py": "316c92c588a59a76f9fac7ec036269b2ba82e224ee3adad2efa88893f57c64bc",
+        "scripts/acceptance/stage6_evidence.py": "595f07405905e813831c60794eb64608eee27819c7547122b3de253428c8d782",
+        "scripts/acceptance/stage6_observe.py": "5a3d7d0a4072f04b49ff903af2ae5020b5cee0b6c88521b1e0bd96aa39b9effa",
+        "scripts/acceptance/stage6_browser_observe.mjs": "1a136a048f7338b0811d99ea2e137d261e277e395ba17024b60bd8f6c3e8bf8e",
+        "scripts/acceptance/test_stage6_evidence.py": "49d1604fed58b56f1a2c7aab564ac37baf07066d042e4a4d760dc44314449eb4",
+        "scripts/acceptance/test_stage6_redesign.py": "7c832d760fa7db6cf06cd80e178bf18bbe82df4264522946494a1a421a54b604",
+        "scripts/acceptance/stage6_binding.py": "90bd6f9985d1b2a9fe9a544f9f664309d463d38bfdabb307f48405e791ff842c",
+        "scripts/acceptance/test_stage6_binding.py": "81c3d91ebd8c5b95f1f8573ad8a344c74449b7cf15044c22c1a59e702543dd18",
+        "scripts/acceptance/stage6_product.py": "39224679b161efc650775b78ab079b0ede8b4e1912ed128fe952a74a0c673e67",
+        "scripts/acceptance/test_stage6_product.py": "3ea68e215147ccfc5adb2f2fc297402ec96bae9330e461c6e04e2a227e99e6fe",
+        "scripts/acceptance/stage6_product_proxy.py": "22a521b7ad51f8639e39ee7efef7b463b1109a64be18f92da398f3effba82fcd"
+      }
+    },
+    "evidenceContractVersion": 2,
+    "budgets": {
+      "maxOutputTokensPerCall": 128,
+      "maxModelRequestsPerRun": 20,
+      "maxActiveRuntimeSeconds": 60,
+      "enforceTotalOutputReservation": true,
+      "maxReservedOutputTokensPerRun": 256,
+      "maxReasoningRequestsPerRun": 2,
+      "maxDelegationsPerReasoningRequest": 1
+    },
+    "reviewPolicy": {
+      "role": "REVIEWER",
+      "independent": true
+    },
+    "businessContract": {
+      "path": "docs/development/acceptance/stage-06/business-contract.json",
+      "sha256": "0e7510a33d053288817da3ce1c37c853d7e11366d4c66d166a523a7109c60915",
+      "commit": "83333836c2462f22219cd90c28d09239487da8ba",
+      "reviews": {
+        "path": "docs/development/acceptance/stage-06/execution-binding-reviews.json",
+        "sha256": "eb9961abaf1670e06d44699a55add954a067e56ce82571f353bfdf8c062932d9"
+      }
+    }
+  },
+  "previousStages": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "prerequisiteRecords": [
+    {
+      "stage": 1,
+      "candidateCommit": "2e3e8f048cfbbe76cd43b59f3eb6c47c352a63e0",
+      "gateReport": "docs/development/acceptance/stage-01/attempt-02/gate-report.json",
+      "gateReportSha256": "12b5438479d4ce38412f77f25705d138141c3b0678c84fe846e846b37ee20fe7"
+    },
+    {
+      "stage": 2,
+      "candidateCommit": "fc7b03d5fedce90b7fc0bf792ee0cb833a6f4d89",
+      "gateReport": "docs/development/acceptance/stage-02/attempt-02/gate-report.json",
+      "gateReportSha256": "65c137a6219fb1cba7fa25ab2f1e4b17c6a070625698c33394a795f7a9da3f3d"
+    },
+    {
+      "stage": 3,
+      "candidateCommit": "68898b543c680ea926b61b06569b2bd0c2c9a750",
+      "gateReport": "docs/development/acceptance/stage-03/attempt-02/gate-report.json",
+      "gateReportSha256": "7111733f32333e267acc09d8676827827489061e04be4f46c92435f21ab844ab"
+    },
+    {
+      "stage": 4,
+      "candidateCommit": "b7e2f1937f0791ad664f27b55555f3d21fdc9078",
+      "gateReport": "docs/development/acceptance/stage-04/attempt-01/gate-report.json",
+      "gateReportSha256": "4e739f8ebfd92c2bdaada2f98738cb958cc5e7af243aae414a25b32903f4a6e0"
+    },
+    {
+      "stage": 5,
+      "candidateCommit": "bc16eafe3e8a058310689cff88786e1fb55ab979",
+      "gateReport": "docs/development/acceptance/stage-05/attempt-05/gate-report.json",
+      "gateReportSha256": "1c9c151ef0e066bfd9803007564c5c3a4f34645633285a74a422b17f05b133c7"
+    }
+  ],
+  "baselineRecord": {
+    "path": "docs/development/acceptance/stage-06/baseline.json",
+    "sha256": "581d8dd0ad57ae1381296855e0c7000a5c7fa7fbb375d9cfd3767a3672d6bb41"
+  },
+  "checks": [
+    {
+      "id": "G-01",
+      "required": true,
+      "applicability": "ALWAYS",
+      "verificationIds": [
+        "INPUT"
+      ],
+      "assertions": {}
+    },
+    {
+      "id": "S6-04",
+      "required": true,
+      "applicability": "ALWAYS",
+      "verificationIds": [
+        "STAGE6-BROWSER"
+      ],
+      "assertions": {
+        "STAGE6-BROWSER": [
+          "workbench",
+          "workbench-reload",
+          "workbench-same-document",
+          "workbench-history",
+          "workbench-delivery"
+        ]
+      }
+    },
+    {
+      "id": "S6-18",
+      "required": true,
+      "applicability": "ALWAYS",
+      "verificationIds": [
+        "STAGE6-JVM-RECOVERY"
+      ],
+      "assertions": {
+        "STAGE6-JVM-RECOVERY": [
+          "persisted-rows-1",
+          "persisted-rows-2"
+        ]
+      }
+    },
+    {
+      "id": "G-13",
+      "required": true,
+      "applicability": "ALWAYS",
+      "verificationIds": [
+        "STAGE-GATE"
+      ]
+    },
+    {
+      "id": "S6-05",
+      "required": true,
+      "applicability": "ALWAYS",
+      "verificationIds": [
+        "STAGE6-BROWSER"
+      ],
+      "assertions": {
+        "STAGE6-BROWSER": [
+          "workbench-shared"
+        ]
+      }
+    }
+  ],
+  "verification": [
+    {
+      "id": "INPUT",
+      "target": "repo",
+      "required": true,
+      "capture": {
+        "argv": [
+          "git",
+          "rev-parse",
+          "HEAD"
+        ],
+        "cwd": ".",
+        "fixtures": {},
+        "outputs": {}
+      }
+    },
+    {
+      "id": "STAGE6-BROWSER",
+      "target": "candidate",
+      "required": true,
+      "capture": {
+        "argv": [
+          "node",
+          "scripts/acceptance/stage6_product_fixture.mjs",
+          "--history-write-control"
+        ],
+        "cwd": ".",
+        "fixtures": {
+          "scripts/acceptance/stage6_product_fixture.mjs": "4ccd41cafb21467a77dff498df4c8d0ec6b36b61ffa0f916e1aaa17e521df7c2"
+        },
+        "runtime": {
+          "cycles": 1,
+          "builds": {
+            "backend": {
+              "argv": [
+                "mvn",
+                "-B",
+                "clean",
+                "package"
+              ],
+              "cwd": "backend",
+              "artifact": "backend/bootstart/target/bootstart-0.0.1-SNAPSHOT.jar"
+            },
+            "frontend": {
+              "argv": [
+                "pnpm",
+                "build"
+              ],
+              "cwd": "frontend",
+              "artifact": "frontend/dist"
+            }
+          },
+          "services": {
+            "backend": {
+              "argv": [
+                "java",
+                "-jar",
+                "{backendArtifact}",
+                "--server.address=127.0.0.1",
+                "--server.port={backendPort}",
+                "--spring.datasource.url=jdbc:sqlite:{database}"
+              ],
+              "readyPath": "/api/auth/me",
+              "readyStatus": 401
+            },
+            "frontend": {
+              "argv": [
+                "python",
+                "scripts/acceptance/stage6_product_proxy.py",
+                "{frontendPort}",
+                "{frontendArtifact}",
+                "{backendPort}"
+              ],
+              "readyPath": "/"
+            },
+            "browser": {
+              "argv": [
+                "chrome",
+                "--headless",
+                "--disable-gpu",
+                "--no-first-run",
+                "--no-default-browser-check",
+                "--disable-background-networking",
+                "--disable-features=ChromeWhatsNewUI",
+                "--no-sandbox",
+                "--remote-debugging-port={browserPort}",
+                "--user-data-dir={browserProfile}",
+                "about:blank"
+              ],
+              "readyPath": "/json/version"
+            }
+          }
+        },
+        "outputs": {
+          "ASSERTIONS": [
+            "cycle-1/assertions.json"
+          ],
+          "BROWSER_TRACE": [
+            "cycle-1/browser.json"
+          ],
+          "HTTP_SSE_TRACE": [
+            "cycle-1/http.json"
+          ],
+          "SCREENSHOT": [
+            "cycle-1/screen.png"
+          ]
+        },
+        "proof": {
+          "browser": {
+            "profile": "gass-workbench-v2",
+            "event": "simulation",
+            "seed": "information-demo",
+            "scenarios": [
+              {
+                "id": "workbench",
+                "strategy": "distinct",
+                "boundary": "document",
+                "navigationPath": "/#/studio"
+              },
+              {
+                "id": "workbench-reload",
+                "strategy": "distinct",
+                "boundary": "document",
+                "navigationPath": "/?refresh=independent#/studio"
+              },
+              {
+                "id": "workbench-same-document",
+                "strategy": "distinct",
+                "boundary": "same-document",
+                "navigationPath": "/?refresh=independent#/studio"
+              },
+              {
+                "id": "workbench-history",
+                "strategy": "distinct",
+                "boundary": "document",
+                "navigationPath": "/?refresh=history#/studio",
+                "history": 1
+              },
+              {
+                "id": "workbench-delivery",
+                "strategy": "distinct",
+                "boundary": "document",
+                "navigationPath": "/?refresh=delivery#/studio",
+                "deliveryFault": "reverse-first-pair-repeat"
+              },
+              {
+                "id": "workbench-shared",
+                "strategy": "reuse",
+                "source": "workbench"
+              }
+            ],
+            "dom": {
+              "runId": {
+                "selector": "select[aria-label]",
+                "property": "value"
+              },
+              "version": {
+                "selector": "[data-testid=world-version]",
+                "suffixInteger": true
+              },
+              "cursor": {
+                "selector": "input[type=range]",
+                "property": "value"
+              },
+              "timeline": {
+                "selector": "[aria-label='Event list'],[aria-label='事件列表']",
+                "timeline": true
+              }
+            }
+          },
+          "assertions": {
+            "workbench": {
+              "scene": "workbench",
+              "expected": {
+                "state": {
+                  "simulationTime": 1
+                }
+              }
+            },
+            "workbench-reload": {
+              "scene": "workbench-reload",
+              "expected": {
+                "state": {
+                  "simulationTime": 2
+                }
+              }
+            },
+            "workbench-same-document": {
+              "scene": "workbench-same-document",
+              "expected": {
+                "state": {
+                  "simulationTime": 3
+                }
+              }
+            },
+            "workbench-history": {
+              "scene": "workbench-history",
+              "expected": {
+                "state": {
+                  "simulationTime": 3
+                }
+              }
+            },
+            "workbench-delivery": {
+              "scene": "workbench-delivery",
+              "expected": {
+                "state": {
+                  "simulationTime": 4
+                }
+              }
+            },
+            "workbench-shared": {
+              "scene": "workbench-shared",
+              "expected": {
+                "state": {
+                  "simulationTime": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "STAGE6-JVM-RECOVERY",
+      "target": "candidate",
+      "required": true,
+      "capture": {
+        "argv": [
+          "python",
+          "scripts/acceptance/stage6_product_recovery_fixture.py"
+        ],
+        "cwd": ".",
+        "fixtures": {
+          "scripts/acceptance/stage6_product_recovery_fixture.py": "bef1fa3f22f2fe6f404ca943a0ec66ae49ddfed0e182a8d114f295df5d24b4e9"
+        },
+        "runtime": {
+          "cycles": 2,
+          "builds": {
+            "backend": {
+              "argv": [
+                "mvn",
+                "-B",
+                "clean",
+                "package"
+              ],
+              "cwd": "backend",
+              "artifact": "backend/bootstart/target/bootstart-0.0.1-SNAPSHOT.jar"
+            }
+          },
+          "services": {
+            "backend": {
+              "argv": [
+                "java",
+                "-jar",
+                "{backendArtifact}",
+                "--server.address=127.0.0.1",
+                "--server.port={backendPort}",
+                "--spring.datasource.url=jdbc:sqlite:{database}"
+              ],
+              "readyPath": "/api/auth/me",
+              "readyStatus": 401
+            }
+          }
+        },
+        "outputs": {
+          "ASSERTIONS": [
+            "cycle-1/assertions.json",
+            "cycle-2/assertions.json"
+          ],
+          "STATE_TRACE": [
+            "cycle-1/state.json",
+            "cycle-2/state.json"
+          ]
+        },
+        "proof": {
+          "recovery": {
+            "profile": "gass-workbench-v2",
+            "commandId": "baseline-recovery",
+            "action": "DISABLE_SYNC",
+            "target": "sync_st",
+            "faultPoint": "action-receipt-insert"
+          },
+          "assertions": {
+            "persisted-rows-1": {
+              "phase": "fault"
+            },
+            "persisted-rows-2": {
+              "phase": "recovered"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "STAGE-GATE",
+      "required": true,
+      "target": "gate"
+    }
+  ],
+  "conditions": [
+    {
+      "id": "STAGE-GATE",
+      "proposedEnabled": true
+    },
+    {
+      "id": "EXTERNAL-MODEL",
+      "proposedEnabled": false
+    },
+    {
+      "id": "EXTERNAL-MCP",
+      "proposedEnabled": false
+    }
+  ]
+}

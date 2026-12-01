@@ -1,0 +1,1286 @@
+{
+  "mode": "infrastructure",
+  "candidateCommit": "594895855d58bd7e514b2c82d68f6640999f06b0",
+  "sourceCommit": "594895855d58bd7e514b2c82d68f6640999f06b0",
+  "attempt": 1,
+  "sessionId": "developer-infrastructure-selftest",
+  "runId": "0929a2bc275105431487d02163bbef1e",
+  "verificationId": "STAGE6-JVM-RECOVERY",
+  "target": "candidate",
+  "schemaVersion": 1,
+  "argv": [
+    "python",
+    "scripts/acceptance/stage6_product_recovery_fixture.py"
+  ],
+  "relativeCwd": ".",
+  "fixtures": {
+    "scripts/acceptance/stage6_product_recovery_fixture.py": "bef1fa3f22f2fe6f404ca943a0ec66ae49ddfed0e182a8d114f295df5d24b4e9"
+  },
+  "started": "2026-12-01T04:53:41.409366+00:00",
+  "ended": "2026-12-01T04:55:58.868554+00:00",
+  "exitCode": 0,
+  "checkout": "D:\\temp\\gass-s6-pre-freeze-review03-1201\\product-live\\source-stage6-jvm-recovery",
+  "steps": [
+    {
+      "argv": [
+        "D:\\tools\\miniconda3\\python.exe",
+        "scripts/acceptance/stage6_product_recovery_fixture.py"
+      ],
+      "cwd": "D:\\temp\\gass-s6-pre-freeze-review03-1201\\product-live\\source-stage6-jvm-recovery",
+      "started": "2026-12-01T04:55:37.952567+00:00",
+      "ended": "2026-12-01T04:55:38.029217+00:00",
+      "exitCode": 0,
+      "log": "D:\\temp\\gass-s6-pre-freeze-review03-1201\\product-live\\stage6-jvm-recovery\\command-1.log",
+      "logSha256": "b09ea738259706c358fa45aeb98ccb8efdb077458f42a9c41695124c1537627c"
+    },
+    {
+      "argv": [
+        "D:\\tools\\miniconda3\\python.exe",
+        "scripts/acceptance/stage6_product_recovery_fixture.py"
+      ],
+      "cwd": "D:\\temp\\gass-s6-pre-freeze-review03-1201\\product-live\\source-stage6-jvm-recovery",
+      "started": "2026-12-01T04:55:58.270209+00:00",
+      "ended": "2026-12-01T04:55:58.347599+00:00",
+      "exitCode": 0,
+      "log": "D:\\temp\\gass-s6-pre-freeze-review03-1201\\product-live\\stage6-jvm-recovery\\command-2.log",
+      "logSha256": "de2fa3b7b278738f4078289024b46f8604fdfe5ee09c6e733152a92e37b44642"
+    }
+  ],
+  "reports": [
+    {
+      "kind": "ASSERTIONS",
+      "path": "D:\\temp\\gass-s6-pre-freeze-review03-1201\\product-live\\stage6-jvm-recovery\\cycle-1\\assertions.json",
+      "sha256": "c4ae4f68caded28df6f211a35275953eccdb073e04f09059d99358832ec3f587"
+    },
+    {
+      "kind": "ASSERTIONS",
+      "path": "D:\\temp\\gass-s6-pre-freeze-review03-1201\\product-live\\stage6-jvm-recovery\\cycle-2\\assertions.json",
+      "sha256": "4fe0222bac778c6a412cacbcd3277fe30df0232b1d8a6f02c052c49ce58be736"
+    },
+    {
+      "kind": "STATE_TRACE",
+      "path": "D:\\temp\\gass-s6-pre-freeze-review03-1201\\product-live\\stage6-jvm-recovery\\cycle-1\\state.json",
+      "sha256": "ef4d56c2949049d2c2210daa42deadc89934516b135702008c8406d70163e15a"
+    },
+    {
+      "kind": "STATE_TRACE",
+      "path": "D:\\temp\\gass-s6-pre-freeze-review03-1201\\product-live\\stage6-jvm-recovery\\cycle-2\\state.json",
+      "sha256": "2ea65f5abf77f1932841b3bcb8fb62b4816f9159e3b75ee8bea1b3ad47cdad99"
+    }
+  ],
+  "runtime": {
+    "schemaVersion": 1,
+    "builds": {
+      "backend": {
+        "sourceCommit": "594895855d58bd7e514b2c82d68f6640999f06b0",
+        "path": "D:\\temp\\gass-s6-pre-freeze-review03-1201\\product-live\\source-stage6-jvm-recovery\\backend\\bootstart\\target\\bootstart-0.0.1-SNAPSHOT.jar",
+        "sha256": "2bb6d14ea019f2745fd8537403c0aa6b68ad99f44ba130a39ad3953afc6a48a4",
+        "command": {
+          "argv": [
+            "D:\\opentools\\apache\\maven\\apache-maven-3.9.16\\bin\\mvn.cmd",
+            "-B",
+            "clean",
+            "package"
+          ],
+          "cwd": "D:\\temp\\gass-s6-pre-freeze-review03-1201\\product-live\\source-stage6-jvm-recovery\\backend",
+          "started": "2026-12-01T04:53:41.411366+00:00",
+          "ended": "2026-12-01T04:55:15.650219+00:00",
+          "exitCode": 0,
+          "log": "D:\\temp\\gass-s6-pre-freeze-review03-1201\\product-live\\stage6-jvm-recovery\\build-backend.log",
+          "logSha256": "c38d3f1b6fdb45084b44abba9e2e19de2a33c9dce54ed7c8b3d768f3ebdc3ac2"
+        }
+      }
+    },
+    "cycles": [
+      {
+        "number": 1,
+        "services": {
+          "backend": {
+            "role": "backend",
+            "pid": 29748,
+            "started": "2026-12-01T04:55:17.852416+00:00",
+            "readyAt": "2026-12-01T04:55:35.974747+00:00",
+            "argv": [
+              "D:\\j2ee\\jdk-21\\bin\\java.exe",
+              "-jar",
+              "D:\\temp\\gass-s6-pre-freeze-review03-1201\\product-live\\source-stage6-jvm-recovery\\backend\\bootstart\\target\\bootstart-0.0.1-SNAPSHOT.jar",
+              "--server.address=127.0.0.1",
+              "--server.port=63274",
+              "--spring.datasource.url=jdbc:sqlite:D:\\temp\\gass-s6-pre-freeze-review03-1201\\product-live\\stage6-jvm-recovery\\isolated.sqlite"
+            ],
+            "cwd": "D:\\temp\\gass-s6-pre-freeze-review03-1201\\product-live\\source-stage6-jvm-recovery",
+            "address": "http://127.0.0.1:63274",
+            "listenerPid": 29748,
+            "readyPath": "/api/auth/me",
+            "readyBodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "artifactSha256": "2bb6d14ea019f2745fd8537403c0aa6b68ad99f44ba130a39ad3953afc6a48a4",
+            "ended": "2026-12-01T04:55:38.099770+00:00",
+            "processExitCode": 1,
+            "log": "D:\\temp\\gass-s6-pre-freeze-review03-1201\\product-live\\stage6-jvm-recovery\\backend-1.log",
+            "logSha256": "23ed0aa14c72d58fa9e7c609bdadf868eb841412b8c3ae7632a1efac3a3b4271"
+          }
+        },
+        "databaseBefore": null,
+        "observed": {
+          "productAuthentication": {
+            "origin": "http://127.0.0.1:63274",
+            "anonymousRead": 401,
+            "invalidSessionRead": 401,
+            "login": 200,
+            "identity": 200
+          },
+          "productRecovery": {
+            "before": {
+              "state": {
+                "runId": "704f38c1-888e-4603-bba3-36814987c210",
+                "simulationTime": 0,
+                "version": 0,
+                "entities": [
+                  {
+                    "id": "document_f",
+                    "type": "DOCUMENT",
+                    "name": "文件 F",
+                    "properties": {
+                      "reviewed": false
+                    }
+                  },
+                  {
+                    "id": "person_a",
+                    "type": "PERSON",
+                    "name": "人员 A",
+                    "properties": {
+                      "reviewed": false
+                    }
+                  },
+                  {
+                    "id": "person_b",
+                    "type": "PERSON",
+                    "name": "人员 B",
+                    "properties": {
+                      "reviewed": false
+                    }
+                  },
+                  {
+                    "id": "person_c",
+                    "type": "PERSON",
+                    "name": "人员 C",
+                    "properties": {
+                      "reviewed": false
+                    }
+                  },
+                  {
+                    "id": "system_s",
+                    "type": "SYSTEM",
+                    "name": "系统 S",
+                    "properties": {
+                      "reviewed": false
+                    }
+                  },
+                  {
+                    "id": "system_t",
+                    "type": "SYSTEM",
+                    "name": "系统 T",
+                    "properties": {
+                      "reviewed": false
+                    }
+                  },
+                  {
+                    "id": "organization_d",
+                    "type": "ORGANIZATION",
+                    "name": "机构 D",
+                    "properties": {
+                      "reviewed": false
+                    }
+                  }
+                ],
+                "relations": [
+                  {
+                    "id": "access_a",
+                    "sourceId": "document_f",
+                    "targetId": "person_a",
+                    "relationType": "ACCESSED_BY",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "example input; connectivity is not propagation evidence"
+                  },
+                  {
+                    "id": "access_b",
+                    "sourceId": "document_f",
+                    "targetId": "person_b",
+                    "relationType": "ACCESSED_BY",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "example input; connectivity is not propagation evidence"
+                  },
+                  {
+                    "id": "stored_s",
+                    "sourceId": "document_f",
+                    "targetId": "system_s",
+                    "relationType": "STORED_IN",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "example input; connectivity is not propagation evidence"
+                  },
+                  {
+                    "id": "share_ac",
+                    "sourceId": "person_a",
+                    "targetId": "person_c",
+                    "relationType": "SHARED_WITH",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "example input; connectivity is not propagation evidence"
+                  },
+                  {
+                    "id": "sync_st",
+                    "sourceId": "system_s",
+                    "targetId": "system_t",
+                    "relationType": "SYNCS_TO",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "example input; connectivity is not propagation evidence"
+                  },
+                  {
+                    "id": "contact_cd",
+                    "sourceId": "person_c",
+                    "targetId": "organization_d",
+                    "relationType": "CONTACTS",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "example input; connectivity is not propagation evidence"
+                  }
+                ]
+              },
+              "events": [
+                {
+                  "runId": "704f38c1-888e-4603-bba3-36814987c210",
+                  "sequence": 1,
+                  "eventType": "RUN_STARTED",
+                  "simulationTime": 0,
+                  "agentId": null,
+                  "payload": {
+                    "outputVersion": 0,
+                    "status": "PAUSED",
+                    "mode": "EVENT_DRIVEN",
+                    "actionOrigin": "INITIALIZATION"
+                  }
+                },
+                {
+                  "runId": "704f38c1-888e-4603-bba3-36814987c210",
+                  "sequence": 2,
+                  "eventType": "SIMULATION_EVENT_SCHEDULED",
+                  "simulationTime": 0,
+                  "agentId": null,
+                  "payload": {
+                    "scheduledEventId": "demo-initial",
+                    "input": {
+                      "eventType": "POTENTIAL_LEAK",
+                      "targetId": "document_f",
+                      "simulationTime": 0,
+                      "parameters": {
+                        "confidence": 0.8,
+                        "source": "system_s"
+                      }
+                    }
+                  }
+                }
+              ],
+              "receipts": [],
+              "stateAddress": "http://127.0.0.1:63274/api/runs/704f38c1-888e-4603-bba3-36814987c210/state",
+              "eventAddress": "http://127.0.0.1:63274/api/runs/704f38c1-888e-4603-bba3-36814987c210/events"
+            },
+            "after": {
+              "state": {
+                "runId": "704f38c1-888e-4603-bba3-36814987c210",
+                "simulationTime": 0,
+                "version": 0,
+                "entities": [
+                  {
+                    "id": "document_f",
+                    "type": "DOCUMENT",
+                    "name": "文件 F",
+                    "properties": {
+                      "reviewed": false
+                    }
+                  },
+                  {
+                    "id": "person_a",
+                    "type": "PERSON",
+                    "name": "人员 A",
+                    "properties": {
+                      "reviewed": false
+                    }
+                  },
+                  {
+                    "id": "person_b",
+                    "type": "PERSON",
+                    "name": "人员 B",
+                    "properties": {
+                      "reviewed": false
+                    }
+                  },
+                  {
+                    "id": "person_c",
+                    "type": "PERSON",
+                    "name": "人员 C",
+                    "properties": {
+                      "reviewed": false
+                    }
+                  },
+                  {
+                    "id": "system_s",
+                    "type": "SYSTEM",
+                    "name": "系统 S",
+                    "properties": {
+                      "reviewed": false
+                    }
+                  },
+                  {
+                    "id": "system_t",
+                    "type": "SYSTEM",
+                    "name": "系统 T",
+                    "properties": {
+                      "reviewed": false
+                    }
+                  },
+                  {
+                    "id": "organization_d",
+                    "type": "ORGANIZATION",
+                    "name": "机构 D",
+                    "properties": {
+                      "reviewed": false
+                    }
+                  }
+                ],
+                "relations": [
+                  {
+                    "id": "access_a",
+                    "sourceId": "document_f",
+                    "targetId": "person_a",
+                    "relationType": "ACCESSED_BY",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "example input; connectivity is not propagation evidence"
+                  },
+                  {
+                    "id": "access_b",
+                    "sourceId": "document_f",
+                    "targetId": "person_b",
+                    "relationType": "ACCESSED_BY",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "example input; connectivity is not propagation evidence"
+                  },
+                  {
+                    "id": "stored_s",
+                    "sourceId": "document_f",
+                    "targetId": "system_s",
+                    "relationType": "STORED_IN",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "example input; connectivity is not propagation evidence"
+                  },
+                  {
+                    "id": "share_ac",
+                    "sourceId": "person_a",
+                    "targetId": "person_c",
+                    "relationType": "SHARED_WITH",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "example input; connectivity is not propagation evidence"
+                  },
+                  {
+                    "id": "sync_st",
+                    "sourceId": "system_s",
+                    "targetId": "system_t",
+                    "relationType": "SYNCS_TO",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "example input; connectivity is not propagation evidence"
+                  },
+                  {
+                    "id": "contact_cd",
+                    "sourceId": "person_c",
+                    "targetId": "organization_d",
+                    "relationType": "CONTACTS",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "example input; connectivity is not propagation evidence"
+                  }
+                ]
+              },
+              "events": [
+                {
+                  "runId": "704f38c1-888e-4603-bba3-36814987c210",
+                  "sequence": 1,
+                  "eventType": "RUN_STARTED",
+                  "simulationTime": 0,
+                  "agentId": null,
+                  "payload": {
+                    "outputVersion": 0,
+                    "status": "PAUSED",
+                    "mode": "EVENT_DRIVEN",
+                    "actionOrigin": "INITIALIZATION"
+                  }
+                },
+                {
+                  "runId": "704f38c1-888e-4603-bba3-36814987c210",
+                  "sequence": 2,
+                  "eventType": "SIMULATION_EVENT_SCHEDULED",
+                  "simulationTime": 0,
+                  "agentId": null,
+                  "payload": {
+                    "scheduledEventId": "demo-initial",
+                    "input": {
+                      "eventType": "POTENTIAL_LEAK",
+                      "targetId": "document_f",
+                      "simulationTime": 0,
+                      "parameters": {
+                        "confidence": 0.8,
+                        "source": "system_s"
+                      }
+                    }
+                  }
+                }
+              ],
+              "receipts": [],
+              "stateAddress": "http://127.0.0.1:63274/api/runs/704f38c1-888e-4603-bba3-36814987c210/state",
+              "eventAddress": "http://127.0.0.1:63274/api/runs/704f38c1-888e-4603-bba3-36814987c210/events"
+            },
+            "action": {
+              "address": "http://127.0.0.1:63274/api/runs/704f38c1-888e-4603-bba3-36814987c210/actions",
+              "status": 500,
+              "replayStatus": null,
+              "replayMatches": null,
+              "faultPoint": "action-receipt-insert"
+            }
+          }
+        },
+        "command": {
+          "argv": [
+            "D:\\tools\\miniconda3\\python.exe",
+            "scripts/acceptance/stage6_product_recovery_fixture.py"
+          ],
+          "cwd": "D:\\temp\\gass-s6-pre-freeze-review03-1201\\product-live\\source-stage6-jvm-recovery",
+          "started": "2026-12-01T04:55:37.952567+00:00",
+          "ended": "2026-12-01T04:55:38.029217+00:00",
+          "exitCode": 0,
+          "log": "D:\\temp\\gass-s6-pre-freeze-review03-1201\\product-live\\stage6-jvm-recovery\\command-1.log",
+          "logSha256": "b09ea738259706c358fa45aeb98ccb8efdb077458f42a9c41695124c1537627c"
+        },
+        "databaseAfter": {
+          "path": "D:\\temp\\gass-s6-pre-freeze-review03-1201\\product-live\\stage6-jvm-recovery\\isolated.sqlite",
+          "device": 8814135919202905279,
+          "inode": 281474985806418
+        }
+      },
+      {
+        "number": 2,
+        "services": {
+          "backend": {
+            "role": "backend",
+            "pid": 49452,
+            "started": "2026-12-01T04:55:40.235331+00:00",
+            "readyAt": "2026-12-01T04:55:56.881505+00:00",
+            "argv": [
+              "D:\\j2ee\\jdk-21\\bin\\java.exe",
+              "-jar",
+              "D:\\temp\\gass-s6-pre-freeze-review03-1201\\product-live\\source-stage6-jvm-recovery\\backend\\bootstart\\target\\bootstart-0.0.1-SNAPSHOT.jar",
+              "--server.address=127.0.0.1",
+              "--server.port=51911",
+              "--spring.datasource.url=jdbc:sqlite:D:\\temp\\gass-s6-pre-freeze-review03-1201\\product-live\\stage6-jvm-recovery\\isolated.sqlite"
+            ],
+            "cwd": "D:\\temp\\gass-s6-pre-freeze-review03-1201\\product-live\\source-stage6-jvm-recovery",
+            "address": "http://127.0.0.1:51911",
+            "listenerPid": 49452,
+            "readyPath": "/api/auth/me",
+            "readyBodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "artifactSha256": "2bb6d14ea019f2745fd8537403c0aa6b68ad99f44ba130a39ad3953afc6a48a4",
+            "ended": "2026-12-01T04:55:58.421179+00:00",
+            "processExitCode": 1,
+            "log": "D:\\temp\\gass-s6-pre-freeze-review03-1201\\product-live\\stage6-jvm-recovery\\backend-2.log",
+            "logSha256": "e13baa8460f3644d17966605e76160759cc64c282a89444b323884fa5f48631d"
+          }
+        },
+        "databaseBefore": {
+          "path": "D:\\temp\\gass-s6-pre-freeze-review03-1201\\product-live\\stage6-jvm-recovery\\isolated.sqlite",
+          "device": 8814135919202905279,
+          "inode": 281474985806418
+        },
+        "observed": {
+          "productAuthentication": {
+            "origin": "http://127.0.0.1:51911",
+            "anonymousRead": 401,
+            "invalidSessionRead": 401,
+            "login": 200,
+            "identity": 200
+          },
+          "productRecovery": {
+            "before": {
+              "state": {
+                "runId": "704f38c1-888e-4603-bba3-36814987c210",
+                "simulationTime": 0,
+                "version": 0,
+                "entities": [
+                  {
+                    "id": "document_f",
+                    "type": "DOCUMENT",
+                    "name": "文件 F",
+                    "properties": {
+                      "reviewed": false
+                    }
+                  },
+                  {
+                    "id": "person_a",
+                    "type": "PERSON",
+                    "name": "人员 A",
+                    "properties": {
+                      "reviewed": false
+                    }
+                  },
+                  {
+                    "id": "person_b",
+                    "type": "PERSON",
+                    "name": "人员 B",
+                    "properties": {
+                      "reviewed": false
+                    }
+                  },
+                  {
+                    "id": "person_c",
+                    "type": "PERSON",
+                    "name": "人员 C",
+                    "properties": {
+                      "reviewed": false
+                    }
+                  },
+                  {
+                    "id": "system_s",
+                    "type": "SYSTEM",
+                    "name": "系统 S",
+                    "properties": {
+                      "reviewed": false
+                    }
+                  },
+                  {
+                    "id": "system_t",
+                    "type": "SYSTEM",
+                    "name": "系统 T",
+                    "properties": {
+                      "reviewed": false
+                    }
+                  },
+                  {
+                    "id": "organization_d",
+                    "type": "ORGANIZATION",
+                    "name": "机构 D",
+                    "properties": {
+                      "reviewed": false
+                    }
+                  }
+                ],
+                "relations": [
+                  {
+                    "id": "access_a",
+                    "sourceId": "document_f",
+                    "targetId": "person_a",
+                    "relationType": "ACCESSED_BY",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "example input; connectivity is not propagation evidence"
+                  },
+                  {
+                    "id": "access_b",
+                    "sourceId": "document_f",
+                    "targetId": "person_b",
+                    "relationType": "ACCESSED_BY",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "example input; connectivity is not propagation evidence"
+                  },
+                  {
+                    "id": "stored_s",
+                    "sourceId": "document_f",
+                    "targetId": "system_s",
+                    "relationType": "STORED_IN",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "example input; connectivity is not propagation evidence"
+                  },
+                  {
+                    "id": "share_ac",
+                    "sourceId": "person_a",
+                    "targetId": "person_c",
+                    "relationType": "SHARED_WITH",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "example input; connectivity is not propagation evidence"
+                  },
+                  {
+                    "id": "sync_st",
+                    "sourceId": "system_s",
+                    "targetId": "system_t",
+                    "relationType": "SYNCS_TO",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "example input; connectivity is not propagation evidence"
+                  },
+                  {
+                    "id": "contact_cd",
+                    "sourceId": "person_c",
+                    "targetId": "organization_d",
+                    "relationType": "CONTACTS",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "example input; connectivity is not propagation evidence"
+                  }
+                ]
+              },
+              "events": [
+                {
+                  "runId": "704f38c1-888e-4603-bba3-36814987c210",
+                  "sequence": 1,
+                  "eventType": "RUN_STARTED",
+                  "simulationTime": 0,
+                  "agentId": null,
+                  "payload": {
+                    "outputVersion": 0,
+                    "status": "PAUSED",
+                    "mode": "EVENT_DRIVEN",
+                    "actionOrigin": "INITIALIZATION"
+                  }
+                },
+                {
+                  "runId": "704f38c1-888e-4603-bba3-36814987c210",
+                  "sequence": 2,
+                  "eventType": "SIMULATION_EVENT_SCHEDULED",
+                  "simulationTime": 0,
+                  "agentId": null,
+                  "payload": {
+                    "scheduledEventId": "demo-initial",
+                    "input": {
+                      "eventType": "POTENTIAL_LEAK",
+                      "targetId": "document_f",
+                      "simulationTime": 0,
+                      "parameters": {
+                        "confidence": 0.8,
+                        "source": "system_s"
+                      }
+                    }
+                  }
+                }
+              ],
+              "receipts": [],
+              "stateAddress": "http://127.0.0.1:51911/api/runs/704f38c1-888e-4603-bba3-36814987c210/state",
+              "eventAddress": "http://127.0.0.1:51911/api/runs/704f38c1-888e-4603-bba3-36814987c210/events"
+            },
+            "after": {
+              "state": {
+                "runId": "704f38c1-888e-4603-bba3-36814987c210",
+                "simulationTime": 0,
+                "version": 1,
+                "entities": [
+                  {
+                    "id": "document_f",
+                    "type": "DOCUMENT",
+                    "name": "文件 F",
+                    "properties": {
+                      "reviewed": false
+                    }
+                  },
+                  {
+                    "id": "person_a",
+                    "type": "PERSON",
+                    "name": "人员 A",
+                    "properties": {
+                      "reviewed": false
+                    }
+                  },
+                  {
+                    "id": "person_b",
+                    "type": "PERSON",
+                    "name": "人员 B",
+                    "properties": {
+                      "reviewed": false
+                    }
+                  },
+                  {
+                    "id": "person_c",
+                    "type": "PERSON",
+                    "name": "人员 C",
+                    "properties": {
+                      "reviewed": false
+                    }
+                  },
+                  {
+                    "id": "system_s",
+                    "type": "SYSTEM",
+                    "name": "系统 S",
+                    "properties": {
+                      "reviewed": false
+                    }
+                  },
+                  {
+                    "id": "system_t",
+                    "type": "SYSTEM",
+                    "name": "系统 T",
+                    "properties": {
+                      "reviewed": false
+                    }
+                  },
+                  {
+                    "id": "organization_d",
+                    "type": "ORGANIZATION",
+                    "name": "机构 D",
+                    "properties": {
+                      "reviewed": false
+                    }
+                  }
+                ],
+                "relations": [
+                  {
+                    "id": "access_a",
+                    "sourceId": "document_f",
+                    "targetId": "person_a",
+                    "relationType": "ACCESSED_BY",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "example input; connectivity is not propagation evidence"
+                  },
+                  {
+                    "id": "access_b",
+                    "sourceId": "document_f",
+                    "targetId": "person_b",
+                    "relationType": "ACCESSED_BY",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "example input; connectivity is not propagation evidence"
+                  },
+                  {
+                    "id": "stored_s",
+                    "sourceId": "document_f",
+                    "targetId": "system_s",
+                    "relationType": "STORED_IN",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "example input; connectivity is not propagation evidence"
+                  },
+                  {
+                    "id": "share_ac",
+                    "sourceId": "person_a",
+                    "targetId": "person_c",
+                    "relationType": "SHARED_WITH",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "example input; connectivity is not propagation evidence"
+                  },
+                  {
+                    "id": "sync_st",
+                    "sourceId": "system_s",
+                    "targetId": "system_t",
+                    "relationType": "SYNCS_TO",
+                    "properties": {},
+                    "enabled": false,
+                    "evidence": "SIMULATED",
+                    "source": "declarative CEL object action"
+                  },
+                  {
+                    "id": "contact_cd",
+                    "sourceId": "person_c",
+                    "targetId": "organization_d",
+                    "relationType": "CONTACTS",
+                    "properties": {},
+                    "enabled": true,
+                    "evidence": "FACT",
+                    "source": "example input; connectivity is not propagation evidence"
+                  }
+                ]
+              },
+              "events": [
+                {
+                  "runId": "704f38c1-888e-4603-bba3-36814987c210",
+                  "sequence": 1,
+                  "eventType": "RUN_STARTED",
+                  "simulationTime": 0,
+                  "agentId": null,
+                  "payload": {
+                    "outputVersion": 0,
+                    "status": "PAUSED",
+                    "mode": "EVENT_DRIVEN",
+                    "actionOrigin": "INITIALIZATION"
+                  }
+                },
+                {
+                  "runId": "704f38c1-888e-4603-bba3-36814987c210",
+                  "sequence": 2,
+                  "eventType": "SIMULATION_EVENT_SCHEDULED",
+                  "simulationTime": 0,
+                  "agentId": null,
+                  "payload": {
+                    "scheduledEventId": "demo-initial",
+                    "input": {
+                      "eventType": "POTENTIAL_LEAK",
+                      "targetId": "document_f",
+                      "simulationTime": 0,
+                      "parameters": {
+                        "confidence": 0.8,
+                        "source": "system_s"
+                      }
+                    }
+                  }
+                },
+                {
+                  "runId": "704f38c1-888e-4603-bba3-36814987c210",
+                  "sequence": 3,
+                  "eventType": "USER_INTERVENTION",
+                  "simulationTime": 0,
+                  "agentId": "response",
+                  "payload": {
+                    "runId": "704f38c1-888e-4603-bba3-36814987c210",
+                    "actionRunId": "69e649a4-c322-4902-8d6c-3c61ad63a51d",
+                    "commandId": "baseline-recovery",
+                    "actorId": "response",
+                    "actionOrigin": "USER_INTERVENTION",
+                    "inputVersion": 0,
+                    "outputVersion": 1,
+                    "relatedIds": [
+                      "system_s",
+                      "system_t"
+                    ],
+                    "evidence": "HYPOTHESIS",
+                    "origin": "USER",
+                    "decision": {
+                      "actionType": "DISABLE_SYNC",
+                      "targetId": "system_s",
+                      "parameters": {
+                        "destinationId": "system_t"
+                      },
+                      "reason": "isolated recovery",
+                      "targetKind": "ENTITY"
+                    }
+                  }
+                },
+                {
+                  "runId": "704f38c1-888e-4603-bba3-36814987c210",
+                  "sequence": 4,
+                  "eventType": "ACTION_PROPOSED",
+                  "simulationTime": 0,
+                  "agentId": "response",
+                  "payload": {
+                    "runId": "704f38c1-888e-4603-bba3-36814987c210",
+                    "actionRunId": "69e649a4-c322-4902-8d6c-3c61ad63a51d",
+                    "commandId": "baseline-recovery",
+                    "actorId": "response",
+                    "actionOrigin": "USER_INTERVENTION",
+                    "inputVersion": 0,
+                    "outputVersion": 1,
+                    "relatedIds": [
+                      "system_s",
+                      "system_t"
+                    ],
+                    "action": {
+                      "actionType": "DISABLE_SYNC",
+                      "targetId": "system_s",
+                      "parameters": {
+                        "destinationId": "system_t"
+                      },
+                      "reason": "isolated recovery",
+                      "targetKind": "ENTITY"
+                    }
+                  }
+                },
+                {
+                  "runId": "704f38c1-888e-4603-bba3-36814987c210",
+                  "sequence": 5,
+                  "eventType": "ACTION_ACCEPTED",
+                  "simulationTime": 0,
+                  "agentId": "response",
+                  "payload": {
+                    "runId": "704f38c1-888e-4603-bba3-36814987c210",
+                    "actionRunId": "69e649a4-c322-4902-8d6c-3c61ad63a51d",
+                    "commandId": "baseline-recovery",
+                    "actorId": "response",
+                    "actionOrigin": "USER_INTERVENTION",
+                    "inputVersion": 0,
+                    "outputVersion": 1,
+                    "relatedIds": [
+                      "system_s",
+                      "system_t"
+                    ],
+                    "affectedRelationIds": [
+                      "sync_st"
+                    ],
+                    "actionType": "DISABLE_SYNC",
+                    "reason": "Declarative CEL action committed as SIMULATED",
+                    "code": "ACTION_ACCEPTED",
+                    "targetKind": "ENTITY",
+                    "targetId": "system_s"
+                  }
+                },
+                {
+                  "runId": "704f38c1-888e-4603-bba3-36814987c210",
+                  "sequence": 6,
+                  "eventType": "WORLD_STATE_CHANGED",
+                  "simulationTime": 0,
+                  "agentId": "response",
+                  "payload": {
+                    "runId": "704f38c1-888e-4603-bba3-36814987c210",
+                    "actionRunId": "69e649a4-c322-4902-8d6c-3c61ad63a51d",
+                    "commandId": "baseline-recovery",
+                    "actorId": "response",
+                    "actionOrigin": "USER_INTERVENTION",
+                    "inputVersion": 0,
+                    "outputVersion": 1,
+                    "relatedIds": [
+                      "system_s",
+                      "system_t"
+                    ],
+                    "after": {
+                      "runId": "704f38c1-888e-4603-bba3-36814987c210",
+                      "simulationTime": 0,
+                      "version": 1,
+                      "entities": [
+                        {
+                          "id": "document_f",
+                          "type": "DOCUMENT",
+                          "name": "文件 F",
+                          "properties": {
+                            "reviewed": false
+                          }
+                        },
+                        {
+                          "id": "person_a",
+                          "type": "PERSON",
+                          "name": "人员 A",
+                          "properties": {
+                            "reviewed": false
+                          }
+                        },
+                        {
+                          "id": "person_b",
+                          "type": "PERSON",
+                          "name": "人员 B",
+                          "properties": {
+                            "reviewed": false
+                          }
+                        },
+                        {
+                          "id": "person_c",
+                          "type": "PERSON",
+                          "name": "人员 C",
+                          "properties": {
+                            "reviewed": false
+                          }
+                        },
+                        {
+                          "id": "system_s",
+                          "type": "SYSTEM",
+                          "name": "系统 S",
+                          "properties": {
+                            "reviewed": false
+                          }
+                        },
+                        {
+                          "id": "system_t",
+                          "type": "SYSTEM",
+                          "name": "系统 T",
+                          "properties": {
+                            "reviewed": false
+                          }
+                        },
+                        {
+                          "id": "organization_d",
+                          "type": "ORGANIZATION",
+                          "name": "机构 D",
+                          "properties": {
+                            "reviewed": false
+                          }
+                        }
+                      ],
+                      "relations": [
+                        {
+                          "id": "access_a",
+                          "sourceId": "document_f",
+                          "targetId": "person_a",
+                          "relationType": "ACCESSED_BY",
+                          "properties": {},
+                          "enabled": true,
+                          "evidence": "FACT",
+                          "source": "example input; connectivity is not propagation evidence"
+                        },
+                        {
+                          "id": "access_b",
+                          "sourceId": "document_f",
+                          "targetId": "person_b",
+                          "relationType": "ACCESSED_BY",
+                          "properties": {},
+                          "enabled": true,
+                          "evidence": "FACT",
+                          "source": "example input; connectivity is not propagation evidence"
+                        },
+                        {
+                          "id": "stored_s",
+                          "sourceId": "document_f",
+                          "targetId": "system_s",
+                          "relationType": "STORED_IN",
+                          "properties": {},
+                          "enabled": true,
+                          "evidence": "FACT",
+                          "source": "example input; connectivity is not propagation evidence"
+                        },
+                        {
+                          "id": "share_ac",
+                          "sourceId": "person_a",
+                          "targetId": "person_c",
+                          "relationType": "SHARED_WITH",
+                          "properties": {},
+                          "enabled": true,
+                          "evidence": "FACT",
+                          "source": "example input; connectivity is not propagation evidence"
+                        },
+                        {
+                          "id": "sync_st",
+                          "sourceId": "system_s",
+                          "targetId": "system_t",
+                          "relationType": "SYNCS_TO",
+                          "properties": {},
+                          "enabled": false,
+                          "evidence": "SIMULATED",
+                          "source": "declarative CEL object action"
+                        },
+                        {
+                          "id": "contact_cd",
+                          "sourceId": "person_c",
+                          "targetId": "organization_d",
+                          "relationType": "CONTACTS",
+                          "properties": {},
+                          "enabled": true,
+                          "evidence": "FACT",
+                          "source": "example input; connectivity is not propagation evidence"
+                        }
+                      ]
+                    },
+                    "before": {
+                      "runId": "704f38c1-888e-4603-bba3-36814987c210",
+                      "simulationTime": 0,
+                      "version": 0,
+                      "entities": [
+                        {
+                          "id": "document_f",
+                          "type": "DOCUMENT",
+                          "name": "文件 F",
+                          "properties": {
+                            "reviewed": false
+                          }
+                        },
+                        {
+                          "id": "person_a",
+                          "type": "PERSON",
+                          "name": "人员 A",
+                          "properties": {
+                            "reviewed": false
+                          }
+                        },
+                        {
+                          "id": "person_b",
+                          "type": "PERSON",
+                          "name": "人员 B",
+                          "properties": {
+                            "reviewed": false
+                          }
+                        },
+                        {
+                          "id": "person_c",
+                          "type": "PERSON",
+                          "name": "人员 C",
+                          "properties": {
+                            "reviewed": false
+                          }
+                        },
+                        {
+                          "id": "system_s",
+                          "type": "SYSTEM",
+                          "name": "系统 S",
+                          "properties": {
+                            "reviewed": false
+                          }
+                        },
+                        {
+                          "id": "system_t",
+                          "type": "SYSTEM",
+                          "name": "系统 T",
+                          "properties": {
+                            "reviewed": false
+                          }
+                        },
+                        {
+                          "id": "organization_d",
+                          "type": "ORGANIZATION",
+                          "name": "机构 D",
+                          "properties": {
+                            "reviewed": false
+                          }
+                        }
+                      ],
+                      "relations": [
+                        {
+                          "id": "access_a",
+                          "sourceId": "document_f",
+                          "targetId": "person_a",
+                          "relationType": "ACCESSED_BY",
+                          "properties": {},
+                          "enabled": true,
+                          "evidence": "FACT",
+                          "source": "example input; connectivity is not propagation evidence"
+                        },
+                        {
+                          "id": "access_b",
+                          "sourceId": "document_f",
+                          "targetId": "person_b",
+                          "relationType": "ACCESSED_BY",
+                          "properties": {},
+                          "enabled": true,
+                          "evidence": "FACT",
+                          "source": "example input; connectivity is not propagation evidence"
+                        },
+                        {
+                          "id": "stored_s",
+                          "sourceId": "document_f",
+                          "targetId": "system_s",
+                          "relationType": "STORED_IN",
+                          "properties": {},
+                          "enabled": true,
+                          "evidence": "FACT",
+                          "source": "example input; connectivity is not propagation evidence"
+                        },
+                        {
+                          "id": "share_ac",
+                          "sourceId": "person_a",
+                          "targetId": "person_c",
+                          "relationType": "SHARED_WITH",
+                          "properties": {},
+                          "enabled": true,
+                          "evidence": "FACT",
+                          "source": "example input; connectivity is not propagation evidence"
+                        },
+                        {
+                          "id": "sync_st",
+                          "sourceId": "system_s",
+                          "targetId": "system_t",
+                          "relationType": "SYNCS_TO",
+                          "properties": {},
+                          "enabled": true,
+                          "evidence": "FACT",
+                          "source": "example input; connectivity is not propagation evidence"
+                        },
+                        {
+                          "id": "contact_cd",
+                          "sourceId": "person_c",
+                          "targetId": "organization_d",
+                          "relationType": "CONTACTS",
+                          "properties": {},
+                          "enabled": true,
+                          "evidence": "FACT",
+                          "source": "example input; connectivity is not propagation evidence"
+                        }
+                      ]
+                    },
+                    "evidence": "SIMULATED",
+                    "version": 1,
+                    "stateDiff": [
+                      {
+                        "kind": "RELATION",
+                        "id": "sync_st",
+                        "operation": "UPDATED",
+                        "fields": [
+                          {
+                            "code": "enabled",
+                            "beforePresent": true,
+                            "before": true,
+                            "afterPresent": true,
+                            "after": false
+                          },
+                          {
+                            "code": "evidence",
+                            "beforePresent": true,
+                            "before": "FACT",
+                            "afterPresent": true,
+                            "after": "SIMULATED"
+                          },
+                          {
+                            "code": "source",
+                            "beforePresent": true,
+                            "before": "example input; connectivity is not propagation evidence",
+                            "afterPresent": true,
+                            "after": "declarative CEL object action"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ],
+              "receipts": [
+                {
+                  "commandId": "baseline-recovery",
+                  "version": 1,
+                  "accepted": true,
+                  "affectedRelationIds": [
+                    "sync_st"
+                  ]
+                }
+              ],
+              "stateAddress": "http://127.0.0.1:51911/api/runs/704f38c1-888e-4603-bba3-36814987c210/state",
+              "eventAddress": "http://127.0.0.1:51911/api/runs/704f38c1-888e-4603-bba3-36814987c210/events"
+            },
+            "action": {
+              "address": "http://127.0.0.1:51911/api/runs/704f38c1-888e-4603-bba3-36814987c210/actions",
+              "status": 200,
+              "replayStatus": 200,
+              "replayMatches": true,
+              "faultPoint": null
+            }
+          }
+        },
+        "command": {
+          "argv": [
+            "D:\\tools\\miniconda3\\python.exe",
+            "scripts/acceptance/stage6_product_recovery_fixture.py"
+          ],
+          "cwd": "D:\\temp\\gass-s6-pre-freeze-review03-1201\\product-live\\source-stage6-jvm-recovery",
+          "started": "2026-12-01T04:55:58.270209+00:00",
+          "ended": "2026-12-01T04:55:58.347599+00:00",
+          "exitCode": 0,
+          "log": "D:\\temp\\gass-s6-pre-freeze-review03-1201\\product-live\\stage6-jvm-recovery\\command-2.log",
+          "logSha256": "de2fa3b7b278738f4078289024b46f8604fdfe5ee09c6e733152a92e37b44642"
+        },
+        "databaseAfter": {
+          "path": "D:\\temp\\gass-s6-pre-freeze-review03-1201\\product-live\\stage6-jvm-recovery\\isolated.sqlite",
+          "device": 8814135919202905279,
+          "inode": 281474985806418
+        }
+      }
+    ]
+  }
+}

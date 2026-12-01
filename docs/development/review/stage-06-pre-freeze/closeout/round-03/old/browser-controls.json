@@ -1,0 +1,66 @@
+[
+  {
+    "case": "positive-control",
+    "expectedCode": 0,
+    "actualCode": 0,
+    "reason": null,
+    "evidenceIndexSha256": "8239fd65509cb5e0d5c6acb16c71b1c134777352979cd09f2319219d4e5eebb7",
+    "matches": true
+  },
+  {
+    "case": "wrong-reconnect-cursor",
+    "expectedCode": 1,
+    "actualCode": 1,
+    "reason": "SSE event stream did not reconnect at the last delivered event",
+    "evidenceIndexSha256": null,
+    "matches": true
+  },
+  {
+    "case": "missing-approved-disconnect-observation",
+    "expectedCode": 1,
+    "actualCode": 0,
+    "reason": null,
+    "evidenceIndexSha256": "1be7958303634b90fd10a9444731a6919d58a3f3e4a1fdd164788ee4184d5574",
+    "matches": false
+  },
+  {
+    "case": "wrong-reconnect-cursor-with-missing-disconnect",
+    "expectedCode": 1,
+    "actualCode": 0,
+    "reason": null,
+    "evidenceIndexSha256": "7cc7101ce9d0d5493e182f370af99aec9e508acc48a3f0184b70f707a868708f",
+    "matches": false
+  },
+  {
+    "case": "wrong-injected-source",
+    "expectedCode": 1,
+    "actualCode": 1,
+    "reason": "SSE event injection differs from its approved and observed delivery",
+    "evidenceIndexSha256": null,
+    "matches": true
+  },
+  {
+    "case": "history-model-side-effect",
+    "expectedCode": 1,
+    "actualCode": 1,
+    "reason": "history window changed actual run, queue, business receipts or service counters",
+    "evidenceIndexSha256": null,
+    "matches": true
+  },
+  {
+    "case": "history-wrong-origin",
+    "expectedCode": 1,
+    "actualCode": 1,
+    "reason": "history window contains external traffic or an unapproved non-API request",
+    "evidenceIndexSha256": null,
+    "matches": true
+  },
+  {
+    "case": "history-dropped-request",
+    "expectedCode": 1,
+    "actualCode": 1,
+    "reason": "history request catalogue missing or incomplete",
+    "evidenceIndexSha256": null,
+    "matches": true
+  }
+]

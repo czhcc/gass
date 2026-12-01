@@ -1,0 +1,107 @@
+[
+  {
+    "case": "positive-repeat",
+    "expected": 0,
+    "actual": 0,
+    "reason": null,
+    "matches": true
+  },
+  {
+    "case": "missing-outside-owner",
+    "expected": 1,
+    "actual": 1,
+    "reason": "independently supplied Stage 6 business contract approval is required",
+    "matches": true
+  },
+  {
+    "case": "self-approval-in-candidate-tree",
+    "expected": 1,
+    "actual": 1,
+    "reason": "business contract approval must come from outside the candidate",
+    "matches": true
+  },
+  {
+    "case": "unapproved-owner",
+    "expected": 1,
+    "actual": 1,
+    "reason": "independent owner approval is required for the business contract",
+    "matches": true
+  },
+  {
+    "case": "owner-treated-approval-after-freeze",
+    "expected": 1,
+    "actual": 1,
+    "reason": "invalid two-layer freeze chronology",
+    "matches": true
+  },
+  {
+    "case": "different-first-layer-sha",
+    "expected": 1,
+    "actual": 1,
+    "reason": "business contract does not match independently approved Git identity",
+    "matches": true
+  },
+  {
+    "case": "candidate-registration-before-freeze",
+    "expected": 1,
+    "actual": 1,
+    "reason": "candidate registration does not match the frozen manifest",
+    "matches": true
+  },
+  {
+    "case": "stage6-old-evidence-version",
+    "expected": 1,
+    "actual": 1,
+    "reason": "Stage 6 requires evidence contract version 2",
+    "matches": true
+  },
+  {
+    "case": "missing-first-layer-reference",
+    "expected": 1,
+    "actual": 1,
+    "reason": "Invalid acceptance input: 'businessContract'",
+    "matches": true
+  },
+  {
+    "case": "changed-review-digest",
+    "expected": 1,
+    "actual": 1,
+    "reason": "execution binding review digest differs",
+    "matches": true
+  },
+  {
+    "case": "cross-window-frame",
+    "expected": 1,
+    "actual": 1,
+    "reason": "product network observation crossed its window",
+    "matches": true
+  },
+  {
+    "case": "wrong-dom-version",
+    "expected": 1,
+    "actual": 1,
+    "reason": "independent DOM, state or event observation differs from the actual run",
+    "matches": true
+  },
+  {
+    "case": "rest-conflicting-version-time",
+    "expected": 1,
+    "actual": 0,
+    "reason": null,
+    "matches": false
+  },
+  {
+    "case": "sse-stale-cursor-with-invalid-delivery",
+    "expected": 1,
+    "actual": 1,
+    "reason": "SSE event differs from the observed run, cursor or persisted event",
+    "matches": true
+  },
+  {
+    "case": "sse-reversed-persisted-order",
+    "expected": 1,
+    "actual": 0,
+    "reason": null,
+    "matches": false
+  }
+]

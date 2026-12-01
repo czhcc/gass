@@ -1,0 +1,51 @@
+{
+  "slots": [
+    "workbench",
+    "workbench-reload",
+    "workbench-same-document",
+    "workbench-history",
+    "workbench-delivery"
+  ],
+  "boundaries": {
+    "workbench": "document",
+    "workbench-reload": "document",
+    "workbench-same-document": "same-document",
+    "workbench-history": "document",
+    "workbench-delivery": "document"
+  },
+  "scenes": {
+    "workbench": {
+      "id": "workbench",
+      "strategy": "distinct",
+      "boundary": "document",
+      "navigationPath": "/#/studio"
+    },
+    "workbench-reload": {
+      "id": "workbench-reload",
+      "strategy": "distinct",
+      "boundary": "document",
+      "navigationPath": "/?refresh=independent#/studio"
+    },
+    "workbench-same-document": {
+      "id": "workbench-same-document",
+      "strategy": "distinct",
+      "boundary": "same-document",
+      "navigationPath": "/?refresh=independent#/studio"
+    },
+    "workbench-history": {
+      "id": "workbench-history",
+      "strategy": "distinct",
+      "boundary": "document",
+      "navigationPath": "/?refresh=history#/studio",
+      "history": 1
+    },
+    "workbench-delivery": {
+      "id": "workbench-delivery",
+      "strategy": "distinct",
+      "boundary": "document",
+      "navigationPath": "/?refresh=delivery#/studio",
+      "deliveryFault": "reverse-first-pair-repeat"
+    }
+  },
+  "state": null
+}

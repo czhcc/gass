@@ -1,0 +1,173 @@
+{
+  "browserAuth": {
+    "origin": "http://127.0.0.1:55092",
+    "anonymousRead": 401,
+    "invalidSessionRead": 401,
+    "login": 200,
+    "identity": 200
+  },
+  "browserWindows": [
+    {
+      "scenario": "workbench",
+      "loader": "B02CD87CC30EE40225A34CDB07FCB4B8",
+      "frame": "A0CF7B8532902E357BC2AA3B7641EE23",
+      "kind": "document",
+      "route": "#/studio",
+      "runId": "77c27ac8-d346-4ad8-a76e-8149351e60a0",
+      "domVersion": "2",
+      "versionBefore": 0,
+      "versionAfter": 2,
+      "timeBefore": 0,
+      "timeAfter": 1,
+      "networkMethods": [
+        "GET"
+      ],
+      "networkKinds": [
+        "HTTP",
+        "SSE"
+      ],
+      "networkSseCount": 37
+    },
+    {
+      "scenario": "workbench-reload",
+      "loader": "2722EF711931AFFE5E2AA24C7D4874FF",
+      "frame": "A0CF7B8532902E357BC2AA3B7641EE23",
+      "kind": "document",
+      "route": "#/studio",
+      "runId": "77c27ac8-d346-4ad8-a76e-8149351e60a0",
+      "domVersion": "4",
+      "versionBefore": 2,
+      "versionAfter": 4,
+      "timeBefore": 1,
+      "timeAfter": 2,
+      "networkMethods": [
+        "GET"
+      ],
+      "networkKinds": [
+        "HTTP",
+        "SSE"
+      ],
+      "networkSseCount": 36
+    },
+    {
+      "scenario": "workbench-same-document",
+      "loader": "2722EF711931AFFE5E2AA24C7D4874FF",
+      "frame": "A0CF7B8532902E357BC2AA3B7641EE23",
+      "kind": "same-document",
+      "route": "#/studio",
+      "runId": "77c27ac8-d346-4ad8-a76e-8149351e60a0",
+      "domVersion": "6",
+      "versionBefore": 4,
+      "versionAfter": 6,
+      "timeBefore": 2,
+      "timeAfter": 3,
+      "networkMethods": [
+        "GET"
+      ],
+      "networkKinds": [
+        "HTTP",
+        "SSE"
+      ],
+      "networkSseCount": 36
+    }
+  ],
+  "sharedEvidence": {
+    "id": "workbench-shared",
+    "httpRef": "41008.18",
+    "sseRef": "message:41008.23:39"
+  },
+  "proxyMethodSet": [
+    "GET"
+  ],
+  "readOnlyLimit": "The positive fixture's real step POST advanced the persisted state; the protected per-window network trace and proxy ledger retain GET only.",
+  "recovery": {
+    "backendPids": [
+      46020,
+      62084
+    ],
+    "databaseIdentity": {
+      "device": 8814135919202905279,
+      "inode": 1407374892122200
+    },
+    "cycles": [
+      {
+        "authentication": {
+          "origin": "http://127.0.0.1:51191",
+          "anonymousRead": 401,
+          "invalidSessionRead": 401,
+          "login": 200,
+          "identity": 200
+        },
+        "action": {
+          "address": "http://127.0.0.1:51191/api/runs/3f728606-007f-47f4-865c-165ae2098deb/actions",
+          "status": 500,
+          "replayStatus": null,
+          "replayMatches": null,
+          "faultPoint": "action-receipt-insert"
+        },
+        "beforeVersion": 0,
+        "afterVersion": 0,
+        "beforeReceiptCount": 0,
+        "afterReceipts": [],
+        "beforeEventCount": 2,
+        "afterEventCount": 2
+      },
+      {
+        "authentication": {
+          "origin": "http://127.0.0.1:51364",
+          "anonymousRead": 401,
+          "invalidSessionRead": 401,
+          "login": 200,
+          "identity": 200
+        },
+        "action": {
+          "address": "http://127.0.0.1:51364/api/runs/3f728606-007f-47f4-865c-165ae2098deb/actions",
+          "status": 200,
+          "replayStatus": 200,
+          "replayMatches": true,
+          "faultPoint": null
+        },
+        "beforeVersion": 0,
+        "afterVersion": 1,
+        "beforeReceiptCount": 0,
+        "afterReceipts": [
+          {
+            "commandId": "baseline-recovery",
+            "version": 1,
+            "accepted": true,
+            "affectedRelationIds": [
+              "sync_st"
+            ]
+          }
+        ],
+        "beforeEventCount": 2,
+        "afterEventCount": 6
+      }
+    ]
+  },
+  "productGate": {
+    "schemaVersion": 1,
+    "stage": 6,
+    "attempt": 1,
+    "status": "PASSED",
+    "exitCode": 0,
+    "nextStageAllowed": false,
+    "startedAt": "2026-12-01T02:26:54.433663+00:00",
+    "endedAt": "2026-12-01T02:26:59.237444+00:00",
+    "reason": null,
+    "baselineCommit": "a77b8a13d00b7534143b25c598b4bc1f31cda348",
+    "candidateCommit": "f5d7cf61b953fff15158a7776fc858a594bc4627",
+    "checkoutHead": "f5d7cf61b953fff15158a7776fc858a594bc4627",
+    "checkManifestSha256": "5a849958a2ac785e18be879128eec3f231939665f05c7f1c923d6e6022d48cc5",
+    "evidenceIndexSha256": "d532af33a01b152d37ba84e70e08720de98b21a8b2d3d2e2f7445c60b5ea02c5",
+    "reviewerPayloadSha256": "b35eb1dd4665af5b8e91020339159beae78d77214e4260ef3d65477d85f20441",
+    "gateImplementationSha256": "08c878ee60efb1f92fc53b797885194f476d4494cb1169c06c2324147ab8385b",
+    "reviewerSessionId": "developer-infrastructure-selftest",
+    "requiredChecks": 5,
+    "requiredCommandRuns": 3,
+    "verifiedEvidenceFiles": 23,
+    "testReports": {},
+    "infrastructureCommit": "a77b8a13d00b7534143b25c598b4bc1f31cda348",
+    "executionMode": "infrastructure"
+  }
+}
