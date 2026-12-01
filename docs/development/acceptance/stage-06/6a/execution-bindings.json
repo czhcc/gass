@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "status": "PARTIAL",
+  "businessContractSha256": "0005ce0841a1203755946da300cc2b2e3a014c09b54c2ed39dc8c0eee51dfcc4",
+  "implementationCommit": "3aa430a1278eef48f2f28f318a5819796c423de9",
+  "evidenceIndex": "evidence/index.json",
+  "verification": [
+    {
+      "id": "STAGE6-REQUEST",
+      "supplementalSuites": [
+        {
+          "class": "com.trs.studio.RulePropagationIntegrationTest",
+          "source": "backend/bootstart/src/test/java/com/trs/studio/RulePropagationIntegrationTest.java",
+          "sha256": "02941c2c6caab372d7ba052638e18a820947672baff4eb478b40186843cd0e21",
+          "cases": {
+            "frozenAgentResponseUsesItsOwnClockAndDurableRequestIdentity": ["S6-01", "S6-13", "S6-14", "S6-16", "S6-23"],
+            "agentResponseCannotTargetAnAgentOutsideTheFrozenHierarchy": ["S6-12", "S6-17"],
+            "deterministicWorkSettlesBeforeSameTimeReasoningAndPriorityIsStable": ["S6-01", "S6-15", "S6-16"],
+            "requestAndSourceAreAtomicAndStartedRequestSurvivesCheckpointFailure": ["G-10", "S6-02", "S6-18"],
+            "requestBudgetLeavesTheThirdSourceUnfinishedWithoutCallingTheModel": ["S6-02", "S6-22"],
+            "compatibleRequestsMergeAndHistoricalForkKeepsOnlyKnownSources": ["S6-14", "S6-17", "S6-21"]
+          }
+        },
+        {
+          "class": "com.trs.simulation.runtime.KnowledgeTaskGatewayTest",
+          "source": "backend/bootstart/src/test/java/com/trs/simulation/runtime/KnowledgeTaskGatewayTest.java",
+          "sha256": "2cc1d0eb5cc595059fcb5633eda83d9fa40e13a52f47ec337185ab35748ae254",
+          "cases": {
+            "explicitReasoningCandidateHasItsOwnScopeAndApprovalCausality": ["S6-17", "S6-20"]
+          }
+        }
+      ],
+      "gateBinding": "PENDING_APPROVED_REVIEWER_SUITE_AND_TYPED_OUTPUT"
+    },
+    {
+      "id": "STAGE6-JVM-RECOVERY",
+      "supplementalFixture": "fixtures/jvm-request-recovery.py",
+      "sha256": "553802446b4c4a2690c3a053cb4168358585b2fc8c12adb277ebdea127f494d1",
+      "evidence": "evidence/jvm-request-recovery.json",
+      "cases": {
+        "before-enqueue": ["S6-18"],
+        "before-claim": ["S6-18"],
+        "before-model": ["S6-18"],
+        "during-model": ["S6-19"],
+        "pause-during-model": ["S6-19"],
+        "after-action": ["S6-19"]
+      },
+      "gateBinding": "PENDING_REVIEWER_TYPED_RECOVERY_OUTPUT"
+    }
+  ]
+}

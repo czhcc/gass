@@ -347,3 +347,17 @@
 
 - 最终可信候选 `6e35ba3cbbf98395efb6d10c3029e453784a04fd` 通过前态定向独立验证。原 100 项门禁及新增回归通过。真实基线的两个独立运行均在业务操作前取得各自前态，首窗前态缺失及第二窗借用第一窗前态均由完整隔离 CLI 拒绝。 [专项复验](acceptance/stage-06/business-contract-precheck/device-window-review.md) · [可信及正式基线拟登记](acceptance/stage-06/business-contract-precheck/device-window-baseline-proposal.json)
 - 草案 SHA-256 为 `ba5573d9f7c71a7a86f46a0eb1d624de4a7eaa47a5ea54c77618bf03d2a260d2`，状态 `READY_FOR_OWNER_APPROVAL`。原 151 项适用、3 项不适用、业务预期、预算及 448 项绑定保留。实际 6A～6C 驱动按实施检查点绑定。原可信工具和正式基线保留，等待负责人确认可信版本及基线、批准并冻结第一层、明确授权 6A。 [最终审批材料](acceptance/stage-06/business-contract-precheck/owner-decisions.md)
+
+## 第六阶段第一层冻结与 6A 开工（2026-12-01）
+
+- 本地 main 与正式业务基线为 `5f516fb155353dcd02ff1ec3d6d8c4fca97e3f11`。原准备历史完整保留在 `feat/stage-06-task-agents-workbench`。历史工程验证适用于相同的后端、前端和 Docker 树。
+- 最终可信门禁为 `6e35ba3cbbf98395efb6d10c3029e453784a04fd`。登记见 [可信门禁](acceptance/stage-06/trusted-infrastructure.json) 和 [基线](acceptance/stage-06/baseline.json)。18 个保护文件的 Git blob、两份 V3.1 指南及两轮专项归档逐项核对。最近一次专项独立验证记录 101 项门禁测试。
+- 批准草案摘要 `ba5573d9f7c71a7a86f46a0eb1d624de4a7eaa47a5ea54c77618bf03d2a260d2` 在材料提交中留存。冻结时仅更新 `manifest.baselineCommit` 及 `manifest.baselineRecord`，后者从专项候选的基线提案切到正式 [基线](acceptance/stage-06/baseline.json)（摘要 `1c66686524342017238b7dae9462ac1fb5daec6de9624e76ca3c4c8bb65955e9`）。154 项检查、151 项适用、3 项不适用、358 条关联、65 个变体、151 项最低覆盖及 448 个延期执行路径保持原值。
+- 批准收到后首次记录时间为 `2026-12-01T15:52:32.680593+08:00`，冻结时间为 `2026-12-01T15:55:34+08:00`。[第一层业务契约](acceptance/stage-06/business-contract.json) SHA-256 为 `0005ce0841a1203755946da300cc2b2e3a014c09b54c2ed39dc8c0eee51dfcc4`，冻结提交为 `78c45813ef1f356bf915c3d1df851342fb5952f0`。
+- 独立 Reviewer 通过仓库外的负责人记录设置 `GASS_STAGE6_BUSINESS_APPROVAL`，记录 SHA-256 为 `6c32753eb25465b05330e50dceb449e5e0c635a7d432b176737460881b7df00e`。核对实际冻结提交、外部记录、Git 祖先关系及第一层保护校验后，6A 于 `2026-12-01T15:56:18+08:00` 开工。第六阶段正式业务验收安排在 6A～6C 完成后。
+
+## 第六阶段 6A 实施检查点
+
+- 开发分支实施提交为 `3aa430a1278eef48f2f28f318a5819796c423de9`。已实现 ECA 研判请求持久化、调度、合并与去重、Master/Worker 执行、隔离与预算、审批事件、暂停与同库恢复、幂等 Action 收据和按历史点继承待办。 [实施报告](acceptance/stage-06/6a/implementation.md)
+- 后端 182 项、前端 86 项、生产构建、架构和 101 项门禁自测通过。两个真实 JVM 共用隔离 SQLite 覆盖五处恢复边界及用户暂停。实际本地模型协议每次输出上限为 4096 Token。 [证据索引](acceptance/stage-06/6a/evidence/index.json) · [执行绑定进度](acceptance/stage-06/6a/execution-bindings.json)
+- 当前状态为 **6A 实施检查点待完整执行绑定审查，设备独立验收契约有已复现的兼容性问题**。七个冻结设备断言拒绝真实研判领取事件，现有契约、可信门禁及原始证据已保留。 [兼容性证据](acceptance/stage-06/6a/evidence/device-audit-compatibility.json)

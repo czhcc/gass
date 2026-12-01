@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "scope": "Stage 6A implementation checkpoint and developer verification",
+  "implementationCommit": "3aa430a1278eef48f2f28f318a5819796c423de9",
+  "contractCommit": "78c45813ef1f356bf915c3d1df851342fb5952f0",
+  "contractSha256": "0005ce0841a1203755946da300cc2b2e3a014c09b54c2ed39dc8c0eee51dfcc4",
+  "archived": [
+    {
+      "path": "evidence/jvm-request-recovery.json",
+      "sha256": "6b0abfea9c5e294a1aabf80781dfe6ccf7d0768c16008ceec006177289942124",
+      "exitCode": 0,
+      "fixture": "fixtures/jvm-request-recovery.py",
+      "fixtureSha256": "553802446b4c4a2690c3a053cb4168358585b2fc8c12adb277ebdea127f494d1",
+      "packagedJarSha256": "0dc1010b92bc776626341e9e2977c772258ffe33c0e56bd3c5a884954c1f515d"
+    },
+    {
+      "path": "evidence/device-audit-compatibility.json",
+      "sha256": "88f54884548b88b500284899a8aa17041bbfcd02bcfda99b1b3f8f2b77753ce9",
+      "fixture": "fixtures/check-device-audit-compatibility.py",
+      "fixtureSha256": "96f9445518ad5fc4e1eaae60d391b5780f36fa93f3b4df1f8926c74c91dc6e45",
+      "scope": "Seven frozen device event-window compatibility controls based on a real 6A audit observation"
+    }
+  ],
+  "localTestResults": [
+    {
+      "command": "mvn -B -o verify",
+      "exitCode": 0,
+      "passed": 182,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "logSha256": "fc0fdc9f4a5aa771c3073aa421f316f82b0435b9e436d302e2c8d45fe8157df9"
+    },
+    {
+      "command": "pnpm test",
+      "exitCode": 0,
+      "passed": 86,
+      "files": 14,
+      "logSha256": "24c105f0553389a0c8eb8a4402b15d69435c03f60ae1417535aba822201d9473"
+    },
+    {
+      "command": "pnpm build --outDir <isolated output>",
+      "exitCode": 0,
+      "logSha256": "282e1937b57f5a6b733558ba08cfb0b7794dfecc2c3a2083ff8a74f334da7a62"
+    },
+    {
+      "command": "python -B -m unittest discover -s scripts/acceptance -p test_stage*.py",
+      "exitCode": 0,
+      "passed": 101,
+      "logSha256": "11195bb82e3d5abeb770bee7d97d4f4bdfd554664ec478fea87973425d3cde70"
+    },
+    {
+      "command": "python -B docs/development/acceptance/stage-06/resolution-evidence/architecture.py",
+      "exitCode": 0,
+      "moduleGraph": {
+        "common": [],
+        "app": ["common"],
+        "bootstart": ["app"]
+      },
+      "stage05CycleCheck": "PASSED"
+    }
+  ]
+}
