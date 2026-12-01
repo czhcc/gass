@@ -25,6 +25,7 @@ final class ActionCommitService {
     private final RunStateRepository store;
     private final EventClockScheduler eventClock;
     private final DurableReasoning reasoning;
+    private final ReasoningRequests requests;
 
     /** An Action request whose selector and original payload are stable on retry. @author czhcc-trsdsj\codexsandboxoffline */
     record Command(
@@ -75,12 +76,14 @@ final class ActionCommitService {
             TransactionTemplate tx,
             RunStateRepository store,
             EventClockScheduler eventClock,
-            DurableReasoning reasoning) {
+            DurableReasoning reasoning,
+            ReasoningRequests requests) {
         this.db = db;
         this.tx = tx;
         this.store = store;
         this.eventClock = eventClock;
         this.reasoning = reasoning;
+        this.requests = requests;
     }
 
     Receipt retry(Command command) {
@@ -104,7 +107,7 @@ final class ActionCommitService {
         return new Receipt(state, Json.read(stored.receiptJson(), Map.class));
     }
 
-    Receipt commit(Command command, Decision decision, State current, Outcome outcome) {
+    Receipt commit(Command command, Decision decision, State current, Outcome proposed) {
         return tx.execute(status -> {
             var prior = retry(command);
             if (prior != null) {
@@ -114,6 +117,15 @@ final class ActionCommitService {
             if (store.state(id).version() != current.version()) {
                 throw new IllegalStateException("World version conflict");
             }
+            var outcome = proposed.accepted() && requests.actionBudgetReached(id)
+                    ? new Outcome(
+                            false,
+                            "Successful Action budget reached",
+                            current,
+                            false,
+                            "MAX_COMMITTED_ACTIONS",
+                            java.util.List.of())
+                    : proposed;
             boolean accepted = outcome.accepted();
             var graph = accepted ? outcome.state() : current;
             var diff = StateDiff.between(current, graph);

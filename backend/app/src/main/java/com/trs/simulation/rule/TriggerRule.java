@@ -17,12 +17,74 @@ public record TriggerRule(
         String conditionExpression,
         List<TriggerAction> actions,
         List<String> allowedOrigins,
-        Grant grant) {
+        Grant grant,
+
+        @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)
+        String responseType,
+
+        @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)
+        AgentRequest agentRequest) {
     /** Provides input defaults while keeping published revisions explicit. @author czhcc-trsdsj\codexsandboxoffline */
     public TriggerRule {
         revision = revision == null ? 0 : revision;
         enabled = enabled == null || enabled;
         priority = priority == null ? 0 : priority;
+    }
+
+    /** Preserves the stage-four Action rule constructor and serialized shape. @author czhcc-trsdsj\codexsandboxoffline */
+    public TriggerRule(
+            String id,
+            Integer revision,
+            String worldId,
+            String name,
+            String scope,
+            String scopeId,
+            Boolean enabled,
+            Integer priority,
+            Trigger trigger,
+            String conditionExpression,
+            List<TriggerAction> actions,
+            List<String> allowedOrigins,
+            Grant grant) {
+        this(
+                id,
+                revision,
+                worldId,
+                name,
+                scope,
+                scopeId,
+                enabled,
+                priority,
+                trigger,
+                conditionExpression,
+                actions,
+                allowedOrigins,
+                grant,
+                null,
+                null);
+    }
+
+    /** Frozen request goal, permission ceiling and optional logical merge window. @author czhcc-trsdsj\codexsandboxoffline */
+    public record AgentRequest(
+            String targetAgentId,
+            String objective,
+            List<String> scopeIds,
+            List<String> allowedActions,
+            Long delayTicks,
+            String mergeKey,
+            Long mergeWindowTicks,
+
+            @com.fasterxml.jackson.annotation.JsonInclude(
+                    com.fasterxml.jackson.annotation.JsonInclude.Include.NON_EMPTY)
+            Map<String, List<String>> externalIds) {
+        /** Takes a copy of any provider-scoped read ceiling. @author czhcc-trsdsj\codexsandboxoffline */
+        public AgentRequest {
+            var ordered = new java.util.TreeMap<String, List<String>>();
+            if (externalIds != null) {
+                externalIds.forEach((source, ids) -> ordered.put(source, List.copyOf(ids)));
+            }
+            externalIds = java.util.Collections.unmodifiableMap(ordered);
+        }
     }
     /** Selects one documented kind of simulation change. @author czhcc-trsdsj\codexsandboxoffline */
     public record Trigger(String eventType, String objectType, String property) {}

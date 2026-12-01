@@ -5,6 +5,8 @@ import com.trs.simulation.SimulationTypes.Scenario;
 import com.trs.simulation.SimulationTypes.World;
 import com.trs.simulation.action.expression.CelExpressions;
 import com.trs.simulation.common.Json;
+import com.trs.simulation.knowledge.ExpansionPolicy;
+import com.trs.simulation.knowledge.KnowledgeGraphProvider.Operation;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
@@ -118,6 +120,9 @@ public final class TriggerRuleCatalog {
                             !"SCENARIO".equals(rule.scope()) || scene.id().equals(rule.scopeId()),
                             "Rule is scoped to a different scenario");
                     validate(world, rule);
+                    if (rule.agentRequest() != null) {
+                        validateHierarchy(scene, rule.agentRequest());
+                    }
                     return rule;
                 })
                 .sorted(Comparator.comparingInt(TriggerRule::priority)
@@ -157,12 +162,18 @@ public final class TriggerRuleCatalog {
                 !trigger.eventType().endsWith("PROPERTY_CHANGED")
                         || trigger.property() != null && trigger.property().matches("[A-Za-z_][A-Za-z0-9_]{0,79}"),
                 "A property-change trigger requires a property");
+        boolean request = "REQUEST_AGENT".equals(rule.responseType());
+        require(
+                request
+                        || (rule.responseType() == null || "EXECUTE_ACTION".equals(rule.responseType()))
+                                && rule.agentRequest() == null,
+                "Unknown or inconsistent rule response");
         var grant = rule.grant();
         require(
                 grant != null
                         && nonempty(grant.visibleEntityIds())
-                        && nonempty(grant.targetTypes())
-                        && nonempty(grant.allowedActions())
+                        && (request ? unique(grant.targetTypes()) : nonempty(grant.targetTypes()))
+                        && (request ? unique(grant.allowedActions()) : nonempty(grant.allowedActions()))
                         && world.entities().stream().map(e -> e.id()).toList().containsAll(grant.visibleEntityIds())
                         && world.entityTypes().containsAll(grant.targetTypes())
                         && world.ontology().types().stream()
@@ -171,6 +182,12 @@ public final class TriggerRuleCatalog {
                                 .toList()
                                 .containsAll(grant.allowedActions()),
                 "Invalid rule authorization");
+        require(Json.write(rule).length() <= 30000, "Rule exceeds size limit");
+        CelExpressions.validateRule(rule.conditionExpression(), true);
+        if (request) {
+            validateRequest(rule);
+            return;
+        }
         require(
                 rule.allowedOrigins() == null
                         || rule.allowedOrigins().stream()
@@ -181,8 +198,6 @@ public final class TriggerRuleCatalog {
                         && !rule.actions().isEmpty()
                         && rule.actions().size() <= 8,
                 "Requires 1 to 8 rule actions");
-        require(Json.write(rule).length() <= 30000, "Rule exceeds size limit");
-        CelExpressions.validateRule(rule.conditionExpression(), true);
         for (var action : rule.actions()) {
             require(
                     action != null
@@ -213,6 +228,77 @@ public final class TriggerRuleCatalog {
         }
     }
 
+    private static void validateRequest(TriggerRule rule) {
+        var request = rule.agentRequest();
+        require(rule.actions() == null || rule.actions().isEmpty(), "REQUEST_AGENT cannot execute rule Actions");
+        require(
+                request != null
+                        && request.targetAgentId() != null
+                        && !request.targetAgentId().isBlank()
+                        && request.objective() != null
+                        && !request.objective().isBlank()
+                        && request.objective().length() <= 2000
+                        && nonempty(request.scopeIds())
+                        && rule.grant().visibleEntityIds().containsAll(request.scopeIds())
+                        && unique(request.allowedActions())
+                        && rule.grant().allowedActions().containsAll(request.allowedActions())
+                        && request.delayTicks() != null
+                        && request.delayTicks() >= 0
+                        && request.delayTicks() <= 1_000_000_000L,
+                "Invalid reasoning request or request exceeds the rule grant");
+        require(
+                request.mergeKey() == null && request.mergeWindowTicks() == null
+                        || request.mergeKey() != null
+                                && !request.mergeKey().isBlank()
+                                && request.mergeKey().length() <= 100
+                                && request.mergeWindowTicks() != null
+                                && request.mergeWindowTicks() > 0
+                                && request.mergeWindowTicks() <= 1_000_000_000L,
+                "Invalid reasoning request merge window");
+    }
+
+    private static void validateHierarchy(Scenario scene, TriggerRule.AgentRequest request) {
+        require(
+                scene.team() != null
+                        && request.targetAgentId().equals(scene.team().rootAgentId()),
+                "Reasoning request must target the frozen Master");
+        var root = scene.agents().stream()
+                .filter(a -> request.targetAgentId().equals(a.id()))
+                .findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("Missing frozen Master"));
+        require(
+                root.runtime() != null
+                        && "MASTER".equals(root.runtime().role())
+                        && root.visibleEntityIds().containsAll(request.scopeIds()),
+                "Reasoning request exceeds Master visibility");
+        var workerActions = scene.agents().stream()
+                .filter(a -> root.runtime().tools().contains(a.id()))
+                .flatMap(a -> a.allowedActions().stream())
+                .toList();
+        require(workerActions.containsAll(request.allowedActions()), "Reasoning request exceeds Worker authority");
+        if (request.externalIds().isEmpty()) {
+            return;
+        }
+        var policy = ExpansionPolicy.from(scene.expansionPolicy());
+        require(policy != null, "Reasoning request requires a frozen external source policy");
+        request.externalIds().forEach((provider, ids) -> {
+            var source = policy.sources().get(provider);
+            require(source != null && nonempty(ids) && ids.size() <= 50, "Invalid external reasoning scope");
+            for (var externalId : ids) {
+                var readers = source.readersByExternalId().getOrDefault(externalId, Set.of());
+                require(
+                        readers.contains(root.id())
+                                && source.workerQueries().entrySet().stream()
+                                        .anyMatch(entry -> readers.contains(entry.getKey())
+                                                && root.runtime().tools().contains(entry.getKey())
+                                                && entry.getValue().stream()
+                                                        .anyMatch(q -> q.operation() == Operation.GET_ENTITY
+                                                                && q.selector().equals(externalId))),
+                        "External reasoning scope exceeds the frozen worker query policy");
+            }
+        });
+    }
+
     private TriggerRule copy(TriggerRule rule, String id, int revision) {
         return new TriggerRule(
                 id,
@@ -227,7 +313,9 @@ public final class TriggerRuleCatalog {
                 rule.conditionExpression(),
                 rule.actions(),
                 rule.allowedOrigins() == null ? ORIGINS : List.copyOf(rule.allowedOrigins()),
-                rule.grant());
+                rule.grant(),
+                rule.responseType(),
+                rule.agentRequest());
     }
 
     private List<TriggerRule> rules(String sql, String id) {
@@ -235,8 +323,11 @@ public final class TriggerRuleCatalog {
     }
 
     private static boolean nonempty(List<String> list) {
+        return unique(list) && !list.isEmpty();
+    }
+
+    private static boolean unique(List<String> list) {
         return list != null
-                && !list.isEmpty()
                 && list.stream().allMatch(s -> s != null && !s.isBlank())
                 && list.stream().distinct().count() == list.size();
     }

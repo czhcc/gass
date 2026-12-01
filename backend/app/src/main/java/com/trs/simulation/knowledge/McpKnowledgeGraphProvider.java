@@ -79,12 +79,19 @@ public final class McpKnowledgeGraphProvider implements KnowledgeGraphProvider {
     /** 协商协议后调用白名单内的只读工具，返回可通过本体映射的结构化结果。 @author czhcc-trsdsj\codexsandboxoffline */
     @Override
     public ExternalSubgraph query(Query query) {
+        return query(query, timeout, maxBytes);
+    }
+
+    /** Applies a frozen run's stricter transport limits without changing provider defaults. @author czhcc-trsdsj\codexsandboxoffline */
+    public ExternalSubgraph query(Query query, Duration timeLimit, int responseLimit) {
         String tool = tools.get(query.operation());
         if (tool == null) {
             throw new IllegalArgumentException("External operation is unavailable for this provider");
         }
         try {
-            var connection = new Exchange(token.get(), System.nanoTime() + timeout.toNanos());
+            long allowedNanos = Math.min(timeout.toNanos(), timeLimit.toNanos());
+            var connection =
+                    new Exchange(token.get(), System.nanoTime() + allowedNanos, Math.min(maxBytes, responseLimit));
             var initialize = connection.send(
                     1,
                     "initialize",
@@ -200,12 +207,14 @@ public final class McpKnowledgeGraphProvider implements KnowledgeGraphProvider {
     private final class Exchange {
         private final String credential;
         private final long deadline;
+        private final int responseLimit;
         private boolean initialized;
         private String sessionId;
 
-        private Exchange(String credential, long deadline) {
+        private Exchange(String credential, long deadline, int responseLimit) {
             this.credential = credential;
             this.deadline = deadline;
+            this.responseLimit = responseLimit;
         }
 
         private HttpResponse<byte[]> send(Integer id, String method, Map<String, ?> parameters) {
@@ -236,7 +245,7 @@ public final class McpKnowledgeGraphProvider implements KnowledgeGraphProvider {
             var pending = client.sendAsync(
                     request.POST(HttpRequest.BodyPublishers.ofString(Json.write(payload)))
                             .build(),
-                    info -> new LimitedResponse(maxBytes));
+                    info -> new LimitedResponse(responseLimit));
             try {
                 var response = pending.get(Math.max(1, deadline - System.nanoTime()), TimeUnit.NANOSECONDS);
                 if (id == null && (response.statusCode() != 202 || response.body().length != 0)) {

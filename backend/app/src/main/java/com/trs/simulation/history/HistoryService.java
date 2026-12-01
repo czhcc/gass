@@ -144,8 +144,8 @@ public class HistoryService {
                         parent);
                 db.update("UPDATE simulation_run SET base_time=?,step=0 WHERE id=?", snapshot.simulationTime(), child);
                 db.update("""
-                        UPDATE simulation_run SET trigger_rules_json=(
-                            SELECT trigger_rules_json FROM simulation_run WHERE id=?
+                        UPDATE simulation_run SET (trigger_rules_json,reasoning_limits_json)=(
+                            SELECT trigger_rules_json,reasoning_limits_json FROM simulation_run WHERE id=?
                         ) WHERE id=?
                         """, parent, child);
                 db.update("INSERT INTO simulation_snapshot VALUES (?,?,?)", child, state.version(), Json.write(state));
@@ -228,6 +228,7 @@ public class HistoryService {
                 if (scenario.eventDriven()) {
                     copyPendingWork(parent, child, sequence, scenario.team() == null);
                     copyPendingReasoning(parent, child, sequence);
+                    copyPendingRequests(parent, child, sequence);
                     return runs.get(child);
                 }
                 var pending = db.queryForList(
@@ -296,6 +297,30 @@ public class HistoryService {
                 FROM simulation_reasoning_action action
                 JOIN simulation_reasoning_round fork ON fork.run_id=? AND fork.round=action.round
                 WHERE action.run_id=? AND action.sequence_no<=?
+                """, child, child, parent, sequence);
+    }
+
+    private void copyPendingRequests(String parent, String child, long sequence) {
+        db.update("""
+                INSERT INTO simulation_agent_request
+                    (run_id,request_id,rule_id,rule_revision,request_json,merge_window,due_time,priority,
+                     created_sequence,enqueue_order,status,round,claimed_sequence)
+                SELECT ?,r.request_id,r.rule_id,r.rule_revision,r.request_json,r.merge_window,r.due_time,r.priority,
+                    0,r.enqueue_order,CASE WHEN checkpoint.round IS NULL THEN 'PENDING' ELSE 'RUNNING' END,
+                    checkpoint.round,CASE WHEN r.claimed_sequence<=? THEN 0 END
+                FROM simulation_agent_request r
+                LEFT JOIN simulation_reasoning_round checkpoint ON checkpoint.run_id=? AND checkpoint.round=r.round
+                WHERE r.run_id=? AND r.created_sequence<=? AND
+                    (r.completed_sequence IS NULL OR r.completed_sequence>?)
+                ORDER BY r.created_sequence,r.request_id
+                """, child, sequence, child, parent, sequence, sequence);
+        db.update("""
+                INSERT INTO simulation_agent_request_source
+                    (run_id,request_id,source_key,source_run_id,source_sequence,recorded_sequence)
+                SELECT ?,s.request_id,s.source_key,s.source_run_id,s.source_sequence,0
+                FROM simulation_agent_request_source s
+                JOIN simulation_agent_request request ON request.run_id=? AND request.request_id=s.request_id
+                WHERE s.run_id=? AND s.recorded_sequence<=?
                 """, child, child, parent, sequence);
     }
 

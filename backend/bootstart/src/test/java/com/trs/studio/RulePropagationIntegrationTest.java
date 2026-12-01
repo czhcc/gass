@@ -1,6 +1,7 @@
 package com.trs.studio;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.verifyNoInteractions;
@@ -58,7 +59,11 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 /** Exercises deterministic rule propagation through the normal Action and queue APIs. @author czhcc-trsdsj\codexsandboxoffline */
 @SpringBootTest(
         webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
-        properties = {"spring.datasource.url=jdbc:sqlite::memory:", "spring.datasource.hikari.maximum-pool-size=1"})
+        properties = {
+            "spring.datasource.url=jdbc:sqlite::memory:",
+            "spring.datasource.hikari.maximum-pool-size=1",
+            "studio.simulation.reasoning.max-requests=2"
+        })
 @Import(RulePropagationIntegrationTest.FailedSource.class)
 class RulePropagationIntegrationTest {
     @LocalServerPort
@@ -69,6 +74,9 @@ class RulePropagationIntegrationTest {
 
     @Autowired
     RunService runs;
+
+    @Autowired
+    com.trs.simulation.model.ModelService models;
 
     @Autowired
     HistoryService history;
@@ -202,6 +210,228 @@ class RulePropagationIntegrationTest {
                 .orElseThrow();
         assertEquals(1L, rejected.simulationTime());
         assertEquals("B", rejected.payload().get("targetId"));
+    }
+
+    @Test
+    void frozenAgentResponseUsesItsOwnClockAndDurableRequestIdentity() throws Exception {
+        var world = fixture(false);
+        post("/auth/login", Map.of("username", "admin", "password", "123456"));
+        var rule = reasoningRule(world.id(), "master");
+        var run = createRun(world, List.of(publish(rule)), 30, true);
+        fail(run.id());
+
+        assertEquals(0L, runs.step(run.id(), "match-only").simulationTime());
+        assertEquals(1L, runs.state(run.id()).version());
+        assertTrue(runs.tasks(run.id()).isEmpty());
+        var queued = runs.events(run.id(), 0).stream()
+                .filter(event -> event.eventType().equals("REASONING_REQUEST_ENQUEUED"))
+                .findFirst()
+                .orElseThrow();
+        assertEquals(1L, ((Number) queued.payload().get("dueSimulationTime")).longValue());
+        assertEquals("master", queued.agentId());
+        assertEquals(0L, runs.step(run.id(), "match-only").simulationTime());
+        assertEquals(
+                1L,
+                runs.events(run.id(), 0).stream()
+                        .filter(event -> event.eventType().equals("REASONING_REQUEST_ENQUEUED"))
+                        .count());
+
+        var after = runs.step(run.id(), "claim-request");
+        assertEquals(1L, after.simulationTime());
+        var claimed = runs.events(run.id(), queued.sequence()).stream()
+                .filter(event -> event.eventType().equals("REASONING_REQUEST_CLAIMED"))
+                .findFirst()
+                .orElseThrow();
+        assertEquals(queued.payload().get("requestId"), claimed.payload().get("requestId"));
+        assertEquals(1L, claimed.simulationTime());
+        assertEquals(1L, ((Number) claimed.payload().get("inputVersion")).longValue());
+        var root = runs.tasks(run.id()).stream()
+                .filter(task -> task.parentTaskId() == null)
+                .findFirst()
+                .orElseThrow();
+        assertEquals(
+                "Review the device and the dependent system", root.request().goal());
+        assertEquals(List.of("A", "B"), root.request().scopeIds());
+        assertFalse(
+                runs.events(run.id(), 0).stream().anyMatch(e -> e.eventType().equals("OBJECTIVE_COMPLETED")));
+    }
+
+    @Test
+    void agentResponseCannotTargetAnAgentOutsideTheFrozenHierarchy() throws Exception {
+        var world = fixture(false);
+        post("/auth/login", Map.of("username", "admin", "password", "123456"));
+        var rule = reasoningRule(world.id(), "unlisted");
+        String id = publish(rule);
+        var rejection = request("POST", "/scenarios", scenarioRequest(world, List.of(id), 30, true), 400);
+        assertEquals("Reasoning request must target the frozen Master", rejection.get("message"));
+    }
+
+    @Test
+    void deterministicWorkSettlesBeforeSameTimeReasoningAndPriorityIsStable() throws Exception {
+        var world = fixture(false);
+        post("/auth/login", Map.of("username", "admin", "password", "123456"));
+        var lower = reasoningRule(world.id(), "master");
+        lower.put("priority", -20);
+        var higher = reasoningRule(world.id(), "master");
+        higher.put("priority", 20);
+        var auto = body(world.id(), "DEVICE", "SYSTEM", "MARK_UNAVAILABLE", "'B'", "1");
+        String first = publish(higher);
+        String second = publish(lower);
+        var run = createRun(world, List.of(second, publish(auto), first), 40, true);
+        fail(run.id());
+        assertEquals(0L, runs.step(run.id(), "match").simulationTime());
+        assertTrue(runs.tasks(run.id()).isEmpty());
+        assertEquals(1L, runs.step(run.id(), "work-first").simulationTime());
+        assertEquals(1L, runs.step(run.id(), "work-second").simulationTime());
+        var requests = runs.reasoningRequests(run.id());
+        assertEquals(
+                List.of(first, second),
+                requests.stream().map(request -> request.get("ruleId")).toList());
+        assertEquals(
+                List.of(1, 2),
+                requests.stream().map(request -> request.get("round")).toList());
+        assertEquals(
+                List.of(2L, 2L),
+                requests.stream()
+                        .map(request -> ((Number) request.get("inputVersion")).longValue())
+                        .toList());
+        assertEquals("UNAVAILABLE", status(run.id(), "B"));
+        assertTrue(runs.events(run.id(), 0).stream()
+                .anyMatch(event -> event.eventType().equals("SUBTASK_DISPATCHED")));
+    }
+
+    @Test
+    void requestAndSourceAreAtomicAndStartedRequestSurvivesCheckpointFailure() throws Exception {
+        var world = fixture(false);
+        post("/auth/login", Map.of("username", "admin", "password", "123456"));
+        var run = createRun(world, List.of(publish(reasoningRule(world.id(), "master"))), 30, true);
+        fail(run.id());
+        db.execute("""
+                CREATE TRIGGER reject_request_stage6 BEFORE INSERT ON simulation_agent_request
+                BEGIN SELECT RAISE(ABORT,'injected before request insert'); END
+                """);
+        try {
+            assertThrows(DataAccessException.class, () -> runs.step(run.id(), "atomic"));
+            assertTrue(runs.reasoningRequests(run.id()).isEmpty());
+            assertFalse(runs.events(run.id(), 0).stream()
+                    .anyMatch(event -> event.eventType().equals("REASONING_REQUEST_ENQUEUED")));
+        } finally {
+            db.execute("DROP TRIGGER reject_request_stage6");
+        }
+        runs.step(run.id(), "atomic");
+        var queued = runs.reasoningRequests(run.id()).getFirst();
+        db.execute("""
+                CREATE TRIGGER reject_request_task_stage6 BEFORE INSERT ON simulation_task
+                BEGIN SELECT RAISE(ABORT,'injected after request claim'); END
+                """);
+        try {
+            assertThrows(DataAccessException.class, () -> runs.step(run.id(), "attempt"));
+            assertEquals("RUNNING", runs.reasoningRequests(run.id()).getFirst().get("status"));
+            assertTrue(runs.tasks(run.id()).isEmpty());
+            assertFalse(runs.events(run.id(), 0).stream()
+                    .anyMatch(e -> e.eventType().equals("MODEL_REQUESTED")));
+        } finally {
+            db.execute("DROP TRIGGER reject_request_task_stage6");
+        }
+        runs.recover();
+        runs.step(run.id(), "attempt");
+        var done = runs.reasoningRequests(run.id()).getFirst();
+        assertEquals(queued.get("requestId"), done.get("requestId"));
+        assertEquals("COMPLETED", done.get("status"));
+        assertEquals(1L, runs.state(run.id()).simulationTime());
+        assertEquals(1L, runs.state(run.id()).version());
+        assertTrue(runs.events(run.id(), 0).stream().anyMatch(e -> e.eventType().equals("MODEL_REQUESTED")));
+        assertEquals(
+                1L,
+                runs.tasks(run.id()).stream()
+                        .filter(task -> task.parentTaskId() == null)
+                        .count());
+    }
+
+    @Test
+    void requestBudgetLeavesTheThirdSourceUnfinishedWithoutCallingTheModel() throws Exception {
+        var world = fixture(false);
+        post("/auth/login", Map.of("username", "admin", "password", "123456"));
+        var rule = reasoningRule(world.id(), "master");
+        var run = createRun(world, List.of(publish(rule), publish(rule), publish(rule)), 30, true);
+        fail(run.id());
+        runs.step(run.id(), "check-request-budget");
+        assertEquals("MAX_REASONING_REQUESTS", runs.get(run.id()).terminationReason());
+        assertEquals("PENDING", runs.scheduling(run.id()).get("queueState"));
+        assertTrue(runs.reasoningRequests(run.id()).isEmpty());
+        assertTrue(runs.tasks(run.id()).isEmpty());
+        assertEquals(1L, runs.state(run.id()).version());
+    }
+
+    @Test
+    void compatibleRequestsMergeAndHistoricalForkKeepsOnlyKnownSources() throws Exception {
+        var world = fixture(false);
+        post("/auth/login", Map.of("username", "admin", "password", "123456"));
+        var rule = reasoningRule(world.id(), "master");
+        rule.put(
+                "agentRequest",
+                Map.of(
+                        "targetAgentId",
+                        "master",
+                        "objective",
+                        "Check dependencies",
+                        "scopeIds",
+                        List.of("A", "B"),
+                        "allowedActions",
+                        List.of(),
+                        "delayTicks",
+                        2,
+                        "mergeKey",
+                        "device",
+                        "mergeWindowTicks",
+                        5));
+        var run = createRun(world, List.of(publish(rule)), 30, true);
+        fail(run.id());
+        runs.step(run.id(), "first-match");
+        long checkpoint = runs.events(run.id(), 0).stream()
+                .filter(event -> event.eventType().equals("REASONING_REQUEST_ENQUEUED"))
+                .findFirst()
+                .orElseThrow()
+                .sequence();
+        runs.intervene(
+                run.id(), "reset", "operator", new Decision("RESET_DEVICE", "A", Map.of(), "reset", "ENTITY"), 1);
+        runs.intervene(
+                run.id(), "fail-again", "operator", new Decision("FAIL_DEVICE", "A", Map.of(), "fail", "ENTITY"), 2);
+        runs.step(run.id(), "second-match");
+        var request = runs.reasoningRequests(run.id()).getFirst();
+        assertEquals(1, runs.reasoningRequests(run.id()).size());
+        assertEquals(2, ((List<?>) request.get("sources")).size());
+        var child = history.fork(run.id(), checkpoint, "before-second", "fork-reasoning");
+        var inherited = runs.reasoningRequests(child.id()).getFirst();
+        assertEquals(request.get("requestId"), inherited.get("requestId"));
+        assertEquals(1, ((List<?>) inherited.get("sources")).size());
+        assertEquals(0, inherited.get("attempts"));
+        runs.stop(child.id());
+        assertEquals("CANCELLED", runs.reasoningRequests(child.id()).getFirst().get("status"));
+        assertEquals("PENDING", runs.reasoningRequests(run.id()).getFirst().get("status"));
+    }
+
+    private Map<String, Object> reasoningRule(String worldId, String agentId) {
+        var rule = body(worldId, "DEVICE", "DEVICE", "FAIL_DEVICE", "'A'", "1");
+        rule.put("actions", List.of());
+        rule.put("responseType", "REQUEST_AGENT");
+        rule.put(
+                "grant",
+                Map.of("visibleEntityIds", List.of("A", "B"), "targetTypes", List.of(), "allowedActions", List.of()));
+        rule.put(
+                "agentRequest",
+                Map.of(
+                        "targetAgentId",
+                        agentId,
+                        "objective",
+                        "Review the device and the dependent system",
+                        "scopeIds",
+                        List.of("B", "A"),
+                        "allowedActions",
+                        List.of(),
+                        "delayTicks",
+                        1));
+        return rule;
     }
 
     @Test
@@ -387,31 +617,86 @@ class RulePropagationIntegrationTest {
     }
 
     private Run createRun(World world, List<String> ids, int maxWork) throws Exception {
-        var scene = post(
-                "/scenarios",
-                Map.of(
-                        "name",
-                        "ECA",
-                        "worldId",
-                        world.id(),
-                        "maxSteps",
-                        10,
-                        "maxEvents",
-                        500,
-                        "agents",
-                        List.of(new AgentDefinition(
-                                "operator",
-                                "Operator",
-                                "Observe",
-                                "mock",
-                                List.of("FAIL_DEVICE", "ENABLE_BACKUP"),
-                                List.of("A", "B"),
-                                10)),
-                        "scheduling",
-                        new SchedulingPolicy(1, "EVENT_DRIVEN", "TICK", maxWork),
-                        "ruleIds",
-                        ids));
+        return createRun(world, ids, maxWork, false);
+    }
+
+    private Run createRun(World world, List<String> ids, int maxWork, boolean team) throws Exception {
+        var scene = post("/scenarios", scenarioRequest(world, ids, maxWork, team));
         return runs.create((String) scene.get("id"));
+    }
+
+    private Map<String, Object> scenarioRequest(World world, List<String> ids, int maxWork, boolean team) {
+        var agents = new java.util.ArrayList<AgentDefinition>();
+        String model = team ? models.mock().id() : "mock";
+        agents.add(new AgentDefinition(
+                "operator",
+                "Operator",
+                "Observe",
+                "mock",
+                List.of("FAIL_DEVICE", "ENABLE_BACKUP"),
+                List.of("A", "B"),
+                10,
+                null));
+        if (team)
+            agents.add(new AgentDefinition(
+                    "query",
+                    "Query",
+                    "Observe",
+                    model,
+                    List.of(),
+                    List.of("A", "B"),
+                    10,
+                    new com.trs.simulation.SimulationTypes.AgentRuntime(
+                            "QUERY", "inspect", "Inspect the graph", List.of("graph_metrics"))));
+        var request = new LinkedHashMap<String, Object>(Map.of(
+                "name",
+                "ECA",
+                "worldId",
+                world.id(),
+                "maxSteps",
+                10,
+                "maxEvents",
+                500,
+                "agents",
+                agents,
+                "scheduling",
+                new SchedulingPolicy(1, "EVENT_DRIVEN", "TICK", maxWork),
+                "ruleIds",
+                ids));
+        if (team) {
+            agents.set(
+                    0,
+                    new AgentDefinition(
+                            "operator",
+                            "Operator",
+                            "Act",
+                            model,
+                            List.of("FAIL_DEVICE", "ENABLE_BACKUP", "RESET_DEVICE"),
+                            List.of("A", "B"),
+                            10,
+                            new com.trs.simulation.SimulationTypes.AgentRuntime(
+                                    "ACTION", "operate", "Operate the device", List.of("graph_metrics"))));
+            agents.add(new AgentDefinition(
+                    "master",
+                    "Master",
+                    "Coordinate",
+                    model,
+                    List.of(),
+                    List.of("A", "B"),
+                    10,
+                    new com.trs.simulation.SimulationTypes.AgentRuntime(
+                            "MASTER", "coordinate", "Coordinate the workers", List.of("operator", "query"))));
+            request.put(
+                    "team",
+                    new com.trs.simulation.SimulationTypes.TeamConfig(
+                            "master",
+                            5,
+                            4,
+                            List.of(),
+                            List.of(new com.trs.simulation.SimulationTypes.GoalCondition(
+                                    "never", "条件", "Condition", "false"))));
+        }
+        return request;
     }
 
     private String publish(Map<String, Object> rule) throws Exception {

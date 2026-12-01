@@ -64,6 +64,19 @@ public final class VisibilityPolicy {
                 limit);
     }
 
+    /** Caps reads and Actions explicitly, so an empty Action ceiling stays read only. @author czhcc-trsdsj\codexsandboxoffline */
+    public static AgentDefinition restrict(
+            AgentDefinition agent, Collection<String> scope, Collection<String> allowedActions) {
+        var limited = restrict(agent, scope);
+        return scoped(
+                limited,
+                limited.visibleEntityIds(),
+                limited.allowedActions().stream()
+                        .filter(allowedActions::contains)
+                        .toList(),
+                limited.taskScopeLimit());
+    }
+
     /** Inherits parent grants and any explicit parent limit while retaining ordinary derived visibility. @author czhcc-trsdsj\codexsandboxoffline */
     public static AgentDefinition underParent(AgentDefinition role, AgentDefinition parent) {
         var parentGrants = new HashSet<>(parent.visibleEntityIds());

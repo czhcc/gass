@@ -6,11 +6,13 @@ import com.trs.simulation.knowledge.ExternalSubgraph;
 import com.trs.simulation.knowledge.KnowledgeGraphProvider;
 import com.trs.simulation.knowledge.KnowledgeGraphProvider.Query;
 import com.trs.simulation.knowledge.KnowledgeProviders;
+import com.trs.simulation.knowledge.McpKnowledgeGraphProvider;
 import com.trs.simulation.knowledge.SubgraphImport;
 import com.trs.simulation.knowledge.SubgraphImport.Identities;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.time.Duration;
 import java.util.HashSet;
 import java.util.HexFormat;
 import java.util.LinkedHashMap;
@@ -90,7 +92,17 @@ public class KnowledgeExpansionService {
 
     /** 一次活跃委派的角色范围快照及租约验证。 @author czhcc-trsdsj\codexsandboxoffline */
     record TaskScope(
-            String taskId, String worker, String parent, Set<String> visible, boolean limited, Runnable check) {}
+            String taskId,
+            String worker,
+            String parent,
+            Set<String> visible,
+            boolean limited,
+            Map<String, List<String>> externalIds,
+            Runnable check) {
+        TaskScope(String taskId, String worker, String parent, Set<String> visible, boolean limited, Runnable check) {
+            this(taskId, worker, parent, visible, limited, Map.of(), check);
+        }
+    }
 
     /** 外部字段来源与已提交的图谱版本。 @author czhcc-trsdsj\codexsandboxoffline */
     public record Provenance(
@@ -123,15 +135,20 @@ public class KnowledgeExpansionService {
         }
         String candidateId = UUID.randomUUID().toString();
         KnowledgeGraphProvider provider;
+        ReasoningRequests.Limits limits;
         synchronized (runs) {
             var policy = queryPolicy(runId, actor, providerCode, query, task);
             provider = providers.get(providerCode);
-            if (provider == null || query.depth() > policy.maxDepth() || query.limit() > policy.maxEntitiesPerCall()) {
+            limits = runs.requestLimits(runId);
+            int entities = limits == null
+                    ? policy.maxEntitiesPerCall()
+                    : Math.min(policy.maxEntitiesPerCall(), limits.mcpMaxEntities());
+            int calls = limits == null ? policy.maxCalls() : Math.min(policy.maxCalls(), limits.mcpCalls());
+            if (provider == null || query.depth() > policy.maxDepth() || query.limit() > entities) {
                 throw new IllegalArgumentException("External query is unavailable or outside its budget");
             }
             tx.executeWithoutResult(status -> {
-                if (count("SELECT COUNT(*) FROM simulation_knowledge_candidate WHERE run_id=?", runId)
-                                >= policy.maxCalls()
+                if (count("SELECT COUNT(*) FROM simulation_knowledge_candidate WHERE run_id=?", runId) >= calls
                         || store.eventCount(runId) >= store.scenario(runId).maxEvents() - 2) {
                     throw new IllegalStateException("External query budget exhausted");
                 }
@@ -154,7 +171,9 @@ public class KnowledgeExpansionService {
             });
         }
         try {
-            var batch = provider.query(query);
+            var batch = limits != null && provider instanceof McpKnowledgeGraphProvider mcp
+                    ? mcp.query(query, Duration.ofMillis(limits.mcpTimeoutMillis()), limits.mcpMaxBytes())
+                    : provider.query(query);
             synchronized (runs) {
                 return tx.execute(status -> completeQuery(runId, actor, candidateId, batch, query, task));
             }
@@ -216,9 +235,13 @@ public class KnowledgeExpansionService {
         var policy = queryPolicy(runId, actor, candidate.provider(), query, task);
         revalidate(runId, candidate, true);
         int limit = query.limit();
+        var limits = runs.requestLimits(runId);
+        int relationLimit = limits == null
+                ? policy.maxRelationsPerCall()
+                : Math.min(policy.maxRelationsPerCall(), limits.mcpMaxRelations());
         var mapping = policy.sources().get(candidate.provider()).mapping();
         if (batch.entities().size() > limit
-                || batch.relations().size() > policy.maxRelationsPerCall()
+                || batch.relations().size() > relationLimit
                 || batch.entities().stream().anyMatch(e -> !mapping.entities().containsKey(e.type()))
                 || batch.relations().stream().anyMatch(e -> !mapping.relations().containsKey(e.type()))
                 || store.eventCount(runId) >= store.scenario(runId).maxEvents()) {
@@ -228,7 +251,7 @@ public class KnowledgeExpansionService {
             batch = projectTaskBatch(runId, policy.sources().get(candidate.provider()), task, batch);
         }
         var encoded = Json.write(batch);
-        if (encoded.getBytes(StandardCharsets.UTF_8).length > 2_000_000) {
+        if (encoded.getBytes(StandardCharsets.UTF_8).length > (limits == null ? 2_000_000 : limits.mcpMaxBytes())) {
             throw new IllegalArgumentException("External response exceeds its storage budget");
         }
         db.update(
@@ -280,6 +303,7 @@ public class KnowledgeExpansionService {
             throw new IllegalStateException("External import budget exhausted");
         }
         store.saveGraph(current, state);
+        recordResolution(runId, id, "APPROVED", operator);
         long sequence = db.queryForObject(
                 "SELECT COALESCE(MAX(sequence_no),0)+1 FROM simulation_event WHERE run_id=?", Long.class, runId);
         var receipt = new Receipt(
@@ -387,7 +411,12 @@ public class KnowledgeExpansionService {
                         return visible.contains(id);
                     }
                     var readers = source.readersByExternalId().getOrDefault(id, Set.of());
-                    return !task.limited() && readers.contains(task.worker()) && readers.contains(task.parent());
+                    boolean requested = task.externalIds()
+                            .getOrDefault(source.mapping().providerCode(), List.of())
+                            .contains(id);
+                    return (!task.limited() || requested)
+                            && readers.contains(task.worker())
+                            && readers.contains(task.parent());
                 })
                 .toList();
         entities.forEach(entity -> visible.add(entity.externalId()));
@@ -435,7 +464,9 @@ public class KnowledgeExpansionService {
                         id);
                 store.append(
                         runId,
-                        "EXTERNAL_IMPORT_REQUESTED",
+                        runs.requestLimits(runId) == null
+                                ? "EXTERNAL_IMPORT_REQUESTED"
+                                : "KNOWLEDGE_APPROVAL_REQUESTED",
                         store.state(runId).simulationTime(),
                         task.worker(),
                         Map.of("candidateId", id, "providerCode", candidate.provider(), "taskId", task.taskId()));
@@ -489,14 +520,63 @@ public class KnowledgeExpansionService {
                         "UPDATE simulation_knowledge_candidate SET response_json=NULL WHERE run_id=? AND candidate_id=?",
                         runId,
                         id);
-                store.append(
-                        runId,
-                        "EXTERNAL_IMPORT_REJECTED",
-                        store.state(runId).simulationTime(),
-                        null,
-                        Map.of("candidateId", id, "approvedBy", operator));
+                if (!recordResolution(runId, id, "REJECTED", operator)) {
+                    store.append(
+                            runId,
+                            "EXTERNAL_IMPORT_REJECTED",
+                            store.state(runId).simulationTime(),
+                            null,
+                            Map.of("candidateId", id, "approvedBy", operator));
+                }
             });
         }
+    }
+
+    private boolean recordResolution(String runId, String candidate, String decision, String operator) {
+        if (runs.requestLimits(runId) == null) return false;
+        var request =
+                db.queryForList("""
+                SELECT sequence_no FROM simulation_event WHERE run_id=? AND event_type='KNOWLEDGE_APPROVAL_REQUESTED'
+                  AND JSON_EXTRACT(payload_json,'$.candidateId')=?
+                """, Long.class, runId, candidate).stream().findFirst();
+        if (request.isEmpty()) return false;
+        store.append(
+                runId,
+                "KNOWLEDGE_APPROVAL_RESOLVED",
+                store.state(runId).simulationTime(),
+                null,
+                Map.of(
+                        "candidateId",
+                        candidate,
+                        "decision",
+                        decision,
+                        "approvedBy",
+                        operator,
+                        "causeEventRef",
+                        new RuleWork.EventRef(runId, request.get())));
+        return true;
+    }
+
+    void expireApprovals(String runId) {
+        if (runs.requestLimits(runId) == null) return;
+        tx.executeWithoutResult(status -> {
+            var expired = db.queryForList(
+                    """
+                    SELECT candidate_id FROM simulation_knowledge_candidate
+                    WHERE run_id=? AND import_requested=1 AND response_json IS NOT NULL AND created_at<=?
+                    ORDER BY created_at,candidate_id
+                    """,
+                    String.class,
+                    runId,
+                    System.currentTimeMillis() - RunStateRepository.KNOWLEDGE_CANDIDATE_TTL_MILLIS);
+            for (String candidate : expired) {
+                recordResolution(runId, candidate, "EXPIRED", "system");
+                db.update(
+                        "UPDATE simulation_knowledge_candidate SET response_json=NULL WHERE run_id=? AND candidate_id=?",
+                        runId,
+                        candidate);
+            }
+        });
     }
 
     /** 撤销导入生成的读取和本地写授权，保持图谱与时钟不变。 @author czhcc-trsdsj\codexsandboxoffline */

@@ -40,6 +40,7 @@ final class ModelInvocationGuard {
             List<AgentDefinition> children,
             UnaryOperator<List<ToolSchema>> offerTools) {
         var config = models.get(agent.modelId());
+        int maxTokens = host.modelOutputLimit(config.maxTokens());
         Model delegate = config.baseUrl().startsWith("mock:")
                 ? new HierarchyMockModel(host, agent, children, master, task)
                 : OpenAIChatModel.builder()
@@ -50,7 +51,7 @@ final class ModelInvocationGuard {
                         .nativeStructuredOutput(false)
                         .generateOptions(GenerateOptions.builder()
                                 .temperature(config.temperature())
-                                .maxTokens(config.maxTokens())
+                                .maxTokens(maxTokens)
                                 .build())
                         .build();
         return new Model() {
@@ -76,7 +77,7 @@ final class ModelInvocationGuard {
                                     throw new CancellationException("Model request cancelled before acquisition");
                                 }
                                 host.check();
-                                host.beforeModel(agent, taskId, config.maxTokens());
+                                host.beforeModel(agent, taskId, maxTokens);
                                 return true;
                             })
                             .subscribeOn(Schedulers.boundedElastic())

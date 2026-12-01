@@ -66,6 +66,9 @@ public class RunService {
     @org.springframework.beans.factory.annotation.Value("${studio.simulation.max-state-changes:50}")
     private int changeBudget;
 
+    @org.springframework.beans.factory.annotation.Value("${studio.simulation.reasoning.max-requests:20}")
+    private int maxReasoningRequests;
+
     private final JdbcTemplate db;
     private final RunStateRepository store;
     private final ActionCommitService commits;
@@ -74,6 +77,7 @@ public class RunService {
     private final TriggerRuleCatalog rules;
     private final EcaRuntime eca;
     private final DurableReasoning reasoning;
+    private final ReasoningRequests requests;
     private final EventRunPolicy eventPolicy;
     private final RunTerminationPolicy termination;
     private final TransactionTemplate tx;
@@ -86,6 +90,7 @@ public class RunService {
     /** Cancellation ownership for one round, shared by every nested task. @author czhcc-trsdsj\codexsandboxoffline */
     static final class Lease {
         long recoveryThrough = -1;
+        ReasoningRequests.Request request;
         private final reactor.core.publisher.Sinks.One<Void> cancellation = reactor.core.publisher.Sinks.one();
         private volatile boolean cancelled;
 
@@ -120,10 +125,11 @@ public class RunService {
         this.store = new RunStateRepository(db);
         this.eventClock = new EventClockScheduler(db, tx, store);
         this.reasoning = new DurableReasoning(db, tx, store);
-        this.eventPolicy = new EventRunPolicy(eventClock, store, reasoning);
-        this.commits = new ActionCommitService(db, tx, store, eventClock, reasoning);
+        this.requests = new ReasoningRequests(db, store);
+        this.eventPolicy = new EventRunPolicy(eventClock, store, reasoning, requests);
+        this.commits = new ActionCommitService(db, tx, store, eventClock, reasoning, requests);
         this.rules = rules;
-        this.eca = new EcaRuntime(store, eventClock, commits, domains);
+        this.eca = new EcaRuntime(store, eventClock, commits, requests, domains);
         this.scheduler = new RoundScheduler(db, tx, store);
         this.termination = new RunTerminationPolicy(db, tx, store, scheduler, this::get);
         this.tx = tx;
@@ -139,6 +145,7 @@ public class RunService {
     @jakarta.annotation.PostConstruct
     public synchronized void recover() {
         db.update("UPDATE simulation_run SET status='PAUSED' WHERE status='RUNNING'");
+        db.update("UPDATE simulation_agent_request SET lease_sequence=NULL WHERE lease_sequence IS NOT NULL");
         eventClock.recoverClaims();
         var interrupted =
                 db.queryForList("SELECT DISTINCT run_id FROM simulation_task WHERE status='RUNNING'", String.class);
@@ -210,6 +217,12 @@ public class RunService {
                     System.currentTimeMillis(),
                     Json.write(world),
                     frozen.isEmpty() ? null : Json.write(frozen));
+            if (frozen.stream().anyMatch(rule -> rule.enabled() && rule.agentRequest() != null)) {
+                var limits = new ReasoningRequests.Limits(
+                        maxReasoningRequests, 2, 50, 4096, 100000L, 600, 5, 40, 4, 24, 3000, 262144, 50, 100);
+                if (maxReasoningRequests < 1) throw new IllegalStateException("Invalid reasoning budget");
+                db.update("UPDATE simulation_run SET reasoning_limits_json=? WHERE id=?", Json.write(limits), id);
+            }
             db.update("INSERT INTO simulation_snapshot VALUES (?,?,?)", id, 0, Json.write(state));
             db.update("INSERT INTO simulation_usage(run_id) VALUES (?)", id);
             store.append(
@@ -283,6 +296,8 @@ public class RunService {
             db.update("DELETE FROM simulation_command WHERE run_id=?", id);
             db.update("DELETE FROM simulation_reasoning_action WHERE run_id=?", id);
             db.update("DELETE FROM simulation_reasoning_round WHERE run_id=?", id);
+            db.update("DELETE FROM simulation_agent_request_source WHERE run_id=?", id);
+            db.update("DELETE FROM simulation_agent_request WHERE run_id=?", id);
             db.update("DELETE FROM simulation_action_receipt WHERE run_id=?", id);
             db.update("DELETE FROM simulation_knowledge_revocation WHERE run_id=?", id);
             db.update("DELETE FROM simulation_knowledge_import WHERE run_id=?", id);
@@ -423,7 +438,9 @@ public class RunService {
                 .filter(java.util.Objects::nonNull)
                 .findFirst()
                 .orElseGet(() ->
-                        eventClock.unfinished(id) == 0 && reasoning.pending(id) == null ? "QUIESCENT" : "PENDING");
+                        eventClock.unfinished(id) == 0 && reasoning.pending(id) == null && requests.unfinished(id) == 0
+                                ? "QUIESCENT"
+                                : "PENDING");
         return Map.of(
                 "mode",
                 "EVENT_DRIVEN",
@@ -550,14 +567,22 @@ public class RunService {
             }
             if (round != null) {
                 if (round.started()) lease.recoveryThrough = store.eventCount(id);
-                reasoning.start(id, command, round);
+                var current = round;
+                tx.executeWithoutResult(status -> {
+                    reasoning.start(id, command, current);
+                    lease.request = requests.begin(id, current.number());
+                });
             }
         }
         if (round != null) {
             try {
                 if (scene.team() == null) {
                     legacyRound(id, scene, round.time(), lease);
-                } else if (!reasoning.succeededMaster(id, round.number())) {
+                } else if (lease.request == null
+                        ? !reasoning.succeededMaster(id, round.number())
+                        : !requests.succeeded(id, lease.request)
+                                && requests.failures(id, round.number())
+                                        <= requests.limits(id).retries()) {
                     runHierarchy(id, lease);
                 }
             } catch (CancellationException ex) {
@@ -567,8 +592,24 @@ public class RunService {
         synchronized (this) {
             if (lease.cancelled || checkTermination(id, scene, false)) return state(id);
             if (round != null) {
+                if (lease.request != null && store.pendingKnowledgeReview(id)) {
+                    waitForKnowledgeReview(id);
+                    return state(id);
+                }
+                if (lease.request != null && !requests.owns(id, lease.request)) return state(id);
+                boolean requestSucceeded = lease.request != null && requests.succeeded(id, lease.request);
+                if (lease.request != null
+                        && !requestSucceeded
+                        && requests.failures(id, round.number())
+                                <= requests.limits(id).retries()) {
+                    return state(id);
+                }
                 var slice = advanceEvents(id, round.time(), scene, true, delivered -> {});
-                reasoning.finish(id, round, eventClock);
+                var current = round;
+                tx.executeWithoutResult(status -> {
+                    requests.finish(id, lease.request, requestSucceeded ? "COMPLETED" : "FAILED");
+                    reasoning.finish(id, current, eventClock);
+                });
                 if (stopOnWorkBudget(id, scene, slice)) return state(id);
             }
             if (waitForKnowledgeReview(id) || checkTermination(id, scene, false)) return state(id);
@@ -602,8 +643,11 @@ public class RunService {
                 && scene.agents().stream()
                         .anyMatch(a -> !store.hasEnded(id, a.id())
                                 && reasoning.priorLegacyRounds(id, a.id(), nextRound) < a.maxDecisions());
+        Long nextRequest = requests.nextDue(id);
+        boolean ruleRequest = !slice.interrupted() && nextRequest != null && nextRequest <= time;
         boolean needsRound = !slice.interrupted()
                 && (plainInput
+                        || ruleRequest
                         || eventClock.awaitingAction(id) > 0
                         || eventPolicy.needsObjectiveRound(run, scene, state(id)));
         if (!needsRound) {
@@ -615,6 +659,7 @@ public class RunService {
             termination.finish(id, "MAX_STEPS", run.step(), scene.maxSteps(), "Maximum reasoning rounds reached", "");
             return;
         }
+        if (ruleRequest) requests.assign(id, time, nextRound);
         reasoning.queue(id, nextRound, time, state(id).version(), slice.firstExternalSequence());
         if (plainInput) eventClock.waitForReasoning(id, slice.firstExternalSequence());
         reasoning.trackCommand(id, command, nextRound);
@@ -626,6 +671,8 @@ public class RunService {
                 case "MAX_RULE_DEPTH" -> 16;
                 case "MAX_RULE_FAN_OUT" -> 32;
                 case "MAX_RULE_WORK" -> 512;
+                case "MAX_REASONING_REQUESTS" -> requests.limits(id).requests();
+                case "MAX_COMMITTED_ACTIONS" -> requests.limits(id).actionsPerRun();
                 default -> scene.maxEvents();
             };
             return termination.finish(
@@ -687,6 +734,13 @@ public class RunService {
         } catch (RuntimeException ex) {
             if (store.scenario(id).eventDriven() && ex instanceof org.springframework.dao.DataAccessException) throw ex;
             synchronized (this) {
+                if (lease.request != null) {
+                    if (!lease.cancelled && requests.owns(id, lease.request)) {
+                        String diagnostic = (String) hierarchyFailure(ex).get("diagnosticCode");
+                        tx.executeWithoutResult(status -> requests.failedAttempt(id, lease.request, diagnostic));
+                    }
+                    return;
+                }
                 if (List.of("PAUSED", "RUNNING").contains(get(id).status()) && !lease.cancelled) {
                     db.update(
                             "UPDATE simulation_run SET status='FAILED',termination_reason='MODEL_DECISION_FAILED' WHERE id=?",
@@ -891,6 +945,7 @@ public class RunService {
         var lease = invocations.get(id);
         if (lease != null) {
             lease.cancel();
+            requests.invalidateLease(id);
             accumulateInterval(id);
         }
         if (r.status().equals("PAUSED")) return r;
@@ -902,10 +957,14 @@ public class RunService {
 
     private boolean waitForKnowledgeReview(String id) {
         if (!store.pendingKnowledgeReview(id)) {
+            if (requests.limits(id) != null) expansion.getObject().expireApprovals(id);
             return false;
         }
-        if ("RUNNING".equals(get(id).status())) {
-            tx.executeWithoutResult(status -> {
+        boolean running = "RUNNING".equals(get(id).status());
+        tx.executeWithoutResult(status -> {
+            var pending = reasoning.pending(id);
+            if (pending != null) requests.waitForInput(id, pending.number());
+            if (running) {
                 db.update("UPDATE simulation_run SET status='PAUSED' WHERE id=?", id);
                 store.append(
                         id,
@@ -913,9 +972,9 @@ public class RunService {
                         state(id).simulationTime(),
                         null,
                         Map.of("reasonCode", "EXTERNAL_IMPORT_APPROVAL_PENDING"));
-            });
-            active.remove(id);
-        }
+            }
+        });
+        if (running) active.remove(id);
         return true;
     }
 
@@ -1009,6 +1068,7 @@ public class RunService {
                             r.activeRuntimeMs()));
             if (store.scenario(id).eventDriven()) {
                 eventClock.cancel(id);
+                requests.cancel(id);
                 reasoning.closePending(id);
             }
         });
@@ -1047,6 +1107,11 @@ public class RunService {
                 id);
     }
 
+    /** Lists persisted rule-triggered requests and their causal coordinates. @author czhcc-trsdsj\codexsandboxoffline */
+    public synchronized List<Map<String, Object>> reasoningRequests(String id) {
+        return requests.list(id, state(id).simulationTime());
+    }
+
     /** Returns the independent business outcome; ongoing and legacy runs remain unevaluated. @author czhcc-trsdsj\codexsandboxoffline */
     public BusinessOutcome outcome(String id) {
         get(id);
@@ -1063,16 +1128,55 @@ public class RunService {
     }
 
     private boolean checkTermination(String id, Scenario scenario, boolean checkSteps) {
-        return termination.check(id, scenario, checkSteps, limits());
+        var stage = requests.limits(id);
+        if (stage != null && requests.actionCount(id) >= stage.actionsPerRun()) {
+            return termination.finish(
+                    id,
+                    "MAX_COMMITTED_ACTIONS",
+                    stage.actionsPerRun(),
+                    stage.actionsPerRun(),
+                    "Successful Action budget reached; unfinished work is preserved",
+                    "");
+        }
+        return termination.check(id, scenario, checkSteps, limits(stage));
     }
 
     long reserveModelRequest(String id, String agentId, int tokens, boolean reviewOnly) {
-        return termination.reserveModelRequest(id, agentId, tokens, reviewOnly, limits());
+        return termination.reserveModelRequest(id, agentId, tokens, reviewOnly, limits(requests.limits(id)));
+    }
+
+    int modelOutputLimit(String id, int requested) {
+        var stage = requests.limits(id);
+        return stage == null ? requested : Math.min(requested, stage.tokensPerCall());
+    }
+
+    ReasoningRequests.Limits requestLimits(String id) {
+        return requests.limits(id);
+    }
+
+    int reasoningActions(String id, int round) {
+        return requests.actionCount(id, round);
+    }
+
+    java.util.Set<String> reasoningScope(String id, ReasoningRequests.Request request) {
+        return requests.scope(id, request);
     }
 
     private RunTerminationPolicy.Limits limits() {
         return new RunTerminationPolicy.Limits(
                 decisionBudget, requestBudget, enforceOutputTokenBudget, tokenBudget, timeBudget, changeBudget);
+    }
+
+    private RunTerminationPolicy.Limits limits(ReasoningRequests.Limits stage) {
+        return stage == null
+                ? limits()
+                : new RunTerminationPolicy.Limits(
+                        decisionBudget,
+                        stage.modelCalls(),
+                        true,
+                        stage.reservedTokens(),
+                        stage.activeSeconds(),
+                        changeBudget);
     }
 
     private void reviewAtHorizon(String id, Scenario scene, Lease lease) {
@@ -1116,6 +1220,9 @@ public class RunService {
     void checkInvocation(String id, Lease lease, boolean reviewOnly) {
         if (lease.cancelled || invocations.get(id) != lease)
             throw new CancellationException("Invocation is no longer active");
+        if (lease.request != null && !requests.owns(id, lease.request)) {
+            throw new CancellationException("Reasoning request lease or knowledge coverage changed");
+        }
         if (reviewOnly) {
             if (get(id).activeRuntimeMs() >= Math.max(1, timeBudget) * 1000L
                     || store.eventCount(id) >= store.scenario(id).maxEvents() - 1)

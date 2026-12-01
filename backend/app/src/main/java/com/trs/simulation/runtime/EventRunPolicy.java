@@ -16,21 +16,28 @@ final class EventRunPolicy {
     private final EventClockScheduler queue;
     private final RunStateRepository store;
     private final DurableReasoning reasoning;
+    private final ReasoningRequests requests;
 
-    EventRunPolicy(EventClockScheduler queue, RunStateRepository store, DurableReasoning reasoning) {
+    EventRunPolicy(
+            EventClockScheduler queue,
+            RunStateRepository store,
+            DurableReasoning reasoning,
+            ReasoningRequests requests) {
         this.queue = queue;
         this.store = store;
         this.reasoning = reasoning;
+        this.requests = requests;
     }
 
     long nextTime(Run run, Scenario scene, State current) {
         var policy = policy(scene);
-        var due = queue.nextDue(run.id());
+        var due = nextDue(run.id());
         long now = current.simulationTime();
         if (needsObjectiveRound(run, scene, current) || horizonReached(run.step(), now, policy)) return now;
         if ("OBJECTIVE".equals(policy.completionMode())
                 && !policy.requireQuiescence()
                 && queue.pendingRuleWork(run.id()) == 0
+                && requests.unfinished(run.id()) == 0
                 && answered(run.id(), current.version())) {
             long evaluationTime = Math.max(now, earliestTime(policy));
             if (due == null || evaluationTime < due) return evaluationTime;
@@ -84,8 +91,9 @@ final class EventRunPolicy {
         if (reasoning.pending(run.id()) != null) return null;
         var policy = policy(scene);
         long time = current.simulationTime();
-        var due = queue.nextDue(run.id());
-        long remaining = queue.unfinished(run.id());
+        var due = nextDue(run.id());
+        long pendingRequests = requests.unfinished(run.id());
+        long remaining = queue.unfinished(run.id()) + pendingRequests;
         boolean answered = answered(run.id(), current.version());
         boolean ready = run.step() >= policy.earliestRound() && time >= earliestTime(policy);
         boolean horizon = horizonReached(run.step(), time, policy) && (due == null || due > time);
@@ -96,6 +104,7 @@ final class EventRunPolicy {
                 && answered
                 && "OBJECTIVE".equals(policy.completionMode())
                 && queue.pendingRuleWork(run.id()) == 0
+                && pendingRequests == 0
                 && (!policy.requireQuiescence() || remaining == 0)) {
             return new Verdict(remaining == 0 ? "QUIESCENT" : "PENDING", remaining, true, true);
         }
@@ -107,6 +116,13 @@ final class EventRunPolicy {
                     "QUIESCENT", 0, answered, ready && (!"HORIZON".equals(policy.completionMode()) || horizon));
         }
         return null;
+    }
+
+    private Long nextDue(String id) {
+        Long work = queue.nextDue(id);
+        Long request = requests.nextDue(id);
+        if (request == null) return work;
+        return work == null ? request : Math.min(work, request);
     }
 
     private boolean horizonReached(int round, long time, EvaluationPolicy policy) {

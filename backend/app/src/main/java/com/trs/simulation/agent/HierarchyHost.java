@@ -19,6 +19,14 @@ import reactor.core.publisher.Mono;
 public interface HierarchyHost {
     /** Frozen scene. @author czhcc-trsdsj\codexsandboxoffline */
     Scenario scenario();
+    /** Returns the current rule-triggered task, when this invocation was causally scheduled. @author czhcc-trsdsj\codexsandboxoffline */
+    default TaskRequest reasoningRequest() {
+        return null;
+    }
+    /** Intersects a role with the active request's separate permission ceiling. @author czhcc-trsdsj\codexsandboxoffline */
+    default AgentDefinition restrictRequest(AgentDefinition agent) {
+        return agent;
+    }
     /** 当前图谱的覆盖修订。未启用外部扩展时为空。 @author czhcc-trsdsj\codexsandboxoffline */
     default KnowledgeCoverage knowledgeCoverage() {
         return null;
@@ -51,6 +59,10 @@ public interface HierarchyHost {
     Mono<Void> cancelled();
     /** Reserves one actual SDK model request across all roles. @author czhcc-trsdsj\codexsandboxoffline */
     void beforeModel(AgentDefinition agent, String taskId, int tokens);
+    /** Applies the frozen output cap to both reservations and the provider request. @author czhcc-trsdsj\codexsandboxoffline */
+    default int modelOutputLimit(int configured) {
+        return configured;
+    }
     /** Starts or retrieves an idempotent task. @author czhcc-trsdsj\codexsandboxoffline */
     TaskRecord startTask(String taskId, String parentTaskId, AgentDefinition agent, TaskRequest request);
     /** Saves actual results separately from model narration. @author czhcc-trsdsj\codexsandboxoffline */

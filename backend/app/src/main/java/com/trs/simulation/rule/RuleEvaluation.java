@@ -20,7 +20,18 @@ public final class RuleEvaluation {
     private RuleEvaluation() {}
 
     /** A prospective Action and its relative logical delay. @author czhcc-trsdsj\codexsandboxoffline */
-    public record Plan(Decision decision, String targetType, long delay) {}
+    public record Plan(
+            Decision decision,
+            String targetType,
+            long delay,
+
+            @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)
+            TriggerRule.AgentRequest agentRequest) {
+        /** Existing automatic Action preview representation. @author czhcc-trsdsj\codexsandboxoffline */
+        public Plan(Decision decision, String targetType, long delay) {
+            this(decision, targetType, delay, null);
+        }
+    }
 
     /** Creates a system identity restricted to the rule's explicit grant. @author czhcc-trsdsj\codexsandboxoffline */
     public static AgentDefinition actor(TriggerRule rule) {
@@ -53,6 +64,9 @@ public final class RuleEvaluation {
         if (!(satisfied instanceof Boolean allowed))
             throw new IllegalArgumentException("Rule condition must return boolean");
         if (!allowed) return List.of();
+        if (rule.agentRequest() != null) {
+            return List.of(new Plan(null, null, rule.agentRequest().delayTicks(), rule.agentRequest()));
+        }
         var vars = variables(current, encodedEvent);
         var result = new ArrayList<Plan>();
         for (var action : rule.actions()) {

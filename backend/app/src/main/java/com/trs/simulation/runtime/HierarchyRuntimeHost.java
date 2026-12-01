@@ -130,8 +130,24 @@ final class HierarchyRuntimeHost implements HierarchyHost {
                     scene.team().rootAgentId(),
                     visibleIds(effective),
                     effective.taskScopeLimit() != null,
+                    lease.request == null ? Map.of() : lease.request.spec().externalIds(),
                     () -> activeExternalTask(taskId));
         }
+    }
+
+    /** Supplies the current frozen rule task to the coordinator. @author czhcc-trsdsj\codexsandboxoffline */
+    @Override
+    public TaskRequest reasoningRequest() {
+        return lease.request == null ? null : lease.request.task();
+    }
+
+    /** Applies explicit read and Action ceilings, including a read-only request. @author czhcc-trsdsj\codexsandboxoffline */
+    @Override
+    public AgentDefinition restrictRequest(AgentDefinition agent) {
+        var request = reasoningRequest();
+        return request == null
+                ? agent
+                : VisibilityPolicy.restrict(agent, runs.reasoningScope(id, lease.request), request.allowedActions());
     }
 
     /** Latest committed state. @author czhcc-trsdsj\codexsandboxoffline */
@@ -155,14 +171,14 @@ final class HierarchyRuntimeHost implements HierarchyHost {
         synchronized (runs) {
             check();
             var world = store.frozenWorld(id);
-            return runs.domain(world.domainCode()).capabilities(world, agent, state());
+            return runs.domain(world.domainCode()).capabilities(world, restrictRequest(agent), state());
         }
     }
     /** Uses the same scope policy as observations and capabilities. @author czhcc-trsdsj\codexsandboxoffline */
     @Override
     public Set<String> visibleIds(AgentDefinition agent) {
         var world = store.frozenWorld(id);
-        return runs.domain(world.domainCode()).observationScope(agent, state());
+        return runs.domain(world.domainCode()).observationScope(restrictRequest(agent), state());
     }
     /** Durable receipts and delivered inputs. @author czhcc-trsdsj\codexsandboxoffline */
     @Override
@@ -180,6 +196,12 @@ final class HierarchyRuntimeHost implements HierarchyHost {
     @Override
     public reactor.core.publisher.Mono<Void> cancelled() {
         return lease.cancelledSignal();
+    }
+
+    /** Caps request output using the frozen run profile. @author czhcc-trsdsj\codexsandboxoffline */
+    @Override
+    public int modelOutputLimit(int configured) {
+        return runs.modelOutputLimit(id, configured);
     }
     /** Reserves each model request across master and all workers. @author czhcc-trsdsj\codexsandboxoffline */
     @Override
@@ -239,7 +261,15 @@ final class HierarchyRuntimeHost implements HierarchyHost {
                                     && t.parentTaskId() == null
                                     && t.status().equals("RUNNING")))
                 throw new IllegalArgumentException("Active parent task required");
-            var effective = parentId == null ? agent : taskAgent(scenario(), agent.id(), request);
+            if (parentId != null
+                    && lease.request != null
+                    && db.queryForObject("""
+                    SELECT COUNT(*) FROM simulation_task WHERE run_id=? AND round=? AND parent_task_id IS NOT NULL
+                    """, Integer.class, id, round())
+                            >= runs.requestLimits(id).delegations()) {
+                throw new IllegalArgumentException("Reasoning request delegation limit reached");
+            }
+            var effective = parentId == null ? restrictRequest(agent) : taskAgent(scenario(), agent.id(), request);
             if (parentId != null
                     && (!visibleIds(effective).containsAll(request.scopeIds())
                             || !effective.allowedActions().containsAll(request.allowedActions()))) {
@@ -433,7 +463,10 @@ final class HierarchyRuntimeHost implements HierarchyHost {
                             List.of());
                 } else {
                     int attempts = scene.eventDriven() ? reasoning.actionAttempts(id, round()) : receipts.size();
-                    result = attempts >= team.maxActionsPerRound()
+                    int successes = lease.request == null ? 0 : runs.reasoningActions(id, round());
+                    boolean requestLimit = lease.request != null
+                            && successes >= runs.requestLimits(id).actionsPerRequest();
+                    result = attempts >= team.maxActionsPerRound() || requestLimit
                             ? new Outcome(
                                     false,
                                     "Round Action attempt limit reached",
@@ -459,7 +492,7 @@ final class HierarchyRuntimeHost implements HierarchyHost {
                 .filter(member -> member.id().equals(scene.team().rootAgentId()))
                 .findFirst()
                 .orElseThrow();
-        return VisibilityPolicy.delegated(role, root, request);
+        return restrictRequest(VisibilityPolicy.delegated(role, root, request));
     }
 
     private boolean visibleInput(AgentDefinition agent, Event event) {

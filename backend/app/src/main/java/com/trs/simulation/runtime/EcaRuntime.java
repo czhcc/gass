@@ -31,16 +31,19 @@ final class EcaRuntime {
     private final RunStateRepository store;
     private final EventClockScheduler queue;
     private final ActionCommitService commits;
+    private final ReasoningRequests requests;
     private final Map<String, DomainEnvironment> domains;
 
     EcaRuntime(
             RunStateRepository store,
             EventClockScheduler queue,
             ActionCommitService commits,
+            ReasoningRequests requests,
             Map<String, DomainEnvironment> domains) {
         this.store = store;
         this.queue = queue;
         this.commits = commits;
+        this.requests = requests;
         this.domains = domains;
     }
 
@@ -56,7 +59,7 @@ final class EcaRuntime {
     }
 
     /** Stores the planned queue identity and its frozen action. @author czhcc-trsdsj\codexsandboxoffline */
-    private record Pending(String key, long due, int priority, RuleWork work) {}
+    private record Pending(String key, long due, int priority, RuleWork work, TriggerRule.AgentRequest request) {}
 
     /** Records matching outcomes without exposing condition inputs. @author czhcc-trsdsj\codexsandboxoffline */
     private record Match(TriggerRule rule, String reason, int count) {}
@@ -90,8 +93,8 @@ final class EcaRuntime {
                         long due = Math.addExact(time, response.delay());
                         var cause = new RuleWork.Cause(ref, rule.id(), rule.revision(), depth, correlation);
                         var work = new RuleWork(cause, response.targetType(), response.decision());
-                        String key = key(work, due);
-                        planned.add(new Pending(key, due, rule.priority(), work));
+                        String key = response.agentRequest() == null ? key(work, due) : "request:" + rule.id();
+                        planned.add(new Pending(key, due, rule.priority(), work, response.agentRequest()));
                     }
                 }
             } catch (IllegalArgumentException | ArithmeticException failure) {
@@ -105,6 +108,14 @@ final class EcaRuntime {
         if (!pending.isEmpty() && depth > MAX_DEPTH) return Delivery.limited("MAX_RULE_DEPTH");
         if (pending.size() > MAX_FAN_OUT) return Delivery.limited("MAX_RULE_FAN_OUT");
         if (queue.ruleWorkCount(id) + pending.size() > MAX_RULE_WORK) return Delivery.limited("MAX_RULE_WORK");
+        long newRequests = pending.values().stream()
+                .filter(p -> p.request() != null
+                        && requests.addsRequest(id, p.due(), p.work().cause(), p.request()))
+                .count();
+        if (newRequests > 0
+                && requests.accepted(id) + newRequests > requests.limits(id).requests()) {
+            return Delivery.limited("MAX_REASONING_REQUESTS");
+        }
         if (store.eventCount(id) + matches.size() + pending.size() + 1 > scene.maxEvents() - 10)
             return Delivery.limited("MAX_EVENTS");
         for (var match : matches) {
@@ -127,8 +138,13 @@ final class EcaRuntime {
                             "actionOrigin",
                             "SYSTEM_RULE"));
         }
-        pending.values()
-                .forEach(work -> queue.scheduleRuleWork(id, work.key(), work.due(), work.priority(), work.work()));
+        for (var item : pending.values()) {
+            if (item.request() == null) {
+                queue.scheduleRuleWork(id, item.key(), item.due(), item.priority(), item.work());
+            } else {
+                requests.enqueue(id, item.due(), item.priority(), item.work().cause(), item.request());
+            }
+        }
         return Delivery.completed();
     }
 
@@ -147,6 +163,7 @@ final class EcaRuntime {
                 id, key, actor.id(), current.version(), request, "SYSTEM_RULE", null, null, work.cause());
         var prior = commits.retry(command);
         if (prior != null) return completion(prior);
+        if (requests.actionBudgetReached(id)) return Delivery.limited("MAX_COMMITTED_ACTIONS");
         var scope = VisibilityPolicy.readableIds(actor, current);
         var plugin = domains.get(world.domainCode());
         var proposal = plugin.normalizeDecision(request, current);

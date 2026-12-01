@@ -53,6 +53,12 @@ public class HierarchyController {
     public List<TaskRecord> tasks(@PathVariable String id) {
         return runs.tasks(id);
     }
+
+    /** Returns rule-triggered work without executing it. @author czhcc-trsdsj\codexsandboxoffline */
+    @GetMapping("/runs/{id}/reasoning-requests")
+    public List<Map<String, Object>> reasoningRequests(@PathVariable String id) {
+        return runs.reasoningRequests(id);
+    }
     /** Returns the engine's business evaluation separately from lifecycle status. @author czhcc-trsdsj\codexsandboxoffline */
     @GetMapping("/runs/{id}/outcome")
     public BusinessOutcome outcome(@PathVariable String id) {

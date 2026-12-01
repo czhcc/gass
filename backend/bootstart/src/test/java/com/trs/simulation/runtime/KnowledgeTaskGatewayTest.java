@@ -164,6 +164,53 @@ class KnowledgeTaskGatewayTest {
     }
 
     @Test
+    void explicitReasoningCandidateHasItsOwnScopeAndApprovalCausality() {
+        String run = run();
+        var limits = new ReasoningRequests.Limits(20, 2, 50, 4096, 100000, 600, 5, 40, 4, 24, 3000, 262144, 50, 100);
+        jdbc.update(
+                "UPDATE simulation_run SET reasoning_limits_json=? WHERE id=?",
+                com.trs.simulation.common.Json.write(limits),
+                run);
+        var exact = new Query(Operation.GET_ENTITY, "C", 0, 1);
+        var excluded = new TaskScope("not-approved", "worker", "parent", Set.of("account_a"), true, () -> {});
+        assertTrue(expansions
+                .queryForTask(run, excluded, "fixture", exact)
+                .batch()
+                .entities()
+                .isEmpty());
+
+        var allowed = new TaskScope(
+                "bounded", "worker", "parent", Set.of("account_a"), true, Map.of("fixture", List.of("C")), () -> {});
+        var candidate = expansions.queryForTask(run, allowed, "fixture", exact);
+        assertEquals(
+                List.of("C"),
+                candidate.batch().entities().stream()
+                        .map(ExternalEntity::externalId)
+                        .toList());
+        assertThrows(IllegalArgumentException.class, () -> expansions.commit(run, "owner", candidate.id()));
+        expansions.requestForTask(run, allowed, candidate.id());
+        assertEquals(0, runs.step(run, "await").version());
+        var receipt = expansions.commit(run, "owner", candidate.id());
+        assertEquals(0, receipt.simulationTime());
+        assertEquals(1, receipt.stateVersion());
+        var events = runs.events(run, 0);
+        var request = events.stream()
+                .filter(e -> "KNOWLEDGE_APPROVAL_REQUESTED".equals(e.eventType()))
+                .findFirst()
+                .orElseThrow();
+        var approved = events.stream()
+                .filter(e -> "KNOWLEDGE_APPROVAL_RESOLVED".equals(e.eventType()))
+                .findFirst()
+                .orElseThrow();
+        assertEquals("APPROVED", approved.payload().get("decision"));
+        @SuppressWarnings("unchecked")
+        var reference = (Map<String, Object>) approved.payload().get("causeEventRef");
+        assertEquals(run, reference.get("runId"));
+        assertEquals(request.sequence(), ((Number) reference.get("sequence")).longValue());
+        assertTrue(events.stream().noneMatch(e -> "WORLD_STATE_CHANGED".equals(e.eventType())));
+    }
+
+    @Test
     void explicitTaskScopeDoesNotAllowNewObjectsAndNoWorldWriteOccursDuringBlockedQuery() throws Exception {
         String run = run();
         var valid = new AtomicBoolean(true);

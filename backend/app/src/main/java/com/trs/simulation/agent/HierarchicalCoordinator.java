@@ -59,17 +59,20 @@ public class HierarchicalCoordinator {
     /** Runs one bounded planning cycle; all side effects are delegated to the host gateway. @author czhcc-trsdsj\codexsandboxoffline */
     public RoundReport run(HierarchyHost host) {
         var scene = host.scenario();
-        var root = scene.agents().stream()
+        var root = host.restrictRequest(scene.agents().stream()
                 .filter(a -> a.id().equals(scene.team().rootAgentId()))
                 .findFirst()
-                .orElseThrow();
+                .orElseThrow());
         boolean hasObjective = scene.objective() != null;
+        var request = host.reasoningRequest();
         String rootId = UUID.randomUUID().toString();
         var rootTask = host.startTask(
                 rootId,
                 null,
                 root,
-                new TaskRequest(hasObjective ? scene.objective() : root.goal(), List.of(), List.of(), null));
+                request == null
+                        ? new TaskRequest(hasObjective ? scene.objective() : root.goal(), List.of(), List.of(), null)
+                        : request);
         var toolkit = toolkit();
         var children = scene.agents().stream()
                 .filter(a -> root.runtime().tools().contains(a.id()))
@@ -80,13 +83,16 @@ public class HierarchicalCoordinator {
         boolean textOnly = hasObjective && scene.team().conditions().isEmpty();
         if (textOnly) toolkit.registration().agentTool(round.completion).apply();
         String prompt = "You are the master decision agent of a bounded simulation. "
-                + (hasObjective
-                        ? "The saved user objective and configured conditions define the entire task. Choose workers yourself based on their capabilities. "
-                                + "An input alert or worker suggestion is context only; never start any review, containment, propagation or unrelated lookup unless required by the saved objective or conditions. "
-                                + "Use only read-only workers for graph questions. For the path with the most objects of a type, request one graph_path query with from and rankByType set to the requested type; omit to unless the objective names an endpoint. Use the visible graph scope needed to answer it. "
-                                + "Start from current-version graph evidence and recorded Action results. Ask for a new query only for missing evidence or changed state. Treat an accepted historical Action and a current graph query as evidence about different times. "
-                                + "Respect scope and truncation. When evidence covers the objective, stop delegating. "
-                        : root.goal())
+                + (request != null
+                        ? "Perform the persisted rule-triggered task described in the task context. "
+                                + "Its completion does not answer or replace the saved simulation objective. "
+                        : hasObjective
+                                ? "The saved user objective and configured conditions define the entire task. Choose workers yourself based on their capabilities. "
+                                        + "An input alert or worker suggestion is context only; never start any review, containment, propagation or unrelated lookup unless required by the saved objective or conditions. "
+                                        + "Use only read-only workers for graph questions. For the path with the most objects of a type, request one graph_path query with from and rankByType set to the requested type; omit to unless the objective names an endpoint. Use the visible graph scope needed to answer it. "
+                                        + "Start from current-version graph evidence and recorded Action results. Ask for a new query only for missing evidence or changed state. Treat an accepted historical Action and a current graph query as evidence about different times. "
+                                        + "Respect scope and truncation. When evidence covers the objective, stop delegating. "
+                                : root.goal())
                 + (textOnly
                         ? "As soon as the saved objective is fully answered or achieved, call complete_objective with a concise answer and the recorded evidence sequence numbers. "
                                 + "Use the actual action receipts for effects and a current scoped query if the objective asks to confirm final state. An explicit future round in the objective still applies; otherwise the configured round count is an upper bound. "
@@ -353,9 +359,9 @@ public class HierarchicalCoordinator {
                                 .filter(agent -> agent.id().equals(root.agentId()))
                                 .findFirst()
                                 .orElseThrow();
-                        var effective = VisibilityPolicy.delegated(child, master, request);
+                        var effective = host.restrictRequest(VisibilityPolicy.delegated(child, master, request));
                         if (!host.visibleIds(effective).containsAll(request.scopeIds())
-                                || !child.allowedActions().containsAll(request.allowedActions()))
+                                || !effective.allowedActions().containsAll(request.allowedActions()))
                             throw new IllegalArgumentException("Task exceeds the child role scope or permissions");
                         started = host.startTask(taskId, root.taskId(), effective, request);
                         if (!started.status().equals("RUNNING"))
