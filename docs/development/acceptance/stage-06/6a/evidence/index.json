@@ -54,10 +54,106 @@
       "exitCode": 0,
       "moduleGraph": {
         "common": [],
-        "app": ["common"],
-        "bootstart": ["app"]
+        "app": [
+          "common"
+        ],
+        "bootstart": [
+          "app"
+        ]
       },
       "stage05CycleCheck": "PASSED"
     }
-  ]
+  ],
+  "closeout": {
+    "testedFixtureCommit": "aac089946d3b0f1c4f3b6e1784a0747964428324",
+    "archived": [
+      {
+        "path": "evidence/claim-amendment-probe.json",
+        "sha256": "f69a2951771927ecd77ef0f35c840c886698c5a93d9fd3f6461619cb02d57524",
+        "fixture": "docs/development/acceptance/stage-06/6a/fixtures/probe-claim-amendment.py",
+        "fixtureSha256": "797a918a75d1360e009e2ae8b87ab8401ace322cec92db78c64a70b618c593f4"
+      },
+      {
+        "path": "evidence/approval-recovery.json",
+        "sha256": "8928116814bc3b1bc41219b5c423639e5adb3d4203e511309be0ee650d00fb6c",
+        "fixture": "review-fixtures/stage-06/approval-recovery.py",
+        "fixtureSha256": "8ffe2fc7f98165c26add5bcb50baf629cb1496a41c8d3efd02bb29b671aded44"
+      },
+      {
+        "path": "evidence/cancel-lease.json",
+        "sha256": "7b4d45d926b9e10992df09a5937e1c2eba1ed29abba64d7aad1146ddbfdab85f",
+        "fixture": "review-fixtures/stage-06/cancel-lease.py",
+        "fixtureSha256": "70b2c26fba36662cba40478d2cc6994ee87f53ed693337c355c29148d2369cb5"
+      },
+      {
+        "path": "evidence/closeout-request-assertions.json",
+        "sha256": "258614d39c29be9d4c2351d6ebb6fff1caf3595a6713b684208ba589e174f80c",
+        "fixture": "review-fixtures/stage-06/run-junit.py",
+        "fixtureSha256": "212bcd7e5d07f373deebb726146cd176a500347ad29c8731c15ea2e95318a6cc"
+      },
+      {
+        "path": "evidence/closeout-authority-assertions.json",
+        "sha256": "31fce28a3fcaab63fbbca63beea79eea3354f30b8593cc47e42178704d2379e0",
+        "fixture": "review-fixtures/stage-06/run-junit.py",
+        "fixtureSha256": "212bcd7e5d07f373deebb726146cd176a500347ad29c8731c15ea2e95318a6cc"
+      },
+      {
+        "path": "evidence/closeout-gate-assertions.json",
+        "sha256": "1e828129f0690e8e2288bb9c4f7130fbc7cccbee245968b898c6f33599c30232",
+        "fixture": "review-fixtures/stage-06/gate-regression.py",
+        "fixtureSha256": "efa31baf34ba807f19ff3021d1c55c9adf7ea637411d6167f8499a2296bf7e4b"
+      }
+    ],
+    "methodReports": [
+      {
+        "suiteGroup": "request",
+        "tests": 16,
+        "failures": 0,
+        "skipped": 0,
+        "bindingDriverExit": 2,
+        "localJUnitSha256": "51a08aa1186a3297594a1a01cd485f3ba6093e3a87bd80bfcf54e6b6fed9f2f0",
+        "localCommandLogSha256": "eba34ab5a275f17e39f8c7afa6d49431360742043656ee7a02db75583f5f8a4d"
+      },
+      {
+        "suiteGroup": "authority",
+        "tests": 4,
+        "failures": 0,
+        "skipped": 0,
+        "bindingDriverExit": 2,
+        "localJUnitSha256": "01031b64b2c66c67cfc44979fb42b88e2f705407940b577c3b82e8f6e65f0729",
+        "localCommandLogSha256": "1f460d7cbc0c5aa83688660c715d7352338ffbfab8306a072c0200a2e376b27e"
+      }
+    ],
+    "retested": [
+      {
+        "command": "mvn -B -o verify",
+        "exitCode": 0,
+        "tests": 202,
+        "failures": 0,
+        "skipped": 0,
+        "logSha256": "4a9d8304ff23c52219f869f24c9301a322ca5633a5226a2916b9914925f2fbd0"
+      },
+      {
+        "command": "pnpm test",
+        "exitCode": 0,
+        "tests": 86,
+        "logSha256": "a7eeb0b6a02687fd2c1216c5aa813c6d6fb74f822fe0cc63085130ce400a375e"
+      },
+      {
+        "command": "pnpm build --outDir <isolated output>",
+        "exitCode": 0,
+        "logSha256": "b389980e129681ab8fed4c0071695c17b006d471c38f34b52d878477335fa633"
+      },
+      {
+        "command": "python review-fixtures/stage-06/gate-regression.py",
+        "exitCode": 0,
+        "tests": 101,
+        "logSha256": "5f6a70046e4c62891fbd312f3c526f59aa078c98b1168c172869989bfbc477cd"
+      },
+      {
+        "command": "python docs/development/acceptance/stage-06/resolution-evidence/architecture.py",
+        "exitCode": 0
+      }
+    ]
+  }
 }

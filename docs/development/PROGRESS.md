@@ -361,3 +361,9 @@
 - 开发分支实施提交为 `3aa430a1278eef48f2f28f318a5819796c423de9`。已实现 ECA 研判请求持久化、调度、合并与去重、Master/Worker 执行、隔离与预算、审批事件、暂停与同库恢复、幂等 Action 收据和按历史点继承待办。 [实施报告](acceptance/stage-06/6a/implementation.md)
 - 后端 182 项、前端 86 项、生产构建、架构和 101 项门禁自测通过。两个真实 JVM 共用隔离 SQLite 覆盖五处恢复边界及用户暂停。实际本地模型协议每次输出上限为 4096 Token。 [证据索引](acceptance/stage-06/6a/evidence/index.json) · [执行绑定进度](acceptance/stage-06/6a/execution-bindings.json)
 - 当前状态为 **6A 实施检查点待完整执行绑定审查，设备独立验收契约有已复现的兼容性问题**。七个冻结设备断言拒绝真实研判领取事件，现有契约、可信门禁及原始证据已保留。 [兼容性证据](acceptance/stage-06/6a/evidence/device-audit-compatibility.json)
+
+## 第六阶段 6A 收尾与进入 6B 建议
+
+- 收尾固定测试提交 `aac089946d3b0f1c4f3b6e1784a0747964428324`。生产源码仍对应 6A 实施提交 `3aa430a1278eef48f2f28f318a5819796c423de9`。后端 202 项（新增 20 项）、前端 86 项、101 项门禁测试、生产构建及架构检查通过。三种审批决定均以各自的独立运行跨两个真实 JVM 共用 SQLite 验证。迟到 SDK Action 取消观测及原始研判恢复另有各自证据。 [实施报告](acceptance/stage-06/6a/implementation.md) · [证据索引](acceptance/stage-06/6a/evidence/index.json)
+- 独立 Reviewer 批准 G-04 的夹具绑定。研判及权限驱动单独登记其 10 项、2 项未完成断言和退出码 2。受管 JVM 的单一固定收据故障不能覆盖不同研判及审批故障。 [独立审查](acceptance/stage-06/6a/execution-binding-review.md) · [批准记录](acceptance/stage-06/execution-binding-reviews.json)
+- 七项设备兼容调整已记录有限批准及逐路径前后摘要。可信匹配器与冻结变更校验均拒绝，修订未应用，原始第一层契约、开工时间和受保护文件保留。状态为 **6A 收尾部分完成，建议暂不进入 6B**。 [有限变更记录](acceptance/stage-06/6a/claim-audit-amendment-01.json)

@@ -13,12 +13,36 @@
           "source": "backend/bootstart/src/test/java/com/trs/studio/RulePropagationIntegrationTest.java",
           "sha256": "02941c2c6caab372d7ba052638e18a820947672baff4eb478b40186843cd0e21",
           "cases": {
-            "frozenAgentResponseUsesItsOwnClockAndDurableRequestIdentity": ["S6-01", "S6-13", "S6-14", "S6-16", "S6-23"],
-            "agentResponseCannotTargetAnAgentOutsideTheFrozenHierarchy": ["S6-12", "S6-17"],
-            "deterministicWorkSettlesBeforeSameTimeReasoningAndPriorityIsStable": ["S6-01", "S6-15", "S6-16"],
-            "requestAndSourceAreAtomicAndStartedRequestSurvivesCheckpointFailure": ["G-10", "S6-02", "S6-18"],
-            "requestBudgetLeavesTheThirdSourceUnfinishedWithoutCallingTheModel": ["S6-02", "S6-22"],
-            "compatibleRequestsMergeAndHistoricalForkKeepsOnlyKnownSources": ["S6-14", "S6-17", "S6-21"]
+            "frozenAgentResponseUsesItsOwnClockAndDurableRequestIdentity": [
+              "S6-01",
+              "S6-13",
+              "S6-14",
+              "S6-16",
+              "S6-23"
+            ],
+            "agentResponseCannotTargetAnAgentOutsideTheFrozenHierarchy": [
+              "S6-12",
+              "S6-17"
+            ],
+            "deterministicWorkSettlesBeforeSameTimeReasoningAndPriorityIsStable": [
+              "S6-01",
+              "S6-15",
+              "S6-16"
+            ],
+            "requestAndSourceAreAtomicAndStartedRequestSurvivesCheckpointFailure": [
+              "G-10",
+              "S6-02",
+              "S6-18"
+            ],
+            "requestBudgetLeavesTheThirdSourceUnfinishedWithoutCallingTheModel": [
+              "S6-02",
+              "S6-22"
+            ],
+            "compatibleRequestsMergeAndHistoricalForkKeepsOnlyKnownSources": [
+              "S6-14",
+              "S6-17",
+              "S6-21"
+            ]
           }
         },
         {
@@ -26,7 +50,10 @@
           "source": "backend/bootstart/src/test/java/com/trs/simulation/runtime/KnowledgeTaskGatewayTest.java",
           "sha256": "2cc1d0eb5cc595059fcb5633eda83d9fa40e13a52f47ec337185ab35748ae254",
           "cases": {
-            "explicitReasoningCandidateHasItsOwnScopeAndApprovalCausality": ["S6-17", "S6-20"]
+            "explicitReasoningCandidateHasItsOwnScopeAndApprovalCausality": [
+              "S6-17",
+              "S6-20"
+            ]
           }
         }
       ],
@@ -38,14 +65,131 @@
       "sha256": "553802446b4c4a2690c3a053cb4168358585b2fc8c12adb277ebdea127f494d1",
       "evidence": "evidence/jvm-request-recovery.json",
       "cases": {
-        "before-enqueue": ["S6-18"],
-        "before-claim": ["S6-18"],
-        "before-model": ["S6-18"],
-        "during-model": ["S6-19"],
-        "pause-during-model": ["S6-19"],
-        "after-action": ["S6-19"]
+        "before-enqueue": [
+          "S6-18"
+        ],
+        "before-claim": [
+          "S6-18"
+        ],
+        "before-model": [
+          "S6-18"
+        ],
+        "during-model": [
+          "S6-19"
+        ],
+        "pause-during-model": [
+          "S6-19"
+        ],
+        "after-action": [
+          "S6-19"
+        ]
       },
       "gateBinding": "PENDING_REVIEWER_TYPED_RECOVERY_OUTPUT"
     }
-  ]
+  ],
+  "closeout": {
+    "testedFixtureCommit": "aac089946d3b0f1c4f3b6e1784a0747964428324",
+    "reviewerRecord": "../execution-binding-reviews.json",
+    "approvedBindingPassedTransitionProbe": true,
+    "bindingPaths": [
+      {
+        "verificationId": "STAGE6-REQUEST",
+        "path": [
+          "verification",
+          45,
+          "capture",
+          "fixtures"
+        ],
+        "beforeSha256": "ce98164f9c179d8fa7598957b2a0f9bd21fd9c100fa2489f22ad92f2cf04aa79",
+        "afterSha256": "32e094ef2e5ba380d6f7406c99e4b88a213ed5be10109dff046b396f3988f173",
+        "command": [
+          "python",
+          "review-fixtures/stage-06/run-junit.py",
+          "request"
+        ],
+        "fixtures": {
+          "review-fixtures/stage-06/run-junit.py": "212bcd7e5d07f373deebb726146cd176a500347ad29c8731c15ea2e95318a6cc",
+          "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6RequestTest.java": "429384430f4de8716b479446e5a2b7bdd53ccddd1c96fae6041b40fc6ec10d06",
+          "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6ApprovalScenario.java": "a821149faf1bebf860270723c2f29f94e9c4eb938a02d87b0866b8a6e80eb899"
+        },
+        "typeChecked": true,
+        "reviewStatus": "PARTIAL",
+        "assertions": "evidence/closeout-request-assertions.json",
+        "unresolvedAssertions": [
+          "s6-02-observed",
+          "s6-14-observed",
+          "s6-15-observed",
+          "s6-17-observed",
+          "s6-18-observed",
+          "s6-19-observed",
+          "s6-20-observed",
+          "s6-21-observed",
+          "s6-22-observed",
+          "s6-23-observed"
+        ],
+        "commandExit": 2
+      },
+      {
+        "verificationId": "STAGE6-AUTHORITY",
+        "path": [
+          "verification",
+          37,
+          "capture",
+          "fixtures"
+        ],
+        "beforeSha256": "373e6aeaa977705bd043acdafd74dc4367e46337821fe858fd7e703c46bef5d3",
+        "afterSha256": "0f977c7caa693582a80c9951d692ed9b03ff6d4791213b786c92e709639529cc",
+        "command": [
+          "python",
+          "review-fixtures/stage-06/run-junit.py",
+          "authority"
+        ],
+        "fixtures": {
+          "review-fixtures/stage-06/run-junit.py": "212bcd7e5d07f373deebb726146cd176a500347ad29c8731c15ea2e95318a6cc",
+          "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6AuthorityTest.java": "5f5fd4015d02780a3b07d609a76601fc63154665dadc2d9b3b420aabde344eeb",
+          "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6RequestTest.java": "429384430f4de8716b479446e5a2b7bdd53ccddd1c96fae6041b40fc6ec10d06",
+          "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6ApprovalScenario.java": "a821149faf1bebf860270723c2f29f94e9c4eb938a02d87b0866b8a6e80eb899"
+        },
+        "typeChecked": true,
+        "reviewStatus": "PARTIAL",
+        "assertions": "evidence/closeout-authority-assertions.json",
+        "unresolvedAssertions": [
+          "s6-17-observed",
+          "s6-22-observed"
+        ],
+        "commandExit": 2
+      },
+      {
+        "verificationId": "STAGE6-GATE-TEST",
+        "path": [
+          "verification",
+          40,
+          "capture",
+          "fixtures"
+        ],
+        "beforeSha256": "4035f7348ec96fd8a72fc4cf201dc8ca7f27cb10cf46e6e349b4b7abee3436af",
+        "afterSha256": "f9d2899bf1b4613ee9ad59219c04d3449bcc8242c84ebab2610d1faa03f1748b",
+        "command": [
+          "python",
+          "review-fixtures/stage-06/gate-regression.py"
+        ],
+        "fixtures": {
+          "review-fixtures/stage-06/gate-regression.py": "efa31baf34ba807f19ff3021d1c55c9adf7ea637411d6167f8499a2296bf7e4b"
+        },
+        "typeChecked": true,
+        "reviewStatus": "APPROVED",
+        "assertions": "evidence/closeout-gate-assertions.json",
+        "unresolvedAssertions": [],
+        "commandExit": 0
+      }
+    ],
+    "otherVerifications": {
+      "STAGE6-JVM-RECOVERY": "BLOCKED_MANAGED_RECEIPT_PROFILE_CANNOT_BIND_DISTINCT_FAULTS",
+      "STAGE6-REGRESSION-PROOF": "PARTIAL_6A_OBSERVATIONS_ARCHIVED_TYPED_FORMAL_DRIVER_PENDING",
+      "STAGE6-LIVE-LLM": "NOT_APPLICABLE_BY_FROZEN_CONDITION",
+      "STAGE6-LIVE-MCP": "NOT_APPLICABLE_BY_FROZEN_CONDITION",
+      "STAGE6-BROWSER": "DEFERRED_TO_6B",
+      "STAGE6-DEVICE-E2E": "DEFERRED_TO_6C_AND_TRACKED_AMENDMENT_BLOCKER"
+    }
+  }
 }

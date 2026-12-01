@@ -8,3 +8,19 @@
 - Reviewer 检查了冻结设备场景的事件名。实现已对齐 `REASONING_REQUEST_ENQUEUED`。同一可信匹配器仍拒绝真实的 `REASONING_REQUEST_CLAIMED`。七项对照及排除 6C 整体执行的说明已归档。 [设备兼容证据](evidence/device-audit-compatibility.json)
 
 状态为 **PARTIAL**。本批记录保留可追溯的补充证据，完整执行槽位未获独立批准。
+
+## 6A 收尾独立复核
+
+独立会话 `/root/closeout_reviewer` 于 2026-12-01T17:37:40.245144+08:00 登记批准决定，于 17:42:51.572204+08:00 补充核对取消和最终 G-04 报告。时间按门禁记录的微秒精度保存。
+
+| 验证 | 独立审查结论 |
+| --- | --- |
+| `STAGE6-GATE-TEST` | **APPROVED**。槽位 `["verification",40,"capture","fixtures"]` 的前后摘要已登记。最终报告绑定 `aac089946d3b0f1c4f3b6e1784a0747964428324`，101 个测试通过，可信定义和类型化断言校验均通过。 |
+| `STAGE6-REQUEST`、`STAGE6-AUTHORITY` | **PARTIAL**。实测 JUnit 16 项和 4 项均通过。完整冻结断言仍有缺口，驱动分别返回 2，Reviewer 未批准这两个完整绑定。 |
+| `STAGE6-JVM-RECOVERY` | **BLOCKED**。可信受管捕获固定执行 `action-receipt-insert`、`DISABLE_SYNC`、`sync_st`。它只对一次故障及其恢复取证，并按两个 phase 将同一观测映射到不同断言。保留实际各故障点，未将这一故障证明复制给不同请求及审批场景。 |
+| `STAGE6-REGRESSION-PROOF` 中 6A 部分 | **PARTIAL**。已核对独立真实运行、不同故障前后、历史分支和审批结果。正式状态投影及共享 Reviewer 驱动仍待绑定；6B、6C 观察项继续按原检查点延期。 |
+| 七项设备审计事件修订 | **BLOCKED**。七条 `eventMatch.auxiliary` 路径均不属于可延期执行绑定，保护校验拒绝用第二层替代修改。固定审计类型集合也拒绝 `REASONING_REQUEST_CLAIMED`。同一真实请求的恢复可出现两次领取，同时保持既有收据和业务效果次数。 |
+
+补充真实证据经 Reviewer 核对。审批 JVM PID 为 20372 和 40740，三个不同的 runId 分别完成批准、拒绝和过期；三例恢复时钟和原 Action 收据均不变，仅批准例发生图谱扩展。取消观测核对同一 run/request 的 lease 清空、状态和收据；延迟回复发送期间连接取消，证据没有覆盖服务端收到过期 Action 的情况。 [JVM 审批证据](evidence/approval-recovery.json) · [取消证据](evidence/cancel-lease.json)
+
+**整体为 PARTIAL，建议暂不进入 6B。** 已批准的物理槽位进入独立绑定记录，部分验证和结构性阻塞分别登记。 [批准记录](../execution-binding-reviews.json) · [执行绑定清单](execution-bindings.json) · [有限批准及版本记录](claim-audit-amendment-01.json)
