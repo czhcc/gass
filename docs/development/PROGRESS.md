@@ -289,3 +289,14 @@
 - 正式开发分支为 `feat/stage-06-task-agents-workbench`，基线为 `e5f717dd6725715609748ae30c9f5a715531c103`。已登记两份 V3.0 指南摘要、前五阶段准入、可信门禁 `46b1164adda4b4a7b81ee2bb966fd212e13ab9bc` 及证据契约 v2。 [基线与实际测试](acceptance/stage-06/baseline.json)
 - 基线实跑通过后端 175 项、前端 86 项、门禁 70 项、Spotless、生产构建、架构、五阶段历史重放及真实 Chrome/JVM 隔离 CLI。逐项核对 151 个生产最低覆盖；草案登记 154 条检查，含三项门禁缺陷专项回归。最终必验数量由批准的冻结清单确定。
 - 实施顺序为 6A 事件驱动任务智能体、6B 可视化推演工作台、6C 综合业务推演闭环，分别自测后统一独立验收。真实 LLM、真实业务 MCP、预算及独立夹具和报告绑定待确认。当前状态为开工准备，等待项目负责人批准最终草案并完成冻结。 [验收清单草案及待确认事项](acceptance/stage-06/check-manifest.draft.json)
+
+## 第六阶段验收清单冻结前预检（阻塞）
+
+- 修订草案保留 154 项检查和 358 条原验证关联。已登记 65 个场景变体、历史夹具来源、阶段 3 参数化测试方法及 Maven 全量 XML 证据方案。原草案字节及摘要已归档。
+- 已实测真实基线工作台的登录、HTTP、SSE 和 DOM，以及隔离 Maven、GRAPH、EVIDENCE 和阶段 3 专项。当前 v2 仍无法完整表达真实工作台的动态路由、认证快照与多源证据，主及逐故障点恢复和剩余夹具仍待绑定。
+- 独立 Reviewer 复跑输出一致。46 个命令定义中 36 个结构通过，10 个仍待绑定。S6-C01 建议纳入，S6-C02 建议暂不纳入，均待项目负责人分别确认。冻结审查结论为阻塞，当前仍处于开工准备。 [冻结前审查](acceptance/stage-06/pre-freeze-review.md) · [逐项结构预检](acceptance/stage-06/pre-freeze/precheck-results.json)
+
+## 第六阶段开工阻塞专项实施（待独立验证）
+
+- 负责人批准两层冻结流程及真实产品最小门禁适配。指南升级 V3.1，保留 V3.0 原字节、154 项检查、358 条原关联、65 个场景变体及 151 项最低覆盖。 [批准记录](acceptance/stage-06/pre-freeze-resolution-approval.json)
+- 本轮开发自测完成两层冻结保护、真实认证和动态浏览器观测、真实 SQLite 故障回滚及双 JVM 同库恢复。隔离真实产品 CLI 与原隔离 CLI 均退出 0，`nextStageAllowed=false`。正式开工仍待独立验证、负责人对真实服务与预算的决定、重新登记及第一层批准。 [实施报告](acceptance/stage-06/pre-freeze-resolution-implementation.md) · [证据索引](acceptance/stage-06/resolution-evidence/evidence-index.json)

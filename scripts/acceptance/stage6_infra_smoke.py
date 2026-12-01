@@ -11,6 +11,8 @@ import sys
 
 import capture_stage6 as capture
 import stage_gate as gate
+import stage6_binding as binding
+import stage6_product as product
 import stage6_gate as stage6
 
 
@@ -292,13 +294,15 @@ trace = {"runId": os.environ["STAGE6_RUN_ID"], "sourceCommit": os.environ["STAGE
 
 
 def clone(source, target):
-    gate.git(source, "clone", "--quiet", "--shared", "--no-checkout", str(source), str(target))
+    gate.git(source, "clone", "--quiet", "--shared", "--no-checkout", source.as_posix(), target.as_posix())
     gate.git(target, "-c", "core.autocrlf=false", "checkout", "--quiet", "--detach", "HEAD")
 
 
-def initialize(root, history):
+def initialize(root, history, *, real_product=False):
     source = root / "sample-source"
     clone(history, source)
+    if real_product or (source / "docs/development/acceptance/stage-06/baseline.json").exists():
+        gate.git(source, "-c", "core.autocrlf=false", "checkout", "--quiet", "--detach", stage6.PRODUCT_BASELINE)
     tools = source / "scripts/acceptance"
     gate.git(source, "config", "user.name", "Infrastructure Fixture")
     gate.git(source, "config", "user.email", "fixture@example.invalid")
@@ -309,9 +313,15 @@ def initialize(root, history):
         hashes[f"scripts/acceptance/{name}"] = stage6.digest(original)
     with (source / ".gitignore").open("a", encoding="utf-8") as ignored:
         ignored.write("\n/java-build/\n/front-build/\n")
-    (source / ".stage6-infrastructure-fixture").write_text(stage6.SAMPLE_MARKER + "\n", encoding="utf-8")
-    fixtures = {"Sample.java": JAVA, "index.html": HTML, "browser.mjs": BROWSER,
-                "restart.py": RESTART, "build_front.py": BUILD_FRONT, "regression.py": REGRESSION}
+    marker = stage6.PRODUCT_SAMPLE_MARKER if real_product else stage6.SAMPLE_MARKER
+    (source / ".stage6-infrastructure-fixture").write_text(marker + "\n", encoding="utf-8")
+    if real_product:
+        filenames = ("stage6_product_fixture.mjs", "stage6_product_recovery_fixture.py")
+        fixtures = {f"scripts/acceptance/{name}": Path(__file__).with_name(name).read_text(encoding="utf-8")
+                    for name in filenames}
+    else:
+        fixtures = {"Sample.java": JAVA, "index.html": HTML, "browser.mjs": BROWSER,
+                    "restart.py": RESTART, "build_front.py": BUILD_FRONT, "regression.py": REGRESSION}
     for name, code in fixtures.items():
         (source / name).write_bytes(code.encode())
     gate.git(source, "-c", "core.autocrlf=false", "add", ".")
@@ -380,6 +390,52 @@ def definition_for(ident, fixtures, *, single=False):
             "runtime": {"cycles": cycles, "builds": builds, "services": services}}
 
 
+def product_definitions(fixtures):
+    backend = {"argv": ["mvn", "-B", "clean", "package"], "cwd": "backend",
+               "artifact": "backend/bootstart/target/bootstart-0.0.1-SNAPSHOT.jar"}
+    live_jvm = {"argv": ["java", "-jar", "{backendArtifact}", "--server.address=127.0.0.1",
+                         "--server.port={backendPort}", "--spring.datasource.url=jdbc:sqlite:{database}"],
+                "readyPath": "/api/auth/me", "readyStatus": 401}
+    scenes = [
+        {"id": "workbench", "strategy": "distinct", "boundary": "document", "navigationPath": "/#/studio"},
+        {"id": "workbench-reload", "strategy": "distinct", "boundary": "document",
+         "navigationPath": "/?refresh=independent#/studio"},
+        {"id": "workbench-same-document", "strategy": "distinct", "boundary": "same-document",
+         "navigationPath": "/?refresh=independent#/studio"},
+        {"id": "workbench-shared", "strategy": "reuse", "source": "workbench"},
+    ]
+    browser_script = "scripts/acceptance/stage6_product_fixture.mjs"
+    browser = {
+        "argv": ["node", browser_script], "cwd": ".", "fixtures": {browser_script: fixtures[browser_script]},
+        "runtime": {"cycles": 1, "builds": {"backend": backend, "frontend": {
+            "argv": ["pnpm", "build"], "cwd": "frontend", "artifact": "frontend/dist"}},
+            "services": {"backend": live_jvm, "frontend": {
+                "argv": ["python", "scripts/acceptance/stage6_product_proxy.py", "{frontendPort}",
+                         "{frontendArtifact}", "{backendPort}"], "readyPath": "/"},
+                "browser": definition_for("STAGE6-BROWSER", {})["runtime"]["services"]["browser"]}},
+        "outputs": {"ASSERTIONS": ["cycle-1/assertions.json"], "BROWSER_TRACE": ["cycle-1/browser.json"],
+                    "HTTP_SSE_TRACE": ["cycle-1/http.json"], "SCREENSHOT": ["cycle-1/screen.png"]},
+        "proof": {"browser": {"profile": product.PROFILE, "event": "simulation", "seed": "information-demo",
+                              "scenarios": scenes, "dom": {
+                                  "runId": {"selector": "select[aria-label]", "property": "value"},
+                                  "version": {"selector": "[data-testid=world-version]", "suffixInteger": True},
+                              }},
+                  "assertions": {scene["id"]: {"scene": scene["id"], "expected": {
+                      "state": {"simulationTime": index + 1 if index < 3 else 1}}} for index, scene in enumerate(scenes)}},
+    }
+    recovery_script = "scripts/acceptance/stage6_product_recovery_fixture.py"
+    recovery = {
+        "argv": ["python", recovery_script], "cwd": ".", "fixtures": {recovery_script: fixtures[recovery_script]},
+        "runtime": {"cycles": 2, "builds": {"backend": backend}, "services": {"backend": live_jvm}},
+        "outputs": {"ASSERTIONS": ["cycle-1/assertions.json", "cycle-2/assertions.json"],
+                    "STATE_TRACE": ["cycle-1/state.json", "cycle-2/state.json"]},
+        "proof": {"recovery": {"profile": product.PROFILE, "commandId": "baseline-recovery",
+                               "action": "DISABLE_SYNC", "target": "sync_st", "faultPoint": "action-receipt-insert"},
+                  "assertions": {"persisted-rows-1": {"phase": "fault"}, "persisted-rows-2": {"phase": "recovered"}}},
+    }
+    return browser, recovery
+
+
 def collect(source, root, request, tools, check_id):
     output = root / request["verificationId"].lower()
     if capture.execute(source, request, output, tools) != 0:
@@ -432,7 +488,7 @@ def reject_changed_runtime(root, source, definition):
     return verified
 
 
-def freeze_sample(source, baseline, pin, fixtures, *, single=False):
+def freeze_sample(source, baseline, pin, fixtures, *, single=False, real_product=False):
     browser = definition_for("STAGE6-BROWSER", fixtures, single=single)
     device = definition_for("STAGE6-DEVICE-E2E", fixtures)
     checks = [
@@ -443,6 +499,13 @@ def freeze_sample(source, baseline, pin, fixtures, *, single=False):
         ("S6-37", "STAGE6-DEVICE-E2E", "candidate", list(device["proof"]["assertions"]), device),
         ("S6-38", "STAGE6-REGRESSION-PROOF", "candidate", ["actual-receipt"], definition_for("STAGE6-REGRESSION-PROOF", fixtures)),
     ]
+    shared = "browser-shares-first"
+    if real_product:
+        browser, recovery = product_definitions(fixtures)
+        shared = "workbench-shared"
+        checks = [checks[0], ("S6-04", "STAGE6-BROWSER", "candidate",
+                             [scene for scene in browser["proof"]["assertions"] if scene != shared], browser),
+                  ("S6-18", "STAGE6-JVM-RECOVERY", "candidate", ["persisted-rows-1", "persisted-rows-2"], recovery)]
     area = source / "docs/development/acceptance/stage-06"
     capture.write_json(area / "baseline.json", {"baselineCommit": baseline, "scope": "infrastructure-fixture"})
     frozen = datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -474,13 +537,17 @@ def freeze_sample(source, baseline, pin, fixtures, *, single=False):
     manifest["checks"].append({"id": "G-13", "required": True, "applicability": "ALWAYS", "verificationIds": ["STAGE-GATE"]})
     manifest["checks"].append({"id": "S6-05", "required": True, "applicability": "ALWAYS",
                                "verificationIds": ["STAGE6-BROWSER"],
-                               "assertions": {"STAGE6-BROWSER": ["browser-shares-first"]}})
+                               "assertions": {"STAGE6-BROWSER": [shared]}})
     manifest["verification"].append({"id": "STAGE-GATE", "required": True, "target": "gate"})
+    if real_product:
+        freeze_product_contract(source, area, manifest)
     draft = {**manifest, "status": "DRAFT", "conditions": [{"id": c["id"], "proposedEnabled": c["enabled"]} for c in conditions]}
     capture.write_json(area / "check-manifest.draft.json", draft)
     manifest["approval"] = {"status": "APPROVED", "approverRole": "项目负责人", "approvedAt": frozen,
                             "source": "Infrastructure fixture only", "statement": "Synthetic end-to-end gate test",
                             "approvedDraftSha256": capture.file_digest(area / "check-manifest.draft.json")}
+    if real_product:
+        manifest["approval"]["approvedAt"] = manifest["frozenAt"]
     path = area / "check-manifest.json"
     capture.write_json(path, manifest)
     checksum = capture.file_digest(path)
@@ -491,6 +558,42 @@ def freeze_sample(source, baseline, pin, fixtures, *, single=False):
                                                "candidateCommit": candidate, "checkManifestSha256": checksum,
                                                "registeredAt": capture.now()})
     return area, manifest, checksum, candidate, checks
+
+
+def freeze_product_contract(source, area, manifest):
+    first = manifest["frozenAt"]
+    manifest["execution"]["budgets"] = {"maxOutputTokensPerCall": 128, "maxModelRequestsPerRun": 20,
+                                        "maxActiveRuntimeSeconds": 60, "enforceTotalOutputReservation": True,
+                                        "maxReservedOutputTokensPerRun": 256, "maxReasoningRequestsPerRun": 2,
+                                        "maxDelegationsPerReasoningRequest": 1}
+    manifest["execution"]["reviewPolicy"] = {"role": "REVIEWER", "independent": True}
+    view = binding.manifest_contract_view(manifest)
+    path = ["verification", 1, "capture", "fixtures"]
+    view["verification"][1]["capture"]["fixtures"] = None
+    contract = area / "business-contract.json"
+    capture.write_json(contract, {"schemaVersion": 1, "stage": 6, "frozenAt": first,
+                                  "manifest": view, "executionBindings": [path]})
+    gate.git(source, "-c", "core.autocrlf=false", "add", contract.relative_to(source).as_posix())
+    gate.git(source, "commit", "-qm", "Record synthetic first-layer test contract")
+    commit = gate.git(source, "rev-parse", "HEAD").stdout.strip()
+    digest = capture.file_digest(contract)
+    review = area / "execution-binding-reviews.json"
+    reviewed = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    capture.write_json(review, {"schemaVersion": 1, "businessContractSha256": digest, "reviews": [{
+        "path": path, "reviewerRole": "REVIEWER", "sessionId": "synthetic-binding-selftest", "status": "APPROVED",
+        "reviewedAt": reviewed, "beforeSha256": binding.checksum(None),
+        "afterSha256": binding.checksum(manifest["verification"][1]["capture"]["fixtures"]),
+    }]})
+    gate.git(source, "-c", "core.autocrlf=false", "add", review.relative_to(source).as_posix())
+    manifest["frozenAt"] = reviewed
+    manifest["execution"]["businessContract"] = {"path": binding.BUSINESS_FILE, "sha256": digest, "commit": commit,
+                                                 "reviews": {"path": review.relative_to(source).as_posix(),
+                                                             "sha256": capture.file_digest(review)}}
+    approval = source.parent / "synthetic-owner-approval.json"
+    capture.write_json(approval, {"schemaVersion": 1, "stage": 6, "contractCommit": commit, "contractSha256": digest,
+                                  "status": "APPROVED", "approverRole": "项目负责人",
+                                  "source": "isolated synthetic CLI control only", "approvedAt": first})
+    os.environ[binding.OWNER_APPROVAL_ENV] = str(approval)
 
 
 def execute_cli(root, source, trusted, report_name, expected=None, *, fixture=True):
@@ -515,6 +618,36 @@ def replace_control(path, value, run):
         return run()
     finally:
         path.write_bytes(original)
+
+
+def product_runtime_controls(root, source, baseline, index_path, index):
+    controls = (
+        ("STAGE6-BROWSER", "scene-reuse", lambda runtime: runtime["cycles"][0]["observed"]["browserWindows"].pop(1),
+         "missing distinct product browser execution"),
+        ("STAGE6-BROWSER", "untrusted-session", lambda runtime:
+         runtime["cycles"][0]["observed"]["productAuthentication"].update(invalidSessionRead=200),
+         "authentication and access isolation"),
+        ("STAGE6-BROWSER", "wrong-run", lambda runtime:
+         runtime["cycles"][0]["observed"]["browserWindows"][0]["dom"].update(runId="another-run"),
+         "differs from the actual run"),
+        ("STAGE6-BROWSER", "wrong-upstream", lambda runtime:
+         runtime["cycles"][0]["observed"]["proxyRoutes"].clear(), "no verified forwarding"),
+        ("STAGE6-JVM-RECOVERY", "wrong-database", lambda runtime: runtime["cycles"][1]["databaseBefore"].update(inode=0),
+         "same database"),
+        ("STAGE6-JVM-RECOVERY", "fault-not-triggered", lambda runtime:
+         runtime["cycles"][0]["observed"]["productRecovery"]["action"].update(status=200),
+         "fault or transaction rollback was not observed"),
+    )
+    for ident, label, edit, expected in controls:
+        asset = next(row for row in index["evidence"] if row["kind"] == "COMMAND_METADATA"
+                     and Path(row["path"]).parent.name == ident.lower())
+        path = Path(asset["path"])
+        metadata = gate.load_json(path)
+        edit(metadata["runtime"])
+        changed = copy.deepcopy(index)
+        next(row for row in changed["evidence"] if row["id"] == asset["id"])["sha256"] = stage6.digest(json_bytes(metadata))
+        replace_control(path, metadata, lambda: replace_control(
+            index_path, changed, lambda: execute_cli(root, source, baseline, "cli-product-" + label, expected)))
 
 
 def json_bytes(value):
@@ -548,12 +681,13 @@ def rewrite_indexed_output(index_path, index, outcome, edit, run):
     ))
 
 
-def smoke(root, tools, history, *, single=False):
+def smoke(root, tools, history, *, single=False, real_product=False, dependencies=None):
     if any(part.startswith("attempt-") for part in root.parts):
         raise ValueError("use a dedicated infrastructure directory")
     root.mkdir(parents=True)
-    source, baseline, pin, fixtures = initialize(root, history)
-    area, manifest, manifest_hash, candidate, checks = freeze_sample(source, baseline, pin, fixtures, single=single)
+    source, baseline, pin, fixtures = initialize(root, history, real_product=real_product)
+    area, manifest, manifest_hash, candidate, checks = freeze_sample(
+        source, baseline, pin, fixtures, single=single, real_product=real_product)
     runner = root / "runner"
     clone(source, runner)
     (root / "approved-tools").mkdir()
@@ -565,7 +699,22 @@ def smoke(root, tools, history, *, single=False):
     started = capture.now()
     evidence, commands, actual_checks = [], [], []
     for check_id, ident, target, _, definition in checks:
-        paths, command = collect(runner, root, {**identity, "verificationId": ident, "definition": definition, "target": target},
+        checkout = runner
+        if real_product and ident != "INPUT":
+            checkout = root / ("source-" + ident.lower())
+            clone(source, checkout)
+            if ident == "STAGE6-BROWSER":
+                frontend = checkout / "frontend"
+                if dependencies:
+                    gate.git(checkout, "check-ignore", "frontend/node_modules/")
+                    if os.name == "nt":
+                        subprocess.run(["cmd.exe", "/d", "/c", "mklink", "/J", str(frontend / "node_modules"),
+                                        str(dependencies)], check=True, stdout=subprocess.DEVNULL)
+                    else:
+                        (frontend / "node_modules").symlink_to(dependencies, target_is_directory=True)
+                else:
+                    subprocess.run([tools["pnpm"], "install", "--frozen-lockfile"], cwd=frontend, check=True)
+        paths, command = collect(checkout, root, {**identity, "verificationId": ident, "definition": definition, "target": target},
                                  tools, check_id)
         evidence.extend(paths)
         commands.append(command)
@@ -601,6 +750,13 @@ def smoke(root, tools, history, *, single=False):
         execute_cli(root, source, baseline, "cli-single-navigation", "browser execution boundary missing")
         return
     positive = execute_cli(root, source, baseline, "cli-positive")
+    if real_product:
+        execute_cli(root, source, baseline, "cli-formal-refusal", "may not be mixed", fixture=False)
+        owner = Path(os.environ[binding.OWNER_APPROVAL_ENV])
+        replace_control(owner, {**gate.load_json(owner), "contractSha256": "0" * 64},
+                        lambda: execute_cli(root, source, baseline, "cli-owner-mismatch", "independently approved"))
+        product_runtime_controls(root, source, baseline, index_path, index)
+        return
     negative = reject_changed_runtime(root, runner, definition_for("STAGE6-JVM-RECOVERY", fixtures))
     execute_cli(root, source, baseline, "cli-formal-refusal", "may not be mixed", fixture=False)
     missing = next(item for item in evidence if item["kind"] == "HTTP_SSE_TRACE")
@@ -699,15 +855,28 @@ def main():
     parser.add_argument("--java", required=True, type=Path)
     parser.add_argument("--chrome", required=True, type=Path)
     parser.add_argument("--node", required=True, type=Path)
-    parser.add_argument("--sqlite-jar", required=True, type=Path)
+    parser.add_argument("--sqlite-jar", type=Path)
+    parser.add_argument("--real-product", action="store_true")
+    parser.add_argument("--mvn", type=Path)
+    parser.add_argument("--pnpm", type=Path)
+    parser.add_argument("--frontend-dependencies", type=Path)
     parser.add_argument("--history-repo", type=Path, default=Path(__file__).resolve().parents[2])
     parser.add_argument("--single-navigation", action="store_true", help="run the real one-navigation rejection control")
     args = parser.parse_args()
-    os.environ["SAMPLE_SQLITE_JAR"] = str(args.sqlite_jar.resolve())
+    if args.real_product:
+        if args.single_navigation or not args.mvn or not args.pnpm:
+            parser.error("the real product control requires Maven and pnpm")
+    elif not args.sqlite_jar:
+        parser.error("the original isolated fixture requires its SQLite JDBC jar")
+    else:
+        os.environ["SAMPLE_SQLITE_JAR"] = str(args.sqlite_jar.resolve())
     java = args.java.resolve()
     javac = java.with_name("javac" + java.suffix)
-    smoke(args.output.resolve(), {"java": str(java), "javac": str(javac), "chrome": str(args.chrome), "node": str(args.node)},
-          args.history_repo.resolve(), single=args.single_navigation)
+    tools = {"java": str(java), "javac": str(javac), "chrome": str(args.chrome), "node": str(args.node)}
+    if args.real_product:
+        tools.update(mvn=str(args.mvn.resolve()), pnpm=str(args.pnpm.resolve()))
+    smoke(args.output.resolve(), tools, args.history_repo.resolve(), single=args.single_navigation,
+          real_product=args.real_product, dependencies=args.frontend_dependencies.resolve() if args.frontend_dependencies else None)
     print("Infrastructure control completed; this report grants no stage admission.")
     return 0
 

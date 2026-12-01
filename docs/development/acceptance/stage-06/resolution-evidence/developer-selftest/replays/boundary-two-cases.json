@@ -1,0 +1,92 @@
+{
+  "expected": "reject second navigation without independent execution",
+  "actualCli": {
+    "schemaVersion": 1,
+    "stage": 6,
+    "attempt": 1,
+    "status": "PASSED",
+    "exitCode": 0,
+    "nextStageAllowed": false,
+    "startedAt": "2026-12-01T01:44:48.989375+00:00",
+    "endedAt": "2026-12-01T01:44:54.877110+00:00",
+    "reason": null,
+    "baselineCommit": "bd64480ec9f0015c238fba6175d5b0b7cba379f3",
+    "candidateCommit": "5b5a5e0d82ab5a78f37df521375127202a1f300f",
+    "checkoutHead": "5b5a5e0d82ab5a78f37df521375127202a1f300f",
+    "checkManifestSha256": "7ac930f47656ef23e6bc2d785301aab0e47622739f6b8af88488643fc273c075",
+    "evidenceIndexSha256": "96b12918c4abf6f5c7e19e0a4635545f46f80c3ae374e65d3561201fcbc13c69",
+    "reviewerPayloadSha256": "69233b138e4ac5acd7b88da5dca1b702298f602079605d9eaa5d0b0512022d41",
+    "gateImplementationSha256": "08c878ee60efb1f92fc53b797885194f476d4494cb1169c06c2324147ab8385b",
+    "reviewerSessionId": "developer-infrastructure-selftest",
+    "requiredChecks": 4,
+    "requiredCommandRuns": 3,
+    "verifiedEvidenceFiles": 23,
+    "testReports": {},
+    "infrastructureCommit": "bd64480ec9f0015c238fba6175d5b0b7cba379f3",
+    "executionMode": "infrastructure"
+  },
+  "frozenScenarios": [
+    "browser-reads-managed-backend",
+    "second-navigation-fresh-sse"
+  ],
+  "claimedScenarios": [
+    {
+      "id": "browser-reads-managed-backend",
+      "httpRef": "7844.2",
+      "sseRef": "message:7844.3:1",
+      "rendered": {
+        "rows": 1,
+        "pid": 69600,
+        "receipts": [
+          "receipt-1"
+        ]
+      }
+    },
+    {
+      "id": "second-navigation-fresh-sse",
+      "httpRef": "7844.2",
+      "sseRef": "message:7844.3:1",
+      "rendered": {
+        "rows": 1,
+        "pid": 69600,
+        "receipts": [
+          "receipt-1"
+        ]
+      }
+    }
+  ],
+  "observed": [
+    {
+      "id": "7844.2",
+      "kind": "HTTP",
+      "method": "GET",
+      "address": "http://127.0.0.1:57802/state",
+      "status": 200,
+      "body": {
+        "rows": 1,
+        "pid": 69600,
+        "receipts": [
+          "receipt-1"
+        ]
+      }
+    },
+    {
+      "id": "message:7844.3:1",
+      "kind": "SSE",
+      "address": "http://127.0.0.1:57802/events",
+      "status": 200,
+      "mimeType": "text/event-stream",
+      "event": "proof",
+      "eventId": "1",
+      "requestId": "7844.3",
+      "data": {
+        "rows": 1,
+        "pid": 69600,
+        "receipts": [
+          "receipt-1"
+        ]
+      }
+    }
+  ],
+  "fixturePageNavigations": 1
+}

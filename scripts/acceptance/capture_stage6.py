@@ -18,6 +18,7 @@ from urllib.request import build_opener, HTTPRedirectHandler, ProxyHandler
 
 import stage_gate as gate
 import stage6_observe as observe
+import stage6_product as product
 
 
 IDENTITY_FIELDS = ("mode", "candidateCommit", "sourceCommit", "attempt", "sessionId",
@@ -215,12 +216,16 @@ def browser_observer(output, browser, backend, contract, tools, env):
     output.mkdir()
     (output / "requests").mkdir()
     write_json(output / "dom-contract.json", contract["dom"])
+    product_mode = contract.get("profile") == product.PROFILE
     write_json(output / "scene-contract.json", {
         "slots": [row["id"] for row in contract["scenarios"] if row["strategy"] == "distinct"],
-        "state": backend + contract["statePath"],
+        "boundaries": {row["id"]: row["boundary"] for row in contract["scenarios"]
+                       if product_mode and row["strategy"] == "distinct"},
+        "state": None if product_mode else backend + contract["statePath"],
     })
     args = actual_argv(["node", str(Path(__file__).with_name("stage6_browser_observe.mjs")),
-                        browser, str(output), backend + contract["httpPath"], backend + contract["ssePath"]], {}, tools)
+                        browser, str(output), "" if product_mode else backend + contract["httpPath"],
+                        "" if product_mode else backend + contract["ssePath"]], {}, tools)
     log = output / "observer.log"
     with log.open("xb") as stream:
         process = subprocess.Popen(args, cwd=output, env=env, stdout=stream, stderr=subprocess.STDOUT)
@@ -244,6 +249,12 @@ def browser_observer(output, browser, backend, contract, tools, env):
 def runtime_steps(repo, source, definition, output, values, tools, env, perform):
     runtime = definition["runtime"]
     contract = definition.get("proof", {})
+    product_browser = contract.get("browser", {}).get("profile") == product.PROFILE
+    product_recovery = contract.get("recovery", {}).get("profile") == product.PROFILE
+    if product_browser or product_recovery:
+        from secrets import token_hex
+        local_password = token_hex(24)
+    recovery_run = intervention = None
     record = {"schemaVersion": 1, "builds": {}, "cycles": []}
     for role, config in runtime["builds"].items():
         path = scoped(repo, config["artifact"])
@@ -266,6 +277,8 @@ def runtime_steps(repo, source, definition, output, values, tools, env, perform)
         values["cycleOutput"].mkdir()
         cycle_env = {**env, "STAGE6_CYCLE": str(number), "STAGE6_CYCLE_OUTPUT": str(values["cycleOutput"]),
                      "STAGE6_DATABASE": str(db)}
+        if product_browser:
+            cycle_env["STAGE6_PROXY_OBSERVATIONS"] = str(values["cycleOutput"] / "proxy")
         with ExitStack() as services:
             transactions = []
             if "protocol" in contract:
@@ -282,7 +295,11 @@ def runtime_steps(repo, source, definition, output, values, tools, env, perform)
                     build = record["builds"][role]
                     verify_artifact(Path(build["path"]), build["sha256"])
                 values[f"{role}Port"] = free_port()
-                service = services.enter_context(launch(role, config, repo, output, values, tools, cycle_env, number))
+                service_env = cycle_env
+                if role == "backend" and (product_browser or product_recovery):
+                    service_env = {**cycle_env, "STUDIO_ADMIN_PASSWORD": local_password,
+                                   "STUDIO_MODEL_KEY_FILE": str(output / "isolated.model.key")}
+                service = services.enter_context(launch(role, config, repo, output, values, tools, service_env, number))
                 cycle["services"][role] = service
                 cycle_env[f"STAGE6_{role.upper()}_URL"] = service["address"]
                 cycle_env[f"STAGE6_{role.upper()}_PID"] = str(service["pid"])
@@ -290,23 +307,40 @@ def runtime_steps(repo, source, definition, output, values, tools, env, perform)
                     service["artifactSha256"] = record["builds"][role]["sha256"]
             backend = cycle_env["STAGE6_BACKEND_URL"]
             observations = {}
-            if "recovery" in contract:
+            if product_recovery:
+                client, _cookie, authenticated = product.login(backend, local_password)
+                observations["productAuthentication"] = authenticated
+                measured, recovery_run, intervention = product.recovery_step(
+                    client, backend, db, contract["recovery"], recovery_run, intervention)
+                observations["productRecovery"] = measured
+                cycle_env["STAGE6_GASS_RUN"] = recovery_run
+            elif "recovery" in contract:
                 recovery = contract["recovery"]
                 observations["before"] = observe.snapshot(HTTP, backend, recovery["statePath"])
                 if number == 1:
                     observations["fault"] = observe.json_exchange(HTTP, backend + recovery["faultPath"], "POST")
             if "browser" in contract:
                 devtools = values["cycleOutput"] / "devtools"
-                with browser_observer(devtools, cycle_env["STAGE6_BROWSER_URL"], backend, contract["browser"], tools, cycle_env) as target:
+                observer_env = cycle_env
+                if product_browser:
+                    client, cookie, authenticated = product.login(backend, local_password)
+                    observations["productAuthentication"] = authenticated
+                    run_id = product.seed_information(client, backend) if contract["browser"].get("seed") == "information-demo" else ""
+                    cycle_env["STAGE6_GASS_RUN"] = run_id
+                    observer_env = {**cycle_env, "STAGE6_GASS_BROWSER": "1", "STAGE6_GASS_COOKIE": "=".join(cookie)}
+                with browser_observer(devtools, cycle_env["STAGE6_BROWSER_URL"], backend, contract["browser"], tools, observer_env) as target:
                     browser_env = {**cycle_env, "STAGE6_BROWSER_TARGET": target,
                                    "STAGE6_BROWSER_CHECKPOINTS": str(devtools / "requests")}
                     if "state" in contract:
                         browser_env["STAGE6_DATABASE_IDENTITY"] = json.dumps(database_identity(db))
                     step = perform(values, browser_env, output / f"command-{number}.log")
                 observations["browserWindows"] = gate.load_json(devtools / "windows.json")
+                if product_browser:
+                    observations["proxyRoutes"] = [gate.load_json(path) for path in
+                                                   sorted(Path(cycle_env["STAGE6_PROXY_OBSERVATIONS"]).glob("*.json"))]
             else:
                 step = perform(values, cycle_env, output / f"command-{number}.log")
-            if "recovery" in contract:
+            if "recovery" in contract and not product_recovery:
                 observations["after"] = observe.snapshot(HTTP, backend, contract["recovery"]["statePath"])
             if "protocol" in contract:
                 observations["transactions"] = list(transactions)
@@ -359,6 +393,8 @@ def execute(repo, request, output, tools):
     if "runtime" in definition:
         exit_code, runtime = runtime_steps(repo, identity["sourceCommit"], definition, output, values, tools, env, perform)
         steps = [cycle["command"] for cycle in runtime["cycles"]]
+        if exit_code == 0:
+            product.write_reports(identity, definition, runtime, output, write_json, file_digest)
     else:
         step = perform(values, env, output / "command.log")
         exit_code, steps, runtime = step["exitCode"], [step], None

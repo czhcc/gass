@@ -1,0 +1,255 @@
+{
+  "testedCommitFromGit": "46b1164adda4b4a7b81ee2bb966fd212e13ab9bc",
+  "captureSession": "independent-review-03-eb7305b0975ebf1e",
+  "sampleVerdict": {
+    "schemaVersion": 1,
+    "stage": 6,
+    "attempt": 1,
+    "status": "PASSED",
+    "exitCode": 0,
+    "nextStageAllowed": false,
+    "startedAt": "2026-12-01T01:38:57.308561+00:00",
+    "endedAt": "2026-12-01T01:39:02.561994+00:00",
+    "reason": null,
+    "baselineCommit": "bf29f5c071c22c334351c11ad0ff4266e56ed29a",
+    "candidateCommit": "689fa42907365745e5ba424f1d10a3b96bf44eee",
+    "checkoutHead": "689fa42907365745e5ba424f1d10a3b96bf44eee",
+    "checkManifestSha256": "8a2da997f12aae3f2c88f768bd1d82750ef351bfedbc1d6cce97012b0ac8e419",
+    "evidenceIndexSha256": "37fcd2327a571d645e0e878c07ae45cdc89308e5010b5469348d1bada9c54256",
+    "reviewerPayloadSha256": "99eed859677d5e26d039238b617481c7de529cee7c7ea59aa052ffe6f3927621",
+    "gateImplementationSha256": "08c878ee60efb1f92fc53b797885194f476d4494cb1169c06c2324147ab8385b",
+    "reviewerSessionId": "independent-review-03-eb7305b0975ebf1e",
+    "requiredChecks": 7,
+    "requiredCommandRuns": 5,
+    "verifiedEvidenceFiles": 40,
+    "testReports": {
+      "STAGE6-REGRESSION-PROOF-run": {
+        "total": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "suites": 1
+      }
+    },
+    "infrastructureCommit": "bf29f5c071c22c334351c11ad0ff4266e56ed29a",
+    "executionMode": "infrastructure"
+  },
+  "browsingObservationRefs": [
+    {
+      "id": "browser-reads-managed-backend",
+      "httpRef": "58724.2",
+      "sseRef": "message:58724.3:1",
+      "rendered": {
+        "rows": 1,
+        "pid": 2680,
+        "receipts": [
+          "receipt-1"
+        ]
+      }
+    },
+    {
+      "id": "browser-navigation-two",
+      "httpRef": "58724.6",
+      "sseRef": "message:58724.7:1",
+      "rendered": {
+        "rows": 1,
+        "pid": 2680,
+        "receipts": [
+          "receipt-1"
+        ]
+      }
+    },
+    {
+      "id": "browser-shares-first",
+      "httpRef": "58724.2",
+      "sseRef": "message:58724.3:1",
+      "rendered": {
+        "rows": 1,
+        "pid": 2680,
+        "receipts": [
+          "receipt-1"
+        ]
+      }
+    }
+  ],
+  "actualCDPWindows": [
+    {
+      "id": "browser-reads-managed-backend",
+      "start": 2,
+      "end": 38,
+      "navigation": {
+        "frame": "BCA2FAA2DE876DAC616FD81E3AC53042",
+        "loader": "9DDBF4427EB09EC3231E9804CB9CBFC5",
+        "url": "http://127.0.0.1:64635/?scene=1&backend=http%3A%2F%2F127.0.0.1%3A50698",
+        "sequence": 9
+      },
+      "network": [
+        {
+          "frame": "BCA2FAA2DE876DAC616FD81E3AC53042",
+          "loader": "9DDBF4427EB09EC3231E9804CB9CBFC5",
+          "requestSequence": 12,
+          "responseSequence": 27,
+          "sequence": 27,
+          "value": {
+            "id": "58724.2",
+            "kind": "HTTP",
+            "method": "GET",
+            "address": "http://127.0.0.1:50698/state",
+            "status": 200,
+            "body": {
+              "rows": 1,
+              "pid": 2680,
+              "receipts": [
+                "receipt-1"
+              ]
+            }
+          }
+        },
+        {
+          "frame": "BCA2FAA2DE876DAC616FD81E3AC53042",
+          "loader": "9DDBF4427EB09EC3231E9804CB9CBFC5",
+          "requestSequence": 14,
+          "responseSequence": 22,
+          "sequence": 24,
+          "value": {
+            "id": "message:58724.3:1",
+            "kind": "SSE",
+            "address": "http://127.0.0.1:50698/events",
+            "status": 200,
+            "mimeType": "text/event-stream",
+            "event": "proof",
+            "eventId": "1",
+            "requestId": "58724.3",
+            "data": {
+              "rows": 1,
+              "pid": 2680,
+              "receipts": [
+                "receipt-1"
+              ]
+            }
+          }
+        }
+      ],
+      "dom": {
+        "rows": 1,
+        "pid": 2680,
+        "receipts": [
+          "receipt-1"
+        ]
+      },
+      "before": {
+        "method": "GET",
+        "address": "http://127.0.0.1:50698/state",
+        "status": 200,
+        "body": {
+          "rows": 1,
+          "pid": 2680,
+          "receipts": [
+            "receipt-1"
+          ]
+        }
+      },
+      "state": {
+        "method": "GET",
+        "address": "http://127.0.0.1:50698/state",
+        "status": 200,
+        "body": {
+          "rows": 1,
+          "pid": 2680,
+          "receipts": [
+            "receipt-1"
+          ]
+        }
+      }
+    },
+    {
+      "id": "browser-navigation-two",
+      "start": 38,
+      "end": 67,
+      "navigation": {
+        "frame": "BCA2FAA2DE876DAC616FD81E3AC53042",
+        "loader": "301894F63B4BD9C5410F905C53C57D58",
+        "url": "http://127.0.0.1:64635/?scene=2&backend=http%3A%2F%2F127.0.0.1%3A50698",
+        "sequence": 45
+      },
+      "network": [
+        {
+          "frame": "BCA2FAA2DE876DAC616FD81E3AC53042",
+          "loader": "301894F63B4BD9C5410F905C53C57D58",
+          "requestSequence": 48,
+          "responseSequence": 59,
+          "sequence": 59,
+          "value": {
+            "id": "58724.6",
+            "kind": "HTTP",
+            "method": "GET",
+            "address": "http://127.0.0.1:50698/state",
+            "status": 200,
+            "body": {
+              "rows": 1,
+              "pid": 2680,
+              "receipts": [
+                "receipt-1"
+              ]
+            }
+          }
+        },
+        {
+          "frame": "BCA2FAA2DE876DAC616FD81E3AC53042",
+          "loader": "301894F63B4BD9C5410F905C53C57D58",
+          "requestSequence": 50,
+          "responseSequence": 54,
+          "sequence": 56,
+          "value": {
+            "id": "message:58724.7:1",
+            "kind": "SSE",
+            "address": "http://127.0.0.1:50698/events",
+            "status": 200,
+            "mimeType": "text/event-stream",
+            "event": "proof",
+            "eventId": "1",
+            "requestId": "58724.7",
+            "data": {
+              "rows": 1,
+              "pid": 2680,
+              "receipts": [
+                "receipt-1"
+              ]
+            }
+          }
+        }
+      ],
+      "dom": {
+        "rows": 1,
+        "pid": 2680,
+        "receipts": [
+          "receipt-1"
+        ]
+      },
+      "before": {
+        "method": "GET",
+        "address": "http://127.0.0.1:50698/state",
+        "status": 200,
+        "body": {
+          "rows": 1,
+          "pid": 2680,
+          "receipts": [
+            "receipt-1"
+          ]
+        }
+      },
+      "state": {
+        "method": "GET",
+        "address": "http://127.0.0.1:50698/state",
+        "status": 200,
+        "body": {
+          "rows": 1,
+          "pid": 2680,
+          "receipts": [
+            "receipt-1"
+          ]
+        }
+      }
+    }
+  ]
+}

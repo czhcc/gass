@@ -1,0 +1,106 @@
+import copy
+from datetime import datetime, timezone
+import hashlib
+import json
+import unittest
+
+import stage_gate as gate
+import stage6_binding as binding
+
+
+def digest(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
+
+
+class BindingTest(unittest.TestCase):
+    def setUp(self):
+        self.base = {
+            "stage": 6, "baselineCommit": "a" * 40, "plans": {}, "scope": {},
+            "previousStages": [1, 2, 3, 4, 5], "prerequisiteRecords": [],
+            "checks": [{"id": "S6-01", "required": True, "expected": "one receipt",
+                        "scenario": "one event", "scenarioVariants": ["retry"],
+                        "minimumEvidence": "JUnit and real state", "verificationIds": ["REQUEST"]}],
+            "conditions": [{"id": "EXTERNAL-MODEL", "enabled": False}],
+            "execution": {"budgets": {"maxOutputTokensPerCall": 128, "maxModelRequestsPerRun": 20,
+                                      "maxActiveRuntimeSeconds": 60, "enforceTotalOutputReservation": True,
+                                      "maxReservedOutputTokensPerRun": 256, "maxReasoningRequestsPerRun": 2,
+                                      "maxDelegationsPerReasoningRequest": 1},
+                          "reviewPolicy": {"role": "REVIEWER", "independent": True}},
+            "verification": [{"id": "REQUEST", "required": True, "target": "candidate",
+                              "capture": {"fixtures": None, "argv": ["python", "driver.py"],
+                                          "proof": {"assertions": {"case": {"expected": 1}}}}}],
+        }
+        self.slot = ["verification", 0, "capture", "fixtures"]
+        self.approval = {"status": "APPROVED", "approverRole": "项目负责人", "source": "fixture",
+                         "approvedAt": "2026-01-01T00:00:00+00:00"}
+        self.contract = {"schemaVersion": 1, "stage": 6, "frozenAt": "2026-01-01T01:00:00+00:00",
+                         "manifest": self.base, "executionBindings": [self.slot]}
+        self.final = copy.deepcopy(self.base)
+        self.final["verification"][0]["capture"]["fixtures"] = {"driver.py": "b" * 64}
+        self.final["frozenAt"] = "2026-01-01T04:00:00+00:00"
+        self.final["approval"] = {"approvedAt": "2026-01-01T03:00:00+00:00"}
+        self.reviews = [{"path": self.slot, "reviewerRole": "REVIEWER", "sessionId": "independent",
+                         "reviewedAt": "2026-01-01T02:00:00+00:00", "status": "APPROVED",
+                         "beforeSha256": digest(None), "afterSha256": digest({"driver.py": "b" * 64})}]
+
+    def verify(self):
+        binding.verify_transition(self.contract, self.approval, self.final, self.reviews,
+                                  datetime(2026, 1, 1, 1, 30, tzinfo=timezone.utc))
+
+    def test_reviewed_fixture_binding(self):
+        self.verify()
+
+    def test_scope_assertion_condition_and_budget_are_immutable(self):
+        for edit in (
+            lambda x: x["checks"].clear(), lambda x: x["checks"][0]["scenarioVariants"].clear(),
+            lambda x: x["checks"][0].update(expected="any receipt"),
+            lambda x: x["checks"][0].update(minimumEvidence="note"),
+            lambda x: x["checks"][0]["verificationIds"].append("OTHER"),
+            lambda x: x["conditions"][0].update(enabled=True),
+            lambda x: x["execution"]["budgets"].update(maxModelRequestsPerRun=10),
+            lambda x: x["execution"]["reviewPolicy"].update(independent=False),
+        ):
+            with self.subTest(edit=edit):
+                final = copy.deepcopy(self.final)
+                edit(self.final)
+                with self.assertRaises(gate.GateError):
+                    self.verify()
+                self.final = final
+
+    def test_contract_cannot_exclude_an_entire_check_or_assertion(self):
+        for path in (["checks", 0], ["verification", 0, "capture", "proof", "assertions"]):
+            self.contract["executionBindings"] = [path]
+            with self.assertRaises(gate.GateError):
+                self.verify()
+
+    def test_missing_or_unrelated_review_is_rejected(self):
+        saved = copy.deepcopy(self.reviews)
+        self.reviews.clear()
+        with self.assertRaises(gate.GateError):
+            self.verify()
+        self.reviews = saved
+        self.reviews[0]["afterSha256"] = "c" * 64
+        with self.assertRaises(gate.GateError):
+            self.verify()
+
+    def test_review_before_first_layer_or_after_second_approval_is_rejected(self):
+        for time in ("2026-01-01T00:30:00+00:00", "2026-01-01T03:30:00+00:00"):
+            self.reviews[0]["reviewedAt"] = time
+            with self.assertRaises(gate.GateError):
+                self.verify()
+
+    def test_unauthorized_first_approval_and_chronology(self):
+        self.approval["approverRole"] = "REVIEWER"
+        with self.assertRaises(gate.GateError):
+            self.verify()
+        self.approval["approverRole"] = "项目负责人"
+        self.approval["approvedAt"] = "2026-01-01T02:00:00+00:00"
+        with self.assertRaises(gate.GateError):
+            self.verify()
+
+    def test_existing_fixture_or_minimum_junit_method_cannot_be_replaced(self):
+        pinned = {"original.py": "a" * 64}
+        self.base["verification"][0]["capture"]["fixtures"] = pinned
+        self.reviews[0]["beforeSha256"] = digest(pinned)
+        with self.assertRaisesRegex(gate.GateError, "existing execution minimum"):
+            self.verify()

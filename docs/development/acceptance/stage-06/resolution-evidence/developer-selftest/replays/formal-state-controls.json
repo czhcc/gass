@@ -1,0 +1,50 @@
+[
+  {
+    "case": "formal-bound-and-legal-shared-receipt",
+    "code": 0,
+    "expected": 0,
+    "reason": null
+  },
+  {
+    "case": "original-non-json-placeholder",
+    "code": 1,
+    "expected": 1,
+    "reason": "state trace is not valid JSON"
+  },
+  {
+    "case": "valid-json-no-state",
+    "code": 2,
+    "expected": 2,
+    "reason": "state trace or actual measured state is missing"
+  },
+  {
+    "case": "changed-state",
+    "code": 1,
+    "expected": 1,
+    "reason": "state trace differs from actual measured state"
+  },
+  {
+    "case": "previous-run-state",
+    "code": 1,
+    "expected": 1,
+    "reason": "state trace differs from the current execution"
+  },
+  {
+    "case": "unrelated-passed-junit-test",
+    "code": 1,
+    "expected": 1,
+    "reason": "assertion balance-and-receipt does not cite its verified observations"
+  },
+  {
+    "case": "observed-state-does-not-match-frozen-expectation",
+    "code": 1,
+    "expected": 1,
+    "reason": "frozen state differs for balance-and-receipt"
+  },
+  {
+    "case": "review-references-assertion-without-verified-state",
+    "code": 2,
+    "expected": 2,
+    "reason": "report not bound to the captured execution"
+  }
+]

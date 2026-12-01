@@ -9,7 +9,9 @@ from urllib.parse import quote
 import xml.etree.ElementTree as ET
 
 import stage_gate as gate
+import stage6_binding as binding
 import stage6_evidence as evidence
+import stage6_product as product
 from capture_stage6 import IDENTITY_FIELDS, artifact_digest, database_identity, scoped
 
 
@@ -18,6 +20,8 @@ PROTECTED_FILES = (
     "test_stage_gate.py", "test_stage6_gate.py", "test_stage6_capture.py", "stage6_infra_smoke.py",
     "stage6_evidence.py", "stage6_observe.py", "stage6_browser_observe.mjs", "test_stage6_evidence.py",
     "test_stage6_redesign.py",
+    "stage6_binding.py", "test_stage6_binding.py", "stage6_product.py", "test_stage6_product.py",
+    "stage6_product_proxy.py",
 )
 RUN_ID = re.compile(r"[0-9a-f]{32}")
 LEGACY_COMPARISONS = {"HTTP-COMPARE", "DB-REOPEN"}
@@ -192,15 +196,22 @@ def verify_content_definition(ident, definition, minimum, *, sample):
     fields = set()
     if "browser" in proof:
         browser = proof["browser"]
-        slots = evidence.browser_slots(browser["scenarios"])
-        evidence.validate_browser({**browser, "scenarios": list(slots)})
+        product_mode = browser.get("profile") == product.PROFILE
+        slots = product.slots(browser) if product_mode else evidence.browser_slots(browser["scenarios"])
+        if not product_mode:
+            evidence.validate_browser({**browser, "scenarios": list(slots)})
+        allowed = {"state", "event", "dom"} if product_mode else set(browser["stateFields"])
         gate.require({rule.get("scene") for rule in assertions.values()} == slots.keys()
                      and all(isinstance(rule.get("expected"), dict) and rule["expected"]
-                             and set(rule["expected"]) <= set(browser["stateFields"]) for rule in assertions.values()),
+                             and rule["expected"].keys() <= allowed for rule in assertions.values()),
                      "browser scenes do not cover frozen assertion rules")
         fields.update(("scene", "expected"))
     if "recovery" in proof:
-        evidence.validate_recovery(proof["recovery"])
+        recovery = proof["recovery"]
+        if recovery.get("profile") == product.PROFILE:
+            product.validate_recovery(recovery)
+        else:
+            evidence.validate_recovery(recovery)
         gate.require({rule.get("phase") for rule in assertions.values()} == {"fault", "recovered"},
                      "recovery assertion rules must cover fault and recovered phases")
         fields.add("phase")
@@ -264,10 +275,13 @@ def verify_service_definition(runtime, profile):
 
 
 SAMPLE_MARKER = "STAGE6_INFRASTRUCTURE_FIXTURE_V1"
+PRODUCT_SAMPLE_MARKER = "STAGE6_REAL_GASS_FIXTURE_V1"
+PRODUCT_BASELINE = "e5f717dd6725715609748ae30c9f5a715531c103"
 SAMPLE_COVERAGE = {"G-01": {"INPUT"}, "G-13": {"STAGE-GATE"},
                    "S6-04": {"STAGE6-BROWSER"}, "S6-18": {"STAGE6-JVM-RECOVERY"},
                    "S6-37": {"STAGE6-DEVICE-E2E"}, "S6-38": {"STAGE6-REGRESSION-PROOF"},
                    "S6-05": {"STAGE6-BROWSER"}}
+PRODUCT_SAMPLE_COVERAGE = {key: value for key, value in SAMPLE_COVERAGE.items() if key not in {"S6-37", "S6-38"}}
 
 
 def require_evidence_version(execution):
@@ -287,12 +301,28 @@ def validate_frozen(repo, manifest, checks, verification, trusted_sha, tools, *,
     is_sample = manifest["execution"].get("mode") == "infrastructure"
     gate.require(sample == is_sample, "infrastructure fixture and formal Stage 6 inputs may not be mixed")
     if sample:
+        markers = []
         for revision in (manifest["baselineCommit"], manifest["candidateCommit"]):
             stamp = git_blob(repo, revision, ".stage6-infrastructure-fixture").decode().strip()
-            gate.require(stamp == SAMPLE_MARKER, "isolated infrastructure fixture marker missing")
-        gate.require(checks.keys() == SAMPLE_COVERAGE.keys()
-                     and verification.keys() == set.union(*SAMPLE_COVERAGE.values()),
+            markers.append(stamp)
+        gate.require(markers[0] == markers[1] and markers[0] in {SAMPLE_MARKER, PRODUCT_SAMPLE_MARKER},
+                     "isolated infrastructure fixture marker missing")
+        product_sample = markers[0] == PRODUCT_SAMPLE_MARKER
+        catalog = PRODUCT_SAMPLE_COVERAGE if product_sample else SAMPLE_COVERAGE
+        if product_sample:
+            gate.require(gate.git_ancestor(repo, PRODUCT_BASELINE, manifest["baselineCommit"])
+                         and not gate.git(repo, "diff", "--name-only", PRODUCT_BASELINE,
+                                          manifest["candidateCommit"], "--", "backend", "frontend").stdout.strip(),
+                         "real product fixture differs from the fixed GASS baseline")
+            binding.verify_frozen(repo, manifest, git_blob)
+        gate.require(checks.keys() == catalog.keys() and verification.keys() == set.union(*catalog.values()),
                      "incomplete infrastructure sample freeze")
+    else:
+        product_sample = False
+        binding.verify_frozen(repo, manifest, git_blob)
+        gate.require(len(checks) == 154 and sum(len(check["verificationIds"]) for check in checks.values()) == 358
+                     and sum(len(check.get("scenarioVariants", [])) for check in checks.values()) == 65,
+                     "committed Stage 6 business scope differs")
     gate.require(manifest["previousStages"] == [1, 2, 3, 4, 5]
                  and manifest["prerequisiteRecords"] == spec["prerequisites"],
                  "Stage 6 requires all five approved historical records")
@@ -300,7 +330,7 @@ def validate_frozen(repo, manifest, checks, verification, trusted_sha, tools, *,
         gate.require(gate.git_ancestor(repo, reference["candidateCommit"], manifest["baselineCommit"]),
                      f"historical candidate is not in baseline history for stage {reference['stage']}")
     historical = historical_coverage(repo, trusted_sha, spec)
-    verify_coverage(checks, SAMPLE_COVERAGE if sample else required_coverage(spec, historical))
+    verify_coverage(checks, catalog if sample else required_coverage(spec, historical))
     conditions = gate.index_by_id(manifest["conditions"], "Stage 6 condition")
     for ident in {"EXTERNAL-MODEL", "EXTERNAL-MCP"}:
         condition = conditions[ident]
@@ -328,7 +358,20 @@ def validate_frozen(repo, manifest, checks, verification, trusted_sha, tools, *,
             gate.require(entry["target"] == target, f"legacy verification target differs for {ident}")
         if condition and not conditions[condition]["enabled"]:
             continue
-        verify_definition(entry, profile, sample=sample)
+        verify_definition(entry, profile, sample=sample and not product_sample)
+        for kind in ("browser", "recovery"):
+            definition = entry["capture"].get("proof", {}).get(kind)
+            if definition is not None:
+                registered = profile["productProfile"]
+                gate.require(registered == product.PROFILE
+                             and (definition.get("profile") == registered if product_sample or not sample
+                                  else "profile" not in definition),
+                             "registered product evidence profile is required")
+        if entry["capture"].get("proof", {}).get("browser", {}).get("profile") == product.PROFILE:
+            frontend = entry["capture"]["runtime"]["services"]["frontend"]["argv"]
+            gate.require(frontend == ["python", "scripts/acceptance/stage6_product_proxy.py", "{frontendPort}",
+                                      "{frontendArtifact}", "{backendPort}"],
+                         "real product profile requires approved same-origin forwarding")
         if condition and conditions[condition]["enabled"]:
             approved = conditions[condition]["approval"].get("service")
             observed = entry["capture"]["proof"]["protocol"]
@@ -519,9 +562,20 @@ def verify_content(capture, reports, definition, logs):
     facts = {ident: set() for ident in contract.get("assertions", {})}
     sources = set()
     if "browser" in contract:
-        verify_browser_facts(contract, cycles[1], validated, facts)
+        if contract["browser"].get("profile") == product.PROFILE:
+            product.verify_browser(contract, cycles[1], validated, facts)
+        else:
+            verify_browser_facts(contract, cycles[1], validated, facts)
         sources.update(reports["BROWSER_TRACE"] | reports["HTTP_SSE_TRACE"])
-    if "recovery" in contract:
+    if contract.get("recovery", {}).get("profile") == product.PROFILE:
+        product.verify_recovery(contract["recovery"], cycles)
+        for number, cycle in cycles.items():
+            gate.require(validated["STATE_TRACE"][number] == [cycle["observed"]["productRecovery"]],
+                         "product recovery trace differs from independently observed execution")
+        for ident, rule in contract["assertions"].items():
+            facts[ident].add("recovery:" + rule["phase"])
+        sources.update(reports["STATE_TRACE"])
+    elif "recovery" in contract:
         proof_cycles = []
         for number, cycle in cycles.items():
             measured = cycle.get("observed", {})
