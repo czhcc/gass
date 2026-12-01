@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "status": "DRAFT_PENDING_REVIEW",
-  "contractSha256": "e44de65176d581cd75498962e09885da1093f9ca7f915983dc7c05c09a9c33b2",
+  "contractSha256": "53cd7791f3bb84510b9ea5ee86535b399cd735abdbfd0943269541c40fe621cc",
   "phaseRules": {
     "BASELINE": "锁定已恢复的历史 fixture 摘要、最小方法、工具及独立实测。后续仅补隔离输出和实际候选的执行证据。",
     "6A": "后端 API、队列、收据、研判、权限、服务故障和本地协议的物理执行绑定",
@@ -2428,7 +2428,7 @@
           "selector"
         ]
       ],
-      "currentBindingStatus": "TYPE_ORACLES_PARTIALLY_READY_EXACT_EVENT_ARRAY_PENDING"
+      "currentBindingStatus": "BUSINESS_EVENT_RULES_PREPARED_DEFER_PHYSICAL_BINDINGS"
     },
     {
       "id": "STAGE6-GATE-TEST",
@@ -3918,8 +3918,8 @@
     }
   ],
   "preFreezeBlockers": [
-    "负责人确认确定性业务及本地协议预算，首层冻结并明确授权 6A。真实联调配置和费用独立审批。",
-    "12 项设备业务事件语义已登记。可信工具仍要求独立全量原始事件数组精确匹配，业务子序列和 Reviewer 对账不可替代。"
+    "解决 STAGE6-DEVICE-E2E 多运行前态采集冲突：现有 null seed 首窗没有前态，后续切换运行时前态属于上一运行。这不是允许的 448 个物理绑定路径能解决的事项。",
+    "确认可信版本和技术基线并批准最终草案；记录首层正式冻结及明确 6A 授权。"
   ],
   "secondLayerRequired": [
     "捕获定义和已启用 profile 全量结构校验",
@@ -3929,6 +3929,6 @@
   ],
   "scenarioOracleIndex": {
     "path": "docs/development/acceptance/stage-06/business-contract-precheck/scene-oracles.json",
-    "sha256": "2429ca86ca2c90c0504cb1a658661e60c37e59846d2b3f6c99b9ac3cd4c2162d"
+    "sha256": "b5882001dd5fd6190c8e8ea54ac677389c74eb002940ee6d1daff69325eb2e83"
   }
 }

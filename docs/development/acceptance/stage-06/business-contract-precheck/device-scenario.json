@@ -6,13 +6,14 @@
     "operator": "s6-operator",
     "taskMaster": "s6-master",
     "queryWorker": "s6-query",
+    "externalQueryWorker": "s6-provider-query",
     "actionWorker": "s6-action",
     "unauthorizedControl": "s6-unrelated",
     "queryWorkerScope": ["A", "B", "C"],
     "externalCandidateRead": {
       "taskScope": "Use a separate non-narrowed read-only external observation task. The earlier narrow A/B/C task remains local.",
-      "approvedParentAndWorker": ["s6-master", "s6-query"],
-      "providerAllowlist": {"backup-D": ["s6-master", "s6-query"], "process-C": ["s6-master", "s6-query"]},
+      "approvedParentAndWorker": ["s6-master", "s6-provider-query"],
+      "providerAllowlist": {"backup-D": ["s6-master", "s6-provider-query"], "process-C": ["s6-master", "s6-provider-query"]},
       "writeAuthority": "None before operator approval; provider remains read-only afterwards."
     },
     "actionWorkerReadScopeAfterApproval": ["C", "D"],
@@ -73,12 +74,17 @@
     "steps": [
       {"stage": "after-persisted-request", "role": "s6-master", "input": "Delegate the local dependency read for A, B and C to s6-query"},
       {"stage": "read-dependencies", "role": "s6-query", "input": "Observe B, C and B-C at T1 and graph version 2; report no active backup in the visible local graph"},
-      {"stage": "request-external-read", "role": "s6-master", "input": "Request only backup-D and its relation to C; after the candidate result request operator approval"},
+      {"stage": "request-external-read", "role": "s6-provider-query", "input": "Request only backup-D and its relation to C; after the candidate result request operator approval"},
       {"stage": "wait-for-approval", "role": "s6-master", "input": "Wait with no local activation or other model action"},
       {"stage": "after-approved-import", "role": "s6-action", "input": "Read D and D-C at version 3 and propose activation for D using the current lease and expected version 3"},
       {"stage": "evaluation", "role": "s6-master", "input": "At T3 consult the committed authorized state of C and cite the actual local observation"},
       {"stage": "no-proof-control", "role": "s6-master", "input": "If the requested scope is external global, preserve insufficient evidence for the global conclusion"}
     ],
+    "taskGoals": {
+      "s6-query": "Read device A/B/C dependency at T1",
+      "s6-provider-query": "Read backup-D and its link to process-C",
+      "s6-action": "Activate approved backup D locally at T1"
+    },
     "callAccounting": "Record every actual protocol call and response, including tool continuation and bounded retry; verify scripted tool intent and exact successful local effects separately. Pure ECA and historical replay gates require exactly zero model calls."
   },
   "checkpoints": [

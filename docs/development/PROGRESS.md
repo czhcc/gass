@@ -337,3 +337,8 @@
 
 - 负责人已批准 S6-C01、S6-C02、S5-C01 在本阶段不适用，保留检查及原要求。可信门禁口径预检为 151 项适用、3 项不适用，确定性 Mock、AgentScope SDK 本地协议、本地 MCP、失败及安全对照和累计回归继续强制。真实联调单独批准。 [最终批准材料](acceptance/stage-06/business-contract-precheck/owner-decisions.md)
 - 12 项设备场景已补齐独立业务事件对账语义，现行可信门禁仍要求完整数组。修订草案 SHA-256 为 `e44de65176d581cd75498962e09885da1093f9ca7f915983dc7c05c09a9c33b2`。首层仍为 `FIRST_LAYER_FREEZE_BLOCKED`，确定性业务预算待确认，两层未冻结，6A 未开工。 [草案](acceptance/stage-06/business-contract.draft.json) · [场景索引](acceptance/stage-06/business-contract-precheck/scene-oracles.json)
+
+## 第六阶段设备事件匹配专项
+
+- 固定技术候选 `879110c4ca9a4dab42dafd6a69b7b53cf279e378` 通过定向独立验证。100 项门禁测试通过，含原 95 项，两层冻结保护保持。真实 GASS 设备隔离 CLI 正例退出 0，四项反例退出 1，全部 `nextStageAllowed=false`。完整设备原始事件及独立 SQLite 对账证据已归档。 [专项报告](acceptance/stage-06/business-contract-precheck/device-events-review.md) · [证据索引](acceptance/stage-06/business-contract-precheck/device-events-evidence/index.json)
+- 草案 SHA-256 `53cd7791f3bb84510b9ea5ee86535b399cd735abdbfd0943269541c40fe621cc`。12 项关键事件及两项精确模式、原验收范围、448 个延期路径及已批专项预算均已登记。在正式设备多运行场景下，受保护观察器仍缺同运行前态采集路径，首层仍未满足冻结条件。原可信和正式基线保留，新版本和基线待负责人确认，两层未冻结，6A 未开工。 [草案](acceptance/stage-06/business-contract.draft.json) · [拟登记](acceptance/stage-06/business-contract-precheck/device-events-baseline-proposal.json) · [批准材料](acceptance/stage-06/business-contract-precheck/owner-decisions.md)

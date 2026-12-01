@@ -3,7 +3,7 @@
   "sourceContractSHA256": "3785c77685a5a3df91ccdcd216fe457c0188c69822f26b33962361eadd1662bc",
   "deviceFixture": {
     "path": "docs/development/acceptance/stage-06/business-contract-precheck/device-scenario.json",
-    "sha256": "f686ac8c82e36f04a55bed4f3cc6e99a3b7780e8680b76580e09e109a8fcb903"
+    "sha256": "a018bc18a92433b3ee65627f6d053d584684fc24945660748ed65385a066da96"
   },
   "seedPolicy": {
     "captureSeed": null,
@@ -1114,7 +1114,7 @@
         "runId"
       ],
       "additionalMandatoryEvidence": "设备 checkpoint 前后 JSON、抽取并复算持久业务事件、独立 Mock/Provider、真实收据和权限。",
-      "observationLimit": "原始 /events 完整数组需要精确长度、顺序及元素字段。现有状态不携带 query/receipts，独立 Reviewer 能复核业务子序列和各原件，但不能替代该强制类型化数组。",
+      "observationLimit": "可信门禁核对完整 SQLite 和 /events 后匹配冻结的同运行事件。独立 Reviewer 继续核对原输入、控制支、跨运行因果、任务身份、预算和业务副作用。",
       "eventReconciliation": {
         "scope": "设备主链独立运行，从初始化到 T3/v6。对照实际运行 ID、原始事件与 SQLite 收据。",
         "criticalTimeline": [
@@ -1175,6 +1175,10 @@
           "外部写回",
           "PARTIAL 支持全图完成"
         ]
+      },
+      "deviceEventMatch": {
+        "mode": "key-business-events",
+        "contractCaseId": "e2e-n-observed"
       }
     },
     {
@@ -1376,7 +1380,7 @@
         "runId"
       ],
       "additionalMandatoryEvidence": "设备 checkpoint 前后 JSON、抽取并复算持久业务事件、独立 Mock/Provider、真实收据和权限。",
-      "observationLimit": "原始 /events 完整数组需要精确长度、顺序及元素字段。现有状态不携带 query/receipts，独立 Reviewer 能复核业务子序列和各原件，但不能替代该强制类型化数组。",
+      "observationLimit": "可信门禁核对完整 SQLite 和 /events 后匹配冻结的同运行事件。独立 Reviewer 继续核对原输入、控制支、跨运行因果、任务身份、预算和业务副作用。",
       "eventReconciliation": {
         "scope": "设备主链独立运行，从初始化到 T3/v6。对照实际运行 ID、原始事件与 SQLite 收据。",
         "criticalTimeline": [
@@ -1437,6 +1441,10 @@
           "外部写回",
           "PARTIAL 支持全图完成"
         ]
+      },
+      "deviceEventMatch": {
+        "mode": "key-business-events",
+        "contractCaseId": "s6-35-observed"
       }
     },
     {
@@ -1655,7 +1663,7 @@
         "relations"
       ],
       "additionalMandatoryEvidence": "各运行独立窗口、真实分支点、父子快照、来源、规则及覆盖修订，比较前后只读。",
-      "observationLimit": "原始 /events 完整数组需要精确长度、顺序及元素字段。现有状态不携带 query/receipts，独立 Reviewer 能复核业务子序列和各原件，但不能替代该强制类型化数组。",
+      "observationLimit": "可信门禁核对完整 SQLite 和 /events 后匹配冻结的同运行事件。独立 Reviewer 继续核对原输入、控制支、跨运行因果、任务身份、预算和业务副作用。",
       "eventReconciliation": {
         "scope": "同知识基线 T1/v3 分支，每个运行分开采集并独立回溯父截点。",
         "experimental": {
@@ -1682,6 +1690,10 @@
           "跨支修改",
           "回放引起 Action、模型或 Provider 调用"
         ]
+      },
+      "deviceEventMatch": {
+        "mode": "key-business-events",
+        "contractCaseId": "s6-36-same-baseline-fork"
       }
     },
     {
@@ -1884,7 +1896,7 @@
         "simulationTime"
       ],
       "additionalMandatoryEvidence": "各运行独立窗口、真实分支点、父子快照、来源、规则及覆盖修订，比较前后只读。",
-      "observationLimit": "原始 /events 完整数组需要精确长度、顺序及元素字段。现有状态不携带 query/receipts，独立 Reviewer 能复核业务子序列和各原件，但不能替代该强制类型化数组。",
+      "observationLimit": "可信门禁核对完整 SQLite 和 /events 后匹配冻结的同运行事件。独立 Reviewer 继续核对原输入、控制支、跨运行因果、任务身份、预算和业务副作用。",
       "eventReconciliation": {
         "scope": "同一运行 T1/v2 待确认至 T1/v3，按待确认前后独立事件坐标对账。",
         "orderedEffects": [
@@ -1901,6 +1913,10 @@
           "外部写回"
         ],
         "control": "另一分支未导入，UNKNOWN 保持。导入支为 PARTIAL，来源与修订可区分，导入不计入业务收益。"
+      },
+      "deviceEventMatch": {
+        "mode": "key-business-events",
+        "contractCaseId": "s6-36-different-coverage-fork"
       }
     },
     {
@@ -1938,7 +1954,7 @@
         "relations"
       ],
       "additionalMandatoryEvidence": "独立校验实际 proof、查询参数、完成事件、权限、时间和覆盖。复用第三阶段及第五阶段原样回归。",
-      "observationLimit": "原始 /events 完整数组需要精确长度、顺序及元素字段。现有状态不携带 query/receipts，独立 Reviewer 能复核业务子序列和各原件，但不能替代该强制类型化数组。",
+      "observationLimit": "可信门禁核对完整 SQLite 和 /events 后匹配冻结的同运行事件。独立 Reviewer 继续核对原输入、控制支、跨运行因果、任务身份、预算和业务副作用。",
       "eventReconciliation": {
         "scope": "逐个原样语料单独运行，固定评价 T0/v0，并沿用原始 14+6+19 与点查的各自 oracle。",
         "orderedEffects": [
@@ -1956,7 +1972,12 @@
           "外部覆盖不足时升级局部证据",
           "图谱业务写入"
         ]
-      }
+      },
+      "deviceEventMatch": {
+        "mode": "key-business-events",
+        "contractCaseId": "s6-37-leak-ranking-proof"
+      },
+      "browserJournalBoundary": "本窗口在暂停的旧式 T0/v0 独立运行上直接只读核对 graph_path 的有效参数和 person_a 终点，不启动推演或目标研判，仅有初始化记录。原样证明完成与拒绝对照在独立运行，原 14+6+19/外部点查及其真实服务端结论继续强制。"
     },
     {
       "verificationId": "STAGE6-DEVICE-E2E",
@@ -2282,7 +2303,7 @@
         "relations"
       ],
       "additionalMandatoryEvidence": "需要独立真实双 JVM、同 SQLite、逐故障点及实际队列/Action 收据；对照无故障轨迹。",
-      "observationLimit": "原始 /events 完整数组需要精确长度、顺序及元素字段。现有状态不携带 query/receipts，独立 Reviewer 能复核业务子序列和各原件，但不能替代该强制类型化数组。",
+      "observationLimit": "可信门禁核对完整 SQLite 和 /events 后匹配冻结的同运行事件。独立 Reviewer 继续核对原输入、控制支、跨运行因果、任务身份、预算和业务副作用。",
       "eventReconciliation": {
         "scope": "已成功激活后、研判完成前中断，从 T1/v4 恢复至 T3/v6。",
         "orderedEffects": [
@@ -2300,6 +2321,10 @@
           "取消或拒绝后继续变更",
           "过期、越权或超预算仍有业务效果"
         ]
+      },
+      "deviceEventMatch": {
+        "mode": "key-business-events",
+        "contractCaseId": "s6-38-observed"
       }
     },
     {
@@ -2518,7 +2543,7 @@
         "relations"
       ],
       "additionalMandatoryEvidence": "各运行独立窗口、真实分支点、父子快照、来源、规则及覆盖修订，比较前后只读。",
-      "observationLimit": "原始 /events 完整数组需要精确长度、顺序及元素字段。现有状态不携带 query/receipts，独立 Reviewer 能复核业务子序列和各原件，但不能替代该强制类型化数组。",
+      "observationLimit": "可信门禁核对完整 SQLite 和 /events 后匹配冻结的同运行事件。独立 Reviewer 继续核对原输入、控制支、跨运行因果、任务身份、预算和业务副作用。",
       "eventReconciliation": {
         "scope": "同知识基线 T1/v3 分支，每个运行分开采集并独立回溯父截点。",
         "experimental": {
@@ -2545,6 +2570,10 @@
           "跨支修改",
           "回放引起 Action、模型或 Provider 调用"
         ]
+      },
+      "deviceEventMatch": {
+        "mode": "key-business-events",
+        "contractCaseId": "e2e-n-device-drive-and-fork"
       }
     },
     {
@@ -2714,7 +2743,7 @@
         "runId"
       ],
       "additionalMandatoryEvidence": "设备 checkpoint 前后 JSON、抽取并复算持久业务事件、独立 Mock/Provider、真实收据和权限。",
-      "observationLimit": "原始 /events 完整数组需要精确长度、顺序及元素字段。现有状态不携带 query/receipts，独立 Reviewer 能复核业务子序列和各原件，但不能替代该强制类型化数组。",
+      "observationLimit": "可信门禁核对完整 SQLite 和 /events 后匹配冻结的同运行事件。独立 Reviewer 继续核对原输入、控制支、跨运行因果、任务身份、预算和业务副作用。",
       "eventReconciliation": {
         "scope": "关闭 REQUEST_AGENT 与文字目标，纯规则对照 T0/v0 到 T3/v3。",
         "orderedEffects": [
@@ -2732,6 +2761,10 @@
           "E 的业务变更",
           "同源事件重复产生业务效果"
         ]
+      },
+      "deviceEventMatch": {
+        "mode": "key-business-events",
+        "contractCaseId": "e2e-n-deterministic-control"
       }
     },
     {
@@ -2933,7 +2966,7 @@
         "runId"
       ],
       "additionalMandatoryEvidence": "设备 checkpoint 前后 JSON、抽取并复算持久业务事件、独立 Mock/Provider、真实收据和权限。",
-      "observationLimit": "原始 /events 完整数组需要精确长度、顺序及元素字段。现有状态不携带 query/receipts，独立 Reviewer 能复核业务子序列和各原件，但不能替代该强制类型化数组。",
+      "observationLimit": "可信门禁核对完整 SQLite 和 /events 后匹配冻结的同运行事件。独立 Reviewer 继续核对原输入、控制支、跨运行因果、任务身份、预算和业务副作用。",
       "eventReconciliation": {
         "scope": "设备主链独立运行，从初始化到 T3/v6。对照实际运行 ID、原始事件与 SQLite 收据。",
         "criticalTimeline": [
@@ -2994,6 +3027,10 @@
           "外部写回",
           "PARTIAL 支持全图完成"
         ]
+      },
+      "deviceEventMatch": {
+        "mode": "key-business-events",
+        "contractCaseId": "e2e-n-unaffected-E"
       }
     },
     {
@@ -3195,7 +3232,7 @@
         "runId"
       ],
       "additionalMandatoryEvidence": "设备 checkpoint 前后 JSON、抽取并复算持久业务事件、独立 Mock/Provider、真实收据和权限。",
-      "observationLimit": "原始 /events 完整数组需要精确长度、顺序及元素字段。现有状态不携带 query/receipts，独立 Reviewer 能复核业务子序列和各原件，但不能替代该强制类型化数组。",
+      "observationLimit": "可信门禁核对完整 SQLite 和 /events 后匹配冻结的同运行事件。独立 Reviewer 继续核对原输入、控制支、跨运行因果、任务身份、预算和业务副作用。",
       "eventReconciliation": {
         "scope": "设备主链独立运行，从初始化到 T3/v6。对照实际运行 ID、原始事件与 SQLite 收据。",
         "criticalTimeline": [
@@ -3256,6 +3293,10 @@
           "外部写回",
           "PARTIAL 支持全图完成"
         ]
+      },
+      "deviceEventMatch": {
+        "mode": "key-business-events",
+        "contractCaseId": "s6-35-device-A-B-C-D-E"
       }
     },
     {
@@ -3425,7 +3466,7 @@
         "runId"
       ],
       "additionalMandatoryEvidence": "设备 checkpoint 前后 JSON、抽取并复算持久业务事件、独立 Mock/Provider、真实收据和权限。",
-      "observationLimit": "原始 /events 完整数组需要精确长度、顺序及元素字段。现有状态不携带 query/receipts，独立 Reviewer 能复核业务子序列和各原件，但不能替代该强制类型化数组。",
+      "observationLimit": "可信门禁核对完整 SQLite 和 /events 后匹配冻结的同运行事件。独立 Reviewer 继续核对原输入、控制支、跨运行因果、任务身份、预算和业务副作用。",
       "eventReconciliation": {
         "scope": "关闭 REQUEST_AGENT 与文字目标，纯规则对照 T0/v0 到 T3/v3。",
         "orderedEffects": [
@@ -3443,6 +3484,10 @@
           "E 的业务变更",
           "同源事件重复产生业务效果"
         ]
+      },
+      "deviceEventMatch": {
+        "mode": "key-business-events",
+        "contractCaseId": "s6-35-deterministic-rule-without-model"
       }
     },
     {
@@ -3645,7 +3690,7 @@
         "simulationTime"
       ],
       "additionalMandatoryEvidence": "实际浏览器交易和原始只读请求、合法/拒绝/回退收据以及数据库导入和调度计数。",
-      "observationLimit": "原始 /events 完整数组需要精确长度、顺序及元素字段。现有状态不携带 query/receipts，独立 Reviewer 能复核业务子序列和各原件，但不能替代该强制类型化数组。",
+      "observationLimit": "可信门禁核对完整 SQLite 和 /events 后匹配冻结的同运行事件。独立 Reviewer 继续核对原输入、控制支、跨运行因果、任务身份、预算和业务副作用。",
       "eventReconciliation": {
         "scope": "同一运行 T1/v2 待确认至 T1/v3，按待确认前后独立事件坐标对账。",
         "orderedEffects": [
@@ -3661,6 +3706,10 @@
           "导入新增 ECA 业务效果或推进时间",
           "外部写回"
         ]
+      },
+      "deviceEventMatch": {
+        "mode": "key-business-events",
+        "contractCaseId": "s6-35-external-import-explicit-approval"
       }
     },
     {
@@ -3801,8 +3850,8 @@
       "observationLimit": "整数组仅覆盖冻结的最短确定性读/一分转账窗口，其他业务细节另核对独立证据。"
     }
   ],
-  "remainingImmutableLimits": {
-    "deviceCompleteEventArray": [
+  "deviceEventMatchPolicy": {
+    "assertions": [
       "e2e-n-observed",
       "s6-35-observed",
       "s6-36-same-baseline-fork",
@@ -3816,7 +3865,9 @@
       "s6-35-deterministic-rule-without-model",
       "s6-35-external-import-explicit-approval"
     ],
-    "gateBehavior": "stage6_evidence.projection 逐项比较列表长度、顺序及字段，stage6_product.verify_browser 注入整段持久 /events。现有独立原件可验证业务有序子序列，无接口可把它作为 after.events 的合法见证。",
-    "authorizedDecisionRequired": "负责人要求保留可信门禁，12 项独立业务语义已登记用于对账。依现有规则仍需要独立完整、精确数组，不得把关键子序列或 Reviewer 结论填入 after.events，也不得将该差距当作物理绑定延期。"
+    "rawJournal": "完整原始 /events 和只读数据库摘要及独立末端全量对账",
+    "futureEventNames": "REASONING_REQUEST_ENQUEUED、KNOWLEDGE_APPROVAL_REQUESTED、KNOWLEDGE_APPROVAL_RESOLVED 是拟冻结的 6A 见证接口。固定 Mock 使用现有 request.goal 和 result.agentId 识别三种独立任务。已有分支快照、审批请求、动作收据及 horizon 事件沿用既有行为。此稿不声明已经执行 6A～6C 业务场景。",
+    "causality": "causedBy 核对本运行唯一前驱的实测 causeEventRef。分支继承的父运行引用和分支对照继续使用独立原始 SQL/HTTP/进程证据核对。",
+    "supplemental": "终止域、恢复重试及禁止操作使用已冻结的原正反用例。局部真实业务结论仍需原 ObjectiveProof、实际设备状态和观察点。"
   }
 }
