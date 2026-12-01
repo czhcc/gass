@@ -326,3 +326,9 @@
 - 当前基线复跑通过后端 175 项、前端 86 项、生产构建、Spotless 和架构。集成已有的 95 项门禁、11 份历史门禁、59 项历史 Java 和真实产品隔离结果按同代码树关联。 [基线测试记录](acceptance/stage-06/business-contract-precheck/baseline-tests.json)
 - 第一层草案保留 154 项检查、358 条原验证关联、65 个场景变体和 151 项生产最低覆盖。固定既有历史输入及最低证据，后续按 6A、6B、6C 分批绑定实际接口、测试方法和 DOM，并保留独立审查链。 [草案](acceptance/stage-06/business-contract.draft.json) · [摘要](acceptance/stage-06/business-contract.draft.sha256) · [绑定计划](acceptance/stage-06/business-contract-precheck/execution-binding.md)
 - 状态为待第一层冻结准备。首层仍需完成真实服务与预算决定、受保护的浏览器和设备类型化语义预期，之后方可批准冻结并另行授权 6A。 [独立预检](acceptance/stage-06/business-contract-precheck/review.md) · [负责人决策材料](acceptance/stage-06/business-contract-precheck/owner-decisions.md)
+
+## 第六阶段第一层契约冻结前收尾
+
+- 修订草案 SHA-256 为 `ff072a12107f904694a8dcb6584f01e4d255ec71a5587550d5f833d1b7b89903`。原草案、摘要和预检保留。独立 Reviewer 核对原 154 项标准、358 条关联、65 个变体、151 项最低覆盖和 18 个受保护文件。首层保护实测 2 个正例通过、163 个反例拒绝。 [修订草案](acceptance/stage-06/business-contract.draft.json) · [原草案归档](acceptance/stage-06/business-contract-precheck/history/3785c77685a5a3df91ccdcd216fe457c0188c69822f26b33962361eadd1662bc/business-contract.draft.json) · [独立预检](acceptance/stage-06/business-contract-precheck/review.md)
+- 60 个浏览器断言已登记独立输入、正反向预期及观测来源，14 个设备场景已有前后状态和 preserve。银行一分转账与静态历史回放可独立推导完整事件数组，另外 12 项仍须补齐可信设备门禁要求的完整数组预期。448 个执行绑定路径允许按 6A～6C 落实，保留各研判故障的真实进程证据。 [逐场景索引](acceptance/stage-06/business-contract-precheck/scene-oracles.json) · [设备夹具](acceptance/stage-06/business-contract-precheck/device-scenario.json) · [逐路径计划](acceptance/stage-06/execution-binding-plan.json)
+- 第一层状态为 `FIRST_LAYER_FREEZE_BLOCKED`。真实服务适用性及 4,096 Token 和其他专项预算继续待批准。两层冻结及 6A 开工均待后续授权。 [待决事项](acceptance/stage-06/business-contract-precheck/owner-decisions.md)

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "stage": 6,
-  "status": "DRAFT_PENDING_OWNER_APPROVAL_AND_TYPED_WITNESSES",
+  "status": "DRAFT_PENDING_OWNER_DECISIONS_AND_DEVICE_EVENT_ORACLE",
   "preparedAt": "2026-12-01T13:44:40.536872+08:00",
   "frozenAt": null,
   "sourceDraft": {
@@ -66,7 +66,7 @@
       "admissionMode": "REQUIRED_STAGE_GATE_AND_INDEPENDENT_REVIEW",
       "substageSelfTestGrantsAdmission": false,
       "unifiedAcceptance": "6A、6B、6C完成后由独立 Reviewer 统一验收，核对累计及关闭缺陷，适用必验全部通过且无开放 BLOCKER/MAJOR，再执行正式 Stage Gate。",
-      "firstLayerDecisions": "真实服务适用性、服务定义与预算待负责人各项批准。第一层现为草案，批准冻结后还需明确授权 6A。",
+      "firstLayerDecisions": "真实服务、配置与预算待负责人批准。设备完整事件数组的类型化预期仍有独立可核验性缺口。",
       "independentVerificationPolicy": {
         "minimumEvidenceSources": {
           "BROWSER_TRACE": "真实 Chrome CDP、原生 EventSource、实际同源代理与同一 run 的独立 DOM 快照",
@@ -92,6 +92,14 @@
             "sha256": "000c1942a805dee5be4a7365fd780019de443901aed34ab8a3496103e8c17653"
           },
           "policy": "该子用例用独立驱动创建 information-demo 隔离运行并读原事件位置。语义断言与产品观测的浏览器/代理清册及前后只读对账同时执行。"
+        },
+        "scenarioOracles": {
+          "path": "docs/development/acceptance/stage-06/business-contract-precheck/scene-oracles.json",
+          "sha256": "1f2802c4a3bd7a459325e77b372d091dcb3eb2f5901395cf0e9806c4b0d36e21"
+        },
+        "deviceFixture": {
+          "path": "docs/development/acceptance/stage-06/business-contract-precheck/device-scenario.json",
+          "sha256": "f686ac8c82e36f04a55bed4f3cc6e99a3b7780e8680b76580e09e109a8fcb903"
         }
       }
     },
@@ -6703,7 +6711,7 @@
           ]
         },
         "budgetRecommendation": {
-          "maxOutputTokensPerCall": 8192,
+          "maxOutputTokensPerCall": 4096,
           "maxModelRequestsPerRun": 50,
           "maxActiveRuntimeSeconds": 600,
           "enforceTotalOutputReservation": true,
@@ -9142,7 +9150,11 @@
                   "id": "e2e-o-observed",
                   "strategy": "distinct",
                   "boundary": "document",
-                  "navigationPath": "/#/studio"
+                  "navigationPath": "/#/studio",
+                  "deliveryFault": "reverse-first-pair-repeat",
+                  "reconnect": {
+                    "strategy": "checkpoint"
+                  }
                 },
                 {
                   "id": "s6-04-observed",
@@ -9172,7 +9184,11 @@
                   "id": "s6-08-observed",
                   "strategy": "distinct",
                   "boundary": "document",
-                  "navigationPath": "/#/studio"
+                  "navigationPath": "/#/studio",
+                  "deliveryFault": "reverse-first-pair-repeat",
+                  "reconnect": {
+                    "strategy": "checkpoint"
+                  }
                 },
                 {
                   "id": "s6-09-observed",
@@ -9430,185 +9446,480 @@
                 "timeline": {
                   "selector": "[aria-label='Event list'],[aria-label='事件列表']",
                   "timeline": true
+                },
+                "objectName": {
+                  "selector": null
+                },
+                "proofEndpoint": {
+                  "selector": null
+                },
+                "proofOperation": {
+                  "selector": null
+                },
+                "proofResolution": {
+                  "selector": null
+                },
+                "proofScope": {
+                  "selector": null
+                },
+                "workflowLabel": {
+                  "selector": null
                 }
               }
             },
             "assertions": {
               "e2e-i-observed": {
                 "scene": "e2e-i-observed",
-                "expected": null
+                "expected": {
+                  "state": {
+                    "simulationTime": 0,
+                    "version": 1
+                  }
+                }
               },
               "e2e-o-observed": {
                 "scene": "e2e-o-observed",
-                "expected": null
+                "expected": {
+                  "dom": {
+                    "objectName": "流程 C"
+                  },
+                  "state": {
+                    "simulationTime": 3,
+                    "version": 6
+                  }
+                }
               },
               "s6-04-observed": {
                 "scene": "s6-04-observed",
-                "expected": null
+                "expected": {
+                  "dom": {
+                    "objectName": "系统 B"
+                  },
+                  "state": {
+                    "simulationTime": 1,
+                    "version": 2
+                  }
+                }
               },
               "s6-05-observed": {
                 "scene": "s6-05-observed",
-                "expected": null
+                "expected": {
+                  "dom": {
+                    "workflowLabel": "propagate-b"
+                  },
+                  "state": {
+                    "simulationTime": 1,
+                    "version": 2
+                  }
+                }
               },
               "s6-06-observed": {
                 "scene": "s6-06-observed",
-                "expected": null
+                "expected": {
+                  "dom": {
+                    "objectName": "备用设备 D"
+                  },
+                  "state": {
+                    "simulationTime": 1,
+                    "version": 4
+                  }
+                }
               },
               "s6-07-observed": {
                 "scene": "s6-07-observed",
-                "expected": null
+                "expected": {
+                  "dom": {
+                    "objectName": "备用设备 D"
+                  },
+                  "state": {
+                    "simulationTime": 1,
+                    "version": 2
+                  }
+                }
               },
               "s6-08-observed": {
                 "scene": "s6-08-observed",
-                "expected": null
+                "expected": {
+                  "state": {
+                    "simulationTime": 1,
+                    "version": 2
+                  }
+                }
               },
               "s6-09-observed": {
                 "scene": "s6-09-observed",
-                "expected": null
+                "expected": {
+                  "state": {
+                    "simulationTime": 1,
+                    "version": 3
+                  }
+                }
               },
               "s6-10-observed": {
                 "scene": "s6-10-observed",
-                "expected": null
+                "expected": {
+                  "dom": {
+                    "objectName": "流程 C"
+                  },
+                  "state": {
+                    "simulationTime": 3,
+                    "version": 6
+                  }
+                }
               },
               "s6-11-observed": {
                 "scene": "s6-11-observed",
-                "expected": null
+                "expected": {
+                  "state": {
+                    "simulationTime": 0,
+                    "version": 0
+                  }
+                }
               },
               "s6-24-observed": {
                 "scene": "s6-24-observed",
-                "expected": null
+                "expected": {
+                  "dom": {
+                    "proofScope": "RUN_GRAPH",
+                    "proofOperation": "PATH_RANKING"
+                  }
+                }
               },
               "s6-25-observed": {
                 "scene": "s6-25-observed",
-                "expected": null
+                "expected": {
+                  "dom": {
+                    "proofResolution": "CONFLICT"
+                  }
+                }
               },
               "s6-26-observed": {
                 "scene": "s6-26-observed",
-                "expected": null
+                "expected": {
+                  "dom": {
+                    "proofEndpoint": "person_a"
+                  }
+                }
               },
               "s6-27-observed": {
                 "scene": "s6-27-observed",
-                "expected": null
+                "expected": {
+                  "dom": {
+                    "objectName": "备用设备 D"
+                  },
+                  "state": {
+                    "simulationTime": 1,
+                    "version": 2
+                  }
+                }
               },
               "s6-28-observed": {
                 "scene": "s6-28-observed",
-                "expected": null
+                "expected": {
+                  "dom": {
+                    "objectName": "备用设备 D"
+                  },
+                  "state": {
+                    "simulationTime": 1,
+                    "version": 3
+                  }
+                }
               },
               "s6-29-observed": {
                 "scene": "s6-29-observed",
-                "expected": null
+                "expected": {
+                  "dom": {
+                    "objectName": "备用设备 D"
+                  },
+                  "state": {
+                    "simulationTime": 1,
+                    "version": 3
+                  }
+                }
               },
               "s6-30-observed": {
                 "scene": "s6-30-observed",
-                "expected": null
+                "expected": {
+                  "dom": {
+                    "objectName": "备用设备 D"
+                  },
+                  "state": {
+                    "simulationTime": 1,
+                    "version": 4
+                  }
+                }
               },
               "s6-31-observed": {
                 "scene": "s6-31-observed",
-                "expected": null
+                "expected": {
+                  "dom": {
+                    "workflowLabel": "propagate-b"
+                  },
+                  "state": {
+                    "simulationTime": 1,
+                    "version": 2
+                  }
+                }
               },
               "s6-32-observed": {
                 "scene": "s6-32-observed",
-                "expected": null
+                "expected": {
+                  "dom": {
+                    "workflowLabel": "request-backup"
+                  },
+                  "state": {
+                    "simulationTime": 1,
+                    "version": 2
+                  }
+                }
               },
               "s6-33-observed": {
                 "scene": "s6-33-observed",
-                "expected": null
+                "expected": {
+                  "dom": {
+                    "objectName": "流程 C"
+                  },
+                  "state": {
+                    "simulationTime": 3,
+                    "version": 6
+                  }
+                }
               },
               "s6-34-sse-reconnect": {
                 "scene": "s6-34-sse-reconnect",
-                "expected": null
+                "expected": {
+                  "state": {
+                    "simulationTime": 1,
+                    "version": 2
+                  }
+                }
               },
               "s6-34-run-switch-and-permission-change": {
                 "scene": "s6-34-run-switch-and-permission-change",
-                "expected": null
+                "expected": {
+                  "state": {
+                    "simulationTime": 1,
+                    "version": 2
+                  }
+                }
               },
               "s6-36-same-baseline-fork": {
                 "scene": "s6-36-same-baseline-fork",
-                "expected": null
+                "expected": {
+                  "dom": {
+                    "objectName": "流程 C"
+                  },
+                  "state": {
+                    "simulationTime": 3,
+                    "version": 6
+                  }
+                }
               },
               "s6-36-different-coverage-fork": {
                 "scene": "s6-36-different-coverage-fork",
-                "expected": null
+                "expected": {
+                  "dom": {
+                    "objectName": "备用设备 D"
+                  },
+                  "state": {
+                    "simulationTime": 1,
+                    "version": 3
+                  }
+                }
               },
               "s6-37-leak-ranking-proof": {
                 "scene": "s6-37-leak-ranking-proof",
-                "expected": null
+                "expected": {
+                  "dom": {
+                    "proofEndpoint": "person_a"
+                  }
+                }
               },
               "s6-37-bank-one-cent-idempotency": {
                 "scene": "s6-37-bank-one-cent-idempotency",
-                "expected": null
+                "expected": {
+                  "state": {
+                    "simulationTime": 0,
+                    "version": 1
+                  }
+                }
               },
               "s6-38-observed": {
                 "scene": "s6-38-observed",
-                "expected": null
+                "expected": {
+                  "dom": {
+                    "objectName": "流程 C"
+                  },
+                  "state": {
+                    "simulationTime": 3,
+                    "version": 6
+                  }
+                }
               },
               "s6-24-legacy-and-new-scenario": {
                 "scene": "s6-24-legacy-and-new-scenario",
-                "expected": null
+                "expected": {
+                  "dom": {
+                    "proofScope": "RUN_GRAPH",
+                    "proofOperation": "PATH_RANKING"
+                  }
+                }
               },
               "s6-24-roles-and-budget-negative": {
                 "scene": "s6-24-roles-and-budget-negative",
-                "expected": null
+                "expected": {
+                  "dom": {
+                    "proofScope": "RUN_GRAPH",
+                    "proofOperation": "PATH_RANKING"
+                  }
+                }
               },
               "s6-27-preview-and-explicit-approval": {
                 "scene": "s6-27-preview-and-explicit-approval",
-                "expected": null
+                "expected": {
+                  "dom": {
+                    "objectName": "备用设备 D"
+                  },
+                  "state": {
+                    "simulationTime": 1,
+                    "version": 2
+                  }
+                }
               },
               "s6-27-unauthorized": {
                 "scene": "s6-27-unauthorized",
-                "expected": null
+                "expected": {
+                  "state": {
+                    "simulationTime": 1,
+                    "version": 2
+                  }
+                }
               },
               "s6-27-provider-timeout": {
                 "scene": "s6-27-provider-timeout",
-                "expected": null
+                "expected": {
+                  "state": {
+                    "simulationTime": 1,
+                    "version": 2
+                  }
+                }
               },
               "s6-28-approve": {
                 "scene": "s6-28-approve",
-                "expected": null
+                "expected": {
+                  "dom": {
+                    "objectName": "备用设备 D"
+                  },
+                  "state": {
+                    "simulationTime": 1,
+                    "version": 3
+                  }
+                }
               },
               "s6-28-reject": {
                 "scene": "s6-28-reject",
-                "expected": null
+                "expected": {
+                  "state": {
+                    "simulationTime": 1,
+                    "version": 2
+                  }
+                }
               },
               "s6-28-expire": {
                 "scene": "s6-28-expire",
-                "expected": null
+                "expected": {
+                  "state": {
+                    "simulationTime": 1,
+                    "version": 2
+                  }
+                }
               },
               "s6-28-duplicate": {
                 "scene": "s6-28-duplicate",
-                "expected": null
+                "expected": {
+                  "state": {
+                    "simulationTime": 1,
+                    "version": 3
+                  }
+                }
               },
               "s6-28-version-conflict": {
                 "scene": "s6-28-version-conflict",
-                "expected": null
+                "expected": {
+                  "state": {
+                    "simulationTime": 1,
+                    "version": 2
+                  }
+                }
               },
               "s6-29-grant": {
                 "scene": "s6-29-grant",
-                "expected": null
+                "expected": {
+                  "dom": {
+                    "objectName": "备用设备 D"
+                  },
+                  "state": {
+                    "simulationTime": 1,
+                    "version": 3
+                  }
+                }
               },
               "s6-29-revoke": {
                 "scene": "s6-29-revoke",
-                "expected": null
+                "expected": {
+                  "state": {
+                    "simulationTime": 1,
+                    "version": 3
+                  }
+                }
               },
               "s6-29-unauthorized-identity": {
                 "scene": "s6-29-unauthorized-identity",
-                "expected": null
+                "expected": {
+                  "state": {
+                    "simulationTime": 1,
+                    "version": 3
+                  }
+                }
               },
               "s6-31-causal-navigation": {
                 "scene": "s6-31-causal-navigation",
-                "expected": null
+                "expected": {
+                  "dom": {
+                    "workflowLabel": "propagate-b"
+                  },
+                  "state": {
+                    "simulationTime": 1,
+                    "version": 2
+                  }
+                }
               },
               "s6-31-inaccessible-run": {
                 "scene": "s6-31-inaccessible-run",
-                "expected": null
+                "expected": {
+                  "state": {
+                    "simulationTime": 1,
+                    "version": 2
+                  }
+                }
               },
               "s6-31-future-parent-event": {
                 "scene": "s6-31-future-parent-event",
-                "expected": null
+                "expected": {
+                  "state": {
+                    "simulationTime": 1,
+                    "version": 2
+                  }
+                }
               },
               "s6-31-depth-and-page": {
                 "scene": "s6-31-depth-and-page",
-                "expected": null
+                "expected": {
+                  "state": {
+                    "simulationTime": 1,
+                    "version": 2
+                  }
+                }
               },
               "s6-34-history-no-write": {
                 "scene": "s6-34-history-no-write",
@@ -9625,7 +9936,12 @@
               },
               "s6-34-i18n-keyboard-and-errors": {
                 "scene": "s6-34-i18n-keyboard-and-errors",
-                "expected": null
+                "expected": {
+                  "state": {
+                    "simulationTime": 0,
+                    "version": 0
+                  }
+                }
               }
             }
           }
@@ -10095,7 +10411,7 @@
           "PROCESS_LOG"
         ],
         "executionDetails": "真实 Chrome 对候选前后端逐场景独立导航；CDP 新 HTTP/SSE 窗口、DOM、后端实际状态对账并记录错误与截图。",
-        "bindingStatus": "TYPED_BUSINESS_WITNESSES_PENDING_BEFORE_FIRST_FREEZE",
+        "bindingStatus": "TYPE_ORACLES_ADDED_DEFER_PHYSICAL_SLOTS",
         "productObservationContract": {
           "observedBaseline": {
             "path": "docs/development/acceptance/stage-06/pre-freeze/observations/product-observation.json",
@@ -10321,7 +10637,8 @@
                   "id": "s6-36-read-only-replay",
                   "strategy": "distinct",
                   "boundary": "document",
-                  "navigationPath": "/#/studio"
+                  "navigationPath": "/#/studio",
+                  "history": 1
                 }
               ],
               "dom": {
@@ -10340,65 +10657,805 @@
                 "timeline": {
                   "selector": "[aria-label='Event list'],[aria-label='事件列表']",
                   "timeline": true
+                },
+                "objectName": {
+                  "selector": null
+                },
+                "proofEndpoint": {
+                  "selector": null
                 }
               }
             },
             "assertions": {
               "e2e-n-observed": {
                 "scene": "e2e-n-observed",
-                "expected": null
+                "expected": {
+                  "state": {
+                    "simulationTime": 3,
+                    "version": 6,
+                    "entities": [
+                      {
+                        "id": "A",
+                        "name": "设备 A",
+                        "properties": {
+                          "status": "DOWN"
+                        }
+                      },
+                      {
+                        "id": "B",
+                        "name": "系统 B",
+                        "properties": {
+                          "status": "DOWN"
+                        }
+                      },
+                      {
+                        "id": "C",
+                        "name": "流程 C",
+                        "properties": {
+                          "status": "RUNNING"
+                        }
+                      },
+                      {
+                        "id": "E",
+                        "name": "无关设备 E",
+                        "properties": {
+                          "status": "UP"
+                        }
+                      },
+                      {
+                        "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+                        "name": "备用设备 D",
+                        "properties": {
+                          "status": "ACTIVE"
+                        }
+                      }
+                    ],
+                    "relations": [
+                      {
+                        "id": "A-B",
+                        "sourceId": "A",
+                        "targetId": "B",
+                        "enabled": true
+                      },
+                      {
+                        "id": "B-C",
+                        "sourceId": "B",
+                        "targetId": "C",
+                        "enabled": true
+                      },
+                      {
+                        "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+                        "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+                        "targetId": "C",
+                        "relationType": "BACKUP_FOR",
+                        "enabled": true,
+                        "evidence": "EXTERNAL",
+                        "source": "s6-device-readonly-fixture"
+                      }
+                    ]
+                  },
+                  "dom": {
+                    "objectName": "流程 C"
+                  }
+                }
               },
               "s6-35-observed": {
                 "scene": "s6-35-observed",
-                "expected": null
+                "expected": {
+                  "state": {
+                    "simulationTime": 3,
+                    "version": 6,
+                    "entities": [
+                      {
+                        "id": "A",
+                        "name": "设备 A",
+                        "properties": {
+                          "status": "DOWN"
+                        }
+                      },
+                      {
+                        "id": "B",
+                        "name": "系统 B",
+                        "properties": {
+                          "status": "DOWN"
+                        }
+                      },
+                      {
+                        "id": "C",
+                        "name": "流程 C",
+                        "properties": {
+                          "status": "RUNNING"
+                        }
+                      },
+                      {
+                        "id": "E",
+                        "name": "无关设备 E",
+                        "properties": {
+                          "status": "UP"
+                        }
+                      },
+                      {
+                        "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+                        "name": "备用设备 D",
+                        "properties": {
+                          "status": "ACTIVE"
+                        }
+                      }
+                    ],
+                    "relations": [
+                      {
+                        "id": "A-B",
+                        "sourceId": "A",
+                        "targetId": "B",
+                        "enabled": true
+                      },
+                      {
+                        "id": "B-C",
+                        "sourceId": "B",
+                        "targetId": "C",
+                        "enabled": true
+                      },
+                      {
+                        "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+                        "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+                        "targetId": "C",
+                        "relationType": "BACKUP_FOR",
+                        "enabled": true,
+                        "evidence": "EXTERNAL",
+                        "source": "s6-device-readonly-fixture"
+                      }
+                    ]
+                  },
+                  "dom": {
+                    "objectName": "流程 C"
+                  }
+                }
               },
               "s6-36-same-baseline-fork": {
                 "scene": "s6-36-same-baseline-fork",
-                "expected": null
+                "expected": {
+                  "state": {
+                    "simulationTime": 3,
+                    "version": 6,
+                    "entities": [
+                      {
+                        "id": "A",
+                        "name": "设备 A",
+                        "properties": {
+                          "status": "DOWN"
+                        }
+                      },
+                      {
+                        "id": "B",
+                        "name": "系统 B",
+                        "properties": {
+                          "status": "DOWN"
+                        }
+                      },
+                      {
+                        "id": "C",
+                        "name": "流程 C",
+                        "properties": {
+                          "status": "RUNNING"
+                        }
+                      },
+                      {
+                        "id": "E",
+                        "name": "无关设备 E",
+                        "properties": {
+                          "status": "UP"
+                        }
+                      },
+                      {
+                        "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+                        "name": "备用设备 D",
+                        "properties": {
+                          "status": "ACTIVE"
+                        }
+                      }
+                    ],
+                    "relations": [
+                      {
+                        "id": "A-B",
+                        "sourceId": "A",
+                        "targetId": "B",
+                        "enabled": true
+                      },
+                      {
+                        "id": "B-C",
+                        "sourceId": "B",
+                        "targetId": "C",
+                        "enabled": true
+                      },
+                      {
+                        "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+                        "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+                        "targetId": "C",
+                        "relationType": "BACKUP_FOR",
+                        "enabled": true,
+                        "evidence": "EXTERNAL",
+                        "source": "s6-device-readonly-fixture"
+                      }
+                    ]
+                  },
+                  "dom": {
+                    "objectName": "流程 C"
+                  }
+                }
               },
               "s6-36-different-coverage-fork": {
                 "scene": "s6-36-different-coverage-fork",
-                "expected": null
+                "expected": {
+                  "state": {
+                    "simulationTime": 1,
+                    "version": 3,
+                    "entities": [
+                      {
+                        "id": "A",
+                        "name": "设备 A",
+                        "properties": {
+                          "status": "DOWN"
+                        }
+                      },
+                      {
+                        "id": "B",
+                        "name": "系统 B",
+                        "properties": {
+                          "status": "DOWN"
+                        }
+                      },
+                      {
+                        "id": "C",
+                        "name": "流程 C",
+                        "properties": {
+                          "status": "RUNNING"
+                        }
+                      },
+                      {
+                        "id": "E",
+                        "name": "无关设备 E",
+                        "properties": {
+                          "status": "UP"
+                        }
+                      },
+                      {
+                        "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+                        "name": "备用设备 D",
+                        "properties": {
+                          "status": "STANDBY"
+                        }
+                      }
+                    ],
+                    "relations": [
+                      {
+                        "id": "A-B",
+                        "sourceId": "A",
+                        "targetId": "B",
+                        "enabled": true
+                      },
+                      {
+                        "id": "B-C",
+                        "sourceId": "B",
+                        "targetId": "C",
+                        "enabled": true
+                      },
+                      {
+                        "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+                        "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+                        "targetId": "C",
+                        "relationType": "BACKUP_FOR",
+                        "enabled": true,
+                        "evidence": "EXTERNAL",
+                        "source": "s6-device-readonly-fixture"
+                      }
+                    ]
+                  },
+                  "dom": {
+                    "objectName": "备用设备 D"
+                  }
+                }
               },
               "s6-37-leak-ranking-proof": {
                 "scene": "s6-37-leak-ranking-proof",
-                "expected": null
+                "expected": {
+                  "dom": {
+                    "proofEndpoint": "person_a"
+                  }
+                }
               },
               "s6-37-bank-one-cent-idempotency": {
                 "scene": "s6-37-bank-one-cent-idempotency",
-                "expected": null
+                "expected": {
+                  "state": {
+                    "simulationTime": 0,
+                    "version": 1
+                  }
+                }
               },
               "s6-38-observed": {
                 "scene": "s6-38-observed",
-                "expected": null
+                "expected": {
+                  "state": {
+                    "simulationTime": 3,
+                    "version": 6,
+                    "entities": [
+                      {
+                        "id": "A",
+                        "name": "设备 A",
+                        "properties": {
+                          "status": "DOWN"
+                        }
+                      },
+                      {
+                        "id": "B",
+                        "name": "系统 B",
+                        "properties": {
+                          "status": "DOWN"
+                        }
+                      },
+                      {
+                        "id": "C",
+                        "name": "流程 C",
+                        "properties": {
+                          "status": "RUNNING"
+                        }
+                      },
+                      {
+                        "id": "E",
+                        "name": "无关设备 E",
+                        "properties": {
+                          "status": "UP"
+                        }
+                      },
+                      {
+                        "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+                        "name": "备用设备 D",
+                        "properties": {
+                          "status": "ACTIVE"
+                        }
+                      }
+                    ],
+                    "relations": [
+                      {
+                        "id": "A-B",
+                        "sourceId": "A",
+                        "targetId": "B",
+                        "enabled": true
+                      },
+                      {
+                        "id": "B-C",
+                        "sourceId": "B",
+                        "targetId": "C",
+                        "enabled": true
+                      },
+                      {
+                        "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+                        "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+                        "targetId": "C",
+                        "relationType": "BACKUP_FOR",
+                        "enabled": true,
+                        "evidence": "EXTERNAL",
+                        "source": "s6-device-readonly-fixture"
+                      }
+                    ]
+                  },
+                  "dom": {
+                    "objectName": "流程 C"
+                  }
+                }
               },
               "e2e-n-device-drive-and-fork": {
                 "scene": "e2e-n-device-drive-and-fork",
-                "expected": null
+                "expected": {
+                  "state": {
+                    "simulationTime": 3,
+                    "version": 6,
+                    "entities": [
+                      {
+                        "id": "A",
+                        "name": "设备 A",
+                        "properties": {
+                          "status": "DOWN"
+                        }
+                      },
+                      {
+                        "id": "B",
+                        "name": "系统 B",
+                        "properties": {
+                          "status": "DOWN"
+                        }
+                      },
+                      {
+                        "id": "C",
+                        "name": "流程 C",
+                        "properties": {
+                          "status": "RUNNING"
+                        }
+                      },
+                      {
+                        "id": "E",
+                        "name": "无关设备 E",
+                        "properties": {
+                          "status": "UP"
+                        }
+                      },
+                      {
+                        "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+                        "name": "备用设备 D",
+                        "properties": {
+                          "status": "ACTIVE"
+                        }
+                      }
+                    ],
+                    "relations": [
+                      {
+                        "id": "A-B",
+                        "sourceId": "A",
+                        "targetId": "B",
+                        "enabled": true
+                      },
+                      {
+                        "id": "B-C",
+                        "sourceId": "B",
+                        "targetId": "C",
+                        "enabled": true
+                      },
+                      {
+                        "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+                        "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+                        "targetId": "C",
+                        "relationType": "BACKUP_FOR",
+                        "enabled": true,
+                        "evidence": "EXTERNAL",
+                        "source": "s6-device-readonly-fixture"
+                      }
+                    ]
+                  },
+                  "dom": {
+                    "objectName": "流程 C"
+                  }
+                }
               },
               "e2e-n-deterministic-control": {
                 "scene": "e2e-n-deterministic-control",
-                "expected": null
+                "expected": {
+                  "state": {
+                    "simulationTime": 3,
+                    "version": 3,
+                    "entities": [
+                      {
+                        "id": "A",
+                        "name": "设备 A",
+                        "properties": {
+                          "status": "DOWN"
+                        }
+                      },
+                      {
+                        "id": "B",
+                        "name": "系统 B",
+                        "properties": {
+                          "status": "DOWN"
+                        }
+                      },
+                      {
+                        "id": "C",
+                        "name": "流程 C",
+                        "properties": {
+                          "status": "STOPPED"
+                        }
+                      },
+                      {
+                        "id": "E",
+                        "name": "无关设备 E",
+                        "properties": {
+                          "status": "UP"
+                        }
+                      }
+                    ],
+                    "relations": [
+                      {
+                        "id": "A-B",
+                        "sourceId": "A",
+                        "targetId": "B",
+                        "enabled": true
+                      },
+                      {
+                        "id": "B-C",
+                        "sourceId": "B",
+                        "targetId": "C",
+                        "enabled": true
+                      }
+                    ]
+                  },
+                  "dom": {
+                    "objectName": "流程 C"
+                  }
+                }
               },
               "e2e-n-unaffected-E": {
                 "scene": "e2e-n-unaffected-E",
-                "expected": null
+                "expected": {
+                  "state": {
+                    "simulationTime": 3,
+                    "version": 6,
+                    "entities": [
+                      {
+                        "id": "A",
+                        "name": "设备 A",
+                        "properties": {
+                          "status": "DOWN"
+                        }
+                      },
+                      {
+                        "id": "B",
+                        "name": "系统 B",
+                        "properties": {
+                          "status": "DOWN"
+                        }
+                      },
+                      {
+                        "id": "C",
+                        "name": "流程 C",
+                        "properties": {
+                          "status": "RUNNING"
+                        }
+                      },
+                      {
+                        "id": "E",
+                        "name": "无关设备 E",
+                        "properties": {
+                          "status": "UP"
+                        }
+                      },
+                      {
+                        "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+                        "name": "备用设备 D",
+                        "properties": {
+                          "status": "ACTIVE"
+                        }
+                      }
+                    ],
+                    "relations": [
+                      {
+                        "id": "A-B",
+                        "sourceId": "A",
+                        "targetId": "B",
+                        "enabled": true
+                      },
+                      {
+                        "id": "B-C",
+                        "sourceId": "B",
+                        "targetId": "C",
+                        "enabled": true
+                      },
+                      {
+                        "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+                        "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+                        "targetId": "C",
+                        "relationType": "BACKUP_FOR",
+                        "enabled": true,
+                        "evidence": "EXTERNAL",
+                        "source": "s6-device-readonly-fixture"
+                      }
+                    ]
+                  },
+                  "dom": {
+                    "objectName": "无关设备 E"
+                  }
+                }
               },
               "s6-35-device-A-B-C-D-E": {
                 "scene": "s6-35-device-A-B-C-D-E",
-                "expected": null
+                "expected": {
+                  "state": {
+                    "simulationTime": 3,
+                    "version": 6,
+                    "entities": [
+                      {
+                        "id": "A",
+                        "name": "设备 A",
+                        "properties": {
+                          "status": "DOWN"
+                        }
+                      },
+                      {
+                        "id": "B",
+                        "name": "系统 B",
+                        "properties": {
+                          "status": "DOWN"
+                        }
+                      },
+                      {
+                        "id": "C",
+                        "name": "流程 C",
+                        "properties": {
+                          "status": "RUNNING"
+                        }
+                      },
+                      {
+                        "id": "E",
+                        "name": "无关设备 E",
+                        "properties": {
+                          "status": "UP"
+                        }
+                      },
+                      {
+                        "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+                        "name": "备用设备 D",
+                        "properties": {
+                          "status": "ACTIVE"
+                        }
+                      }
+                    ],
+                    "relations": [
+                      {
+                        "id": "A-B",
+                        "sourceId": "A",
+                        "targetId": "B",
+                        "enabled": true
+                      },
+                      {
+                        "id": "B-C",
+                        "sourceId": "B",
+                        "targetId": "C",
+                        "enabled": true
+                      },
+                      {
+                        "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+                        "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+                        "targetId": "C",
+                        "relationType": "BACKUP_FOR",
+                        "enabled": true,
+                        "evidence": "EXTERNAL",
+                        "source": "s6-device-readonly-fixture"
+                      }
+                    ]
+                  },
+                  "dom": {
+                    "objectName": "流程 C"
+                  }
+                }
               },
               "s6-35-deterministic-rule-without-model": {
                 "scene": "s6-35-deterministic-rule-without-model",
-                "expected": null
+                "expected": {
+                  "state": {
+                    "simulationTime": 3,
+                    "version": 3,
+                    "entities": [
+                      {
+                        "id": "A",
+                        "name": "设备 A",
+                        "properties": {
+                          "status": "DOWN"
+                        }
+                      },
+                      {
+                        "id": "B",
+                        "name": "系统 B",
+                        "properties": {
+                          "status": "DOWN"
+                        }
+                      },
+                      {
+                        "id": "C",
+                        "name": "流程 C",
+                        "properties": {
+                          "status": "STOPPED"
+                        }
+                      },
+                      {
+                        "id": "E",
+                        "name": "无关设备 E",
+                        "properties": {
+                          "status": "UP"
+                        }
+                      }
+                    ],
+                    "relations": [
+                      {
+                        "id": "A-B",
+                        "sourceId": "A",
+                        "targetId": "B",
+                        "enabled": true
+                      },
+                      {
+                        "id": "B-C",
+                        "sourceId": "B",
+                        "targetId": "C",
+                        "enabled": true
+                      }
+                    ]
+                  },
+                  "dom": {
+                    "objectName": "流程 C"
+                  }
+                }
               },
               "s6-35-external-import-explicit-approval": {
                 "scene": "s6-35-external-import-explicit-approval",
-                "expected": null
+                "expected": {
+                  "state": {
+                    "simulationTime": 1,
+                    "version": 3,
+                    "entities": [
+                      {
+                        "id": "A",
+                        "name": "设备 A",
+                        "properties": {
+                          "status": "DOWN"
+                        }
+                      },
+                      {
+                        "id": "B",
+                        "name": "系统 B",
+                        "properties": {
+                          "status": "DOWN"
+                        }
+                      },
+                      {
+                        "id": "C",
+                        "name": "流程 C",
+                        "properties": {
+                          "status": "RUNNING"
+                        }
+                      },
+                      {
+                        "id": "E",
+                        "name": "无关设备 E",
+                        "properties": {
+                          "status": "UP"
+                        }
+                      },
+                      {
+                        "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+                        "name": "备用设备 D",
+                        "properties": {
+                          "status": "STANDBY"
+                        }
+                      }
+                    ],
+                    "relations": [
+                      {
+                        "id": "A-B",
+                        "sourceId": "A",
+                        "targetId": "B",
+                        "enabled": true
+                      },
+                      {
+                        "id": "B-C",
+                        "sourceId": "B",
+                        "targetId": "C",
+                        "enabled": true
+                      },
+                      {
+                        "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+                        "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+                        "targetId": "C",
+                        "relationType": "BACKUP_FOR",
+                        "enabled": true,
+                        "evidence": "EXTERNAL",
+                        "source": "s6-device-readonly-fixture"
+                      }
+                    ]
+                  },
+                  "dom": {
+                    "objectName": "备用设备 D"
+                  }
+                }
               },
               "s6-36-read-only-replay": {
                 "scene": "s6-36-read-only-replay",
-                "expected": null
+                "expected": {
+                  "history": {
+                    "version": 0,
+                    "simulationTime": 0
+                  },
+                  "dom": {
+                    "cursor": "1",
+                    "version": "0"
+                  }
+                }
               }
             },
             "state": {
@@ -10406,101 +11463,1555 @@
               "cases": {
                 "e2e-n-observed": {
                   "expected": {
-                    "before": null,
-                    "after": null
+                    "before": {
+                      "simulationTime": 0,
+                      "version": 0,
+                      "entities": [
+                        {
+                          "id": "A",
+                          "name": "设备 A",
+                          "properties": {
+                            "status": "UP"
+                          }
+                        },
+                        {
+                          "id": "B",
+                          "name": "系统 B",
+                          "properties": {
+                            "status": "UP"
+                          }
+                        },
+                        {
+                          "id": "C",
+                          "name": "流程 C",
+                          "properties": {
+                            "status": "RUNNING"
+                          }
+                        },
+                        {
+                          "id": "E",
+                          "name": "无关设备 E",
+                          "properties": {
+                            "status": "UP"
+                          }
+                        }
+                      ],
+                      "relations": [
+                        {
+                          "id": "A-B",
+                          "sourceId": "A",
+                          "targetId": "B",
+                          "enabled": true
+                        },
+                        {
+                          "id": "B-C",
+                          "sourceId": "B",
+                          "targetId": "C",
+                          "enabled": true
+                        }
+                      ]
+                    },
+                    "after": {
+                      "simulationTime": 3,
+                      "version": 6,
+                      "entities": [
+                        {
+                          "id": "A",
+                          "name": "设备 A",
+                          "properties": {
+                            "status": "DOWN"
+                          }
+                        },
+                        {
+                          "id": "B",
+                          "name": "系统 B",
+                          "properties": {
+                            "status": "DOWN"
+                          }
+                        },
+                        {
+                          "id": "C",
+                          "name": "流程 C",
+                          "properties": {
+                            "status": "RUNNING"
+                          }
+                        },
+                        {
+                          "id": "E",
+                          "name": "无关设备 E",
+                          "properties": {
+                            "status": "UP"
+                          }
+                        },
+                        {
+                          "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+                          "name": "备用设备 D",
+                          "properties": {
+                            "status": "ACTIVE"
+                          }
+                        }
+                      ],
+                      "relations": [
+                        {
+                          "id": "A-B",
+                          "sourceId": "A",
+                          "targetId": "B",
+                          "enabled": true
+                        },
+                        {
+                          "id": "B-C",
+                          "sourceId": "B",
+                          "targetId": "C",
+                          "enabled": true
+                        },
+                        {
+                          "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+                          "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+                          "targetId": "C",
+                          "relationType": "BACKUP_FOR",
+                          "enabled": true,
+                          "evidence": "EXTERNAL",
+                          "source": "s6-device-readonly-fixture"
+                        }
+                      ]
+                    }
                   },
-                  "preserve": null
+                  "preserve": [
+                    "runId"
+                  ]
                 },
                 "s6-35-observed": {
                   "expected": {
-                    "before": null,
-                    "after": null
+                    "before": {
+                      "simulationTime": 0,
+                      "version": 0,
+                      "entities": [
+                        {
+                          "id": "A",
+                          "name": "设备 A",
+                          "properties": {
+                            "status": "UP"
+                          }
+                        },
+                        {
+                          "id": "B",
+                          "name": "系统 B",
+                          "properties": {
+                            "status": "UP"
+                          }
+                        },
+                        {
+                          "id": "C",
+                          "name": "流程 C",
+                          "properties": {
+                            "status": "RUNNING"
+                          }
+                        },
+                        {
+                          "id": "E",
+                          "name": "无关设备 E",
+                          "properties": {
+                            "status": "UP"
+                          }
+                        }
+                      ],
+                      "relations": [
+                        {
+                          "id": "A-B",
+                          "sourceId": "A",
+                          "targetId": "B",
+                          "enabled": true
+                        },
+                        {
+                          "id": "B-C",
+                          "sourceId": "B",
+                          "targetId": "C",
+                          "enabled": true
+                        }
+                      ]
+                    },
+                    "after": {
+                      "simulationTime": 3,
+                      "version": 6,
+                      "entities": [
+                        {
+                          "id": "A",
+                          "name": "设备 A",
+                          "properties": {
+                            "status": "DOWN"
+                          }
+                        },
+                        {
+                          "id": "B",
+                          "name": "系统 B",
+                          "properties": {
+                            "status": "DOWN"
+                          }
+                        },
+                        {
+                          "id": "C",
+                          "name": "流程 C",
+                          "properties": {
+                            "status": "RUNNING"
+                          }
+                        },
+                        {
+                          "id": "E",
+                          "name": "无关设备 E",
+                          "properties": {
+                            "status": "UP"
+                          }
+                        },
+                        {
+                          "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+                          "name": "备用设备 D",
+                          "properties": {
+                            "status": "ACTIVE"
+                          }
+                        }
+                      ],
+                      "relations": [
+                        {
+                          "id": "A-B",
+                          "sourceId": "A",
+                          "targetId": "B",
+                          "enabled": true
+                        },
+                        {
+                          "id": "B-C",
+                          "sourceId": "B",
+                          "targetId": "C",
+                          "enabled": true
+                        },
+                        {
+                          "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+                          "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+                          "targetId": "C",
+                          "relationType": "BACKUP_FOR",
+                          "enabled": true,
+                          "evidence": "EXTERNAL",
+                          "source": "s6-device-readonly-fixture"
+                        }
+                      ]
+                    }
                   },
-                  "preserve": null
+                  "preserve": [
+                    "runId"
+                  ]
                 },
                 "s6-36-same-baseline-fork": {
                   "expected": {
-                    "before": null,
-                    "after": null
+                    "before": {
+                      "simulationTime": 1,
+                      "version": 3,
+                      "entities": [
+                        {
+                          "id": "A",
+                          "name": "设备 A",
+                          "properties": {
+                            "status": "DOWN"
+                          }
+                        },
+                        {
+                          "id": "B",
+                          "name": "系统 B",
+                          "properties": {
+                            "status": "DOWN"
+                          }
+                        },
+                        {
+                          "id": "C",
+                          "name": "流程 C",
+                          "properties": {
+                            "status": "RUNNING"
+                          }
+                        },
+                        {
+                          "id": "E",
+                          "name": "无关设备 E",
+                          "properties": {
+                            "status": "UP"
+                          }
+                        },
+                        {
+                          "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+                          "name": "备用设备 D",
+                          "properties": {
+                            "status": "STANDBY"
+                          }
+                        }
+                      ],
+                      "relations": [
+                        {
+                          "id": "A-B",
+                          "sourceId": "A",
+                          "targetId": "B",
+                          "enabled": true
+                        },
+                        {
+                          "id": "B-C",
+                          "sourceId": "B",
+                          "targetId": "C",
+                          "enabled": true
+                        },
+                        {
+                          "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+                          "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+                          "targetId": "C",
+                          "relationType": "BACKUP_FOR",
+                          "enabled": true,
+                          "evidence": "EXTERNAL",
+                          "source": "s6-device-readonly-fixture"
+                        }
+                      ]
+                    },
+                    "after": {
+                      "simulationTime": 3,
+                      "version": 6,
+                      "entities": [
+                        {
+                          "id": "A",
+                          "name": "设备 A",
+                          "properties": {
+                            "status": "DOWN"
+                          }
+                        },
+                        {
+                          "id": "B",
+                          "name": "系统 B",
+                          "properties": {
+                            "status": "DOWN"
+                          }
+                        },
+                        {
+                          "id": "C",
+                          "name": "流程 C",
+                          "properties": {
+                            "status": "RUNNING"
+                          }
+                        },
+                        {
+                          "id": "E",
+                          "name": "无关设备 E",
+                          "properties": {
+                            "status": "UP"
+                          }
+                        },
+                        {
+                          "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+                          "name": "备用设备 D",
+                          "properties": {
+                            "status": "ACTIVE"
+                          }
+                        }
+                      ],
+                      "relations": [
+                        {
+                          "id": "A-B",
+                          "sourceId": "A",
+                          "targetId": "B",
+                          "enabled": true
+                        },
+                        {
+                          "id": "B-C",
+                          "sourceId": "B",
+                          "targetId": "C",
+                          "enabled": true
+                        },
+                        {
+                          "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+                          "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+                          "targetId": "C",
+                          "relationType": "BACKUP_FOR",
+                          "enabled": true,
+                          "evidence": "EXTERNAL",
+                          "source": "s6-device-readonly-fixture"
+                        }
+                      ]
+                    }
                   },
-                  "preserve": null
+                  "preserve": [
+                    "runId",
+                    "relations"
+                  ]
                 },
                 "s6-36-different-coverage-fork": {
                   "expected": {
-                    "before": null,
-                    "after": null
+                    "before": {
+                      "simulationTime": 1,
+                      "version": 2,
+                      "entities": [
+                        {
+                          "id": "A",
+                          "name": "设备 A",
+                          "properties": {
+                            "status": "DOWN"
+                          }
+                        },
+                        {
+                          "id": "B",
+                          "name": "系统 B",
+                          "properties": {
+                            "status": "DOWN"
+                          }
+                        },
+                        {
+                          "id": "C",
+                          "name": "流程 C",
+                          "properties": {
+                            "status": "RUNNING"
+                          }
+                        },
+                        {
+                          "id": "E",
+                          "name": "无关设备 E",
+                          "properties": {
+                            "status": "UP"
+                          }
+                        }
+                      ],
+                      "relations": [
+                        {
+                          "id": "A-B",
+                          "sourceId": "A",
+                          "targetId": "B",
+                          "enabled": true
+                        },
+                        {
+                          "id": "B-C",
+                          "sourceId": "B",
+                          "targetId": "C",
+                          "enabled": true
+                        }
+                      ]
+                    },
+                    "after": {
+                      "simulationTime": 1,
+                      "version": 3,
+                      "entities": [
+                        {
+                          "id": "A",
+                          "name": "设备 A",
+                          "properties": {
+                            "status": "DOWN"
+                          }
+                        },
+                        {
+                          "id": "B",
+                          "name": "系统 B",
+                          "properties": {
+                            "status": "DOWN"
+                          }
+                        },
+                        {
+                          "id": "C",
+                          "name": "流程 C",
+                          "properties": {
+                            "status": "RUNNING"
+                          }
+                        },
+                        {
+                          "id": "E",
+                          "name": "无关设备 E",
+                          "properties": {
+                            "status": "UP"
+                          }
+                        },
+                        {
+                          "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+                          "name": "备用设备 D",
+                          "properties": {
+                            "status": "STANDBY"
+                          }
+                        }
+                      ],
+                      "relations": [
+                        {
+                          "id": "A-B",
+                          "sourceId": "A",
+                          "targetId": "B",
+                          "enabled": true
+                        },
+                        {
+                          "id": "B-C",
+                          "sourceId": "B",
+                          "targetId": "C",
+                          "enabled": true
+                        },
+                        {
+                          "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+                          "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+                          "targetId": "C",
+                          "relationType": "BACKUP_FOR",
+                          "enabled": true,
+                          "evidence": "EXTERNAL",
+                          "source": "s6-device-readonly-fixture"
+                        }
+                      ]
+                    }
                   },
-                  "preserve": null
+                  "preserve": [
+                    "runId",
+                    "simulationTime"
+                  ]
                 },
                 "s6-37-leak-ranking-proof": {
                   "expected": {
-                    "before": null,
-                    "after": null
+                    "before": {
+                      "simulationTime": 0,
+                      "version": 0
+                    },
+                    "after": {
+                      "simulationTime": 0,
+                      "version": 0
+                    }
                   },
-                  "preserve": null
+                  "preserve": [
+                    "runId",
+                    "simulationTime",
+                    "version",
+                    "entities",
+                    "relations"
+                  ]
                 },
                 "s6-37-bank-one-cent-idempotency": {
                   "expected": {
-                    "before": null,
-                    "after": null
+                    "before": {
+                      "simulationTime": 0,
+                      "version": 0,
+                      "entities": [
+                        {
+                          "id": "account_a",
+                          "properties": {
+                            "balanceMinor": 1000000000,
+                            "currency": "CNY"
+                          }
+                        },
+                        {
+                          "id": "account_b",
+                          "properties": {
+                            "balanceMinor": 200000000,
+                            "currency": "CNY"
+                          }
+                        }
+                      ]
+                    },
+                    "after": {
+                      "simulationTime": 0,
+                      "version": 1,
+                      "entities": [
+                        {
+                          "id": "account_a",
+                          "properties": {
+                            "balanceMinor": 999999999,
+                            "currency": "CNY",
+                            "balanceEvidence": "SIMULATED"
+                          }
+                        },
+                        {
+                          "id": "account_b",
+                          "properties": {
+                            "balanceMinor": 200000001,
+                            "currency": "CNY",
+                            "balanceEvidence": "SIMULATED"
+                          }
+                        },
+                        {
+                          "id": "transaction_1",
+                          "type": "TRANSACTION",
+                          "properties": {
+                            "sourceId": "account_a",
+                            "targetId": "account_b",
+                            "amountMinor": 1,
+                            "currency": "CNY",
+                            "evidence": "SIMULATED"
+                          }
+                        }
+                      ],
+                      "events": [
+                        {
+                          "sequence": 1,
+                          "simulationTime": 0,
+                          "eventType": "RUN_STARTED"
+                        },
+                        {
+                          "sequence": 2,
+                          "simulationTime": 0,
+                          "eventType": "USER_INTERVENTION"
+                        },
+                        {
+                          "sequence": 3,
+                          "simulationTime": 0,
+                          "eventType": "ACTION_PROPOSED"
+                        },
+                        {
+                          "sequence": 4,
+                          "simulationTime": 0,
+                          "eventType": "ACTION_ACCEPTED"
+                        },
+                        {
+                          "sequence": 5,
+                          "simulationTime": 0,
+                          "eventType": "WORLD_STATE_CHANGED"
+                        }
+                      ]
+                    }
                   },
-                  "preserve": null
+                  "preserve": [
+                    "runId",
+                    "simulationTime",
+                    "relations"
+                  ]
                 },
                 "s6-38-observed": {
                   "expected": {
-                    "before": null,
-                    "after": null
+                    "before": {
+                      "simulationTime": 1,
+                      "version": 4,
+                      "entities": [
+                        {
+                          "id": "A",
+                          "name": "设备 A",
+                          "properties": {
+                            "status": "DOWN"
+                          }
+                        },
+                        {
+                          "id": "B",
+                          "name": "系统 B",
+                          "properties": {
+                            "status": "DOWN"
+                          }
+                        },
+                        {
+                          "id": "C",
+                          "name": "流程 C",
+                          "properties": {
+                            "status": "RUNNING"
+                          }
+                        },
+                        {
+                          "id": "E",
+                          "name": "无关设备 E",
+                          "properties": {
+                            "status": "UP"
+                          }
+                        },
+                        {
+                          "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+                          "name": "备用设备 D",
+                          "properties": {
+                            "status": "ACTIVE"
+                          }
+                        }
+                      ],
+                      "relations": [
+                        {
+                          "id": "A-B",
+                          "sourceId": "A",
+                          "targetId": "B",
+                          "enabled": true
+                        },
+                        {
+                          "id": "B-C",
+                          "sourceId": "B",
+                          "targetId": "C",
+                          "enabled": true
+                        },
+                        {
+                          "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+                          "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+                          "targetId": "C",
+                          "relationType": "BACKUP_FOR",
+                          "enabled": true,
+                          "evidence": "EXTERNAL",
+                          "source": "s6-device-readonly-fixture"
+                        }
+                      ]
+                    },
+                    "after": {
+                      "simulationTime": 3,
+                      "version": 6,
+                      "entities": [
+                        {
+                          "id": "A",
+                          "name": "设备 A",
+                          "properties": {
+                            "status": "DOWN"
+                          }
+                        },
+                        {
+                          "id": "B",
+                          "name": "系统 B",
+                          "properties": {
+                            "status": "DOWN"
+                          }
+                        },
+                        {
+                          "id": "C",
+                          "name": "流程 C",
+                          "properties": {
+                            "status": "RUNNING"
+                          }
+                        },
+                        {
+                          "id": "E",
+                          "name": "无关设备 E",
+                          "properties": {
+                            "status": "UP"
+                          }
+                        },
+                        {
+                          "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+                          "name": "备用设备 D",
+                          "properties": {
+                            "status": "ACTIVE"
+                          }
+                        }
+                      ],
+                      "relations": [
+                        {
+                          "id": "A-B",
+                          "sourceId": "A",
+                          "targetId": "B",
+                          "enabled": true
+                        },
+                        {
+                          "id": "B-C",
+                          "sourceId": "B",
+                          "targetId": "C",
+                          "enabled": true
+                        },
+                        {
+                          "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+                          "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+                          "targetId": "C",
+                          "relationType": "BACKUP_FOR",
+                          "enabled": true,
+                          "evidence": "EXTERNAL",
+                          "source": "s6-device-readonly-fixture"
+                        }
+                      ]
+                    }
                   },
-                  "preserve": null
+                  "preserve": [
+                    "runId",
+                    "relations"
+                  ]
                 },
                 "e2e-n-device-drive-and-fork": {
                   "expected": {
-                    "before": null,
-                    "after": null
+                    "before": {
+                      "simulationTime": 1,
+                      "version": 3,
+                      "entities": [
+                        {
+                          "id": "A",
+                          "name": "设备 A",
+                          "properties": {
+                            "status": "DOWN"
+                          }
+                        },
+                        {
+                          "id": "B",
+                          "name": "系统 B",
+                          "properties": {
+                            "status": "DOWN"
+                          }
+                        },
+                        {
+                          "id": "C",
+                          "name": "流程 C",
+                          "properties": {
+                            "status": "RUNNING"
+                          }
+                        },
+                        {
+                          "id": "E",
+                          "name": "无关设备 E",
+                          "properties": {
+                            "status": "UP"
+                          }
+                        },
+                        {
+                          "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+                          "name": "备用设备 D",
+                          "properties": {
+                            "status": "STANDBY"
+                          }
+                        }
+                      ],
+                      "relations": [
+                        {
+                          "id": "A-B",
+                          "sourceId": "A",
+                          "targetId": "B",
+                          "enabled": true
+                        },
+                        {
+                          "id": "B-C",
+                          "sourceId": "B",
+                          "targetId": "C",
+                          "enabled": true
+                        },
+                        {
+                          "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+                          "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+                          "targetId": "C",
+                          "relationType": "BACKUP_FOR",
+                          "enabled": true,
+                          "evidence": "EXTERNAL",
+                          "source": "s6-device-readonly-fixture"
+                        }
+                      ]
+                    },
+                    "after": {
+                      "simulationTime": 3,
+                      "version": 6,
+                      "entities": [
+                        {
+                          "id": "A",
+                          "name": "设备 A",
+                          "properties": {
+                            "status": "DOWN"
+                          }
+                        },
+                        {
+                          "id": "B",
+                          "name": "系统 B",
+                          "properties": {
+                            "status": "DOWN"
+                          }
+                        },
+                        {
+                          "id": "C",
+                          "name": "流程 C",
+                          "properties": {
+                            "status": "RUNNING"
+                          }
+                        },
+                        {
+                          "id": "E",
+                          "name": "无关设备 E",
+                          "properties": {
+                            "status": "UP"
+                          }
+                        },
+                        {
+                          "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+                          "name": "备用设备 D",
+                          "properties": {
+                            "status": "ACTIVE"
+                          }
+                        }
+                      ],
+                      "relations": [
+                        {
+                          "id": "A-B",
+                          "sourceId": "A",
+                          "targetId": "B",
+                          "enabled": true
+                        },
+                        {
+                          "id": "B-C",
+                          "sourceId": "B",
+                          "targetId": "C",
+                          "enabled": true
+                        },
+                        {
+                          "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+                          "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+                          "targetId": "C",
+                          "relationType": "BACKUP_FOR",
+                          "enabled": true,
+                          "evidence": "EXTERNAL",
+                          "source": "s6-device-readonly-fixture"
+                        }
+                      ]
+                    }
                   },
-                  "preserve": null
+                  "preserve": [
+                    "runId",
+                    "relations"
+                  ]
                 },
                 "e2e-n-deterministic-control": {
                   "expected": {
-                    "before": null,
-                    "after": null
+                    "before": {
+                      "simulationTime": 0,
+                      "version": 0,
+                      "entities": [
+                        {
+                          "id": "A",
+                          "name": "设备 A",
+                          "properties": {
+                            "status": "UP"
+                          }
+                        },
+                        {
+                          "id": "B",
+                          "name": "系统 B",
+                          "properties": {
+                            "status": "UP"
+                          }
+                        },
+                        {
+                          "id": "C",
+                          "name": "流程 C",
+                          "properties": {
+                            "status": "RUNNING"
+                          }
+                        },
+                        {
+                          "id": "E",
+                          "name": "无关设备 E",
+                          "properties": {
+                            "status": "UP"
+                          }
+                        }
+                      ],
+                      "relations": [
+                        {
+                          "id": "A-B",
+                          "sourceId": "A",
+                          "targetId": "B",
+                          "enabled": true
+                        },
+                        {
+                          "id": "B-C",
+                          "sourceId": "B",
+                          "targetId": "C",
+                          "enabled": true
+                        }
+                      ]
+                    },
+                    "after": {
+                      "simulationTime": 3,
+                      "version": 3,
+                      "entities": [
+                        {
+                          "id": "A",
+                          "name": "设备 A",
+                          "properties": {
+                            "status": "DOWN"
+                          }
+                        },
+                        {
+                          "id": "B",
+                          "name": "系统 B",
+                          "properties": {
+                            "status": "DOWN"
+                          }
+                        },
+                        {
+                          "id": "C",
+                          "name": "流程 C",
+                          "properties": {
+                            "status": "STOPPED"
+                          }
+                        },
+                        {
+                          "id": "E",
+                          "name": "无关设备 E",
+                          "properties": {
+                            "status": "UP"
+                          }
+                        }
+                      ],
+                      "relations": [
+                        {
+                          "id": "A-B",
+                          "sourceId": "A",
+                          "targetId": "B",
+                          "enabled": true
+                        },
+                        {
+                          "id": "B-C",
+                          "sourceId": "B",
+                          "targetId": "C",
+                          "enabled": true
+                        }
+                      ]
+                    }
                   },
-                  "preserve": null
+                  "preserve": [
+                    "runId"
+                  ]
                 },
                 "e2e-n-unaffected-E": {
                   "expected": {
-                    "before": null,
-                    "after": null
+                    "before": {
+                      "simulationTime": 0,
+                      "version": 0,
+                      "entities": [
+                        {
+                          "id": "A",
+                          "name": "设备 A",
+                          "properties": {
+                            "status": "UP"
+                          }
+                        },
+                        {
+                          "id": "B",
+                          "name": "系统 B",
+                          "properties": {
+                            "status": "UP"
+                          }
+                        },
+                        {
+                          "id": "C",
+                          "name": "流程 C",
+                          "properties": {
+                            "status": "RUNNING"
+                          }
+                        },
+                        {
+                          "id": "E",
+                          "name": "无关设备 E",
+                          "properties": {
+                            "status": "UP"
+                          }
+                        }
+                      ],
+                      "relations": [
+                        {
+                          "id": "A-B",
+                          "sourceId": "A",
+                          "targetId": "B",
+                          "enabled": true
+                        },
+                        {
+                          "id": "B-C",
+                          "sourceId": "B",
+                          "targetId": "C",
+                          "enabled": true
+                        }
+                      ]
+                    },
+                    "after": {
+                      "simulationTime": 3,
+                      "version": 6,
+                      "entities": [
+                        {
+                          "id": "A",
+                          "name": "设备 A",
+                          "properties": {
+                            "status": "DOWN"
+                          }
+                        },
+                        {
+                          "id": "B",
+                          "name": "系统 B",
+                          "properties": {
+                            "status": "DOWN"
+                          }
+                        },
+                        {
+                          "id": "C",
+                          "name": "流程 C",
+                          "properties": {
+                            "status": "RUNNING"
+                          }
+                        },
+                        {
+                          "id": "E",
+                          "name": "无关设备 E",
+                          "properties": {
+                            "status": "UP"
+                          }
+                        },
+                        {
+                          "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+                          "name": "备用设备 D",
+                          "properties": {
+                            "status": "ACTIVE"
+                          }
+                        }
+                      ],
+                      "relations": [
+                        {
+                          "id": "A-B",
+                          "sourceId": "A",
+                          "targetId": "B",
+                          "enabled": true
+                        },
+                        {
+                          "id": "B-C",
+                          "sourceId": "B",
+                          "targetId": "C",
+                          "enabled": true
+                        },
+                        {
+                          "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+                          "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+                          "targetId": "C",
+                          "relationType": "BACKUP_FOR",
+                          "enabled": true,
+                          "evidence": "EXTERNAL",
+                          "source": "s6-device-readonly-fixture"
+                        }
+                      ]
+                    }
                   },
-                  "preserve": null
+                  "preserve": [
+                    "runId"
+                  ]
                 },
                 "s6-35-device-A-B-C-D-E": {
                   "expected": {
-                    "before": null,
-                    "after": null
+                    "before": {
+                      "simulationTime": 0,
+                      "version": 0,
+                      "entities": [
+                        {
+                          "id": "A",
+                          "name": "设备 A",
+                          "properties": {
+                            "status": "UP"
+                          }
+                        },
+                        {
+                          "id": "B",
+                          "name": "系统 B",
+                          "properties": {
+                            "status": "UP"
+                          }
+                        },
+                        {
+                          "id": "C",
+                          "name": "流程 C",
+                          "properties": {
+                            "status": "RUNNING"
+                          }
+                        },
+                        {
+                          "id": "E",
+                          "name": "无关设备 E",
+                          "properties": {
+                            "status": "UP"
+                          }
+                        }
+                      ],
+                      "relations": [
+                        {
+                          "id": "A-B",
+                          "sourceId": "A",
+                          "targetId": "B",
+                          "enabled": true
+                        },
+                        {
+                          "id": "B-C",
+                          "sourceId": "B",
+                          "targetId": "C",
+                          "enabled": true
+                        }
+                      ]
+                    },
+                    "after": {
+                      "simulationTime": 3,
+                      "version": 6,
+                      "entities": [
+                        {
+                          "id": "A",
+                          "name": "设备 A",
+                          "properties": {
+                            "status": "DOWN"
+                          }
+                        },
+                        {
+                          "id": "B",
+                          "name": "系统 B",
+                          "properties": {
+                            "status": "DOWN"
+                          }
+                        },
+                        {
+                          "id": "C",
+                          "name": "流程 C",
+                          "properties": {
+                            "status": "RUNNING"
+                          }
+                        },
+                        {
+                          "id": "E",
+                          "name": "无关设备 E",
+                          "properties": {
+                            "status": "UP"
+                          }
+                        },
+                        {
+                          "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+                          "name": "备用设备 D",
+                          "properties": {
+                            "status": "ACTIVE"
+                          }
+                        }
+                      ],
+                      "relations": [
+                        {
+                          "id": "A-B",
+                          "sourceId": "A",
+                          "targetId": "B",
+                          "enabled": true
+                        },
+                        {
+                          "id": "B-C",
+                          "sourceId": "B",
+                          "targetId": "C",
+                          "enabled": true
+                        },
+                        {
+                          "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+                          "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+                          "targetId": "C",
+                          "relationType": "BACKUP_FOR",
+                          "enabled": true,
+                          "evidence": "EXTERNAL",
+                          "source": "s6-device-readonly-fixture"
+                        }
+                      ]
+                    }
                   },
-                  "preserve": null
+                  "preserve": [
+                    "runId"
+                  ]
                 },
                 "s6-35-deterministic-rule-without-model": {
                   "expected": {
-                    "before": null,
-                    "after": null
+                    "before": {
+                      "simulationTime": 0,
+                      "version": 0,
+                      "entities": [
+                        {
+                          "id": "A",
+                          "name": "设备 A",
+                          "properties": {
+                            "status": "UP"
+                          }
+                        },
+                        {
+                          "id": "B",
+                          "name": "系统 B",
+                          "properties": {
+                            "status": "UP"
+                          }
+                        },
+                        {
+                          "id": "C",
+                          "name": "流程 C",
+                          "properties": {
+                            "status": "RUNNING"
+                          }
+                        },
+                        {
+                          "id": "E",
+                          "name": "无关设备 E",
+                          "properties": {
+                            "status": "UP"
+                          }
+                        }
+                      ],
+                      "relations": [
+                        {
+                          "id": "A-B",
+                          "sourceId": "A",
+                          "targetId": "B",
+                          "enabled": true
+                        },
+                        {
+                          "id": "B-C",
+                          "sourceId": "B",
+                          "targetId": "C",
+                          "enabled": true
+                        }
+                      ]
+                    },
+                    "after": {
+                      "simulationTime": 3,
+                      "version": 3,
+                      "entities": [
+                        {
+                          "id": "A",
+                          "name": "设备 A",
+                          "properties": {
+                            "status": "DOWN"
+                          }
+                        },
+                        {
+                          "id": "B",
+                          "name": "系统 B",
+                          "properties": {
+                            "status": "DOWN"
+                          }
+                        },
+                        {
+                          "id": "C",
+                          "name": "流程 C",
+                          "properties": {
+                            "status": "STOPPED"
+                          }
+                        },
+                        {
+                          "id": "E",
+                          "name": "无关设备 E",
+                          "properties": {
+                            "status": "UP"
+                          }
+                        }
+                      ],
+                      "relations": [
+                        {
+                          "id": "A-B",
+                          "sourceId": "A",
+                          "targetId": "B",
+                          "enabled": true
+                        },
+                        {
+                          "id": "B-C",
+                          "sourceId": "B",
+                          "targetId": "C",
+                          "enabled": true
+                        }
+                      ]
+                    }
                   },
-                  "preserve": null
+                  "preserve": [
+                    "runId"
+                  ]
                 },
                 "s6-35-external-import-explicit-approval": {
                   "expected": {
-                    "before": null,
-                    "after": null
+                    "before": {
+                      "simulationTime": 1,
+                      "version": 2,
+                      "entities": [
+                        {
+                          "id": "A",
+                          "name": "设备 A",
+                          "properties": {
+                            "status": "DOWN"
+                          }
+                        },
+                        {
+                          "id": "B",
+                          "name": "系统 B",
+                          "properties": {
+                            "status": "DOWN"
+                          }
+                        },
+                        {
+                          "id": "C",
+                          "name": "流程 C",
+                          "properties": {
+                            "status": "RUNNING"
+                          }
+                        },
+                        {
+                          "id": "E",
+                          "name": "无关设备 E",
+                          "properties": {
+                            "status": "UP"
+                          }
+                        }
+                      ],
+                      "relations": [
+                        {
+                          "id": "A-B",
+                          "sourceId": "A",
+                          "targetId": "B",
+                          "enabled": true
+                        },
+                        {
+                          "id": "B-C",
+                          "sourceId": "B",
+                          "targetId": "C",
+                          "enabled": true
+                        }
+                      ]
+                    },
+                    "after": {
+                      "simulationTime": 1,
+                      "version": 3,
+                      "entities": [
+                        {
+                          "id": "A",
+                          "name": "设备 A",
+                          "properties": {
+                            "status": "DOWN"
+                          }
+                        },
+                        {
+                          "id": "B",
+                          "name": "系统 B",
+                          "properties": {
+                            "status": "DOWN"
+                          }
+                        },
+                        {
+                          "id": "C",
+                          "name": "流程 C",
+                          "properties": {
+                            "status": "RUNNING"
+                          }
+                        },
+                        {
+                          "id": "E",
+                          "name": "无关设备 E",
+                          "properties": {
+                            "status": "UP"
+                          }
+                        },
+                        {
+                          "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+                          "name": "备用设备 D",
+                          "properties": {
+                            "status": "STANDBY"
+                          }
+                        }
+                      ],
+                      "relations": [
+                        {
+                          "id": "A-B",
+                          "sourceId": "A",
+                          "targetId": "B",
+                          "enabled": true
+                        },
+                        {
+                          "id": "B-C",
+                          "sourceId": "B",
+                          "targetId": "C",
+                          "enabled": true
+                        },
+                        {
+                          "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+                          "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+                          "targetId": "C",
+                          "relationType": "BACKUP_FOR",
+                          "enabled": true,
+                          "evidence": "EXTERNAL",
+                          "source": "s6-device-readonly-fixture"
+                        }
+                      ]
+                    }
                   },
-                  "preserve": null
+                  "preserve": [
+                    "runId",
+                    "simulationTime"
+                  ]
                 },
                 "s6-36-read-only-replay": {
                   "expected": {
-                    "before": null,
-                    "after": null
+                    "before": {
+                      "simulationTime": 0,
+                      "version": 0,
+                      "entities": [
+                        {
+                          "id": "A",
+                          "name": "设备 A",
+                          "properties": {
+                            "status": "UP"
+                          }
+                        },
+                        {
+                          "id": "B",
+                          "name": "系统 B",
+                          "properties": {
+                            "status": "UP"
+                          }
+                        },
+                        {
+                          "id": "C",
+                          "name": "流程 C",
+                          "properties": {
+                            "status": "RUNNING"
+                          }
+                        },
+                        {
+                          "id": "E",
+                          "name": "无关设备 E",
+                          "properties": {
+                            "status": "UP"
+                          }
+                        }
+                      ],
+                      "relations": [
+                        {
+                          "id": "A-B",
+                          "sourceId": "A",
+                          "targetId": "B",
+                          "enabled": true
+                        },
+                        {
+                          "id": "B-C",
+                          "sourceId": "B",
+                          "targetId": "C",
+                          "enabled": true
+                        }
+                      ]
+                    },
+                    "after": {
+                      "simulationTime": 0,
+                      "version": 0,
+                      "entities": [
+                        {
+                          "id": "A",
+                          "name": "设备 A",
+                          "properties": {
+                            "status": "UP"
+                          }
+                        },
+                        {
+                          "id": "B",
+                          "name": "系统 B",
+                          "properties": {
+                            "status": "UP"
+                          }
+                        },
+                        {
+                          "id": "C",
+                          "name": "流程 C",
+                          "properties": {
+                            "status": "RUNNING"
+                          }
+                        },
+                        {
+                          "id": "E",
+                          "name": "无关设备 E",
+                          "properties": {
+                            "status": "UP"
+                          }
+                        }
+                      ],
+                      "relations": [
+                        {
+                          "id": "A-B",
+                          "sourceId": "A",
+                          "targetId": "B",
+                          "enabled": true
+                        },
+                        {
+                          "id": "B-C",
+                          "sourceId": "B",
+                          "targetId": "C",
+                          "enabled": true
+                        }
+                      ],
+                      "events": [
+                        {
+                          "sequence": 1,
+                          "eventType": "RUN_STARTED",
+                          "simulationTime": 0
+                        }
+                      ]
+                    }
                   },
-                  "preserve": null
+                  "preserve": [
+                    "runId",
+                    "entities",
+                    "relations",
+                    "simulationTime",
+                    "version"
+                  ]
                 }
               }
             }
@@ -10666,7 +13177,7 @@
           "PROCESS_LOG"
         ],
         "executionDetails": "使用 A/B/C/D/E 综合场景和兼容业务独立对照；同时提供浏览器窗口与独立前后状态、事件、收据、查询记录。",
-        "bindingStatus": "TYPED_BUSINESS_WITNESSES_PENDING_BEFORE_FIRST_FREEZE",
+        "bindingStatus": "TYPE_ORACLES_PARTIALLY_READY_EXACT_EVENT_ARRAY_PENDING",
         "productObservationContract": {
           "observedBaseline": {
             "path": "docs/development/acceptance/stage-06/pre-freeze/observations/product-observation.json",
@@ -14761,7 +17272,7 @@
         ]
       },
       "budgets": {
-        "maxOutputTokensPerCall": 8192,
+        "maxOutputTokensPerCall": 4096,
         "maxModelRequestsPerRun": 50,
         "maxActiveRuntimeSeconds": 600,
         "enforceTotalOutputReservation": true,
@@ -14775,7 +17286,21 @@
         "localMcpTimeoutMillis": 3000,
         "localMcpMaxEntitiesPerResponse": 50,
         "localMcpMaxRelationshipsPerResponse": 100,
-        "localMcpMaxBytesPerResponse": 262144
+        "localMcpMaxBytesPerResponse": 262144,
+        "measurementPolicy": {
+          "baselineProductDefaults": "保持原应用既有模型默认和旧运行的计量。",
+          "stage6BusinessCounters": "独立持久计量已接纳研判和委派以及成功提交的 Action，重放同一幂等键/事务不追加计量。被拒绝和回滚不计为成功。",
+          "retries": "第一次失败后最多两次。同一研判仍使用原请求 identity，按实际调用扣模型与总额度。重新验证 lease/授权/版本及余额后才执行。",
+          "firstLimitStops": "每次预留和业务计数分别检查；任一适用的金额、时间、次数、Token 或业务限额达到，持久化停止原因、待处理数及已提交效果。",
+          "proposedLiveCostLimits": {
+            "currency": "USD",
+            "perIsolatedRun": 2,
+            "perCampaign": 5,
+            "maxCampaignRuns": 3,
+            "estimate": "按批准 provider 的实际输入/输出单价和请求预估最大额先核算；每次实际计量含重试。",
+            "ownerApproval": "PENDING"
+          }
+        }
       }
     },
     "coverage": {
@@ -18361,6 +20886,90 @@
       46,
       "capture",
       "fixtures"
+    ],
+    [
+      "verification",
+      38,
+      "capture",
+      "proof",
+      "browser",
+      "dom",
+      "objectName",
+      "selector"
+    ],
+    [
+      "verification",
+      38,
+      "capture",
+      "proof",
+      "browser",
+      "dom",
+      "proofEndpoint",
+      "selector"
+    ],
+    [
+      "verification",
+      38,
+      "capture",
+      "proof",
+      "browser",
+      "dom",
+      "proofOperation",
+      "selector"
+    ],
+    [
+      "verification",
+      38,
+      "capture",
+      "proof",
+      "browser",
+      "dom",
+      "proofResolution",
+      "selector"
+    ],
+    [
+      "verification",
+      38,
+      "capture",
+      "proof",
+      "browser",
+      "dom",
+      "proofScope",
+      "selector"
+    ],
+    [
+      "verification",
+      38,
+      "capture",
+      "proof",
+      "browser",
+      "dom",
+      "workflowLabel",
+      "selector"
+    ],
+    [
+      "verification",
+      39,
+      "capture",
+      "proof",
+      "browser",
+      "dom",
+      "objectName",
+      "selector"
+    ],
+    [
+      "verification",
+      39,
+      "capture",
+      "proof",
+      "browser",
+      "dom",
+      "proofEndpoint",
+      "selector"
     ]
-  ]
+  ],
+  "previousDraft": {
+    "path": "docs/development/acceptance/stage-06/business-contract-precheck/history/3785c77685a5a3df91ccdcd216fe457c0188c69822f26b33962361eadd1662bc/business-contract.draft.json",
+    "sha256": "3785c77685a5a3df91ccdcd216fe457c0188c69822f26b33962361eadd1662bc"
+  }
 }

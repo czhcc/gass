@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "status": "DRAFT_PENDING_REVIEW",
-  "contractSha256": "3785c77685a5a3df91ccdcd216fe457c0188c69822f26b33962361eadd1662bc",
+  "contractSha256": "ff072a12107f904694a8dcb6584f01e4d255ec71a5587550d5f833d1b7b89903",
   "phaseRules": {
     "BASELINE": "锁定已恢复的历史 fixture 摘要、最小方法、工具及独立实测。后续仅补隔离输出和实际候选的执行证据。",
     "6A": "真实后端 API、队列、收据、研判和权限、故障点、独立解析及受批准协议运行绑定",
@@ -2007,9 +2007,69 @@
           "dom",
           "timeline",
           "selector"
+        ],
+        [
+          "verification",
+          38,
+          "capture",
+          "proof",
+          "browser",
+          "dom",
+          "objectName",
+          "selector"
+        ],
+        [
+          "verification",
+          38,
+          "capture",
+          "proof",
+          "browser",
+          "dom",
+          "proofEndpoint",
+          "selector"
+        ],
+        [
+          "verification",
+          38,
+          "capture",
+          "proof",
+          "browser",
+          "dom",
+          "proofOperation",
+          "selector"
+        ],
+        [
+          "verification",
+          38,
+          "capture",
+          "proof",
+          "browser",
+          "dom",
+          "proofResolution",
+          "selector"
+        ],
+        [
+          "verification",
+          38,
+          "capture",
+          "proof",
+          "browser",
+          "dom",
+          "proofScope",
+          "selector"
+        ],
+        [
+          "verification",
+          38,
+          "capture",
+          "proof",
+          "browser",
+          "dom",
+          "workflowLabel",
+          "selector"
         ]
       ],
-      "currentBindingStatus": "TYPED_BUSINESS_WITNESSES_PENDING_BEFORE_FIRST_FREEZE"
+      "currentBindingStatus": "TYPE_ORACLES_ADDED_DEFER_PHYSICAL_SLOTS"
     },
     {
       "id": "STAGE6-DEVICE-E2E",
@@ -2346,9 +2406,29 @@
           "dom",
           "timeline",
           "selector"
+        ],
+        [
+          "verification",
+          39,
+          "capture",
+          "proof",
+          "browser",
+          "dom",
+          "objectName",
+          "selector"
+        ],
+        [
+          "verification",
+          39,
+          "capture",
+          "proof",
+          "browser",
+          "dom",
+          "proofEndpoint",
+          "selector"
         ]
       ],
-      "currentBindingStatus": "TYPED_BUSINESS_WITNESSES_PENDING_BEFORE_FIRST_FREEZE"
+      "currentBindingStatus": "TYPE_ORACLES_PARTIALLY_READY_EXACT_EVENT_ARRAY_PENDING"
     },
     {
       "id": "STAGE6-GATE-TEST",
@@ -3838,14 +3918,17 @@
     }
   ],
   "preFreezeBlockers": [
-    "负责人确定真实服务、端点协议、模型、凭证引用、费用与专项预算，批准第一层并独立授权 6A。",
-    "第一层须完成 STAGE6-BROWSER 和 STAGE6-DEVICE-E2E 的类型化证据对账方案，批准业务 fixture 的 seed 与历史目标位置依据。现无候选实现，不虚构测量值。",
-    "若启用真实服务，在第一层补齐 proof.protocol、获批独立输入及真实业务事务的期望，按门禁格式固定。"
+    "负责人决定真实服务适用性和专项预算，获准启用的条件需固定实际 provider、模型/协议/端点、独立业务事务输入及预期。",
+    "12 个设备场景仍需独立全量原始事件数组预期；当前合同有全部状态投影、preserve 及业务侧可复算预期，Reviewer 对照不能替代固定列表。"
   ],
   "secondLayerRequired": [
     "捕获定义和已启用 profile 全量结构校验",
     "对应全部断言和变体，锁定协议、运行时、真实原始证据及报告",
     "每项实际变更由独立 Reviewer 提交摘要链，零未完成适用绑定",
     "负责人批准下层清单，落盘其 SHA-256 后形成正式候选，之后单独登记"
-  ]
+  ],
+  "scenarioOracleIndex": {
+    "path": "docs/development/acceptance/stage-06/business-contract-precheck/scene-oracles.json",
+    "sha256": "1f2802c4a3bd7a459325e77b372d091dcb3eb2f5901395cf0e9806c4b0d36e21"
+  }
 }

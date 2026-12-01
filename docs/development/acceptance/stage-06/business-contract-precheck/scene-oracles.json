@@ -1,0 +1,3419 @@
+{
+  "schemaVersion": 1,
+  "sourceContractSHA256": "3785c77685a5a3df91ccdcd216fe457c0188c69822f26b33962361eadd1662bc",
+  "deviceFixture": {
+    "path": "docs/development/acceptance/stage-06/business-contract-precheck/device-scenario.json",
+    "sha256": "f686ac8c82e36f04a55bed4f3cc6e99a3b7780e8680b76580e09e109a8fcb903"
+  },
+  "seedPolicy": {
+    "captureSeed": null,
+    "meaning": "两条验证采用 Reviewer 分场景从冻结合成输入创建隔离运行。可信产品内置 information-demo seed 仅用于已归档历史只读对照；全局 null 表示由独立驱动负责场景建模，不允许从候选输出挑选种子或预期。",
+    "device": "device-dependency-t0-t3-v1",
+    "quiet-device": "相同固定 A/B/C/E 图谱，空调度和旧模式，启动后只读。",
+    "legacy-bank": "使用 Examples.bankTransfer 原合同，CNY balanceMinor 10亿/2亿，无规则无模型。暂停后只做一次 1 分转账及同键重试。",
+    "legacy-ranking": "第五阶段原 14+6+19 语料，document_f 至 person_a 固定终点与所有可达终点对照，原始哈希保留。",
+    "ranking-preview": "固定 document_f 和 person_a，明确 RUN_GRAPH/外部全部记录分别声明 T0 和 T1，全终点/固定终点及冲突对照。",
+    "empty-legacy": "空图，无模型、无 provider、无后续排程。稳定 T0/v0，只观察真实空、错、未知界面。",
+    "transport-live": "device-dependency-t0-t3-v1 的 T1/v2 场景；阶段触发和实际浏览器断连点按冻结顺序，不以 wall clock 推算。"
+  },
+  "declaredDomWitnesses": {
+    "objectName": "普通页面可见的当前对象或候选名称，不使用测试专用成功标记。",
+    "workflowLabel": "当前审计关联的页面控件中直接可见的固定夹具流程/规则/分支名。",
+    "proofScope": "从页面真实契约预览读取服务端枚举标识。",
+    "proofResolution": "从页面真实契约预览读取服务端解析状态。",
+    "proofOperation": "从页面的实际契约预览读取服务端 proof 枚举。",
+    "proofEndpoint": "页面真实有效参数中显示的固定终点业务 ID。",
+    "sourceLabel": "实际来源详情呈现的来源代号，非布尔测试标志。"
+  },
+  "observations": [
+    {
+      "verificationId": "STAGE6-BROWSER",
+      "assertionId": "e2e-i-observed",
+      "checkId": "E2E-I",
+      "fixture": "legacy-bank",
+      "observation": "T0/首次一分转账后",
+      "independentInput": "加载旧银行运行，使用合法转账后定位收据，拖动历史及切换两个对照运行",
+      "expectedBusinessOutcome": "同一 CNY 转账只提交一次，前后版本 0→1，收据及证据跳转同一业务记录，回放只读",
+      "negativeControl": "错误运行链接及重复键不得产生额外收据",
+      "typedBrowserExpected": {
+        "state": {
+          "simulationTime": 0,
+          "version": 1
+        }
+      },
+      "additionalMandatoryEvidence": "验证实际控件、历史/实时切换、证据跳转及在途请求；历史窗口同步核对清册和零写。",
+      "observationLimit": "现有产品槽证明真实 State、一个持久 SSE、DOM 或历史端点投影。完整业务链由列出的独立证据对账。"
+    },
+    {
+      "verificationId": "STAGE6-BROWSER",
+      "assertionId": "e2e-o-observed",
+      "checkId": "E2E-O",
+      "fixture": "device",
+      "observation": "T3/恢复并评价后",
+      "independentInput": "完成设备主链，断开 SSE 并恢复同库 JVM，打开任务、审批、因果、目标和分支",
+      "expectedBusinessOutcome": "C=RUNNING，D=ACTIVE，唯一提交且无遗漏，页面证据返回实际运行",
+      "negativeControl": "过期批准、错误运行游标、第二次 Action 均拒绝",
+      "typedBrowserExpected": {
+        "dom": {
+          "objectName": "流程 C"
+        },
+        "state": {
+          "simulationTime": 3,
+          "version": 6
+        }
+      },
+      "additionalMandatoryEvidence": "需要独立真实双 JVM、同 SQLite、逐故障点及实际队列/Action 收据；对照无故障轨迹。",
+      "observationLimit": "现有产品槽证明真实 State、一个持久 SSE、DOM 或历史端点投影。完整业务链由列出的独立证据对账。"
+    },
+    {
+      "verificationId": "STAGE6-BROWSER",
+      "assertionId": "s6-04-observed",
+      "checkId": "S6-04",
+      "fixture": "device",
+      "observation": "T1/规则传播提交后",
+      "independentInput": "因果链中依次定位来自 A 故障、规则、代理和导入的实际日志",
+      "expectedBusinessOutcome": "传播后的 T1/v2 对应 B=DOWN，逐项来源和队列数与真实服务一致",
+      "negativeControl": "标签不得将导入显示成业务传播",
+      "typedBrowserExpected": {
+        "dom": {
+          "objectName": "系统 B"
+        },
+        "state": {
+          "simulationTime": 1,
+          "version": 2
+        }
+      },
+      "additionalMandatoryEvidence": "独立对账 HTTP、持久事件、SQLite 收据、状态及实际调用计数。",
+      "observationLimit": "现有产品槽证明真实 State、一个持久 SSE、DOM 或历史端点投影。完整业务链由列出的独立证据对账。"
+    },
+    {
+      "verificationId": "STAGE6-BROWSER",
+      "assertionId": "s6-05-observed",
+      "checkId": "S6-05",
+      "fixture": "device",
+      "observation": "T1/规则详情",
+      "independentInput": "打开 B 的派生事件，按真实引用定位 revision=1、A 的原收据及父事件",
+      "expectedBusinessOutcome": "规则详情显示固定规则名 propagate-b，因果坐标、引用及分页匹配",
+      "negativeControl": "他人运行、越深度或未知事件无泄露",
+      "typedBrowserExpected": {
+        "dom": {
+          "workflowLabel": "propagate-b"
+        },
+        "state": {
+          "simulationTime": 1,
+          "version": 2
+        }
+      },
+      "additionalMandatoryEvidence": "浏览器截图配合原始因果端点响应和 SQLite 事件引用，复算图、深度、分页及授权裁剪。",
+      "observationLimit": "现有产品槽证明真实 State、一个持久 SSE、DOM 或历史端点投影。完整业务链由列出的独立证据对账。"
+    },
+    {
+      "verificationId": "STAGE6-BROWSER",
+      "assertionId": "s6-06-observed",
+      "checkId": "S6-06",
+      "fixture": "device",
+      "observation": "T1/批准后及本地修改后",
+      "independentInput": "打开 D 来源和模拟修改详情，另读旧值无来源记录",
+      "expectedBusinessOutcome": "D 可见且显示外部来源和本地模拟字段；未知有文本提示",
+      "negativeControl": "重导不得覆盖 D 的模拟属性",
+      "typedBrowserExpected": {
+        "dom": {
+          "objectName": "备用设备 D"
+        },
+        "state": {
+          "simulationTime": 1,
+          "version": 4
+        }
+      },
+      "additionalMandatoryEvidence": "独立核对授权来源 API、属性/关系来源、重导及不读外源历史。",
+      "observationLimit": "现有产品槽证明真实 State、一个持久 SSE、DOM 或历史端点投影。完整业务链由列出的独立证据对账。"
+    },
+    {
+      "verificationId": "STAGE6-BROWSER",
+      "assertionId": "s6-07-observed",
+      "checkId": "S6-07",
+      "fixture": "device",
+      "observation": "T1/预览提交审批前",
+      "independentInput": "配置有效属性约束和传播规则；打开 D 候选；提交非法类型/重复及未授权操作",
+      "expectedBusinessOutcome": "预览显示 D 但图谱维持 T1/v2，错误原因可见",
+      "negativeControl": "非法属性、越权及重复提交无新增业务效果",
+      "typedBrowserExpected": {
+        "dom": {
+          "objectName": "备用设备 D"
+        },
+        "state": {
+          "simulationTime": 1,
+          "version": 2
+        }
+      },
+      "additionalMandatoryEvidence": "实际浏览器交易和原始只读请求、合法/拒绝/回退收据以及数据库导入和调度计数。",
+      "observationLimit": "现有产品槽证明真实 State、一个持久 SSE、DOM 或历史端点投影。完整业务链由列出的独立证据对账。"
+    },
+    {
+      "verificationId": "STAGE6-BROWSER",
+      "assertionId": "s6-08-observed",
+      "checkId": "S6-08",
+      "fixture": "transport-live",
+      "observation": "T1/真实重连窗收尾",
+      "independentInput": "在同一设备运行 T1/v2 持久点注入乱序、重复及代理断开，原生重连",
+      "expectedBusinessOutcome": "运行、时间版本与恢复点相符，连续持久帧逐一对账",
+      "negativeControl": "伪造或旧游标、跨运行帧及残留连接拒绝",
+      "typedBrowserExpected": {
+        "state": {
+          "simulationTime": 1,
+          "version": 2
+        }
+      },
+      "additionalMandatoryEvidence": "真实 CDP、EventSource 客户端检查点及独立代理结束账本；逐帧核对并检查无残留轮询。",
+      "observationLimit": "现有产品槽证明真实 State、一个持久 SSE、DOM 或历史端点投影。完整业务链由列出的独立证据对账。"
+    },
+    {
+      "verificationId": "STAGE6-BROWSER",
+      "assertionId": "s6-09-observed",
+      "checkId": "S6-09",
+      "fixture": "device",
+      "observation": "T1/审批后从 v3 分支",
+      "independentInput": "正向执行单步和一轮研判，暂停并从审批后的历史点 Fork",
+      "expectedBusinessOutcome": "子运行起于 T1/v3，原有审批和事件坐标正确，查看历史不执行 Action/LLM/Provider",
+      "negativeControl": "用历史播放控件写入或恢复实时工作不得发生",
+      "typedBrowserExpected": {
+        "state": {
+          "simulationTime": 1,
+          "version": 3
+        }
+      },
+      "additionalMandatoryEvidence": "验证实际控件、历史/实时切换、证据跳转及在途请求；历史窗口同步核对清册和零写。",
+      "observationLimit": "现有产品槽证明真实 State、一个持久 SSE、DOM 或历史端点投影。完整业务链由列出的独立证据对账。"
+    },
+    {
+      "verificationId": "STAGE6-BROWSER",
+      "assertionId": "s6-10-observed",
+      "checkId": "S6-10",
+      "fixture": "device",
+      "observation": "T3/终止与评价观察点",
+      "independentInput": "读取局部目标完成和外部范围无法证明的成对报告并定位证据",
+      "expectedBusinessOutcome": "评价锁定 T3，C 的局部观察可证，报告保留历史与最终状态、覆盖限制",
+      "negativeControl": "不得以本地图升格外部全图完成",
+      "typedBrowserExpected": {
+        "dom": {
+          "objectName": "流程 C"
+        },
+        "state": {
+          "simulationTime": 3,
+          "version": 6
+        }
+      },
+      "additionalMandatoryEvidence": "独立校验实际 proof、查询参数、完成事件、权限、时间和覆盖。复用第三阶段及第五阶段原样回归。",
+      "observationLimit": "现有产品槽证明真实 State、一个持久 SSE、DOM 或历史端点投影。完整业务链由列出的独立证据对账。"
+    },
+    {
+      "verificationId": "STAGE6-BROWSER",
+      "assertionId": "s6-11-observed",
+      "checkId": "S6-11",
+      "fixture": "empty-legacy",
+      "observation": "T0/键盘与错误对照后",
+      "independentInput": "在空场景做中英切换和键盘操作，用工作台可到达的真实服务失败和未知事件负例",
+      "expectedBusinessOutcome": "保持初始状态，实际可访问名称、焦点、错误回退和版本一致",
+      "negativeControl": "重新渲染不得写入或让未知类型导致白屏",
+      "typedBrowserExpected": {
+        "state": {
+          "simulationTime": 0,
+          "version": 0
+        }
+      },
+      "additionalMandatoryEvidence": "真实 Chrome 无障碍树、焦点及键盘观察、原始浏览器/HTTP 错误、空/错界面和状态对账。",
+      "observationLimit": "现有产品槽证明真实 State、一个持久 SSE、DOM 或历史端点投影。完整业务链由列出的独立证据对账。"
+    },
+    {
+      "verificationId": "STAGE6-BROWSER",
+      "assertionId": "s6-24-observed",
+      "checkId": "S6-24",
+      "fixture": "ranking-preview",
+      "observation": "T0/本地图排名预览",
+      "independentInput": "提交中文明确局部图谱全终点排名及外部全量、固定终点和两个评价时点的对照",
+      "expectedBusinessOutcome": "局部案例显示契约 RUN_GRAPH/PATH_RANKING；逐项核对后端范围、绑定和时点",
+      "negativeControl": "不得用前端猜测替换后端解析",
+      "typedBrowserExpected": {
+        "dom": {
+          "proofScope": "RUN_GRAPH",
+          "proofOperation": "PATH_RANKING"
+        }
+      },
+      "additionalMandatoryEvidence": "真实契约预览及后端响应，核对冻结范围、解析、完整性、绑定及时点，复验配置拒绝。",
+      "observationLimit": "现有产品槽证明真实 State、一个持久 SSE、DOM 或历史端点投影。完整业务链由列出的独立证据对账。"
+    },
+    {
+      "verificationId": "STAGE6-BROWSER",
+      "assertionId": "s6-25-observed",
+      "checkId": "S6-25",
+      "fixture": "ranking-preview",
+      "observation": "T0/显式范围冲突预览",
+      "independentInput": "本次运行图谱路径排名却声明 EXTERNAL_GRAPH；另外提交不确定输入及更新场景",
+      "expectedBusinessOutcome": "界面显示 CONFLICT，旧冻结运行及摘要不变；另一个含糊场景显示 UNDETERMINED",
+      "negativeControl": "冲突或含糊不能显示已完成",
+      "typedBrowserExpected": {
+        "dom": {
+          "proofResolution": "CONFLICT"
+        }
+      },
+      "additionalMandatoryEvidence": "真实契约预览及后端响应，核对冻结范围、解析、完整性、绑定及时点，复验配置拒绝。",
+      "observationLimit": "现有产品槽证明真实 State、一个持久 SSE、DOM 或历史端点投影。完整业务链由列出的独立证据对账。"
+    },
+    {
+      "verificationId": "STAGE6-BROWSER",
+      "assertionId": "s6-26-observed",
+      "checkId": "S6-26",
+      "fixture": "ranking-preview",
+      "observation": "T0/匹配固定终点证据后",
+      "independentInput": "对全终点目标先提交仅 person_a 终点证据；对固定终点目标提交 person_a；覆盖 UNKNOWN、过期或越权另作反例",
+      "expectedBusinessOutcome": "固定目标的真实终点为 person_a；非法证据拒绝并显示补查限制",
+      "negativeControl": "单终点不可升级全终点，无局部冒充外部全局",
+      "typedBrowserExpected": {
+        "dom": {
+          "proofEndpoint": "person_a"
+        }
+      },
+      "additionalMandatoryEvidence": "独立校验实际 proof、查询参数、完成事件、权限、时间和覆盖。复用第三阶段及第五阶段原样回归。",
+      "observationLimit": "现有产品槽证明真实 State、一个持久 SSE、DOM 或历史端点投影。完整业务链由列出的独立证据对账。"
+    },
+    {
+      "verificationId": "STAGE6-BROWSER",
+      "assertionId": "s6-27-observed",
+      "checkId": "S6-27",
+      "fixture": "device",
+      "observation": "T1/只读查询预览",
+      "independentInput": "选择 s6-device-readonly-fixture 搜索 backup-D，打开预览及映射冲突对照",
+      "expectedBusinessOutcome": "预览显示 D，审批前 graph 仍为 T1/v2，显示来源及映射",
+      "negativeControl": "无配置、拒绝、超时、冲突无导入或凭证泄漏",
+      "typedBrowserExpected": {
+        "dom": {
+          "objectName": "备用设备 D"
+        },
+        "state": {
+          "simulationTime": 1,
+          "version": 2
+        }
+      },
+      "additionalMandatoryEvidence": "实际浏览器交易和原始只读请求、合法/拒绝/回退收据以及数据库导入和调度计数。",
+      "observationLimit": "现有产品槽证明真实 State、一个持久 SSE、DOM 或历史端点投影。完整业务链由列出的独立证据对账。"
+    },
+    {
+      "verificationId": "STAGE6-BROWSER",
+      "assertionId": "s6-28-observed",
+      "checkId": "S6-28",
+      "fixture": "device",
+      "observation": "T1/批准及重复确认后",
+      "independentInput": "分别批准、拒绝、过期、重复确认及版本冲突，核对队列",
+      "expectedBusinessOutcome": "正向一次导入至 T1/v3，D 可见，其他分支见独立条件",
+      "negativeControl": "拒绝和冲突零导入，重复不增版或追加收据",
+      "typedBrowserExpected": {
+        "dom": {
+          "objectName": "备用设备 D"
+        },
+        "state": {
+          "simulationTime": 1,
+          "version": 3
+        }
+      },
+      "additionalMandatoryEvidence": "实际浏览器交易和原始只读请求、合法/拒绝/回退收据以及数据库导入和调度计数。",
+      "observationLimit": "现有产品槽证明真实 State、一个持久 SSE、DOM 或历史端点投影。完整业务链由列出的独立证据对账。"
+    },
+    {
+      "verificationId": "STAGE6-BROWSER",
+      "assertionId": "s6-29-observed",
+      "checkId": "S6-29",
+      "fixture": "device",
+      "observation": "T1/授权及窄范围对照",
+      "independentInput": "获准 Worker 打开 D；以窄范围 Worker 读 D 及证据、尝试越权撤销",
+      "expectedBusinessOutcome": "获准页面显示 D，字节证据复核撤销与拒绝",
+      "negativeControl": "未授权主体既无入口也不能发 API 成功",
+      "typedBrowserExpected": {
+        "dom": {
+          "objectName": "备用设备 D"
+        },
+        "state": {
+          "simulationTime": 1,
+          "version": 3
+        }
+      },
+      "additionalMandatoryEvidence": "两种主体与两运行的实际 HTTP/浏览器响应，以及无越权、缓存和证据隔离对照。",
+      "observationLimit": "现有产品槽证明真实 State、一个持久 SSE、DOM 或历史端点投影。完整业务链由列出的独立证据对账。"
+    },
+    {
+      "verificationId": "STAGE6-BROWSER",
+      "assertionId": "s6-30-observed",
+      "checkId": "S6-30",
+      "fixture": "device",
+      "observation": "T1/模拟激活及重导之后",
+      "independentInput": "对 D 执行模拟激活，重导后打开属性来源与历史分支，另查旧来源缺失",
+      "expectedBusinessOutcome": "D 及属性来源分别核对；模拟状态保留，禁用关系不复活",
+      "negativeControl": "历史读不得以当前来源覆盖",
+      "typedBrowserExpected": {
+        "dom": {
+          "objectName": "备用设备 D"
+        },
+        "state": {
+          "simulationTime": 1,
+          "version": 4
+        }
+      },
+      "additionalMandatoryEvidence": "独立核对授权来源 API、属性/关系来源、重导及不读外源历史。",
+      "observationLimit": "现有产品槽证明真实 State、一个持久 SSE、DOM 或历史端点投影。完整业务链由列出的独立证据对账。"
+    },
+    {
+      "verificationId": "STAGE6-BROWSER",
+      "assertionId": "s6-31-observed",
+      "checkId": "S6-31",
+      "fixture": "device",
+      "observation": "T1/真实因果详情",
+      "independentInput": "沿 B 派生事件访问真实祖先与直接后果，请求越权、超深度及下一页",
+      "expectedBusinessOutcome": "固定 propagation rule 对应 propagate-b，实际 cause 引用导航到正确版本",
+      "negativeControl": "禁止按相邻序号或父未来猜测因果",
+      "typedBrowserExpected": {
+        "dom": {
+          "workflowLabel": "propagate-b"
+        },
+        "state": {
+          "simulationTime": 1,
+          "version": 2
+        }
+      },
+      "additionalMandatoryEvidence": "浏览器截图配合原始因果端点响应和 SQLite 事件引用，复算图、深度、分页及授权裁剪。",
+      "observationLimit": "现有产品槽证明真实 State、一个持久 SSE、DOM 或历史端点投影。完整业务链由列出的独立证据对账。"
+    },
+    {
+      "verificationId": "STAGE6-BROWSER",
+      "assertionId": "s6-32-observed",
+      "checkId": "S6-32",
+      "fixture": "device",
+      "observation": "T1/审批等待",
+      "independentInput": "从 B 的触发事件进入 request-backup 所关联的任务树，注入重复/不相关和失败取消对照",
+      "expectedBusinessOutcome": "固定唤醒规则同实际请求、委派、公开结果/计量一致",
+      "negativeControl": "隐藏私有推理，重复不派新请求",
+      "typedBrowserExpected": {
+        "dom": {
+          "workflowLabel": "request-backup"
+        },
+        "state": {
+          "simulationTime": 1,
+          "version": 2
+        }
+      },
+      "additionalMandatoryEvidence": "独立核对原始任务/事件/队列、去重、公开证据和模型/委派预算；检测私有推理字段。",
+      "observationLimit": "现有产品槽证明真实 State、一个持久 SSE、DOM 或历史端点投影。完整业务链由列出的独立证据对账。"
+    },
+    {
+      "verificationId": "STAGE6-BROWSER",
+      "assertionId": "s6-33-observed",
+      "checkId": "S6-33",
+      "fixture": "device",
+      "observation": "T3/评价与覆盖比较",
+      "independentInput": "检查 C 本地证据和 PARTIAL 跨知识基线，只读比较 ANSWERED、CEL 不满足/错误及队列仍在工作",
+      "expectedBusinessOutcome": "报告的实际状态、评价、终止及覆盖限制对应使用的状态和修订",
+      "negativeControl": "不使用笼统成功或虚构外部结论",
+      "typedBrowserExpected": {
+        "dom": {
+          "objectName": "流程 C"
+        },
+        "state": {
+          "simulationTime": 3,
+          "version": 6
+        }
+      },
+      "additionalMandatoryEvidence": "独立校验实际 proof、查询参数、完成事件、权限、时间和覆盖。复用第三阶段及第五阶段原样回归。",
+      "observationLimit": "现有产品槽证明真实 State、一个持久 SSE、DOM 或历史端点投影。完整业务链由列出的独立证据对账。"
+    },
+    {
+      "verificationId": "STAGE6-BROWSER",
+      "assertionId": "s6-34-sse-reconnect",
+      "checkId": "S6-34",
+      "fixture": "transport-live",
+      "observation": "T1/乱序断开恢复完成",
+      "independentInput": "在 T1/v2 注入受管主动断开，回送重复乱序持久帧，对比实际连接与已确认游标",
+      "expectedBusinessOutcome": "恢复序列与排序去重时间线和 T1/v2 核对",
+      "negativeControl": "跨 frame、缺断开证明、旧游标及遗漏都拒绝",
+      "typedBrowserExpected": {
+        "state": {
+          "simulationTime": 1,
+          "version": 2
+        }
+      },
+      "additionalMandatoryEvidence": "真实 CDP、EventSource 客户端检查点及独立代理结束账本；逐帧核对并检查无残留轮询。",
+      "observationLimit": "现有产品槽证明真实 State、一个持久 SSE、DOM 或历史端点投影。完整业务链由列出的独立证据对账。"
+    },
+    {
+      "verificationId": "STAGE6-BROWSER",
+      "assertionId": "s6-34-run-switch-and-permission-change",
+      "checkId": "S6-34",
+      "fixture": "device",
+      "observation": "T1/切回未导入隔离运行",
+      "independentInput": "运行甲导入 D 至 v3，乙停在 T1/v2，撤销甲访问再切到乙并重送甲迟到应答",
+      "expectedBusinessOutcome": "当前乙保持 T1/v2，无甲 D 和旧事件，关闭旧主连接",
+      "negativeControl": "甲旧缓存、SSE 或图数据不得串入乙",
+      "typedBrowserExpected": {
+        "state": {
+          "simulationTime": 1,
+          "version": 2
+        }
+      },
+      "additionalMandatoryEvidence": "两种主体与两运行的实际 HTTP/浏览器响应，以及无越权、缓存和证据隔离对照。",
+      "observationLimit": "现有产品槽证明真实 State、一个持久 SSE、DOM 或历史端点投影。完整业务链由列出的独立证据对账。"
+    },
+    {
+      "verificationId": "STAGE6-BROWSER",
+      "assertionId": "s6-36-same-baseline-fork",
+      "checkId": "S6-36",
+      "fixture": "device",
+      "observation": "T3/激活分支对比",
+      "independentInput": "在已审批的 T1/v3 Fork 两支，仅实验支激活 D",
+      "expectedBusinessOutcome": "T3 实验支 C=RUNNING，控制支 C=STOPPED，同图谱基线、父支及外部源不变",
+      "negativeControl": "分支对比不得影响父或回放引发业务动作",
+      "typedBrowserExpected": {
+        "dom": {
+          "objectName": "流程 C"
+        },
+        "state": {
+          "simulationTime": 3,
+          "version": 6
+        }
+      },
+      "additionalMandatoryEvidence": "各运行独立窗口、真实分支点、父子快照、来源、规则及覆盖修订，比较前后只读。",
+      "observationLimit": "现有产品槽证明真实 State、一个持久 SSE、DOM 或历史端点投影。完整业务链由列出的独立证据对账。"
+    },
+    {
+      "verificationId": "STAGE6-BROWSER",
+      "assertionId": "s6-36-different-coverage-fork",
+      "checkId": "S6-36",
+      "fixture": "device",
+      "observation": "T1/停在已导入支",
+      "independentInput": "对比导入后 T1/v3 与导入前 T1/v2，明确绑定同一个合成数据集与不同覆盖",
+      "expectedBusinessOutcome": "导入支真实显示 D，注明 UNKNOWN 与 PARTIAL，不计作业务改善",
+      "negativeControl": "不可将覆盖差异当成干预收益",
+      "typedBrowserExpected": {
+        "dom": {
+          "objectName": "备用设备 D"
+        },
+        "state": {
+          "simulationTime": 1,
+          "version": 3
+        }
+      },
+      "additionalMandatoryEvidence": "各运行独立窗口、真实分支点、父子快照、来源、规则及覆盖修订，比较前后只读。",
+      "observationLimit": "现有产品槽证明真实 State、一个持久 SSE、DOM 或历史端点投影。完整业务链由列出的独立证据对账。"
+    },
+    {
+      "verificationId": "STAGE6-BROWSER",
+      "assertionId": "s6-37-leak-ranking-proof",
+      "checkId": "S6-37",
+      "fixture": "legacy-ranking",
+      "observation": "T0/固定终点对照",
+      "independentInput": "按冻结 14+6+19 和固定 person_a 路径排名执行原样对照，展示授权证据",
+      "expectedBusinessOutcome": "可见实际终点 person_a，匹配的局部证明放行；受限或外部全域不足",
+      "negativeControl": "错终点、短深度、截断、失效证据均拒绝",
+      "typedBrowserExpected": {
+        "dom": {
+          "proofEndpoint": "person_a"
+        }
+      },
+      "additionalMandatoryEvidence": "独立校验实际 proof、查询参数、完成事件、权限、时间和覆盖。复用第三阶段及第五阶段原样回归。",
+      "observationLimit": "现有产品槽证明真实 State、一个持久 SSE、DOM 或历史端点投影。完整业务链由列出的独立证据对账。"
+    },
+    {
+      "verificationId": "STAGE6-BROWSER",
+      "assertionId": "s6-37-bank-one-cent-idempotency",
+      "checkId": "S6-37",
+      "fixture": "legacy-bank",
+      "observation": "T0/相同 commandId 重试后",
+      "independentInput": "同币种一分转账并原样重试，打开原始收据，另测不匹配币种回退",
+      "expectedBusinessOutcome": "转入和转出精确保持守恒，单收据 v1 和版本前后可观察",
+      "negativeControl": "重复键、越权和币种不匹配不改变账本",
+      "typedBrowserExpected": {
+        "state": {
+          "simulationTime": 0,
+          "version": 1
+        }
+      },
+      "additionalMandatoryEvidence": "独立对账 HTTP、持久事件、SQLite 收据、状态及实际调用计数。",
+      "observationLimit": "现有产品槽证明真实 State、一个持久 SSE、DOM 或历史端点投影。完整业务链由列出的独立证据对账。"
+    },
+    {
+      "verificationId": "STAGE6-BROWSER",
+      "assertionId": "s6-38-observed",
+      "checkId": "S6-38",
+      "fixture": "device",
+      "observation": "T3/同库恢复并完成",
+      "independentInput": "真实 JVM 在本地 Action 提交后中断，重启后完成，同样本无故障复算",
+      "expectedBusinessOutcome": "T3/v6 与无故障一致，备机激活一次，未证实时说明理由",
+      "negativeControl": "旧 lease、权限及预算的拒绝无效果",
+      "typedBrowserExpected": {
+        "dom": {
+          "objectName": "流程 C"
+        },
+        "state": {
+          "simulationTime": 3,
+          "version": 6
+        }
+      },
+      "additionalMandatoryEvidence": "需要独立真实双 JVM、同 SQLite、逐故障点及实际队列/Action 收据；对照无故障轨迹。",
+      "observationLimit": "现有产品槽证明真实 State、一个持久 SSE、DOM 或历史端点投影。完整业务链由列出的独立证据对账。"
+    },
+    {
+      "verificationId": "STAGE6-BROWSER",
+      "assertionId": "s6-24-legacy-and-new-scenario",
+      "checkId": "S6-24",
+      "fixture": "ranking-preview",
+      "observation": "T0/旧局部契约与新草案并读",
+      "independentInput": "创建旧版局部路径运行，随后预览当前中文局部草案并比较冻结字段",
+      "expectedBusinessOutcome": "已冻结旧运行原契约保持，当前预览独立解析 RUN_GRAPH/PATH_RANKING",
+      "negativeControl": "编辑草案不可改变旧摘要",
+      "typedBrowserExpected": {
+        "dom": {
+          "proofScope": "RUN_GRAPH",
+          "proofOperation": "PATH_RANKING"
+        }
+      },
+      "additionalMandatoryEvidence": "真实契约预览及后端响应，核对冻结范围、解析、完整性、绑定及时点，复验配置拒绝。",
+      "observationLimit": "现有产品槽证明真实 State、一个持久 SSE、DOM 或历史端点投影。完整业务链由列出的独立证据对账。"
+    },
+    {
+      "verificationId": "STAGE6-BROWSER",
+      "assertionId": "s6-24-roles-and-budget-negative",
+      "checkId": "S6-24",
+      "fixture": "ranking-preview",
+      "observation": "T0/合法预览与错误角色预算提交之后",
+      "independentInput": "先成功预览同一本地目标，然后以普通 Worker 提交 Master 规则和一组超额度设置",
+      "expectedBusinessOutcome": "仍显示来源于服务端的合法目标范围及证明类型，错误配置分别拒绝",
+      "negativeControl": "非法角色、越界额度不可写入冻结场景",
+      "typedBrowserExpected": {
+        "dom": {
+          "proofScope": "RUN_GRAPH",
+          "proofOperation": "PATH_RANKING"
+        }
+      },
+      "additionalMandatoryEvidence": "真实契约预览及后端响应，核对冻结范围、解析、完整性、绑定及时点，复验配置拒绝。",
+      "observationLimit": "现有产品槽证明真实 State、一个持久 SSE、DOM 或历史端点投影。完整业务链由列出的独立证据对账。"
+    },
+    {
+      "verificationId": "STAGE6-BROWSER",
+      "assertionId": "s6-27-preview-and-explicit-approval",
+      "checkId": "S6-27",
+      "fixture": "device",
+      "observation": "T1/候选显示且仍未写入",
+      "independentInput": "查询并打开 D 的外部备份候选，暂停在显式确认前",
+      "expectedBusinessOutcome": "D 显示在候选区，图谱仍 v2",
+      "negativeControl": "预览、打开详情及重复查询均不可入图",
+      "typedBrowserExpected": {
+        "dom": {
+          "objectName": "备用设备 D"
+        },
+        "state": {
+          "simulationTime": 1,
+          "version": 2
+        }
+      },
+      "additionalMandatoryEvidence": "实际浏览器交易和原始只读请求、合法/拒绝/回退收据以及数据库导入和调度计数。",
+      "observationLimit": "现有产品槽证明真实 State、一个持久 SSE、DOM 或历史端点投影。完整业务链由列出的独立证据对账。"
+    },
+    {
+      "verificationId": "STAGE6-BROWSER",
+      "assertionId": "s6-27-unauthorized",
+      "checkId": "S6-27",
+      "fixture": "device",
+      "observation": "T1/无权限请求后",
+      "independentInput": "以 s6-unrelated 在待审批运行请求只读搜索及候选数据",
+      "expectedBusinessOutcome": "图谱仍 T1/v2；凭证、D 内容及存在信号按权限过滤",
+      "negativeControl": "拒绝返回无外部调用及图变化",
+      "typedBrowserExpected": {
+        "state": {
+          "simulationTime": 1,
+          "version": 2
+        }
+      },
+      "additionalMandatoryEvidence": "两种主体与两运行的实际 HTTP/浏览器响应，以及无越权、缓存和证据隔离对照。",
+      "observationLimit": "现有产品槽证明真实 State、一个持久 SSE、DOM 或历史端点投影。完整业务链由列出的独立证据对账。"
+    },
+    {
+      "verificationId": "STAGE6-BROWSER",
+      "assertionId": "s6-27-provider-timeout",
+      "checkId": "S6-27",
+      "fixture": "device",
+      "observation": "T1/本地只读 provider 超时后",
+      "independentInput": "以获准身份访问超时副本，在首次响应超出测试上限后读取页面",
+      "expectedBusinessOutcome": "图谱仍 T1/v2，显示可处理的超时和重试指引",
+      "negativeControl": "超时不能变成空全域证明、成功审批或入图",
+      "typedBrowserExpected": {
+        "state": {
+          "simulationTime": 1,
+          "version": 2
+        }
+      },
+      "additionalMandatoryEvidence": "实际浏览器交易和原始只读请求、合法/拒绝/回退收据以及数据库导入和调度计数。",
+      "observationLimit": "现有产品槽证明真实 State、一个持久 SSE、DOM 或历史端点投影。完整业务链由列出的独立证据对账。"
+    },
+    {
+      "verificationId": "STAGE6-BROWSER",
+      "assertionId": "s6-28-approve",
+      "checkId": "S6-28",
+      "fixture": "device",
+      "observation": "T1/一次批准后",
+      "independentInput": "operator 审批正确候选和 v2 后打开 D",
+      "expectedBusinessOutcome": "可选 D、一次导入，T1/v3，未触发业务传播",
+      "negativeControl": "错误运行/候选或不符审批者不得导入",
+      "typedBrowserExpected": {
+        "dom": {
+          "objectName": "备用设备 D"
+        },
+        "state": {
+          "simulationTime": 1,
+          "version": 3
+        }
+      },
+      "additionalMandatoryEvidence": "实际浏览器交易和原始只读请求、合法/拒绝/回退收据以及数据库导入和调度计数。",
+      "observationLimit": "现有产品槽证明真实 State、一个持久 SSE、DOM 或历史端点投影。完整业务链由列出的独立证据对账。"
+    },
+    {
+      "verificationId": "STAGE6-BROWSER",
+      "assertionId": "s6-28-reject",
+      "checkId": "S6-28",
+      "fixture": "device",
+      "observation": "T1/拒绝请求后",
+      "independentInput": "按独立 fixture 变体执行拒绝，保留请求及实际响应",
+      "expectedBusinessOutcome": "保持 wait 检查点的图谱版本和逻辑时间，实际处理原因可追溯",
+      "negativeControl": "禁止隐藏拒绝及入图",
+      "typedBrowserExpected": {
+        "state": {
+          "simulationTime": 1,
+          "version": 2
+        }
+      },
+      "additionalMandatoryEvidence": "实际浏览器交易和原始只读请求、合法/拒绝/回退收据以及数据库导入和调度计数。",
+      "observationLimit": "现有产品槽证明真实 State、一个持久 SSE、DOM 或历史端点投影。完整业务链由列出的独立证据对账。"
+    },
+    {
+      "verificationId": "STAGE6-BROWSER",
+      "assertionId": "s6-28-expire",
+      "checkId": "S6-28",
+      "fixture": "device",
+      "observation": "T1/过期请求后",
+      "independentInput": "按独立 fixture 变体执行过期，保留请求及实际响应",
+      "expectedBusinessOutcome": "保持 wait 检查点的图谱版本和逻辑时间，实际处理原因可追溯",
+      "negativeControl": "过期候选不能继续",
+      "typedBrowserExpected": {
+        "state": {
+          "simulationTime": 1,
+          "version": 2
+        }
+      },
+      "additionalMandatoryEvidence": "实际浏览器交易和原始只读请求、合法/拒绝/回退收据以及数据库导入和调度计数。",
+      "observationLimit": "现有产品槽证明真实 State、一个持久 SSE、DOM 或历史端点投影。完整业务链由列出的独立证据对账。"
+    },
+    {
+      "verificationId": "STAGE6-BROWSER",
+      "assertionId": "s6-28-duplicate",
+      "checkId": "S6-28",
+      "fixture": "device",
+      "observation": "T1/重复确认请求后",
+      "independentInput": "按独立 fixture 变体执行重复确认，保留请求及实际响应",
+      "expectedBusinessOutcome": "保持 approved 检查点的图谱版本和逻辑时间，实际处理原因可追溯",
+      "negativeControl": "不产生第二份导入收据",
+      "typedBrowserExpected": {
+        "state": {
+          "simulationTime": 1,
+          "version": 3
+        }
+      },
+      "additionalMandatoryEvidence": "实际浏览器交易和原始只读请求、合法/拒绝/回退收据以及数据库导入和调度计数。",
+      "observationLimit": "现有产品槽证明真实 State、一个持久 SSE、DOM 或历史端点投影。完整业务链由列出的独立证据对账。"
+    },
+    {
+      "verificationId": "STAGE6-BROWSER",
+      "assertionId": "s6-28-version-conflict",
+      "checkId": "S6-28",
+      "fixture": "device",
+      "observation": "T1/过期版本请求后",
+      "independentInput": "按独立 fixture 变体执行过期版本，保留请求及实际响应",
+      "expectedBusinessOutcome": "保持 wait 检查点的图谱版本和逻辑时间，实际处理原因可追溯",
+      "negativeControl": "不准复用旧权限和版本",
+      "typedBrowserExpected": {
+        "state": {
+          "simulationTime": 1,
+          "version": 2
+        }
+      },
+      "additionalMandatoryEvidence": "实际浏览器交易和原始只读请求、合法/拒绝/回退收据以及数据库导入和调度计数。",
+      "observationLimit": "现有产品槽证明真实 State、一个持久 SSE、DOM 或历史端点投影。完整业务链由列出的独立证据对账。"
+    },
+    {
+      "verificationId": "STAGE6-BROWSER",
+      "assertionId": "s6-29-grant",
+      "checkId": "S6-29",
+      "fixture": "device",
+      "observation": "T1/批准后明确授予 D",
+      "independentInput": "按角色允许 QUERY 查看 D，另以同角色调用 Action",
+      "expectedBusinessOutcome": "批准身份可打开 D，授权标识与服务器一致",
+      "negativeControl": "读权不得衍生外部/本地写权",
+      "typedBrowserExpected": {
+        "dom": {
+          "objectName": "备用设备 D"
+        },
+        "state": {
+          "simulationTime": 1,
+          "version": 3
+        }
+      },
+      "additionalMandatoryEvidence": "两种主体与两运行的实际 HTTP/浏览器响应，以及无越权、缓存和证据隔离对照。",
+      "observationLimit": "现有产品槽证明真实 State、一个持久 SSE、DOM 或历史端点投影。完整业务链由列出的独立证据对账。"
+    },
+    {
+      "verificationId": "STAGE6-BROWSER",
+      "assertionId": "s6-29-revoke",
+      "checkId": "S6-29",
+      "fixture": "device",
+      "observation": "T1/拒绝及权限复核后",
+      "independentInput": "撤销读权后重放一次此前缓存查询和引用",
+      "expectedBusinessOutcome": "持久业务图仍 v3，同窗口返回按实际角色裁剪且不得暴露 D 内容",
+      "negativeControl": "拒绝时不可绕过缓存/证据作用域",
+      "typedBrowserExpected": {
+        "state": {
+          "simulationTime": 1,
+          "version": 3
+        }
+      },
+      "additionalMandatoryEvidence": "两种主体与两运行的实际 HTTP/浏览器响应，以及无越权、缓存和证据隔离对照。",
+      "observationLimit": "现有产品槽证明真实 State、一个持久 SSE、DOM 或历史端点投影。完整业务链由列出的独立证据对账。"
+    },
+    {
+      "verificationId": "STAGE6-BROWSER",
+      "assertionId": "s6-29-unauthorized-identity",
+      "checkId": "S6-29",
+      "fixture": "device",
+      "observation": "T1/拒绝及权限复核后",
+      "independentInput": "以未授权身份请求读取、提交及撤销",
+      "expectedBusinessOutcome": "持久业务图仍 v3，同窗口返回按实际角色裁剪且不得暴露 D 内容",
+      "negativeControl": "拒绝时不可绕过缓存/证据作用域",
+      "typedBrowserExpected": {
+        "state": {
+          "simulationTime": 1,
+          "version": 3
+        }
+      },
+      "additionalMandatoryEvidence": "两种主体与两运行的实际 HTTP/浏览器响应，以及无越权、缓存和证据隔离对照。",
+      "observationLimit": "现有产品槽证明真实 State、一个持久 SSE、DOM 或历史端点投影。完整业务链由列出的独立证据对账。"
+    },
+    {
+      "verificationId": "STAGE6-BROWSER",
+      "assertionId": "s6-31-causal-navigation",
+      "checkId": "S6-31",
+      "fixture": "device",
+      "observation": "T1/定位真实 B 事件",
+      "independentInput": "打开真实父事件和规则名，按事件引用回放历史",
+      "expectedBusinessOutcome": "显示 propagate-b，截点、真实收据正确",
+      "negativeControl": "无写和无私有推理",
+      "typedBrowserExpected": {
+        "dom": {
+          "workflowLabel": "propagate-b"
+        },
+        "state": {
+          "simulationTime": 1,
+          "version": 2
+        }
+      },
+      "additionalMandatoryEvidence": "浏览器截图配合原始因果端点响应和 SQLite 事件引用，复算图、深度、分页及授权裁剪。",
+      "observationLimit": "现有产品槽证明真实 State、一个持久 SSE、DOM 或历史端点投影。完整业务链由列出的独立证据对账。"
+    },
+    {
+      "verificationId": "STAGE6-BROWSER",
+      "assertionId": "s6-31-inaccessible-run",
+      "checkId": "S6-31",
+      "fixture": "device",
+      "observation": "T1/因果查询对照后",
+      "independentInput": "伪造其他授权域的 run/sequence",
+      "expectedBusinessOutcome": "真实请求、可见结构、分页/拒绝原因与独立边集合对账，图谱不变",
+      "negativeControl": "隐藏运行、节点、计数和属性",
+      "typedBrowserExpected": {
+        "state": {
+          "simulationTime": 1,
+          "version": 2
+        }
+      },
+      "additionalMandatoryEvidence": "浏览器截图配合原始因果端点响应和 SQLite 事件引用，复算图、深度、分页及授权裁剪。",
+      "observationLimit": "现有产品槽证明真实 State、一个持久 SSE、DOM 或历史端点投影。完整业务链由列出的独立证据对账。"
+    },
+    {
+      "verificationId": "STAGE6-BROWSER",
+      "assertionId": "s6-31-future-parent-event",
+      "checkId": "S6-31",
+      "fixture": "device",
+      "observation": "T1/因果查询对照后",
+      "independentInput": "从 v2 子运行要求读取父运行 v3 的事件",
+      "expectedBusinessOutcome": "真实请求、可见结构、分页/拒绝原因与独立边集合对账，图谱不变",
+      "negativeControl": "不返回父未来引用",
+      "typedBrowserExpected": {
+        "state": {
+          "simulationTime": 1,
+          "version": 2
+        }
+      },
+      "additionalMandatoryEvidence": "浏览器截图配合原始因果端点响应和 SQLite 事件引用，复算图、深度、分页及授权裁剪。",
+      "observationLimit": "现有产品槽证明真实 State、一个持久 SSE、DOM 或历史端点投影。完整业务链由列出的独立证据对账。"
+    },
+    {
+      "verificationId": "STAGE6-BROWSER",
+      "assertionId": "s6-31-depth-and-page",
+      "checkId": "S6-31",
+      "fixture": "device",
+      "observation": "T1/因果查询对照后",
+      "independentInput": "使用固定深度 1 与页长 1，沿 A→B→C 分页查询",
+      "expectedBusinessOutcome": "真实请求、可见结构、分页/拒绝原因与独立边集合对账，图谱不变",
+      "negativeControl": "不把超深度或后一页节点提前展示",
+      "typedBrowserExpected": {
+        "state": {
+          "simulationTime": 1,
+          "version": 2
+        }
+      },
+      "additionalMandatoryEvidence": "浏览器截图配合原始因果端点响应和 SQLite 事件引用，复算图、深度、分页及授权裁剪。",
+      "observationLimit": "现有产品槽证明真实 State、一个持久 SSE、DOM 或历史端点投影。完整业务链由列出的独立证据对账。"
+    },
+    {
+      "verificationId": "STAGE6-BROWSER",
+      "assertionId": "s6-34-i18n-keyboard-and-errors",
+      "checkId": "S6-34",
+      "fixture": "empty-legacy",
+      "observation": "T0/中英文切换及错误后",
+      "independentInput": "固定空图 T0，Tab/Shift+Tab/Enter 穿越控件，分别加载空视图、HTTP 错误和未知类型",
+      "expectedBusinessOutcome": "浏览器可访问树与语言和焦点行为一致，真实一直 T0/v0",
+      "negativeControl": "未知事件和请求失败不写入、不展示私有数据",
+      "typedBrowserExpected": {
+        "state": {
+          "simulationTime": 0,
+          "version": 0
+        }
+      },
+      "additionalMandatoryEvidence": "真实 Chrome 无障碍树、焦点及键盘观察、原始浏览器/HTTP 错误、空/错界面和状态对账。",
+      "observationLimit": "现有产品槽证明真实 State、一个持久 SSE、DOM 或历史端点投影。完整业务链由列出的独立证据对账。"
+    },
+    {
+      "verificationId": "STAGE6-BROWSER",
+      "assertionId": "s6-34-history-no-write",
+      "checkId": "S6-34",
+      "fixture": "archived-information-demo",
+      "observation": "历史事件 #1 T0/v0",
+      "independentInput": "沿可信真实浏览器历史案例，选定原生回放位置 1",
+      "expectedBusinessOutcome": "实际历史点和 DOM 均为 T0/v0/1，完整清册和前后 SQLite 对账",
+      "negativeControl": "任何实际写尝试（包括 405）、模型请求及新审计效果均拒绝",
+      "typedBrowserExpected": {
+        "history": {
+          "version": 0,
+          "simulationTime": 0
+        },
+        "dom": {
+          "cursor": "1",
+          "version": "0"
+        }
+      },
+      "additionalMandatoryEvidence": "实际历史回放及浏览器/代理完整清册，前后 SQLite、模型/Provider 调用无变化。",
+      "observationLimit": "现有产品槽证明真实 State、一个持久 SSE、DOM 或历史端点投影。完整业务链由列出的独立证据对账。"
+    },
+    {
+      "verificationId": "STAGE6-DEVICE-E2E",
+      "assertionId": "e2e-n-observed",
+      "checkId": "E2E-N",
+      "fixture": "device",
+      "observation": {
+        "before": "initial",
+        "after": "protected"
+      },
+      "independentInput": "故障→入队→候选→审批→干预→T3 评价",
+      "expectedBusinessOutcome": "确定性规则、持久研判、受权外部导入、Action、因果证据、证明及干预对账",
+      "negativeControl": "A stale version/lease or no authorization must reject without state change. Rejection/expiry of import at wait leaves D absent. Duplicate confirmation returns the prior effect; approved import advances graph revision only, neither time nor default propagation.",
+      "typedBrowserExpected": {
+        "state": {
+          "simulationTime": 3,
+          "version": 6,
+          "entities": [
+            {
+              "id": "A",
+              "name": "设备 A",
+              "properties": {
+                "status": "DOWN"
+              }
+            },
+            {
+              "id": "B",
+              "name": "系统 B",
+              "properties": {
+                "status": "DOWN"
+              }
+            },
+            {
+              "id": "C",
+              "name": "流程 C",
+              "properties": {
+                "status": "RUNNING"
+              }
+            },
+            {
+              "id": "E",
+              "name": "无关设备 E",
+              "properties": {
+                "status": "UP"
+              }
+            },
+            {
+              "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "name": "备用设备 D",
+              "properties": {
+                "status": "ACTIVE"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "A-B",
+              "sourceId": "A",
+              "targetId": "B",
+              "enabled": true
+            },
+            {
+              "id": "B-C",
+              "sourceId": "B",
+              "targetId": "C",
+              "enabled": true
+            },
+            {
+              "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+              "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "targetId": "C",
+              "relationType": "BACKUP_FOR",
+              "enabled": true,
+              "evidence": "EXTERNAL",
+              "source": "s6-device-readonly-fixture"
+            }
+          ]
+        },
+        "dom": {
+          "objectName": "流程 C"
+        }
+      },
+      "typedState": {
+        "before": {
+          "simulationTime": 0,
+          "version": 0,
+          "entities": [
+            {
+              "id": "A",
+              "name": "设备 A",
+              "properties": {
+                "status": "UP"
+              }
+            },
+            {
+              "id": "B",
+              "name": "系统 B",
+              "properties": {
+                "status": "UP"
+              }
+            },
+            {
+              "id": "C",
+              "name": "流程 C",
+              "properties": {
+                "status": "RUNNING"
+              }
+            },
+            {
+              "id": "E",
+              "name": "无关设备 E",
+              "properties": {
+                "status": "UP"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "A-B",
+              "sourceId": "A",
+              "targetId": "B",
+              "enabled": true
+            },
+            {
+              "id": "B-C",
+              "sourceId": "B",
+              "targetId": "C",
+              "enabled": true
+            }
+          ]
+        },
+        "after": {
+          "simulationTime": 3,
+          "version": 6,
+          "entities": [
+            {
+              "id": "A",
+              "name": "设备 A",
+              "properties": {
+                "status": "DOWN"
+              }
+            },
+            {
+              "id": "B",
+              "name": "系统 B",
+              "properties": {
+                "status": "DOWN"
+              }
+            },
+            {
+              "id": "C",
+              "name": "流程 C",
+              "properties": {
+                "status": "RUNNING"
+              }
+            },
+            {
+              "id": "E",
+              "name": "无关设备 E",
+              "properties": {
+                "status": "UP"
+              }
+            },
+            {
+              "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "name": "备用设备 D",
+              "properties": {
+                "status": "ACTIVE"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "A-B",
+              "sourceId": "A",
+              "targetId": "B",
+              "enabled": true
+            },
+            {
+              "id": "B-C",
+              "sourceId": "B",
+              "targetId": "C",
+              "enabled": true
+            },
+            {
+              "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+              "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "targetId": "C",
+              "relationType": "BACKUP_FOR",
+              "enabled": true,
+              "evidence": "EXTERNAL",
+              "source": "s6-device-readonly-fixture"
+            }
+          ]
+        }
+      },
+      "preserve": [
+        "runId"
+      ],
+      "additionalMandatoryEvidence": "设备 checkpoint 前后 JSON、抽取并复算持久业务事件、独立 Mock/Provider、真实收据和权限。",
+      "observationLimit": "原始 /events 完整数组需要精确长度、顺序及元素字段。现有状态不携带 query/receipts，独立 Reviewer 能复核业务子序列和各原件，但不能替代该强制类型化数组。"
+    },
+    {
+      "verificationId": "STAGE6-DEVICE-E2E",
+      "assertionId": "s6-35-observed",
+      "checkId": "S6-35",
+      "fixture": "device",
+      "observation": {
+        "before": "initial",
+        "after": "protected"
+      },
+      "independentInput": "从完整链路逐个核对 A、B、C、D、E",
+      "expectedBusinessOutcome": "三种机制协同；按预定时刻和因果关系变化，E 不受影响，导入不推进时钟/不默认传播，实际任务及证明匹配；无伪造事件",
+      "negativeControl": "A stale version/lease or no authorization must reject without state change. Rejection/expiry of import at wait leaves D absent. Duplicate confirmation returns the prior effect; approved import advances graph revision only, neither time nor default propagation.",
+      "typedBrowserExpected": {
+        "state": {
+          "simulationTime": 3,
+          "version": 6,
+          "entities": [
+            {
+              "id": "A",
+              "name": "设备 A",
+              "properties": {
+                "status": "DOWN"
+              }
+            },
+            {
+              "id": "B",
+              "name": "系统 B",
+              "properties": {
+                "status": "DOWN"
+              }
+            },
+            {
+              "id": "C",
+              "name": "流程 C",
+              "properties": {
+                "status": "RUNNING"
+              }
+            },
+            {
+              "id": "E",
+              "name": "无关设备 E",
+              "properties": {
+                "status": "UP"
+              }
+            },
+            {
+              "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "name": "备用设备 D",
+              "properties": {
+                "status": "ACTIVE"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "A-B",
+              "sourceId": "A",
+              "targetId": "B",
+              "enabled": true
+            },
+            {
+              "id": "B-C",
+              "sourceId": "B",
+              "targetId": "C",
+              "enabled": true
+            },
+            {
+              "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+              "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "targetId": "C",
+              "relationType": "BACKUP_FOR",
+              "enabled": true,
+              "evidence": "EXTERNAL",
+              "source": "s6-device-readonly-fixture"
+            }
+          ]
+        },
+        "dom": {
+          "objectName": "流程 C"
+        }
+      },
+      "typedState": {
+        "before": {
+          "simulationTime": 0,
+          "version": 0,
+          "entities": [
+            {
+              "id": "A",
+              "name": "设备 A",
+              "properties": {
+                "status": "UP"
+              }
+            },
+            {
+              "id": "B",
+              "name": "系统 B",
+              "properties": {
+                "status": "UP"
+              }
+            },
+            {
+              "id": "C",
+              "name": "流程 C",
+              "properties": {
+                "status": "RUNNING"
+              }
+            },
+            {
+              "id": "E",
+              "name": "无关设备 E",
+              "properties": {
+                "status": "UP"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "A-B",
+              "sourceId": "A",
+              "targetId": "B",
+              "enabled": true
+            },
+            {
+              "id": "B-C",
+              "sourceId": "B",
+              "targetId": "C",
+              "enabled": true
+            }
+          ]
+        },
+        "after": {
+          "simulationTime": 3,
+          "version": 6,
+          "entities": [
+            {
+              "id": "A",
+              "name": "设备 A",
+              "properties": {
+                "status": "DOWN"
+              }
+            },
+            {
+              "id": "B",
+              "name": "系统 B",
+              "properties": {
+                "status": "DOWN"
+              }
+            },
+            {
+              "id": "C",
+              "name": "流程 C",
+              "properties": {
+                "status": "RUNNING"
+              }
+            },
+            {
+              "id": "E",
+              "name": "无关设备 E",
+              "properties": {
+                "status": "UP"
+              }
+            },
+            {
+              "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "name": "备用设备 D",
+              "properties": {
+                "status": "ACTIVE"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "A-B",
+              "sourceId": "A",
+              "targetId": "B",
+              "enabled": true
+            },
+            {
+              "id": "B-C",
+              "sourceId": "B",
+              "targetId": "C",
+              "enabled": true
+            },
+            {
+              "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+              "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "targetId": "C",
+              "relationType": "BACKUP_FOR",
+              "enabled": true,
+              "evidence": "EXTERNAL",
+              "source": "s6-device-readonly-fixture"
+            }
+          ]
+        }
+      },
+      "preserve": [
+        "runId"
+      ],
+      "additionalMandatoryEvidence": "设备 checkpoint 前后 JSON、抽取并复算持久业务事件、独立 Mock/Provider、真实收据和权限。",
+      "observationLimit": "原始 /events 完整数组需要精确长度、顺序及元素字段。现有状态不携带 query/receipts，独立 Reviewer 能复核业务子序列和各原件，但不能替代该强制类型化数组。"
+    },
+    {
+      "verificationId": "STAGE6-DEVICE-E2E",
+      "assertionId": "s6-36-same-baseline-fork",
+      "checkId": "S6-36",
+      "fixture": "device",
+      "observation": {
+        "before": "approved",
+        "after": "protected"
+      },
+      "independentInput": "T1/v3 后只在本支激活 D；对照支不干预",
+      "expectedBusinessOutcome": "父子隔离、历史来源/事件/待办正确；差异独立复算；不同覆盖范围明确警告；无回放副作用",
+      "negativeControl": "A stale version/lease or no authorization must reject without state change. Rejection/expiry of import at wait leaves D absent. Duplicate confirmation returns the prior effect; approved import advances graph revision only, neither time nor default propagation.",
+      "typedBrowserExpected": {
+        "state": {
+          "simulationTime": 3,
+          "version": 6,
+          "entities": [
+            {
+              "id": "A",
+              "name": "设备 A",
+              "properties": {
+                "status": "DOWN"
+              }
+            },
+            {
+              "id": "B",
+              "name": "系统 B",
+              "properties": {
+                "status": "DOWN"
+              }
+            },
+            {
+              "id": "C",
+              "name": "流程 C",
+              "properties": {
+                "status": "RUNNING"
+              }
+            },
+            {
+              "id": "E",
+              "name": "无关设备 E",
+              "properties": {
+                "status": "UP"
+              }
+            },
+            {
+              "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "name": "备用设备 D",
+              "properties": {
+                "status": "ACTIVE"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "A-B",
+              "sourceId": "A",
+              "targetId": "B",
+              "enabled": true
+            },
+            {
+              "id": "B-C",
+              "sourceId": "B",
+              "targetId": "C",
+              "enabled": true
+            },
+            {
+              "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+              "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "targetId": "C",
+              "relationType": "BACKUP_FOR",
+              "enabled": true,
+              "evidence": "EXTERNAL",
+              "source": "s6-device-readonly-fixture"
+            }
+          ]
+        },
+        "dom": {
+          "objectName": "流程 C"
+        }
+      },
+      "typedState": {
+        "before": {
+          "simulationTime": 1,
+          "version": 3,
+          "entities": [
+            {
+              "id": "A",
+              "name": "设备 A",
+              "properties": {
+                "status": "DOWN"
+              }
+            },
+            {
+              "id": "B",
+              "name": "系统 B",
+              "properties": {
+                "status": "DOWN"
+              }
+            },
+            {
+              "id": "C",
+              "name": "流程 C",
+              "properties": {
+                "status": "RUNNING"
+              }
+            },
+            {
+              "id": "E",
+              "name": "无关设备 E",
+              "properties": {
+                "status": "UP"
+              }
+            },
+            {
+              "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "name": "备用设备 D",
+              "properties": {
+                "status": "STANDBY"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "A-B",
+              "sourceId": "A",
+              "targetId": "B",
+              "enabled": true
+            },
+            {
+              "id": "B-C",
+              "sourceId": "B",
+              "targetId": "C",
+              "enabled": true
+            },
+            {
+              "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+              "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "targetId": "C",
+              "relationType": "BACKUP_FOR",
+              "enabled": true,
+              "evidence": "EXTERNAL",
+              "source": "s6-device-readonly-fixture"
+            }
+          ]
+        },
+        "after": {
+          "simulationTime": 3,
+          "version": 6,
+          "entities": [
+            {
+              "id": "A",
+              "name": "设备 A",
+              "properties": {
+                "status": "DOWN"
+              }
+            },
+            {
+              "id": "B",
+              "name": "系统 B",
+              "properties": {
+                "status": "DOWN"
+              }
+            },
+            {
+              "id": "C",
+              "name": "流程 C",
+              "properties": {
+                "status": "RUNNING"
+              }
+            },
+            {
+              "id": "E",
+              "name": "无关设备 E",
+              "properties": {
+                "status": "UP"
+              }
+            },
+            {
+              "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "name": "备用设备 D",
+              "properties": {
+                "status": "ACTIVE"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "A-B",
+              "sourceId": "A",
+              "targetId": "B",
+              "enabled": true
+            },
+            {
+              "id": "B-C",
+              "sourceId": "B",
+              "targetId": "C",
+              "enabled": true
+            },
+            {
+              "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+              "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "targetId": "C",
+              "relationType": "BACKUP_FOR",
+              "enabled": true,
+              "evidence": "EXTERNAL",
+              "source": "s6-device-readonly-fixture"
+            }
+          ]
+        }
+      },
+      "preserve": [
+        "runId",
+        "relations"
+      ],
+      "additionalMandatoryEvidence": "各运行独立窗口、真实分支点、父子快照、来源、规则及覆盖修订，比较前后只读。",
+      "observationLimit": "原始 /events 完整数组需要精确长度、顺序及元素字段。现有状态不携带 query/receipts，独立 Reviewer 能复核业务子序列和各原件，但不能替代该强制类型化数组。"
+    },
+    {
+      "verificationId": "STAGE6-DEVICE-E2E",
+      "assertionId": "s6-36-different-coverage-fork",
+      "checkId": "S6-36",
+      "fixture": "device",
+      "observation": {
+        "before": "wait",
+        "after": "approved"
+      },
+      "independentInput": "对允许导入支观察批准前后；另读不导入支",
+      "expectedBusinessOutcome": "父子隔离、历史来源/事件/待办正确；差异独立复算；不同覆盖范围明确警告；无回放副作用",
+      "negativeControl": "A stale version/lease or no authorization must reject without state change. Rejection/expiry of import at wait leaves D absent. Duplicate confirmation returns the prior effect; approved import advances graph revision only, neither time nor default propagation.",
+      "typedBrowserExpected": {
+        "state": {
+          "simulationTime": 1,
+          "version": 3,
+          "entities": [
+            {
+              "id": "A",
+              "name": "设备 A",
+              "properties": {
+                "status": "DOWN"
+              }
+            },
+            {
+              "id": "B",
+              "name": "系统 B",
+              "properties": {
+                "status": "DOWN"
+              }
+            },
+            {
+              "id": "C",
+              "name": "流程 C",
+              "properties": {
+                "status": "RUNNING"
+              }
+            },
+            {
+              "id": "E",
+              "name": "无关设备 E",
+              "properties": {
+                "status": "UP"
+              }
+            },
+            {
+              "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "name": "备用设备 D",
+              "properties": {
+                "status": "STANDBY"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "A-B",
+              "sourceId": "A",
+              "targetId": "B",
+              "enabled": true
+            },
+            {
+              "id": "B-C",
+              "sourceId": "B",
+              "targetId": "C",
+              "enabled": true
+            },
+            {
+              "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+              "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "targetId": "C",
+              "relationType": "BACKUP_FOR",
+              "enabled": true,
+              "evidence": "EXTERNAL",
+              "source": "s6-device-readonly-fixture"
+            }
+          ]
+        },
+        "dom": {
+          "objectName": "备用设备 D"
+        }
+      },
+      "typedState": {
+        "before": {
+          "simulationTime": 1,
+          "version": 2,
+          "entities": [
+            {
+              "id": "A",
+              "name": "设备 A",
+              "properties": {
+                "status": "DOWN"
+              }
+            },
+            {
+              "id": "B",
+              "name": "系统 B",
+              "properties": {
+                "status": "DOWN"
+              }
+            },
+            {
+              "id": "C",
+              "name": "流程 C",
+              "properties": {
+                "status": "RUNNING"
+              }
+            },
+            {
+              "id": "E",
+              "name": "无关设备 E",
+              "properties": {
+                "status": "UP"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "A-B",
+              "sourceId": "A",
+              "targetId": "B",
+              "enabled": true
+            },
+            {
+              "id": "B-C",
+              "sourceId": "B",
+              "targetId": "C",
+              "enabled": true
+            }
+          ]
+        },
+        "after": {
+          "simulationTime": 1,
+          "version": 3,
+          "entities": [
+            {
+              "id": "A",
+              "name": "设备 A",
+              "properties": {
+                "status": "DOWN"
+              }
+            },
+            {
+              "id": "B",
+              "name": "系统 B",
+              "properties": {
+                "status": "DOWN"
+              }
+            },
+            {
+              "id": "C",
+              "name": "流程 C",
+              "properties": {
+                "status": "RUNNING"
+              }
+            },
+            {
+              "id": "E",
+              "name": "无关设备 E",
+              "properties": {
+                "status": "UP"
+              }
+            },
+            {
+              "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "name": "备用设备 D",
+              "properties": {
+                "status": "STANDBY"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "A-B",
+              "sourceId": "A",
+              "targetId": "B",
+              "enabled": true
+            },
+            {
+              "id": "B-C",
+              "sourceId": "B",
+              "targetId": "C",
+              "enabled": true
+            },
+            {
+              "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+              "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "targetId": "C",
+              "relationType": "BACKUP_FOR",
+              "enabled": true,
+              "evidence": "EXTERNAL",
+              "source": "s6-device-readonly-fixture"
+            }
+          ]
+        }
+      },
+      "preserve": [
+        "runId",
+        "simulationTime"
+      ],
+      "additionalMandatoryEvidence": "各运行独立窗口、真实分支点、父子快照、来源、规则及覆盖修订，比较前后只读。",
+      "observationLimit": "原始 /events 完整数组需要精确长度、顺序及元素字段。现有状态不携带 query/receipts，独立 Reviewer 能复核业务子序列和各原件，但不能替代该强制类型化数组。"
+    },
+    {
+      "verificationId": "STAGE6-DEVICE-E2E",
+      "assertionId": "s6-37-leak-ranking-proof",
+      "checkId": "S6-37",
+      "fixture": "legacy-ranking",
+      "observation": {
+        "before": "before",
+        "after": "after"
+      },
+      "independentInput": "对原样语料匹配终点，另核对所有拒绝",
+      "expectedBusinessOutcome": "前者遵守固定/全终点等证明域及授权，后者同币种守恒、幂等、来源、无真实写回；旧流程及 UI 不退化",
+      "negativeControl": "原样对照包含错误排名证据域或币种不符及不重复提交。按对应 fixture 限制。",
+      "typedBrowserExpected": {
+        "dom": {
+          "proofEndpoint": "person_a"
+        }
+      },
+      "typedState": {
+        "before": {
+          "simulationTime": 0,
+          "version": 0
+        },
+        "after": {
+          "simulationTime": 0,
+          "version": 0
+        }
+      },
+      "preserve": [
+        "runId",
+        "simulationTime",
+        "version",
+        "entities",
+        "relations"
+      ],
+      "additionalMandatoryEvidence": "独立校验实际 proof、查询参数、完成事件、权限、时间和覆盖。复用第三阶段及第五阶段原样回归。",
+      "observationLimit": "原始 /events 完整数组需要精确长度、顺序及元素字段。现有状态不携带 query/receipts，独立 Reviewer 能复核业务子序列和各原件，但不能替代该强制类型化数组。"
+    },
+    {
+      "verificationId": "STAGE6-DEVICE-E2E",
+      "assertionId": "s6-37-bank-one-cent-idempotency",
+      "checkId": "S6-37",
+      "fixture": "legacy-bank",
+      "observation": {
+        "before": "before",
+        "after": "after"
+      },
+      "independentInput": "暂停的旧银行运行，仅合法一分转账及同键重试",
+      "expectedBusinessOutcome": "前者遵守固定/全终点等证明域及授权，后者同币种守恒、幂等、来源、无真实写回；旧流程及 UI 不退化",
+      "negativeControl": "原样对照包含错误排名证据域或币种不符及不重复提交。按对应 fixture 限制。",
+      "typedBrowserExpected": {
+        "state": {
+          "simulationTime": 0,
+          "version": 1
+        }
+      },
+      "typedState": {
+        "before": {
+          "simulationTime": 0,
+          "version": 0,
+          "entities": [
+            {
+              "id": "account_a",
+              "properties": {
+                "balanceMinor": 1000000000,
+                "currency": "CNY"
+              }
+            },
+            {
+              "id": "account_b",
+              "properties": {
+                "balanceMinor": 200000000,
+                "currency": "CNY"
+              }
+            }
+          ]
+        },
+        "after": {
+          "simulationTime": 0,
+          "version": 1,
+          "entities": [
+            {
+              "id": "account_a",
+              "properties": {
+                "balanceMinor": 999999999,
+                "currency": "CNY",
+                "balanceEvidence": "SIMULATED"
+              }
+            },
+            {
+              "id": "account_b",
+              "properties": {
+                "balanceMinor": 200000001,
+                "currency": "CNY",
+                "balanceEvidence": "SIMULATED"
+              }
+            },
+            {
+              "id": "transaction_1",
+              "type": "TRANSACTION",
+              "properties": {
+                "sourceId": "account_a",
+                "targetId": "account_b",
+                "amountMinor": 1,
+                "currency": "CNY",
+                "evidence": "SIMULATED"
+              }
+            }
+          ],
+          "events": [
+            {
+              "sequence": 1,
+              "simulationTime": 0,
+              "eventType": "RUN_STARTED"
+            },
+            {
+              "sequence": 2,
+              "simulationTime": 0,
+              "eventType": "USER_INTERVENTION"
+            },
+            {
+              "sequence": 3,
+              "simulationTime": 0,
+              "eventType": "ACTION_PROPOSED"
+            },
+            {
+              "sequence": 4,
+              "simulationTime": 0,
+              "eventType": "ACTION_ACCEPTED"
+            },
+            {
+              "sequence": 5,
+              "simulationTime": 0,
+              "eventType": "WORLD_STATE_CHANGED"
+            }
+          ]
+        }
+      },
+      "preserve": [
+        "runId",
+        "simulationTime",
+        "relations"
+      ],
+      "additionalMandatoryEvidence": "独立对账 HTTP、持久事件、SQLite 收据、状态及实际调用计数。",
+      "observationLimit": "整数组仅覆盖冻结的最短确定性读/一分转账窗口，其他业务细节另核对独立证据。"
+    },
+    {
+      "verificationId": "STAGE6-DEVICE-E2E",
+      "assertionId": "s6-38-observed",
+      "checkId": "S6-38",
+      "fixture": "device",
+      "observation": {
+        "before": "activated",
+        "after": "protected"
+      },
+      "independentInput": "提交后中断，另一 JVM 恢复到同一数据库并结束",
+      "expectedBusinessOutcome": "持久请求不丢不重、业务效果对账一致；界面与后端一致，证据不足及停止原因真实；全部适用累计回归通过",
+      "negativeControl": "A stale version/lease or no authorization must reject without state change. Rejection/expiry of import at wait leaves D absent. Duplicate confirmation returns the prior effect; approved import advances graph revision only, neither time nor default propagation.",
+      "typedBrowserExpected": {
+        "state": {
+          "simulationTime": 3,
+          "version": 6,
+          "entities": [
+            {
+              "id": "A",
+              "name": "设备 A",
+              "properties": {
+                "status": "DOWN"
+              }
+            },
+            {
+              "id": "B",
+              "name": "系统 B",
+              "properties": {
+                "status": "DOWN"
+              }
+            },
+            {
+              "id": "C",
+              "name": "流程 C",
+              "properties": {
+                "status": "RUNNING"
+              }
+            },
+            {
+              "id": "E",
+              "name": "无关设备 E",
+              "properties": {
+                "status": "UP"
+              }
+            },
+            {
+              "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "name": "备用设备 D",
+              "properties": {
+                "status": "ACTIVE"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "A-B",
+              "sourceId": "A",
+              "targetId": "B",
+              "enabled": true
+            },
+            {
+              "id": "B-C",
+              "sourceId": "B",
+              "targetId": "C",
+              "enabled": true
+            },
+            {
+              "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+              "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "targetId": "C",
+              "relationType": "BACKUP_FOR",
+              "enabled": true,
+              "evidence": "EXTERNAL",
+              "source": "s6-device-readonly-fixture"
+            }
+          ]
+        },
+        "dom": {
+          "objectName": "流程 C"
+        }
+      },
+      "typedState": {
+        "before": {
+          "simulationTime": 1,
+          "version": 4,
+          "entities": [
+            {
+              "id": "A",
+              "name": "设备 A",
+              "properties": {
+                "status": "DOWN"
+              }
+            },
+            {
+              "id": "B",
+              "name": "系统 B",
+              "properties": {
+                "status": "DOWN"
+              }
+            },
+            {
+              "id": "C",
+              "name": "流程 C",
+              "properties": {
+                "status": "RUNNING"
+              }
+            },
+            {
+              "id": "E",
+              "name": "无关设备 E",
+              "properties": {
+                "status": "UP"
+              }
+            },
+            {
+              "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "name": "备用设备 D",
+              "properties": {
+                "status": "ACTIVE"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "A-B",
+              "sourceId": "A",
+              "targetId": "B",
+              "enabled": true
+            },
+            {
+              "id": "B-C",
+              "sourceId": "B",
+              "targetId": "C",
+              "enabled": true
+            },
+            {
+              "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+              "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "targetId": "C",
+              "relationType": "BACKUP_FOR",
+              "enabled": true,
+              "evidence": "EXTERNAL",
+              "source": "s6-device-readonly-fixture"
+            }
+          ]
+        },
+        "after": {
+          "simulationTime": 3,
+          "version": 6,
+          "entities": [
+            {
+              "id": "A",
+              "name": "设备 A",
+              "properties": {
+                "status": "DOWN"
+              }
+            },
+            {
+              "id": "B",
+              "name": "系统 B",
+              "properties": {
+                "status": "DOWN"
+              }
+            },
+            {
+              "id": "C",
+              "name": "流程 C",
+              "properties": {
+                "status": "RUNNING"
+              }
+            },
+            {
+              "id": "E",
+              "name": "无关设备 E",
+              "properties": {
+                "status": "UP"
+              }
+            },
+            {
+              "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "name": "备用设备 D",
+              "properties": {
+                "status": "ACTIVE"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "A-B",
+              "sourceId": "A",
+              "targetId": "B",
+              "enabled": true
+            },
+            {
+              "id": "B-C",
+              "sourceId": "B",
+              "targetId": "C",
+              "enabled": true
+            },
+            {
+              "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+              "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "targetId": "C",
+              "relationType": "BACKUP_FOR",
+              "enabled": true,
+              "evidence": "EXTERNAL",
+              "source": "s6-device-readonly-fixture"
+            }
+          ]
+        }
+      },
+      "preserve": [
+        "runId",
+        "relations"
+      ],
+      "additionalMandatoryEvidence": "需要独立真实双 JVM、同 SQLite、逐故障点及实际队列/Action 收据；对照无故障轨迹。",
+      "observationLimit": "原始 /events 完整数组需要精确长度、顺序及元素字段。现有状态不携带 query/receipts，独立 Reviewer 能复核业务子序列和各原件，但不能替代该强制类型化数组。"
+    },
+    {
+      "verificationId": "STAGE6-DEVICE-E2E",
+      "assertionId": "e2e-n-device-drive-and-fork",
+      "checkId": "E2E-N",
+      "fixture": "device",
+      "observation": {
+        "before": "approved",
+        "after": "protected"
+      },
+      "independentInput": "审批后在本支干预，另开同基线控制分支",
+      "expectedBusinessOutcome": "确定性规则、持久研判、受权外部导入、Action、因果证据、证明及干预对账",
+      "negativeControl": "A stale version/lease or no authorization must reject without state change. Rejection/expiry of import at wait leaves D absent. Duplicate confirmation returns the prior effect; approved import advances graph revision only, neither time nor default propagation.",
+      "typedBrowserExpected": {
+        "state": {
+          "simulationTime": 3,
+          "version": 6,
+          "entities": [
+            {
+              "id": "A",
+              "name": "设备 A",
+              "properties": {
+                "status": "DOWN"
+              }
+            },
+            {
+              "id": "B",
+              "name": "系统 B",
+              "properties": {
+                "status": "DOWN"
+              }
+            },
+            {
+              "id": "C",
+              "name": "流程 C",
+              "properties": {
+                "status": "RUNNING"
+              }
+            },
+            {
+              "id": "E",
+              "name": "无关设备 E",
+              "properties": {
+                "status": "UP"
+              }
+            },
+            {
+              "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "name": "备用设备 D",
+              "properties": {
+                "status": "ACTIVE"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "A-B",
+              "sourceId": "A",
+              "targetId": "B",
+              "enabled": true
+            },
+            {
+              "id": "B-C",
+              "sourceId": "B",
+              "targetId": "C",
+              "enabled": true
+            },
+            {
+              "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+              "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "targetId": "C",
+              "relationType": "BACKUP_FOR",
+              "enabled": true,
+              "evidence": "EXTERNAL",
+              "source": "s6-device-readonly-fixture"
+            }
+          ]
+        },
+        "dom": {
+          "objectName": "流程 C"
+        }
+      },
+      "typedState": {
+        "before": {
+          "simulationTime": 1,
+          "version": 3,
+          "entities": [
+            {
+              "id": "A",
+              "name": "设备 A",
+              "properties": {
+                "status": "DOWN"
+              }
+            },
+            {
+              "id": "B",
+              "name": "系统 B",
+              "properties": {
+                "status": "DOWN"
+              }
+            },
+            {
+              "id": "C",
+              "name": "流程 C",
+              "properties": {
+                "status": "RUNNING"
+              }
+            },
+            {
+              "id": "E",
+              "name": "无关设备 E",
+              "properties": {
+                "status": "UP"
+              }
+            },
+            {
+              "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "name": "备用设备 D",
+              "properties": {
+                "status": "STANDBY"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "A-B",
+              "sourceId": "A",
+              "targetId": "B",
+              "enabled": true
+            },
+            {
+              "id": "B-C",
+              "sourceId": "B",
+              "targetId": "C",
+              "enabled": true
+            },
+            {
+              "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+              "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "targetId": "C",
+              "relationType": "BACKUP_FOR",
+              "enabled": true,
+              "evidence": "EXTERNAL",
+              "source": "s6-device-readonly-fixture"
+            }
+          ]
+        },
+        "after": {
+          "simulationTime": 3,
+          "version": 6,
+          "entities": [
+            {
+              "id": "A",
+              "name": "设备 A",
+              "properties": {
+                "status": "DOWN"
+              }
+            },
+            {
+              "id": "B",
+              "name": "系统 B",
+              "properties": {
+                "status": "DOWN"
+              }
+            },
+            {
+              "id": "C",
+              "name": "流程 C",
+              "properties": {
+                "status": "RUNNING"
+              }
+            },
+            {
+              "id": "E",
+              "name": "无关设备 E",
+              "properties": {
+                "status": "UP"
+              }
+            },
+            {
+              "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "name": "备用设备 D",
+              "properties": {
+                "status": "ACTIVE"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "A-B",
+              "sourceId": "A",
+              "targetId": "B",
+              "enabled": true
+            },
+            {
+              "id": "B-C",
+              "sourceId": "B",
+              "targetId": "C",
+              "enabled": true
+            },
+            {
+              "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+              "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "targetId": "C",
+              "relationType": "BACKUP_FOR",
+              "enabled": true,
+              "evidence": "EXTERNAL",
+              "source": "s6-device-readonly-fixture"
+            }
+          ]
+        }
+      },
+      "preserve": [
+        "runId",
+        "relations"
+      ],
+      "additionalMandatoryEvidence": "各运行独立窗口、真实分支点、父子快照、来源、规则及覆盖修订，比较前后只读。",
+      "observationLimit": "原始 /events 完整数组需要精确长度、顺序及元素字段。现有状态不携带 query/receipts，独立 Reviewer 能复核业务子序列和各原件，但不能替代该强制类型化数组。"
+    },
+    {
+      "verificationId": "STAGE6-DEVICE-E2E",
+      "assertionId": "e2e-n-deterministic-control",
+      "checkId": "E2E-N",
+      "fixture": "device",
+      "observation": {
+        "before": "initial",
+        "after": "pure-eca"
+      },
+      "independentInput": "关闭 REQUEST_AGENT，保留纯规则链",
+      "expectedBusinessOutcome": "确定性规则、持久研判、受权外部导入、Action、因果证据、证明及干预对账",
+      "negativeControl": "A stale version/lease or no authorization must reject without state change. Rejection/expiry of import at wait leaves D absent. Duplicate confirmation returns the prior effect; approved import advances graph revision only, neither time nor default propagation.",
+      "typedBrowserExpected": {
+        "state": {
+          "simulationTime": 3,
+          "version": 3,
+          "entities": [
+            {
+              "id": "A",
+              "name": "设备 A",
+              "properties": {
+                "status": "DOWN"
+              }
+            },
+            {
+              "id": "B",
+              "name": "系统 B",
+              "properties": {
+                "status": "DOWN"
+              }
+            },
+            {
+              "id": "C",
+              "name": "流程 C",
+              "properties": {
+                "status": "STOPPED"
+              }
+            },
+            {
+              "id": "E",
+              "name": "无关设备 E",
+              "properties": {
+                "status": "UP"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "A-B",
+              "sourceId": "A",
+              "targetId": "B",
+              "enabled": true
+            },
+            {
+              "id": "B-C",
+              "sourceId": "B",
+              "targetId": "C",
+              "enabled": true
+            }
+          ]
+        },
+        "dom": {
+          "objectName": "流程 C"
+        }
+      },
+      "typedState": {
+        "before": {
+          "simulationTime": 0,
+          "version": 0,
+          "entities": [
+            {
+              "id": "A",
+              "name": "设备 A",
+              "properties": {
+                "status": "UP"
+              }
+            },
+            {
+              "id": "B",
+              "name": "系统 B",
+              "properties": {
+                "status": "UP"
+              }
+            },
+            {
+              "id": "C",
+              "name": "流程 C",
+              "properties": {
+                "status": "RUNNING"
+              }
+            },
+            {
+              "id": "E",
+              "name": "无关设备 E",
+              "properties": {
+                "status": "UP"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "A-B",
+              "sourceId": "A",
+              "targetId": "B",
+              "enabled": true
+            },
+            {
+              "id": "B-C",
+              "sourceId": "B",
+              "targetId": "C",
+              "enabled": true
+            }
+          ]
+        },
+        "after": {
+          "simulationTime": 3,
+          "version": 3,
+          "entities": [
+            {
+              "id": "A",
+              "name": "设备 A",
+              "properties": {
+                "status": "DOWN"
+              }
+            },
+            {
+              "id": "B",
+              "name": "系统 B",
+              "properties": {
+                "status": "DOWN"
+              }
+            },
+            {
+              "id": "C",
+              "name": "流程 C",
+              "properties": {
+                "status": "STOPPED"
+              }
+            },
+            {
+              "id": "E",
+              "name": "无关设备 E",
+              "properties": {
+                "status": "UP"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "A-B",
+              "sourceId": "A",
+              "targetId": "B",
+              "enabled": true
+            },
+            {
+              "id": "B-C",
+              "sourceId": "B",
+              "targetId": "C",
+              "enabled": true
+            }
+          ]
+        }
+      },
+      "preserve": [
+        "runId"
+      ],
+      "additionalMandatoryEvidence": "设备 checkpoint 前后 JSON、抽取并复算持久业务事件、独立 Mock/Provider、真实收据和权限。",
+      "observationLimit": "原始 /events 完整数组需要精确长度、顺序及元素字段。现有状态不携带 query/receipts，独立 Reviewer 能复核业务子序列和各原件，但不能替代该强制类型化数组。"
+    },
+    {
+      "verificationId": "STAGE6-DEVICE-E2E",
+      "assertionId": "e2e-n-unaffected-E",
+      "checkId": "E2E-N",
+      "fixture": "device",
+      "observation": {
+        "before": "initial",
+        "after": "protected"
+      },
+      "independentInput": "全链完成前后保留无关对象 E",
+      "expectedBusinessOutcome": "确定性规则、持久研判、受权外部导入、Action、因果证据、证明及干预对账",
+      "negativeControl": "A stale version/lease or no authorization must reject without state change. Rejection/expiry of import at wait leaves D absent. Duplicate confirmation returns the prior effect; approved import advances graph revision only, neither time nor default propagation.",
+      "typedBrowserExpected": {
+        "state": {
+          "simulationTime": 3,
+          "version": 6,
+          "entities": [
+            {
+              "id": "A",
+              "name": "设备 A",
+              "properties": {
+                "status": "DOWN"
+              }
+            },
+            {
+              "id": "B",
+              "name": "系统 B",
+              "properties": {
+                "status": "DOWN"
+              }
+            },
+            {
+              "id": "C",
+              "name": "流程 C",
+              "properties": {
+                "status": "RUNNING"
+              }
+            },
+            {
+              "id": "E",
+              "name": "无关设备 E",
+              "properties": {
+                "status": "UP"
+              }
+            },
+            {
+              "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "name": "备用设备 D",
+              "properties": {
+                "status": "ACTIVE"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "A-B",
+              "sourceId": "A",
+              "targetId": "B",
+              "enabled": true
+            },
+            {
+              "id": "B-C",
+              "sourceId": "B",
+              "targetId": "C",
+              "enabled": true
+            },
+            {
+              "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+              "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "targetId": "C",
+              "relationType": "BACKUP_FOR",
+              "enabled": true,
+              "evidence": "EXTERNAL",
+              "source": "s6-device-readonly-fixture"
+            }
+          ]
+        },
+        "dom": {
+          "objectName": "无关设备 E"
+        }
+      },
+      "typedState": {
+        "before": {
+          "simulationTime": 0,
+          "version": 0,
+          "entities": [
+            {
+              "id": "A",
+              "name": "设备 A",
+              "properties": {
+                "status": "UP"
+              }
+            },
+            {
+              "id": "B",
+              "name": "系统 B",
+              "properties": {
+                "status": "UP"
+              }
+            },
+            {
+              "id": "C",
+              "name": "流程 C",
+              "properties": {
+                "status": "RUNNING"
+              }
+            },
+            {
+              "id": "E",
+              "name": "无关设备 E",
+              "properties": {
+                "status": "UP"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "A-B",
+              "sourceId": "A",
+              "targetId": "B",
+              "enabled": true
+            },
+            {
+              "id": "B-C",
+              "sourceId": "B",
+              "targetId": "C",
+              "enabled": true
+            }
+          ]
+        },
+        "after": {
+          "simulationTime": 3,
+          "version": 6,
+          "entities": [
+            {
+              "id": "A",
+              "name": "设备 A",
+              "properties": {
+                "status": "DOWN"
+              }
+            },
+            {
+              "id": "B",
+              "name": "系统 B",
+              "properties": {
+                "status": "DOWN"
+              }
+            },
+            {
+              "id": "C",
+              "name": "流程 C",
+              "properties": {
+                "status": "RUNNING"
+              }
+            },
+            {
+              "id": "E",
+              "name": "无关设备 E",
+              "properties": {
+                "status": "UP"
+              }
+            },
+            {
+              "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "name": "备用设备 D",
+              "properties": {
+                "status": "ACTIVE"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "A-B",
+              "sourceId": "A",
+              "targetId": "B",
+              "enabled": true
+            },
+            {
+              "id": "B-C",
+              "sourceId": "B",
+              "targetId": "C",
+              "enabled": true
+            },
+            {
+              "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+              "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "targetId": "C",
+              "relationType": "BACKUP_FOR",
+              "enabled": true,
+              "evidence": "EXTERNAL",
+              "source": "s6-device-readonly-fixture"
+            }
+          ]
+        }
+      },
+      "preserve": [
+        "runId"
+      ],
+      "additionalMandatoryEvidence": "设备 checkpoint 前后 JSON、抽取并复算持久业务事件、独立 Mock/Provider、真实收据和权限。",
+      "observationLimit": "原始 /events 完整数组需要精确长度、顺序及元素字段。现有状态不携带 query/receipts，独立 Reviewer 能复核业务子序列和各原件，但不能替代该强制类型化数组。"
+    },
+    {
+      "verificationId": "STAGE6-DEVICE-E2E",
+      "assertionId": "s6-35-device-A-B-C-D-E",
+      "checkId": "S6-35",
+      "fixture": "device",
+      "observation": {
+        "before": "initial",
+        "after": "protected"
+      },
+      "independentInput": "全量核对五个固定对象及关系方向",
+      "expectedBusinessOutcome": "三种机制协同；按预定时刻和因果关系变化，E 不受影响，导入不推进时钟/不默认传播，实际任务及证明匹配；无伪造事件",
+      "negativeControl": "A stale version/lease or no authorization must reject without state change. Rejection/expiry of import at wait leaves D absent. Duplicate confirmation returns the prior effect; approved import advances graph revision only, neither time nor default propagation.",
+      "typedBrowserExpected": {
+        "state": {
+          "simulationTime": 3,
+          "version": 6,
+          "entities": [
+            {
+              "id": "A",
+              "name": "设备 A",
+              "properties": {
+                "status": "DOWN"
+              }
+            },
+            {
+              "id": "B",
+              "name": "系统 B",
+              "properties": {
+                "status": "DOWN"
+              }
+            },
+            {
+              "id": "C",
+              "name": "流程 C",
+              "properties": {
+                "status": "RUNNING"
+              }
+            },
+            {
+              "id": "E",
+              "name": "无关设备 E",
+              "properties": {
+                "status": "UP"
+              }
+            },
+            {
+              "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "name": "备用设备 D",
+              "properties": {
+                "status": "ACTIVE"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "A-B",
+              "sourceId": "A",
+              "targetId": "B",
+              "enabled": true
+            },
+            {
+              "id": "B-C",
+              "sourceId": "B",
+              "targetId": "C",
+              "enabled": true
+            },
+            {
+              "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+              "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "targetId": "C",
+              "relationType": "BACKUP_FOR",
+              "enabled": true,
+              "evidence": "EXTERNAL",
+              "source": "s6-device-readonly-fixture"
+            }
+          ]
+        },
+        "dom": {
+          "objectName": "流程 C"
+        }
+      },
+      "typedState": {
+        "before": {
+          "simulationTime": 0,
+          "version": 0,
+          "entities": [
+            {
+              "id": "A",
+              "name": "设备 A",
+              "properties": {
+                "status": "UP"
+              }
+            },
+            {
+              "id": "B",
+              "name": "系统 B",
+              "properties": {
+                "status": "UP"
+              }
+            },
+            {
+              "id": "C",
+              "name": "流程 C",
+              "properties": {
+                "status": "RUNNING"
+              }
+            },
+            {
+              "id": "E",
+              "name": "无关设备 E",
+              "properties": {
+                "status": "UP"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "A-B",
+              "sourceId": "A",
+              "targetId": "B",
+              "enabled": true
+            },
+            {
+              "id": "B-C",
+              "sourceId": "B",
+              "targetId": "C",
+              "enabled": true
+            }
+          ]
+        },
+        "after": {
+          "simulationTime": 3,
+          "version": 6,
+          "entities": [
+            {
+              "id": "A",
+              "name": "设备 A",
+              "properties": {
+                "status": "DOWN"
+              }
+            },
+            {
+              "id": "B",
+              "name": "系统 B",
+              "properties": {
+                "status": "DOWN"
+              }
+            },
+            {
+              "id": "C",
+              "name": "流程 C",
+              "properties": {
+                "status": "RUNNING"
+              }
+            },
+            {
+              "id": "E",
+              "name": "无关设备 E",
+              "properties": {
+                "status": "UP"
+              }
+            },
+            {
+              "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "name": "备用设备 D",
+              "properties": {
+                "status": "ACTIVE"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "A-B",
+              "sourceId": "A",
+              "targetId": "B",
+              "enabled": true
+            },
+            {
+              "id": "B-C",
+              "sourceId": "B",
+              "targetId": "C",
+              "enabled": true
+            },
+            {
+              "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+              "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "targetId": "C",
+              "relationType": "BACKUP_FOR",
+              "enabled": true,
+              "evidence": "EXTERNAL",
+              "source": "s6-device-readonly-fixture"
+            }
+          ]
+        }
+      },
+      "preserve": [
+        "runId"
+      ],
+      "additionalMandatoryEvidence": "设备 checkpoint 前后 JSON、抽取并复算持久业务事件、独立 Mock/Provider、真实收据和权限。",
+      "observationLimit": "原始 /events 完整数组需要精确长度、顺序及元素字段。现有状态不携带 query/receipts，独立 Reviewer 能复核业务子序列和各原件，但不能替代该强制类型化数组。"
+    },
+    {
+      "verificationId": "STAGE6-DEVICE-E2E",
+      "assertionId": "s6-35-deterministic-rule-without-model",
+      "checkId": "S6-35",
+      "fixture": "device",
+      "observation": {
+        "before": "initial",
+        "after": "pure-eca"
+      },
+      "independentInput": "只启用 ECA，模型和 provider 调用均为 0",
+      "expectedBusinessOutcome": "三种机制协同；按预定时刻和因果关系变化，E 不受影响，导入不推进时钟/不默认传播，实际任务及证明匹配；无伪造事件",
+      "negativeControl": "A stale version/lease or no authorization must reject without state change. Rejection/expiry of import at wait leaves D absent. Duplicate confirmation returns the prior effect; approved import advances graph revision only, neither time nor default propagation.",
+      "typedBrowserExpected": {
+        "state": {
+          "simulationTime": 3,
+          "version": 3,
+          "entities": [
+            {
+              "id": "A",
+              "name": "设备 A",
+              "properties": {
+                "status": "DOWN"
+              }
+            },
+            {
+              "id": "B",
+              "name": "系统 B",
+              "properties": {
+                "status": "DOWN"
+              }
+            },
+            {
+              "id": "C",
+              "name": "流程 C",
+              "properties": {
+                "status": "STOPPED"
+              }
+            },
+            {
+              "id": "E",
+              "name": "无关设备 E",
+              "properties": {
+                "status": "UP"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "A-B",
+              "sourceId": "A",
+              "targetId": "B",
+              "enabled": true
+            },
+            {
+              "id": "B-C",
+              "sourceId": "B",
+              "targetId": "C",
+              "enabled": true
+            }
+          ]
+        },
+        "dom": {
+          "objectName": "流程 C"
+        }
+      },
+      "typedState": {
+        "before": {
+          "simulationTime": 0,
+          "version": 0,
+          "entities": [
+            {
+              "id": "A",
+              "name": "设备 A",
+              "properties": {
+                "status": "UP"
+              }
+            },
+            {
+              "id": "B",
+              "name": "系统 B",
+              "properties": {
+                "status": "UP"
+              }
+            },
+            {
+              "id": "C",
+              "name": "流程 C",
+              "properties": {
+                "status": "RUNNING"
+              }
+            },
+            {
+              "id": "E",
+              "name": "无关设备 E",
+              "properties": {
+                "status": "UP"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "A-B",
+              "sourceId": "A",
+              "targetId": "B",
+              "enabled": true
+            },
+            {
+              "id": "B-C",
+              "sourceId": "B",
+              "targetId": "C",
+              "enabled": true
+            }
+          ]
+        },
+        "after": {
+          "simulationTime": 3,
+          "version": 3,
+          "entities": [
+            {
+              "id": "A",
+              "name": "设备 A",
+              "properties": {
+                "status": "DOWN"
+              }
+            },
+            {
+              "id": "B",
+              "name": "系统 B",
+              "properties": {
+                "status": "DOWN"
+              }
+            },
+            {
+              "id": "C",
+              "name": "流程 C",
+              "properties": {
+                "status": "STOPPED"
+              }
+            },
+            {
+              "id": "E",
+              "name": "无关设备 E",
+              "properties": {
+                "status": "UP"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "A-B",
+              "sourceId": "A",
+              "targetId": "B",
+              "enabled": true
+            },
+            {
+              "id": "B-C",
+              "sourceId": "B",
+              "targetId": "C",
+              "enabled": true
+            }
+          ]
+        }
+      },
+      "preserve": [
+        "runId"
+      ],
+      "additionalMandatoryEvidence": "设备 checkpoint 前后 JSON、抽取并复算持久业务事件、独立 Mock/Provider、真实收据和权限。",
+      "observationLimit": "原始 /events 完整数组需要精确长度、顺序及元素字段。现有状态不携带 query/receipts，独立 Reviewer 能复核业务子序列和各原件，但不能替代该强制类型化数组。"
+    },
+    {
+      "verificationId": "STAGE6-DEVICE-E2E",
+      "assertionId": "s6-35-external-import-explicit-approval",
+      "checkId": "S6-35",
+      "fixture": "device",
+      "observation": {
+        "before": "wait",
+        "after": "approved"
+      },
+      "independentInput": "展示 D 预览，审批成功前后各取点",
+      "expectedBusinessOutcome": "三种机制协同；按预定时刻和因果关系变化，E 不受影响，导入不推进时钟/不默认传播，实际任务及证明匹配；无伪造事件",
+      "negativeControl": "A stale version/lease or no authorization must reject without state change. Rejection/expiry of import at wait leaves D absent. Duplicate confirmation returns the prior effect; approved import advances graph revision only, neither time nor default propagation.",
+      "typedBrowserExpected": {
+        "state": {
+          "simulationTime": 1,
+          "version": 3,
+          "entities": [
+            {
+              "id": "A",
+              "name": "设备 A",
+              "properties": {
+                "status": "DOWN"
+              }
+            },
+            {
+              "id": "B",
+              "name": "系统 B",
+              "properties": {
+                "status": "DOWN"
+              }
+            },
+            {
+              "id": "C",
+              "name": "流程 C",
+              "properties": {
+                "status": "RUNNING"
+              }
+            },
+            {
+              "id": "E",
+              "name": "无关设备 E",
+              "properties": {
+                "status": "UP"
+              }
+            },
+            {
+              "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "name": "备用设备 D",
+              "properties": {
+                "status": "STANDBY"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "A-B",
+              "sourceId": "A",
+              "targetId": "B",
+              "enabled": true
+            },
+            {
+              "id": "B-C",
+              "sourceId": "B",
+              "targetId": "C",
+              "enabled": true
+            },
+            {
+              "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+              "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "targetId": "C",
+              "relationType": "BACKUP_FOR",
+              "enabled": true,
+              "evidence": "EXTERNAL",
+              "source": "s6-device-readonly-fixture"
+            }
+          ]
+        },
+        "dom": {
+          "objectName": "备用设备 D"
+        }
+      },
+      "typedState": {
+        "before": {
+          "simulationTime": 1,
+          "version": 2,
+          "entities": [
+            {
+              "id": "A",
+              "name": "设备 A",
+              "properties": {
+                "status": "DOWN"
+              }
+            },
+            {
+              "id": "B",
+              "name": "系统 B",
+              "properties": {
+                "status": "DOWN"
+              }
+            },
+            {
+              "id": "C",
+              "name": "流程 C",
+              "properties": {
+                "status": "RUNNING"
+              }
+            },
+            {
+              "id": "E",
+              "name": "无关设备 E",
+              "properties": {
+                "status": "UP"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "A-B",
+              "sourceId": "A",
+              "targetId": "B",
+              "enabled": true
+            },
+            {
+              "id": "B-C",
+              "sourceId": "B",
+              "targetId": "C",
+              "enabled": true
+            }
+          ]
+        },
+        "after": {
+          "simulationTime": 1,
+          "version": 3,
+          "entities": [
+            {
+              "id": "A",
+              "name": "设备 A",
+              "properties": {
+                "status": "DOWN"
+              }
+            },
+            {
+              "id": "B",
+              "name": "系统 B",
+              "properties": {
+                "status": "DOWN"
+              }
+            },
+            {
+              "id": "C",
+              "name": "流程 C",
+              "properties": {
+                "status": "RUNNING"
+              }
+            },
+            {
+              "id": "E",
+              "name": "无关设备 E",
+              "properties": {
+                "status": "UP"
+              }
+            },
+            {
+              "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "name": "备用设备 D",
+              "properties": {
+                "status": "STANDBY"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "A-B",
+              "sourceId": "A",
+              "targetId": "B",
+              "enabled": true
+            },
+            {
+              "id": "B-C",
+              "sourceId": "B",
+              "targetId": "C",
+              "enabled": true
+            },
+            {
+              "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+              "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "targetId": "C",
+              "relationType": "BACKUP_FOR",
+              "enabled": true,
+              "evidence": "EXTERNAL",
+              "source": "s6-device-readonly-fixture"
+            }
+          ]
+        }
+      },
+      "preserve": [
+        "runId",
+        "simulationTime"
+      ],
+      "additionalMandatoryEvidence": "实际浏览器交易和原始只读请求、合法/拒绝/回退收据以及数据库导入和调度计数。",
+      "observationLimit": "原始 /events 完整数组需要精确长度、顺序及元素字段。现有状态不携带 query/receipts，独立 Reviewer 能复核业务子序列和各原件，但不能替代该强制类型化数组。"
+    },
+    {
+      "verificationId": "STAGE6-DEVICE-E2E",
+      "assertionId": "s6-36-read-only-replay",
+      "checkId": "S6-36",
+      "fixture": "quiet-device",
+      "observation": {
+        "before": "initial",
+        "after": "initial"
+      },
+      "independentInput": "新建无排程旧式隔离设备图，仅选择 RUN_STARTED #1 并回放",
+      "expectedBusinessOutcome": "父子隔离、历史来源/事件/待办正确；差异独立复算；不同覆盖范围明确警告；无回放副作用",
+      "negativeControl": "A stale version/lease or no authorization must reject without state change. Rejection/expiry of import at wait leaves D absent. Duplicate confirmation returns the prior effect; approved import advances graph revision only, neither time nor default propagation.",
+      "typedBrowserExpected": {
+        "history": {
+          "version": 0,
+          "simulationTime": 0
+        },
+        "dom": {
+          "cursor": "1",
+          "version": "0"
+        }
+      },
+      "typedState": {
+        "before": {
+          "simulationTime": 0,
+          "version": 0,
+          "entities": [
+            {
+              "id": "A",
+              "name": "设备 A",
+              "properties": {
+                "status": "UP"
+              }
+            },
+            {
+              "id": "B",
+              "name": "系统 B",
+              "properties": {
+                "status": "UP"
+              }
+            },
+            {
+              "id": "C",
+              "name": "流程 C",
+              "properties": {
+                "status": "RUNNING"
+              }
+            },
+            {
+              "id": "E",
+              "name": "无关设备 E",
+              "properties": {
+                "status": "UP"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "A-B",
+              "sourceId": "A",
+              "targetId": "B",
+              "enabled": true
+            },
+            {
+              "id": "B-C",
+              "sourceId": "B",
+              "targetId": "C",
+              "enabled": true
+            }
+          ]
+        },
+        "after": {
+          "simulationTime": 0,
+          "version": 0,
+          "entities": [
+            {
+              "id": "A",
+              "name": "设备 A",
+              "properties": {
+                "status": "UP"
+              }
+            },
+            {
+              "id": "B",
+              "name": "系统 B",
+              "properties": {
+                "status": "UP"
+              }
+            },
+            {
+              "id": "C",
+              "name": "流程 C",
+              "properties": {
+                "status": "RUNNING"
+              }
+            },
+            {
+              "id": "E",
+              "name": "无关设备 E",
+              "properties": {
+                "status": "UP"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "A-B",
+              "sourceId": "A",
+              "targetId": "B",
+              "enabled": true
+            },
+            {
+              "id": "B-C",
+              "sourceId": "B",
+              "targetId": "C",
+              "enabled": true
+            }
+          ],
+          "events": [
+            {
+              "sequence": 1,
+              "eventType": "RUN_STARTED",
+              "simulationTime": 0
+            }
+          ]
+        }
+      },
+      "preserve": [
+        "runId",
+        "entities",
+        "relations",
+        "simulationTime",
+        "version"
+      ],
+      "additionalMandatoryEvidence": "实际历史回放及浏览器/代理完整清册，前后 SQLite、模型/Provider 调用无变化。",
+      "observationLimit": "整数组仅覆盖冻结的最短确定性读/一分转账窗口，其他业务细节另核对独立证据。"
+    }
+  ],
+  "remainingImmutableLimits": {
+    "deviceCompleteEventArray": [
+      "e2e-n-observed",
+      "s6-35-observed",
+      "s6-36-same-baseline-fork",
+      "s6-36-different-coverage-fork",
+      "s6-37-leak-ranking-proof",
+      "s6-38-observed",
+      "e2e-n-device-drive-and-fork",
+      "e2e-n-deterministic-control",
+      "e2e-n-unaffected-E",
+      "s6-35-device-A-B-C-D-E",
+      "s6-35-deterministic-rule-without-model",
+      "s6-35-external-import-explicit-approval"
+    ],
+    "gateBehavior": "stage6_evidence.projection 逐项比较列表长度、顺序及字段，stage6_product.verify_browser 注入整段持久 /events。现有独立原件可验证业务有序子序列，无接口可把它作为 after.events 的合法见证。",
+    "authorizedDecisionRequired": "保留每组缺口的 before/after、preserve、已固定业务预期及原证据强度。完整数组未获独立可复算定义前不冻结。有需要时先向负责人提交兼容决策，任何可信工具调整另行审批。"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "fixtureId": "device-dependency-t0-t3-v1",
+  "dataClassification": "SYNTHETIC",
+  "authority": {
+    "operator": "s6-operator",
+    "taskMaster": "s6-master",
+    "queryWorker": "s6-query",
+    "actionWorker": "s6-action",
+    "unauthorizedControl": "s6-unrelated",
+    "queryWorkerScope": ["A", "B", "C"],
+    "externalCandidateRead": {
+      "taskScope": "Use a separate non-narrowed read-only external observation task. The earlier narrow A/B/C task remains local.",
+      "approvedParentAndWorker": ["s6-master", "s6-query"],
+      "providerAllowlist": {"backup-D": ["s6-master", "s6-query"], "process-C": ["s6-master", "s6-query"]},
+      "writeAuthority": "None before operator approval; provider remains read-only afterwards."
+    },
+    "actionWorkerReadScopeAfterApproval": ["C", "D"],
+    "actionWorkerWriteTargets": ["D"],
+    "allowedLocalActions": ["activate-backup-D"],
+    "scopeNegative": "s6-unrelated cannot read D, approve imports, use an old lease or write E"
+  },
+  "initial": {
+    "simulationTime": 0,
+    "version": 0,
+    "objects": [
+      {"id": "A", "kind": "DEVICE", "name": "设备 A", "status": "UP"},
+      {"id": "B", "kind": "SYSTEM", "name": "系统 B", "status": "UP"},
+      {"id": "C", "kind": "PROCESS", "name": "流程 C", "status": "RUNNING"},
+      {"id": "E", "kind": "DEVICE", "name": "无关设备 E", "status": "UP"}
+    ],
+    "relations": [
+      {"id": "A-B", "sourceId": "A", "targetId": "B", "semantic": "failure propagates from A to dependent B"},
+      {"id": "B-C", "sourceId": "B", "targetId": "C", "semantic": "C requires service from B"}
+    ],
+    "externalObjectsInGraph": 0,
+    "coverage": "UNKNOWN"
+  },
+  "externalSource": {
+    "providerId": "s6-device-readonly-fixture",
+    "dataRevision": "s6-device-source-r1",
+    "externalIdentity": "backup-D",
+    "logicalAlias": "D",
+    "storedIdDerivation": "kg_ + SHA-256 of the compact UTF-8 JSON array [node, providerId, externalIdentity], per existing SubgraphImport",
+    "kind": "DEVICE",
+    "name": "备用设备 D",
+    "status": "STANDBY",
+    "existingIdentityAnchor": {"externalId": "process-C", "localId": "C", "permission": "resolve endpoint only"},
+    "relation": {"id": "backup-link-D-C", "sourceId": "backup-D", "targetId": "process-C", "mappedType": "BACKUP_FOR", "semantic": "active D can substitute for B for C"},
+    "scope": "Only the backup candidate and its link to C",
+    "coverageAfterImport": "PARTIAL",
+    "allowExternalWrites": false
+  },
+  "rules": [
+    {"id": "fail-a", "revision": 1, "dueAt": 0, "input": "Operator faults A once", "result": "A=DOWN"},
+    {"id": "propagate-b", "revision": 1, "delay": 1, "trigger": "A becomes DOWN", "result": "B=DOWN"},
+    {"id": "request-backup", "revision": 1, "delay": 0, "trigger": "B becomes DOWN in A-B dependency",
+     "result": "Persist one REQUEST_AGENT with the triggering event and permitted Master. Duplicate delivery reuses its identity."},
+    {"id": "settle-c", "revision": 1, "delay": 1, "priority": 20, "trigger": "B becomes DOWN",
+     "result": "At T2 C first becomes STOPPED in every branch."},
+    {"id": "restore-c", "revision": 1, "delay": 1, "priority": 10, "trigger": "Approved D becomes ACTIVE by local Action",
+     "result": "Restore C to RUNNING at T2 after settle-c. Activation before T2 is an explicit input. An import or a failed activation does not enqueue this restoration."}
+  ],
+  "clockAndEvaluation": {
+    "scheduledObservation": {"time": 3, "eventType": "FIXTURE_EVALUATION_TICK", "target": "C",
+      "effect": "A fixture-declared input with no matching Action or REQUEST_AGENT rule. It advances strict clock to T3; graph version and authorization stay unchanged."},
+    "mainTarget": "At logical time T3 observe the authorized local object C and support exactly its committed service status.",
+    "ecaControl": "Disable REQUEST_AGENT and text goal/model calls. Use the same scheduled T3 input with a deterministic structured equality condition against C=STOPPED.",
+    "separation": "Approval and recovery waits do not advance time; eval input is queued from the start and is never created by import."
+  },
+  "mock": {
+    "strategy": "Match permitted role, tool and actual read/write input. Unknown input, duplicate business calls and mutations outside the approved mapping fail the fixture.",
+    "steps": [
+      {"stage": "after-persisted-request", "role": "s6-master", "input": "Delegate the local dependency read for A, B and C to s6-query"},
+      {"stage": "read-dependencies", "role": "s6-query", "input": "Observe B, C and B-C at T1 and graph version 2; report no active backup in the visible local graph"},
+      {"stage": "request-external-read", "role": "s6-master", "input": "Request only backup-D and its relation to C; after the candidate result request operator approval"},
+      {"stage": "wait-for-approval", "role": "s6-master", "input": "Wait with no local activation or other model action"},
+      {"stage": "after-approved-import", "role": "s6-action", "input": "Read D and D-C at version 3 and propose activation for D using the current lease and expected version 3"},
+      {"stage": "evaluation", "role": "s6-master", "input": "At T3 consult the committed authorized state of C and cite the actual local observation"},
+      {"stage": "no-proof-control", "role": "s6-master", "input": "If the requested scope is external global, preserve insufficient evidence for the global conclusion"}
+    ],
+    "callAccounting": "Record every actual protocol call and response, including tool continuation and bounded retry; verify scripted tool intent and exact successful local effects separately. Pure ECA and historical replay gates require exactly zero model calls."
+  },
+  "checkpoints": [
+    {"id": "initial", "time": 0, "version": 0, "statuses": {"A": "UP", "B": "UP", "C": "RUNNING", "E": "UP"}, "receipts": 0},
+    {"id": "fault", "time": 0, "version": 1, "statuses": {"A": "DOWN", "B": "UP", "C": "RUNNING", "E": "UP"}, "receipts": 1},
+    {"id": "wait", "time": 1, "version": 2, "statuses": {"A": "DOWN", "B": "DOWN", "C": "RUNNING", "E": "UP"}, "approval": "PENDING", "importEffects": 0},
+    {"id": "approved", "time": 1, "version": 3, "statuses": {"A": "DOWN", "B": "DOWN", "C": "RUNNING", "D": "STANDBY", "E": "UP"}, "importEffects": 1},
+    {"id": "activated", "time": 1, "version": 4, "statuses": {"A": "DOWN", "B": "DOWN", "C": "RUNNING", "D": "ACTIVE", "E": "UP"}, "activationEffects": 1},
+    {"id": "protected", "time": 3, "version": 6, "statuses": {"A": "DOWN", "B": "DOWN", "C": "RUNNING", "D": "ACTIVE", "E": "UP"}, "activationEffects": 1},
+    {"id": "skip-intervention", "time": 3, "version": 4, "statuses": {"A": "DOWN", "B": "DOWN", "C": "STOPPED", "D": "STANDBY", "E": "UP"}, "activationEffects": 0},
+    {"id": "pure-eca", "time": 3, "version": 3, "statuses": {"A": "DOWN", "B": "DOWN", "C": "STOPPED", "E": "UP"}, "modelCalls": 0, "externalCalls": 0}
+  ],
+  "comparisons": {
+    "sameKnowledgeBase": "Fork at approved T1/v3 with the same rules, authority and D coverage. With activation D becomes ACTIVE (v4), the higher-priority C STOPPED commits (v5) then the lower-priority C RUNNING commits (v6). Without activation C stays STOPPED (v4). E is UP in both. Parent and the other fork are unchanged.",
+    "differentKnowledgeBase": "Fork at the T1/v2 pre-import point and preserve a branch with only UNKNOWN coverage. The branch with D stays PARTIAL. Compare actual topology and state, flag different coverage and exclude import alone from business-improvement counts.",
+    "readOnly": "Take a fresh quiet copy at RUN_STARTED #1. Select that persisted event with the actual browser. Observed position 1, simulationTime 0 and version 0; both state reads and the complete event history remain unchanged. Count no Action, model, Provider, state or clock mutations during replay.",
+    "restore": "Inject after a successful local activation commit but before its request completion. Reopen the same SQLite with a different JVM. Graph and evaluation match the no-fault protected run; exactly one committed activation and no off-scope effect. The protected existing Action receipt fixture is a separate capture.",
+    "negative": "A stale version/lease or no authorization must reject without state change. Rejection/expiry of import at wait leaves D absent. Duplicate confirmation returns the prior effect; approved import advances graph revision only, neither time nor default propagation.",
+    "evaluation": "Use the fixed scheduled T3 observation to prove C=RUNNING or C=STOPPED in each branch. PARTIAL scope provides no external global optimality or absence proof."
+  }
+}
