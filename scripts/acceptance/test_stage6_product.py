@@ -1,7 +1,109 @@
+import copy
 import unittest
 
 import stage_gate as gate
+import stage6_evidence as evidence
 import stage6_product as product
+
+
+class DeviceEventMatchTest(unittest.TestCase):
+    def setUp(self):
+        self.before = {"runId": "run", "version": 0, "simulationTime": 0}
+        self.after = {"runId": "run", "version": 2, "simulationTime": 2}
+        self.case = {
+            "expected": {"before": {"version": 0}, "after": {"version": 2}},
+            "preserve": ["runId"],
+            "eventMatch": {"mode": "key-business-events", "required": [
+                {"id": "start", "match": {"eventType": "RUN_STARTED", "simulationTime": 0}, "count": 1},
+                {"id": "fault", "match": {"eventType": "WORLD_STATE_CHANGED", "simulationTime": 0,
+                                          "payload": {"targetId": "A"}}, "count": 1},
+                {"id": "restore", "match": {"eventType": "WORLD_STATE_CHANGED", "simulationTime": 2,
+                                            "payload": {"targetId": "C"}}, "count": 1, "causedBy": "fault"},
+            ], "forbidden": [{"eventType": "ACTION_REJECTED", "payload": {"targetId": "E"}}],
+               "auxiliary": ["RULE_MATCH_RECORDED"]},
+        }
+        self.events = [
+            self.event("RUN_STARTED", 0),
+            self.event("WORLD_STATE_CHANGED", 0, targetId="A"),
+            self.event("RULE_MATCH_RECORDED", 1),
+            self.event("WORLD_STATE_CHANGED", 2, targetId="C", causeEventRef={"runId": "run", "sequence": 2}),
+        ]
+
+    @staticmethod
+    def event(kind, time, **payload):
+        return {"runId": "run", "eventType": kind, "simulationTime": time, "payload": payload}
+
+    def observe(self, events, case=None, tail=None, digest=None):
+        journal = [{"sequence": number, **event} for number, event in enumerate(events, 1)]
+        product.verify_device_state(
+            case if case is not None else self.case, self.before, {**self.after, "events": journal},
+            {"sequence": len(events) if tail is None else tail,
+             "eventJournalSha256": product.journal_digest(journal) if digest is None else digest},
+        )
+
+    def test_matches_key_events_with_variable_auxiliary_audit(self):
+        evidence.validate_state({"kind": "device-state", "cases": {"device": self.case}},
+                                {"stateKinds": {"acceptance": ["device-state"]}}, sample=False)
+        self.observe(self.events)
+        self.observe(self.events + [self.event("RULE_MATCH_RECORDED", 2)])
+
+    def test_rejects_missing_duplicate_reordered_or_wrong_time_and_cause(self):
+        start, fault, audit, restore = self.events
+        cases = {
+            "missing key": [start, audit, restore],
+            "duplicate effect": [start, fault, audit, restore, restore],
+            "wrong order": [start, restore, fault],
+            "wrong time": [start, fault, audit, {**restore, "simulationTime": 1}],
+            "wrong cause": [start, fault, audit,
+                            {**restore, "payload": {**restore["payload"], "causeEventRef": {"runId": "run", "sequence": 1}}}],
+            "foreign cause": [start, fault, audit,
+                              {**restore, "payload": {**restore["payload"], "causeEventRef": {"runId": "other", "sequence": 2}}}],
+            "forbidden": [*self.events, self.event("ACTION_REJECTED", 2, targetId="E")],
+            "unknown effect": [*self.events, self.event("WORLD_STATE_CHANGED", 2, targetId="D")],
+            "foreign run": [start, fault, {**audit, "runId": "other"}, restore],
+            "sequence gap": [start, fault, {**audit, "sequence": 9}, restore],
+        }
+        for label, events in cases.items():
+            with self.subTest(label=label), self.assertRaises(gate.GateError):
+                self.observe(events)
+        with self.assertRaises(gate.GateError):
+            self.observe(self.events, tail=5)
+        with self.assertRaisesRegex(gate.GateError, "independent SQLite"):
+            self.observe(self.events, digest="0" * 64)
+
+    def test_rejects_unknown_mode_non_audit_allowlist_and_mixed_modes(self):
+        for edit in ("mode", "auxiliary", "exact", "self-cause"):
+            case = copy.deepcopy(self.case)
+            if edit == "mode":
+                case["eventMatch"]["mode"] = "anything"
+            elif edit == "auxiliary":
+                case["eventMatch"]["auxiliary"].append("WORLD_STATE_CHANGED")
+            elif edit == "exact":
+                case["expected"]["after"]["events"] = [{"eventType": "RUN_STARTED"}]
+            else:
+                case["eventMatch"]["required"][1]["causedBy"] = "fault"
+            with self.subTest(edit=edit), self.assertRaises(gate.GateError):
+                evidence.validate_state({"kind": "device-state", "cases": {"device": case}},
+                                        {"stateKinds": {"acceptance": ["device-state"]}}, sample=False)
+
+    def test_exact_matching_keeps_existing_list_semantics(self):
+        case = {"expected": {"before": {"version": 0}, "after": {"version": 2, "events": [
+            {"eventType": item["eventType"]} for item in self.events]}}, "preserve": ["runId"]}
+        self.observe(self.events, case)
+        with self.assertRaises(gate.GateError):
+            self.observe(self.events + [self.event("RULE_MATCH_RECORDED", 2)], case)
+
+    def test_ambiguous_business_and_forbidden_audit_events_fail(self):
+        case = copy.deepcopy(self.case)
+        case["eventMatch"]["required"].append({
+            "id": "another-effect", "match": {"eventType": "WORLD_STATE_CHANGED", "simulationTime": 2}, "count": 1,
+        })
+        with self.assertRaisesRegex(gate.GateError, "ambiguous"):
+            self.observe(self.events, case)
+        case = copy.deepcopy(self.case)
+        case["eventMatch"]["forbidden"].append({"eventType": "RULE_MATCH_RECORDED"})
+        with self.assertRaisesRegex(gate.GateError, "forbidden"):
+            self.observe(self.events, case)
 
 
 class ProductEvidenceTest(unittest.TestCase):

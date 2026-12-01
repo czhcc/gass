@@ -298,7 +298,7 @@ def clone(source, target):
     gate.git(target, "-c", "core.autocrlf=false", "checkout", "--quiet", "--detach", "HEAD")
 
 
-def initialize(root, history, *, real_product=False):
+def initialize(root, history, *, real_product=False, device_events=False):
     source = root / "sample-source"
     clone(history, source)
     if real_product or (source / "docs/development/acceptance/stage-06/baseline.json").exists():
@@ -313,7 +313,8 @@ def initialize(root, history, *, real_product=False):
         hashes[f"scripts/acceptance/{name}"] = stage6.digest(original)
     with (source / ".gitignore").open("a", encoding="utf-8") as ignored:
         ignored.write("\n/java-build/\n/front-build/\n")
-    marker = stage6.PRODUCT_SAMPLE_MARKER if real_product else stage6.SAMPLE_MARKER
+    marker = (stage6.DEVICE_SAMPLE_MARKER if device_events else
+              stage6.PRODUCT_SAMPLE_MARKER if real_product else stage6.SAMPLE_MARKER)
     (source / ".stage6-infrastructure-fixture").write_text(marker + "\n", encoding="utf-8")
     if real_product:
         filenames = ("stage6_product_fixture.mjs", "stage6_product_recovery_fixture.py")
@@ -444,6 +445,29 @@ def product_definitions(fixtures, *, history_write=False):
     return browser, recovery
 
 
+def product_device_definition(browser):
+    scene = "workbench"
+    command = "isolated-device-action"
+    required = [
+        {"id": event, "match": {"eventType": event, "simulationTime": 0}, "count": 1}
+        for event in ("RUN_STARTED", "SIMULATION_EVENT_SCHEDULED", "USER_INTERVENTION", "ACTION_ACCEPTED",
+                      "WORLD_STATE_CHANGED")
+    ]
+    required[-2]["match"]["payload"] = {"commandId": command, "actionType": "DISABLE_SYNC", "targetId": "system_s"}
+    required[-1]["match"]["payload"] = {"commandId": command, "version": 1}
+    browser["argv"].append("--device-event-control")
+    browser["outputs"]["STATE_TRACE"] = ["cycle-1/state.json"]
+    browser["proof"]["browser"]["scenarios"] = browser["proof"]["browser"]["scenarios"][:1]
+    browser["proof"]["assertions"] = {scene: {"scene": scene, "expected": {"state": {"version": 1, "simulationTime": 0}}}}
+    browser["proof"]["state"] = {"kind": "device-state", "cases": {scene: {
+        "expected": {"before": {"version": 0}, "after": {"version": 1}},
+        "preserve": ["runId", "simulationTime", "entities"],
+        "eventMatch": {"mode": "key-business-events", "required": required,
+                       "forbidden": [{"eventType": "ACTION_REJECTED"}], "auxiliary": ["ACTION_PROPOSED"]},
+    }}}
+    return browser
+
+
 def collect(source, root, request, tools, check_id):
     output = root / request["verificationId"].lower()
     if capture.execute(source, request, output, tools) != 0:
@@ -496,7 +520,8 @@ def reject_changed_runtime(root, source, definition):
     return verified
 
 
-def freeze_sample(source, baseline, pin, fixtures, *, single=False, real_product=False, history_write=False):
+def freeze_sample(source, baseline, pin, fixtures, *, single=False, real_product=False, history_write=False,
+                  device_events=False):
     browser = definition_for("STAGE6-BROWSER", fixtures, single=single)
     device = definition_for("STAGE6-DEVICE-E2E", fixtures)
     checks = [
@@ -514,6 +539,9 @@ def freeze_sample(source, baseline, pin, fixtures, *, single=False, real_product
         checks = [checks[0], ("S6-04", "STAGE6-BROWSER", "candidate",
                              [scene for scene in browser["proof"]["assertions"] if scene != shared], browser),
                   ("S6-18", "STAGE6-JVM-RECOVERY", "candidate", ["persisted-rows-1", "persisted-rows-2"], recovery)]
+    if device_events:
+        checks = [checks[0], ("S6-37", "STAGE6-DEVICE-E2E", "candidate", ["workbench"],
+                              product_device_definition(browser))]
     area = source / "docs/development/acceptance/stage-06"
     capture.write_json(area / "baseline.json", {"baselineCommit": baseline, "scope": "infrastructure-fixture"})
     frozen = datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -543,9 +571,10 @@ def freeze_sample(source, baseline, pin, fixtures, *, single=False, real_product
         "conditions": conditions,
     }
     manifest["checks"].append({"id": "G-13", "required": True, "applicability": "ALWAYS", "verificationIds": ["STAGE-GATE"]})
-    manifest["checks"].append({"id": "S6-05", "required": True, "applicability": "ALWAYS",
-                               "verificationIds": ["STAGE6-BROWSER"],
-                               "assertions": {"STAGE6-BROWSER": [shared]}})
+    if not device_events:
+        manifest["checks"].append({"id": "S6-05", "required": True, "applicability": "ALWAYS",
+                                   "verificationIds": ["STAGE6-BROWSER"],
+                                   "assertions": {"STAGE6-BROWSER": [shared]}})
     manifest["verification"].append({"id": "STAGE-GATE", "required": True, "target": "gate"})
     if real_product:
         freeze_product_contract(source, area, manifest)
@@ -711,13 +740,15 @@ def rewrite_indexed_output(index_path, index, outcome, edit, run):
     ))
 
 
-def smoke(root, tools, history, *, single=False, real_product=False, dependencies=None, history_write=False):
+def smoke(root, tools, history, *, single=False, real_product=False, dependencies=None, history_write=False,
+          device_events=False):
     if any(part.startswith("attempt-") for part in root.parts):
         raise ValueError("use a dedicated infrastructure directory")
     root.mkdir(parents=True)
-    source, baseline, pin, fixtures = initialize(root, history, real_product=real_product)
+    source, baseline, pin, fixtures = initialize(root, history, real_product=real_product, device_events=device_events)
     area, manifest, manifest_hash, candidate, checks = freeze_sample(
-        source, baseline, pin, fixtures, single=single, real_product=real_product, history_write=history_write)
+        source, baseline, pin, fixtures, single=single, real_product=real_product, history_write=history_write,
+        device_events=device_events)
     runner = root / "runner"
     clone(source, runner)
     (root / "approved-tools").mkdir()
@@ -733,7 +764,7 @@ def smoke(root, tools, history, *, single=False, real_product=False, dependencie
         if real_product and ident != "INPUT":
             checkout = root / ("source-" + ident.lower())
             clone(source, checkout)
-            if ident == "STAGE6-BROWSER":
+            if ident in {"STAGE6-BROWSER", "STAGE6-DEVICE-E2E"}:
                 frontend = checkout / "frontend"
                 if dependencies:
                     gate.git(checkout, "check-ignore", "frontend/node_modules/")
@@ -753,7 +784,9 @@ def smoke(root, tools, history, *, single=False, real_product=False, dependencie
     index = {"schemaVersion": 1, "baselineCommit": baseline, "candidateCommit": candidate,
              "evidenceRoots": [str(root)], "evidence": evidence}
     actual_checks.append({"id": "G-13", "required": True, "status": "PASSED", "evidenceRefs": actual_checks[0]["evidenceRefs"]})
-    actual_checks.append({"id": "S6-05", "required": True, "status": "PASSED", "evidenceRefs": actual_checks[1]["evidenceRefs"]})
+    if not device_events:
+        actual_checks.append({"id": "S6-05", "required": True, "status": "PASSED",
+                              "evidenceRefs": actual_checks[1]["evidenceRefs"]})
     for asset in evidence:
         if "G-01" in asset["checkIds"]:
             asset["checkIds"].append("G-13")
@@ -788,7 +821,26 @@ def smoke(root, tools, history, *, single=False, real_product=False, dependencie
         owner = Path(os.environ[binding.OWNER_APPROVAL_ENV])
         replace_control(owner, {**gate.load_json(owner), "contractSha256": "0" * 64},
                         lambda: execute_cli(root, source, baseline, "cli-owner-mismatch", "independently approved"))
-        product_runtime_controls(root, source, baseline, index_path, index)
+        if device_events:
+            report = next(asset for asset in index["evidence"] if asset["kind"] == "STATE_TRACE")
+            rewrite_indexed_output(index_path, index, report, lambda row: row["observations"][0]["after"]["events"].pop(0),
+                                   lambda: execute_cli(root, source, baseline, "cli-device-truncated",
+                                                       "lacks actual before/after evidence"))
+            observed = next(asset for asset in index["evidence"] if asset["kind"] == "COMMAND_METADATA"
+                            and asset["checkIds"] == ["S6-37"])
+            path = Path(observed["path"])
+            metadata = gate.load_json(path)
+            window = metadata["runtime"]["cycles"][0]["observed"]["browserWindows"][0]
+            for endpoint in ("endPoint", "endPointAfter"):
+                window[endpoint]["eventJournalSha256"] = "0" * 64
+            changed_index = copy.deepcopy(index)
+            next(row for row in changed_index["evidence"] if row["id"] == observed["id"])["sha256"] = stage6.digest(
+                json_bytes(metadata))
+            replace_control(path, metadata, lambda: replace_control(
+                index_path, changed_index, lambda: execute_cli(root, source, baseline, "cli-device-journal-origin",
+                                                                "independent SQLite observation")))
+        else:
+            product_runtime_controls(root, source, baseline, index_path, index)
         return
     negative = reject_changed_runtime(root, runner, definition_for("STAGE6-JVM-RECOVERY", fixtures))
     execute_cli(root, source, baseline, "cli-formal-refusal", "may not be mixed", fixture=False)
@@ -890,6 +942,7 @@ def main():
     parser.add_argument("--node", required=True, type=Path)
     parser.add_argument("--sqlite-jar", type=Path)
     parser.add_argument("--real-product", action="store_true")
+    parser.add_argument("--device-events", action="store_true", help="verify a real isolated device journal via CLI")
     parser.add_argument("--history-write-control", action="store_true")
     parser.add_argument("--mvn", type=Path)
     parser.add_argument("--pnpm", type=Path)
@@ -899,6 +952,8 @@ def main():
     args = parser.parse_args()
     if args.history_write_control and not args.real_product:
         parser.error("history write control requires the real product isolation fixture")
+    if args.device_events and (not args.real_product or args.history_write_control):
+        parser.error("device event control requires its own real product isolation fixture")
     if args.real_product:
         if args.single_navigation or not args.mvn or not args.pnpm:
             parser.error("the real product control requires Maven and pnpm")
@@ -913,7 +968,7 @@ def main():
         tools.update(mvn=str(args.mvn.resolve()), pnpm=str(args.pnpm.resolve()))
     smoke(args.output.resolve(), tools, args.history_repo.resolve(), single=args.single_navigation,
           real_product=args.real_product, dependencies=args.frontend_dependencies.resolve() if args.frontend_dependencies else None,
-          history_write=args.history_write_control)
+          history_write=args.history_write_control, device_events=args.device_events)
     print("Infrastructure control completed; this report grants no stage admission.")
     return 0
 

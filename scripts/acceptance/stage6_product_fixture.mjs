@@ -60,7 +60,8 @@ try {
     const studio = env.STAGE6_FRONTEND_URL + "/#/studio";
     const chosen = "document.querySelector('select[aria-label]')?.value === " + JSON.stringify(run);
     const checkpoint = env.STAGE6_BROWSER_CHECKPOINTS;
-    for (let index = 0; index < 5; index++) {
+    const device = process.argv.includes("--device-event-control");
+    for (let index = 0; index < (device ? 1 : 5); index++) {
         const connectionsAtStart = streamConnections;
         writeFileSync(join(checkpoint, "begin-" + index), "", { flag: "wx" });
         await eventually(() => existsSync(join(checkpoint, "ready-" + index)), "trusted observer start");
@@ -97,9 +98,24 @@ try {
                     select.dispatchEvent(new Event('change', { bubbles: true })); })()`);
             }
             const previous = streamEvents;
-            const url = JSON.stringify("/api/runs/" + run + "/step");
-            const result = await evaluate(`fetch(${url}, {method:"POST", headers:{"Idempotency-Key":"workbench-${index}"}})
-                .then(async r => ({ status: r.status, version: (await r.json()).version }))`);
+            const path = "/api/runs/" + run;
+            const result = device
+                ? await evaluate(`(async () => {
+                    const path = ${JSON.stringify(path)};
+                    const agents = await (await fetch(path + "/agents")).json();
+                    const agentId = agents.find(agent => agent.allowedActions.includes("DISABLE_SYNC")).id;
+                    const response = await fetch(path + "/actions", {
+                        method: "POST",
+                        headers: {"Content-Type":"application/json", "Idempotency-Key":"isolated-device-action"},
+                        body: JSON.stringify({agentId, expectedVersion: 0, decision: {
+                            actionType: "DISABLE_SYNC", targetId: "sync_st", parameters: {}, reason: "isolated device journal"
+                        }})
+                    });
+                    return {status: response.status, version: (await response.json()).version};
+                })()`)
+                : await evaluate(`fetch(${JSON.stringify(path + "/step")}, {
+                    method:"POST", headers:{"Idempotency-Key":"workbench-${index}"}
+                }).then(async r => ({ status: r.status, version: (await r.json()).version }))`);
             if (result.status !== 200 || !Number.isInteger(result.version)) throw Error("real product step rejected");
             await eventually(() => streamEvents > previous, "fresh live SSE event");
             if (index === 4) {

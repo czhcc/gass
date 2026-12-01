@@ -231,6 +231,9 @@ def verify_content_definition(ident, definition, minimum, *, sample):
     if "state" in proof:
         evidence.validate_state(proof["state"], minimum, sample=sample)
         cases = proof["state"]["cases"]
+        gate.require(not any("eventMatch" in case for case in cases.values())
+                     or ident == "STAGE6-DEVICE-E2E" and proof.get("browser", {}).get("profile") == product.PROFILE,
+                     "key business events require real product device evidence")
         gate.require(cases.keys() == assertions.keys(), "state cases do not cover frozen assertions")
         if "browser" not in proof:
             gate.require(all(case.get("fixture") in definition["fixtures"]
@@ -280,12 +283,14 @@ def verify_service_definition(runtime, profile):
 
 SAMPLE_MARKER = "STAGE6_INFRASTRUCTURE_FIXTURE_V1"
 PRODUCT_SAMPLE_MARKER = "STAGE6_REAL_GASS_FIXTURE_V1"
+DEVICE_SAMPLE_MARKER = "STAGE6_REAL_GASS_DEVICE_EVENTS_FIXTURE_V1"
 PRODUCT_BASELINE = "e5f717dd6725715609748ae30c9f5a715531c103"
 SAMPLE_COVERAGE = {"G-01": {"INPUT"}, "G-13": {"STAGE-GATE"},
                    "S6-04": {"STAGE6-BROWSER"}, "S6-18": {"STAGE6-JVM-RECOVERY"},
                    "S6-37": {"STAGE6-DEVICE-E2E"}, "S6-38": {"STAGE6-REGRESSION-PROOF"},
                    "S6-05": {"STAGE6-BROWSER"}}
 PRODUCT_SAMPLE_COVERAGE = {key: value for key, value in SAMPLE_COVERAGE.items() if key not in {"S6-37", "S6-38"}}
+DEVICE_SAMPLE_COVERAGE = {key: SAMPLE_COVERAGE[key] for key in ("G-01", "G-13", "S6-37")}
 
 
 def require_evidence_version(execution):
@@ -309,10 +314,12 @@ def validate_frozen(repo, manifest, checks, verification, trusted_sha, tools, *,
         for revision in (manifest["baselineCommit"], manifest["candidateCommit"]):
             stamp = git_blob(repo, revision, ".stage6-infrastructure-fixture").decode().strip()
             markers.append(stamp)
-        gate.require(markers[0] == markers[1] and markers[0] in {SAMPLE_MARKER, PRODUCT_SAMPLE_MARKER},
+        catalogs = {SAMPLE_MARKER: SAMPLE_COVERAGE, PRODUCT_SAMPLE_MARKER: PRODUCT_SAMPLE_COVERAGE,
+                    DEVICE_SAMPLE_MARKER: DEVICE_SAMPLE_COVERAGE}
+        gate.require(markers[0] == markers[1] and markers[0] in catalogs,
                      "isolated infrastructure fixture marker missing")
-        product_sample = markers[0] == PRODUCT_SAMPLE_MARKER
-        catalog = PRODUCT_SAMPLE_COVERAGE if product_sample else SAMPLE_COVERAGE
+        product_sample = markers[0] != SAMPLE_MARKER
+        catalog = catalogs[markers[0]]
         if product_sample:
             gate.require(gate.git_ancestor(repo, PRODUCT_BASELINE, manifest["baselineCommit"])
                          and not gate.git(repo, "diff", "--name-only", PRODUCT_BASELINE,

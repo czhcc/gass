@@ -104,7 +104,11 @@ def authority(key, cookie):
     return hmac.new(key.encode(), cookie.encode(), hashlib.sha256).hexdigest()
 
 
-def store_point(db, run, history=False):
+def journal_digest(events):
+    return hashlib.sha256(json.dumps(events, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
+def store_point(db, run, history=False, *, journal=False):
     """Read the run and evidence in one read-only SQLite snapshot."""
     if not re.fullmatch(RUN, run):
         raise ValueError("invalid run for independent database read")
@@ -121,6 +125,15 @@ def store_point(db, run, history=False):
         body, status, step, active, termination, parent, fork, sequence = row
         point = {"runId": run, "parentRunId": parent, "forkSequence": fork, "sequence": sequence,
                  "state": json.loads(body)}
+        if journal:
+            events = [
+                {"runId": run, "sequence": number, "eventType": kind, "simulationTime": time,
+                 "agentId": agent, "payload": json.loads(payload)}
+                for number, kind, time, agent, payload in conn.execute(
+                    "SELECT sequence_no,event_type,simulation_time,agent_id,payload_json"
+                    " FROM simulation_event WHERE run_id=? ORDER BY sequence_no LIMIT 2000", (run,))
+            ]
+            point["eventJournalSha256"] = journal_digest(events)
         if history:
             point["runStatus"] = [status, step, active, termination]
 
@@ -605,6 +618,19 @@ def verify_window(window, scene, frontend, backend, previous_end, previous_nav, 
     return end, browser
 
 
+def verify_device_state(spec, before, after, endpoint):
+    gate.require(evidence.projection(before, spec["expected"]["before"])
+                 and evidence.projection(after, spec["expected"]["after"])
+                 and bool(after["events"]) and all(before.get(field) == after.get(field) and field in before
+                                                    for field in spec.get("preserve", [])),
+                 "product device state differs from frozen expectations")
+    if "eventMatch" in spec:
+        gate.require(endpoint.get("eventJournalSha256") == journal_digest(after["events"]),
+                     "device event journal differs from the independent SQLite observation")
+        evidence.check_device_events(spec["eventMatch"], after["events"], after["runId"], endpoint["sequence"],
+                                     after["simulationTime"])
+
+
 def verify_browser(contract, cycle, reports, facts, *, validate_history=True):
     definition = contract["browser"]
     scenes = slots(definition)
@@ -658,11 +684,7 @@ def verify_browser(contract, cycle, reports, facts, *, validate_history=True):
             gate.require(row == witness and window["before"]["status"] == 200
                          and window["before"]["address"] == window["state"]["address"]
                          and row["before"]["runId"] == row["after"]["runId"], "device trace lacks actual before/after evidence")
-            spec = contract["state"]["cases"][ident]
-            gate.require(all(evidence.projection(row[phase], expected) for phase, expected in spec["expected"].items())
-                         and bool(row["after"]["events"]) and all(row["before"].get(field) == row["after"].get(field)
-                                                        and field in row["before"] for field in spec.get("preserve", [])),
-                         "product device state differs from frozen expectations")
+            verify_device_state(contract["state"]["cases"][ident], row["before"], row["after"], window["endPoint"])
             facts[ident].add(f"state:{slot}")
 
 
@@ -722,4 +744,4 @@ def write_reports(identity, definition, runtime, output, write_json, file_digest
 
 
 if __name__ == "__main__":
-    print(json.dumps(store_point(sys.argv[1], sys.argv[2], sys.argv[3:] == ["history"])))
+    print(json.dumps(store_point(sys.argv[1], sys.argv[2], sys.argv[3:] == ["history"], journal=True)))

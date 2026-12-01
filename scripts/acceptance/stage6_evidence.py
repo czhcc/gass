@@ -247,6 +247,71 @@ def protocol_result_rule(contract, rule):
     return any(result.get(key) for key in fields)
 
 
+DEVICE_AUDIT_EVENTS = {
+    "AGENT_STARTED", "AGENT_OBSERVATION", "AGENT_DECISION", "ACTION_PROPOSED", "RULE_MATCH_RECORDED",
+}
+
+
+def validate_device_event_match(contract):
+    gate.require(isinstance(contract, dict) and contract.keys() == {"mode", "required", "forbidden", "auxiliary"}
+                 and contract["mode"] == "key-business-events", "unknown device event match mode")
+
+    def valid_match(match, *, timed):
+        return (required_fields(match, {"eventType"}) and match.keys() <= {"eventType", "simulationTime", "payload"}
+                and isinstance(match["eventType"], str) and bool(match["eventType"].strip())
+                and (not timed and "simulationTime" not in match
+                     or type(match.get("simulationTime")) is int and match["simulationTime"] >= 0)
+                and ("payload" not in match or isinstance(match["payload"], dict) and bool(match["payload"])))
+
+    rules = contract["required"]
+    gate.require(isinstance(rules, list) and rules and isinstance(contract["forbidden"], list)
+                 and all(valid_match(match, timed=False) for match in contract["forbidden"])
+                 and valid_ids(contract["auxiliary"], allow_empty=True)
+                 and set(contract["auxiliary"]) <= DEVICE_AUDIT_EVENTS, "invalid frozen device event rules")
+    prior = {}
+    for rule in rules:
+        gate.require(required_fields(rule, {"id", "match", "count"}) and rule.keys() <= {"id", "match", "count", "causedBy"}
+                     and isinstance(rule["id"], str) and bool(rule["id"].strip()) and rule["id"] not in prior
+                     and type(rule["count"]) is int and rule["count"] > 0 and valid_match(rule["match"], timed=True)
+                     and rule["match"]["eventType"] not in contract["auxiliary"],
+                     "invalid required device event rule")
+        if "causedBy" in rule:
+            cause = rule["causedBy"]
+            gate.require(isinstance(cause, str) and prior.get(cause) == 1,
+                         "device event cause must name an earlier unique event")
+        prior[rule["id"]] = rule["count"]
+
+
+def check_device_events(contract, events, run, tail, final_time):
+    validate_device_event_match(contract)
+    gate.require(isinstance(events, list) and events and type(tail) is int and tail == len(events)
+                 and type(final_time) is int and final_time >= 0,
+                 "device event journal is incomplete at the observed database position")
+    rules = contract["required"]
+    matches = [[] for _ in rules]
+    previous = -1
+    for sequence, event in enumerate(events, 1):
+        gate.require(projection(event, {"runId": run, "sequence": sequence})
+                     and isinstance(event.get("eventType"), str) and type(event.get("simulationTime")) is int
+                     and 0 <= event["simulationTime"] <= final_time, "device event journal identity or order differs")
+        gate.require(not any(projection(event, rule) for rule in contract["forbidden"]), "forbidden device event")
+        indexes = [index for index, rule in enumerate(rules) if projection(event, rule["match"])]
+        if not indexes:
+            gate.require(event["eventType"] in contract["auxiliary"], "unapproved device event")
+            continue
+        gate.require(len(indexes) == 1 and indexes[0] >= previous, "ambiguous or out-of-order device event")
+        previous = indexes[0]
+        matches[previous].append(event)
+
+    causes = {}
+    for rule, entries in zip(rules, matches, strict=True):
+        gate.require(len(entries) == rule["count"], f"device event count differs for {rule['id']}")
+        if "causedBy" in rule:
+            expected = {"payload": {"causeEventRef": {"runId": run, "sequence": causes[rule["causedBy"]]}}}
+            gate.require(all(projection(event, expected) for event in entries), "device event causal reference differs")
+        causes[rule["id"]] = entries[0]["sequence"]
+
+
 def validate_state(contract, minimum, *, sample):
     gate.require(required_fields(contract, {"kind", "cases"})
                  and contract["kind"] in minimum["stateKinds"]["sample" if sample else "acceptance"]
@@ -257,6 +322,7 @@ def validate_state(contract, minimum, *, sample):
         if contract["kind"] != "device-state":
             gate.require(all(isinstance(case.get(key), str) and case[key].strip() for key in ("suite", "case")),
                          "state profile requires an approved JUnit suite and case")
+            gate.require("eventMatch" not in case, "device event rules require device state")
         expected = case["expected"]
         if contract["kind"] == "sample-receipt":
             gate.require(expected.keys() == {"receipts"} and valid_ids(expected["receipts"]),
@@ -269,10 +335,15 @@ def validate_state(contract, minimum, *, sample):
         else:
             gate.require(all(isinstance(expected.get(phase), dict) and expected[phase]
                              for phase in ("before", "after")) and expected.keys() == {"before", "after"}
-                         and any(isinstance(expected["after"].get(role), list) and expected["after"][role]
-                                 for role in ("events", "receipts", "query"))
                          and valid_ids(case.get("preserve", []), allow_empty=True),
                          "device state measurement roles require before and after observations")
+            roles = {"events", "receipts", "query"}
+            if "eventMatch" in case:
+                gate.require(not expected["after"].keys() & roles, "device event matching modes cannot be combined")
+                validate_device_event_match(case["eventMatch"])
+            else:
+                gate.require(any(isinstance(expected["after"].get(role), list) and expected["after"][role]
+                                 for role in roles), "device state measurement roles require before and after observations")
 
 
 def check_regression_state(contract, actual, reported):
