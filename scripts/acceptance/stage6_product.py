@@ -52,10 +52,16 @@ def slots(contract):
     result = {}
     for ident, scene in gate.index_by_id(contract["scenarios"], "product browser scene").items():
         if scene["strategy"] == "distinct":
-            gate.require(scene.keys() - {"history", "deliveryFault"} == {"id", "strategy", "navigationPath", "boundary"}
+            reconnect = scene.get("reconnect", {})
+            gate.require(scene.keys() - {"history", "deliveryFault", "reconnect"}
+                         == {"id", "strategy", "navigationPath", "boundary"}
                          and ("history" not in scene or type(scene["history"]) is int and scene["history"] >= 0)
                          and ("deliveryFault" not in scene or scene["deliveryFault"] == DELIVERY_FAULT)
-                         and not ("history" in scene and "deliveryFault" in scene)
+                         and ("reconnect" not in scene or reconnect == {"strategy": "checkpoint"}
+                              or isinstance(reconnect, dict) and reconnect.keys() == {"strategy", "maxLookback"}
+                              and reconnect["strategy"] == "replay"
+                              and type(reconnect["maxLookback"]) is int and reconnect["maxLookback"] > 0)
+                         and not ("history" in scene and ({"deliveryFault", "reconnect"} & scene.keys()))
                          and re.fullmatch(r"/(?:\?refresh=[a-zA-Z0-9-]{1,24})?#/studio", scene["navigationPath"])
                          and scene["boundary"] in {"document", "same-document"}
                          and (result or scene["boundary"] == "document"), "invalid frozen product scene boundary")
@@ -166,7 +172,7 @@ def verify_rest_point(body, before, after, end, events):
         "product REST state differs without observed logical progression")
 
 
-def verify_delivery(rows, proxy, fault_mode, expected_authority):
+def verify_delivery(rows, proxy, fault_mode, expected_authority, *, check_delivery_cursor=True):
     connections = {}
     previous_arrival = -1
     latest_request = -1
@@ -202,7 +208,8 @@ def verify_delivery(rows, proxy, fault_mode, expected_authority):
             items, sequence = items[3:], sequence[2:]
             if proxy[ref].get("disconnectAfterFault") is True:
                 gate.require(not items, "SSE event arrived on the intentionally closed connection")
-                recovery_cursor = received[1]
+                if check_delivery_cursor:
+                    recovery_cursor = received[1]
         gate.require(all(row["delivery"] == "native" for row in items)
                      and all(a < b for a, b in zip(sequence, sequence[1:])),
                      "SSE event arrival order is invalid for the native connection")
@@ -210,6 +217,85 @@ def verify_delivery(rows, proxy, fault_mode, expected_authority):
                  "SSE event injection execution is missing or repeated")
     gate.require(recovery_cursor is None, "SSE event delivery did not resume after the observed disconnect")
     return injected
+
+
+def verify_reconnect(window, rows, proxy, persisted, policy, *, injected):
+    """Bind connection closure and the native client checkpoint to the resumed request."""
+    connections = window.get("sseConnections", [])
+    signals = window.get("sseClient", [])
+    nav = window["navigation"]
+    start, end = window["start"], window["end"]
+    gate.require(isinstance(connections, list) and len(connections) >= 2 and isinstance(signals, list),
+                 "missing observed SSE disconnect and resumed connection")
+    gate.require(all(type(signal.get("sequence")) is int and start < signal["sequence"] <= end
+                     and signal.get("frame") == nav["frame"]
+                     and type(signal.get("client")) is int and signal["client"] > 0
+                     and signal.get("kind") in {"open", "error", "close"} for signal in signals)
+                 and all(left["sequence"] < right["sequence"] for left, right in zip(signals, signals[1:])),
+                 "SSE client lifecycle crossed its execution window")
+    opens = [signal for signal in signals if signal["kind"] == "open"]
+    gate.require(len(opens) == len(connections), "SSE reconnect has no matching client open observation")
+    deliveries = {}
+    for row in rows:
+        deliveries.setdefault(row["value"]["proxyRef"], []).append(row)
+    refs = [connection.get("proxyRef") for connection in connections]
+    gate.require(refs == list(deliveries), "SSE connection lifecycle differs from actual network delivery")
+    for index, (connection, opened) in enumerate(zip(connections, opens)):
+        ref = connection["proxyRef"]
+        request, response = connection.get("requestSequence"), connection.get("responseSequence")
+        gate.require(connection.get("frame") == nav["frame"] and connection.get("loader") == nav["loader"]
+                     and type(request) is int and type(response) is int
+                     and start < request <= response < opened["sequence"] <= end
+                     and opened["address"] == connection.get("address")
+                     and all(row["requestSequence"] == request and row["responseSequence"] == response
+                             and row["value"]["requestId"] == connection.get("requestId")
+                             and row["value"]["address"] == connection["address"] for row in deliveries[ref]),
+                     "SSE connection lifecycle has a different request or window")
+        if index + 1 == len(connections):
+            break
+        resumed, reopened = connections[index + 1], opens[index + 1]
+        terminal = connection.get("end") or {}
+        next_request = resumed.get("requestSequence")
+        finished = terminal.get("sequence")
+        disconnects = [signal for signal in signals if signal["kind"] != "open"
+                       and signal["client"] == opened["client"] and signal["address"] == opened["address"]
+                       and opened["sequence"] < signal["sequence"] < reopened["sequence"]]
+        fault_closed = not injected or index != 0 or proxy[ref].get("disconnectAfterFault") is True
+        gate.require(fault_closed and len(disconnects) == 1
+                     and terminal.get("kind") in {"finished", "failed"}
+                     and terminal.get("requestId") == connection["requestId"] and terminal.get("proxyRef") == ref
+                     and type(finished) is int and type(next_request) is int
+                     and max(deliveries[ref][-1]["sequence"], opened["sequence"]) < finished < next_request
+                     and disconnects[0]["sequence"] < next_request,
+                     "required SSE disconnect is missing or belongs to a different connection")
+        checkpoint = disconnects[0].get("checkpoint")
+        next_ref = resumed["proxyRef"]
+        wire_cursor = proxy[next_ref].get("lastEventId")
+        gate.require(type(checkpoint) is int
+                     and checkpoint in {row["value"]["data"]["sequence"] for row in deliveries[ref]},
+                     "SSE disconnect lacks a checkpoint from actual client dispatch")
+        if policy["strategy"] == "checkpoint":
+            gate.require(disconnects[0]["kind"] == "error" and reopened["client"] == opened["client"]
+                         and reopened["address"] == opened["address"] and wire_cursor == checkpoint,
+                         "SSE event stream did not reconnect at the observed client checkpoint")
+        else:
+            origin = urlsplit(nav["url"])
+            _, _, after = run_route(reopened["address"], f"{origin.scheme}://{origin.netloc}")
+            gate.require(reopened["client"] != opened["client"] and wire_cursor is None
+                         and checkpoint - policy["maxLookback"] <= after < checkpoint,
+                         "SSE event stream did not reconnect within the approved historical replay cursor")
+            wire_cursor = after
+        # On intermediate connections the received prefix ends at the next
+        # disconnect. The last connection must reach the independent snapshot.
+        actual = [row["value"]["data"]["sequence"] for row in deliveries[next_ref]]
+        tail = actual[-1] if index + 2 < len(connections) else persisted[-1]["sequence"]
+        gate.require(actual == [event["sequence"] for event in persisted if wire_cursor < event["sequence"] <= tail],
+                     "SSE reconnect is missing persisted events in the resumed delivery")
+    timeline = window["dom"].get("timeline")
+    measured = {row["value"]["data"]["sequence"] for row in rows}
+    gate.require(isinstance(timeline, list) and all(type(value) is int for value in timeline)
+                 and measured <= set(timeline) and all(a < b for a, b in zip(timeline, timeline[1:])),
+                 "product DOM did not deduplicate and restore resumed SSE event order")
 
 
 HISTORY_READS = {"state", "replay", "events", "agents", "stream", "evaluation", "outcome", "tasks",
@@ -483,8 +569,12 @@ def verify_window(window, scene, frontend, backend, previous_end, previous_nav, 
             verify_event(item["data"], item["eventId"], cursor, persisted, state)
     gate.require(window["restStates"].keys() == {key for key, row in browser.items() if row["kind"] == "HTTP"},
                  "product REST snapshots do not match observed requests")
-    delivered = verify_delivery([row for row in window["network"] if row["value"]["kind"] == "SSE"],
-                                proxy, scene.get("deliveryFault"), expected_authority)
+    sse = [row for row in window["network"] if row["value"]["kind"] == "SSE"]
+    policy = scene.get("reconnect") or ({"strategy": "checkpoint"} if scene.get("deliveryFault") else None)
+    delivered = verify_delivery(sse, proxy, scene.get("deliveryFault"), expected_authority,
+                                check_delivery_cursor=policy is None)
+    if policy:
+        verify_reconnect(window, sse, proxy, persisted, policy, injected=bool(delivered))
     if delivered:
         timeline = window["dom"].get("timeline")
         measured_ids = {row["value"]["data"]["sequence"] for row in window["network"] if row["value"]["kind"] == "SSE"}

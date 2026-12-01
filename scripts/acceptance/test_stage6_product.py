@@ -127,3 +127,118 @@ class ProductEvidenceTest(unittest.TestCase):
         ):
             with self.subTest(ident=ident, cursor=cursor), self.assertRaises(gate.GateError):
                 product.verify_event(item, ident, cursor, events, state)
+
+
+class ProductReconnectTest(unittest.TestCase):
+    def setUp(self):
+        self.address = "http://127.0.0.1:18081/api/runs/9dfe8d00-d7da-49cf-b2da-7fced0f812da/stream?after=111"
+        self.persisted = [{"sequence": value} for value in range(112, 117)]
+        self.proxy = {"first": {"disconnectAfterFault": True}, "resumed": {"lastEventId": 113}}
+        self.window = {
+            "start": 2, "end": 31, "navigation": {"frame": "frame", "loader": "loader",
+                                                 "url": "http://127.0.0.1:18081/"},
+            "dom": {"timeline": [111, 112, 113, 114, 115, 116]},
+            "sseConnections": [self.connection("first", 5, 6, 14), self.connection("resumed", 18, 19)],
+            "sseClient": [self.signal("open", 7), self.signal("error", 15, 113), self.signal("open", 20)],
+        }
+        self.rows = [self.event("first", 10, 113, "injected"), self.event("first", 11, 112, "injected"),
+                     self.event("first", 12, 113, "injected"), self.event("resumed", 21, 114),
+                     self.event("resumed", 23, 115), self.event("resumed", 24, 116)]
+
+    def connection(self, ref, request, response, end=None):
+        return {"requestId": ref, "proxyRef": ref, "address": self.address, "frame": "frame", "loader": "loader",
+                "requestSequence": request, "responseSequence": response,
+                "end": {"requestId": ref, "proxyRef": ref, "kind": "finished", "sequence": end} if end else None}
+
+    def signal(self, kind, sequence, checkpoint=None, client=1, address=None):
+        return {"kind": kind, "sequence": sequence, "address": address or self.address, "frame": "frame",
+                "checkpoint": checkpoint, "client": client}
+
+    def event(self, ref, arrival, sequence, delivery="native", address=None):
+        connection = next(row for row in self.window["sseConnections"] if row["proxyRef"] == ref)
+        return {"sequence": arrival, "requestSequence": connection["requestSequence"],
+                "responseSequence": connection["responseSequence"],
+                "value": {"requestId": ref, "proxyRef": ref, "address": address or self.address, "delivery": delivery,
+                          "authority": "session", "data": {"sequence": sequence}}}
+
+    def verify(self, policy=None, *, fault=True):
+        product.verify_reconnect(self.window, self.rows, self.proxy, self.persisted,
+                                 policy or {"strategy": "checkpoint"}, injected=fault)
+
+    def test_t01_normal_single_connection_order(self):
+        rows = [self.event("first", 10, 112), self.event("first", 11, 113)]
+        self.assertEqual(product.verify_delivery(rows, {}, None, "session"), [])
+
+    def test_t02_native_reversed_arrival_rejected(self):
+        rows = [self.event("first", 10, 113), self.event("first", 11, 112)]
+        with self.assertRaisesRegex(gate.GateError, "arrival order"):
+            product.verify_delivery(rows, {}, None, "session")
+
+    def test_t03_reconnect_uses_actual_client_checkpoint(self):
+        self.verify()
+        # The transport dispatched 112 before disconnect although CDP has seen
+        # 113. The resumed connection must deliver 113 as well as the tail.
+        self.window["sseClient"][1]["checkpoint"] = 112
+        self.proxy["resumed"]["lastEventId"] = 112
+        self.rows.insert(3, self.event("resumed", 20, 113))
+        self.verify()
+
+    def test_t04_missing_disconnect_rejected(self):
+        self.proxy["first"].pop("disconnectAfterFault")
+        with self.assertRaisesRegex(gate.GateError, "disconnect"):
+            self.verify()
+        self.proxy["first"]["disconnectAfterFault"] = True
+        self.window["sseConnections"][0]["end"] = None
+        with self.assertRaisesRegex(gate.GateError, "disconnect"):
+            self.verify()
+        self.window["sseConnections"][0] = self.connection("first", 5, 6, 14)
+        self.window["sseClient"].pop(1)
+        with self.assertRaisesRegex(gate.GateError, "disconnect"):
+            self.verify()
+
+    def test_t05_wrong_cursor_rejected_even_with_contiguous_received_tail(self):
+        self.proxy["resumed"]["lastEventId"] = 112
+        with self.assertRaisesRegex(gate.GateError, "did not reconnect"):
+            self.verify()
+
+    def test_t06_wrong_cursor_and_missing_disconnect_rejected(self):
+        self.proxy["first"].clear()
+        self.proxy["resumed"]["lastEventId"] = 112
+        with self.assertRaisesRegex(gate.GateError, "disconnect"):
+            self.verify()
+
+    def test_t07_explicit_earlier_replay_deduplicates(self):
+        replay_url = self.address.replace("after=111", "after=112")
+        self.window["sseConnections"][1]["address"] = replay_url
+        self.window["sseClient"][2] = self.signal("open", 20, client=2, address=replay_url)
+        self.proxy["resumed"].clear()
+        for row in self.rows[3:]:
+            row["value"]["address"] = replay_url
+        self.rows.insert(3, self.event("resumed", 20, 113, address=replay_url))
+        self.verify({"strategy": "replay", "maxLookback": 1})
+        with self.assertRaisesRegex(gate.GateError, "did not reconnect"):
+            self.verify()
+
+    def test_t08_missing_replayed_tail_event_rejected_even_if_dom_contains_it(self):
+        self.rows.pop(4)
+        with self.assertRaisesRegex(gate.GateError, "missing persisted events"):
+            self.verify()
+
+    def test_t09_reject_other_connection_end_and_other_client(self):
+        self.window["sseConnections"][0]["end"]["proxyRef"] = "unrelated"
+        with self.assertRaisesRegex(gate.GateError, "disconnect"):
+            self.verify()
+        self.window["sseConnections"][0]["end"]["proxyRef"] = "first"
+        self.window["sseClient"][1]["client"] = 9
+        with self.assertRaisesRegex(gate.GateError, "disconnect"):
+            self.verify()
+
+    def test_t10_approved_injection_still_requires_correct_dom_timeline(self):
+        self.proxy["first"]["fault"] = {"source": product.DELIVERY_FAULT, "received": [112, 113],
+                                       "delivered": [113, 112, 113]}
+        self.assertEqual(product.verify_delivery(self.rows, self.proxy, product.DELIVERY_FAULT, "session"),
+                         [113, 112, 113])
+        self.verify()
+        self.window["dom"]["timeline"] = [112, 113, 112, 114, 115, 116]
+        with self.assertRaisesRegex(gate.GateError, "deduplicate"):
+            self.verify()

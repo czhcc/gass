@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
+import { randomUUID } from "node:crypto";
 
 const [, , browser, output, httpPath, ssePath] = process.argv;
 const product = process.env.STAGE6_GASS_BROWSER === "1";
@@ -18,6 +19,10 @@ const requests = new Map();
 const responses = new Map();
 const messages = [];
 const navigations = [];
+const sseConnections = [];
+const sseClient = [];
+const contextFrames = new Map();
+const clientBinding = "__gassEventSource_" + randomUUID().replaceAll("-", "");
 let sequence = 0;
 let ordinal = 0;
 socket.addEventListener("message", ({ data }) => {
@@ -40,10 +45,32 @@ socket.addEventListener("message", ({ data }) => {
             kind: "same-document", sequence: ordinal });
     }
     if (event.method === "Network.requestWillBeSent") requests.set(params.requestId, { ...params, sequence: ordinal });
-    if (event.method === "Network.responseReceived") responses.set(params.requestId, { ...params, sequence: ordinal });
+    if (event.method === "Network.responseReceived") {
+        const response = { ...params, sequence: ordinal };
+        responses.set(params.requestId, response);
+        if (product && params.response.mimeType === "text/event-stream") {
+            const request = requests.get(params.requestId);
+            if (request) sseConnections.push({ response, request });
+        }
+    }
+    if (product && ["Network.loadingFinished", "Network.loadingFailed"].includes(event.method)) {
+        const response = responses.get(params.requestId);
+        if (response?.response.mimeType === "text/event-stream") {
+            response.end = { requestId: params.requestId, proxyRef: routeRef(response.response.headers),
+                kind: event.method === "Network.loadingFinished" ? "finished" : "failed", sequence: ordinal };
+        }
+    }
     if (event.method === "Network.eventSourceMessageReceived") {
         messages.push({ ...params, sequence: ordinal, request: requests.get(params.requestId),
             response: responses.get(params.requestId) });
+    }
+    if (product && event.method === "Runtime.executionContextCreated") {
+        contextFrames.set(params.context.id, params.context.auxData?.frameId);
+    }
+    if (product && event.method === "Runtime.bindingCalled" && params.name === clientBinding) {
+        const { kind, client, address, checkpoint } = JSON.parse(params.payload);
+        sseClient.push({ kind, client, address, checkpoint, sequence: ordinal,
+            frame: contextFrames.get(params.executionContextId) });
     }
     if (pending.has(event.id)) {
         const { resolve, reject } = pending.get(event.id);
@@ -96,6 +123,45 @@ async function collectDom(selectors) {
 }
 
 const routeRef = headers => Object.entries(headers).find(([name]) => name.toLowerCase() === "x-gass-stage6-route")?.[1];
+
+async function observeEventSource() {
+    await call("Runtime.enable");
+    await call("Runtime.addBinding", { name: clientBinding });
+    await call("Page.addScriptToEvaluateOnNewDocument", { source: `(() => {
+        const native = globalThis.EventSource;
+        const publish = globalThis[${JSON.stringify(clientBinding)}];
+        delete globalThis[${JSON.stringify(clientBinding)}];
+        let instances = 0;
+        globalThis.EventSource = class extends native {
+            #checkpoint = null;
+            #client = ++instances;
+            constructor(...args) {
+                super(...args);
+                this.addEventListener("simulation", event => {
+                    if (event.isTrusted && /^[0-9]{1,19}$/.test(event.lastEventId)) {
+                        this.#checkpoint = Number(event.lastEventId);
+                    }
+                });
+                for (const kind of ["open", "error"]) {
+                    this.addEventListener(kind, event => {
+                        if (event.isTrusted) this.#record(kind);
+                    });
+                }
+            }
+            #record(kind) {
+                const url = new URL(this.url);
+                if (url.origin !== location.origin || !/^\\/api\\/runs\\/[0-9a-f-]+\\/stream$/.test(url.pathname)
+                        || !/^\\?after=[0-9]{1,19}$/.test(url.search)) return;
+                publish(JSON.stringify({ kind, client: this.#client, address: url.origin + url.pathname + url.search,
+                    checkpoint: this.#checkpoint }));
+            }
+            close() {
+                super.close();
+                this.#record("close");
+            }
+        };
+    })()` });
+}
 
 async function forwarding(ref) {
     if (!/^[0-9a-f]{32}$/.test(ref)) throw Error("missing observed forwarding identity");
@@ -175,6 +241,18 @@ async function observeWindow(id, start, before, selectors, stateAddress, boundar
     if (navigations.at(-1) !== current) throw Error("navigation changed during independent observation");
     const window = { id, start, end: product ? boundary : ordinal, navigation, network, dom, before, state,
         ...(product ? { events, restStates, endPoint, endPointAfter } : {}) };
+    if (product && (scene.deliveryFault || scene.reconnect)) {
+        window.sseConnections = sseConnections.filter(({ request, response }) =>
+            belongs(request, response) && response.response.url.startsWith(api + "stream?after=")
+                && response.response.status === 200).map(({ request, response }) => ({
+            frame: request.frameId, loader: request.loaderId, requestSequence: request.sequence,
+            responseSequence: response.sequence, requestId: request.requestId,
+            proxyRef: routeRef(response.response.headers), address: response.response.url,
+            end: response.end?.sequence <= boundary ? response.end : null
+        }));
+        window.sseClient = sseClient.filter(row => start < row.sequence && row.sequence <= boundary &&
+            row.frame === navigation.frame && row.address.startsWith(api + "stream?after="));
+    }
     if (product && Object.hasOwn(scene, "history")) {
         const catalogue = [];
         const otherRequests = [];
@@ -226,6 +304,7 @@ try {
     await call("Page.enable");
     await call("Network.enable");
     if (product) {
+        await observeEventSource();
         const credential = process.env.STAGE6_GASS_COOKIE;
         const split = credential.indexOf("=");
         const cookie = await call("Network.setCookie", { url: productOrigin, name: credential.slice(0, split),

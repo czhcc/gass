@@ -629,6 +629,16 @@ def replace_control(path, value, run):
 
 
 def product_runtime_controls(root, source, baseline, index_path, index):
+    def change_reconnect(runtime, *, remove_end=False, change_cursor=False):
+        observed = runtime["cycles"][0]["observed"]
+        routes = {item["id"]: item for item in observed["proxyRoutes"]}
+        window = next(row for row in observed["browserWindows"] if row["id"] == "workbench-delivery")
+        closed, resumed = (routes[item["proxyRef"]] for item in window["sseConnections"])
+        if remove_end:
+            del closed["disconnectAfterFault"]
+        if change_cursor:
+            resumed["lastEventId"] -= 1
+
     controls = (
         ("STAGE6-BROWSER", "scene-reuse", lambda runtime: runtime["cycles"][0]["observed"]["browserWindows"].pop(1),
          "missing distinct product browser execution"),
@@ -646,6 +656,12 @@ def product_runtime_controls(root, source, baseline, index_path, index):
         ("STAGE6-BROWSER", "history-window-mismatch", lambda runtime:
          runtime["cycles"][0]["observed"]["browserWindows"][3]["requestCatalogue"][0].update(frame="outside-history"),
          "history request catalogue crossed its window"),
+        ("STAGE6-BROWSER", "sse-t04-missing-disconnect", lambda runtime: change_reconnect(runtime, remove_end=True),
+         "required SSE disconnect is missing"),
+        ("STAGE6-BROWSER", "sse-t05-wrong-cursor", lambda runtime: change_reconnect(runtime, change_cursor=True),
+         "did not reconnect at the observed client checkpoint"),
+        ("STAGE6-BROWSER", "sse-t06-missing-disconnect-and-wrong-cursor",
+         lambda runtime: change_reconnect(runtime, remove_end=True, change_cursor=True), "required SSE disconnect is missing"),
         ("STAGE6-JVM-RECOVERY", "wrong-database", lambda runtime: runtime["cycles"][1]["databaseBefore"].update(inode=0),
          "same database"),
         ("STAGE6-JVM-RECOVERY", "fault-not-triggered", lambda runtime:
