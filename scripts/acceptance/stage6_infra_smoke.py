@@ -446,7 +446,7 @@ def product_definitions(fixtures, *, history_write=False):
 
 
 def product_device_definition(browser):
-    scene = "workbench"
+    scenes = ["workbench", "workbench-reload"]
     command = "isolated-device-action"
     required = [
         {"id": event, "match": {"eventType": event, "simulationTime": 0}, "count": 1}
@@ -457,14 +457,17 @@ def product_device_definition(browser):
     required[-1]["match"]["payload"] = {"commandId": command, "version": 1}
     browser["argv"].append("--device-event-control")
     browser["outputs"]["STATE_TRACE"] = ["cycle-1/state.json"]
-    browser["proof"]["browser"]["scenarios"] = browser["proof"]["browser"]["scenarios"][:1]
-    browser["proof"]["assertions"] = {scene: {"scene": scene, "expected": {"state": {"version": 1, "simulationTime": 0}}}}
-    browser["proof"]["state"] = {"kind": "device-state", "cases": {scene: {
+    browser["proof"]["browser"]["seed"] = None
+    browser["proof"]["browser"]["scenarios"] = browser["proof"]["browser"]["scenarios"][:2]
+    browser["proof"]["assertions"] = {scene: {"scene": scene, "expected": {"state": {"version": 1, "simulationTime": 0}}}
+                                        for scene in scenes}
+    case = {
         "expected": {"before": {"version": 0}, "after": {"version": 1}},
         "preserve": ["runId", "simulationTime", "entities"],
         "eventMatch": {"mode": "key-business-events", "required": required,
                        "forbidden": [{"eventType": "ACTION_REJECTED"}], "auxiliary": ["ACTION_PROPOSED"]},
-    }}}
+    }
+    browser["proof"]["state"] = {"kind": "device-state", "cases": {scene: copy.deepcopy(case) for scene in scenes}}
     return browser
 
 
@@ -540,8 +543,8 @@ def freeze_sample(source, baseline, pin, fixtures, *, single=False, real_product
                              [scene for scene in browser["proof"]["assertions"] if scene != shared], browser),
                   ("S6-18", "STAGE6-JVM-RECOVERY", "candidate", ["persisted-rows-1", "persisted-rows-2"], recovery)]
     if device_events:
-        checks = [checks[0], ("S6-37", "STAGE6-DEVICE-E2E", "candidate", ["workbench"],
-                              product_device_definition(browser))]
+        device = product_device_definition(browser)
+        checks = [checks[0], ("S6-37", "STAGE6-DEVICE-E2E", "candidate", list(device["proof"]["assertions"]), device)]
     area = source / "docs/development/acceptance/stage-06"
     capture.write_json(area / "baseline.json", {"baselineCommit": baseline, "scope": "infrastructure-fixture"})
     frozen = datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -830,15 +833,29 @@ def smoke(root, tools, history, *, single=False, real_product=False, dependencie
                             and asset["checkIds"] == ["S6-37"])
             path = Path(observed["path"])
             metadata = gate.load_json(path)
-            window = metadata["runtime"]["cycles"][0]["observed"]["browserWindows"][0]
-            for endpoint in ("endPoint", "endPointAfter"):
-                window[endpoint]["eventJournalSha256"] = "0" * 64
-            changed_index = copy.deepcopy(index)
-            next(row for row in changed_index["evidence"] if row["id"] == observed["id"])["sha256"] = stage6.digest(
-                json_bytes(metadata))
-            replace_control(path, metadata, lambda: replace_control(
-                index_path, changed_index, lambda: execute_cli(root, source, baseline, "cli-device-journal-origin",
-                                                                "independent SQLite observation")))
+            windows = metadata["runtime"]["cycles"][0]["observed"]["browserWindows"]
+            if len(windows) != 2 or windows[0]["dom"]["runId"] == windows[1]["dom"]["runId"]:
+                raise ValueError("device control requires two independently observed runs")
+
+            def reject_device_capture(label, edit, expected):
+                altered = copy.deepcopy(metadata)
+                edit(altered["runtime"]["cycles"][0]["observed"]["browserWindows"])
+                changed_index = copy.deepcopy(index)
+                next(row for row in changed_index["evidence"] if row["id"] == observed["id"])["sha256"] = stage6.digest(
+                    json_bytes(altered))
+                replace_control(path, altered, lambda: replace_control(
+                    index_path, changed_index, lambda: execute_cli(root, source, baseline, label, expected)))
+
+            def wrong_journal(windows):
+                for endpoint in ("endPoint", "endPointAfter"):
+                    windows[0][endpoint]["eventJournalSha256"] = "0" * 64
+
+            reject_device_capture("cli-device-journal-origin", wrong_journal, "independent SQLite observation")
+            reject_device_capture("cli-device-missing-before", lambda rows: rows[0].update(before=None),
+                                  "device window before state is missing")
+            reject_device_capture("cli-device-foreign-before", lambda rows: rows[1].update(
+                before=rows[0]["before"], beforeObservation=rows[0]["beforeObservation"]),
+                "device window before state is missing or belongs to another run or window")
         else:
             product_runtime_controls(root, source, baseline, index_path, index)
         return

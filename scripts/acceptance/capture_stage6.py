@@ -212,7 +212,7 @@ def launch(role, definition, repo, output, values, tools, env, suffix):
 
 
 @contextmanager
-def browser_observer(output, browser, backend, contract, tools, env):
+def browser_observer(output, browser, backend, contract, tools, env, *, device=False):
     output.mkdir()
     (output / "requests").mkdir()
     write_json(output / "dom-contract.json", contract["dom"])
@@ -224,6 +224,7 @@ def browser_observer(output, browser, backend, contract, tools, env):
         "scenes": {row["id"]: row for row in contract["scenarios"]
                    if product_mode and row["strategy"] == "distinct"},
         "state": None if product_mode else backend + contract["statePath"],
+        "device": device,
     })
     args = actual_argv(["node", str(Path(__file__).with_name("stage6_browser_observe.mjs")),
                         browser, str(output), "" if product_mode else backend + contract["httpPath"],
@@ -339,7 +340,8 @@ def runtime_steps(repo, source, definition, output, values, tools, env, perform)
                     observer_env = {**cycle_env, "STAGE6_GASS_BROWSER": "1", "STAGE6_GASS_COOKIE": credential,
                                     "STAGE6_GASS_AUTHORITY": observations["browserAuthority"],
                                     "STAGE6_OBSERVER_PYTHON": sys.executable}
-                with browser_observer(devtools, cycle_env["STAGE6_BROWSER_URL"], backend, contract["browser"], tools, observer_env) as target:
+                with browser_observer(devtools, cycle_env["STAGE6_BROWSER_URL"], backend, contract["browser"],
+                                      tools, observer_env, device=product_browser and "state" in contract) as target:
                     browser_env = {**cycle_env, "STAGE6_BROWSER_TARGET": target,
                                    "STAGE6_BROWSER_CHECKPOINTS": str(devtools / "requests")}
                     if "state" in contract:

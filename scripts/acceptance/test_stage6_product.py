@@ -107,6 +107,40 @@ class DeviceEventMatchTest(unittest.TestCase):
 
 
 class ProductEvidenceTest(unittest.TestCase):
+    def test_device_window_requires_current_run_before_observation(self):
+        backend = "http://127.0.0.1:18081"
+        first = "9dfe8d00-d7da-49cf-b2da-7fced0f812da"
+        second = "ecd2455c-d693-4db6-9c18-e7726331261f"
+
+        def scene(run, start):
+            events = [{"runId": run, "sequence": 1}, {"runId": run, "sequence": 2}]
+            body = {"runId": run, "version": 0, "simulationTime": 0}
+            point = {"runId": run, "sequence": 1, "state": body,
+                     "eventJournalSha256": product.journal_digest(events[:1])}
+            return {
+                "start": start, "navigation": {"sequence": start + 2},
+                "before": {"method": "GET", "status": 200, "address": f"{backend}/api/runs/{run}/state", "body": body},
+                "beforeObservation": {"runId": run, "sequence": start + 1, "point": point, "pointAfter": point},
+                "events": {"body": events}, "endPoint": {"runId": run, "sequence": 2,
+                                                        "state": {**body, "version": 1}},
+            }
+
+        first_window, switched = scene(first, 2), scene(second, 8)
+        product.verify_device_before(first_window, backend, first)
+        product.verify_device_before(switched, backend, second)
+        for edit in (
+            {"before": None},
+            {"before": first_window["before"], "beforeObservation": first_window["beforeObservation"]},
+            {"before": first_window["before"]},
+            {"beforeObservation": {**switched["beforeObservation"], "sequence": 10}},
+            {"beforeObservation": {**switched["beforeObservation"], "pointAfter": {}}},
+            {"beforeObservation": {**switched["beforeObservation"], "point": {
+                **switched["beforeObservation"]["point"], "eventJournalSha256": "0" * 64}}},
+            {"endPoint": {**switched["endPoint"], "state": {**switched["endPoint"]["state"], "simulationTime": -1}}},
+        ):
+            with self.subTest(edit=edit), self.assertRaises(gate.GateError):
+                product.verify_device_before({**switched, **edit}, backend, second)
+
     def test_rest_same_point_and_clock_only_progression(self):
         state = {"runId": "run", "version": 2, "simulationTime": 5, "entities": [], "relations": []}
         observed = {"runId": "run", "parentRunId": "parent", "forkSequence": 1, "sequence": 11, "state": state}

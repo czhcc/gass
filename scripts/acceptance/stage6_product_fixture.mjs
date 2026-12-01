@@ -1,5 +1,5 @@
 // Independent driver for the real baseline workbench. The protected observer captures the evidence.
-import { existsSync, writeFileSync } from "node:fs";
+import { existsSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 
@@ -49,6 +49,29 @@ async function eventually(operation, label) {
     throw Error("workbench observation timed out: " + label);
 }
 
+async function createFixtureRun() {
+    const { cookies } = await call("Network.getCookies", { urls: [env.STAGE6_FRONTEND_URL + "/"] });
+    const session = cookies.find(cookie => cookie.name === "JSESSIONID");
+    const backend = new URL(env.STAGE6_BACKEND_URL);
+    if (!session || backend.protocol !== "http:" || backend.hostname !== "127.0.0.1") {
+        throw Error("missing isolated fixture backend session");
+    }
+
+    async function create(path, body) {
+        const response = await fetch(new URL(path, backend), {
+            method: "POST", redirect: "error",
+            headers: { "Content-Type": "application/json", Cookie: session.name + "=" + session.value },
+            body: JSON.stringify(body),
+        });
+        if (!response.ok) throw Error("isolated run fixture setup failed: " + path + " status " + response.status);
+        return response.json();
+    }
+
+    await create("/api/models/mock", {});
+    const world = await create("/api/examples/information-leak", {});
+    return (await create("/api/examples/information/demo", { worldId: world.id, maxSteps: 8 })).id;
+}
+
 const deadline = setTimeout(() => process.exit(2), 100_000);
 try {
     await new Promise((resolve, reject) => {
@@ -56,14 +79,20 @@ try {
         socket.addEventListener("error", reject, { once: true });
     });
     await call("Network.enable");
-    const run = env.STAGE6_GASS_RUN;
     const studio = env.STAGE6_FRONTEND_URL + "/#/studio";
-    const chosen = "document.querySelector('select[aria-label]')?.value === " + JSON.stringify(run);
     const checkpoint = env.STAGE6_BROWSER_CHECKPOINTS;
     const device = process.argv.includes("--device-event-control");
-    for (let index = 0; index < (device ? 1 : 5); index++) {
+    for (let index = 0; index < (device ? 2 : 5); index++) {
+        const run = device ? await createFixtureRun() : env.STAGE6_GASS_RUN;
+        const chosen = "document.querySelector('select[aria-label]')?.value === " + JSON.stringify(run);
         const connectionsAtStart = streamConnections;
-        writeFileSync(join(checkpoint, "begin-" + index), "", { flag: "wx" });
+        const begin = join(checkpoint, "begin-" + index);
+        if (device) {
+            writeFileSync(begin + ".tmp", JSON.stringify({ runId: run }), { flag: "wx" });
+            renameSync(begin + ".tmp", begin);
+        } else {
+            writeFileSync(begin, "", { flag: "wx" });
+        }
         await eventually(() => existsSync(join(checkpoint, "ready-" + index)), "trusted observer start");
         if (index === 1) {
             await call("Page.navigate", { url: env.STAGE6_FRONTEND_URL + "/?refresh=independent#/studio" });
@@ -78,6 +107,10 @@ try {
             await call("Page.navigate", { url: studio });
         }
         await eventually(() => evaluate(chosen + " && !!document.querySelector('[data-testid=world-version]')"), "selected run");
+        if (device) {
+            const stream = env.STAGE6_FRONTEND_URL + "/api/runs/" + run + "/stream?after=";
+            await eventually(() => [...responses].some(url => url.startsWith(stream)), "selected run SSE subscription");
+        }
         if (index === 3) {
             const replay = env.STAGE6_FRONTEND_URL + "/api/runs/" + run + "/replay?sequence=1";
             await evaluate(`(() => { const cursor = document.querySelector('input[type=range]');

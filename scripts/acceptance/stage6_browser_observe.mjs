@@ -312,22 +312,46 @@ try {
         if (!cookie.success) throw Error("isolated browser authentication failed");
     }
     const selectors = JSON.parse(await readFile(join(output, "dom-contract.json"), "utf8"));
-    const { slots, state, boundaries, scenes } = JSON.parse(await readFile(join(output, "scene-contract.json"), "utf8"));
+    const { slots, state, boundaries, scenes, device } = JSON.parse(await readFile(join(output, "scene-contract.json"), "utf8"));
     const windows = [];
-    let before = product ? (process.env.STAGE6_GASS_RUN
+    let before = product ? (!device && process.env.STAGE6_GASS_RUN
         ? await snapshot(backendOrigin + productPath(process.env.STAGE6_GASS_RUN, "state")) : null) : await snapshot(state);
     let start = ordinal;
     await writeFile(join(output, "target.json"), JSON.stringify({ id: target.id }), { flag: "wx" });
     for (const [index, id] of slots.entries()) {
         const scene = scenes?.[id];
         let historyBefore;
+        let beforeObservation;
         if (product) {
-            if (!await waitFor(join(output, "requests", `begin-${index}`))) break;
+            const begin = join(output, "requests", `begin-${index}`);
+            if (!await waitFor(begin)) break;
             start = ordinal;
             await setWindow(scene);
+            let run = windows.at(-1)?.dom.runId || process.env.STAGE6_GASS_RUN;
+            if (device) {
+                const nomination = JSON.parse(await readFile(begin, "utf8"));
+                if (!nomination || typeof nomination.runId !== "string" || Object.keys(nomination).length !== 1) {
+                    throw Error("device window requires its run ID before observation");
+                }
+                run = nomination.runId;
+                const address = backendOrigin + productPath(run, "state");
+                const point = await databasePoint(run);
+                before = await snapshot(address);
+                const pointAfter = await databasePoint(run);
+                if (before.status !== 200 || before.address !== address || before.body.runId !== run) {
+                    throw Error("device window before state is missing or belongs to another run");
+                }
+                beforeObservation = { runId: run, sequence: ordinal, point, pointAfter };
+            }
             if (Object.hasOwn(scene, "history")) {
-                const currentRun = windows.at(-1)?.dom.runId || process.env.STAGE6_GASS_RUN;
-                historyBefore = await databasePoint(currentRun, true);
+                historyBefore = await databasePoint(run, true);
+            }
+            if (device && [...requests.values()].some(({ sequence, request }) => {
+                if (sequence <= start || ["GET", "HEAD", "OPTIONS"].includes(request.method)) return false;
+                const url = new URL(request.url);
+                return [productOrigin, backendOrigin].includes(url.origin) && url.pathname.startsWith("/api/");
+            })) {
+                throw Error("device business request arrived before the observer was ready");
             }
             await writeFile(join(output, "requests", `ready-${index}`), "", { flag: "wx" });
         }
@@ -335,8 +359,14 @@ try {
         if (!await waitFor(request)) break;
         if (product) await setWindow({});
         const window = await observeWindow(id, start, before, selectors, state, boundaries?.[id], scene, historyBefore);
+        if (device) {
+            if (!window || window.dom.runId !== beforeObservation.runId) {
+                throw Error("device observed run does not match its nominated before state");
+            }
+            window.beforeObservation = beforeObservation;
+        }
         if (window) windows.push(window);
-        if (index + 1 < slots.length) {
+        if (!device && index + 1 < slots.length) {
             before = product ? await snapshot(backendOrigin + productPath(window.dom.runId, "state")) : await snapshot(state);
         }
         start = ordinal;

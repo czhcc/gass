@@ -618,6 +618,30 @@ def verify_window(window, scene, frontend, backend, previous_end, previous_nav, 
     return end, browser
 
 
+def verify_device_before(window, backend, run):
+    before, measured = window.get("before"), window.get("beforeObservation")
+    gate.require(evidence.required_fields(before, {"method", "address", "status", "body"})
+                 and evidence.required_fields(measured, {"runId", "sequence", "point", "pointAfter"})
+                 and before["method"] == "GET" and before["status"] == 200
+                 and before["address"] == f"{backend}/api/runs/{run}/state"
+                 and evidence.projection(before["body"], {"runId": run}) and measured["runId"] == run
+                 and type(measured["sequence"]) is int
+                 and window["start"] <= measured["sequence"] < window["navigation"]["sequence"],
+                 "device window before state is missing or belongs to another run or window")
+    point, endpoint = measured["point"], window["endPoint"]
+    events = window["events"]["body"]
+    gate.require(evidence.required_fields(point, {"runId", "sequence", "state", "eventJournalSha256"})
+                 and point == measured["pointAfter"] and point["runId"] == endpoint["runId"] == run
+                 and point["state"] == before["body"] and type(point["sequence"]) is int
+                 and isinstance(events, list) and 0 <= point["sequence"] <= len(events) == endpoint["sequence"]
+                 and point["eventJournalSha256"] == journal_digest(events[:point["sequence"]]),
+                 "device before state differs from the independent SQLite observation")
+    start, finish = point["state"], endpoint["state"]
+    gate.require(all(type(start.get(field)) is int and type(finish.get(field)) is int
+                     and 0 <= start[field] <= finish[field] for field in ("version", "simulationTime")),
+                 "device before state is newer than its after state")
+
+
 def verify_device_state(spec, before, after, endpoint):
     gate.require(evidence.projection(before, spec["expected"]["before"])
                  and evidence.projection(after, spec["expected"]["after"])
@@ -679,11 +703,10 @@ def verify_browser(contract, cycle, reports, facts, *, validate_history=True):
         facts[ident].update({f"browser:{slot}", http["id"]})
         if "state" in contract:
             row = device[slot]
+            verify_device_before(window, back, witnesses["state"]["runId"])
             witness = {"id": slot, "before": window["before"]["body"],
                        "after": {**witnesses["state"], "events": window["events"]["body"]}}
-            gate.require(row == witness and window["before"]["status"] == 200
-                         and window["before"]["address"] == window["state"]["address"]
-                         and row["before"]["runId"] == row["after"]["runId"], "device trace lacks actual before/after evidence")
+            gate.require(row == witness, "device trace lacks actual before/after evidence")
             verify_device_state(contract["state"]["cases"][ident], row["before"], row["after"], window["endPoint"])
             facts[ident].add(f"state:{slot}")
 
