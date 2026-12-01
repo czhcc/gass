@@ -317,4 +317,5 @@
 
 - 第三轮专项独立验证为 PASSED，S6-PREFREEZE-001、002 及 S6-34 历史只读证据缺口全部关闭。两份真实隔离完整 CLI 均退出 0，`nextStageAllowed=false`。项目负责人批准登记可信版本 `efa1ae32c09978991cdfe97b0434555fc0e2aee1`。证据契约 v2、`gass-workbench-v2`、18 个保护文件及两份 V3.1 指南摘要已登记。 [第三轮报告](acceptance/stage-06/pre-freeze-resolution-review-03/review.md) · [可信版本登记](acceptance/stage-06/trusted-infrastructure.json)
 - 专项保留 154 项检查、358 条原关联、65 个场景变体及 151 项最低覆盖。三轮独立报告、原反例、真实 GASS 夹具和关键证据均已归档。正式基线的拟登记值为集成验证后的实际 `main`，原基线与原可信登记继续保留。 [专项总结](acceptance/stage-06/pre-freeze-resolution-summary.md) · [证据归档](review/stage-06-pre-freeze/closeout/README.md)
+- 集成复跑通过后端 175 项、前端 86 项、门禁 95 项、生产构建、格式和架构。11 份历史门禁结果与 59 个原独立 Java 用例复验一致，真实工作台和双 JVM 同库恢复的隔离 CLI 退出 0，`nextStageAllowed=false`。 [集成证据](review/stage-06-pre-freeze/closeout/integration-results.json)
 - 正式开工继续等待基线登记、真实 LLM/MCP 适用性及预算决定、第一层契约批准和冻结、6A 开工授权。第二层清单的正式冻结仍在 6A～6C 完成后办理。

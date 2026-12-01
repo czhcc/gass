@@ -10,6 +10,7 @@
 | 同一取点 REST、时钟与历史只读 | [时钟与 REST 实测](round-03/clock-live/clock-proof.json) · [历史窗口负例](round-03/product-write/cli-history-write-rejected.json) · [只读对照](round-03/browser-controls.json) |
 | SSE 客户端、CDP 与转发观测及七项专项反例 | [标准浏览器采集](round-03/product-live/stage6-browser/capture.json) · [较早游标采集](round-03/actual-replay-final/stage6-browser/capture.json) · [补充 CLI 调用结果](round-03/supplemented-cli-results.json) |
 | 基础设施、两层契约和阶段 1～5 累计回归 | [输入及覆盖核验](round-03/input-audit.json) · [历史门禁](round-03/historical-replays.json) · [历史 Java 实测](round-03/historical-java-results.json) |
+| 合并后集成复跑 | [命令和实际结果](integration-results.json) · [真实产品 CLI](integration-product-cli.json) |
 
 完整 CLI 案例保留实际输出、索引覆盖的隔离输入、关键原始观测和 Reviewer 夹具。样例内的业务契约、清单、批准和候选仅用于隔离验证。要重跑浏览器或双 JVM 场景，需从指定 Git 版本重新构建，并用归档夹具生成新认证会话、浏览器配置和 SQLite 数据库。归档不包含密码、Cookie、Token、浏览器配置目录或运行数据库。真实运行记录里的本地路径仅用于追溯。
 

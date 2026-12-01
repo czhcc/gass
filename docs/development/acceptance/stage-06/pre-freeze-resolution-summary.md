@@ -32,6 +32,8 @@
 
 证据契约继续使用 v2，真实产品观测配置为 `gass-workbench-v2`。可信登记固定受保护文件原始 Git blob 的 SHA-256，保留此前可信版本 `46b1164adda4b4a7b81ee2bb966fd212e13ab9bc` 和基线 `e5f717dd6725715609748ae30c9f5a715531c103` 的独立记录。新正式基线以实际合并后的 `main` 为拟登记值，须核对可信候选为祖先、18 个文件逐字节一致及两份指南摘要。 [可信登记](trusted-infrastructure.json) · [原 V3.0 基线](baseline.json)
 
+合并后的集成复跑通过后端 175 项、前端 86 项、门禁 95 项、Spotless、生产构建及编译架构检查。11 份历史门禁结论和 19 套独立 Java 夹具的 59 个方法复验一致。真实 GASS 浏览器和双 JVM 同库恢复的隔离 CLI 正例退出 0，`nextStageAllowed=false`，本次走受管主动断开的三个原样回归 CLI 均拒绝。 [集成验证结果](../../review/stage-06-pre-freeze/closeout/integration-results.json) · [隔离 CLI](../../review/stage-06-pre-freeze/closeout/integration-product-cli.json)
+
 ## 剩余开工条件及维护边界
 
 - 正式登记合并后的基线并准备第一层业务契约，完成能在基线上落实的历史、架构和门禁绑定。

@@ -1,0 +1,280 @@
+{
+  "schemaVersion": 1,
+  "scope": "Stage 06 pre-freeze infrastructure merge",
+  "testedMainCommit": "bc0ae28ba1594b94b5f2176baec745fe6a45d550",
+  "recordedAt": "2026-12-01T13:27:10.824938+08:00",
+  "mergeStrategy": "fast-forward only",
+  "finalDocumentationCommitPolicy": "Only closure records follow the tested main. Compare final against tested: scripts, backend, frontend, AGENTS.md and guide blobs must remain identical.",
+  "environment": {
+    "jdk": "21.0.8",
+    "maven": "3.9.16",
+    "pnpm": "11.25.0",
+    "frontendDependencies": "existing tree with identical lock file"
+  },
+  "runs": {
+    "backend": {
+      "command": "mvn -B -o -s <local settings> verify",
+      "exitCode": 0,
+      "tests": 175,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "packageBuilt": true,
+      "spotlessReactors": [
+        "studio",
+        "common",
+        "app",
+        "bootstart"
+      ],
+      "logSHA256": "e9604c0fae5dc8de78bd564519df417153400af7adc73d88231d74a249136cf9"
+    },
+    "frontendTests": {
+      "command": "pnpm test",
+      "exitCode": 0,
+      "tests": 86,
+      "files": 14,
+      "logSHA256": "47214047109e58ded9c7a602f94b72668c09ef652ebcff25b3f80801da304ca2"
+    },
+    "frontendBuild": {
+      "command": "pnpm build --outDir <writable isolated directory>",
+      "exitCode": 0,
+      "note": "Default dist clean failed with EPERM. Isolated output built successfully with the pinned pnpm.",
+      "logSHA256": "a01803021079ba194877ecfcc226a6764cb054486679bfa310e88b5aa04e2601"
+    },
+    "architecture": {
+      "command": "python -B docs/development/acceptance/stage-06/resolution-evidence/architecture.py",
+      "exitCode": 0,
+      "moduleGraph": {
+        "common": [],
+        "app": [
+          "common"
+        ],
+        "bootstart": [
+          "app"
+        ]
+      },
+      "stage05PackageCycleTest": "PASSED",
+      "logSHA256": "5e9276d1099f98c5d732c284487f66f1c0970af67a3fd94b094358b82db24f23"
+    },
+    "gate": {
+      "command": "python -B -m unittest discover -v -s scripts/acceptance -p test_stage*.py",
+      "exitCode": 0,
+      "tests": 95,
+      "logSHA256": "ec500147850b5c99840838abb8ffa09a7e015ec9f1c07ea32541675993f15531"
+    },
+    "historicalGate": {
+      "exitCode": 0,
+      "matchedOutcomes": 11,
+      "results": [
+        {
+          "stage": 1,
+          "attempt": 2,
+          "historicalStatus": "PASSED",
+          "historicalReason": null,
+          "matchesOriginal": true
+        },
+        {
+          "stage": 2,
+          "attempt": 1,
+          "historicalStatus": "FAILED",
+          "historicalReason": "evidence hash mismatch: EV-144",
+          "matchesOriginal": true
+        },
+        {
+          "stage": 2,
+          "attempt": 2,
+          "historicalStatus": "PASSED",
+          "historicalReason": null,
+          "matchesOriginal": true
+        },
+        {
+          "stage": 3,
+          "attempt": 1,
+          "historicalStatus": "FAILED",
+          "historicalReason": "evidence hash mismatch: EV-162",
+          "matchesOriginal": true
+        },
+        {
+          "stage": 3,
+          "attempt": 2,
+          "historicalStatus": "PASSED",
+          "historicalReason": null,
+          "matchesOriginal": true
+        },
+        {
+          "stage": 4,
+          "attempt": 1,
+          "historicalStatus": "PASSED",
+          "historicalReason": null,
+          "matchesOriginal": true
+        },
+        {
+          "stage": 5,
+          "attempt": 1,
+          "historicalStatus": "FAILED",
+          "historicalReason": "required review check G-03: FAILED",
+          "matchesOriginal": true
+        },
+        {
+          "stage": 5,
+          "attempt": 2,
+          "historicalStatus": "FAILED",
+          "historicalReason": "required review check E2E-K: FAILED",
+          "matchesOriginal": true
+        },
+        {
+          "stage": 5,
+          "attempt": 3,
+          "historicalStatus": "FAILED",
+          "historicalReason": "required review check E2E-K: FAILED",
+          "matchesOriginal": true
+        },
+        {
+          "stage": 5,
+          "attempt": 4,
+          "historicalStatus": "FAILED",
+          "historicalReason": "required review check E2E-K: FAILED",
+          "matchesOriginal": true
+        },
+        {
+          "stage": 5,
+          "attempt": 5,
+          "historicalStatus": "PASSED",
+          "historicalReason": null,
+          "matchesOriginal": true
+        }
+      ]
+    },
+    "historicalJava": {
+      "command": "mvn -B -o -s <local settings> -pl bootstart -am -Dsurefire.failIfNoSpecifiedTests=false -Dtest=<19 original independent suites> test",
+      "exitCode": 0,
+      "fixtureFiles": 23,
+      "suites": 19,
+      "methods": 59,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "logSHA256": "52d194aa993fe7af63a95bf5ac455274283c434c963ceab6f3ccc412b1579bb6"
+    },
+    "realProduct": {
+      "command": "python -B scripts/acceptance/stage6_infra_smoke.py --real-product ...",
+      "exitCode": 0,
+      "positiveReport": "integration-product-cli.json",
+      "requiredChecks": 5,
+      "requiredCommandRuns": 3,
+      "verifiedEvidenceFiles": 23,
+      "cliOutcomes": {
+        "cli-formal-refusal": {
+          "exitCode": 1,
+          "status": "FAILED",
+          "reason": "infrastructure fixture and formal Stage 6 inputs may not be mixed",
+          "nextStageAllowed": false,
+          "sha256": "5170fa2fb6996a6c36d60f0599ef0e49daf3a5ad7b5645ffcaf351f10a3a604e"
+        },
+        "cli-owner-mismatch": {
+          "exitCode": 1,
+          "status": "FAILED",
+          "reason": "business contract does not match independently approved Git identity",
+          "nextStageAllowed": false,
+          "sha256": "18f55c78002b638f02024f3c52f490a8db264c3926bf31e9a681c73597e8862a"
+        },
+        "cli-positive": {
+          "exitCode": 0,
+          "status": "PASSED",
+          "reason": null,
+          "nextStageAllowed": false,
+          "sha256": "f323cae9cc52eee54c4dcbd3847ae0641433b4393d66db3a8da7f1a940afe260"
+        },
+        "cli-product-fault-not-triggered": {
+          "exitCode": 1,
+          "status": "FAILED",
+          "reason": "product fault or transaction rollback was not observed",
+          "nextStageAllowed": false,
+          "sha256": "3b97406f5f548362d1f4596cc1ed7c637ceeae2b184f0901e2de245a9ab043ee"
+        },
+        "cli-product-history-window-mismatch": {
+          "exitCode": 1,
+          "status": "FAILED",
+          "reason": "history request catalogue crossed its window or authority",
+          "nextStageAllowed": false,
+          "sha256": "7fcb54d8941c8352a74f20234d381ea653466e99ea67a3f276663a8da2a36e69"
+        },
+        "cli-product-missing-history-requests": {
+          "exitCode": 1,
+          "status": "FAILED",
+          "reason": "history request catalogue missing or incomplete",
+          "nextStageAllowed": false,
+          "sha256": "164562eb24c9f8dce3bd52d3cf30d93591a701474f4711a2d6b7402f25873550"
+        },
+        "cli-product-scene-reuse": {
+          "exitCode": 1,
+          "status": "FAILED",
+          "reason": "missing distinct product browser execution",
+          "nextStageAllowed": false,
+          "sha256": "fb99c811cdfb15079beac8d8773618908848a9901a93e7ae635e7186f0a67752"
+        },
+        "cli-product-sse-t04-missing-disconnect": {
+          "exitCode": 1,
+          "status": "FAILED",
+          "reason": "required SSE disconnect is missing or belongs to a different connection",
+          "nextStageAllowed": false,
+          "sha256": "63b43950de9ed5f618df8c4a80fb8bb1308672aeb8eb840b7faeb08d9a8816cf"
+        },
+        "cli-product-sse-t05-wrong-cursor": {
+          "exitCode": 1,
+          "status": "FAILED",
+          "reason": "SSE event stream did not reconnect at the observed client checkpoint",
+          "nextStageAllowed": false,
+          "sha256": "4456d12baebb84f0c009389f387ecd2e3531dc25a324e1acda1b63e7286882dc"
+        },
+        "cli-product-sse-t06-missing-disconnect-and-wrong-cursor": {
+          "exitCode": 1,
+          "status": "FAILED",
+          "reason": "required SSE disconnect is missing or belongs to a different connection",
+          "nextStageAllowed": false,
+          "sha256": "b8dcc678d19b208639b32cc5f87f259df40a2c4ef14d07ff4d240b3cdbf8cfc7"
+        },
+        "cli-product-untrusted-session": {
+          "exitCode": 1,
+          "status": "FAILED",
+          "reason": "managed product authentication and access isolation not observed",
+          "nextStageAllowed": false,
+          "sha256": "1f7fe18f43857b283da3bbfd5b974906695f763612ae68bb9fc4327391d19ccc"
+        },
+        "cli-product-wrong-database": {
+          "exitCode": 1,
+          "status": "FAILED",
+          "reason": "JVM restart did not retain the same database",
+          "nextStageAllowed": false,
+          "sha256": "844965f23d47d0c51c7923526fb58883aae9bc9b6e3e4ee5e3b3643477047e15"
+        },
+        "cli-product-wrong-run": {
+          "exitCode": 1,
+          "status": "FAILED",
+          "reason": "independent DOM, state or event observation differs from the actual run",
+          "nextStageAllowed": false,
+          "sha256": "312bd323a5736fdf9be28a0cb963d2550c3639a63d14dfde788cd8522596b0dd"
+        },
+        "cli-product-wrong-upstream": {
+          "exitCode": 1,
+          "status": "FAILED",
+          "reason": "no verified forwarding to this managed JVM",
+          "nextStageAllowed": false,
+          "sha256": "1b2739410937232afd6d57515d6d3b85b85722819fee8cf2539ea5e235b865b9"
+        }
+      }
+    }
+  },
+  "archive": {
+    "originalVerified": 3636,
+    "archivedCopies": 727
+  },
+  "remainsPending": [
+    "formal business baseline registration",
+    "real-service applicability and budget approval",
+    "first-layer approval and freeze",
+    "6A start approval",
+    "second-layer approval and freeze when ready"
+  ],
+  "formalBusinessStarted": false
+}
