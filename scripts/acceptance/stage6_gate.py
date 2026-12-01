@@ -200,11 +200,15 @@ def verify_content_definition(ident, definition, minimum, *, sample):
         slots = product.slots(browser) if product_mode else evidence.browser_slots(browser["scenarios"])
         if not product_mode:
             evidence.validate_browser({**browser, "scenarios": list(slots)})
-        allowed = {"state", "event", "dom"} if product_mode else set(browser["stateFields"])
+        allowed = {"state", "event", "dom", "history"} if product_mode else set(browser["stateFields"])
         gate.require({rule.get("scene") for rule in assertions.values()} == slots.keys()
                      and all(isinstance(rule.get("expected"), dict) and rule["expected"]
                              and rule["expected"].keys() <= allowed for rule in assertions.values()),
                      "browser scenes do not cover frozen assertion rules")
+        if product_mode and "s6-34-history-no-write" in assertions:
+            slot = slots[assertions["s6-34-history-no-write"]["scene"]]
+            gate.require(any(scene["id"] == slot and "history" in scene for scene in browser["scenarios"]),
+                         "S6-34 requires an independently observed read-only history window")
         fields.update(("scene", "expected"))
     if "recovery" in proof:
         recovery = proof["recovery"]

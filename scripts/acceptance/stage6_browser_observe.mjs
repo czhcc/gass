@@ -1,12 +1,16 @@
 // Browser-wide DevTools observation from a trusted collector, separate from the test driver.
 import { existsSync } from "node:fs";
-import { readFile, writeFile } from "node:fs/promises";
+import { readFile, rename, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
 
 const [, , browser, output, httpPath, ssePath] = process.argv;
 const product = process.env.STAGE6_GASS_BROWSER === "1";
 const productOrigin = process.env.STAGE6_FRONTEND_URL;
 const backendOrigin = process.env.STAGE6_BACKEND_URL;
+const authority = process.env.STAGE6_GASS_AUTHORITY;
 const target = await (await fetch(browser + "/json/new?about:blank", {method: "PUT"})).json();
 const socket = new WebSocket(target.webSocketDebuggerUrl);
 const pending = new Map();
@@ -37,7 +41,10 @@ socket.addEventListener("message", ({ data }) => {
     }
     if (event.method === "Network.requestWillBeSent") requests.set(params.requestId, { ...params, sequence: ordinal });
     if (event.method === "Network.responseReceived") responses.set(params.requestId, { ...params, sequence: ordinal });
-    if (event.method === "Network.eventSourceMessageReceived") messages.push({ ...params, sequence: ordinal });
+    if (event.method === "Network.eventSourceMessageReceived") {
+        messages.push({ ...params, sequence: ordinal, request: requests.get(params.requestId),
+            response: responses.get(params.requestId) });
+    }
     if (pending.has(event.id)) {
         const { resolve, reject } = pending.get(event.id);
         pending.delete(event.id);
@@ -59,6 +66,14 @@ async function snapshot(address) {
     return { method: "GET", address: result.url, status: result.status, body: await result.json() };
 }
 
+async function databasePoint(run, history = false) {
+    const helper = fileURLToPath(new URL("./stage6_product.py", import.meta.url));
+    const { stdout } = await promisify(execFile)(process.env.STAGE6_OBSERVER_PYTHON,
+        ["-B", helper, process.env.STAGE6_DATABASE, run, ...(history ? ["history"] : [])],
+        { timeout: 10000, maxBuffer: 4 * 1024 * 1024 });
+    return JSON.parse(stdout);
+}
+
 function productPath(run, operation) {
     if (!/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(run)) throw Error("missing observed workbench run");
     return "/api/runs/" + run + "/" + operation;
@@ -70,7 +85,9 @@ async function collectDom(selectors) {
             const node = document.querySelector(spec.selector);
             const raw = node && (spec.property === "value" ? node.value :
                 spec.attribute ? node.getAttribute(spec.attribute) : node.textContent.trim());
-            const value = raw !== null && (spec.json || spec.jsonField) ? JSON.parse(raw) :
+            const value = spec.timeline && node ? [...node.querySelectorAll("button[aria-pressed]")]
+                .map(item => Number(item.textContent.trim().match(/^#([0-9]+)/)?.[1])).filter(Number.isSafeInteger) :
+                raw !== null && (spec.json || spec.jsonField) ? JSON.parse(raw) :
                 raw !== null && spec.suffixInteger ? raw.match(/(?:^|:\\s*)([0-9]+)$/)?.[1] ?? null : raw;
             return [field, spec.jsonField && value !== null ? value[spec.jsonField] : value];
         }))`, returnByValue: true });
@@ -78,7 +95,19 @@ async function collectDom(selectors) {
     return response.result.value;
 }
 
-async function observeWindow(id, start, before, selectors, stateAddress, boundaryKind) {
+const routeRef = headers => Object.entries(headers).find(([name]) => name.toLowerCase() === "x-gass-stage6-route")?.[1];
+
+async function forwarding(ref) {
+    if (!/^[0-9a-f]{32}$/.test(ref)) throw Error("missing observed forwarding identity");
+    return JSON.parse(await readFile(join(process.env.STAGE6_PROXY_OBSERVATIONS, ref + ".json"), "utf8"));
+}
+
+async function responseBody(requestId) {
+    const body = await call("Network.getResponseBody", { requestId });
+    return JSON.parse(body.base64Encoded ? Buffer.from(body.body, "base64").toString("utf8") : body.body);
+}
+
+async function observeWindow(id, start, before, selectors, stateAddress, boundaryKind, scene, historyBefore) {
     const current = navigations.at(-1);
     const document = product && boundaryKind === "document"
         ? navigations.findLast(row => row.kind === "document" && row.loader === current?.loader) : current;
@@ -86,11 +115,12 @@ async function observeWindow(id, start, before, selectors, stateAddress, boundar
     if (!navigation || navigation.sequence <= start) return null;
     const boundary = ordinal;
     const dom = await collectDom(selectors);
+    const endPoint = product ? await databasePoint(dom.runId) : null;
     const state = await snapshot(product ? backendOrigin + productPath(dom.runId, "state") : stateAddress);
     const events = product ? await snapshot(backendOrigin + productPath(dom.runId, "events")) : null;
+    const endPointAfter = product ? await databasePoint(dom.runId) : null;
     const api = product ? productOrigin + productPath(dom.runId, "") : "";
     const restStates = {};
-    const proxyRef = headers => Object.entries(headers).find(([name]) => name.toLowerCase() === "x-gass-stage6-route")?.[1];
     const network = [];
     const belongs = (request, response) => request && request.frameId === navigation.frame &&
         request.loaderId === navigation.loader && response.loaderId === navigation.loader &&
@@ -103,32 +133,88 @@ async function observeWindow(id, start, before, selectors, stateAddress, boundar
         const request = requests.get(requestId);
         const response = entry.response;
         if (!belongs(request, entry) || response.url !== (product ? api + "state" : httpPath) || response.status !== 200) continue;
-        const body = await call("Network.getResponseBody", { requestId });
-        const contents = body.base64Encoded ? Buffer.from(body.body, "base64").toString("utf8") : body.body;
-        const parsed = JSON.parse(contents);
+        const parsed = await responseBody(requestId);
         if (product) {
             if (!Number.isSafeInteger(parsed.version) || parsed.version < 0) throw Error("invalid observed state version");
             restStates[requestId] = await snapshot(backendOrigin + productPath(dom.runId, "state") + "?version=" + parsed.version);
         }
         network.push(record(request, entry, entry.sequence, { id: requestId, kind: "HTTP",
             method: request.request.method, address: response.url, status: response.status, body: parsed,
-            ...(product ? { proxyRef: proxyRef(response.headers) } : {}) }));
+            ...(product ? { proxyRef: routeRef(response.headers) } : {}) }));
     }
+    const delivered = new Map();
+    const forwards = new Map();
     for (const message of messages) {
-        const entry = responses.get(message.requestId);
-        const request = requests.get(message.requestId);
-        if (!entry || !belongs(request, entry) || message.sequence > boundary) continue;
+        const entry = message.response;
+        const request = message.request;
+        if (!entry || !request || message.sequence > boundary) continue;
+        if (product ? (message.sequence <= navigation.sequence || request.frameId !== navigation.frame)
+            : !belongs(request, entry)) continue;
         const response = entry.response;
-        if ((product ? !response.url.startsWith(api + "stream?after=") : response.url !== ssePath) || response.status !== 200) continue;
+        if (product ? !response.url.startsWith(productOrigin + "/api/runs/") || !response.url.includes("/stream?after=")
+            : response.url !== ssePath) continue;
+        if (response.status !== 200) continue;
+        const ref = product ? routeRef(response.headers) : null;
+        let delivery = "native";
+        let source;
+        if (product) {
+            if (!forwards.has(ref)) forwards.set(ref, await forwarding(ref));
+            source = forwards.get(ref);
+            const count = delivered.get(ref) ?? 0;
+            if (source.fault && count < source.fault.delivered.length) delivery = "injected";
+            delivered.set(ref, count + 1);
+        }
         network.push(record(request, entry, message.sequence, {
-            id: "message:" + message.requestId + ":" + message.eventId, kind: "SSE", address: response.url,
+            id: "message:" + message.requestId + ":" + (product ? message.sequence : message.eventId),
+            kind: "SSE", address: response.url,
             status: response.status, mimeType: response.mimeType, event: message.eventName,
             eventId: message.eventId, requestId: message.requestId, data: JSON.parse(message.data),
-            ...(product ? { method: request.request.method, proxyRef: proxyRef(response.headers) } : {})
+            ...(product ? { method: request.request.method, proxyRef: ref, delivery, authority: source.authority } : {})
         }));
     }
     if (navigations.at(-1) !== current) throw Error("navigation changed during independent observation");
-    return { id, start, end: ordinal, navigation, network, dom, before, state, ...(product ? { events, restStates } : {}) };
+    const window = { id, start, end: product ? boundary : ordinal, navigation, network, dom, before, state,
+        ...(product ? { events, restStates, endPoint, endPointAfter } : {}) };
+    if (product && Object.hasOwn(scene, "history")) {
+        const catalogue = [];
+        const otherRequests = [];
+        let replay;
+        for (const [requestId, item] of requests) {
+            if (item.sequence <= start || item.sequence > boundary) continue;
+            const url = new URL(item.request.url);
+            if (url.protocol !== "http:" && url.protocol !== "https:") continue;
+            const observed = responses.get(requestId);
+            const response = observed?.sequence <= boundary ? observed.response : null;
+            if (url.origin !== productOrigin || !url.pathname.startsWith("/api/")) {
+                otherRequests.push({ origin: url.origin, path: url.pathname, method: item.request.method,
+                    status: response?.status ?? null, sequence: item.sequence });
+                continue;
+            }
+            catalogue.push({ ref: response ? routeRef(response.headers) : null, method: item.request.method,
+                path: url.pathname, status: response?.status ?? null, frame: item.frameId,
+                loader: item.loaderId, sequence: item.sequence });
+            if (response?.status === 200 && response.url === api + "replay?sequence=" + scene.history) {
+                replay = { position: scene.history, ref: routeRef(response.headers), actual: await responseBody(requestId),
+                    witness: await snapshot(backendOrigin + productPath(dom.runId, "replay") + "?sequence=" + scene.history) };
+            }
+        }
+        Object.assign(window, { requestCatalogue: catalogue, otherRequests, historyBefore,
+            historyAfter: await databasePoint(dom.runId, true), historyReplay: replay });
+    }
+    return window;
+}
+
+async function waitFor(path) {
+    while (!existsSync(path) && !existsSync(join(output, "done"))) {
+        await new Promise(resolve => setTimeout(resolve, 30));
+    }
+    return existsSync(path);
+}
+
+async function setWindow(scene) {
+    const path = process.env.STAGE6_PROXY_WINDOW;
+    await writeFile(path + ".tmp", JSON.stringify(scene));
+    await rename(path + ".tmp", path);
 }
 
 const deadline = setTimeout(() => process.exit(2), 120_000);
@@ -147,19 +233,29 @@ try {
         if (!cookie.success) throw Error("isolated browser authentication failed");
     }
     const selectors = JSON.parse(await readFile(join(output, "dom-contract.json"), "utf8"));
-    const { slots, state, boundaries } = JSON.parse(await readFile(join(output, "scene-contract.json"), "utf8"));
+    const { slots, state, boundaries, scenes } = JSON.parse(await readFile(join(output, "scene-contract.json"), "utf8"));
     const windows = [];
     let before = product ? (process.env.STAGE6_GASS_RUN
         ? await snapshot(backendOrigin + productPath(process.env.STAGE6_GASS_RUN, "state")) : null) : await snapshot(state);
     let start = ordinal;
-    await writeFile(join(output, "target.json"), JSON.stringify(target), { flag: "wx" });
+    await writeFile(join(output, "target.json"), JSON.stringify({ id: target.id }), { flag: "wx" });
     for (const [index, id] of slots.entries()) {
-        const request = join(output, "requests", `checkpoint-${index}`);
-        while (!existsSync(request) && !existsSync(join(output, "done"))) {
-            await new Promise(resolve => setTimeout(resolve, 30));
+        const scene = scenes?.[id];
+        let historyBefore;
+        if (product) {
+            if (!await waitFor(join(output, "requests", `begin-${index}`))) break;
+            start = ordinal;
+            await setWindow(scene);
+            if (Object.hasOwn(scene, "history")) {
+                const currentRun = windows.at(-1)?.dom.runId || process.env.STAGE6_GASS_RUN;
+                historyBefore = await databasePoint(currentRun, true);
+            }
+            await writeFile(join(output, "requests", `ready-${index}`), "", { flag: "wx" });
         }
-        if (!existsSync(request)) break;
-        const window = await observeWindow(id, start, before, selectors, state, boundaries?.[id]);
+        const request = join(output, "requests", `checkpoint-${index}`);
+        if (!await waitFor(request)) break;
+        if (product) await setWindow({});
+        const window = await observeWindow(id, start, before, selectors, state, boundaries?.[id], scene, historyBefore);
         if (window) windows.push(window);
         if (index + 1 < slots.length) {
             before = product ? await snapshot(backendOrigin + productPath(window.dom.runId, "state")) : await snapshot(state);

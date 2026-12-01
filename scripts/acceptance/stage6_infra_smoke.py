@@ -390,7 +390,7 @@ def definition_for(ident, fixtures, *, single=False):
             "runtime": {"cycles": cycles, "builds": builds, "services": services}}
 
 
-def product_definitions(fixtures):
+def product_definitions(fixtures, *, history_write=False):
     backend = {"argv": ["mvn", "-B", "clean", "package"], "cwd": "backend",
                "artifact": "backend/bootstart/target/bootstart-0.0.1-SNAPSHOT.jar"}
     live_jvm = {"argv": ["java", "-jar", "{backendArtifact}", "--server.address=127.0.0.1",
@@ -402,11 +402,16 @@ def product_definitions(fixtures):
          "navigationPath": "/?refresh=independent#/studio"},
         {"id": "workbench-same-document", "strategy": "distinct", "boundary": "same-document",
          "navigationPath": "/?refresh=independent#/studio"},
+        {"id": "workbench-history", "strategy": "distinct", "boundary": "document",
+         "navigationPath": "/?refresh=history#/studio", "history": 1},
+        {"id": "workbench-delivery", "strategy": "distinct", "boundary": "document",
+         "navigationPath": "/?refresh=delivery#/studio", "deliveryFault": product.DELIVERY_FAULT},
         {"id": "workbench-shared", "strategy": "reuse", "source": "workbench"},
     ]
     browser_script = "scripts/acceptance/stage6_product_fixture.mjs"
     browser = {
-        "argv": ["node", browser_script], "cwd": ".", "fixtures": {browser_script: fixtures[browser_script]},
+        "argv": ["node", browser_script, *(["--history-write-control"] if history_write else [])],
+        "cwd": ".", "fixtures": {browser_script: fixtures[browser_script]},
         "runtime": {"cycles": 1, "builds": {"backend": backend, "frontend": {
             "argv": ["pnpm", "build"], "cwd": "frontend", "artifact": "frontend/dist"}},
             "services": {"backend": live_jvm, "frontend": {
@@ -419,9 +424,12 @@ def product_definitions(fixtures):
                               "scenarios": scenes, "dom": {
                                   "runId": {"selector": "select[aria-label]", "property": "value"},
                                   "version": {"selector": "[data-testid=world-version]", "suffixInteger": True},
+                                  "cursor": {"selector": "input[type=range]", "property": "value"},
+                                  "timeline": {"selector": "[aria-label='Event list'],[aria-label='事件列表']", "timeline": True},
                               }},
                   "assertions": {scene["id"]: {"scene": scene["id"], "expected": {
-                      "state": {"simulationTime": index + 1 if index < 3 else 1}}} for index, scene in enumerate(scenes)}},
+                      "state": {"simulationTime": clock}}}
+                      for scene, clock in zip(scenes, (1, 2, 3, 3, 4, 1), strict=True)}},
     }
     recovery_script = "scripts/acceptance/stage6_product_recovery_fixture.py"
     recovery = {
@@ -488,7 +496,7 @@ def reject_changed_runtime(root, source, definition):
     return verified
 
 
-def freeze_sample(source, baseline, pin, fixtures, *, single=False, real_product=False):
+def freeze_sample(source, baseline, pin, fixtures, *, single=False, real_product=False, history_write=False):
     browser = definition_for("STAGE6-BROWSER", fixtures, single=single)
     device = definition_for("STAGE6-DEVICE-E2E", fixtures)
     checks = [
@@ -501,7 +509,7 @@ def freeze_sample(source, baseline, pin, fixtures, *, single=False, real_product
     ]
     shared = "browser-shares-first"
     if real_product:
-        browser, recovery = product_definitions(fixtures)
+        browser, recovery = product_definitions(fixtures, history_write=history_write)
         shared = "workbench-shared"
         checks = [checks[0], ("S6-04", "STAGE6-BROWSER", "candidate",
                              [scene for scene in browser["proof"]["assertions"] if scene != shared], browser),
@@ -632,6 +640,12 @@ def product_runtime_controls(root, source, baseline, index_path, index):
          "differs from the actual run"),
         ("STAGE6-BROWSER", "wrong-upstream", lambda runtime:
          runtime["cycles"][0]["observed"]["proxyRoutes"].clear(), "no verified forwarding"),
+        ("STAGE6-BROWSER", "missing-history-requests", lambda runtime:
+         runtime["cycles"][0]["observed"]["browserWindows"][3]["requestCatalogue"].clear(),
+         "history request catalogue missing or incomplete"),
+        ("STAGE6-BROWSER", "history-window-mismatch", lambda runtime:
+         runtime["cycles"][0]["observed"]["browserWindows"][3]["requestCatalogue"][0].update(frame="outside-history"),
+         "history request catalogue crossed its window"),
         ("STAGE6-JVM-RECOVERY", "wrong-database", lambda runtime: runtime["cycles"][1]["databaseBefore"].update(inode=0),
          "same database"),
         ("STAGE6-JVM-RECOVERY", "fault-not-triggered", lambda runtime:
@@ -681,13 +695,13 @@ def rewrite_indexed_output(index_path, index, outcome, edit, run):
     ))
 
 
-def smoke(root, tools, history, *, single=False, real_product=False, dependencies=None):
+def smoke(root, tools, history, *, single=False, real_product=False, dependencies=None, history_write=False):
     if any(part.startswith("attempt-") for part in root.parts):
         raise ValueError("use a dedicated infrastructure directory")
     root.mkdir(parents=True)
     source, baseline, pin, fixtures = initialize(root, history, real_product=real_product)
     area, manifest, manifest_hash, candidate, checks = freeze_sample(
-        source, baseline, pin, fixtures, single=single, real_product=real_product)
+        source, baseline, pin, fixtures, single=single, real_product=real_product, history_write=history_write)
     runner = root / "runner"
     clone(source, runner)
     (root / "approved-tools").mkdir()
@@ -748,6 +762,9 @@ def smoke(root, tools, history, *, single=False, real_product=False, dependencie
     review.write_text("## Overall decision\n\nPASSED\n\n" + table + "\n", encoding="utf-8")
     if single:
         execute_cli(root, source, baseline, "cli-single-navigation", "browser execution boundary missing")
+        return
+    if history_write:
+        execute_cli(root, source, baseline, "cli-history-write-rejected", "history window contains a business write")
         return
     positive = execute_cli(root, source, baseline, "cli-positive")
     if real_product:
@@ -857,12 +874,15 @@ def main():
     parser.add_argument("--node", required=True, type=Path)
     parser.add_argument("--sqlite-jar", type=Path)
     parser.add_argument("--real-product", action="store_true")
+    parser.add_argument("--history-write-control", action="store_true")
     parser.add_argument("--mvn", type=Path)
     parser.add_argument("--pnpm", type=Path)
     parser.add_argument("--frontend-dependencies", type=Path)
     parser.add_argument("--history-repo", type=Path, default=Path(__file__).resolve().parents[2])
     parser.add_argument("--single-navigation", action="store_true", help="run the real one-navigation rejection control")
     args = parser.parse_args()
+    if args.history_write_control and not args.real_product:
+        parser.error("history write control requires the real product isolation fixture")
     if args.real_product:
         if args.single_navigation or not args.mvn or not args.pnpm:
             parser.error("the real product control requires Maven and pnpm")
@@ -876,7 +896,8 @@ def main():
     if args.real_product:
         tools.update(mvn=str(args.mvn.resolve()), pnpm=str(args.pnpm.resolve()))
     smoke(args.output.resolve(), tools, args.history_repo.resolve(), single=args.single_navigation,
-          real_product=args.real_product, dependencies=args.frontend_dependencies.resolve() if args.frontend_dependencies else None)
+          real_product=args.real_product, dependencies=args.frontend_dependencies.resolve() if args.frontend_dependencies else None,
+          history_write=args.history_write_control)
     print("Infrastructure control completed; this report grants no stage admission.")
     return 0
 

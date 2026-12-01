@@ -221,6 +221,8 @@ def browser_observer(output, browser, backend, contract, tools, env):
         "slots": [row["id"] for row in contract["scenarios"] if row["strategy"] == "distinct"],
         "boundaries": {row["id"]: row["boundary"] for row in contract["scenarios"]
                        if product_mode and row["strategy"] == "distinct"},
+        "scenes": {row["id"]: row for row in contract["scenarios"]
+                   if product_mode and row["strategy"] == "distinct"},
         "state": None if product_mode else backend + contract["statePath"],
     })
     args = actual_argv(["node", str(Path(__file__).with_name("stage6_browser_observe.mjs")),
@@ -279,6 +281,9 @@ def runtime_steps(repo, source, definition, output, values, tools, env, perform)
                      "STAGE6_DATABASE": str(db)}
         if product_browser:
             cycle_env["STAGE6_PROXY_OBSERVATIONS"] = str(values["cycleOutput"] / "proxy")
+            cycle_env["STAGE6_PROXY_WINDOW"] = str(values["cycleOutput"] / "active-window.json")
+            # The key remains in the harness and the recorder's environment.
+            recorder_key = token_hex(24)
         with ExitStack() as services:
             transactions = []
             if "protocol" in contract:
@@ -299,6 +304,8 @@ def runtime_steps(repo, source, definition, output, values, tools, env, perform)
                 if role == "backend" and (product_browser or product_recovery):
                     service_env = {**cycle_env, "STUDIO_ADMIN_PASSWORD": local_password,
                                    "STUDIO_MODEL_KEY_FILE": str(output / "isolated.model.key")}
+                if role == "frontend" and product_browser:
+                    service_env = {**cycle_env, "STAGE6_AUTHORITY_KEY": recorder_key}
                 service = services.enter_context(launch(role, config, repo, output, values, tools, service_env, number))
                 cycle["services"][role] = service
                 cycle_env[f"STAGE6_{role.upper()}_URL"] = service["address"]
@@ -327,7 +334,11 @@ def runtime_steps(repo, source, definition, output, values, tools, env, perform)
                     observations["productAuthentication"] = authenticated
                     run_id = product.seed_information(client, backend) if contract["browser"].get("seed") == "information-demo" else ""
                     cycle_env["STAGE6_GASS_RUN"] = run_id
-                    observer_env = {**cycle_env, "STAGE6_GASS_BROWSER": "1", "STAGE6_GASS_COOKIE": "=".join(cookie)}
+                    credential = "=".join(cookie)
+                    observations["browserAuthority"] = product.authority(recorder_key, credential)
+                    observer_env = {**cycle_env, "STAGE6_GASS_BROWSER": "1", "STAGE6_GASS_COOKIE": credential,
+                                    "STAGE6_GASS_AUTHORITY": observations["browserAuthority"],
+                                    "STAGE6_OBSERVER_PYTHON": sys.executable}
                 with browser_observer(devtools, cycle_env["STAGE6_BROWSER_URL"], backend, contract["browser"], tools, observer_env) as target:
                     browser_env = {**cycle_env, "STAGE6_BROWSER_TARGET": target,
                                    "STAGE6_BROWSER_CHECKPOINTS": str(devtools / "requests")}
