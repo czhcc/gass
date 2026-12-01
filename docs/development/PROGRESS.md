@@ -299,4 +299,5 @@
 ## 第六阶段开工阻塞专项实施（待独立验证）
 
 - 负责人批准两层冻结流程及真实产品最小门禁适配。指南升级 V3.1，保留 V3.0 原字节、154 项检查、358 条原关联、65 个场景变体及 151 项最低覆盖。 [批准记录](acceptance/stage-06/pre-freeze-resolution-approval.json)
+- 基础设施候选为 `82ac18503f4df0e7beedb76808ed97e727684538`，两套完整 CLI 已用与该提交逐字节一致的 18 个保护文件复跑。81 项门禁和架构回归、175 项后端、86 项前端及 53 个独立历史用例通过。
 - 本轮开发自测完成两层冻结保护、真实认证和动态浏览器观测、真实 SQLite 故障回滚及双 JVM 同库恢复。隔离真实产品 CLI 与原隔离 CLI 均退出 0，`nextStageAllowed=false`。正式开工仍待独立验证、负责人对真实服务与预算的决定、重新登记及第一层批准。 [实施报告](acceptance/stage-06/pre-freeze-resolution-implementation.md) · [证据索引](acceptance/stage-06/resolution-evidence/evidence-index.json)
