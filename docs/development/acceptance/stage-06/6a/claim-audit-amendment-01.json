@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "stage": 6,
+  "revisionId": "claim-audit-amendment-01",
+  "status": "APPROVED_IN_PRINCIPLE_BLOCKED_BY_TRUSTED_GATE",
+  "applied": false,
+  "approval": {
+    "approverRole": "项目负责人",
+    "source": "本会话《GASS 6A 实施收尾及进入6B前处理指令》第二节",
+    "recordedAt": "2026-12-01T17:05:23.989115+08:00",
+    "timestampBasis": "收到负责人指令后的首次工作站时间",
+    "scope": "仅允许七项已报告设备断言兼容合法的 REASONING_REQUEST_CLAIMED，不变更原始业务标准及证据完整性。"
+  },
+  "version": {
+    "originalFreezeCommit": "78c45813ef1f356bf915c3d1df851342fb5952f0",
+    "originalContractSha256": "0005ce0841a1203755946da300cc2b2e3a014c09b54c2ed39dc8c0eee51dfcc4",
+    "originalApprovalSha256": "6c32753eb25465b05330e50dceb449e5e0c635a7d432b176737460881b7df00e",
+    "originalFrozenAt": "2026-12-01T15:55:34+08:00",
+    "actual6AStartAt": "2026-12-01T15:56:18+08:00",
+    "trustedInfrastructure": "6e35ba3cbbf98395efb6d10c3029e453784a04fd",
+    "appliedRevisionCommit": null,
+    "appliedRevisionSha256": null
+  },
+  "verificationId": "STAGE6-DEVICE-E2E",
+  "assertionIds": [
+    "e2e-n-observed",
+    "e2e-n-unaffected-E",
+    "s6-35-device-A-B-C-D-E",
+    "s6-35-external-import-explicit-approval",
+    "s6-35-observed",
+    "s6-36-different-coverage-fork",
+    "s6-38-observed"
+  ],
+  "observedLimits": [
+    "匹配器的固定 DEVICE_AUDIT_EVENTS 不包含 REASONING_REQUEST_CLAIMED，逐项追加该类型全部报 invalid frozen device event rules。",
+    "eventMatch.auxiliary 不是执行绑定白名单路径。原契约对照通过，更新七项后的最终输入报 frozen business contract differs from final manifest。",
+    "当前 auxiliary 只识别事件类型，不能检查领取身份、轮次、租约或尝试顺序。受保护的原始事件数组须完整保留。"
+  ],
+  "diffAndEvidence": {
+    "path": "evidence/claim-amendment-probe.json",
+    "sha256": "f69a2951771927ecd77ef0f35c840c886698c5a93d9fd3f6461619cb02d57524"
+  }
+}
