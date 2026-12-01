@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "stage": 6,
-  "status": "DRAFT_PENDING_OWNER_DECISIONS_AND_DEVICE_EVENT_ORACLE",
+  "status": "DRAFT_EXTERNAL_APPLICABILITY_RECORDED_DEVICE_GATE_BLOCKED",
   "preparedAt": "2026-12-01T13:44:40.536872+08:00",
   "frozenAt": null,
   "sourceDraft": {
@@ -66,7 +66,7 @@
       "admissionMode": "REQUIRED_STAGE_GATE_AND_INDEPENDENT_REVIEW",
       "substageSelfTestGrantsAdmission": false,
       "unifiedAcceptance": "6A、6B、6C完成后由独立 Reviewer 统一验收，核对累计及关闭缺陷，适用必验全部通过且无开放 BLOCKER/MAJOR，再执行正式 Stage Gate。",
-      "firstLayerDecisions": "真实服务、配置与预算待负责人批准。设备完整事件数组的类型化预期仍有独立可核验性缺口。",
+      "firstLayerDecisions": "三项真实服务条件的不适用决定已登记。确定性业务及本地协议预算待确认，12 个设备场景仍受可信门禁完整事件数组约束。",
       "independentVerificationPolicy": {
         "minimumEvidenceSources": {
           "BROWSER_TRACE": "真实 Chrome CDP、原生 EventSource、实际同源代理与同一 run 的独立 DOM 快照",
@@ -81,7 +81,7 @@
           "PROCESS_LOG": "对应真实浏览器或受管服务的原始进程日志"
         },
         "missingMandatoryEvidence": "BLOCKED",
-        "approvalHandling": "真实服务仅按负责人分别批准的实际范围；启用未验证为 BLOCKED",
+        "approvalHandling": "负责人已分别批准 S6-C01、S6-C02、S5-C01 在第六阶段为 NOT_APPLICABLE，保留条件检查及原要求。真实服务独立联调，具体配置、凭证引用、费用和资源限额另行批准。",
         "recoveryNote": "可信产品的 Action 收据断点仅证明该断点，研判、租约、审批、取消、分支等由关联的独立逐故障点运行和真实状态证据单独证明。",
         "baselineHistoryWitness": {
           "assertionId": "s6-34-history-no-write",
@@ -95,11 +95,76 @@
         },
         "scenarioOracles": {
           "path": "docs/development/acceptance/stage-06/business-contract-precheck/scene-oracles.json",
-          "sha256": "1f2802c4a3bd7a459325e77b372d091dcb3eb2f5901395cf0e9806c4b0d36e21"
+          "sha256": "2429ca86ca2c90c0504cb1a658661e60c37e59846d2b3f6c99b9ac3cd4c2162d"
         },
         "deviceFixture": {
           "path": "docs/development/acceptance/stage-06/business-contract-precheck/device-scenario.json",
           "sha256": "f686ac8c82e36f04a55bed4f3cc6e99a3b7780e8680b76580e09e109a8fcb903"
+        },
+        "externalIntegration": {
+          "separate": true,
+          "mandatoryForStageAdmission": false,
+          "goals": [
+            "连通性",
+            "协议兼容",
+            "基本业务处理能力",
+            "可观察性"
+          ],
+          "variableObservations": [
+            "执行路径",
+            "响应文本",
+            "返回数据",
+            "事件数量"
+          ],
+          "deterministicRequirementsRetained": [
+            "确定性 LLM Mock",
+            "AgentScope SDK 本地协议及真实工具调用",
+            "本地 MCP 实际协议",
+            "异常、超时、限流和重试",
+            "模型、研判、委派及成功 Action 预算",
+            "权限隔离、安全、非法参数、事务、状态、幂等、严格逻辑时钟、故障恢复",
+            "外部知识导入、来源、审批及禁止外部写回",
+            "全部原业务及历史累计回归"
+          ],
+          "defectHandling": "实际联调发现 GASS 自身缺陷按正常流程登记和修复，重大缺陷不得隐藏。"
+        },
+        "localRegressionBindings": {
+          "STAGE6-REQUEST": {
+            "existingChecks": [
+              "S6-02",
+              "S6-16",
+              "S6-19",
+              "S6-22"
+            ],
+            "controlledWitness": "????? Mock ? AgentScope SDK ??????????????????????????????????????????????????????"
+          },
+          "STAGE5-MCP-CONTRACT": {
+            "existingChecks": [
+              "S5-18"
+            ],
+            "controlledWitness": "?? MCP ?????????????????????????????????????????"
+          },
+          "STAGE6-AUTHORITY": {
+            "existingChecks": [
+              "S6-03",
+              "S6-17",
+              "S6-22"
+            ],
+            "controlledWitness": "??????????????????????"
+          },
+          "STAGE6-BROWSER": {
+            "existingChecks": [
+              "S6-27",
+              "S6-28"
+            ],
+            "controlledWitness": "?????????????????????????"
+          },
+          "STAGE5-IMPORT": {
+            "existingChecks": [
+              "G-10"
+            ],
+            "controlledWitness": "???????????????????????????"
+          }
         }
       }
     },
@@ -6691,56 +6756,63 @@
       },
       {
         "id": "EXTERNAL-MODEL",
-        "proposedEnabled": null,
-        "approvalStatus": "PENDING_OWNER_DECISION",
+        "proposedEnabled": false,
+        "approvalStatus": "APPROVED",
         "governsChecks": [
           "S6-C01"
         ],
         "service": null,
         "budget": null,
-        "recommendation": "INCLUDE",
-        "serviceRequirements": {
-          "mode": "REAL_LLM",
-          "existingSdkPath": "AgentScope OpenAIChatModel / OPENAI_CHAT",
-          "pending": [
-            "实际 providerKey/模型 ID/版本",
-            "批准的实际端点与出站范围",
-            "运行时凭证引用",
-            "可验证模型响应与 SDK 实测",
-            "费用上限和有限任务输入"
+        "enabled": false,
+        "approval": {
+          "approverRole": "项目负责人",
+          "source": "本会话项目负责人指令《补充要求：调整外部服务验收策略》第2节",
+          "approvedAt": "2026-12-01T14:44:34.263492+08:00",
+          "enabled": false,
+          "timestampBasis": "收到明确决定后本次首次记录的工作站时间，时间精度保留到微秒",
+          "decisions": [
+            {
+              "checkId": "S6-C01",
+              "status": "NOT_APPLICABLE",
+              "reason": "真实 LLM 受模型和外部服务环境影响，单独联调。确定性 Mock、AgentScope SDK 本地协议、工具调用、错误处理和模型/研判/委派预算仍强制验证。"
+            }
           ]
         },
-        "budgetRecommendation": {
-          "maxOutputTokensPerCall": 4096,
-          "maxModelRequestsPerRun": 50,
-          "maxActiveRuntimeSeconds": 600,
-          "enforceTotalOutputReservation": true,
-          "maxReservedOutputTokensPerRun": 100000,
-          "maxReasoningRequestsPerRun": 20,
-          "maxDelegationsPerReasoningRequest": 5
-        },
-        "enabled": null,
-        "approval": null
+        "applicability": "NOT_APPLICABLE",
+        "reason": "真实 LLM 受模型和外部服务环境影响，单独联调。确定性 Mock、AgentScope SDK 本地协议、工具调用、错误处理和模型/研判/委派预算仍强制验证。"
       },
       {
         "id": "EXTERNAL-MCP",
-        "proposedEnabled": null,
-        "approvalStatus": "PENDING_OWNER_DECISION",
+        "proposedEnabled": false,
+        "approvalStatus": "APPROVED",
         "governsChecks": [
           "S6-C02",
           "S5-C01"
         ],
         "service": null,
         "budget": null,
-        "recommendation": "EXCLUDE",
-        "rationale": "当前验收建议先完成本地协议、只读与鉴权强制项；是否实际登记 N/A 由项目负责人另行确认。",
-        "whenEnabled": [
-          "真实只读端点、provider/认证引用",
-          "只读工具映射与出站范围",
-          "调用/数据上限、费用预算和脱敏授权"
-        ],
-        "enabled": null,
-        "approval": null
+        "enabled": false,
+        "approval": {
+          "approverRole": "项目负责人",
+          "source": "本会话项目负责人指令《补充要求：调整外部服务验收策略》第2节",
+          "approvedAt": "2026-12-01T14:44:34.263492+08:00",
+          "enabled": false,
+          "timestampBasis": "收到明确决定后本次首次记录的工作站时间，时间精度保留到微秒",
+          "decisions": [
+            {
+              "checkId": "S6-C02",
+              "status": "NOT_APPLICABLE",
+              "reason": "真实业务 MCP 受外部环境和获准真实数据范围影响，单独联调。本地 MCP 真实协议、只读权限、导入、来源、审批及禁止外部写回仍强制验证。"
+            },
+            {
+              "checkId": "S5-C01",
+              "status": "NOT_APPLICABLE",
+              "reason": "项目负责人对第六阶段累计真实业务源重新明确批准排除。原阶段五决定和验收要求原样保留，本地 MCP、来源、权限和累计回归仍强制。"
+            }
+          ]
+        },
+        "applicability": "NOT_APPLICABLE",
+        "reason": "真实业务 MCP 受外部环境和获准真实数据范围影响，单独联调。本地 MCP 真实协议、只读权限、导入、来源、审批及禁止外部写回仍强制验证。 项目负责人对第六阶段累计真实业务源重新明确批准排除。原阶段五决定和验收要求原样保留，本地 MCP、来源、权限和累计回归仍强制。"
       }
     ],
     "verification": [
@@ -17292,14 +17364,8 @@
           "stage6BusinessCounters": "独立持久计量已接纳研判和委派以及成功提交的 Action，重放同一幂等键/事务不追加计量。被拒绝和回滚不计为成功。",
           "retries": "第一次失败后最多两次。同一研判仍使用原请求 identity，按实际调用扣模型与总额度。重新验证 lease/授权/版本及余额后才执行。",
           "firstLimitStops": "每次预留和业务计数分别检查；任一适用的金额、时间、次数、Token 或业务限额达到，持久化停止原因、待处理数及已提交效果。",
-          "proposedLiveCostLimits": {
-            "currency": "USD",
-            "perIsolatedRun": 2,
-            "perCampaign": 5,
-            "maxCampaignRuns": 3,
-            "estimate": "按批准 provider 的实际输入/输出单价和请求预估最大额先核算；每次实际计量含重试。",
-            "ownerApproval": "PENDING"
-          }
+          "ownerApproval": "PENDING",
+          "liveIntegrationCosts": "真实费用及资源按独立联调项目另批，非第六阶段确定性预算或开工前置项。"
         }
       }
     },
@@ -17351,9 +17417,9 @@
       "requiredBrowser": "实际 CDP 导航、窗口、HTTP/SSE、DOM、真实后端状态；缺环境为 BLOCKED。",
       "requiredRecovery": "实际故障、双 JVM 同一数据库、前后快照及收据/队列对账；缺环境为 BLOCKED。",
       "regressionWithoutRuntime": "实际命令日志测量绑定夹具、JUnit 套件及用例；STATE_TRACE 与已批准预期对账，正式累计使用 historical-regression。",
-      "conditionalApprovals": "分别批准，两者不继承阶段5状态；明确批准排除才 N/A，启用而未验证为 BLOCKED。",
+      "conditionalApprovals": "负责人已分别批准 S6-C01、S6-C02、S5-C01 在第六阶段为 NOT_APPLICABLE，保留条件检查及原要求。真实服务独立联调，具体配置、凭证引用、费用和资源限额另行批准。",
       "testData": "独立合成或脱敏数据、只读真实源、无外部写回；凭证仅运行时安全引用。",
-      "fixtureBinding": "本草案保留可执行命令形状、场景、证据类别及断言标识。空的批准/夹具、实际路径与具体投影均是冻结前须解决的绑定。"
+      "fixtureBinding": "第一层固定独立输入、业务预期、断言和原始证据。已批准的具体命令、测试方法、路径和选择器按 6A～6C 绑定，第二层冻结前逐项核验。"
     },
     "historicalFixtureSources": {
       "stage5CloseoutIndex": {
@@ -20971,5 +21037,11 @@
   "previousDraft": {
     "path": "docs/development/acceptance/stage-06/business-contract-precheck/history/3785c77685a5a3df91ccdcd216fe457c0188c69822f26b33962361eadd1662bc/business-contract.draft.json",
     "sha256": "3785c77685a5a3df91ccdcd216fe457c0188c69822f26b33962361eadd1662bc"
+  },
+  "revisionSource": {
+    "previousDraftSha256": "ff072a12107f904694a8dcb6584f01e4d255ec71a5587550d5f833d1b7b89903",
+    "preparedCommit": "2812f67f5407747aad1c8fed2cae8e4561f5093b",
+    "externalApplicabilityDecision": "本会话项目负责人指令《补充要求：调整外部服务验收策略》第2节",
+    "recordedAt": "2026-12-01T14:44:34.263492+08:00"
   }
 }

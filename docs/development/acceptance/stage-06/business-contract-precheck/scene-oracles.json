@@ -1114,7 +1114,68 @@
         "runId"
       ],
       "additionalMandatoryEvidence": "设备 checkpoint 前后 JSON、抽取并复算持久业务事件、独立 Mock/Provider、真实收据和权限。",
-      "observationLimit": "原始 /events 完整数组需要精确长度、顺序及元素字段。现有状态不携带 query/receipts，独立 Reviewer 能复核业务子序列和各原件，但不能替代该强制类型化数组。"
+      "observationLimit": "原始 /events 完整数组需要精确长度、顺序及元素字段。现有状态不携带 query/receipts，独立 Reviewer 能复核业务子序列和各原件，但不能替代该强制类型化数组。",
+      "eventReconciliation": {
+        "scope": "设备主链独立运行，从初始化到 T3/v6。对照实际运行 ID、原始事件与 SQLite 收据。",
+        "criticalTimeline": [
+          {
+            "time": 0,
+            "count": 1,
+            "event": "A 成功故障至 DOWN",
+            "cause": "合法操作人故障输入"
+          },
+          {
+            "time": 1,
+            "count": 1,
+            "event": "B 规则传播至 DOWN",
+            "cause": "A 的已提交变化"
+          },
+          {
+            "time": 1,
+            "count": 1,
+            "event": "接纳持久研判并保留请求身份",
+            "cause": "B 的已提交变化及 request-backup"
+          },
+          {
+            "time": 1,
+            "count": 1,
+            "event": "D 由批准导入至 STANDBY，提交 v3",
+            "cause": "对指定只读候选的显式批准且发生在导入之前"
+          },
+          {
+            "time": 1,
+            "count": 1,
+            "event": "D 成功激活至 ACTIVE，提交 v4",
+            "cause": "导入后基于当前租约、授权及 v3 的许可提案"
+          },
+          {
+            "time": 2,
+            "count": 1,
+            "event": "C 先 STOPPED，提交 v5",
+            "cause": "B 失效的 settle-c"
+          },
+          {
+            "time": 2,
+            "count": 1,
+            "event": "C 再 RUNNING，提交 v6",
+            "cause": "D 成功激活的 restore-c"
+          },
+          {
+            "time": 3,
+            "count": 1,
+            "event": "固定 T3 评价观察，局部证据支持 C=RUNNING",
+            "cause": "预置 FIXTURE_EVALUATION_TICK 和当前授权状态"
+          }
+        ],
+        "forbidden": [
+          "E 的业务变更",
+          "重复研判接纳、导入、激活或规则提交",
+          "未批准导入",
+          "导入直接触发 ECA 或推进逻辑时间",
+          "外部写回",
+          "PARTIAL 支持全图完成"
+        ]
+      }
     },
     {
       "verificationId": "STAGE6-DEVICE-E2E",
@@ -1315,7 +1376,68 @@
         "runId"
       ],
       "additionalMandatoryEvidence": "设备 checkpoint 前后 JSON、抽取并复算持久业务事件、独立 Mock/Provider、真实收据和权限。",
-      "observationLimit": "原始 /events 完整数组需要精确长度、顺序及元素字段。现有状态不携带 query/receipts，独立 Reviewer 能复核业务子序列和各原件，但不能替代该强制类型化数组。"
+      "observationLimit": "原始 /events 完整数组需要精确长度、顺序及元素字段。现有状态不携带 query/receipts，独立 Reviewer 能复核业务子序列和各原件，但不能替代该强制类型化数组。",
+      "eventReconciliation": {
+        "scope": "设备主链独立运行，从初始化到 T3/v6。对照实际运行 ID、原始事件与 SQLite 收据。",
+        "criticalTimeline": [
+          {
+            "time": 0,
+            "count": 1,
+            "event": "A 成功故障至 DOWN",
+            "cause": "合法操作人故障输入"
+          },
+          {
+            "time": 1,
+            "count": 1,
+            "event": "B 规则传播至 DOWN",
+            "cause": "A 的已提交变化"
+          },
+          {
+            "time": 1,
+            "count": 1,
+            "event": "接纳持久研判并保留请求身份",
+            "cause": "B 的已提交变化及 request-backup"
+          },
+          {
+            "time": 1,
+            "count": 1,
+            "event": "D 由批准导入至 STANDBY，提交 v3",
+            "cause": "对指定只读候选的显式批准且发生在导入之前"
+          },
+          {
+            "time": 1,
+            "count": 1,
+            "event": "D 成功激活至 ACTIVE，提交 v4",
+            "cause": "导入后基于当前租约、授权及 v3 的许可提案"
+          },
+          {
+            "time": 2,
+            "count": 1,
+            "event": "C 先 STOPPED，提交 v5",
+            "cause": "B 失效的 settle-c"
+          },
+          {
+            "time": 2,
+            "count": 1,
+            "event": "C 再 RUNNING，提交 v6",
+            "cause": "D 成功激活的 restore-c"
+          },
+          {
+            "time": 3,
+            "count": 1,
+            "event": "固定 T3 评价观察，局部证据支持 C=RUNNING",
+            "cause": "预置 FIXTURE_EVALUATION_TICK 和当前授权状态"
+          }
+        ],
+        "forbidden": [
+          "E 的业务变更",
+          "重复研判接纳、导入、激活或规则提交",
+          "未批准导入",
+          "导入直接触发 ECA 或推进逻辑时间",
+          "外部写回",
+          "PARTIAL 支持全图完成"
+        ]
+      }
     },
     {
       "verificationId": "STAGE6-DEVICE-E2E",
@@ -1533,7 +1655,34 @@
         "relations"
       ],
       "additionalMandatoryEvidence": "各运行独立窗口、真实分支点、父子快照、来源、规则及覆盖修订，比较前后只读。",
-      "observationLimit": "原始 /events 完整数组需要精确长度、顺序及元素字段。现有状态不携带 query/receipts，独立 Reviewer 能复核业务子序列和各原件，但不能替代该强制类型化数组。"
+      "observationLimit": "原始 /events 完整数组需要精确长度、顺序及元素字段。现有状态不携带 query/receipts，独立 Reviewer 能复核业务子序列和各原件，但不能替代该强制类型化数组。",
+      "eventReconciliation": {
+        "scope": "同知识基线 T1/v3 分支，每个运行分开采集并独立回溯父截点。",
+        "experimental": {
+          "orderedEffects": [
+            "T1 激活 D 至 v4",
+            "T2 C STOPPED 至 v5",
+            "T2 C RUNNING 至 v6",
+            "T3 证据支持 C=RUNNING"
+          ],
+          "countPerEffect": 1,
+          "causes": "D 激活才产生 restore-c，settle-c 源于已继承的 B 失效"
+        },
+        "control": {
+          "orderedEffects": [
+            "T2 C STOPPED 至 v4",
+            "T3 证据支持 C=STOPPED"
+          ],
+          "countPerEffect": 1,
+          "causes": "只结算共有的 settle-c"
+        },
+        "forbidden": [
+          "控制支出现 D 激活或 C 恢复",
+          "继承父未来事件或活动租约",
+          "跨支修改",
+          "回放引起 Action、模型或 Provider 调用"
+        ]
+      }
     },
     {
       "verificationId": "STAGE6-DEVICE-E2E",
@@ -1735,7 +1884,24 @@
         "simulationTime"
       ],
       "additionalMandatoryEvidence": "各运行独立窗口、真实分支点、父子快照、来源、规则及覆盖修订，比较前后只读。",
-      "observationLimit": "原始 /events 完整数组需要精确长度、顺序及元素字段。现有状态不携带 query/receipts，独立 Reviewer 能复核业务子序列和各原件，但不能替代该强制类型化数组。"
+      "observationLimit": "原始 /events 完整数组需要精确长度、顺序及元素字段。现有状态不携带 query/receipts，独立 Reviewer 能复核业务子序列和各原件，但不能替代该强制类型化数组。",
+      "eventReconciliation": {
+        "scope": "同一运行 T1/v2 待确认至 T1/v3，按待确认前后独立事件坐标对账。",
+        "orderedEffects": [
+          "预览 D，图谱无 D",
+          "授权人员确认正确候选",
+          "唯一导入 D 和 D-C，T1 不变"
+        ],
+        "committedImports": 1,
+        "cause": "导入必须关联实际批准和已核对的候选来源",
+        "forbidden": [
+          "拒绝、过期、版本冲突或未授权导致导入",
+          "重复导入",
+          "导入新增 ECA 业务效果或推进时间",
+          "外部写回"
+        ],
+        "control": "另一分支未导入，UNKNOWN 保持。导入支为 PARTIAL，来源与修订可区分，导入不计入业务收益。"
+      }
     },
     {
       "verificationId": "STAGE6-DEVICE-E2E",
@@ -1772,7 +1938,25 @@
         "relations"
       ],
       "additionalMandatoryEvidence": "独立校验实际 proof、查询参数、完成事件、权限、时间和覆盖。复用第三阶段及第五阶段原样回归。",
-      "observationLimit": "原始 /events 完整数组需要精确长度、顺序及元素字段。现有状态不携带 query/receipts，独立 Reviewer 能复核业务子序列和各原件，但不能替代该强制类型化数组。"
+      "observationLimit": "原始 /events 完整数组需要精确长度、顺序及元素字段。现有状态不携带 query/receipts，独立 Reviewer 能复核业务子序列和各原件，但不能替代该强制类型化数组。",
+      "eventReconciliation": {
+        "scope": "逐个原样语料单独运行，固定评价 T0/v0，并沿用原始 14+6+19 与点查的各自 oracle。",
+        "orderedEffects": [
+          "实际查询落盘并绑定有效参数",
+          "服务端核对同一时点、权限、终点域和覆盖",
+          "仅有效证明可产生一次目标完成效果"
+        ],
+        "completionEffectsPerFixture": {
+          "legitimate": 1,
+          "rejected": 0
+        },
+        "forbidden": [
+          "窄证据完成全终点目标",
+          "过期、截断或越权证据完成目标",
+          "外部覆盖不足时升级局部证据",
+          "图谱业务写入"
+        ]
+      }
     },
     {
       "verificationId": "STAGE6-DEVICE-E2E",
@@ -2098,7 +2282,25 @@
         "relations"
       ],
       "additionalMandatoryEvidence": "需要独立真实双 JVM、同 SQLite、逐故障点及实际队列/Action 收据；对照无故障轨迹。",
-      "observationLimit": "原始 /events 完整数组需要精确长度、顺序及元素字段。现有状态不携带 query/receipts，独立 Reviewer 能复核业务子序列和各原件，但不能替代该强制类型化数组。"
+      "observationLimit": "原始 /events 完整数组需要精确长度、顺序及元素字段。现有状态不携带 query/receipts，独立 Reviewer 能复核业务子序列和各原件，但不能替代该强制类型化数组。",
+      "eventReconciliation": {
+        "scope": "已成功激活后、研判完成前中断，从 T1/v4 恢复至 T3/v6。",
+        "orderedEffects": [
+          "激活 D 的同一收据已经提交",
+          "真实 JVM 停止并以第二个 JVM 重开同一 SQLite",
+          "恢复原待办",
+          "T2 C 先停后恢复各一次",
+          "T3 评价与无故障对照一致"
+        ],
+        "totalSuccessfulActivations": 1,
+        "cause": "恢复使用原工作身份及已提交的操作收据",
+        "forbidden": [
+          "丢失待办",
+          "第二次激活成功收据",
+          "取消或拒绝后继续变更",
+          "过期、越权或超预算仍有业务效果"
+        ]
+      }
     },
     {
       "verificationId": "STAGE6-DEVICE-E2E",
@@ -2316,7 +2518,34 @@
         "relations"
       ],
       "additionalMandatoryEvidence": "各运行独立窗口、真实分支点、父子快照、来源、规则及覆盖修订，比较前后只读。",
-      "observationLimit": "原始 /events 完整数组需要精确长度、顺序及元素字段。现有状态不携带 query/receipts，独立 Reviewer 能复核业务子序列和各原件，但不能替代该强制类型化数组。"
+      "observationLimit": "原始 /events 完整数组需要精确长度、顺序及元素字段。现有状态不携带 query/receipts，独立 Reviewer 能复核业务子序列和各原件，但不能替代该强制类型化数组。",
+      "eventReconciliation": {
+        "scope": "同知识基线 T1/v3 分支，每个运行分开采集并独立回溯父截点。",
+        "experimental": {
+          "orderedEffects": [
+            "T1 激活 D 至 v4",
+            "T2 C STOPPED 至 v5",
+            "T2 C RUNNING 至 v6",
+            "T3 证据支持 C=RUNNING"
+          ],
+          "countPerEffect": 1,
+          "causes": "D 激活才产生 restore-c，settle-c 源于已继承的 B 失效"
+        },
+        "control": {
+          "orderedEffects": [
+            "T2 C STOPPED 至 v4",
+            "T3 证据支持 C=STOPPED"
+          ],
+          "countPerEffect": 1,
+          "causes": "只结算共有的 settle-c"
+        },
+        "forbidden": [
+          "控制支出现 D 激活或 C 恢复",
+          "继承父未来事件或活动租约",
+          "跨支修改",
+          "回放引起 Action、模型或 Provider 调用"
+        ]
+      }
     },
     {
       "verificationId": "STAGE6-DEVICE-E2E",
@@ -2485,7 +2714,25 @@
         "runId"
       ],
       "additionalMandatoryEvidence": "设备 checkpoint 前后 JSON、抽取并复算持久业务事件、独立 Mock/Provider、真实收据和权限。",
-      "observationLimit": "原始 /events 完整数组需要精确长度、顺序及元素字段。现有状态不携带 query/receipts，独立 Reviewer 能复核业务子序列和各原件，但不能替代该强制类型化数组。"
+      "observationLimit": "原始 /events 完整数组需要精确长度、顺序及元素字段。现有状态不携带 query/receipts，独立 Reviewer 能复核业务子序列和各原件，但不能替代该强制类型化数组。",
+      "eventReconciliation": {
+        "scope": "关闭 REQUEST_AGENT 与文字目标，纯规则对照 T0/v0 到 T3/v3。",
+        "orderedEffects": [
+          "T0 A DOWN",
+          "T1 B DOWN，因果指向 A",
+          "T2 C STOPPED，因果指向 B",
+          "T3 结构化评价为 C STOPPED"
+        ],
+        "countPerEffect": 1,
+        "reasoningRequests": 0,
+        "modelCalls": 0,
+        "providerCalls": 0,
+        "forbidden": [
+          "D 导入、激活或触发 restore-c",
+          "E 的业务变更",
+          "同源事件重复产生业务效果"
+        ]
+      }
     },
     {
       "verificationId": "STAGE6-DEVICE-E2E",
@@ -2686,7 +2933,68 @@
         "runId"
       ],
       "additionalMandatoryEvidence": "设备 checkpoint 前后 JSON、抽取并复算持久业务事件、独立 Mock/Provider、真实收据和权限。",
-      "observationLimit": "原始 /events 完整数组需要精确长度、顺序及元素字段。现有状态不携带 query/receipts，独立 Reviewer 能复核业务子序列和各原件，但不能替代该强制类型化数组。"
+      "observationLimit": "原始 /events 完整数组需要精确长度、顺序及元素字段。现有状态不携带 query/receipts，独立 Reviewer 能复核业务子序列和各原件，但不能替代该强制类型化数组。",
+      "eventReconciliation": {
+        "scope": "设备主链独立运行，从初始化到 T3/v6。对照实际运行 ID、原始事件与 SQLite 收据。",
+        "criticalTimeline": [
+          {
+            "time": 0,
+            "count": 1,
+            "event": "A 成功故障至 DOWN",
+            "cause": "合法操作人故障输入"
+          },
+          {
+            "time": 1,
+            "count": 1,
+            "event": "B 规则传播至 DOWN",
+            "cause": "A 的已提交变化"
+          },
+          {
+            "time": 1,
+            "count": 1,
+            "event": "接纳持久研判并保留请求身份",
+            "cause": "B 的已提交变化及 request-backup"
+          },
+          {
+            "time": 1,
+            "count": 1,
+            "event": "D 由批准导入至 STANDBY，提交 v3",
+            "cause": "对指定只读候选的显式批准且发生在导入之前"
+          },
+          {
+            "time": 1,
+            "count": 1,
+            "event": "D 成功激活至 ACTIVE，提交 v4",
+            "cause": "导入后基于当前租约、授权及 v3 的许可提案"
+          },
+          {
+            "time": 2,
+            "count": 1,
+            "event": "C 先 STOPPED，提交 v5",
+            "cause": "B 失效的 settle-c"
+          },
+          {
+            "time": 2,
+            "count": 1,
+            "event": "C 再 RUNNING，提交 v6",
+            "cause": "D 成功激活的 restore-c"
+          },
+          {
+            "time": 3,
+            "count": 1,
+            "event": "固定 T3 评价观察，局部证据支持 C=RUNNING",
+            "cause": "预置 FIXTURE_EVALUATION_TICK 和当前授权状态"
+          }
+        ],
+        "forbidden": [
+          "E 的业务变更",
+          "重复研判接纳、导入、激活或规则提交",
+          "未批准导入",
+          "导入直接触发 ECA 或推进逻辑时间",
+          "外部写回",
+          "PARTIAL 支持全图完成"
+        ]
+      }
     },
     {
       "verificationId": "STAGE6-DEVICE-E2E",
@@ -2887,7 +3195,68 @@
         "runId"
       ],
       "additionalMandatoryEvidence": "设备 checkpoint 前后 JSON、抽取并复算持久业务事件、独立 Mock/Provider、真实收据和权限。",
-      "observationLimit": "原始 /events 完整数组需要精确长度、顺序及元素字段。现有状态不携带 query/receipts，独立 Reviewer 能复核业务子序列和各原件，但不能替代该强制类型化数组。"
+      "observationLimit": "原始 /events 完整数组需要精确长度、顺序及元素字段。现有状态不携带 query/receipts，独立 Reviewer 能复核业务子序列和各原件，但不能替代该强制类型化数组。",
+      "eventReconciliation": {
+        "scope": "设备主链独立运行，从初始化到 T3/v6。对照实际运行 ID、原始事件与 SQLite 收据。",
+        "criticalTimeline": [
+          {
+            "time": 0,
+            "count": 1,
+            "event": "A 成功故障至 DOWN",
+            "cause": "合法操作人故障输入"
+          },
+          {
+            "time": 1,
+            "count": 1,
+            "event": "B 规则传播至 DOWN",
+            "cause": "A 的已提交变化"
+          },
+          {
+            "time": 1,
+            "count": 1,
+            "event": "接纳持久研判并保留请求身份",
+            "cause": "B 的已提交变化及 request-backup"
+          },
+          {
+            "time": 1,
+            "count": 1,
+            "event": "D 由批准导入至 STANDBY，提交 v3",
+            "cause": "对指定只读候选的显式批准且发生在导入之前"
+          },
+          {
+            "time": 1,
+            "count": 1,
+            "event": "D 成功激活至 ACTIVE，提交 v4",
+            "cause": "导入后基于当前租约、授权及 v3 的许可提案"
+          },
+          {
+            "time": 2,
+            "count": 1,
+            "event": "C 先 STOPPED，提交 v5",
+            "cause": "B 失效的 settle-c"
+          },
+          {
+            "time": 2,
+            "count": 1,
+            "event": "C 再 RUNNING，提交 v6",
+            "cause": "D 成功激活的 restore-c"
+          },
+          {
+            "time": 3,
+            "count": 1,
+            "event": "固定 T3 评价观察，局部证据支持 C=RUNNING",
+            "cause": "预置 FIXTURE_EVALUATION_TICK 和当前授权状态"
+          }
+        ],
+        "forbidden": [
+          "E 的业务变更",
+          "重复研判接纳、导入、激活或规则提交",
+          "未批准导入",
+          "导入直接触发 ECA 或推进逻辑时间",
+          "外部写回",
+          "PARTIAL 支持全图完成"
+        ]
+      }
     },
     {
       "verificationId": "STAGE6-DEVICE-E2E",
@@ -3056,7 +3425,25 @@
         "runId"
       ],
       "additionalMandatoryEvidence": "设备 checkpoint 前后 JSON、抽取并复算持久业务事件、独立 Mock/Provider、真实收据和权限。",
-      "observationLimit": "原始 /events 完整数组需要精确长度、顺序及元素字段。现有状态不携带 query/receipts，独立 Reviewer 能复核业务子序列和各原件，但不能替代该强制类型化数组。"
+      "observationLimit": "原始 /events 完整数组需要精确长度、顺序及元素字段。现有状态不携带 query/receipts，独立 Reviewer 能复核业务子序列和各原件，但不能替代该强制类型化数组。",
+      "eventReconciliation": {
+        "scope": "关闭 REQUEST_AGENT 与文字目标，纯规则对照 T0/v0 到 T3/v3。",
+        "orderedEffects": [
+          "T0 A DOWN",
+          "T1 B DOWN，因果指向 A",
+          "T2 C STOPPED，因果指向 B",
+          "T3 结构化评价为 C STOPPED"
+        ],
+        "countPerEffect": 1,
+        "reasoningRequests": 0,
+        "modelCalls": 0,
+        "providerCalls": 0,
+        "forbidden": [
+          "D 导入、激活或触发 restore-c",
+          "E 的业务变更",
+          "同源事件重复产生业务效果"
+        ]
+      }
     },
     {
       "verificationId": "STAGE6-DEVICE-E2E",
@@ -3258,7 +3645,23 @@
         "simulationTime"
       ],
       "additionalMandatoryEvidence": "实际浏览器交易和原始只读请求、合法/拒绝/回退收据以及数据库导入和调度计数。",
-      "observationLimit": "原始 /events 完整数组需要精确长度、顺序及元素字段。现有状态不携带 query/receipts，独立 Reviewer 能复核业务子序列和各原件，但不能替代该强制类型化数组。"
+      "observationLimit": "原始 /events 完整数组需要精确长度、顺序及元素字段。现有状态不携带 query/receipts，独立 Reviewer 能复核业务子序列和各原件，但不能替代该强制类型化数组。",
+      "eventReconciliation": {
+        "scope": "同一运行 T1/v2 待确认至 T1/v3，按待确认前后独立事件坐标对账。",
+        "orderedEffects": [
+          "预览 D，图谱无 D",
+          "授权人员确认正确候选",
+          "唯一导入 D 和 D-C，T1 不变"
+        ],
+        "committedImports": 1,
+        "cause": "导入必须关联实际批准和已核对的候选来源",
+        "forbidden": [
+          "拒绝、过期、版本冲突或未授权导致导入",
+          "重复导入",
+          "导入新增 ECA 业务效果或推进时间",
+          "外部写回"
+        ]
+      }
     },
     {
       "verificationId": "STAGE6-DEVICE-E2E",
@@ -3414,6 +3817,6 @@
       "s6-35-external-import-explicit-approval"
     ],
     "gateBehavior": "stage6_evidence.projection 逐项比较列表长度、顺序及字段，stage6_product.verify_browser 注入整段持久 /events。现有独立原件可验证业务有序子序列，无接口可把它作为 after.events 的合法见证。",
-    "authorizedDecisionRequired": "保留每组缺口的 before/after、preserve、已固定业务预期及原证据强度。完整数组未获独立可复算定义前不冻结。有需要时先向负责人提交兼容决策，任何可信工具调整另行审批。"
+    "authorizedDecisionRequired": "负责人要求保留可信门禁，12 项独立业务语义已登记用于对账。依现有规则仍需要独立完整、精确数组，不得把关键子序列或 Reviewer 结论填入 after.events，也不得将该差距当作物理绑定延期。"
   }
 }

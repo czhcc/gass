@@ -332,3 +332,8 @@
 - 修订草案 SHA-256 为 `ff072a12107f904694a8dcb6584f01e4d255ec71a5587550d5f833d1b7b89903`。原草案、摘要和预检保留。独立 Reviewer 核对原 154 项标准、358 条关联、65 个变体、151 项最低覆盖和 18 个受保护文件。首层保护实测 2 个正例通过、163 个反例拒绝。 [修订草案](acceptance/stage-06/business-contract.draft.json) · [原草案归档](acceptance/stage-06/business-contract-precheck/history/3785c77685a5a3df91ccdcd216fe457c0188c69822f26b33962361eadd1662bc/business-contract.draft.json) · [独立预检](acceptance/stage-06/business-contract-precheck/review.md)
 - 60 个浏览器断言已登记独立输入、正反向预期及观测来源，14 个设备场景已有前后状态和 preserve。银行一分转账与静态历史回放可独立推导完整事件数组，另外 12 项仍须补齐可信设备门禁要求的完整数组预期。448 个执行绑定路径允许按 6A～6C 落实，保留各研判故障的真实进程证据。 [逐场景索引](acceptance/stage-06/business-contract-precheck/scene-oracles.json) · [设备夹具](acceptance/stage-06/business-contract-precheck/device-scenario.json) · [逐路径计划](acceptance/stage-06/execution-binding-plan.json)
 - 第一层状态为 `FIRST_LAYER_FREEZE_BLOCKED`。真实服务适用性及 4,096 Token 和其他专项预算继续待批准。两层冻结及 6A 开工均待后续授权。 [待决事项](acceptance/stage-06/business-contract-precheck/owner-decisions.md)
+
+## 第六阶段外部服务适用性决定
+
+- 负责人已批准 S6-C01、S6-C02、S5-C01 在本阶段不适用，保留检查及原要求。可信门禁口径预检为 151 项适用、3 项不适用，确定性 Mock、AgentScope SDK 本地协议、本地 MCP、失败及安全对照和累计回归继续强制。真实联调单独批准。 [最终批准材料](acceptance/stage-06/business-contract-precheck/owner-decisions.md)
+- 12 项设备场景已补齐独立业务事件对账语义，现行可信门禁仍要求完整数组。修订草案 SHA-256 为 `e44de65176d581cd75498962e09885da1093f9ca7f915983dc7c05c09a9c33b2`。首层仍为 `FIRST_LAYER_FREEZE_BLOCKED`，确定性业务预算待确认，两层未冻结，6A 未开工。 [草案](acceptance/stage-06/business-contract.draft.json) · [场景索引](acceptance/stage-06/business-contract-precheck/scene-oracles.json)
