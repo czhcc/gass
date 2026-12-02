@@ -1,0 +1,108 @@
+{
+  "runProofs": {
+    "browserRun": {
+      "runId": "e179e543-c516-4517-b823-4fc0be20d0d4",
+      "journalSha256": "4aaf897c5e6a6a6fc3133c16cb81be50e2b20edc93015d21e5f27f4c2a3e0664",
+      "eventCount": 127,
+      "bound": {
+        "approval-request": 46,
+        "local-graph": 37,
+        "master-complete": 73
+      },
+      "consumed": [
+        28,
+        29,
+        50,
+        52,
+        57,
+        62,
+        81,
+        82
+      ],
+      "identities": {
+        "ruleId": {
+          "settle-c": "f62fd98c-f6a0-486d-a201-c038db32d431",
+          "restore-c": "0b1ff5b8-42e6-4548-b0f1-e4af98449c35",
+          "propagate-b": "280639c1-0c2f-4120-a910-39f67d95d640",
+          "request-backup": "abbaa50f-d697-45e7-82c2-1880a4decf1c"
+        },
+        "commandId": {
+          "s6-device-activate-d": "task:c8ba36b5-c2bd-4066-85d0-614376145275:device-35"
+        }
+      }
+    },
+    "approved": {
+      "runId": "48ec9ef3-8aac-4951-af30-3337d8b9deb9",
+      "journalSha256": "6f968ac805c23807ea1205602066a77fd22f653c2cd961cda4abb52bacb9e16c",
+      "eventCount": 54,
+      "bound": {
+        "approval-request": 46,
+        "local-graph": 37
+      },
+      "consumed": [
+        28,
+        29,
+        50,
+        52
+      ],
+      "identities": {
+        "ruleId": {
+          "settle-c": "f62fd98c-f6a0-486d-a201-c038db32d431",
+          "restore-c": "0b1ff5b8-42e6-4548-b0f1-e4af98449c35",
+          "propagate-b": "280639c1-0c2f-4120-a910-39f67d95d640",
+          "request-backup": "abbaa50f-d697-45e7-82c2-1880a4decf1c"
+        },
+        "commandId": {}
+      }
+    }
+  },
+  "wholeJournalControls": {
+    "e2e-n-observed": {
+      "status": "BLOCKED",
+      "firstReason": "ambiguous or out-of-order device event RULE_ACTION_SCHEDULED at sequence 79"
+    },
+    "e2e-n-unaffected-E": {
+      "status": "BLOCKED",
+      "firstReason": "ambiguous or out-of-order device event RULE_ACTION_SCHEDULED at sequence 79"
+    },
+    "s6-35-device-A-B-C-D-E": {
+      "status": "BLOCKED",
+      "firstReason": "ambiguous or out-of-order device event RULE_ACTION_SCHEDULED at sequence 79"
+    },
+    "s6-35-observed": {
+      "status": "BLOCKED",
+      "firstReason": "ambiguous or out-of-order device event RULE_ACTION_SCHEDULED at sequence 79"
+    },
+    "s6-38-observed": {
+      "status": "BLOCKED",
+      "firstReason": "ambiguous or out-of-order device event RULE_ACTION_SCHEDULED at sequence 79"
+    },
+    "s6-35-external-import-explicit-approval": {
+      "status": "MATCHED_THIS_DIAGNOSTIC_WITNESS"
+    },
+    "s6-36-different-coverage-fork": {
+      "status": "MATCHED_THIS_DIAGNOSTIC_WITNESS"
+    }
+  },
+  "lifecycleRejectedControls": {
+    "wrong-candidate": "device approval must precede a unique durable import for the same candidate",
+    "unapproved-operator": "device approval must precede a unique durable import for the same candidate",
+    "cross-run-approval": "device approval must precede a unique durable import for the same candidate",
+    "wrong-external-source-version": "device external witness differs from its approval candidate",
+    "wrong-external-coverage": "device external witness differs from its approval candidate",
+    "wrong-import-origin": "device approval must precede a unique durable import for the same candidate",
+    "stale-query": "device graph evidence has the wrong arguments, authority, version or relations",
+    "stale-coverage": "device graph evidence has the wrong arguments, authority, version or relations",
+    "foreign-query-scope": "device graph evidence has the wrong arguments, authority, version or relations",
+    "wrong-activation-target": "device activation and completion must match the authorized durable receipt",
+    "wrong-receipt-actor": "device activation and completion must match the authorized durable receipt",
+    "wrong-accepted-action-identity": "device activation and completion must match the authorized durable receipt",
+    "foreign-request-completed": "device activation and completion must match the authorized durable receipt",
+    "repeat-terminal": "expected one matching device MASTER_TASK_COMPLETED at T1",
+    "repeat-activation": "device must commit exactly one activation",
+    "lost-action-permission": "device activation lacks the frozen Worker permission"
+  },
+  "observationsSha256": "7e05aa60bda12a0a062b5e95390ce35725f020cabc66b3c4046a94f153d9cf3b",
+  "firstLayerSha256": "0005ce0841a1203755946da300cc2b2e3a014c09b54c2ed39dc8c0eee51dfcc4",
+  "mode": "DEVICE_LIFECYCLE_DIAGNOSTIC"
+}

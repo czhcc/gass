@@ -60,3 +60,11 @@
 ## 负责人裁决后的补验
 
 S6-15、S6-18、S6-19、S6-20 已接入同次 REQUEST 准备执行和实际独立补充观测。整个 REQUEST 仍有六项待绑定，AUTHORITY 仍有两项。新 SQLite 记录共库双 JVM 在重开后、首次推进前清空旧 lease 的实际断面。正式受管恢复、浏览器和历史类型化证明继续在第二层冻结前关闭。七项设备审批、图查询和 Master 完成表达修订待负责人批准。 [裁决清单](finalization/device-event-adjudication.proposal.json) · [本轮报告](finalization/report.md)
+
+## 七项限定修订批准后的现行状态
+
+- REQUEST 和 AUTHORITY 已通过准备阶段的完整独立执行，原 16 项和 4 项断言均已进入实际绑定。原固定测试最低覆盖和审查链完整保留。 [执行批准](execution-binding-reviews.json)
+- `STAGE6-REGRESSION-PROOF` 已从干净检出的准备提交完成 36 项类型化核验，110 项原样累计及 4 项补充测试通过。独立批准两条变化路径，其余原执行槽维持。 [历史实证](finalization/evidence/continuous-closeout/historical/summary.json)
+- 七项设备生命周期修订已获负责人批准并过逐字段独立审查。两项导入截点的规则与真实诊断窗口一致。五项完整 T3 场景仍因原恢复排队与 Worker 完成顺序、未登记的 T3 评价事件而拒绝，待负责人裁决。 [有限修订](finalization/device-limited-amendment-02.json) · [原始差额](finalization/evidence/continuous-closeout/device-order-dispute.json)
+- S6-18 的两条受管恢复断言已有干净检出的原生类型化实测。S6-19 有受管暂停和已提交 Action 后恢复的真实证据，迟到服务端拒绝还未绑定到受管运行。S6-20、S6-21、E2E-O 和 S6-38 继续要求各自的受管独立链路，冻结的 12 条断言继续保留。 [受管原始证据](finalization/evidence/continuous-closeout/managed-recovery/summary.json)
+- 已完成一条实际工作台只读历史窗口的补充核验。全量浏览器仍受运行工作台只展示规则 UUID，以及冲突节点缺少单独枚举观测值约束。须处理真实可显示内容和认可的观测方式，并按原 46/14 场景补齐。 [浏览器与剩余事项](finalization/report.md)

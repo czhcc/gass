@@ -1,0 +1,223 @@
+{
+  "schemaVersion": 1,
+  "stage": 6,
+  "revisionId": "device-event-adjudication-02",
+  "authorization": "OWNER_APPROVED_LIMITED_SCOPE",
+  "approvedScopeSource": "GASS stage 6 continuation instruction, section II",
+  "recordedAt": "2026-12-02T14:00:09.467829+08:00",
+  "timestampBasis": "local recording time, not an owner-supplied approval timestamp",
+  "originalCommit": "78c45813ef1f356bf915c3d1df851342fb5952f0",
+  "originalSha256": "0005ce0841a1203755946da300cc2b2e3a014c09b54c2ed39dc8c0eee51dfcc4",
+  "sourceAdjudication": {
+    "path": "device-event-adjudication.proposal.json",
+    "sha256": "be815123c9132ffd55b07b9dd9eaae16bd6b96b4a227f799a1c4b88654b5a108"
+  },
+  "trustedDeviceRulesSha256": "cef81c2ebf446b623c6657db6b47eabfe74c81c7a6356e49c0e8d4d466cf1f20",
+  "changes": [
+    {
+      "checkId": "E2E-N",
+      "assertionId": "e2e-n-observed",
+      "removedRequired": [
+        {
+          "id": "legacy-import-request",
+          "match": {
+            "eventType": "EXTERNAL_IMPORT_REQUESTED",
+            "simulationTime": 1,
+            "payload": {
+              "providerCode": "s6-device-readonly-fixture"
+            }
+          },
+          "count": 1
+        }
+      ],
+      "addedForbidden": [
+        {
+          "eventType": "EXTERNAL_IMPORT_REQUESTED"
+        }
+      ],
+      "addedAuxiliary": [
+        "REASONING_REQUEST_CLAIMED"
+      ],
+      "lifecycle": "through-activation",
+      "beforeSha256": "9eeb10712f3d51ce7b4931a1e359dbae2409abe58ad6e3f31c2b0cf74f0fee50",
+      "afterSha256": "9dcb18a257888e29c9e11cf74b0ac11f27148b279747b739710313ef1a949efc"
+    },
+    {
+      "checkId": "E2E-N",
+      "assertionId": "e2e-n-unaffected-E",
+      "removedRequired": [
+        {
+          "id": "legacy-import-request",
+          "match": {
+            "eventType": "EXTERNAL_IMPORT_REQUESTED",
+            "simulationTime": 1,
+            "payload": {
+              "providerCode": "s6-device-readonly-fixture"
+            }
+          },
+          "count": 1
+        }
+      ],
+      "addedForbidden": [
+        {
+          "eventType": "EXTERNAL_IMPORT_REQUESTED"
+        }
+      ],
+      "addedAuxiliary": [
+        "REASONING_REQUEST_CLAIMED"
+      ],
+      "lifecycle": "through-activation",
+      "beforeSha256": "9eeb10712f3d51ce7b4931a1e359dbae2409abe58ad6e3f31c2b0cf74f0fee50",
+      "afterSha256": "9dcb18a257888e29c9e11cf74b0ac11f27148b279747b739710313ef1a949efc"
+    },
+    {
+      "checkId": "S6-35",
+      "assertionId": "s6-35-device-A-B-C-D-E",
+      "removedRequired": [
+        {
+          "id": "legacy-import-request",
+          "match": {
+            "eventType": "EXTERNAL_IMPORT_REQUESTED",
+            "simulationTime": 1,
+            "payload": {
+              "providerCode": "s6-device-readonly-fixture"
+            }
+          },
+          "count": 1
+        }
+      ],
+      "addedForbidden": [
+        {
+          "eventType": "EXTERNAL_IMPORT_REQUESTED"
+        }
+      ],
+      "addedAuxiliary": [
+        "REASONING_REQUEST_CLAIMED"
+      ],
+      "lifecycle": "through-activation",
+      "beforeSha256": "9eeb10712f3d51ce7b4931a1e359dbae2409abe58ad6e3f31c2b0cf74f0fee50",
+      "afterSha256": "9dcb18a257888e29c9e11cf74b0ac11f27148b279747b739710313ef1a949efc"
+    },
+    {
+      "checkId": "S6-35",
+      "assertionId": "s6-35-external-import-explicit-approval",
+      "removedRequired": [
+        {
+          "id": "legacy-import-request",
+          "match": {
+            "eventType": "EXTERNAL_IMPORT_REQUESTED",
+            "simulationTime": 1,
+            "payload": {
+              "providerCode": "s6-device-readonly-fixture"
+            }
+          },
+          "count": 1
+        }
+      ],
+      "addedForbidden": [
+        {
+          "eventType": "EXTERNAL_IMPORT_REQUESTED"
+        }
+      ],
+      "addedAuxiliary": [
+        "REASONING_REQUEST_CLAIMED"
+      ],
+      "lifecycle": "through-import",
+      "beforeSha256": "67f5cf56c555ebc4b48e6488be69bec03b105101b9ffe928ae9e08e494b0c9c3",
+      "afterSha256": "df45f2d924b0fcd670e83431d6c8681bb2fb247fca817a33d32ea16a98480df8"
+    },
+    {
+      "checkId": "S6-35",
+      "assertionId": "s6-35-observed",
+      "removedRequired": [
+        {
+          "id": "legacy-import-request",
+          "match": {
+            "eventType": "EXTERNAL_IMPORT_REQUESTED",
+            "simulationTime": 1,
+            "payload": {
+              "providerCode": "s6-device-readonly-fixture"
+            }
+          },
+          "count": 1
+        }
+      ],
+      "addedForbidden": [
+        {
+          "eventType": "EXTERNAL_IMPORT_REQUESTED"
+        }
+      ],
+      "addedAuxiliary": [
+        "REASONING_REQUEST_CLAIMED"
+      ],
+      "lifecycle": "through-activation",
+      "beforeSha256": "9eeb10712f3d51ce7b4931a1e359dbae2409abe58ad6e3f31c2b0cf74f0fee50",
+      "afterSha256": "9dcb18a257888e29c9e11cf74b0ac11f27148b279747b739710313ef1a949efc"
+    },
+    {
+      "checkId": "S6-36",
+      "assertionId": "s6-36-different-coverage-fork",
+      "removedRequired": [
+        {
+          "id": "legacy-import-request",
+          "match": {
+            "eventType": "EXTERNAL_IMPORT_REQUESTED",
+            "simulationTime": 1,
+            "payload": {
+              "providerCode": "s6-device-readonly-fixture"
+            }
+          },
+          "count": 1
+        }
+      ],
+      "addedForbidden": [
+        {
+          "eventType": "EXTERNAL_IMPORT_REQUESTED"
+        }
+      ],
+      "addedAuxiliary": [
+        "REASONING_REQUEST_CLAIMED"
+      ],
+      "lifecycle": "through-import",
+      "beforeSha256": "67f5cf56c555ebc4b48e6488be69bec03b105101b9ffe928ae9e08e494b0c9c3",
+      "afterSha256": "df45f2d924b0fcd670e83431d6c8681bb2fb247fca817a33d32ea16a98480df8"
+    },
+    {
+      "checkId": "S6-38",
+      "assertionId": "s6-38-observed",
+      "removedRequired": [
+        {
+          "id": "legacy-import-request",
+          "match": {
+            "eventType": "EXTERNAL_IMPORT_REQUESTED",
+            "simulationTime": 1,
+            "payload": {
+              "providerCode": "s6-device-readonly-fixture"
+            }
+          },
+          "count": 1
+        }
+      ],
+      "addedForbidden": [
+        {
+          "eventType": "EXTERNAL_IMPORT_REQUESTED"
+        }
+      ],
+      "addedAuxiliary": [
+        "REASONING_REQUEST_CLAIMED"
+      ],
+      "lifecycle": "through-activation",
+      "beforeSha256": "9bc87ce18d681fd02f729803af63418d56e915cae15c5f718af24273414518cc",
+      "afterSha256": "ebd263448a50fdb2a2b60b42a7582f1b75e317992ba5ea09faef999e0572354a"
+    }
+  ],
+  "otherFirstLayerExpectationsPreserved": true,
+  "governance": "formal trust confirmation is independent",
+  "review": {
+    "reviewerSessionId": "/root/closeout_reviewer",
+    "reviewedAt": "2026-12-02T14:00:11+08:00",
+    "decision": "ENDORSED_EXACT_LIMITED_RULE_DIFF",
+    "appliesTo": "all seven exact case diffs and original 14 cases preserved",
+    "reviewedRulesSha256": "cef81c2ebf446b623c6657db6b47eabfe74c81c7a6356e49c0e8d4d466cf1f20"
+  }
+}

@@ -1,0 +1,842 @@
+{
+  "pid": 41908,
+  "offeredAction": "submit_reset_device",
+  "proposal": {
+    "targetId": "A",
+    "expectedVersion": 1,
+    "parameters": {},
+    "reason": "delayed cancel fixture"
+  },
+  "leaseBeforeStop": 13,
+  "leaseAfterStop": null,
+  "beforeStop": {
+    "run": "9e7e2861-9c47-4204-af3a-d8eb2d65d3c1",
+    "time": 1,
+    "version": 1,
+    "state": [
+      {
+        "id": "A",
+        "type": "DEVICE",
+        "name": "Device A",
+        "properties": {
+          "status": "FAILED",
+          "simulationEvidence": "SIMULATED"
+        }
+      }
+    ],
+    "requests": [
+      {
+        "requestId": "request:774c81bc575871621d3a59b9f54084004f8c88061add6f18e44921fd7c8c293a",
+        "ruleId": "80a92553-794a-45d4-842b-2641be0fce69",
+        "ruleRevision": 1,
+        "dueSimulationTime": 1,
+        "priority": 10,
+        "status": "RUNNING",
+        "round": 1,
+        "inputVersion": 1,
+        "coverageRevision": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "runId": "9e7e2861-9c47-4204-af3a-d8eb2d65d3c1",
+            "sequence": 5
+          }
+        ],
+        "taskIds": [
+          "8a454199-4480-4239-88a1-49459ce7acc7",
+          "8a454199-4480-4239-88a1-49459ce7acc7:late-1"
+        ]
+      }
+    ],
+    "receipts": [
+      {
+        "sequence": 4,
+        "action": "FAIL_DEVICE",
+        "origin": "USER_INTERVENTION",
+        "outputVersion": 1,
+        "simulationTime": 0
+      }
+    ],
+    "events": [
+      {
+        "sequence": 1,
+        "eventType": "RUN_STARTED",
+        "simulationTime": 0,
+        "payload": {
+          "status": "PAUSED",
+          "mode": "EVENT_DRIVEN",
+          "actionOrigin": "INITIALIZATION",
+          "outputVersion": 0
+        }
+      },
+      {
+        "sequence": 2,
+        "eventType": "USER_INTERVENTION",
+        "simulationTime": 0,
+        "payload": {
+          "runId": "9e7e2861-9c47-4204-af3a-d8eb2d65d3c1",
+          "actionRunId": "dc387148-6b8f-4b6d-bad2-f13b3888a368",
+          "commandId": "fail-device",
+          "actorId": "operator",
+          "actionOrigin": "USER_INTERVENTION",
+          "inputVersion": 0,
+          "outputVersion": 1,
+          "relatedIds": [
+            "A"
+          ],
+          "origin": "USER",
+          "decision": {
+            "actionType": "FAIL_DEVICE",
+            "targetId": "A",
+            "parameters": {},
+            "reason": "Fault injection fixture",
+            "targetKind": "ENTITY"
+          },
+          "evidence": "HYPOTHESIS"
+        }
+      },
+      {
+        "sequence": 3,
+        "eventType": "ACTION_PROPOSED",
+        "simulationTime": 0,
+        "payload": {
+          "runId": "9e7e2861-9c47-4204-af3a-d8eb2d65d3c1",
+          "actionRunId": "dc387148-6b8f-4b6d-bad2-f13b3888a368",
+          "commandId": "fail-device",
+          "actorId": "operator",
+          "actionOrigin": "USER_INTERVENTION",
+          "inputVersion": 0,
+          "outputVersion": 1,
+          "relatedIds": [
+            "A"
+          ],
+          "action": {
+            "actionType": "FAIL_DEVICE",
+            "targetId": "A",
+            "parameters": {},
+            "reason": "Fault injection fixture",
+            "targetKind": "ENTITY"
+          }
+        }
+      },
+      {
+        "sequence": 4,
+        "eventType": "ACTION_ACCEPTED",
+        "simulationTime": 0,
+        "payload": {
+          "runId": "9e7e2861-9c47-4204-af3a-d8eb2d65d3c1",
+          "actionRunId": "dc387148-6b8f-4b6d-bad2-f13b3888a368",
+          "commandId": "fail-device",
+          "actorId": "operator",
+          "actionOrigin": "USER_INTERVENTION",
+          "inputVersion": 0,
+          "outputVersion": 1,
+          "relatedIds": [
+            "A"
+          ],
+          "actionType": "FAIL_DEVICE",
+          "reason": "Declarative CEL action committed as SIMULATED",
+          "code": "ACTION_ACCEPTED",
+          "targetKind": "ENTITY",
+          "targetId": "A",
+          "affectedRelationIds": []
+        }
+      },
+      {
+        "sequence": 5,
+        "eventType": "WORLD_STATE_CHANGED",
+        "simulationTime": 0,
+        "payload": {
+          "runId": "9e7e2861-9c47-4204-af3a-d8eb2d65d3c1",
+          "actionRunId": "dc387148-6b8f-4b6d-bad2-f13b3888a368",
+          "commandId": "fail-device",
+          "actorId": "operator",
+          "actionOrigin": "USER_INTERVENTION",
+          "inputVersion": 0,
+          "outputVersion": 1,
+          "relatedIds": [
+            "A"
+          ],
+          "evidence": "SIMULATED",
+          "version": 1,
+          "stateDiff": [
+            {
+              "kind": "ENTITY",
+              "id": "A",
+              "operation": "UPDATED",
+              "fields": [
+                {
+                  "code": "properties.simulationEvidence",
+                  "beforePresent": false,
+                  "before": null,
+                  "afterPresent": true,
+                  "after": "SIMULATED"
+                },
+                {
+                  "code": "properties.status",
+                  "beforePresent": true,
+                  "before": "NORMAL",
+                  "afterPresent": true,
+                  "after": "FAILED"
+                }
+              ]
+            }
+          ],
+          "after": {
+            "runId": "9e7e2861-9c47-4204-af3a-d8eb2d65d3c1",
+            "simulationTime": 0,
+            "version": 1,
+            "entities": [
+              {
+                "id": "A",
+                "type": "DEVICE",
+                "name": "Device A",
+                "properties": {
+                  "status": "FAILED",
+                  "simulationEvidence": "SIMULATED"
+                }
+              }
+            ],
+            "relations": []
+          },
+          "before": {
+            "runId": "9e7e2861-9c47-4204-af3a-d8eb2d65d3c1",
+            "simulationTime": 0,
+            "version": 0,
+            "entities": [
+              {
+                "id": "A",
+                "type": "DEVICE",
+                "name": "Device A",
+                "properties": {
+                  "status": "NORMAL"
+                }
+              }
+            ],
+            "relations": []
+          }
+        }
+      },
+      {
+        "sequence": 6,
+        "eventType": "DOMAIN_EVENT_SCHEDULED",
+        "simulationTime": 0,
+        "payload": {
+          "input": {
+            "stateVersion": 1,
+            "actionRunId": "dc387148-6b8f-4b6d-bad2-f13b3888a368",
+            "sourceEventRef": {
+              "runId": "9e7e2861-9c47-4204-af3a-d8eb2d65d3c1",
+              "sequence": 5
+            }
+          },
+          "priority": 0,
+          "scheduledEventId": "domain:dc387148-6b8f-4b6d-bad2-f13b3888a368",
+          "dueTime": 0
+        }
+      },
+      {
+        "sequence": 7,
+        "eventType": "RULE_MATCH_RECORDED",
+        "simulationTime": 0,
+        "payload": {
+          "ruleId": "80a92553-794a-45d4-842b-2641be0fce69",
+          "ruleRevision": 1,
+          "actionOrigin": "SYSTEM_RULE",
+          "matchCount": 1,
+          "code": "MATCHED",
+          "causeEventRef": {
+            "runId": "9e7e2861-9c47-4204-af3a-d8eb2d65d3c1",
+            "sequence": 5
+          }
+        }
+      },
+      {
+        "sequence": 8,
+        "eventType": "REASONING_REQUEST_ENQUEUED",
+        "simulationTime": 0,
+        "payload": {
+          "ruleId": "80a92553-794a-45d4-842b-2641be0fce69",
+          "causeEventRef": {
+            "runId": "9e7e2861-9c47-4204-af3a-d8eb2d65d3c1",
+            "sequence": 5
+          },
+          "requestId": "request:774c81bc575871621d3a59b9f54084004f8c88061add6f18e44921fd7c8c293a",
+          "ruleRevision": 1,
+          "dueSimulationTime": 1,
+          "correlationId": "dc387148-6b8f-4b6d-bad2-f13b3888a368",
+          "priority": 10
+        }
+      },
+      {
+        "sequence": 9,
+        "eventType": "DOMAIN_EVENT_PROCESSED",
+        "simulationTime": 0,
+        "payload": {
+          "stateVersion": 1,
+          "actionRunId": "dc387148-6b8f-4b6d-bad2-f13b3888a368",
+          "sourceEventRef": {
+            "runId": "9e7e2861-9c47-4204-af3a-d8eb2d65d3c1",
+            "sequence": 5
+          },
+          "scheduledEventId": "domain:dc387148-6b8f-4b6d-bad2-f13b3888a368",
+          "dueTime": 0,
+          "enqueueSequence": 1,
+          "priority": 0
+        }
+      },
+      {
+        "sequence": 10,
+        "eventType": "SIMULATION_CLOCK_ADVANCED",
+        "simulationTime": 1,
+        "payload": {
+          "stateVersion": 1,
+          "previousTime": 0
+        }
+      },
+      {
+        "sequence": 11,
+        "eventType": "REASONING_ROUND_QUEUED",
+        "simulationTime": 1,
+        "payload": {
+          "round": 1,
+          "inputVersion": 1
+        }
+      },
+      {
+        "sequence": 12,
+        "eventType": "REASONING_ROUND_STARTED",
+        "simulationTime": 1,
+        "payload": {
+          "round": 1,
+          "inputVersion": 1
+        }
+      },
+      {
+        "sequence": 13,
+        "eventType": "REASONING_REQUEST_CLAIMED",
+        "simulationTime": 1,
+        "payload": {
+          "inputVersion": 1,
+          "requestId": "request:774c81bc575871621d3a59b9f54084004f8c88061add6f18e44921fd7c8c293a",
+          "round": 1
+        }
+      },
+      {
+        "sequence": 14,
+        "eventType": "AGENT_STARTED",
+        "simulationTime": 1,
+        "payload": {
+          "role": "MASTER",
+          "modelMode": "LLM",
+          "taskId": "8a454199-4480-4239-88a1-49459ce7acc7"
+        }
+      },
+      {
+        "sequence": 15,
+        "eventType": "MASTER_TASK_STARTED",
+        "simulationTime": 1,
+        "payload": {
+          "parentTaskId": "",
+          "inputVersion": 1,
+          "request": {
+            "goal": "Restore device A",
+            "scopeIds": [
+              "A"
+            ],
+            "allowedActions": [
+              "RESET_DEVICE"
+            ],
+            "inputEventId": null
+          },
+          "taskId": "8a454199-4480-4239-88a1-49459ce7acc7"
+        }
+      },
+      {
+        "sequence": 16,
+        "eventType": "MODEL_REQUESTED",
+        "simulationTime": 1,
+        "payload": {
+          "taskId": "8a454199-4480-4239-88a1-49459ce7acc7",
+          "modelId": "cab84cca-e174-46b5-a107-d0c4ba9265b2",
+          "requestNumber": 1,
+          "reservedOutputTokens": 1024,
+          "modelMode": "LLM"
+        }
+      },
+      {
+        "sequence": 17,
+        "eventType": "AGENT_STARTED",
+        "simulationTime": 1,
+        "payload": {
+          "role": "ACTION",
+          "modelMode": "LLM",
+          "taskId": "8a454199-4480-4239-88a1-49459ce7acc7:late-1"
+        }
+      },
+      {
+        "sequence": 18,
+        "eventType": "SUBTASK_DISPATCHED",
+        "simulationTime": 1,
+        "payload": {
+          "parentTaskId": "8a454199-4480-4239-88a1-49459ce7acc7",
+          "inputVersion": 1,
+          "request": {
+            "goal": "Restore device A",
+            "scopeIds": [],
+            "allowedActions": [
+              "RESET_DEVICE"
+            ],
+            "inputEventId": null
+          },
+          "taskId": "8a454199-4480-4239-88a1-49459ce7acc7:late-1"
+        }
+      },
+      {
+        "sequence": 19,
+        "eventType": "MODEL_REQUESTED",
+        "simulationTime": 1,
+        "payload": {
+          "taskId": "8a454199-4480-4239-88a1-49459ce7acc7:late-1",
+          "modelId": "cab84cca-e174-46b5-a107-d0c4ba9265b2",
+          "requestNumber": 2,
+          "reservedOutputTokens": 1024,
+          "modelMode": "LLM"
+        }
+      }
+    ]
+  },
+  "afterReply": {
+    "run": "9e7e2861-9c47-4204-af3a-d8eb2d65d3c1",
+    "time": 1,
+    "version": 1,
+    "state": [
+      {
+        "id": "A",
+        "type": "DEVICE",
+        "name": "Device A",
+        "properties": {
+          "status": "FAILED",
+          "simulationEvidence": "SIMULATED"
+        }
+      }
+    ],
+    "requests": [
+      {
+        "requestId": "request:774c81bc575871621d3a59b9f54084004f8c88061add6f18e44921fd7c8c293a",
+        "ruleId": "80a92553-794a-45d4-842b-2641be0fce69",
+        "ruleRevision": 1,
+        "dueSimulationTime": 1,
+        "priority": 10,
+        "status": "CANCELLED",
+        "round": 1,
+        "inputVersion": 1,
+        "coverageRevision": null,
+        "attempts": 1,
+        "sources": [
+          {
+            "runId": "9e7e2861-9c47-4204-af3a-d8eb2d65d3c1",
+            "sequence": 5
+          }
+        ],
+        "taskIds": [
+          "8a454199-4480-4239-88a1-49459ce7acc7",
+          "8a454199-4480-4239-88a1-49459ce7acc7:late-1"
+        ]
+      }
+    ],
+    "receipts": [
+      {
+        "sequence": 4,
+        "action": "FAIL_DEVICE",
+        "origin": "USER_INTERVENTION",
+        "outputVersion": 1,
+        "simulationTime": 0
+      }
+    ],
+    "events": [
+      {
+        "sequence": 1,
+        "eventType": "RUN_STARTED",
+        "simulationTime": 0,
+        "payload": {
+          "status": "PAUSED",
+          "mode": "EVENT_DRIVEN",
+          "actionOrigin": "INITIALIZATION",
+          "outputVersion": 0
+        }
+      },
+      {
+        "sequence": 2,
+        "eventType": "USER_INTERVENTION",
+        "simulationTime": 0,
+        "payload": {
+          "runId": "9e7e2861-9c47-4204-af3a-d8eb2d65d3c1",
+          "actionRunId": "dc387148-6b8f-4b6d-bad2-f13b3888a368",
+          "commandId": "fail-device",
+          "actorId": "operator",
+          "actionOrigin": "USER_INTERVENTION",
+          "inputVersion": 0,
+          "outputVersion": 1,
+          "relatedIds": [
+            "A"
+          ],
+          "origin": "USER",
+          "decision": {
+            "actionType": "FAIL_DEVICE",
+            "targetId": "A",
+            "parameters": {},
+            "reason": "Fault injection fixture",
+            "targetKind": "ENTITY"
+          },
+          "evidence": "HYPOTHESIS"
+        }
+      },
+      {
+        "sequence": 3,
+        "eventType": "ACTION_PROPOSED",
+        "simulationTime": 0,
+        "payload": {
+          "runId": "9e7e2861-9c47-4204-af3a-d8eb2d65d3c1",
+          "actionRunId": "dc387148-6b8f-4b6d-bad2-f13b3888a368",
+          "commandId": "fail-device",
+          "actorId": "operator",
+          "actionOrigin": "USER_INTERVENTION",
+          "inputVersion": 0,
+          "outputVersion": 1,
+          "relatedIds": [
+            "A"
+          ],
+          "action": {
+            "actionType": "FAIL_DEVICE",
+            "targetId": "A",
+            "parameters": {},
+            "reason": "Fault injection fixture",
+            "targetKind": "ENTITY"
+          }
+        }
+      },
+      {
+        "sequence": 4,
+        "eventType": "ACTION_ACCEPTED",
+        "simulationTime": 0,
+        "payload": {
+          "runId": "9e7e2861-9c47-4204-af3a-d8eb2d65d3c1",
+          "actionRunId": "dc387148-6b8f-4b6d-bad2-f13b3888a368",
+          "commandId": "fail-device",
+          "actorId": "operator",
+          "actionOrigin": "USER_INTERVENTION",
+          "inputVersion": 0,
+          "outputVersion": 1,
+          "relatedIds": [
+            "A"
+          ],
+          "actionType": "FAIL_DEVICE",
+          "reason": "Declarative CEL action committed as SIMULATED",
+          "code": "ACTION_ACCEPTED",
+          "targetKind": "ENTITY",
+          "targetId": "A",
+          "affectedRelationIds": []
+        }
+      },
+      {
+        "sequence": 5,
+        "eventType": "WORLD_STATE_CHANGED",
+        "simulationTime": 0,
+        "payload": {
+          "runId": "9e7e2861-9c47-4204-af3a-d8eb2d65d3c1",
+          "actionRunId": "dc387148-6b8f-4b6d-bad2-f13b3888a368",
+          "commandId": "fail-device",
+          "actorId": "operator",
+          "actionOrigin": "USER_INTERVENTION",
+          "inputVersion": 0,
+          "outputVersion": 1,
+          "relatedIds": [
+            "A"
+          ],
+          "evidence": "SIMULATED",
+          "version": 1,
+          "stateDiff": [
+            {
+              "kind": "ENTITY",
+              "id": "A",
+              "operation": "UPDATED",
+              "fields": [
+                {
+                  "code": "properties.simulationEvidence",
+                  "beforePresent": false,
+                  "before": null,
+                  "afterPresent": true,
+                  "after": "SIMULATED"
+                },
+                {
+                  "code": "properties.status",
+                  "beforePresent": true,
+                  "before": "NORMAL",
+                  "afterPresent": true,
+                  "after": "FAILED"
+                }
+              ]
+            }
+          ],
+          "after": {
+            "runId": "9e7e2861-9c47-4204-af3a-d8eb2d65d3c1",
+            "simulationTime": 0,
+            "version": 1,
+            "entities": [
+              {
+                "id": "A",
+                "type": "DEVICE",
+                "name": "Device A",
+                "properties": {
+                  "status": "FAILED",
+                  "simulationEvidence": "SIMULATED"
+                }
+              }
+            ],
+            "relations": []
+          },
+          "before": {
+            "runId": "9e7e2861-9c47-4204-af3a-d8eb2d65d3c1",
+            "simulationTime": 0,
+            "version": 0,
+            "entities": [
+              {
+                "id": "A",
+                "type": "DEVICE",
+                "name": "Device A",
+                "properties": {
+                  "status": "NORMAL"
+                }
+              }
+            ],
+            "relations": []
+          }
+        }
+      },
+      {
+        "sequence": 6,
+        "eventType": "DOMAIN_EVENT_SCHEDULED",
+        "simulationTime": 0,
+        "payload": {
+          "input": {
+            "stateVersion": 1,
+            "actionRunId": "dc387148-6b8f-4b6d-bad2-f13b3888a368",
+            "sourceEventRef": {
+              "runId": "9e7e2861-9c47-4204-af3a-d8eb2d65d3c1",
+              "sequence": 5
+            }
+          },
+          "priority": 0,
+          "scheduledEventId": "domain:dc387148-6b8f-4b6d-bad2-f13b3888a368",
+          "dueTime": 0
+        }
+      },
+      {
+        "sequence": 7,
+        "eventType": "RULE_MATCH_RECORDED",
+        "simulationTime": 0,
+        "payload": {
+          "ruleId": "80a92553-794a-45d4-842b-2641be0fce69",
+          "ruleRevision": 1,
+          "actionOrigin": "SYSTEM_RULE",
+          "matchCount": 1,
+          "code": "MATCHED",
+          "causeEventRef": {
+            "runId": "9e7e2861-9c47-4204-af3a-d8eb2d65d3c1",
+            "sequence": 5
+          }
+        }
+      },
+      {
+        "sequence": 8,
+        "eventType": "REASONING_REQUEST_ENQUEUED",
+        "simulationTime": 0,
+        "payload": {
+          "ruleId": "80a92553-794a-45d4-842b-2641be0fce69",
+          "causeEventRef": {
+            "runId": "9e7e2861-9c47-4204-af3a-d8eb2d65d3c1",
+            "sequence": 5
+          },
+          "requestId": "request:774c81bc575871621d3a59b9f54084004f8c88061add6f18e44921fd7c8c293a",
+          "ruleRevision": 1,
+          "dueSimulationTime": 1,
+          "correlationId": "dc387148-6b8f-4b6d-bad2-f13b3888a368",
+          "priority": 10
+        }
+      },
+      {
+        "sequence": 9,
+        "eventType": "DOMAIN_EVENT_PROCESSED",
+        "simulationTime": 0,
+        "payload": {
+          "stateVersion": 1,
+          "actionRunId": "dc387148-6b8f-4b6d-bad2-f13b3888a368",
+          "sourceEventRef": {
+            "runId": "9e7e2861-9c47-4204-af3a-d8eb2d65d3c1",
+            "sequence": 5
+          },
+          "scheduledEventId": "domain:dc387148-6b8f-4b6d-bad2-f13b3888a368",
+          "dueTime": 0,
+          "enqueueSequence": 1,
+          "priority": 0
+        }
+      },
+      {
+        "sequence": 10,
+        "eventType": "SIMULATION_CLOCK_ADVANCED",
+        "simulationTime": 1,
+        "payload": {
+          "stateVersion": 1,
+          "previousTime": 0
+        }
+      },
+      {
+        "sequence": 11,
+        "eventType": "REASONING_ROUND_QUEUED",
+        "simulationTime": 1,
+        "payload": {
+          "round": 1,
+          "inputVersion": 1
+        }
+      },
+      {
+        "sequence": 12,
+        "eventType": "REASONING_ROUND_STARTED",
+        "simulationTime": 1,
+        "payload": {
+          "round": 1,
+          "inputVersion": 1
+        }
+      },
+      {
+        "sequence": 13,
+        "eventType": "REASONING_REQUEST_CLAIMED",
+        "simulationTime": 1,
+        "payload": {
+          "inputVersion": 1,
+          "requestId": "request:774c81bc575871621d3a59b9f54084004f8c88061add6f18e44921fd7c8c293a",
+          "round": 1
+        }
+      },
+      {
+        "sequence": 14,
+        "eventType": "AGENT_STARTED",
+        "simulationTime": 1,
+        "payload": {
+          "role": "MASTER",
+          "modelMode": "LLM",
+          "taskId": "8a454199-4480-4239-88a1-49459ce7acc7"
+        }
+      },
+      {
+        "sequence": 15,
+        "eventType": "MASTER_TASK_STARTED",
+        "simulationTime": 1,
+        "payload": {
+          "parentTaskId": "",
+          "inputVersion": 1,
+          "request": {
+            "goal": "Restore device A",
+            "scopeIds": [
+              "A"
+            ],
+            "allowedActions": [
+              "RESET_DEVICE"
+            ],
+            "inputEventId": null
+          },
+          "taskId": "8a454199-4480-4239-88a1-49459ce7acc7"
+        }
+      },
+      {
+        "sequence": 16,
+        "eventType": "MODEL_REQUESTED",
+        "simulationTime": 1,
+        "payload": {
+          "taskId": "8a454199-4480-4239-88a1-49459ce7acc7",
+          "modelId": "cab84cca-e174-46b5-a107-d0c4ba9265b2",
+          "requestNumber": 1,
+          "reservedOutputTokens": 1024,
+          "modelMode": "LLM"
+        }
+      },
+      {
+        "sequence": 17,
+        "eventType": "AGENT_STARTED",
+        "simulationTime": 1,
+        "payload": {
+          "role": "ACTION",
+          "modelMode": "LLM",
+          "taskId": "8a454199-4480-4239-88a1-49459ce7acc7:late-1"
+        }
+      },
+      {
+        "sequence": 18,
+        "eventType": "SUBTASK_DISPATCHED",
+        "simulationTime": 1,
+        "payload": {
+          "parentTaskId": "8a454199-4480-4239-88a1-49459ce7acc7",
+          "inputVersion": 1,
+          "request": {
+            "goal": "Restore device A",
+            "scopeIds": [],
+            "allowedActions": [
+              "RESET_DEVICE"
+            ],
+            "inputEventId": null
+          },
+          "taskId": "8a454199-4480-4239-88a1-49459ce7acc7:late-1"
+        }
+      },
+      {
+        "sequence": 19,
+        "eventType": "MODEL_REQUESTED",
+        "simulationTime": 1,
+        "payload": {
+          "taskId": "8a454199-4480-4239-88a1-49459ce7acc7:late-1",
+          "modelId": "cab84cca-e174-46b5-a107-d0c4ba9265b2",
+          "requestNumber": 2,
+          "reservedOutputTokens": 1024,
+          "modelMode": "LLM"
+        }
+      },
+      {
+        "sequence": 20,
+        "eventType": "SUBTASK_COMPLETED",
+        "simulationTime": 1,
+        "payload": {
+          "parentTaskId": "8a454199-4480-4239-88a1-49459ce7acc7",
+          "status": "CANCELLED",
+          "result": {
+            "message": "Parent invocation cancelled"
+          },
+          "taskId": "8a454199-4480-4239-88a1-49459ce7acc7:late-1"
+        }
+      },
+      {
+        "sequence": 21,
+        "eventType": "RUN_STOPPED",
+        "simulationTime": 1,
+        "payload": {
+          "reason": "Stopped by user",
+          "activeRuntimeMs": 665,
+          "reasonCode": "USER_STOPPED"
+        }
+      },
+      {
+        "sequence": 22,
+        "eventType": "MASTER_TASK_COMPLETED",
+        "simulationTime": 1,
+        "payload": {
+          "parentTaskId": "",
+          "status": "CANCELLED",
+          "result": {
+            "message": "Planning cycle interrupted or failed"
+          },
+          "taskId": "8a454199-4480-4239-88a1-49459ce7acc7"
+        }
+      }
+    ]
+  }
+}

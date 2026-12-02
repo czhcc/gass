@@ -389,3 +389,9 @@
 #### 正式验收阻塞裁决与补验
 
 独立复核确认设备审批日志、两次 T1 查询与 Master 两阶段任务均具有可追溯业务含义。七条冻结断言的限定修订统一待负责人批准。REQUEST 准备执行提交 `f6774146872415ad112eb7645db86a8706ce1ccd` 接入调度、三处队列故障、研判/Action 恢复和三种审批决定的实证。Reviewer 独立批准三个物理槽位，18 个 JUnit 方法通过，整个 REQUEST 退出 2。REQUEST 六项、AUTHORITY 两项及受管恢复、完整浏览器和历史类型化执行仍待完成。可信工具维持 `ed35b19749501f10d2b6d6883046d8cec8bf0aa3`，真实 Git 结构预检通过，正式迁移待独立批准。最新第二层核对草案 SHA-256 为 `62e54e96492f8aed9618b0880ccd4779656bc1cb63b17ff1fcab9dcb5dcc85ab`。整体维持 **BLOCKED**。 [裁决清单](acceptance/stage-06/finalization/device-event-adjudication.proposal.json) · [集中收尾报告](acceptance/stage-06/finalization/report.md)
+
+#### 七项有限修订批准后的连续收尾
+
+负责人批准的七项设备事件修订已过独立逐字段核对。原第一层冻结文件、历史批准和实际开工时间保留。独立复跑已完成 REQUEST 的 16 项及 AUTHORITY 的 4 项冻结断言，S6-18 三处真正故障和同场景对照已有受管类型化证据。新可信候选 `0c70f5bce3fa69ab3a42261175b00db91013a377` 完成原始 Git 字节的 34 次隔离 CLI 核验。五个 T3 场景在原 Worker 与恢复规则顺序及额外评价事件上仍需裁决，完整受管恢复和浏览器正式绑定继续阻塞。 [本轮报告](acceptance/stage-06/finalization/report.md) · [新迁移材料](acceptance/stage-06/finalization/trusted-migration.proposal-02.json)
+
+历史 36 项冻结证明、110 项原样累计及 4 项补充测试已在准备提交 `98ce949915325b9adff4983eadfde80631bdf99e` 实跑通过并获独立路径批准。当前后端 214 项、前端 91 项、门禁 110 项及构建、格式和架构检查通过。最新第二层核对草案 SHA-256 为 `915bce6e78d5d60fcaa6220d294570a0ce0a882e89f5edf4675f29ebafc0ff56`。状态 **BLOCKED**。 [独立复核](acceptance/stage-06/finalization/independent-review.md) · [实测证据](acceptance/stage-06/finalization/evidence/index.json)

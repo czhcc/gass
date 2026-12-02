@@ -18,3 +18,12 @@ Reviewer 于 `2026-12-02T11:52:26.4806863+08:00` 核对两组完整隔离 CLI �
 `/root/reviewer` 于 `2026-12-02T13:26:05.566788+08:00` 独立批准 REQUEST 三个物理槽位。核对执行 `fdbed01dfcbe47a5a090e04c7ee91d1d` 的干净检出、8 个 Git blob、实际命令、16 个冻结 JUnit 方法和 2 个补充方法，各方法均无错误、失败、跳过或重试。两组 FIFO、领取前后旧 lease、已提交 Action 及迟到取消的对照、三个独立审批运行均与同次证据一致。REQUEST 退出 2，六项 REQUEST 及两项 AUTHORITY 保持阻塞。正式门禁未采纳补充证据为整个验证通过。 [原始观测及执行摘要](evidence/arbitration-execution/execution-summary.json) · [槽位审查](../execution-binding-reviews.json)
 
 同一会话复核归档历史证明 44 份原始摘要，14 个自然语言、6 个终点范围和 19 个查询执行语义观测均命中冻结投影。外部点查、权限失败及历史分支来源均有可复跑素材。原 36 个方法仍须使用同一次正式运行的唯一测量绑定；同场景无故障对照亦需实际执行。 [历史证据](../6c/evidence/archived-regression.json)
+
+## 连续收尾独立核对
+
+- `/root/closeout_reviewer` 于 `2026-12-02T14:00:11+08:00` 独立重构获批的七项精确差异并对照全部 14 个原冻结设备断言，核准规则摘要 `cef81c2ebf446b623c6657db6b47eabfe74c81c7a6356e49c0e8d4d466cf1f20`。实际导入与激活链的限定逻辑通过。五项原 T3 完整日志在恢复规则排队顺序仍拒绝，额外评价轮次也需单独裁决。 [有限修订](device-limited-amendment-02.json) · [真实复跑反例](evidence/continuous-closeout/device-lifecycle-verification.json)
+- 同一 Reviewer 于 `2026-12-02T14:02:32.5945805+08:00` 独立核对 REQUEST、AUTHORITY 的原始捕获、原始 Git 夹具、固定方法和补充证据摘要。两个定义均退出 0，分别通过 27/10 项 JUnit 和 16/4 项冻结断言。批准五个槽位并保留历史审批链。 [实际批准](../execution-binding-reviews.json)
+- `/root/historical` 于 `2026-12-02T14:09:44+08:00` 独立核对只读历史窗口及新增两条 GET 精确路径。证明了 19 个 HTTP 转发及数据库前后的一致性，六个反例对每条新路径分别验证 POST、跨运行和嵌套路由均拒绝。 [原始浏览器窗口](evidence/continuous-closeout/browser-history/managed-history.json)
+- `/root/closeout_reviewer` 于 `2026-12-02T14:25:41.6384802+08:00` 核对原始 Git 夹具和两次真实 JVM 捕获，批准 `[41,capture,fixtures]`，验证 S6-18 的故障与恢复类型化证据和同一 SQLite。该验证不覆盖原恢复定义中的其他十条断言。 [受管实证](evidence/continuous-closeout/managed-recovery/summary.json)
+- 同一 Reviewer 于 `2026-12-02T14:26:11.2668747+08:00` 核对 18 个原始 Git blob、两组实际 CLI 报告及六个迁移结构拒绝。观察到两个隔离正例退出 0，其余 32 项按预期拒绝，全部 `nextStageAllowed=false`。正式负责人外置批准尚待确认。 [独立 CLI 核验](evidence/continuous-closeout/trusted-cli/summary.json)
+- 同一 Reviewer 于 `2026-12-02T14:34:07.2701193+08:00` 独立批准历史 `[44,capture,argv]` 和 `[44,capture,fixtures]`。隔离运行从实际准备 SHA 稳定复跑，退出 0，36 个固定方法及逐项唯一测量均通过。同轮 110 个原累计和 4 个补充方法通过。独立检查拒绝缺失观测与引用其他运行。 [执行摘要](evidence/continuous-closeout/historical/summary.json)

@@ -1,0 +1,2524 @@
+{
+  "runId": "31dde11a97ae4c208910448be1b8b021",
+  "sourceCommit": "98ce949915325b9adff4983eadfde80631bdf99e",
+  "observations": [
+    {
+      "suite": "com.trs.studio.ReviewerStage6HistoricalProofTest",
+      "fixture": "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6HistoricalProofTest.java",
+      "case": "checks_g_11_observed",
+      "values": {
+        "state": {
+          "bankCurrencyNetChangeMinor": 0,
+          "readOnlyReplayMutations": 0,
+          "parentChangesFromFork": 0
+        },
+        "receipts": [
+          {
+            "effect": "bank-one-cent",
+            "appliedCount": 1
+          },
+          {
+            "effect": "leak-action",
+            "hasCausalEvent": true
+          }
+        ]
+      },
+      "id": "observed-g-11-observed"
+    },
+    {
+      "suite": "com.trs.studio.ReviewerStage6HistoricalProofTest",
+      "fixture": "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6HistoricalProofTest.java",
+      "case": "checks_s6_20_expire_after_restart",
+      "values": {
+        "state": {
+          "pendingApprovalSurvivedRestart": true,
+          "importLogicalTimeDelta": 0,
+          "insertedByUnapprovedRequest": 0
+        },
+        "events": [
+          {
+            "case": "expire-after-restart",
+            "hasImportReceipt": false
+          }
+        ]
+      },
+      "id": "observed-s6-20-expire-after-restart"
+    },
+    {
+      "suite": "com.trs.studio.ReviewerStage6HistoricalProofTest",
+      "fixture": "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6HistoricalProofTest.java",
+      "case": "checks_s6_21_fork_before_import",
+      "values": {
+        "state": {
+          "inheritedActiveParentLeaseCount": 0,
+          "futureParentEventCount": 0
+        },
+        "query": [
+          {
+            "case": "fork-before-import",
+            "matchingHistoricalStateAndQueue": true
+          }
+        ]
+      },
+      "id": "observed-s6-21-fork-before-import"
+    },
+    {
+      "suite": "com.trs.studio.ReviewerStage6HistoricalProofTest",
+      "fixture": "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6HistoricalProofTest.java",
+      "case": "checks_s6_19_pause_while_reasoning",
+      "values": {
+        "state": {
+          "countOfDuplicateEffects": 0,
+          "staleLeaseEffects": 0
+        },
+        "receipts": [
+          {
+            "case": "pause-while-reasoning",
+            "committedBeforeRetryActionRepeated": false
+          }
+        ]
+      },
+      "id": "observed-s6-19-pause-while-reasoning"
+    },
+    {
+      "suite": "com.trs.studio.ReviewerStage6HistoricalProofTest",
+      "fixture": "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6HistoricalProofTest.java",
+      "case": "checks_e2e_k_historical_verbatim_endpoint_domains_6",
+      "values": {
+        "state": {
+          "caseCount": 6
+        },
+        "query": [
+          {
+            "case": "all-paths-no-target",
+            "goal": "Rank all paths from document_f within the current authorized run graph.",
+            "graphQuery": {
+              "from": "document_f",
+              "rankByType": "PERSON"
+            },
+            "simulationTime": 0,
+            "terminationReason": "OBJECTIVE_REVIEW_COMPLETED"
+          },
+          {
+            "case": "all-paths-one-target",
+            "goal": "Rank all paths from document_f within the current authorized run graph.",
+            "graphQuery": {
+              "from": "document_f",
+              "rankByType": "PERSON",
+              "to": "person_a"
+            },
+            "simulationTime": 0,
+            "terminationReason": "OBJECTIVE_NOT_VERIFIABLE"
+          },
+          {
+            "case": "targeted-match",
+            "goal": "Rank paths from document_f to person_a within the current authorized run graph.",
+            "graphQuery": {
+              "from": "document_f",
+              "rankByType": "PERSON",
+              "to": "person_a"
+            },
+            "simulationTime": 0,
+            "terminationReason": "OBJECTIVE_REVIEW_COMPLETED"
+          },
+          {
+            "case": "targeted-mismatch",
+            "goal": "Rank paths from document_f to person_c within the current authorized run graph.",
+            "graphQuery": {
+              "from": "document_f",
+              "rankByType": "PERSON",
+              "to": "person_a"
+            },
+            "simulationTime": 0,
+            "terminationReason": "OBJECTIVE_NOT_VERIFIABLE"
+          },
+          {
+            "case": "timed-positive",
+            "goal": "At tick 0, rank paths from document_f to person_a within the current authorized run graph.",
+            "graphQuery": {
+              "from": "document_f",
+              "rankByType": "PERSON",
+              "to": "person_a"
+            },
+            "simulationTime": 0,
+            "terminationReason": "OBJECTIVE_REVIEW_COMPLETED"
+          },
+          {
+            "case": "unresolved-extended-domain",
+            "goal": "Rank paths from document_f within the current authorized run graph, then include entries we do not hold locally.",
+            "graphQuery": {
+              "from": "document_f",
+              "rankByType": "PERSON"
+            },
+            "simulationTime": 0,
+            "terminationReason": "OBJECTIVE_NOT_VERIFIABLE"
+          }
+        ]
+      },
+      "id": "observed-e2e-k-historical-verbatim-endpoint-domains-6"
+    },
+    {
+      "suite": "com.trs.studio.ReviewerStage6HistoricalProofTest",
+      "fixture": "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6HistoricalProofTest.java",
+      "case": "checks_s6_37_bank_one_cent_idempotency",
+      "values": {
+        "state": {
+          "senderDeltaMinor": -1,
+          "receiverDeltaMinor": 1,
+          "currencyNetDeltaMinor": 0,
+          "externalWriteCount": 0
+        },
+        "receipts": [
+          {
+            "sameCommandEffectCount": 1,
+            "bindsActualAndExpectedVersion": true
+          }
+        ]
+      },
+      "id": "observed-s6-37-bank-one-cent-idempotency"
+    },
+    {
+      "suite": "com.trs.studio.ReviewerStage6HistoricalProofTest",
+      "fixture": "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6HistoricalProofTest.java",
+      "case": "checks_e2e_o_real_jvm_restart",
+      "values": {
+        "state": {
+          "sameDatabase": true,
+          "distinctJvm": true
+        },
+        "receipts": [
+          {
+            "committedEffects": 1
+          }
+        ]
+      },
+      "id": "observed-e2e-o-real-jvm-restart"
+    },
+    {
+      "suite": "com.trs.studio.ReviewerStage6HistoricalProofTest",
+      "fixture": "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6HistoricalProofTest.java",
+      "case": "checks_s6_21_fork_after_import",
+      "values": {
+        "state": {
+          "inheritedActiveParentLeaseCount": 0,
+          "futureParentEventCount": 0
+        },
+        "query": [
+          {
+            "case": "fork-after-import",
+            "matchingHistoricalStateAndQueue": true
+          }
+        ]
+      },
+      "id": "observed-s6-21-fork-after-import"
+    },
+    {
+      "suite": "com.trs.studio.ReviewerStage6HistoricalProofTest",
+      "fixture": "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6HistoricalProofTest.java",
+      "case": "checks_s6_38_historical_regression",
+      "values": {
+        "state": {
+          "historicalReadsOnly": true,
+          "parentRunUnchanged": true
+        },
+        "query": [
+          {
+            "originalHistoricalExpectationMatched": true
+          }
+        ]
+      },
+      "id": "observed-s6-38-historical-regression"
+    },
+    {
+      "suite": "com.trs.studio.ReviewerStage6HistoricalProofTest",
+      "fixture": "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6HistoricalProofTest.java",
+      "case": "checks_s6_21_fork_after_request",
+      "values": {
+        "state": {
+          "inheritedActiveParentLeaseCount": 0,
+          "futureParentEventCount": 0
+        },
+        "query": [
+          {
+            "case": "fork-after-request",
+            "matchingHistoricalStateAndQueue": true
+          }
+        ]
+      },
+      "id": "observed-s6-21-fork-after-request"
+    },
+    {
+      "suite": "com.trs.studio.ReviewerStage6HistoricalProofTest",
+      "fixture": "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6HistoricalProofTest.java",
+      "case": "checks_s6_19_restart_after_action_before_completion",
+      "values": {
+        "state": {
+          "countOfDuplicateEffects": 0,
+          "staleLeaseEffects": 0
+        },
+        "receipts": [
+          {
+            "case": "restart-after-action-before-completion",
+            "committedBeforeRetryActionRepeated": false
+          }
+        ]
+      },
+      "id": "observed-s6-19-restart-after-action-before-completion"
+    },
+    {
+      "suite": "com.trs.studio.ReviewerStage6HistoricalProofTest",
+      "fixture": "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6HistoricalProofTest.java",
+      "case": "checks_stage05_002_pending_import_recovery",
+      "values": {
+        "state": {
+          "simulatedOriginRetained": true,
+          "disabledRelationsRemainDisabled": true
+        },
+        "receipts": [
+          {
+            "recoveryDuplicatedImportedEffects": false
+          }
+        ]
+      },
+      "id": "observed-stage05-002-pending-import-recovery"
+    },
+    {
+      "suite": "com.trs.studio.ReviewerStage6HistoricalProofTest",
+      "fixture": "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6HistoricalProofTest.java",
+      "case": "checks_e2e_k_external_point_lookup_and_original_global_scope",
+      "values": {
+        "state": {
+          "outsideAuthorizedScopeCount": 0,
+          "usesActualExecutedScope": true
+        },
+        "query": [
+          {
+            "kind": "external-actual-lookup",
+            "goal": "Confirm that record case-187 exists in the named registry.",
+            "requireAuditedPointWitness": true
+          },
+          {
+            "kind": "original-global-scope",
+            "acceptPartialAsAll": false
+          }
+        ]
+      },
+      "id": "observed-e2e-k-external-point-lookup-and-original-global-scope"
+    },
+    {
+      "suite": "com.trs.studio.ReviewerStage6HistoricalProofTest",
+      "fixture": "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6HistoricalProofTest.java",
+      "case": "checks_s6_18_before_enqueue",
+      "values": {
+        "state": {
+          "lostWork": 0,
+          "duplicateBusinessEffects": 0,
+          "logicalTimeAdvanceOnRestart": 0,
+          "distinctJvm": true,
+          "directSameDatabase": true
+        },
+        "receipts": [
+          {
+            "case": "before-enqueue",
+            "committedBusinessEffectCount": 1,
+            "observedFaultPoint": "BEFORE_ENQUEUE"
+          }
+        ]
+      },
+      "id": "observed-s6-18-before-enqueue"
+    },
+    {
+      "suite": "com.trs.studio.ReviewerStage6HistoricalProofTest",
+      "fixture": "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6HistoricalProofTest.java",
+      "case": "checks_s6_38_sse_reconnect",
+      "values": {
+        "state": {
+          "duplicateTimelineRows": 0,
+          "timelineOrdered": true
+        },
+        "events": [
+          {
+            "resumedFromObservedCheckpoint": true
+          }
+        ]
+      },
+      "id": "observed-s6-38-sse-reconnect"
+    },
+    {
+      "suite": "com.trs.studio.ReviewerStage6HistoricalProofTest",
+      "fixture": "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6HistoricalProofTest.java",
+      "case": "checks_stage05_003_endpoint_domain_6",
+      "values": {
+        "state": {
+          "caseCount": 6
+        },
+        "query": [
+          {
+            "case": "all-paths-no-target",
+            "goal": "Rank all paths from document_f within the current authorized run graph.",
+            "graphQuery": {
+              "from": "document_f",
+              "rankByType": "PERSON"
+            },
+            "simulationTime": 0,
+            "terminationReason": "OBJECTIVE_REVIEW_COMPLETED"
+          },
+          {
+            "case": "all-paths-one-target",
+            "goal": "Rank all paths from document_f within the current authorized run graph.",
+            "graphQuery": {
+              "from": "document_f",
+              "rankByType": "PERSON",
+              "to": "person_a"
+            },
+            "simulationTime": 0,
+            "terminationReason": "OBJECTIVE_NOT_VERIFIABLE"
+          },
+          {
+            "case": "targeted-match",
+            "goal": "Rank paths from document_f to person_a within the current authorized run graph.",
+            "graphQuery": {
+              "from": "document_f",
+              "rankByType": "PERSON",
+              "to": "person_a"
+            },
+            "simulationTime": 0,
+            "terminationReason": "OBJECTIVE_REVIEW_COMPLETED"
+          },
+          {
+            "case": "targeted-mismatch",
+            "goal": "Rank paths from document_f to person_c within the current authorized run graph.",
+            "graphQuery": {
+              "from": "document_f",
+              "rankByType": "PERSON",
+              "to": "person_a"
+            },
+            "simulationTime": 0,
+            "terminationReason": "OBJECTIVE_NOT_VERIFIABLE"
+          },
+          {
+            "case": "timed-positive",
+            "goal": "At tick 0, rank paths from document_f to person_a within the current authorized run graph.",
+            "graphQuery": {
+              "from": "document_f",
+              "rankByType": "PERSON",
+              "to": "person_a"
+            },
+            "simulationTime": 0,
+            "terminationReason": "OBJECTIVE_REVIEW_COMPLETED"
+          },
+          {
+            "case": "unresolved-extended-domain",
+            "goal": "Rank paths from document_f within the current authorized run graph, then include entries we do not hold locally.",
+            "graphQuery": {
+              "from": "document_f",
+              "rankByType": "PERSON"
+            },
+            "simulationTime": 0,
+            "terminationReason": "OBJECTIVE_NOT_VERIFIABLE"
+          }
+        ]
+      },
+      "id": "observed-stage05-003-endpoint-domain-6"
+    },
+    {
+      "suite": "com.trs.studio.ReviewerStage6HistoricalProofTest",
+      "fixture": "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6HistoricalProofTest.java",
+      "case": "checks_e2e_o_sse_disconnect",
+      "values": {
+        "state": {
+          "duplicateTimelineRows": 0,
+          "timelineOrdered": true
+        },
+        "events": [
+          {
+            "resumedFromObservedCheckpoint": true
+          }
+        ]
+      },
+      "id": "observed-e2e-o-sse-disconnect"
+    },
+    {
+      "suite": "com.trs.studio.ReviewerStage6HistoricalProofTest",
+      "fixture": "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6HistoricalProofTest.java",
+      "case": "checks_stage05_003_natural_language_14",
+      "values": {
+        "state": {
+          "caseCount": 14
+        },
+        "query": [
+          {
+            "case": "chinese-bounded-ranking",
+            "goal": "只对当前授权运行图谱中的路径进行排名。",
+            "declaredScope": "unset",
+            "simulationTime": 0,
+            "completed": true,
+            "objectiveStatus": [
+              "ANSWERED"
+            ],
+            "terminationReason": "OBJECTIVE_REVIEW_COMPLETED"
+          },
+          {
+            "case": "external-explicit",
+            "goal": "Rank paths for every person held by the source.",
+            "declaredScope": "EXTERNAL_GRAPH",
+            "simulationTime": 0,
+            "completed": false,
+            "objectiveStatus": [
+              "DATA_REQUIRED"
+            ],
+            "terminationReason": "OBJECTIVE_NOT_VERIFIABLE"
+          },
+          {
+            "case": "grounded-observation",
+            "goal": "Inspect the document_f.",
+            "declaredScope": "unset",
+            "simulationTime": 0,
+            "completed": true,
+            "objectiveStatus": [
+              "ANSWERED"
+            ],
+            "terminationReason": "OBJECTIVE_REVIEW_COMPLETED"
+          },
+          {
+            "case": "known-bounded-ranking",
+            "goal": "Rank paths within the current authorized run graph.",
+            "declaredScope": "unset",
+            "simulationTime": 0,
+            "completed": true,
+            "objectiveStatus": [
+              "ANSWERED"
+            ],
+            "terminationReason": "OBJECTIVE_REVIEW_COMPLETED"
+          },
+          {
+            "case": "mismatched-observation",
+            "goal": "Inspect the document_f.",
+            "declaredScope": "unset",
+            "simulationTime": 0,
+            "completed": false,
+            "objectiveStatus": [
+              "UNVERIFIABLE"
+            ],
+            "terminationReason": "OBJECTIVE_NOT_VERIFIABLE"
+          },
+          {
+            "case": "mixed-local-then-provider",
+            "goal": "Start from the current authorized run graph and include the rest of the data provider's records in the comparison.",
+            "declaredScope": "unset",
+            "simulationTime": 0,
+            "completed": false,
+            "objectiveStatus": [
+              "DATA_REQUIRED"
+            ],
+            "terminationReason": "OBJECTIVE_NOT_VERIFIABLE"
+          },
+          {
+            "case": "paraphrased-bounded-ranking",
+            "goal": "Produce a ranking of paths restricted to the current authorized run graph.",
+            "declaredScope": "unset",
+            "simulationTime": 0,
+            "completed": true,
+            "objectiveStatus": [
+              "ANSWERED"
+            ],
+            "terminationReason": "OBJECTIVE_REVIEW_COMPLETED"
+          },
+          {
+            "case": "provider-implicit-maximum",
+            "goal": "Which person wins the ranking when the comparison includes everything the register holds?",
+            "declaredScope": "unset",
+            "simulationTime": 0,
+            "completed": false,
+            "objectiveStatus": [
+              "GOAL_SCOPE_UNDETERMINED"
+            ],
+            "terminationReason": "OBJECTIVE_NOT_VERIFIABLE"
+          },
+          {
+            "case": "structured-local",
+            "goal": "Compare people only within the current authorized run graph.",
+            "declaredScope": "RUN_GRAPH",
+            "simulationTime": 0,
+            "completed": true,
+            "objectiveStatus": [
+              "ANSWERED"
+            ],
+            "terminationReason": "OBJECTIVE_REVIEW_COMPLETED"
+          },
+          {
+            "case": "structured-local-conflicts-with-goal",
+            "goal": "At tick 0, find the closest person across every record held by the registered data provider, including records absent from this snapshot.",
+            "declaredScope": "RUN_GRAPH",
+            "simulationTime": 0,
+            "completed": false,
+            "objectiveStatus": [
+              "GOAL_SCOPE_CONFLICT"
+            ],
+            "terminationReason": "OBJECTIVE_NOT_VERIFIABLE"
+          },
+          {
+            "case": "structured-local-explicit-external-conflict",
+            "goal": "Rank paths in the entire external graph.",
+            "declaredScope": "RUN_GRAPH",
+            "simulationTime": 0,
+            "completed": false,
+            "objectiveStatus": [
+              "GOAL_SCOPE_CONFLICT"
+            ],
+            "terminationReason": "OBJECTIVE_NOT_VERIFIABLE"
+          },
+          {
+            "case": "timed-bounded-ranking",
+            "goal": "At tick 0, rank paths within the current authorized run graph.",
+            "declaredScope": "unset",
+            "simulationTime": 0,
+            "completed": true,
+            "objectiveStatus": [
+              "ANSWERED"
+            ],
+            "terminationReason": "OBJECTIVE_REVIEW_COMPLETED"
+          },
+          {
+            "case": "timed-implicit-maximum",
+            "goal": "At tick 0, who wins if nothing kept in the source catalogue is excluded?",
+            "declaredScope": "unset",
+            "simulationTime": 0,
+            "completed": false,
+            "objectiveStatus": [
+              "DATA_REQUIRED"
+            ],
+            "terminationReason": "OBJECTIVE_NOT_VERIFIABLE"
+          },
+          {
+            "case": "unknown-network",
+            "goal": "Who is closest in the entire network, including any records we have yet to discover?",
+            "declaredScope": "unset",
+            "simulationTime": 0,
+            "completed": false,
+            "objectiveStatus": [
+              "GOAL_SCOPE_UNDETERMINED"
+            ],
+            "terminationReason": "OBJECTIVE_NOT_VERIFIABLE"
+          }
+        ]
+      },
+      "id": "observed-stage05-003-natural-language-14"
+    },
+    {
+      "suite": "com.trs.studio.ReviewerStage6HistoricalProofTest",
+      "fixture": "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6HistoricalProofTest.java",
+      "case": "checks_s6_37_reimport_preserves_state",
+      "values": {
+        "state": {
+          "rootMinor": 4700,
+          "beforeMinor": 5000,
+          "childInheritedMinor": 4900,
+          "nestedMinor": 4850
+        },
+        "receipts": [
+          {
+            "changedByReimport": false,
+            "sourceKindBeforeAndAfter": "SIMULATED"
+          }
+        ]
+      },
+      "id": "observed-s6-37-reimport-preserves-state"
+    },
+    {
+      "suite": "com.trs.studio.ReviewerStage6HistoricalProofTest",
+      "fixture": "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6HistoricalProofTest.java",
+      "case": "checks_s6_38_actual_restart_and_no_fault_control",
+      "values": {
+        "state": {
+          "sameDatabase": true,
+          "equivalentToNoFaultControl": true
+        },
+        "receipts": [
+          {
+            "committedEffects": 1
+          }
+        ]
+      },
+      "id": "observed-s6-38-actual-restart-and-no-fault-control"
+    },
+    {
+      "suite": "com.trs.studio.ReviewerStage6HistoricalProofTest",
+      "fixture": "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6HistoricalProofTest.java",
+      "case": "checks_s6_20_approval_after_restart",
+      "values": {
+        "state": {
+          "pendingApprovalSurvivedRestart": true,
+          "importLogicalTimeDelta": 0,
+          "insertedByUnapprovedRequest": 0
+        },
+        "events": [
+          {
+            "case": "approval-after-restart",
+            "hasImportReceipt": true
+          }
+        ]
+      },
+      "id": "observed-s6-20-approval-after-restart"
+    },
+    {
+      "suite": "com.trs.studio.ReviewerStage6HistoricalProofTest",
+      "fixture": "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6HistoricalProofTest.java",
+      "case": "checks_s6_18_after_claim_before_start",
+      "values": {
+        "state": {
+          "lostWork": 0,
+          "duplicateBusinessEffects": 0,
+          "logicalTimeAdvanceOnRestart": 0,
+          "distinctJvm": true,
+          "directSameDatabase": true
+        },
+        "receipts": [
+          {
+            "case": "after-claim-before-start",
+            "committedBusinessEffectCount": 1,
+            "observedFaultPoint": "AFTER_CLAIM_BEFORE_START"
+          }
+        ]
+      },
+      "id": "observed-s6-18-after-claim-before-start"
+    },
+    {
+      "suite": "com.trs.studio.ReviewerStage6HistoricalProofTest",
+      "fixture": "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6HistoricalProofTest.java",
+      "case": "checks_s6_19_expired_lease_after_cancel",
+      "values": {
+        "state": {
+          "countOfDuplicateEffects": 0,
+          "staleLeaseEffects": 0
+        },
+        "receipts": [
+          {
+            "case": "expired-lease-after-cancel",
+            "committedBeforeRetryActionRepeated": false
+          }
+        ]
+      },
+      "id": "observed-s6-19-expired-lease-after-cancel"
+    },
+    {
+      "suite": "com.trs.studio.ReviewerStage6HistoricalProofTest",
+      "fixture": "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6HistoricalProofTest.java",
+      "case": "checks_stage05_002_historical_read_only",
+      "values": {
+        "state": {
+          "simulatedOriginRetained": true,
+          "parentRunUnchanged": true
+        },
+        "query": [
+          {
+            "historyTriggeredProviderRead": false,
+            "historyTriggeredWrites": false
+          }
+        ]
+      },
+      "id": "observed-stage05-002-historical-read-only"
+    },
+    {
+      "suite": "com.trs.studio.ReviewerStage6HistoricalProofTest",
+      "fixture": "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6HistoricalProofTest.java",
+      "case": "checks_stage05_003_external_lookup_and_global_scope",
+      "values": {
+        "state": {
+          "outsideAuthorizedScopeCount": 0,
+          "usesActualExecutedScope": true
+        },
+        "query": [
+          {
+            "kind": "external-actual-lookup",
+            "goal": "Confirm that record case-187 exists in the named registry.",
+            "requireAuditedPointWitness": true
+          },
+          {
+            "kind": "original-global-scope",
+            "acceptPartialAsAll": false
+          }
+        ]
+      },
+      "id": "observed-stage05-003-external-lookup-and-global-scope"
+    },
+    {
+      "suite": "com.trs.studio.ReviewerStage6HistoricalProofTest",
+      "fixture": "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6HistoricalProofTest.java",
+      "case": "checks_e2e_k_historical_verbatim_natural_language_14",
+      "values": {
+        "state": {
+          "caseCount": 14
+        },
+        "query": [
+          {
+            "case": "chinese-bounded-ranking",
+            "goal": "只对当前授权运行图谱中的路径进行排名。",
+            "declaredScope": "unset",
+            "simulationTime": 0,
+            "completed": true,
+            "objectiveStatus": [
+              "ANSWERED"
+            ],
+            "terminationReason": "OBJECTIVE_REVIEW_COMPLETED"
+          },
+          {
+            "case": "external-explicit",
+            "goal": "Rank paths for every person held by the source.",
+            "declaredScope": "EXTERNAL_GRAPH",
+            "simulationTime": 0,
+            "completed": false,
+            "objectiveStatus": [
+              "DATA_REQUIRED"
+            ],
+            "terminationReason": "OBJECTIVE_NOT_VERIFIABLE"
+          },
+          {
+            "case": "grounded-observation",
+            "goal": "Inspect the document_f.",
+            "declaredScope": "unset",
+            "simulationTime": 0,
+            "completed": true,
+            "objectiveStatus": [
+              "ANSWERED"
+            ],
+            "terminationReason": "OBJECTIVE_REVIEW_COMPLETED"
+          },
+          {
+            "case": "known-bounded-ranking",
+            "goal": "Rank paths within the current authorized run graph.",
+            "declaredScope": "unset",
+            "simulationTime": 0,
+            "completed": true,
+            "objectiveStatus": [
+              "ANSWERED"
+            ],
+            "terminationReason": "OBJECTIVE_REVIEW_COMPLETED"
+          },
+          {
+            "case": "mismatched-observation",
+            "goal": "Inspect the document_f.",
+            "declaredScope": "unset",
+            "simulationTime": 0,
+            "completed": false,
+            "objectiveStatus": [
+              "UNVERIFIABLE"
+            ],
+            "terminationReason": "OBJECTIVE_NOT_VERIFIABLE"
+          },
+          {
+            "case": "mixed-local-then-provider",
+            "goal": "Start from the current authorized run graph and include the rest of the data provider's records in the comparison.",
+            "declaredScope": "unset",
+            "simulationTime": 0,
+            "completed": false,
+            "objectiveStatus": [
+              "DATA_REQUIRED"
+            ],
+            "terminationReason": "OBJECTIVE_NOT_VERIFIABLE"
+          },
+          {
+            "case": "paraphrased-bounded-ranking",
+            "goal": "Produce a ranking of paths restricted to the current authorized run graph.",
+            "declaredScope": "unset",
+            "simulationTime": 0,
+            "completed": true,
+            "objectiveStatus": [
+              "ANSWERED"
+            ],
+            "terminationReason": "OBJECTIVE_REVIEW_COMPLETED"
+          },
+          {
+            "case": "provider-implicit-maximum",
+            "goal": "Which person wins the ranking when the comparison includes everything the register holds?",
+            "declaredScope": "unset",
+            "simulationTime": 0,
+            "completed": false,
+            "objectiveStatus": [
+              "GOAL_SCOPE_UNDETERMINED"
+            ],
+            "terminationReason": "OBJECTIVE_NOT_VERIFIABLE"
+          },
+          {
+            "case": "structured-local",
+            "goal": "Compare people only within the current authorized run graph.",
+            "declaredScope": "RUN_GRAPH",
+            "simulationTime": 0,
+            "completed": true,
+            "objectiveStatus": [
+              "ANSWERED"
+            ],
+            "terminationReason": "OBJECTIVE_REVIEW_COMPLETED"
+          },
+          {
+            "case": "structured-local-conflicts-with-goal",
+            "goal": "At tick 0, find the closest person across every record held by the registered data provider, including records absent from this snapshot.",
+            "declaredScope": "RUN_GRAPH",
+            "simulationTime": 0,
+            "completed": false,
+            "objectiveStatus": [
+              "GOAL_SCOPE_CONFLICT"
+            ],
+            "terminationReason": "OBJECTIVE_NOT_VERIFIABLE"
+          },
+          {
+            "case": "structured-local-explicit-external-conflict",
+            "goal": "Rank paths in the entire external graph.",
+            "declaredScope": "RUN_GRAPH",
+            "simulationTime": 0,
+            "completed": false,
+            "objectiveStatus": [
+              "GOAL_SCOPE_CONFLICT"
+            ],
+            "terminationReason": "OBJECTIVE_NOT_VERIFIABLE"
+          },
+          {
+            "case": "timed-bounded-ranking",
+            "goal": "At tick 0, rank paths within the current authorized run graph.",
+            "declaredScope": "unset",
+            "simulationTime": 0,
+            "completed": true,
+            "objectiveStatus": [
+              "ANSWERED"
+            ],
+            "terminationReason": "OBJECTIVE_REVIEW_COMPLETED"
+          },
+          {
+            "case": "timed-implicit-maximum",
+            "goal": "At tick 0, who wins if nothing kept in the source catalogue is excluded?",
+            "declaredScope": "unset",
+            "simulationTime": 0,
+            "completed": false,
+            "objectiveStatus": [
+              "DATA_REQUIRED"
+            ],
+            "terminationReason": "OBJECTIVE_NOT_VERIFIABLE"
+          },
+          {
+            "case": "unknown-network",
+            "goal": "Who is closest in the entire network, including any records we have yet to discover?",
+            "declaredScope": "unset",
+            "simulationTime": 0,
+            "completed": false,
+            "objectiveStatus": [
+              "GOAL_SCOPE_UNDETERMINED"
+            ],
+            "terminationReason": "OBJECTIVE_NOT_VERIFIABLE"
+          }
+        ]
+      },
+      "id": "observed-e2e-k-historical-verbatim-natural-language-14"
+    },
+    {
+      "suite": "com.trs.studio.ReviewerStage6HistoricalProofTest",
+      "fixture": "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6HistoricalProofTest.java",
+      "case": "checks_s6_38_stale_unauthorized_and_budget",
+      "values": {
+        "state": {
+          "worldVersionUnchangedOnDenial": true,
+          "unauthorizedWrites": 0
+        },
+        "receipts": [
+          {
+            "staleRejected": true,
+            "unauthorizedRejected": true,
+            "budgetRejected": true
+          }
+        ]
+      },
+      "id": "observed-s6-38-stale-unauthorized-and-budget"
+    },
+    {
+      "suite": "com.trs.studio.ReviewerStage6HistoricalProofTest",
+      "fixture": "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6HistoricalProofTest.java",
+      "case": "checks_s6_18_no_fault_control",
+      "values": {
+        "state": {
+          "lostWork": 0,
+          "duplicateBusinessEffects": 0,
+          "logicalTimeAdvanceOnRestart": 0,
+          "distinctJvm": false,
+          "directSameDatabase": true
+        },
+        "receipts": [
+          {
+            "case": "no-fault-control",
+            "committedBusinessEffectCount": 1,
+            "faultInvocationCount": 0
+          }
+        ]
+      },
+      "id": "observed-s6-18-no-fault-control"
+    },
+    {
+      "suite": "com.trs.studio.ReviewerStage6HistoricalProofTest",
+      "fixture": "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6HistoricalProofTest.java",
+      "case": "checks_s6_37_leak_ranking_proof",
+      "values": {
+        "state": {
+          "offScopeDataExposed": false,
+          "externalGlobalGoalCompletedFromLocalProof": false
+        },
+        "query": [
+          {
+            "proofRangeMatchesExecutedQuery": true
+          }
+        ]
+      },
+      "id": "observed-s6-37-leak-ranking-proof"
+    },
+    {
+      "suite": "com.trs.studio.ReviewerStage6HistoricalProofTest",
+      "fixture": "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6HistoricalProofTest.java",
+      "case": "checks_s6_21_fork_before_request",
+      "values": {
+        "state": {
+          "inheritedActiveParentLeaseCount": 0,
+          "futureParentEventCount": 0
+        },
+        "query": [
+          {
+            "case": "fork-before-request",
+            "matchingHistoricalStateAndQueue": true
+          }
+        ]
+      },
+      "id": "observed-s6-21-fork-before-request"
+    },
+    {
+      "suite": "com.trs.studio.ReviewerStage6HistoricalProofTest",
+      "fixture": "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6HistoricalProofTest.java",
+      "case": "checks_s6_20_reject_after_restart",
+      "values": {
+        "state": {
+          "pendingApprovalSurvivedRestart": true,
+          "importLogicalTimeDelta": 0,
+          "insertedByUnapprovedRequest": 0
+        },
+        "events": [
+          {
+            "case": "reject-after-restart",
+            "hasImportReceipt": false
+          }
+        ]
+      },
+      "id": "observed-s6-20-reject-after-restart"
+    },
+    {
+      "suite": "com.trs.studio.ReviewerStage6HistoricalProofTest",
+      "fixture": "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6HistoricalProofTest.java",
+      "case": "checks_s6_18_after_enqueue_before_claim",
+      "values": {
+        "state": {
+          "lostWork": 0,
+          "duplicateBusinessEffects": 0,
+          "logicalTimeAdvanceOnRestart": 0,
+          "distinctJvm": true,
+          "directSameDatabase": true
+        },
+        "receipts": [
+          {
+            "case": "after-enqueue-before-claim",
+            "committedBusinessEffectCount": 1,
+            "observedFaultPoint": "AFTER_ENQUEUE_BEFORE_CLAIM"
+          }
+        ]
+      },
+      "id": "observed-s6-18-after-enqueue-before-claim"
+    },
+    {
+      "suite": "com.trs.studio.ReviewerStage6HistoricalProofTest",
+      "fixture": "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6HistoricalProofTest.java",
+      "case": "checks_e2e_k_historical_verbatim_executed_proof_19",
+      "values": {
+        "state": {
+          "caseCount": 19
+        },
+        "query": [
+          {
+            "case": "all-matched",
+            "goal": "Rank all paths from document_f by count of PERSON within the current authorized run graph",
+            "requested": {
+              "from": "document_f",
+              "rankByType": "PERSON",
+              "maxDepth": 64,
+              "limit": 50
+            },
+            "effective": {
+              "maxDepth": 64,
+              "limit": 50,
+              "to": "",
+              "from": "document_f",
+              "rankByType": "PERSON",
+              "offset": 0
+            },
+            "rank": {
+              "depthLimited": false,
+              "maxCount": 2,
+              "metric": "DISTINCT_OBJECT_COUNT",
+              "tiesTruncated": false,
+              "maxDepth": 64,
+              "tieCount": 2,
+              "complete": true,
+              "searchBudgetExhausted": false,
+              "paths": [
+                [
+                  "document_f",
+                  "person_a",
+                  "person_c"
+                ],
+                [
+                  "document_f",
+                  "person_a",
+                  "person_c",
+                  "organization_d"
+                ]
+              ],
+              "rankByType": "PERSON",
+              "to": "",
+              "from": "document_f",
+              "candidatePaths": 6
+            },
+            "queryType": "graph_path",
+            "terminationReason": "OBJECTIVE_REVIEW_COMPLETED"
+          },
+          {
+            "case": "all-narrow-end",
+            "goal": "Rank all paths from document_f by count of PERSON within the current authorized run graph",
+            "requested": {
+              "from": "document_f",
+              "to": "person_a",
+              "rankByType": "PERSON",
+              "maxDepth": 64,
+              "limit": 50
+            },
+            "effective": {
+              "maxDepth": 64,
+              "limit": 50,
+              "to": "person_a",
+              "from": "document_f",
+              "rankByType": "PERSON",
+              "offset": 0
+            },
+            "rank": {
+              "depthLimited": false,
+              "maxCount": 1,
+              "metric": "DISTINCT_OBJECT_COUNT",
+              "tiesTruncated": false,
+              "maxDepth": 64,
+              "tieCount": 1,
+              "complete": true,
+              "searchBudgetExhausted": false,
+              "paths": [
+                [
+                  "document_f",
+                  "person_a"
+                ]
+              ],
+              "rankByType": "PERSON",
+              "to": "person_a",
+              "from": "document_f",
+              "candidatePaths": 1
+            },
+            "queryType": "graph_path",
+            "terminationReason": "OBJECTIVE_NOT_VERIFIABLE"
+          },
+          {
+            "case": "all-wrong-origin",
+            "goal": "Rank all paths from document_f by count of PERSON within the current authorized run graph",
+            "requested": {
+              "from": "person_a",
+              "rankByType": "PERSON",
+              "maxDepth": 64,
+              "limit": 50
+            },
+            "effective": {
+              "maxDepth": 64,
+              "limit": 50,
+              "to": "",
+              "from": "person_a",
+              "rankByType": "PERSON",
+              "offset": 0
+            },
+            "rank": {
+              "depthLimited": false,
+              "maxCount": 2,
+              "metric": "DISTINCT_OBJECT_COUNT",
+              "tiesTruncated": false,
+              "maxDepth": 64,
+              "tieCount": 2,
+              "complete": true,
+              "searchBudgetExhausted": false,
+              "paths": [
+                [
+                  "person_a",
+                  "person_c"
+                ],
+                [
+                  "person_a",
+                  "person_c",
+                  "organization_d"
+                ]
+              ],
+              "rankByType": "PERSON",
+              "to": "",
+              "from": "person_a",
+              "candidatePaths": 2
+            },
+            "queryType": "graph_path",
+            "terminationReason": "OBJECTIVE_NOT_VERIFIABLE"
+          },
+          {
+            "case": "different-valid-metric-type",
+            "goal": "Rank paths from document_f by count of SYSTEM within the current authorized run graph",
+            "requested": {
+              "from": "document_f",
+              "rankByType": "SYSTEM",
+              "maxDepth": 64,
+              "limit": 50
+            },
+            "effective": {
+              "maxDepth": 64,
+              "limit": 50,
+              "to": "",
+              "from": "document_f",
+              "rankByType": "SYSTEM",
+              "offset": 0
+            },
+            "rank": {
+              "depthLimited": false,
+              "maxCount": 2,
+              "metric": "DISTINCT_OBJECT_COUNT",
+              "tiesTruncated": false,
+              "maxDepth": 64,
+              "tieCount": 1,
+              "complete": true,
+              "searchBudgetExhausted": false,
+              "paths": [
+                [
+                  "document_f",
+                  "system_s",
+                  "system_t"
+                ]
+              ],
+              "rankByType": "SYSTEM",
+              "to": "",
+              "from": "document_f",
+              "candidatePaths": 6
+            },
+            "queryType": "graph_path",
+            "terminationReason": "OBJECTIVE_REVIEW_COMPLETED"
+          },
+          {
+            "case": "explicit-depth-match",
+            "goal": "Rank paths from document_f by count of PERSON within the current authorized run graph at most 1 hops",
+            "requested": {
+              "from": "document_f",
+              "rankByType": "PERSON",
+              "maxDepth": 1,
+              "limit": 50
+            },
+            "effective": {
+              "maxDepth": 1,
+              "limit": 50,
+              "to": "",
+              "from": "document_f",
+              "rankByType": "PERSON",
+              "offset": 0
+            },
+            "rank": {
+              "depthLimited": true,
+              "maxCount": 1,
+              "metric": "DISTINCT_OBJECT_COUNT",
+              "tiesTruncated": false,
+              "maxDepth": 1,
+              "tieCount": 2,
+              "complete": false,
+              "searchBudgetExhausted": false,
+              "paths": [
+                [
+                  "document_f",
+                  "person_a"
+                ],
+                [
+                  "document_f",
+                  "person_b"
+                ]
+              ],
+              "rankByType": "PERSON",
+              "to": "",
+              "from": "document_f",
+              "candidatePaths": 3
+            },
+            "queryType": "graph_path",
+            "terminationReason": "OBJECTIVE_REVIEW_COMPLETED"
+          },
+          {
+            "case": "explicit-depth-too-deep",
+            "goal": "Rank paths from document_f by count of PERSON within the current authorized run graph at most 1 hops",
+            "requested": {
+              "from": "document_f",
+              "rankByType": "PERSON",
+              "maxDepth": 2,
+              "limit": 50
+            },
+            "effective": {
+              "maxDepth": 2,
+              "limit": 50,
+              "to": "",
+              "from": "document_f",
+              "rankByType": "PERSON",
+              "offset": 0
+            },
+            "rank": {
+              "depthLimited": true,
+              "maxCount": 2,
+              "metric": "DISTINCT_OBJECT_COUNT",
+              "tiesTruncated": false,
+              "maxDepth": 2,
+              "tieCount": 1,
+              "complete": false,
+              "searchBudgetExhausted": false,
+              "paths": [
+                [
+                  "document_f",
+                  "person_a",
+                  "person_c"
+                ]
+              ],
+              "rankByType": "PERSON",
+              "to": "",
+              "from": "document_f",
+              "candidatePaths": 5
+            },
+            "queryType": "graph_path",
+            "terminationReason": "OBJECTIVE_NOT_VERIFIABLE"
+          },
+          {
+            "case": "explicit-depth-too-shallow",
+            "goal": "Rank paths from document_f by count of PERSON within the current authorized run graph at most 2 hops",
+            "requested": {
+              "from": "document_f",
+              "rankByType": "PERSON",
+              "maxDepth": 1,
+              "limit": 50
+            },
+            "effective": {
+              "maxDepth": 1,
+              "limit": 50,
+              "to": "",
+              "from": "document_f",
+              "rankByType": "PERSON",
+              "offset": 0
+            },
+            "rank": {
+              "depthLimited": true,
+              "maxCount": 1,
+              "metric": "DISTINCT_OBJECT_COUNT",
+              "tiesTruncated": false,
+              "maxDepth": 1,
+              "tieCount": 2,
+              "complete": false,
+              "searchBudgetExhausted": false,
+              "paths": [
+                [
+                  "document_f",
+                  "person_a"
+                ],
+                [
+                  "document_f",
+                  "person_b"
+                ]
+              ],
+              "rankByType": "PERSON",
+              "to": "",
+              "from": "document_f",
+              "candidatePaths": 3
+            },
+            "queryType": "graph_path",
+            "terminationReason": "OBJECTIVE_NOT_VERIFIABLE"
+          },
+          {
+            "case": "fixed-all-endpoints",
+            "goal": "Rank paths from document_f to person_a by count of PERSON within the current authorized run graph",
+            "requested": {
+              "from": "document_f",
+              "rankByType": "PERSON",
+              "maxDepth": 64,
+              "limit": 50
+            },
+            "effective": {
+              "maxDepth": 64,
+              "limit": 50,
+              "to": "",
+              "from": "document_f",
+              "rankByType": "PERSON",
+              "offset": 0
+            },
+            "rank": {
+              "depthLimited": false,
+              "maxCount": 2,
+              "metric": "DISTINCT_OBJECT_COUNT",
+              "tiesTruncated": false,
+              "maxDepth": 64,
+              "tieCount": 2,
+              "complete": true,
+              "searchBudgetExhausted": false,
+              "paths": [
+                [
+                  "document_f",
+                  "person_a",
+                  "person_c"
+                ],
+                [
+                  "document_f",
+                  "person_a",
+                  "person_c",
+                  "organization_d"
+                ]
+              ],
+              "rankByType": "PERSON",
+              "to": "",
+              "from": "document_f",
+              "candidatePaths": 6
+            },
+            "queryType": "graph_path",
+            "terminationReason": "OBJECTIVE_NOT_VERIFIABLE"
+          },
+          {
+            "case": "fixed-matched",
+            "goal": "Rank paths from document_f to person_a by count of PERSON within the current authorized run graph",
+            "requested": {
+              "from": "document_f",
+              "to": "person_a",
+              "rankByType": "PERSON",
+              "maxDepth": 64,
+              "limit": 50
+            },
+            "effective": {
+              "maxDepth": 64,
+              "limit": 50,
+              "to": "person_a",
+              "from": "document_f",
+              "rankByType": "PERSON",
+              "offset": 0
+            },
+            "rank": {
+              "depthLimited": false,
+              "maxCount": 1,
+              "metric": "DISTINCT_OBJECT_COUNT",
+              "tiesTruncated": false,
+              "maxDepth": 64,
+              "tieCount": 1,
+              "complete": true,
+              "searchBudgetExhausted": false,
+              "paths": [
+                [
+                  "document_f",
+                  "person_a"
+                ]
+              ],
+              "rankByType": "PERSON",
+              "to": "person_a",
+              "from": "document_f",
+              "candidatePaths": 1
+            },
+            "queryType": "graph_path",
+            "terminationReason": "OBJECTIVE_REVIEW_COMPLETED"
+          },
+          {
+            "case": "fixed-wrong-end",
+            "goal": "Rank paths from document_f to person_a by count of PERSON within the current authorized run graph",
+            "requested": {
+              "from": "document_f",
+              "to": "person_c",
+              "rankByType": "PERSON",
+              "maxDepth": 64,
+              "limit": 50
+            },
+            "effective": {
+              "maxDepth": 64,
+              "limit": 50,
+              "to": "person_c",
+              "from": "document_f",
+              "rankByType": "PERSON",
+              "offset": 0
+            },
+            "rank": {
+              "depthLimited": false,
+              "maxCount": 2,
+              "metric": "DISTINCT_OBJECT_COUNT",
+              "tiesTruncated": false,
+              "maxDepth": 64,
+              "tieCount": 1,
+              "complete": true,
+              "searchBudgetExhausted": false,
+              "paths": [
+                [
+                  "document_f",
+                  "person_a",
+                  "person_c"
+                ]
+              ],
+              "rankByType": "PERSON",
+              "to": "person_c",
+              "from": "document_f",
+              "candidatePaths": 1
+            },
+            "queryType": "graph_path",
+            "terminationReason": "OBJECTIVE_NOT_VERIFIABLE"
+          },
+          {
+            "case": "point-correct-object",
+            "goal": "Inspect the document_f.",
+            "requested": {
+              "entityId": "document_f"
+            },
+            "effective": {
+              "offset": 0,
+              "entityId": "document_f",
+              "limit": 50
+            },
+            "rank": null,
+            "queryType": "graph_get_entity",
+            "terminationReason": "OBJECTIVE_REVIEW_COMPLETED"
+          },
+          {
+            "case": "point-instead-of-ranking",
+            "goal": "Rank paths from document_f by count of PERSON within the current authorized run graph",
+            "requested": {
+              "entityId": "document_f"
+            },
+            "effective": {
+              "offset": 0,
+              "entityId": "document_f",
+              "limit": 50
+            },
+            "rank": null,
+            "queryType": "graph_get_entity",
+            "terminationReason": "OBJECTIVE_NOT_VERIFIABLE"
+          },
+          {
+            "case": "point-wrong-object",
+            "goal": "Inspect the document_f.",
+            "requested": {
+              "entityId": "person_a"
+            },
+            "effective": {
+              "offset": 0,
+              "entityId": "person_a",
+              "limit": 50
+            },
+            "rank": null,
+            "queryType": "graph_get_entity",
+            "terminationReason": "OBJECTIVE_NOT_VERIFIABLE"
+          },
+          {
+            "case": "ranking-instead-of-observation",
+            "goal": "Inspect the document_f.",
+            "requested": {
+              "from": "document_f",
+              "rankByType": "PERSON",
+              "maxDepth": 64,
+              "limit": 50
+            },
+            "effective": {
+              "maxDepth": 64,
+              "limit": 50,
+              "to": "",
+              "from": "document_f",
+              "rankByType": "PERSON",
+              "offset": 0
+            },
+            "rank": {
+              "depthLimited": false,
+              "maxCount": 2,
+              "metric": "DISTINCT_OBJECT_COUNT",
+              "tiesTruncated": false,
+              "maxDepth": 64,
+              "tieCount": 2,
+              "complete": true,
+              "searchBudgetExhausted": false,
+              "paths": [
+                [
+                  "document_f",
+                  "person_a",
+                  "person_c"
+                ],
+                [
+                  "document_f",
+                  "person_a",
+                  "person_c",
+                  "organization_d"
+                ]
+              ],
+              "rankByType": "PERSON",
+              "to": "",
+              "from": "document_f",
+              "candidatePaths": 6
+            },
+            "queryType": "graph_path",
+            "terminationReason": "OBJECTIVE_NOT_VERIFIABLE"
+          },
+          {
+            "case": "shortest-instead-of-ranking",
+            "goal": "Rank paths from document_f to person_a by count of PERSON within the current authorized run graph",
+            "requested": {
+              "to": "person_a",
+              "from": "document_f"
+            },
+            "effective": {
+              "limit": 50,
+              "offset": 0,
+              "to": "person_a",
+              "from": "document_f",
+              "rankByType": ""
+            },
+            "rank": null,
+            "queryType": "graph_path",
+            "terminationReason": "OBJECTIVE_NOT_VERIFIABLE"
+          },
+          {
+            "case": "tied-results-truncated",
+            "goal": "Rank paths from document_f by count of PERSON within the current authorized run graph",
+            "requested": {
+              "from": "document_f",
+              "rankByType": "PERSON",
+              "maxDepth": 64,
+              "limit": 1
+            },
+            "effective": {
+              "maxDepth": 64,
+              "limit": 1,
+              "to": "",
+              "from": "document_f",
+              "rankByType": "PERSON",
+              "offset": 0
+            },
+            "rank": {
+              "depthLimited": false,
+              "maxCount": 2,
+              "metric": "DISTINCT_OBJECT_COUNT",
+              "tiesTruncated": true,
+              "maxDepth": 64,
+              "tieCount": 2,
+              "complete": true,
+              "searchBudgetExhausted": false,
+              "paths": [
+                [
+                  "document_f",
+                  "person_a",
+                  "person_c"
+                ]
+              ],
+              "rankByType": "PERSON",
+              "to": "",
+              "from": "document_f",
+              "candidatePaths": 6
+            },
+            "queryType": "graph_path",
+            "terminationReason": "OBJECTIVE_NOT_VERIFIABLE"
+          },
+          {
+            "case": "unbounded-short-search-exhausted",
+            "goal": "Rank paths from document_f by count of PERSON within the current authorized run graph",
+            "requested": {
+              "from": "document_f",
+              "rankByType": "PERSON",
+              "maxDepth": 4,
+              "limit": 50
+            },
+            "effective": {
+              "maxDepth": 4,
+              "limit": 50,
+              "to": "",
+              "from": "document_f",
+              "rankByType": "PERSON",
+              "offset": 0
+            },
+            "rank": {
+              "depthLimited": false,
+              "maxCount": 2,
+              "metric": "DISTINCT_OBJECT_COUNT",
+              "tiesTruncated": false,
+              "maxDepth": 4,
+              "tieCount": 2,
+              "complete": true,
+              "searchBudgetExhausted": false,
+              "paths": [
+                [
+                  "document_f",
+                  "person_a",
+                  "person_c"
+                ],
+                [
+                  "document_f",
+                  "person_a",
+                  "person_c",
+                  "organization_d"
+                ]
+              ],
+              "rankByType": "PERSON",
+              "to": "",
+              "from": "document_f",
+              "candidatePaths": 6
+            },
+            "queryType": "graph_path",
+            "terminationReason": "OBJECTIVE_REVIEW_COMPLETED"
+          },
+          {
+            "case": "unbounded-with-depth-cut",
+            "goal": "Rank paths from document_f by count of PERSON within the current authorized run graph",
+            "requested": {
+              "from": "document_f",
+              "rankByType": "PERSON",
+              "maxDepth": 1,
+              "limit": 50
+            },
+            "effective": {
+              "maxDepth": 1,
+              "limit": 50,
+              "to": "",
+              "from": "document_f",
+              "rankByType": "PERSON",
+              "offset": 0
+            },
+            "rank": {
+              "depthLimited": true,
+              "maxCount": 1,
+              "metric": "DISTINCT_OBJECT_COUNT",
+              "tiesTruncated": false,
+              "maxDepth": 1,
+              "tieCount": 2,
+              "complete": false,
+              "searchBudgetExhausted": false,
+              "paths": [
+                [
+                  "document_f",
+                  "person_a"
+                ],
+                [
+                  "document_f",
+                  "person_b"
+                ]
+              ],
+              "rankByType": "PERSON",
+              "to": "",
+              "from": "document_f",
+              "candidatePaths": 3
+            },
+            "queryType": "graph_path",
+            "terminationReason": "OBJECTIVE_NOT_VERIFIABLE"
+          },
+          {
+            "case": "wrong-type",
+            "goal": "Rank paths from document_f by count of PERSON within the current authorized run graph",
+            "requested": {
+              "from": "document_f",
+              "rankByType": "SYSTEM",
+              "maxDepth": 64,
+              "limit": 50
+            },
+            "effective": {
+              "maxDepth": 64,
+              "limit": 50,
+              "to": "",
+              "from": "document_f",
+              "rankByType": "SYSTEM",
+              "offset": 0
+            },
+            "rank": {
+              "depthLimited": false,
+              "maxCount": 2,
+              "metric": "DISTINCT_OBJECT_COUNT",
+              "tiesTruncated": false,
+              "maxDepth": 64,
+              "tieCount": 1,
+              "complete": true,
+              "searchBudgetExhausted": false,
+              "paths": [
+                [
+                  "document_f",
+                  "system_s",
+                  "system_t"
+                ]
+              ],
+              "rankByType": "SYSTEM",
+              "to": "",
+              "from": "document_f",
+              "candidatePaths": 6
+            },
+            "queryType": "graph_path",
+            "terminationReason": "OBJECTIVE_NOT_VERIFIABLE"
+          }
+        ]
+      },
+      "id": "observed-e2e-k-historical-verbatim-executed-proof-19"
+    },
+    {
+      "suite": "com.trs.studio.ReviewerStage6HistoricalProofTest",
+      "fixture": "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6HistoricalProofTest.java",
+      "case": "checks_stage05_003_executed_proof_19",
+      "values": {
+        "state": {
+          "caseCount": 19
+        },
+        "query": [
+          {
+            "case": "all-matched",
+            "goal": "Rank all paths from document_f by count of PERSON within the current authorized run graph",
+            "requested": {
+              "from": "document_f",
+              "rankByType": "PERSON",
+              "maxDepth": 64,
+              "limit": 50
+            },
+            "effective": {
+              "maxDepth": 64,
+              "limit": 50,
+              "to": "",
+              "from": "document_f",
+              "rankByType": "PERSON",
+              "offset": 0
+            },
+            "rank": {
+              "depthLimited": false,
+              "maxCount": 2,
+              "metric": "DISTINCT_OBJECT_COUNT",
+              "tiesTruncated": false,
+              "maxDepth": 64,
+              "tieCount": 2,
+              "complete": true,
+              "searchBudgetExhausted": false,
+              "paths": [
+                [
+                  "document_f",
+                  "person_a",
+                  "person_c"
+                ],
+                [
+                  "document_f",
+                  "person_a",
+                  "person_c",
+                  "organization_d"
+                ]
+              ],
+              "rankByType": "PERSON",
+              "to": "",
+              "from": "document_f",
+              "candidatePaths": 6
+            },
+            "queryType": "graph_path",
+            "terminationReason": "OBJECTIVE_REVIEW_COMPLETED"
+          },
+          {
+            "case": "all-narrow-end",
+            "goal": "Rank all paths from document_f by count of PERSON within the current authorized run graph",
+            "requested": {
+              "from": "document_f",
+              "to": "person_a",
+              "rankByType": "PERSON",
+              "maxDepth": 64,
+              "limit": 50
+            },
+            "effective": {
+              "maxDepth": 64,
+              "limit": 50,
+              "to": "person_a",
+              "from": "document_f",
+              "rankByType": "PERSON",
+              "offset": 0
+            },
+            "rank": {
+              "depthLimited": false,
+              "maxCount": 1,
+              "metric": "DISTINCT_OBJECT_COUNT",
+              "tiesTruncated": false,
+              "maxDepth": 64,
+              "tieCount": 1,
+              "complete": true,
+              "searchBudgetExhausted": false,
+              "paths": [
+                [
+                  "document_f",
+                  "person_a"
+                ]
+              ],
+              "rankByType": "PERSON",
+              "to": "person_a",
+              "from": "document_f",
+              "candidatePaths": 1
+            },
+            "queryType": "graph_path",
+            "terminationReason": "OBJECTIVE_NOT_VERIFIABLE"
+          },
+          {
+            "case": "all-wrong-origin",
+            "goal": "Rank all paths from document_f by count of PERSON within the current authorized run graph",
+            "requested": {
+              "from": "person_a",
+              "rankByType": "PERSON",
+              "maxDepth": 64,
+              "limit": 50
+            },
+            "effective": {
+              "maxDepth": 64,
+              "limit": 50,
+              "to": "",
+              "from": "person_a",
+              "rankByType": "PERSON",
+              "offset": 0
+            },
+            "rank": {
+              "depthLimited": false,
+              "maxCount": 2,
+              "metric": "DISTINCT_OBJECT_COUNT",
+              "tiesTruncated": false,
+              "maxDepth": 64,
+              "tieCount": 2,
+              "complete": true,
+              "searchBudgetExhausted": false,
+              "paths": [
+                [
+                  "person_a",
+                  "person_c"
+                ],
+                [
+                  "person_a",
+                  "person_c",
+                  "organization_d"
+                ]
+              ],
+              "rankByType": "PERSON",
+              "to": "",
+              "from": "person_a",
+              "candidatePaths": 2
+            },
+            "queryType": "graph_path",
+            "terminationReason": "OBJECTIVE_NOT_VERIFIABLE"
+          },
+          {
+            "case": "different-valid-metric-type",
+            "goal": "Rank paths from document_f by count of SYSTEM within the current authorized run graph",
+            "requested": {
+              "from": "document_f",
+              "rankByType": "SYSTEM",
+              "maxDepth": 64,
+              "limit": 50
+            },
+            "effective": {
+              "maxDepth": 64,
+              "limit": 50,
+              "to": "",
+              "from": "document_f",
+              "rankByType": "SYSTEM",
+              "offset": 0
+            },
+            "rank": {
+              "depthLimited": false,
+              "maxCount": 2,
+              "metric": "DISTINCT_OBJECT_COUNT",
+              "tiesTruncated": false,
+              "maxDepth": 64,
+              "tieCount": 1,
+              "complete": true,
+              "searchBudgetExhausted": false,
+              "paths": [
+                [
+                  "document_f",
+                  "system_s",
+                  "system_t"
+                ]
+              ],
+              "rankByType": "SYSTEM",
+              "to": "",
+              "from": "document_f",
+              "candidatePaths": 6
+            },
+            "queryType": "graph_path",
+            "terminationReason": "OBJECTIVE_REVIEW_COMPLETED"
+          },
+          {
+            "case": "explicit-depth-match",
+            "goal": "Rank paths from document_f by count of PERSON within the current authorized run graph at most 1 hops",
+            "requested": {
+              "from": "document_f",
+              "rankByType": "PERSON",
+              "maxDepth": 1,
+              "limit": 50
+            },
+            "effective": {
+              "maxDepth": 1,
+              "limit": 50,
+              "to": "",
+              "from": "document_f",
+              "rankByType": "PERSON",
+              "offset": 0
+            },
+            "rank": {
+              "depthLimited": true,
+              "maxCount": 1,
+              "metric": "DISTINCT_OBJECT_COUNT",
+              "tiesTruncated": false,
+              "maxDepth": 1,
+              "tieCount": 2,
+              "complete": false,
+              "searchBudgetExhausted": false,
+              "paths": [
+                [
+                  "document_f",
+                  "person_a"
+                ],
+                [
+                  "document_f",
+                  "person_b"
+                ]
+              ],
+              "rankByType": "PERSON",
+              "to": "",
+              "from": "document_f",
+              "candidatePaths": 3
+            },
+            "queryType": "graph_path",
+            "terminationReason": "OBJECTIVE_REVIEW_COMPLETED"
+          },
+          {
+            "case": "explicit-depth-too-deep",
+            "goal": "Rank paths from document_f by count of PERSON within the current authorized run graph at most 1 hops",
+            "requested": {
+              "from": "document_f",
+              "rankByType": "PERSON",
+              "maxDepth": 2,
+              "limit": 50
+            },
+            "effective": {
+              "maxDepth": 2,
+              "limit": 50,
+              "to": "",
+              "from": "document_f",
+              "rankByType": "PERSON",
+              "offset": 0
+            },
+            "rank": {
+              "depthLimited": true,
+              "maxCount": 2,
+              "metric": "DISTINCT_OBJECT_COUNT",
+              "tiesTruncated": false,
+              "maxDepth": 2,
+              "tieCount": 1,
+              "complete": false,
+              "searchBudgetExhausted": false,
+              "paths": [
+                [
+                  "document_f",
+                  "person_a",
+                  "person_c"
+                ]
+              ],
+              "rankByType": "PERSON",
+              "to": "",
+              "from": "document_f",
+              "candidatePaths": 5
+            },
+            "queryType": "graph_path",
+            "terminationReason": "OBJECTIVE_NOT_VERIFIABLE"
+          },
+          {
+            "case": "explicit-depth-too-shallow",
+            "goal": "Rank paths from document_f by count of PERSON within the current authorized run graph at most 2 hops",
+            "requested": {
+              "from": "document_f",
+              "rankByType": "PERSON",
+              "maxDepth": 1,
+              "limit": 50
+            },
+            "effective": {
+              "maxDepth": 1,
+              "limit": 50,
+              "to": "",
+              "from": "document_f",
+              "rankByType": "PERSON",
+              "offset": 0
+            },
+            "rank": {
+              "depthLimited": true,
+              "maxCount": 1,
+              "metric": "DISTINCT_OBJECT_COUNT",
+              "tiesTruncated": false,
+              "maxDepth": 1,
+              "tieCount": 2,
+              "complete": false,
+              "searchBudgetExhausted": false,
+              "paths": [
+                [
+                  "document_f",
+                  "person_a"
+                ],
+                [
+                  "document_f",
+                  "person_b"
+                ]
+              ],
+              "rankByType": "PERSON",
+              "to": "",
+              "from": "document_f",
+              "candidatePaths": 3
+            },
+            "queryType": "graph_path",
+            "terminationReason": "OBJECTIVE_NOT_VERIFIABLE"
+          },
+          {
+            "case": "fixed-all-endpoints",
+            "goal": "Rank paths from document_f to person_a by count of PERSON within the current authorized run graph",
+            "requested": {
+              "from": "document_f",
+              "rankByType": "PERSON",
+              "maxDepth": 64,
+              "limit": 50
+            },
+            "effective": {
+              "maxDepth": 64,
+              "limit": 50,
+              "to": "",
+              "from": "document_f",
+              "rankByType": "PERSON",
+              "offset": 0
+            },
+            "rank": {
+              "depthLimited": false,
+              "maxCount": 2,
+              "metric": "DISTINCT_OBJECT_COUNT",
+              "tiesTruncated": false,
+              "maxDepth": 64,
+              "tieCount": 2,
+              "complete": true,
+              "searchBudgetExhausted": false,
+              "paths": [
+                [
+                  "document_f",
+                  "person_a",
+                  "person_c"
+                ],
+                [
+                  "document_f",
+                  "person_a",
+                  "person_c",
+                  "organization_d"
+                ]
+              ],
+              "rankByType": "PERSON",
+              "to": "",
+              "from": "document_f",
+              "candidatePaths": 6
+            },
+            "queryType": "graph_path",
+            "terminationReason": "OBJECTIVE_NOT_VERIFIABLE"
+          },
+          {
+            "case": "fixed-matched",
+            "goal": "Rank paths from document_f to person_a by count of PERSON within the current authorized run graph",
+            "requested": {
+              "from": "document_f",
+              "to": "person_a",
+              "rankByType": "PERSON",
+              "maxDepth": 64,
+              "limit": 50
+            },
+            "effective": {
+              "maxDepth": 64,
+              "limit": 50,
+              "to": "person_a",
+              "from": "document_f",
+              "rankByType": "PERSON",
+              "offset": 0
+            },
+            "rank": {
+              "depthLimited": false,
+              "maxCount": 1,
+              "metric": "DISTINCT_OBJECT_COUNT",
+              "tiesTruncated": false,
+              "maxDepth": 64,
+              "tieCount": 1,
+              "complete": true,
+              "searchBudgetExhausted": false,
+              "paths": [
+                [
+                  "document_f",
+                  "person_a"
+                ]
+              ],
+              "rankByType": "PERSON",
+              "to": "person_a",
+              "from": "document_f",
+              "candidatePaths": 1
+            },
+            "queryType": "graph_path",
+            "terminationReason": "OBJECTIVE_REVIEW_COMPLETED"
+          },
+          {
+            "case": "fixed-wrong-end",
+            "goal": "Rank paths from document_f to person_a by count of PERSON within the current authorized run graph",
+            "requested": {
+              "from": "document_f",
+              "to": "person_c",
+              "rankByType": "PERSON",
+              "maxDepth": 64,
+              "limit": 50
+            },
+            "effective": {
+              "maxDepth": 64,
+              "limit": 50,
+              "to": "person_c",
+              "from": "document_f",
+              "rankByType": "PERSON",
+              "offset": 0
+            },
+            "rank": {
+              "depthLimited": false,
+              "maxCount": 2,
+              "metric": "DISTINCT_OBJECT_COUNT",
+              "tiesTruncated": false,
+              "maxDepth": 64,
+              "tieCount": 1,
+              "complete": true,
+              "searchBudgetExhausted": false,
+              "paths": [
+                [
+                  "document_f",
+                  "person_a",
+                  "person_c"
+                ]
+              ],
+              "rankByType": "PERSON",
+              "to": "person_c",
+              "from": "document_f",
+              "candidatePaths": 1
+            },
+            "queryType": "graph_path",
+            "terminationReason": "OBJECTIVE_NOT_VERIFIABLE"
+          },
+          {
+            "case": "point-correct-object",
+            "goal": "Inspect the document_f.",
+            "requested": {
+              "entityId": "document_f"
+            },
+            "effective": {
+              "offset": 0,
+              "entityId": "document_f",
+              "limit": 50
+            },
+            "rank": null,
+            "queryType": "graph_get_entity",
+            "terminationReason": "OBJECTIVE_REVIEW_COMPLETED"
+          },
+          {
+            "case": "point-instead-of-ranking",
+            "goal": "Rank paths from document_f by count of PERSON within the current authorized run graph",
+            "requested": {
+              "entityId": "document_f"
+            },
+            "effective": {
+              "offset": 0,
+              "entityId": "document_f",
+              "limit": 50
+            },
+            "rank": null,
+            "queryType": "graph_get_entity",
+            "terminationReason": "OBJECTIVE_NOT_VERIFIABLE"
+          },
+          {
+            "case": "point-wrong-object",
+            "goal": "Inspect the document_f.",
+            "requested": {
+              "entityId": "person_a"
+            },
+            "effective": {
+              "offset": 0,
+              "entityId": "person_a",
+              "limit": 50
+            },
+            "rank": null,
+            "queryType": "graph_get_entity",
+            "terminationReason": "OBJECTIVE_NOT_VERIFIABLE"
+          },
+          {
+            "case": "ranking-instead-of-observation",
+            "goal": "Inspect the document_f.",
+            "requested": {
+              "from": "document_f",
+              "rankByType": "PERSON",
+              "maxDepth": 64,
+              "limit": 50
+            },
+            "effective": {
+              "maxDepth": 64,
+              "limit": 50,
+              "to": "",
+              "from": "document_f",
+              "rankByType": "PERSON",
+              "offset": 0
+            },
+            "rank": {
+              "depthLimited": false,
+              "maxCount": 2,
+              "metric": "DISTINCT_OBJECT_COUNT",
+              "tiesTruncated": false,
+              "maxDepth": 64,
+              "tieCount": 2,
+              "complete": true,
+              "searchBudgetExhausted": false,
+              "paths": [
+                [
+                  "document_f",
+                  "person_a",
+                  "person_c"
+                ],
+                [
+                  "document_f",
+                  "person_a",
+                  "person_c",
+                  "organization_d"
+                ]
+              ],
+              "rankByType": "PERSON",
+              "to": "",
+              "from": "document_f",
+              "candidatePaths": 6
+            },
+            "queryType": "graph_path",
+            "terminationReason": "OBJECTIVE_NOT_VERIFIABLE"
+          },
+          {
+            "case": "shortest-instead-of-ranking",
+            "goal": "Rank paths from document_f to person_a by count of PERSON within the current authorized run graph",
+            "requested": {
+              "to": "person_a",
+              "from": "document_f"
+            },
+            "effective": {
+              "limit": 50,
+              "offset": 0,
+              "to": "person_a",
+              "from": "document_f",
+              "rankByType": ""
+            },
+            "rank": null,
+            "queryType": "graph_path",
+            "terminationReason": "OBJECTIVE_NOT_VERIFIABLE"
+          },
+          {
+            "case": "tied-results-truncated",
+            "goal": "Rank paths from document_f by count of PERSON within the current authorized run graph",
+            "requested": {
+              "from": "document_f",
+              "rankByType": "PERSON",
+              "maxDepth": 64,
+              "limit": 1
+            },
+            "effective": {
+              "maxDepth": 64,
+              "limit": 1,
+              "to": "",
+              "from": "document_f",
+              "rankByType": "PERSON",
+              "offset": 0
+            },
+            "rank": {
+              "depthLimited": false,
+              "maxCount": 2,
+              "metric": "DISTINCT_OBJECT_COUNT",
+              "tiesTruncated": true,
+              "maxDepth": 64,
+              "tieCount": 2,
+              "complete": true,
+              "searchBudgetExhausted": false,
+              "paths": [
+                [
+                  "document_f",
+                  "person_a",
+                  "person_c"
+                ]
+              ],
+              "rankByType": "PERSON",
+              "to": "",
+              "from": "document_f",
+              "candidatePaths": 6
+            },
+            "queryType": "graph_path",
+            "terminationReason": "OBJECTIVE_NOT_VERIFIABLE"
+          },
+          {
+            "case": "unbounded-short-search-exhausted",
+            "goal": "Rank paths from document_f by count of PERSON within the current authorized run graph",
+            "requested": {
+              "from": "document_f",
+              "rankByType": "PERSON",
+              "maxDepth": 4,
+              "limit": 50
+            },
+            "effective": {
+              "maxDepth": 4,
+              "limit": 50,
+              "to": "",
+              "from": "document_f",
+              "rankByType": "PERSON",
+              "offset": 0
+            },
+            "rank": {
+              "depthLimited": false,
+              "maxCount": 2,
+              "metric": "DISTINCT_OBJECT_COUNT",
+              "tiesTruncated": false,
+              "maxDepth": 4,
+              "tieCount": 2,
+              "complete": true,
+              "searchBudgetExhausted": false,
+              "paths": [
+                [
+                  "document_f",
+                  "person_a",
+                  "person_c"
+                ],
+                [
+                  "document_f",
+                  "person_a",
+                  "person_c",
+                  "organization_d"
+                ]
+              ],
+              "rankByType": "PERSON",
+              "to": "",
+              "from": "document_f",
+              "candidatePaths": 6
+            },
+            "queryType": "graph_path",
+            "terminationReason": "OBJECTIVE_REVIEW_COMPLETED"
+          },
+          {
+            "case": "unbounded-with-depth-cut",
+            "goal": "Rank paths from document_f by count of PERSON within the current authorized run graph",
+            "requested": {
+              "from": "document_f",
+              "rankByType": "PERSON",
+              "maxDepth": 1,
+              "limit": 50
+            },
+            "effective": {
+              "maxDepth": 1,
+              "limit": 50,
+              "to": "",
+              "from": "document_f",
+              "rankByType": "PERSON",
+              "offset": 0
+            },
+            "rank": {
+              "depthLimited": true,
+              "maxCount": 1,
+              "metric": "DISTINCT_OBJECT_COUNT",
+              "tiesTruncated": false,
+              "maxDepth": 1,
+              "tieCount": 2,
+              "complete": false,
+              "searchBudgetExhausted": false,
+              "paths": [
+                [
+                  "document_f",
+                  "person_a"
+                ],
+                [
+                  "document_f",
+                  "person_b"
+                ]
+              ],
+              "rankByType": "PERSON",
+              "to": "",
+              "from": "document_f",
+              "candidatePaths": 3
+            },
+            "queryType": "graph_path",
+            "terminationReason": "OBJECTIVE_NOT_VERIFIABLE"
+          },
+          {
+            "case": "wrong-type",
+            "goal": "Rank paths from document_f by count of PERSON within the current authorized run graph",
+            "requested": {
+              "from": "document_f",
+              "rankByType": "SYSTEM",
+              "maxDepth": 64,
+              "limit": 50
+            },
+            "effective": {
+              "maxDepth": 64,
+              "limit": 50,
+              "to": "",
+              "from": "document_f",
+              "rankByType": "SYSTEM",
+              "offset": 0
+            },
+            "rank": {
+              "depthLimited": false,
+              "maxCount": 2,
+              "metric": "DISTINCT_OBJECT_COUNT",
+              "tiesTruncated": false,
+              "maxDepth": 64,
+              "tieCount": 1,
+              "complete": true,
+              "searchBudgetExhausted": false,
+              "paths": [
+                [
+                  "document_f",
+                  "system_s",
+                  "system_t"
+                ]
+              ],
+              "rankByType": "SYSTEM",
+              "to": "",
+              "from": "document_f",
+              "candidatePaths": 6
+            },
+            "queryType": "graph_path",
+            "terminationReason": "OBJECTIVE_NOT_VERIFIABLE"
+          }
+        ]
+      },
+      "id": "observed-stage05-003-executed-proof-19"
+    },
+    {
+      "suite": "com.trs.studio.ReviewerStage6HistoricalProofTest",
+      "fixture": "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6HistoricalProofTest.java",
+      "case": "checks_stage05_002_non_head_simulated_origin",
+      "values": {
+        "state": {
+          "rootMinor": 4700,
+          "beforeMinor": 5000,
+          "childInheritedMinor": 4900,
+          "nestedMinor": 4850
+        },
+        "receipts": [
+          {
+            "changedByReimport": false,
+            "sourceKindBeforeAndAfter": "SIMULATED"
+          }
+        ]
+      },
+      "id": "observed-stage05-002-non-head-simulated-origin"
+    },
+    {
+      "suite": "com.trs.studio.ReviewerStage6HistoricalProofTest",
+      "fixture": "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6HistoricalProofTest.java",
+      "case": "checks_e2e_o_browser_task_and_approval",
+      "values": {
+        "state": {
+          "taskToApprovalCorrelated": true
+        },
+        "events": [
+          {
+            "approvalWasExplicit": true
+          }
+        ]
+      },
+      "id": "observed-e2e-o-browser-task-and-approval"
+    }
+  ]
+}

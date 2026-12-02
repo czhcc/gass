@@ -9023,12 +9023,20 @@
         "cwd": ".",
         "argv": [
           "python",
-          "review-fixtures/stage-06/run-junit.py",
+          "review-fixtures/stage-06/run-reviewer-request.py",
           "authority"
         ],
         "fixtures": {
           "review-fixtures/stage-06/run-junit.py": "212bcd7e5d07f373deebb726146cd176a500347ad29c8731c15ea2e95318a6cc",
-          "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6AuthorityTest.java": "5f5fd4015d02780a3b07d609a76601fc63154665dadc2d9b3b420aabde344eeb"
+          "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6AuthorityTest.java": "5f5fd4015d02780a3b07d609a76601fc63154665dadc2d9b3b420aabde344eeb",
+          "review-fixtures/stage-06/run-reviewer-request.py": "13b29c527400e5e2e61429bd66fec542bf72b8373a63502ec53f20c916c96a82",
+          "review-fixtures/stage-06/approval-recovery.py": "af65c7bae2eae2074a1a7c05eb457a69cd63889e14afe044d0d5dc60e28a62a6",
+          "review-fixtures/stage-06/grant-revocation.py": "b8fa5d1c511abc22e216e952ecadf24e07374278eda4466bfcf8b5ef91b88a89",
+          "docs/development/acceptance/stage-06/6a/fixtures/jvm-request-recovery.py": "553802446b4c4a2690c3a053cb4168358585b2fc8c12adb277ebdea127f494d1",
+          "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6ApprovalScenario.java": "b334d59f3fa49159f842a37b8b1b25550c825efd4ed09f4c0e1e83cb09b26b3b",
+          "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6RequestTest.java": "429384430f4de8716b479446e5a2b7bdd53ccddd1c96fae6041b40fc6ec10d06",
+          "backend/bootstart/src/test/java/com/trs/studio/Stage6BusinessBoundaryTest.java": "b1388a6072579839efba7e6e377f06f0fd8f95f7174d6cb370e7de3c66c77a10",
+          "backend/bootstart/src/test/java/com/trs/studio/RulePropagationIntegrationTest.java": "02941c2c6caab372d7ba052638e18a820947672baff4eb478b40186843cd0e21"
         },
         "outputs": {
           "TEST_REPORT": [
@@ -9044,6 +9052,16 @@
             "checks_s6_03_observed",
             "checks_s6_17_observed",
             "checks_s6_22_observed"
+          ],
+          "com.trs.studio.Stage6BusinessBoundaryTest": [
+            "aLateActionReachingTheServerWithACancelledLeaseCannotCommit",
+            "sameMergeKeyDoesNotCombineDifferentPermissions",
+            "distinctPersistedModelTimeAndRoundLimitsStopWithoutLosingRequests",
+            "requestLimitsRejectExtraDelegationsAndActionCommitsIndependently"
+          ],
+          "com.trs.studio.RulePropagationIntegrationTest": [
+            "capsZeroDelayOscillationAndRetainsThePendingWork(int, String, long)[1]",
+            "capsZeroDelayOscillationAndRetainsThePendingWork(int, String, long)[2]"
           ]
         }
       },
@@ -11927,17 +11945,6 @@
                       "count": 1
                     },
                     {
-                      "id": "legacy-import-request",
-                      "match": {
-                        "eventType": "EXTERNAL_IMPORT_REQUESTED",
-                        "simulationTime": 1,
-                        "payload": {
-                          "providerCode": "s6-device-readonly-fixture"
-                        }
-                      },
-                      "count": 1
-                    },
-                    {
                       "id": "approval-request",
                       "match": {
                         "eventType": "KNOWLEDGE_APPROVAL_REQUESTED",
@@ -12269,6 +12276,9 @@
                       "payload": {
                         "actionOrigin": "EXTERNAL_IMPORT"
                       }
+                    },
+                    {
+                      "eventType": "EXTERNAL_IMPORT_REQUESTED"
                     }
                   ],
                   "auxiliary": [
@@ -12283,7 +12293,8 @@
                     "RULE_ACTION_PROCESSED",
                     "RULE_MATCH_RECORDED",
                     "REASONING_REQUEST_CLAIMED"
-                  ]
+                  ],
+                  "lifecycle": "through-activation"
                 }
               },
               "s6-35-observed": {
@@ -12687,17 +12698,6 @@
                       "count": 1
                     },
                     {
-                      "id": "legacy-import-request",
-                      "match": {
-                        "eventType": "EXTERNAL_IMPORT_REQUESTED",
-                        "simulationTime": 1,
-                        "payload": {
-                          "providerCode": "s6-device-readonly-fixture"
-                        }
-                      },
-                      "count": 1
-                    },
-                    {
                       "id": "approval-request",
                       "match": {
                         "eventType": "KNOWLEDGE_APPROVAL_REQUESTED",
@@ -13029,6 +13029,9 @@
                       "payload": {
                         "actionOrigin": "EXTERNAL_IMPORT"
                       }
+                    },
+                    {
+                      "eventType": "EXTERNAL_IMPORT_REQUESTED"
                     }
                   ],
                   "auxiliary": [
@@ -13043,7 +13046,8 @@
                     "RULE_ACTION_PROCESSED",
                     "RULE_MATCH_RECORDED",
                     "REASONING_REQUEST_CLAIMED"
-                  ]
+                  ],
+                  "lifecycle": "through-activation"
                 }
               },
               "s6-36-same-baseline-fork": {
@@ -13962,17 +13966,6 @@
                       "count": 1
                     },
                     {
-                      "id": "legacy-import-request",
-                      "match": {
-                        "eventType": "EXTERNAL_IMPORT_REQUESTED",
-                        "simulationTime": 1,
-                        "payload": {
-                          "providerCode": "s6-device-readonly-fixture"
-                        }
-                      },
-                      "count": 1
-                    },
-                    {
                       "id": "approval-request",
                       "match": {
                         "eventType": "KNOWLEDGE_APPROVAL_REQUESTED",
@@ -14018,6 +14011,9 @@
                       "payload": {
                         "actionOrigin": "EXTERNAL_IMPORT"
                       }
+                    },
+                    {
+                      "eventType": "EXTERNAL_IMPORT_REQUESTED"
                     }
                   ],
                   "auxiliary": [
@@ -14032,7 +14028,8 @@
                     "RULE_ACTION_PROCESSED",
                     "RULE_MATCH_RECORDED",
                     "REASONING_REQUEST_CLAIMED"
-                  ]
+                  ],
+                  "lifecycle": "through-import"
                 }
               },
               "s6-37-leak-ranking-proof": {
@@ -14612,17 +14609,6 @@
                       "count": 1
                     },
                     {
-                      "id": "legacy-import-request",
-                      "match": {
-                        "eventType": "EXTERNAL_IMPORT_REQUESTED",
-                        "simulationTime": 1,
-                        "payload": {
-                          "providerCode": "s6-device-readonly-fixture"
-                        }
-                      },
-                      "count": 1
-                    },
-                    {
                       "id": "approval-request",
                       "match": {
                         "eventType": "KNOWLEDGE_APPROVAL_REQUESTED",
@@ -14962,6 +14948,9 @@
                       "payload": {
                         "actionOrigin": "EXTERNAL_IMPORT"
                       }
+                    },
+                    {
+                      "eventType": "EXTERNAL_IMPORT_REQUESTED"
                     }
                   ],
                   "auxiliary": [
@@ -14976,7 +14965,8 @@
                     "RULE_ACTION_PROCESSED",
                     "RULE_MATCH_RECORDED",
                     "REASONING_REQUEST_CLAIMED"
-                  ]
+                  ],
+                  "lifecycle": "through-activation"
                 }
               },
               "e2e-n-device-drive-and-fork": {
@@ -16325,17 +16315,6 @@
                       "count": 1
                     },
                     {
-                      "id": "legacy-import-request",
-                      "match": {
-                        "eventType": "EXTERNAL_IMPORT_REQUESTED",
-                        "simulationTime": 1,
-                        "payload": {
-                          "providerCode": "s6-device-readonly-fixture"
-                        }
-                      },
-                      "count": 1
-                    },
-                    {
                       "id": "approval-request",
                       "match": {
                         "eventType": "KNOWLEDGE_APPROVAL_REQUESTED",
@@ -16667,6 +16646,9 @@
                       "payload": {
                         "actionOrigin": "EXTERNAL_IMPORT"
                       }
+                    },
+                    {
+                      "eventType": "EXTERNAL_IMPORT_REQUESTED"
                     }
                   ],
                   "auxiliary": [
@@ -16681,7 +16663,8 @@
                     "RULE_ACTION_PROCESSED",
                     "RULE_MATCH_RECORDED",
                     "REASONING_REQUEST_CLAIMED"
-                  ]
+                  ],
+                  "lifecycle": "through-activation"
                 }
               },
               "s6-35-device-A-B-C-D-E": {
@@ -17085,17 +17068,6 @@
                       "count": 1
                     },
                     {
-                      "id": "legacy-import-request",
-                      "match": {
-                        "eventType": "EXTERNAL_IMPORT_REQUESTED",
-                        "simulationTime": 1,
-                        "payload": {
-                          "providerCode": "s6-device-readonly-fixture"
-                        }
-                      },
-                      "count": 1
-                    },
-                    {
                       "id": "approval-request",
                       "match": {
                         "eventType": "KNOWLEDGE_APPROVAL_REQUESTED",
@@ -17427,6 +17399,9 @@
                       "payload": {
                         "actionOrigin": "EXTERNAL_IMPORT"
                       }
+                    },
+                    {
+                      "eventType": "EXTERNAL_IMPORT_REQUESTED"
                     }
                   ],
                   "auxiliary": [
@@ -17441,7 +17416,8 @@
                     "RULE_ACTION_PROCESSED",
                     "RULE_MATCH_RECORDED",
                     "REASONING_REQUEST_CLAIMED"
-                  ]
+                  ],
+                  "lifecycle": "through-activation"
                 }
               },
               "s6-35-deterministic-rule-without-model": {
@@ -18277,17 +18253,6 @@
                       "count": 1
                     },
                     {
-                      "id": "legacy-import-request",
-                      "match": {
-                        "eventType": "EXTERNAL_IMPORT_REQUESTED",
-                        "simulationTime": 1,
-                        "payload": {
-                          "providerCode": "s6-device-readonly-fixture"
-                        }
-                      },
-                      "count": 1
-                    },
-                    {
                       "id": "approval-request",
                       "match": {
                         "eventType": "KNOWLEDGE_APPROVAL_REQUESTED",
@@ -18333,6 +18298,9 @@
                       "payload": {
                         "actionOrigin": "EXTERNAL_IMPORT"
                       }
+                    },
+                    {
+                      "eventType": "EXTERNAL_IMPORT_REQUESTED"
                     }
                   ],
                   "auxiliary": [
@@ -18347,7 +18315,8 @@
                     "RULE_ACTION_PROCESSED",
                     "RULE_MATCH_RECORDED",
                     "REASONING_REQUEST_CLAIMED"
-                  ]
+                  ],
+                  "lifecycle": "through-import"
                 }
               },
               "s6-36-read-only-replay": {
@@ -18771,8 +18740,9 @@
           "review-fixtures/stage-06/jvm-recovery.py"
         ],
         "fixtures": {
-          "review-fixtures/stage-06/jvm-recovery.py": null,
-          "scripts/acceptance/stage6_product_recovery_fixture.py": "bef1fa3f22f2fe6f404ca943a0ec66ae49ddfed0e182a8d114f295df5d24b4e9"
+          "review-fixtures/stage-06/jvm-recovery.py": "272466633549f0775c50876d2d61a5c1db69ed3f4336363551c8900866fc7d86",
+          "scripts/acceptance/stage6_product_recovery_fixture.py": "bef1fa3f22f2fe6f404ca943a0ec66ae49ddfed0e182a8d114f295df5d24b4e9",
+          "docs/development/acceptance/stage-06/6a/fixtures/jvm-request-recovery.py": "553802446b4c4a2690c3a053cb4168358585b2fc8c12adb277ebdea127f494d1"
         },
         "outputs": {
           "ASSERTIONS": [
@@ -19349,12 +19319,59 @@
         "cwd": ".",
         "argv": [
           "python",
-          "review-fixtures/stage-06/run-junit.py",
-          "regression-proof"
+          "review-fixtures/stage-06/run-historical-proof.py"
         ],
         "fixtures": {
-          "review-fixtures/stage-06/run-junit.py": null,
-          "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6HistoricalProofTest.java": null
+          "review-fixtures/stage-06/run-junit.py": "212bcd7e5d07f373deebb726146cd176a500347ad29c8731c15ea2e95318a6cc",
+          "review-fixtures/stage-06/run-historical-proof.py": "d2973eb802fe6ffafb036af77e2c4f2ee18c9829dce0d4fa5584e64453f07f2b",
+          "review-fixtures/stage-06/historical_projections.py": "483e2f2ab1e703df455206e19a627c1a0652feed60001c9e5dfed74e7cfeca4a",
+          "review-fixtures/stage-06/ReviewerStage6HistoricalProofTest.java": "b081621942e7dabf2da91657d95c0084ab36d7a59a321c3af420ca0452d07f03",
+          "review-fixtures/stage-06/ReviewerStage6HistoricalObservationsTest.java": "ab6d41b7dcdebe2eab73628aab71d88d6768c747b91359653447205827b5616e",
+          "review-fixtures/stage-06/reviewer-recovery.py": "dbccc1023b5a415b361fa2f15eab292a5469f55df1edd1febadfdcb2be7ef2ad",
+          "review-fixtures/stage-06/approval-recovery.py": "af65c7bae2eae2074a1a7c05eb457a69cd63889e14afe044d0d5dc60e28a62a6",
+          "review-fixtures/stage-06/cancel-lease.py": "70b2c26fba36662cba40478d2cc6994ee87f53ed693337c355c29148d2369cb5",
+          "review-fixtures/stage-06/bank-compatibility.py": "5eece4c9f3eecf9dfb4bbb4b956b0a0bacbe2f403f8f1704382bce8b5cabd260",
+          "review-fixtures/stage-06/device-closed-loop.py": "da22bbfa4e2d90decf5c0776df6c4c2c26543b50f0eceafd86b7b01917c97224",
+          "review-fixtures/stage-06/workbench-browser.py": "ebc7245034bb90e240e52cccfa3b6ff38e3ca146daec9cfa8d0992e27133ca4c",
+          "review-fixtures/stage-06/workbench-browser.mjs": "29dc23dcb9edd9441eeb394e989ed7f2a6d0f7d654e9a35a993f8f2e31627820",
+          "backend/bootstart/src/test/java/com/trs/studio/Stage6BusinessBoundaryTest.java": "b1388a6072579839efba7e6e377f06f0fd8f95f7174d6cb370e7de3c66c77a10",
+          "docs/development/acceptance/stage-06/6a/fixtures/jvm-request-recovery.py": "553802446b4c4a2690c3a053cb4168358585b2fc8c12adb277ebdea127f494d1",
+          "docs/development/acceptance/stage-06/business-contract-precheck/device-scenario.json": "a018bc18a92433b3ee65627f6d053d584684fc24945660748ed65385a066da96",
+          "docs/development/acceptance/stage-06/business-contract.json": "0005ce0841a1203755946da300cc2b2e3a014c09b54c2ed39dc8c0eee51dfcc4",
+          "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-112-ReviewerQueryObjectiveTest.java": "883400ae2c479b13b23ce48191c40e6ebbadb06d70efea3ce26aeb9d8e4e0f85",
+          "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-116-ReviewerStage2OntologyTest.java": "cfc62d56bc28e48065ab5f0c3fdc7194cc78c0a7ba1d7338d1edc3d3747acf19",
+          "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-120-ReviewerStage2CommitTest.java": "4b5b723aff13197bf0ff798311bcda7467d3779c629e89600343faafb5f9a306",
+          "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-124-ReviewerStage2VisibilityTest.java": "90bf7717a23365857a644177c24df6541eda035ca1ae32799cba434047e5d915",
+          "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-128-ReviewerStage2EvidenceTest.java": "284caa113e9b7804cd805c951cb45861b9f796e4bbcf3b669a9f7c7484d6c46f",
+          "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-132-ReviewerStage3SchedulerTest.java": "ba41b96b25345b6387be20a854cd6beb6779a01997a09bb97973eadec9a1b090",
+          "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-136-ReviewerStage3RecoveryTest.java": "b20501a6ed136cad7a78b1fcb8b5569cdce19d1dae708799f65281d1c682f5a3",
+          "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-140-ReviewerStage3EvaluationTest.java": "c81efe206e99f2c90f716b42fde2820c3f07e5732ebb8a342e68611ad45d5810",
+          "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-144-ReviewerStage3TerminationFlowTest.java": "9ea48ad8664c564469f8d890fbcf4a42e982890e2d54fa5f023a55ce6f801f79",
+          "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-148-ReviewerStage3PauseTest.java": "d13bb6869a8aa76357da0374c4f4e67a020692188adf9ffe95913132ebe07afe",
+          "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-152-ReviewerStage4PropagationTest.java": "e0a5681464e453d70d3243aa5b4671df72d33564f047a6eb9f3b665ce997b786",
+          "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-156-ReviewerStage4RuleSafetyTest.java": "00af994d4507d404ac547000c2a1eae7bee1bd0f80770440869dc51ee985cdc0",
+          "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-160-ReviewerStage4RecoveryTest.java": "d0a7dd9004d3ad0226624c43eff75abdf3aa67f4a035ad2e9f1bdd2c96288d22",
+          "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-164-ReviewerStage4ManagementTest.java": "6b0aa605175b56a2a89dc6dfac043e910cdb90478b708c5df866e2b548453c6a",
+          "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-168-ReviewerStage4ObjectiveFlowTest.java": "c12734b6c6197adea6d4ad8e5d631ac81f42e5fedefe7eb8dc1432b5a011f85e",
+          "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-172-ReviewerStage5ProviderTest.java": "7bff1f161efe96a6a08b3121067819872a0d52f5fcf8aa038750a93a7956eae2",
+          "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-176-ReviewerStage5ImportTest.java": "5cc0925bf2874812b7efe8849437a30d408f0fb8894af5b231ea44797a87fac0",
+          "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-180-ReviewerStage5AuthorityTest.java": "eba2f601dac1e3455d9badc5eeafd88a1cb52b2cf9d8bba21ad06990e30b4913",
+          "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-184-ReviewerStage5ReplayTest.java": "42d312489e341edd7936540590a17352d8dfdf85a89bb97715ab1bddca48c47b",
+          "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-189-ReviewerStage5EvidenceTest.java": "45f3534260134cba7eafdc95105356830da0d0f06f617f66015ded801ec6d108",
+          "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-193-ReviewerStage5McpContractTest.java": "b247055bbbd3b4634c30d974dbc72ea1e644501b58b8bad9dbef0faf1a1e1844",
+          "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-197-ReviewerStage5GlobalClaimTest.java": "4a3b2d176a5ced4c7d5870e22f7c53372dddbfc7ea4a46544e69febe66f15b3b",
+          "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-202-ReviewerStage5TimingTest.java": "254d4f8559c309722ce0c1e3c116af20a30f0e2cf60525377a430e315d3b835f",
+          "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-238-ReviewerStage3Support.java": "9cfe2c08a3750efd0f1c896258e6444a91b6c5bb2987c8880d28dbfbd0478ed6",
+          "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-239-ReviewerStage4Support.java": "1613bd196cd03733b0360c462d200aeb88cad3ce60e06e4561075ae3ffd4b372",
+          "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-240-ReviewerStage5Support.java": "77fd4553a7528e7ce3a0526ebdf5b567c505776fa62db4d5a048cb016871461a",
+          "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-241-ReviewerStage5TaskProbe.java": "66a760f117ce141398884639676751e4836272f269e6af33dfb340ce4791a696",
+          "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-365-ReviewerStage5BranchRepairTest.java": "557e393444ce9e8c84e9407a25566a444dfaf9daaddd50f03d13ba93989ee73e",
+          "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-370-ReviewerStage5ScopeMatrixTest.java": "0882eccb32277763005b0bc30bb613a4b90c65ffaf2779b5779aa30ac02ca3dd",
+          "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-377-ReviewerStage5NaturalScopeTest.java": "47d119fc22f10ade6817b87fa1eb5b911c0180f1491089368bfabd5647b63f2f",
+          "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-396-ReviewerStage5ProofTest.java": "dfe2c270d2219150d8a42a6daf5f2fc8b8c3c4e76d1d44ae9fd598069c3e26b2",
+          "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-401-ReviewerStage5RankingDomainTest.java": "ac08aaa0b28a892643864f6424b557dea2bf6b8441460cf85351c74da36426fb",
+          "docs/development/review/stage-05/closeout/attempt-05/fixtures/EV-412-ReviewerStage5ExecutedProofTest.java": "43e8501d9b718d84986369561b0026911693abc0c91eb35a7810b3c274c003a9",
+          "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6HistoricalProofTest.java": "b081621942e7dabf2da91657d95c0084ab36d7a59a321c3af420ca0452d07f03"
         },
         "outputs": {
           "TEST_REPORT": [
@@ -22447,12 +22464,14 @@
         "fixtures": {
           "review-fixtures/stage-06/run-junit.py": "212bcd7e5d07f373deebb726146cd176a500347ad29c8731c15ea2e95318a6cc",
           "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6RequestTest.java": "429384430f4de8716b479446e5a2b7bdd53ccddd1c96fae6041b40fc6ec10d06",
-          "review-fixtures/stage-06/run-reviewer-request.py": "6447f9e64782e21b13f2045adc92e15025d79584e8e9b4770762218c8b5165ee",
-          "review-fixtures/stage-06/reviewer-recovery.py": "ba6c468807c46247b0d01549c89fea1d63de3e8c1f08bdc2344e2eef6e878aeb",
-          "review-fixtures/stage-06/approval-recovery.py": "8ffe2fc7f98165c26add5bcb50baf629cb1496a41c8d3efd02bb29b671aded44",
+          "review-fixtures/stage-06/run-reviewer-request.py": "13b29c527400e5e2e61429bd66fec542bf72b8373a63502ec53f20c916c96a82",
+          "review-fixtures/stage-06/reviewer-recovery.py": "dbccc1023b5a415b361fa2f15eab292a5469f55df1edd1febadfdcb2be7ef2ad",
+          "review-fixtures/stage-06/approval-recovery.py": "af65c7bae2eae2074a1a7c05eb457a69cd63889e14afe044d0d5dc60e28a62a6",
           "docs/development/acceptance/stage-06/6a/fixtures/jvm-request-recovery.py": "553802446b4c4a2690c3a053cb4168358585b2fc8c12adb277ebdea127f494d1",
-          "backend/bootstart/src/test/java/com/trs/studio/Stage6BusinessBoundaryTest.java": "28c06fb20173d4e7ab7e40c89d7d85b003ea2a5e4039a49af95719ecb49155a9",
-          "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6ApprovalScenario.java": "a821149faf1bebf860270723c2f29f94e9c4eb938a02d87b0866b8a6e80eb899"
+          "backend/bootstart/src/test/java/com/trs/studio/Stage6BusinessBoundaryTest.java": "b1388a6072579839efba7e6e377f06f0fd8f95f7174d6cb370e7de3c66c77a10",
+          "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6ApprovalScenario.java": "b334d59f3fa49159f842a37b8b1b25550c825efd4ed09f4c0e1e83cb09b26b3b",
+          "review-fixtures/stage-06/grant-revocation.py": "b8fa5d1c511abc22e216e952ecadf24e07374278eda4466bfcf8b5ef91b88a89",
+          "backend/bootstart/src/test/java/com/trs/studio/RulePropagationIntegrationTest.java": "02941c2c6caab372d7ba052638e18a820947672baff4eb478b40186843cd0e21"
         },
         "outputs": {
           "TEST_REPORT": [
@@ -22483,7 +22502,18 @@
           ],
           "com.trs.studio.Stage6BusinessBoundaryTest": [
             "aLateActionReachingTheServerWithACancelledLeaseCannotCommit",
-            "equalPriorityFollowsObservedEnqueueOrderDespiteDifferentModelLatency"
+            "sameMergeKeyDoesNotCombineDifferentPermissions",
+            "distinctPersistedModelTimeAndRoundLimitsStopWithoutLosingRequests",
+            "requestLimitsRejectExtraDelegationsAndActionCommitsIndependently",
+            "equalPriorityFollowsObservedEnqueueOrderDespiteDifferentModelLatency",
+            "repeatedAndMergedAdmissionsKeepTheirSourceKeysAndOnlyOneModelRound",
+            "anAnsweredObjectiveStillWaitsForThePendingOwnerDecision",
+            "objectiveReviewRemainsAvailableWhenTheLastRequestSettlesAtTheHorizon",
+            "aProvenAnswerDoesNotEndUnfinishedWorkOrSkipTheEvaluationTick"
+          ],
+          "com.trs.studio.RulePropagationIntegrationTest": [
+            "capsZeroDelayOscillationAndRetainsThePendingWork(int, String, long)[1]",
+            "capsZeroDelayOscillationAndRetainsThePendingWork(int, String, long)[2]"
           ]
         }
       },
@@ -22696,24 +22726,24 @@
     "evidenceContractVersion": 2,
     "infrastructure": {
       "schemaVersion": 1,
-      "commit": "ed35b19749501f10d2b6d6883046d8cec8bf0aa3",
+      "commit": "0c70f5bce3fa69ab3a42261175b00db91013a377",
       "files": {
-        "scripts/acceptance/capture_stage6.py": "2824942098080131d4049c5077c42f10e34c69e3cadd95fced37a72736e84366",
-        "scripts/acceptance/stage6_binding.py": "7de3c7406f2aa349aa66a24c0a23b413a186ab85352900235b532672350b60d4",
+        "scripts/acceptance/capture_stage6.py": "058770f03cd298c8819740c1a3039ce56be37788e8d1cdfc894b45cc88e92518",
+        "scripts/acceptance/stage6_binding.py": "449b0a3b14983d72566ca4d182da458762078fbb55b5cd1afca960db61a6c2c1",
         "scripts/acceptance/stage6_browser_observe.mjs": "40c765be57c586a85a6da272929730c2eef85bc58a4840498d0ebf5828c057cf",
-        "scripts/acceptance/stage6_evidence.py": "d51fa29357622c18ac631fa536513c0b1bf2803d70df38d9e8636d3d6f9bf096",
-        "scripts/acceptance/stage6_gate.py": "8bf6385c08ef37b80caf3ea22549cafa48bdcdfc0965717d0151251a4bc5e038",
+        "scripts/acceptance/stage6_evidence.py": "f9cf00a71b7bbd0e9aab6e7f1683654ddcfda0491365dd9325cfb75ecb6a6020",
+        "scripts/acceptance/stage6_gate.py": "53ff838bfd4289b17bc666e11bfd934031bbbe333a3b2dbbbd4c71e9fbb139b6",
         "scripts/acceptance/stage6_infra_smoke.py": "da53335da494f78a42891f8360659910452e1bc2266be68e87203b5efb71b759",
         "scripts/acceptance/stage6_observe.py": "5a3d7d0a4072f04b49ff903af2ae5020b5cee0b6c88521b1e0bd96aa39b9effa",
-        "scripts/acceptance/stage6_product.py": "69d45d24e56d4820c1550d6bbd2b9a7510495d7d97a0a61aa971e755832d7c7a",
+        "scripts/acceptance/stage6_product.py": "aa08365353bfea0b939c26738e0bea816c5143309be306b12812c7b94bede6fd",
         "scripts/acceptance/stage6_product_proxy.py": "22a521b7ad51f8639e39ee7efef7b463b1109a64be18f92da398f3effba82fcd",
         "scripts/acceptance/stage6_verifications.json": "3c67e213df591ad3822ecf19f249f393d9f41ff05d6c491d84fa0ec28fd10215",
         "scripts/acceptance/stage_gate.py": "08c878ee60efb1f92fc53b797885194f476d4494cb1169c06c2324147ab8385b",
-        "scripts/acceptance/test_stage6_binding.py": "658aed2db9fd56704bb53baf427c2f39bf59c29e669408d368b7aa42cd1755fa",
+        "scripts/acceptance/test_stage6_binding.py": "9786718c178d431fb281950f20741ef7632ce3cbf2f672d5551f01496a5e5f1d",
         "scripts/acceptance/test_stage6_capture.py": "aa1a29353bc496300c02e76eaef6cb0f7845a204fe6fceee204e1ac002663db6",
         "scripts/acceptance/test_stage6_evidence.py": "0805f2c7bc0ca3c75b46218ead6ee886197318254429d1d8114c6998197a5f95",
         "scripts/acceptance/test_stage6_gate.py": "66395671c2b86f632d0134d89fa6207d4c1aa7be8852acd26b1a092e559f74a8",
-        "scripts/acceptance/test_stage6_product.py": "3d1e81bd8aa859ed9e675877708a21a642d960012cac1e5cd11980abd3c05cfe",
+        "scripts/acceptance/test_stage6_product.py": "a03057be7ee7072215f179d4f1dcc52ab1eb2b78aa51a5417fdfed555e9a4801",
         "scripts/acceptance/test_stage6_redesign.py": "7c832d760fa7db6cf06cd80e178bf18bbe82df4264522946494a1a421a54b604",
         "scripts/acceptance/test_stage_gate.py": "4c38a5e061d8758f9f1e3154c4a080149d4cbc521c50c4a5f99259918e1a2905"
       }

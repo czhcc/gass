@@ -1,0 +1,616 @@
+{
+  "schemaVersion": 1,
+  "status": "BLOCKED_UNRELATED_FROZEN_ORDER_AND_T3_EXPECTATION",
+  "runId": "e179e543-c516-4517-b823-4fc0be20d0d4",
+  "sourceObservation": {
+    "path": "device-observations.json",
+    "sha256": "7e05aa60bda12a0a062b5e95390ce35725f020cabc66b3c4046a94f153d9cf3b"
+  },
+  "affectedAssertions": [
+    "e2e-n-observed",
+    "e2e-n-unaffected-E",
+    "s6-35-device-A-B-C-D-E",
+    "s6-35-observed",
+    "s6-38-observed"
+  ],
+  "unchangedRequiredOrder": [
+    "restore-c-scheduled",
+    "activate-d-delivered",
+    "activation-complete"
+  ],
+  "originalCausePreserved": {
+    "event": "RULE_ACTION_SCHEDULED",
+    "sequence": 79,
+    "causeEventRef": {
+      "runId": "e179e543-c516-4517-b823-4fc0be20d0d4",
+      "sequence": 67
+    }
+  },
+  "recordedEvents": [
+    {
+      "sequence": 67,
+      "eventType": "WORLD_STATE_CHANGED",
+      "simulationTime": 1,
+      "payload": {
+        "runId": "e179e543-c516-4517-b823-4fc0be20d0d4",
+        "actionRunId": "c9a6110e-91f2-4d5a-bcc4-f90dba73d4d7",
+        "commandId": "task:c8ba36b5-c2bd-4066-85d0-614376145275:device-35",
+        "actorId": "s6-action",
+        "actionOrigin": "AGENT_ACTION",
+        "inputVersion": 3,
+        "outputVersion": 4,
+        "taskId": "c8ba36b5-c2bd-4066-85d0-614376145275:device-35",
+        "relatedIds": [
+          "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136"
+        ],
+        "after": {
+          "runId": "e179e543-c516-4517-b823-4fc0be20d0d4",
+          "simulationTime": 1,
+          "version": 4,
+          "entities": [
+            {
+              "id": "A",
+              "type": "DEVICE",
+              "name": "设备 A",
+              "properties": {
+                "status": "DOWN",
+                "simulationEvidence": "SIMULATED"
+              }
+            },
+            {
+              "id": "B",
+              "type": "SYSTEM",
+              "name": "系统 B",
+              "properties": {
+                "status": "DOWN",
+                "simulationEvidence": "SIMULATED"
+              }
+            },
+            {
+              "id": "C",
+              "type": "PROCESS",
+              "name": "流程 C",
+              "properties": {
+                "status": "RUNNING"
+              }
+            },
+            {
+              "id": "E",
+              "type": "DEVICE",
+              "name": "无关设备 E",
+              "properties": {
+                "status": "UP"
+              }
+            },
+            {
+              "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "type": "DEVICE",
+              "name": "备用设备 D",
+              "properties": {
+                "status": "ACTIVE",
+                "simulationEvidence": "SIMULATED"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "A-B",
+              "sourceId": "A",
+              "targetId": "B",
+              "relationType": "DEPENDS",
+              "properties": {},
+              "enabled": true,
+              "evidence": "SIMULATED",
+              "source": null
+            },
+            {
+              "id": "B-C",
+              "sourceId": "B",
+              "targetId": "C",
+              "relationType": "DEPENDS",
+              "properties": {},
+              "enabled": true,
+              "evidence": "SIMULATED",
+              "source": null
+            },
+            {
+              "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+              "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "targetId": "C",
+              "relationType": "BACKUP_FOR",
+              "properties": {},
+              "enabled": true,
+              "evidence": "EXTERNAL",
+              "source": "s6-device-readonly-fixture"
+            }
+          ]
+        },
+        "stateDiff": [
+          {
+            "kind": "ENTITY",
+            "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+            "operation": "UPDATED",
+            "fields": [
+              {
+                "code": "properties.simulationEvidence",
+                "beforePresent": false,
+                "before": null,
+                "afterPresent": true,
+                "after": "SIMULATED"
+              },
+              {
+                "code": "properties.status",
+                "beforePresent": true,
+                "before": "STANDBY",
+                "afterPresent": true,
+                "after": "ACTIVE"
+              }
+            ]
+          }
+        ],
+        "version": 4,
+        "evidence": "SIMULATED",
+        "before": {
+          "runId": "e179e543-c516-4517-b823-4fc0be20d0d4",
+          "simulationTime": 1,
+          "version": 3,
+          "entities": [
+            {
+              "id": "A",
+              "type": "DEVICE",
+              "name": "设备 A",
+              "properties": {
+                "status": "DOWN",
+                "simulationEvidence": "SIMULATED"
+              }
+            },
+            {
+              "id": "B",
+              "type": "SYSTEM",
+              "name": "系统 B",
+              "properties": {
+                "status": "DOWN",
+                "simulationEvidence": "SIMULATED"
+              }
+            },
+            {
+              "id": "C",
+              "type": "PROCESS",
+              "name": "流程 C",
+              "properties": {
+                "status": "RUNNING"
+              }
+            },
+            {
+              "id": "E",
+              "type": "DEVICE",
+              "name": "无关设备 E",
+              "properties": {
+                "status": "UP"
+              }
+            },
+            {
+              "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "type": "DEVICE",
+              "name": "备用设备 D",
+              "properties": {
+                "status": "STANDBY"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "A-B",
+              "sourceId": "A",
+              "targetId": "B",
+              "relationType": "DEPENDS",
+              "properties": {},
+              "enabled": true,
+              "evidence": "SIMULATED",
+              "source": null
+            },
+            {
+              "id": "B-C",
+              "sourceId": "B",
+              "targetId": "C",
+              "relationType": "DEPENDS",
+              "properties": {},
+              "enabled": true,
+              "evidence": "SIMULATED",
+              "source": null
+            },
+            {
+              "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+              "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "targetId": "C",
+              "relationType": "BACKUP_FOR",
+              "properties": {},
+              "enabled": true,
+              "evidence": "EXTERNAL",
+              "source": "s6-device-readonly-fixture"
+            }
+          ]
+        },
+        "inputEventId": ""
+      }
+    },
+    {
+      "sequence": 71,
+      "eventType": "SUBTASK_COMPLETED",
+      "simulationTime": 1,
+      "payload": {
+        "result": {
+          "taskId": "c8ba36b5-c2bd-4066-85d0-614376145275:device-35",
+          "agentId": "s6-action",
+          "inputVersion": 3,
+          "outputVersion": 4,
+          "queryResults": [
+            {
+              "version": 3,
+              "scope": "AUTHORIZED_RUNTIME",
+              "evidence": "INFERRED",
+              "totalObjects": 2,
+              "totalRelations": 1,
+              "entities": [
+                {
+                  "id": "C",
+                  "type": "PROCESS",
+                  "name": "流程 C",
+                  "properties": {
+                    "status": "RUNNING"
+                  }
+                },
+                {
+                  "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+                  "type": "DEVICE",
+                  "name": "备用设备 D",
+                  "properties": {
+                    "status": "STANDBY"
+                  }
+                }
+              ],
+              "relations": [
+                {
+                  "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+                  "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+                  "targetId": "C",
+                  "relationType": "BACKUP_FOR",
+                  "properties": {},
+                  "enabled": true,
+                  "evidence": "EXTERNAL",
+                  "source": "s6-device-readonly-fixture"
+                }
+              ],
+              "truncated": false,
+              "offset": 0,
+              "limit": 50,
+              "coverageRevision": 54,
+              "externalCoverage": "UNKNOWN",
+              "evidenceScope": "AUTHORIZED_RUN_GRAPH",
+              "eventSequence": 62,
+              "reused": false
+            }
+          ],
+          "receipts": [
+            {
+              "runId": "e179e543-c516-4517-b823-4fc0be20d0d4",
+              "actionRunId": "c9a6110e-91f2-4d5a-bcc4-f90dba73d4d7",
+              "commandId": "task:c8ba36b5-c2bd-4066-85d0-614376145275:device-35",
+              "actorId": "s6-action",
+              "actionOrigin": "AGENT_ACTION",
+              "inputVersion": 3,
+              "outputVersion": 4,
+              "taskId": "c8ba36b5-c2bd-4066-85d0-614376145275:device-35",
+              "relatedIds": [
+                "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136"
+              ],
+              "accepted": true,
+              "code": "ACTION_ACCEPTED",
+              "message": "Declarative CEL action committed as SIMULATED",
+              "actionType": "ACTIVATE_BACKUP_D",
+              "targetId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "parameters": {},
+              "affectedRelationIds": []
+            }
+          ],
+          "remainingActionAttemptsThisRound": 3,
+          "summary": "Tool results recorded.",
+          "status": "SUCCEEDED",
+          "inputEventId": ""
+        },
+        "status": "SUCCEEDED",
+        "parentTaskId": "c8ba36b5-c2bd-4066-85d0-614376145275",
+        "taskId": "c8ba36b5-c2bd-4066-85d0-614376145275:device-35"
+      }
+    },
+    {
+      "sequence": 72,
+      "eventType": "MODEL_REQUESTED",
+      "simulationTime": 1,
+      "payload": {
+        "modelMode": "LLM",
+        "reservedOutputTokens": 4096,
+        "requestNumber": 13,
+        "modelId": "90d26097-e29c-46b6-935f-4dbbc1f57e13",
+        "taskId": "c8ba36b5-c2bd-4066-85d0-614376145275"
+      }
+    },
+    {
+      "sequence": 73,
+      "eventType": "MASTER_TASK_COMPLETED",
+      "simulationTime": 1,
+      "payload": {
+        "result": {
+          "childTaskIds": [
+            "c8ba36b5-c2bd-4066-85d0-614376145275:device-35"
+          ],
+          "report": {
+            "summary": "Review completed",
+            "findings": [],
+            "nextTasks": []
+          },
+          "reportSource": "MODEL"
+        },
+        "status": "SUCCEEDED",
+        "parentTaskId": "",
+        "taskId": "c8ba36b5-c2bd-4066-85d0-614376145275"
+      }
+    },
+    {
+      "sequence": 79,
+      "eventType": "RULE_ACTION_SCHEDULED",
+      "simulationTime": 1,
+      "payload": {
+        "priority": 10,
+        "input": {
+          "cause": {
+            "causeEventRef": {
+              "runId": "e179e543-c516-4517-b823-4fc0be20d0d4",
+              "sequence": 67
+            },
+            "ruleId": "0b1ff5b8-42e6-4548-b0f1-e4af98449c35",
+            "ruleRevision": 1,
+            "causeDepth": 1,
+            "correlationId": "c9a6110e-91f2-4d5a-bcc4-f90dba73d4d7"
+          },
+          "targetType": "PROCESS",
+          "decision": {
+            "actionType": "RESTORE_C",
+            "targetId": "C",
+            "parameters": {},
+            "reason": "Triggered by rule",
+            "targetKind": "ENTITY"
+          }
+        },
+        "dueTime": 2,
+        "scheduledEventId": "auto:91a580550ed42483733ec3bf25255d6f87a1cabd0e53a5cc080cf66e35dbf45d",
+        "causeEventRef": {
+          "runId": "e179e543-c516-4517-b823-4fc0be20d0d4",
+          "sequence": 67
+        },
+        "ruleId": "0b1ff5b8-42e6-4548-b0f1-e4af98449c35",
+        "ruleRevision": 1,
+        "actionOrigin": "SYSTEM_RULE"
+      }
+    },
+    {
+      "sequence": 80,
+      "eventType": "DOMAIN_EVENT_PROCESSED",
+      "simulationTime": 1,
+      "payload": {
+        "stateVersion": 4,
+        "actionRunId": "c9a6110e-91f2-4d5a-bcc4-f90dba73d4d7",
+        "sourceEventRef": {
+          "runId": "e179e543-c516-4517-b823-4fc0be20d0d4",
+          "sequence": 67
+        },
+        "scheduledEventId": "domain:c9a6110e-91f2-4d5a-bcc4-f90dba73d4d7",
+        "dueTime": 1,
+        "enqueueSequence": 6,
+        "priority": 0
+      }
+    },
+    {
+      "sequence": 81,
+      "eventType": "REASONING_REQUEST_COMPLETED",
+      "simulationTime": 1,
+      "payload": {
+        "stateVersion": 4,
+        "round": 1,
+        "requestId": "request:b6c74e9f96489371bd321a482d8e152fd14c06ab92b127e9856d56a2715b408f"
+      }
+    },
+    {
+      "sequence": 108,
+      "eventType": "REASONING_ROUND_STARTED",
+      "simulationTime": 3,
+      "payload": {
+        "inputVersion": 6,
+        "round": 2
+      }
+    },
+    {
+      "sequence": 110,
+      "eventType": "MASTER_TASK_STARTED",
+      "simulationTime": 3,
+      "payload": {
+        "request": {
+          "goal": "At tick 3, observe C in the current authorized run graph.",
+          "scopeIds": [],
+          "allowedActions": [],
+          "inputEventId": null
+        },
+        "inputVersion": 6,
+        "parentTaskId": "",
+        "taskId": "e8e99638-9413-484d-a67a-62cabd0b6a8c"
+      }
+    },
+    {
+      "sequence": 113,
+      "eventType": "SUBTASK_DISPATCHED",
+      "simulationTime": 3,
+      "payload": {
+        "request": {
+          "goal": "Observe committed C at T3",
+          "scopeIds": [],
+          "allowedActions": [],
+          "inputEventId": null
+        },
+        "inputVersion": 6,
+        "parentTaskId": "e8e99638-9413-484d-a67a-62cabd0b6a8c",
+        "taskId": "e8e99638-9413-484d-a67a-62cabd0b6a8c:device-40"
+      }
+    },
+    {
+      "sequence": 115,
+      "eventType": "GRAPH_QUERY_RESULT",
+      "simulationTime": 3,
+      "payload": {
+        "reused": false,
+        "scopeIds": [
+          "A",
+          "B",
+          "C"
+        ],
+        "effectiveArguments": {
+          "limit": 50,
+          "offset": 0,
+          "entityId": "C"
+        },
+        "arguments": {
+          "entityId": "C"
+        },
+        "tool": "graph_get_entity",
+        "result": {
+          "version": 6,
+          "scope": "AUTHORIZED_RUNTIME",
+          "evidence": "INFERRED",
+          "totalObjects": 1,
+          "totalRelations": 0,
+          "entities": [
+            {
+              "id": "C",
+              "type": "PROCESS",
+              "name": "流程 C",
+              "properties": {
+                "status": "RUNNING",
+                "simulationEvidence": "SIMULATED"
+              }
+            }
+          ],
+          "relations": [],
+          "truncated": false,
+          "offset": 0,
+          "limit": 50,
+          "coverageRevision": 54,
+          "externalCoverage": "UNKNOWN",
+          "evidenceScope": "AUTHORIZED_RUN_GRAPH"
+        },
+        "parentTaskId": "e8e99638-9413-484d-a67a-62cabd0b6a8c",
+        "taskId": "e8e99638-9413-484d-a67a-62cabd0b6a8c:device-40",
+        "scopeSize": 3
+      }
+    },
+    {
+      "sequence": 117,
+      "eventType": "SUBTASK_COMPLETED",
+      "simulationTime": 3,
+      "payload": {
+        "result": {
+          "taskId": "e8e99638-9413-484d-a67a-62cabd0b6a8c:device-40",
+          "agentId": "s6-query",
+          "inputVersion": 6,
+          "outputVersion": 6,
+          "queryResults": [
+            {
+              "version": 6,
+              "scope": "AUTHORIZED_RUNTIME",
+              "evidence": "INFERRED",
+              "totalObjects": 1,
+              "totalRelations": 0,
+              "entities": [
+                {
+                  "id": "C",
+                  "type": "PROCESS",
+                  "name": "流程 C",
+                  "properties": {
+                    "status": "RUNNING",
+                    "simulationEvidence": "SIMULATED"
+                  }
+                }
+              ],
+              "relations": [],
+              "truncated": false,
+              "offset": 0,
+              "limit": 50,
+              "coverageRevision": 54,
+              "externalCoverage": "UNKNOWN",
+              "evidenceScope": "AUTHORIZED_RUN_GRAPH",
+              "eventSequence": 115,
+              "reused": false
+            }
+          ],
+          "receipts": [],
+          "remainingActionAttemptsThisRound": 4,
+          "summary": "Tool results recorded.",
+          "status": "SUCCEEDED"
+        },
+        "status": "SUCCEEDED",
+        "parentTaskId": "e8e99638-9413-484d-a67a-62cabd0b6a8c",
+        "taskId": "e8e99638-9413-484d-a67a-62cabd0b6a8c:device-40"
+      }
+    },
+    {
+      "sequence": 119,
+      "eventType": "OBJECTIVE_COMPLETION_RECORDED",
+      "simulationTime": 3,
+      "payload": {
+        "round": 2,
+        "summary": "已观测当前授权运行图谱中的对象 C。外部全量数据未验证。",
+        "evidenceSequences": [
+          115
+        ],
+        "version": 6,
+        "goalScope": "RUN_GRAPH",
+        "objectiveContractSha256": "08d184fcc0acf348efefb5aae21a8668d746ef5cd293b32b7722c8377a235e10",
+        "coverageRevision": 54
+      }
+    },
+    {
+      "sequence": 121,
+      "eventType": "MASTER_TASK_COMPLETED",
+      "simulationTime": 3,
+      "payload": {
+        "result": {
+          "childTaskIds": [
+            "e8e99638-9413-484d-a67a-62cabd0b6a8c:device-40"
+          ],
+          "report": {
+            "summary": "主 Agent 未返回有效的结构化报告。已从执行记录汇总：子任务结束 1 项，引擎接受行动 0 次，记录图查询 1 次。",
+            "completedTasks": 1,
+            "acceptedActions": 0,
+            "queryCount": 1,
+            "evidenceSequences": [
+              115
+            ]
+          },
+          "reportSource": "ENGINE_FALLBACK"
+        },
+        "status": "SUCCEEDED",
+        "parentTaskId": "",
+        "taskId": "e8e99638-9413-484d-a67a-62cabd0b6a8c"
+      }
+    },
+    {
+      "sequence": 123,
+      "eventType": "REASONING_ROUND_FINISHED",
+      "simulationTime": 3,
+      "payload": {
+        "stateVersion": 6,
+        "inputVersion": 6,
+        "round": 2,
+        "coverageRevision": 54
+      }
+    }
+  ]
+}

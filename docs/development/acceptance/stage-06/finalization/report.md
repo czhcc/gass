@@ -89,3 +89,31 @@
 - 独立 Reviewer 在干净检出的准备提交上核对了隔离执行 `fdbed01dfcbe47a5a090e04c7ee91d1d`，批准 REQUEST 的 `argv`、`fixtures`、`suites` 三个路径。六笔审查记录对应五条不同路径，REQUEST 夹具摘要沿原批准形成复审链。448 条延期路径范围保留。本次实测 18 个 JUnit 方法通过，完整 REQUEST 退出 2。原 40 项静态定义通过和四项静态定义拒绝保持。 [独立复核](independent-review.md) · [执行绑定批准](../execution-binding-reviews.json) · [当次实测](evidence/arbitration-execution/execution-summary.json)
 - 完整后端复跑 212 项通过，Spotless 和模块构建通过。门禁全量复跑 105 项通过。真实 Chrome 及授权撤销独立驱动退出 0，保留原始观测及日志摘要。既有前端、累计回归和隔离 CLI 的历史结果保留。 [证据索引](evidence/index.json)
 - 本轮第二层核对草案 SHA-256 为 `62e54e96492f8aed9618b0880ccd4779656bc1cb63b17ff1fcab9dcb5dcc85ab`。草案仅合并已审查的物理绑定，保持新增设备语义裁决为单独提案。 [最新草案](check-manifest.draft.json) · [SHA-256](check-manifest.draft.sha256)
+
+## 七项有限修订批准后的连续收尾
+
+负责人已经批准七项设备生命周期规则的限定调整。独立 Reviewer 逐字段对比原第一层 14 个设备断言，确认改动只出现在批准的七个断言。去掉互斥旧审批请求的必现规则，加入同一类型的禁止规则，保留已批准的领取审计并添加固定生命周期标识。其余规则、状态预期、禁止条件及 preserve 保留。匹配时从受管 SQLite 读取实际规则发布 ID、审批和导入身份、任务、Action 收据及授权，使用完整原始事件校验同一研判请求的有效阶段。原契约、开工时间和治理记录均保留。 [有限修订与摘要](device-limited-amendment-02.json) · [设备复跑及反例](evidence/continuous-closeout/device-lifecycle-verification.json)
+
+实测分别使用独立的导入截点和完整闭环运行。T1 导入截点的完整事件匹配通过。五个 T3 规则在完整日志的 #79 仍拒绝。冻结顺序要求先排入恢复动作、再处理激活领域事件、最后完成激活 Worker，实际先完成 Worker，随后排入恢复动作并处理领域事件。实际恢复规则仍指向 #67 激活状态变更，T1 时点、权限和最终状态保持。T3 另有原期望未列举的评价轮次事件。两处均保留原判定，待负责人明确裁决，独立执行没有过滤这些事件。 [原始差额](evidence/continuous-closeout/device-order-dispute.json)
+
+REQUEST 和 AUTHORITY 两个定义已经完成本次独立执行绑定。干净检出 `f80b0b15fb4de8e32b10250b86940724fb835975` 上，REQUEST 通过 27 个 JUnit 用例及全部 16 个冻结断言，AUTHORITY 通过 10 个 JUnit 用例及全部 4 个冻结断言，均退出 0。五条槽位的前后摘要及独立批准沿原始记录追加。验证涵盖同窗请求源键与因果、阻塞调用期间独立 SQLite 写入、权限收缩、待审批的已回答目标仍待处理、各预算和过期提案拒绝。 [审查链](../execution-binding-reviews.json) · [REQUEST 原始证据](evidence/continuous-closeout/request/review-summary.json) · [AUTHORITY 原始证据](evidence/continuous-closeout/authority/review-summary.json)
+
+一个受管历史场景已在实际 Chromium 复跑。CDP、完整 19 条 HTTP 转发和前后 SQLite 一致。只在同运行、相同观察窗、实际 GET 及只读数据库对账下支持 `workbench` 和 `reasoning-requests` 两条读模型路径。POST、跨运行及未知路径均拒绝。该验证为补充，不替代整组 46 个工作台、14 个设备窗口。 [真实历史窗口](evidence/continuous-closeout/browser-history/managed-history.json)
+
+### 受管恢复与门禁迁移
+
+使用干净检出 `23d6c43dfa6d63939f9d0243267f2356fdeabd50` 从 Maven 实际编译的应用验证 S6-18。两个分别受管的真实 JVM 监听和进程为 58796、46308，复用同一隔离 SQLite 文件身份。在不同运行中捕获入队前、领取前、领取后首次启动前的三处故障，以及同一场景的无故障对照。旧 lease 在重开且尚未推进时清空，恢复沿原请求、轮次、队列和收据继续。重复效果、错误重试命令及错配请求均拒绝。S6-19 的已提交 Action 及暂停也有单独实测。其旧提案到达服务端后被拒绝仍缺本受管链路证据。原完整 12 个恢复断言经精确回读依然拒绝复用已采集的子集。 [实际捕获摘要和类型化证据](evidence/continuous-closeout/managed-recovery/summary.json)
+
+新可信候选为 `0c70f5bce3fa69ab3a42261175b00db91013a377`。18 个原始 Git blob 经两组完整隔离 CLI 核验，总计 34 次，两个正例均退出 0，各反例按预期退出，所有报告保持 `nextStageAllowed=false`。保留原业务基线及第一层冻结 Git 祖先链，独立实际核对新可信候选和准备提交的 Git blob 一致。六个迁移结构反例覆盖候选自报可信、侵占原基线、缺审批、错误精确修订摘要、审批早于提交和其他冻结范围变化。正式可信确认仍按仓库外实际记录执行。 [新可信候选及摘要](trusted-migration.proposal-02.json) · [隔离 CLI](evidence/continuous-closeout/trusted-cli/summary.json) · [迁移结构核验](evidence/continuous-closeout/migration-checks.json)
+
+### 完整浏览器绑定的实际阻塞
+
+独立浏览器与源码对照发现，冻结 `workflowLabel` 要求在运行工作台观察到规则名称 `propagate-b` 或 `request-backup`，现有工作台显示的是运行时规则 UUID 及修订号。冻结 `proofResolution` 要求 DOM 观测值精确为 `CONFLICT`，实际节点的完整文本为 `CONFLICT · SCOPE_CONFLICT …`，当前允许的物理槽只提供选择器，现有 DOM 没有单独的枚举节点。未用其他页面、截取字符串或放宽判据替代。完整工作台及设备的正式窗口仍待完成。此次请求的七项领域事件修订范围不包含这些展示差异。
+
+### 历史类型化证明与最新草案
+
+可信工具在干净检出 `98ce949915325b9adff4983eadfde80631bdf99e` 上执行了 36 个固定历史方法，全部通过。先实际复跑 110 个原样累计及 4 个补充用例，再运行当前 JVM、SQLite、Chrome、SSE 和银行等原始观察。独立 Reviewer 核对 50 个夹具摘要、原始命令与输出、36 项唯一测量及断言引用。删除观测和使用不相关运行的反例均已拒绝。正式运行应从候选 Git blob 恢复 `review-fixtures/stage-06/ReviewerStage6HistoricalProofTest.java` 的同字节文件到冻结的 `backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6HistoricalProofTest.java` 路径，再独立核对摘要。该恢复只发生在隔离验收 checkout，由可信采集器按批准夹具放行。 [历史执行摘要](evidence/continuous-closeout/historical/summary.json)
+
+最新第二层核对草案状态为 **`DRAFT_BLOCKED`**，SHA-256 为 `915bce6e78d5d60fcaa6220d294570a0ce0a882e89f5edf4675f29ebafc0ff56`。保留 154 项检查、151 项适用、3 项不适用、358 条关联、65 个变体及 448 条执行路径。42 个适用验证定义通过静态预检，工作台、设备两个定义仍被拒绝。受管恢复静态定义已具备夹具，但原 12 条的完整运行覆盖仍不足。14 笔独立审查记录对应 10 条不同物理路径，旧记录与路径前后摘要均在案。 [核对草案](check-manifest.draft.json) · [逐路径索引](binding-inventory.json) · [静态预检](definition-preflight.json)
+
+工程回归通过后端 214 项、前端 91 项和门禁 110 项，生产构建、Spotless 与模块架构检查均通过。原有 105 项门禁覆盖保留。完整设备序列、浏览器窗口和剩余受管恢复断言仍须完成，故当前阶段保持 **BLOCKED**。 [总证据索引](evidence/index.json)
