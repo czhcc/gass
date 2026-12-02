@@ -152,7 +152,21 @@ class Stage6BusinessBoundaryTest extends ReviewerStage6Scenario {
             assertEquals(orderedClaims(fastRun), orderedClaims(slowRun));
             assertTrue(fast.calls.get() >= 2);
             assertTrue(slow.calls.get() >= 2);
+            System.out.println("STAGE6_SCHEDULING "
+                    + Json.write(List.of(
+                            schedulingTrace(fastRun, 0, fast.calls.get()),
+                            schedulingTrace(slowRun, 40, slow.calls.get()))));
         }
+    }
+
+    private Map<String, Object> schedulingTrace(Run run, int modelDelayMs, int calls) {
+        return Map.of(
+                "runId", run.id(),
+                "modelDelayMs", modelDelayMs,
+                "modelRequests", calls,
+                "enqueue", events(run, "REASONING_REQUEST_ENQUEUED"),
+                "claim", events(run, "REASONING_REQUEST_CLAIMED"),
+                "rule", one(run, "RULE_ACTION_PROCESSED"));
     }
 
     private List<String> orderedClaims(Run run) {
