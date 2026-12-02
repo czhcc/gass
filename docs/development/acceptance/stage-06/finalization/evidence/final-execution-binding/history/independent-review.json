@@ -1,0 +1,45 @@
+{
+  "reviewer": "/root/closeout_reviewer",
+  "reviewedAt": "2026-12-02T16:27:42.614053+08:00",
+  "scope": "exact observed two-window runtime, preparatory, not whole profile",
+  "positive": {
+    "runtimeSha256": "197f4ad287006a57a85e0132c441c5eeca0c124a6e501ad47e59946adf6a970a",
+    "rawWindowsSha256": "26c67f8569185c2984dc183549cee7f1a08806e8fb21ea0fb1943e130a3ee424",
+    "browserExit": 0,
+    "windows": [
+      [
+        "s6-31-depth-and-page",
+        "e1327b9d-6eac-42a9-b91c-c58b1f28a37f",
+        "83BC80A5545C4967C35FD2B3A7745157"
+      ],
+      [
+        "s6-34-history-no-write",
+        "99e72be0-fad0-4f9d-bfd9-c65b81cae374",
+        "7B3EFAF2CDBEC7A3C107C9CFDDFBF387"
+      ]
+    ],
+    "historyRequests": {
+      "GET": 26
+    },
+    "historyStable": true,
+    "typedAssertions": [
+      "s6-31-depth-and-page",
+      "s6-34-history-no-write"
+    ]
+  },
+  "realLateHistoryWrite": {
+    "browserExit": 0,
+    "routes": [
+      [
+        "f1dedf36866849e6bc5c1a6de52f2dba",
+        "POST",
+        405
+      ]
+    ],
+    "forwarded": false,
+    "sameRunCheckpoint": true,
+    "gateRejection": "history window contains a business write or unapproved read",
+    "runtimeSha256": "a36707ac43c2e795b4020acfc03671f53b2490e90fe875c43ee1952f4d1b9ea1"
+  },
+  "wrongBeforeRunRejection": "device window before state is missing or belongs to another run or window"
+}

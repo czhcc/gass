@@ -1,0 +1,58 @@
+{
+  "reviewer": "/root/closeout_reviewer",
+  "reviewedAt": "2026-12-02T16:55:56.918332+08:00",
+  "rawWindowsSha256": "1c16b22abc5fe19c7a03ed5864b03d26ac6d1fbc14679628efc430a2dd0ac5e4",
+  "scope": "Two previously frozen pure ECA cases, mapping from exact frozen names and actual SQLite UUID/revision only",
+  "samples": [
+    {
+      "id": "e2e-n-deterministic-control",
+      "run": "e8fbce21-2752-409d-84de-2e4fe1a1ff33",
+      "rules": [
+        {
+          "id": "947cc735-ac46-4f1e-ad4b-66736885119b",
+          "name": "settle-c",
+          "revision": 1
+        },
+        {
+          "id": "c5d63f5d-a24b-4291-85f0-dd0032f30b13",
+          "name": "propagate-b",
+          "revision": 1
+        }
+      ],
+      "modelRequests": 0,
+      "receivedEvents": 36,
+      "negatives": {
+        "wrongRev": "device rule identity differs from frozen publication",
+        "wrongName": "device rule identity differs from frozen publication",
+        "wrongUuid": "unapproved device event RULE_ACTION_SCHEDULED at sequence 21",
+        "reusedUuid": "device rule identity differs from frozen publication",
+        "extraModel": "device event journal differs from the independent SQLite observation"
+      }
+    },
+    {
+      "id": "s6-35-deterministic-rule-without-model",
+      "run": "bc83bba0-1fab-486e-ab95-f4768bd50e55",
+      "rules": [
+        {
+          "id": "947cc735-ac46-4f1e-ad4b-66736885119b",
+          "name": "settle-c",
+          "revision": 1
+        },
+        {
+          "id": "c5d63f5d-a24b-4291-85f0-dd0032f30b13",
+          "name": "propagate-b",
+          "revision": 1
+        }
+      ],
+      "modelRequests": 0,
+      "receivedEvents": 36,
+      "negatives": {
+        "wrongRev": "device rule identity differs from frozen publication",
+        "wrongName": "device rule identity differs from frozen publication",
+        "wrongUuid": "unapproved device event RULE_ACTION_SCHEDULED at sequence 21",
+        "reusedUuid": "device rule identity differs from frozen publication",
+        "extraModel": "device event journal differs from the independent SQLite observation"
+      }
+    }
+  ]
+}

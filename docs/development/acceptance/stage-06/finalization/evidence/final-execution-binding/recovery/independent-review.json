@@ -1,0 +1,48 @@
+{
+  "reviewer": "/root/closeout_reviewer",
+  "reviewedAt": "2026-12-02T16:40:38.305191+08:00",
+  "artifactSha256": "2ad571218ee3808e0ee30e3d43e727e519ae9da38be9550997db05de95094d2a",
+  "twoJvmPids": [
+    41564,
+    23352
+  ],
+  "sameSqliteInode": 281474986077414,
+  "distinctDeviceRuns": 3,
+  "noReuseFromExistingReasoningCases": true,
+  "checks": {
+    "e2e-o": {
+      "run": "4f79836d-1900-4cf4-95ec-74f2f73805e8",
+      "oldStreamLastId": 72,
+      "disconnect": "CONNECTION_CLOSED",
+      "newStreamLastEventId": 72,
+      "recoveredFrameCount": 61,
+      "reopenEventDelta": [
+        "MASTER_TASK_COMPLETED"
+      ],
+      "terminalVersion": 6,
+      "terminalTime": 3,
+      "terminalReceipts": 5,
+      "allEventRowsMatchReadOnlySqlite": true,
+      "firstFaultStatus": 500
+    },
+    "s6-38": {
+      "run": "39957008-50b9-4fc1-89f8-abe540623340",
+      "oldStreamLastId": 82,
+      "disconnect": "CONNECTION_CLOSED",
+      "newStreamLastEventId": 82,
+      "recoveredFrameCount": 46,
+      "reopenEventDelta": [],
+      "terminalVersion": 6,
+      "terminalTime": 3,
+      "terminalReceipts": 5,
+      "allEventRowsMatchReadOnlySqlite": true,
+      "firstFaultStatus": null
+    }
+  },
+  "negativeRejections": {
+    "reusedRun": "managed device recovery selected an unrelated run",
+    "wrongCursor": "managed device SSE cursor or frames differ from the same-run durable journal",
+    "lateActionDuplicate": "managed device recovery effects differ from the independent no-fault control"
+  },
+  "scope": "actual two-JVM backend diagnostics and authenticated HTTP SSE; no Chrome continuity and no acceptance grant"
+}

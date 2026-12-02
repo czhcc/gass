@@ -1,0 +1,91 @@
+{
+  "reviewer": "/root/closeout_reviewer",
+  "reviewedAt": "2026-12-02T16:43:32.246155+08:00",
+  "rawSha256": "a1d95e5c2d763f7aae86b375739c254d254460e05dc23d9a083996edd64fd9e7",
+  "wholeDiagnosticExit": 1,
+  "validatedWindows": [
+    {
+      "id": "e2e-n-observed",
+      "run": "8a656633-85e5-4e54-af9a-5ccf807b34bb",
+      "before": [
+        0,
+        0
+      ],
+      "after": [
+        3,
+        6
+      ],
+      "gateStateVerdict": "TYPED_PASSED",
+      "rawEvents": 127,
+      "writes": 10
+    },
+    {
+      "id": "s6-35-observed",
+      "run": "d54ec08d-71a9-4d2f-af18-49c7498d8894",
+      "before": [
+        0,
+        0
+      ],
+      "after": [
+        3,
+        6
+      ],
+      "gateStateVerdict": "TYPED_PASSED",
+      "rawEvents": 127,
+      "writes": 10
+    },
+    {
+      "id": "s6-36-same-baseline-fork",
+      "run": "dbde5ff1-5930-4021-a749-11083843bbf9",
+      "before": [
+        1,
+        3
+      ],
+      "after": [
+        3,
+        6
+      ],
+      "gateStateVerdict": "unapproved device event TASK_MEMORY_RESTORED at sequence 5",
+      "rawEvents": 80,
+      "writes": 3
+    },
+    {
+      "id": "s6-36-different-coverage-fork",
+      "run": "4ba7b6ee-edf8-47b3-a45e-814eac017910",
+      "before": [
+        1,
+        2
+      ],
+      "after": [
+        1,
+        3
+      ],
+      "gateStateVerdict": "TYPED_PASSED",
+      "rawEvents": 54,
+      "writes": 4
+    }
+  ],
+  "independentChildSqlite": [
+    {
+      "child": "2f36e6e3-888e-4295-ae6c-1f17c87995e5",
+      "parentCut": 52,
+      "version": 2,
+      "D": false,
+      "importRecords": []
+    },
+    {
+      "child": "b3b5f367-f9b9-467e-8e77-0f374223d194",
+      "parentCut": 54,
+      "version": 3,
+      "D": true,
+      "importRecords": [
+        [
+          "4dcc4ec8-36f0-4465-99e7-e825f9d84745",
+          "s6-device-readonly-fixture",
+          0
+        ]
+      ]
+    }
+  ],
+  "scope": "frozen typed outcomes of four original windows; recorded auxiliary compare shape not whole acceptance"
+}

@@ -9,8 +9,8 @@
     5
   ],
   "coverageStatus": "VERIFIED_ORIGINAL_MINIMUM",
-  "staticDefinitions": 42,
-  "rejectedStaticDefinitions": 2,
+  "staticDefinitions": 44,
+  "rejectedStaticDefinitions": 0,
   "verification": [
     {
       "id": "BROWSER",
@@ -162,15 +162,11 @@
     },
     {
       "id": "STAGE6-BROWSER",
-      "status": "REJECTED_STATIC_DEFINITION",
-      "reason": "expected string or bytes-like object, got 'NoneType'",
-      "errorType": "TypeError"
+      "status": "STATIC_DEFINITION_ONLY"
     },
     {
       "id": "STAGE6-DEVICE-E2E",
-      "status": "REJECTED_STATIC_DEFINITION",
-      "reason": "expected string or bytes-like object, got 'NoneType'",
-      "errorType": "TypeError"
+      "status": "STATIC_DEFINITION_ONLY"
     },
     {
       "id": "STAGE6-GATE-TEST",
@@ -192,5 +188,38 @@
       "id": "STATIC",
       "status": "STATIC_DEFINITION_ONLY"
     }
-  ]
+  ],
+  "manifestSha256": "693e2d41eaf61faa171d3bcfa3addd677b02ffd66af10799d9f9931e07a2f2c8",
+  "actualBindingStatus": {
+    "STAGE6-BROWSER": {
+      "frozenWindows": 46,
+      "verifiedInGroups": 44,
+      "singleSessionExecuted": 44,
+      "singleSessionStrictlyAccepted": 40,
+      "blockedInput": [
+        "s6-11-observed",
+        "s6-34-i18n-keyboard-and-errors"
+      ],
+      "formalDefinitionAccepted": false
+    },
+    "STAGE6-DEVICE-E2E": {
+      "frozenWindows": 14,
+      "executed": 14,
+      "strictlyAccepted": 12,
+      "eventMismatch": [
+        "e2e-n-device-drive-and-fork",
+        "s6-36-same-baseline-fork"
+      ],
+      "formalDefinitionAccepted": false
+    },
+    "STAGE6-JVM-RECOVERY": {
+      "frozenAssertions": 12,
+      "previouslyAccepted": 8,
+      "requiresSameManagedBrowser": [
+        "E2E-O",
+        "S6-38"
+      ],
+      "formalDefinitionAccepted": false
+    }
+  }
 }

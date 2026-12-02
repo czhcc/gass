@@ -1,12 +1,12 @@
 {
   "firstLayerSha256": "0005ce0841a1203755946da300cc2b2e3a014c09b54c2ed39dc8c0eee51dfcc4",
   "counts": {
-    "FROZEN_VALUE_RETAINED_REPLAY_NOT_CERTIFIED": 282,
-    "OPEN_MISSING_EXECUTION_FIELD": 10,
+    "FROZEN_VALUE_RETAINED_REPLAY_NOT_CERTIFIED": 281,
+    "OPEN_MISSING_EXECUTION_FIELD": 7,
     "FROZEN_VALUE_EXERCISED": 119,
     "APPROVED_EXECUTION_SLOT_REPLAYED": 8,
+    "APPROVED_EXECUTION_SLOT_PARTIAL_SCOPE": 12,
     "PREVIOUSLY_APPROVED": 1,
-    "APPROVED_EXECUTION_SLOT_PARTIAL_SCOPE": 8,
     "NOT_APPLICABLE": 20
   },
   "paths": [
@@ -2374,9 +2374,11 @@
         "capture",
         "fixtures"
       ],
-      "status": "OPEN_MISSING_EXECUTION_FIELD",
+      "status": "APPROVED_EXECUTION_SLOT_PARTIAL_SCOPE",
       "beforeSha256": "f25d9cd24ebaf5b1ff52e91ae3531da086a78488b35affec41163c2571a11a55",
-      "afterSha256": "f25d9cd24ebaf5b1ff52e91ae3531da086a78488b35affec41163c2571a11a55"
+      "afterSha256": "60ab585011c9dbec662bebea29199d05a6d79c8cd0b56222277ef3592adbff0d",
+      "reviewedAt": "2026-12-02T17:08:16.250356+08:00",
+      "independentReview": "final-execution-independent-review.md"
     },
     {
       "verificationId": "STAGE6-BROWSER",
@@ -3482,9 +3484,11 @@
         "capture",
         "argv"
       ],
-      "status": "FROZEN_VALUE_RETAINED_REPLAY_NOT_CERTIFIED",
+      "status": "APPROVED_EXECUTION_SLOT_PARTIAL_SCOPE",
       "beforeSha256": "f92185565cac269217a17efba6d5b13f948ff5c2d2f465a0ec1bd1da8e792d00",
-      "afterSha256": "f92185565cac269217a17efba6d5b13f948ff5c2d2f465a0ec1bd1da8e792d00"
+      "afterSha256": "ddd2cd1e1b6c2274aa0aeb7c19c9aa1b5a38655c1abb9ceee3d4305916bab1c3",
+      "reviewedAt": "2026-12-02T17:08:16.250356+08:00",
+      "independentReview": "final-execution-independent-review.md"
     },
     {
       "verificationId": "STAGE6-DEVICE-E2E",
@@ -3495,9 +3499,11 @@
         "capture",
         "fixtures"
       ],
-      "status": "OPEN_MISSING_EXECUTION_FIELD",
+      "status": "APPROVED_EXECUTION_SLOT_PARTIAL_SCOPE",
       "beforeSha256": "f25d9cd24ebaf5b1ff52e91ae3531da086a78488b35affec41163c2571a11a55",
-      "afterSha256": "f25d9cd24ebaf5b1ff52e91ae3531da086a78488b35affec41163c2571a11a55"
+      "afterSha256": "75857a918f6fbba5122d4ad5875f8d4188be9dcf6789f25024941650fa2b9367",
+      "reviewedAt": "2026-12-02T17:08:16.250356+08:00",
+      "independentReview": "final-execution-independent-review.md"
     },
     {
       "verificationId": "STAGE6-DEVICE-E2E",
@@ -6742,11 +6748,46 @@
         "proofEndpoint",
         "selector"
       ],
-      "status": "OPEN_MISSING_EXECUTION_FIELD",
+      "status": "APPROVED_EXECUTION_SLOT_PARTIAL_SCOPE",
       "beforeSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
-      "afterSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+      "afterSha256": "6536b6c1add48832cb3ff4756753ff73d972f02c1e36bd3b5e1839a48d79a120",
+      "independentReview": "/root/closeout_reviewer",
+      "reviewedAt": "2026-12-02T17:04:48.918446+08:00"
     }
   ],
   "draftSha256": "915bce6e78d5d60fcaa6220d294570a0ce0a882e89f5edf4675f29ebafc0ff56",
-  "previousDraftSha256": "62e54e96492f8aed9618b0880ccd4779656bc1cb63b17ff1fcab9dcb5dcc85ab"
+  "previousDraftSha256": "62e54e96492f8aed9618b0880ccd4779656bc1cb63b17ff1fcab9dcb5dcc85ab",
+  "actualBindingStatus": {
+    "STAGE6-BROWSER": {
+      "frozenWindows": 46,
+      "verifiedInGroups": 44,
+      "singleSessionExecuted": 44,
+      "singleSessionStrictlyAccepted": 40,
+      "blockedInput": [
+        "s6-11-observed",
+        "s6-34-i18n-keyboard-and-errors"
+      ],
+      "formalDefinitionAccepted": false
+    },
+    "STAGE6-DEVICE-E2E": {
+      "frozenWindows": 14,
+      "executed": 14,
+      "strictlyAccepted": 12,
+      "eventMismatch": [
+        "e2e-n-device-drive-and-fork",
+        "s6-36-same-baseline-fork"
+      ],
+      "formalDefinitionAccepted": false
+    },
+    "STAGE6-JVM-RECOVERY": {
+      "frozenAssertions": 12,
+      "previouslyAccepted": 8,
+      "requiresSameManagedBrowser": [
+        "E2E-O",
+        "S6-38"
+      ],
+      "formalDefinitionAccepted": false
+    }
+  },
+  "manifestSha256": "693e2d41eaf61faa171d3bcfa3addd677b02ffd66af10799d9f9931e07a2f2c8"
 }

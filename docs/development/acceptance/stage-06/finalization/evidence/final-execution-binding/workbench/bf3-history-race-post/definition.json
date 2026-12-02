@@ -1,0 +1,155 @@
+{
+  "cwd": ".",
+  "argv": [
+    "node",
+    "review-fixtures/stage-06/browser-history-race-negative.mjs",
+    "workbench"
+  ],
+  "fixtures": {
+    "review-fixtures/stage-06/browser.mjs": null
+  },
+  "outputs": {
+    "ASSERTIONS": [
+      "cycle-1/assertions.json"
+    ],
+    "SCREENSHOT": [
+      "cycle-1/screen.png"
+    ],
+    "HTTP_SSE_TRACE": [
+      "cycle-1/http-sse.json"
+    ],
+    "BROWSER_TRACE": [
+      "cycle-1/browser.json"
+    ]
+  },
+  "runtime": {
+    "cycles": 1,
+    "builds": {
+      "backend": {
+        "artifact": "backend/target/bf3-history-race-post-backend.jar",
+        "cwd": ".",
+        "argv": [
+          "python",
+          "-c",
+          "import shutil; shutil.copyfile('D:\\\\myprog\\\\idea_21\\\\gass\\\\backend\\\\target\\\\bf2src\\\\backend\\\\bootstart\\\\target\\\\bootstart-0.0.1-SNAPSHOT.jar','D:\\\\myprog\\\\idea_21\\\\gass\\\\backend\\\\target\\\\bf2src\\\\backend\\\\target\\\\bf3-history-race-post-backend.jar')"
+        ]
+      },
+      "frontend": {
+        "artifact": "backend/target/bf3-history-race-post-frontend",
+        "cwd": ".",
+        "argv": [
+          "python",
+          "-c",
+          "import shutil; shutil.copytree('D:\\\\myprog\\\\idea_21\\\\gass\\\\backend\\\\target\\\\stage6-final-dist-b','D:\\\\myprog\\\\idea_21\\\\gass\\\\backend\\\\target\\\\bf2src\\\\backend\\\\target\\\\bf3-history-race-post-frontend')"
+        ]
+      }
+    },
+    "services": {
+      "backend": {
+        "argv": [
+          "java",
+          "-jar",
+          "{backendArtifact}",
+          "--server.address=127.0.0.1",
+          "--server.port={backendPort}",
+          "--spring.datasource.url=jdbc:sqlite:{database}"
+        ],
+        "readyPath": "/api/auth/me",
+        "readyStatus": 401
+      },
+      "frontend": {
+        "argv": [
+          "python",
+          "scripts/acceptance/stage6_product_proxy.py",
+          "{frontendPort}",
+          "{frontendArtifact}",
+          "{backendPort}"
+        ],
+        "readyPath": "/"
+      },
+      "browser": {
+        "argv": [
+          "chrome",
+          "--headless",
+          "--disable-gpu",
+          "--no-first-run",
+          "--no-default-browser-check",
+          "--disable-background-networking",
+          "--disable-features=ChromeWhatsNewUI",
+          "--no-sandbox",
+          "--remote-debugging-port={browserPort}",
+          "--user-data-dir={browserProfile}",
+          "about:blank"
+        ],
+        "readyPath": "/json/version"
+      }
+    }
+  },
+  "proof": {
+    "browser": {
+      "profile": "gass-workbench-v2",
+      "event": "simulation",
+      "seed": "information-demo",
+      "scenarios": [
+        {
+          "id": "s6-34-history-no-write",
+          "strategy": "distinct",
+          "boundary": "document",
+          "navigationPath": "/#/studio",
+          "history": 1
+        }
+      ],
+      "dom": {
+        "runId": {
+          "selector": "select[aria-label]",
+          "property": "value"
+        },
+        "version": {
+          "selector": "[data-testid=world-version]",
+          "suffixInteger": true
+        },
+        "cursor": {
+          "selector": "input[type=range]",
+          "property": "value"
+        },
+        "timeline": {
+          "selector": "[aria-label='Event list'],[aria-label='事件列表']",
+          "timeline": true
+        },
+        "objectName": {
+          "selector": ":is([data-testid=\"candidate-object-name\"], [data-testid=\"object-name\"])"
+        },
+        "proofEndpoint": {
+          "selector": "[data-testid=proof-endpoint]"
+        },
+        "proofOperation": {
+          "selector": "[data-testid=proof-operation]"
+        },
+        "proofResolution": {
+          "selector": "[data-testid=proof-resolution]"
+        },
+        "proofScope": {
+          "selector": "[data-testid=proof-scope]"
+        },
+        "workflowLabel": {
+          "selector": "[data-testid='selected-event-details'] [data-testid='workflow-label']"
+        }
+      }
+    },
+    "assertions": {
+      "s6-34-history-no-write": {
+        "scene": "s6-34-history-no-write",
+        "expected": {
+          "history": {
+            "version": 0,
+            "simulationTime": 0
+          },
+          "dom": {
+            "cursor": "1",
+            "version": "0"
+          }
+        }
+      }
+    }
+  }
+}

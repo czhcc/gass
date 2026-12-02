@@ -1,0 +1,51 @@
+{
+  "verification": "device",
+  "sourceCommitOfToolsAndFixtures": "f8ac9272541f02c22723c261842bef182a02de40",
+  "reviewer": "/root/closeout_reviewer",
+  "reviewedAt": "2026-12-02T17:07:50.713521+08:00",
+  "status": "EXACT_TOOLS_FIXTURE_SUBSET_PASSED",
+  "runtimeSha256": "078364a89d526ac2092ee1ef0d144dc05c1b424a8e3807c553e7f1723c06cc30",
+  "fixturePins": {
+    "review-fixtures/stage-06/browser.mjs": "cdb8275f4a7fe593066da1405628d58f27c41fafe835cf4fdcfda4fb3858e67c",
+    "review-fixtures/stage-06/device-e2e.mjs": "f0e0f94213db287a73e8cbbf927849137417250f221889458d60d40102921229",
+    "review-fixtures/stage-06/device-closed-loop.py": "da22bbfa4e2d90decf5c0776df6c4c2c26543b50f0eceafd86b7b01917c97224",
+    "docs/development/acceptance/stage-06/business-contract-precheck/device-scenario.json": "a018bc18a92433b3ee65627f6d053d584684fc24945660748ed65385a066da96",
+    "docs/development/acceptance/stage-06/6a/fixtures/jvm-request-recovery.py": "553802446b4c4a2690c3a053cb4168358585b2fc8c12adb277ebdea127f494d1",
+    "review-fixtures/stage-06/approval-recovery.py": "af65c7bae2eae2074a1a7c05eb457a69cd63889e14afe044d0d5dc60e28a62a6",
+    "review-fixtures/stage-06/device-fixture-control.py": "7a2b92c6d761eab513d049694a01ac549b1550a457da9787eac3a65826dff2b2"
+  },
+  "argv": [
+    "node",
+    "review-fixtures/stage-06/device-e2e.mjs"
+  ],
+  "observations": [
+    {
+      "id": "s6-37-leak-ranking-proof",
+      "run": "23020e60-fa63-4f3e-8ccb-c010e01a3322",
+      "writes": [],
+      "time": 0,
+      "version": 0,
+      "events": 1
+    },
+    {
+      "id": "s6-37-bank-one-cent-idempotency",
+      "run": "f8fec660-21d5-4d03-b9a2-7aa8355650f1",
+      "writes": [
+        200,
+        200
+      ],
+      "time": 0,
+      "version": 1,
+      "events": 5
+    },
+    {
+      "id": "s6-36-read-only-replay",
+      "run": "bafc879a-29fa-4af2-a3a3-a3196ff84c26",
+      "writes": [],
+      "time": 0,
+      "version": 0,
+      "events": 1
+    }
+  ],
+  "scope": "Exact Git tools and fixture raw files; actual local runtime with previously built unchanged product modules. Scoped, no complete acceptance."
+}

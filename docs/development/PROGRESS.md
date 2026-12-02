@@ -401,3 +401,7 @@
 第六阶段保持 **BLOCKED**。五项获批 T3 修订已进入核对草案，保留原第一层、开工时间和原始失败；真实 Chromium 核对冻结规则名称、独立目标状态及授权对象名称，独立批准七条选择器。18 个工作台窗口通过各自受管核验，余 28 个和设备完整场景待绑定。S6-18～21 的八条受管证明通过，恢复夹具路径已获批。全量恢复 12 条仍退出 2，E2E-O 与 S6-38 各两条待完成。 [本轮独立复核](acceptance/stage-06/finalization/owner-closeout-independent-review.md) · [本轮实证](acceptance/stage-06/finalization/evidence/index.json)
 
 `0c70f5bce3fa69ab3a42261175b00db91013a377` 已按实际仓库外记录登记。后继兼容工具 `765aab0c495d0f27be3e922d81f5ab8e9d3af625` 需按流程另行登记。后端常规 215 项及隔离含旧提案 216 项、前端 94 项、门禁 111 项均通过。第二层核对草案摘要 `d320502204a79111252e5490708f08399ef59666e5302cd2dade48af7e1adfe2`，保留 154 项检查、151 项适用和 3 项不适用、358 条验证关联及 65 个场景变体。 [集中收尾](acceptance/stage-06/finalization/report.md) · [遗留与信任边界](acceptance/stage-06/pending-acceptance-bindings.md)
+
+#### 最终执行绑定与可信登记
+
+第六阶段保持 **BLOCKED**。负责人本轮批准的 `765aab0c495d0f27be3e922d81f5ab8e9d3af625` 已真实登记至独立仓外位置并复核全部 18 个保护文件。后继工具 `f8ac9272541f02c22723c261842bef182a02de40` 待单独登记。独立批准四个物理槽后，44/44 个适用验证定义的静态预检通过。工作台分组 44/46，单一真实 Chromium 执行 44 个、严格通过 40 个。设备执行 14 个、通过 12 个，两个同基线分支保留实际事件差异。受管恢复已绑定 8/12，E2E-O 与 S6-38 四条缺同次 Chrome 双 JVM 取证。后端 215 项、前端 94 项、门禁 118 项通过，Spotless、架构检查和生产构建通过。第二层核对草案 SHA-256 为 `693e2d41eaf61faa171d3bcfa3addd677b02ffd66af10799d9f9931e07a2f2c8`。[集中收尾](acceptance/stage-06/finalization/report.md) · [独立审查](acceptance/stage-06/finalization/final-execution-independent-review.md) · [遗留绑定](acceptance/stage-06/pending-acceptance-bindings.md)

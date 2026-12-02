@@ -1,0 +1,875 @@
+{
+  "cwd": ".",
+  "argv": [
+    "node",
+    "review-fixtures/stage-06/browser.mjs",
+    "workbench"
+  ],
+  "fixtures": {
+    "review-fixtures/stage-06/browser.mjs": "cdb8275f4a7fe593066da1405628d58f27c41fafe835cf4fdcfda4fb3858e67c",
+    "review-fixtures/stage-06/device-closed-loop.py": "da22bbfa4e2d90decf5c0776df6c4c2c26543b50f0eceafd86b7b01917c97224",
+    "docs/development/acceptance/stage-06/business-contract-precheck/device-scenario.json": "a018bc18a92433b3ee65627f6d053d584684fc24945660748ed65385a066da96",
+    "docs/development/acceptance/stage-06/6a/fixtures/jvm-request-recovery.py": "553802446b4c4a2690c3a053cb4168358585b2fc8c12adb277ebdea127f494d1",
+    "review-fixtures/stage-06/approval-recovery.py": "af65c7bae2eae2074a1a7c05eb457a69cd63889e14afe044d0d5dc60e28a62a6",
+    "review-fixtures/stage-06/device-fixture-control.py": "7a2b92c6d761eab513d049694a01ac549b1550a457da9787eac3a65826dff2b2",
+    "review-fixtures/stage-06/workbench-device-cases.mjs": "928656f72f23ca04fb2108397a8bd6dc2653e9361993dadca2ef04f6427af44f"
+  },
+  "outputs": {
+    "ASSERTIONS": [
+      "cycle-1/assertions.json"
+    ],
+    "SCREENSHOT": [
+      "cycle-1/screen.png"
+    ],
+    "HTTP_SSE_TRACE": [
+      "cycle-1/http-sse.json"
+    ],
+    "BROWSER_TRACE": [
+      "cycle-1/browser.json"
+    ]
+  },
+  "runtime": {
+    "cycles": 1,
+    "builds": {
+      "backend": {
+        "artifact": "backend/target/bf3-aggregate-44-backend.jar",
+        "cwd": ".",
+        "argv": [
+          "python",
+          "-c",
+          "import shutil; shutil.copyfile('D:\\\\myprog\\\\idea_21\\\\gass\\\\backend\\\\target\\\\bf2src\\\\backend\\\\bootstart\\\\target\\\\bootstart-0.0.1-SNAPSHOT.jar','D:\\\\myprog\\\\idea_21\\\\gass\\\\backend\\\\target\\\\bf2src\\\\backend\\\\target\\\\bf3-aggregate-44-backend.jar')"
+        ]
+      },
+      "frontend": {
+        "artifact": "backend/target/bf3-aggregate-44-frontend",
+        "cwd": ".",
+        "argv": [
+          "python",
+          "-c",
+          "import shutil; shutil.copytree('D:\\\\myprog\\\\idea_21\\\\gass\\\\backend\\\\target\\\\stage6-final-dist-b','D:\\\\myprog\\\\idea_21\\\\gass\\\\backend\\\\target\\\\bf2src\\\\backend\\\\target\\\\bf3-aggregate-44-frontend')"
+        ]
+      }
+    },
+    "services": {
+      "backend": {
+        "argv": [
+          "java",
+          "-jar",
+          "{backendArtifact}",
+          "--server.address=127.0.0.1",
+          "--server.port={backendPort}",
+          "--spring.datasource.url=jdbc:sqlite:{database}"
+        ],
+        "readyPath": "/api/auth/me",
+        "readyStatus": 401
+      },
+      "frontend": {
+        "argv": [
+          "python",
+          "scripts/acceptance/stage6_product_proxy.py",
+          "{frontendPort}",
+          "{frontendArtifact}",
+          "{backendPort}"
+        ],
+        "readyPath": "/"
+      },
+      "browser": {
+        "argv": [
+          "chrome",
+          "--headless",
+          "--disable-gpu",
+          "--no-first-run",
+          "--no-default-browser-check",
+          "--disable-background-networking",
+          "--disable-features=ChromeWhatsNewUI",
+          "--no-sandbox",
+          "--remote-debugging-port={browserPort}",
+          "--user-data-dir={browserProfile}",
+          "about:blank"
+        ],
+        "readyPath": "/json/version"
+      }
+    }
+  },
+  "proof": {
+    "browser": {
+      "profile": "gass-workbench-v2",
+      "event": "simulation",
+      "seed": null,
+      "scenarios": [
+        {
+          "id": "e2e-i-observed",
+          "strategy": "distinct",
+          "boundary": "document",
+          "navigationPath": "/#/studio"
+        },
+        {
+          "id": "e2e-o-observed",
+          "strategy": "distinct",
+          "boundary": "document",
+          "navigationPath": "/#/studio",
+          "deliveryFault": "reverse-first-pair-repeat",
+          "reconnect": {
+            "strategy": "checkpoint"
+          }
+        },
+        {
+          "id": "s6-04-observed",
+          "strategy": "distinct",
+          "boundary": "document",
+          "navigationPath": "/#/studio"
+        },
+        {
+          "id": "s6-05-observed",
+          "strategy": "distinct",
+          "boundary": "document",
+          "navigationPath": "/#/studio"
+        },
+        {
+          "id": "s6-06-observed",
+          "strategy": "distinct",
+          "boundary": "document",
+          "navigationPath": "/#/studio"
+        },
+        {
+          "id": "s6-07-observed",
+          "strategy": "distinct",
+          "boundary": "document",
+          "navigationPath": "/#/studio"
+        },
+        {
+          "id": "s6-08-observed",
+          "strategy": "distinct",
+          "boundary": "document",
+          "navigationPath": "/#/studio",
+          "deliveryFault": "reverse-first-pair-repeat",
+          "reconnect": {
+            "strategy": "checkpoint"
+          }
+        },
+        {
+          "id": "s6-09-observed",
+          "strategy": "distinct",
+          "boundary": "document",
+          "navigationPath": "/#/studio"
+        },
+        {
+          "id": "s6-10-observed",
+          "strategy": "distinct",
+          "boundary": "document",
+          "navigationPath": "/#/studio"
+        },
+        {
+          "id": "s6-24-observed",
+          "strategy": "distinct",
+          "boundary": "document",
+          "navigationPath": "/#/studio"
+        },
+        {
+          "id": "s6-25-observed",
+          "strategy": "distinct",
+          "boundary": "document",
+          "navigationPath": "/#/studio"
+        },
+        {
+          "id": "s6-26-observed",
+          "strategy": "distinct",
+          "boundary": "document",
+          "navigationPath": "/#/studio"
+        },
+        {
+          "id": "s6-27-observed",
+          "strategy": "distinct",
+          "boundary": "document",
+          "navigationPath": "/#/studio"
+        },
+        {
+          "id": "s6-28-observed",
+          "strategy": "distinct",
+          "boundary": "document",
+          "navigationPath": "/#/studio"
+        },
+        {
+          "id": "s6-29-observed",
+          "strategy": "distinct",
+          "boundary": "document",
+          "navigationPath": "/#/studio"
+        },
+        {
+          "id": "s6-30-observed",
+          "strategy": "distinct",
+          "boundary": "document",
+          "navigationPath": "/#/studio"
+        },
+        {
+          "id": "s6-31-observed",
+          "strategy": "distinct",
+          "boundary": "document",
+          "navigationPath": "/#/studio"
+        },
+        {
+          "id": "s6-32-observed",
+          "strategy": "distinct",
+          "boundary": "document",
+          "navigationPath": "/#/studio"
+        },
+        {
+          "id": "s6-33-observed",
+          "strategy": "distinct",
+          "boundary": "document",
+          "navigationPath": "/#/studio"
+        },
+        {
+          "id": "s6-34-sse-reconnect",
+          "strategy": "distinct",
+          "boundary": "document",
+          "navigationPath": "/#/studio",
+          "deliveryFault": "reverse-first-pair-repeat",
+          "reconnect": {
+            "strategy": "checkpoint"
+          }
+        },
+        {
+          "id": "s6-34-run-switch-and-permission-change",
+          "strategy": "distinct",
+          "boundary": "document",
+          "navigationPath": "/#/studio"
+        },
+        {
+          "id": "s6-36-same-baseline-fork",
+          "strategy": "distinct",
+          "boundary": "document",
+          "navigationPath": "/#/studio"
+        },
+        {
+          "id": "s6-36-different-coverage-fork",
+          "strategy": "distinct",
+          "boundary": "document",
+          "navigationPath": "/#/studio"
+        },
+        {
+          "id": "s6-37-leak-ranking-proof",
+          "strategy": "distinct",
+          "boundary": "document",
+          "navigationPath": "/#/studio"
+        },
+        {
+          "id": "s6-37-bank-one-cent-idempotency",
+          "strategy": "distinct",
+          "boundary": "document",
+          "navigationPath": "/#/studio"
+        },
+        {
+          "id": "s6-38-observed",
+          "strategy": "distinct",
+          "boundary": "document",
+          "navigationPath": "/#/studio"
+        },
+        {
+          "id": "s6-24-legacy-and-new-scenario",
+          "strategy": "distinct",
+          "boundary": "document",
+          "navigationPath": "/#/studio"
+        },
+        {
+          "id": "s6-24-roles-and-budget-negative",
+          "strategy": "distinct",
+          "boundary": "document",
+          "navigationPath": "/#/studio"
+        },
+        {
+          "id": "s6-27-preview-and-explicit-approval",
+          "strategy": "distinct",
+          "boundary": "document",
+          "navigationPath": "/#/studio"
+        },
+        {
+          "id": "s6-27-unauthorized",
+          "strategy": "distinct",
+          "boundary": "document",
+          "navigationPath": "/#/studio"
+        },
+        {
+          "id": "s6-27-provider-timeout",
+          "strategy": "distinct",
+          "boundary": "document",
+          "navigationPath": "/#/studio"
+        },
+        {
+          "id": "s6-28-approve",
+          "strategy": "distinct",
+          "boundary": "document",
+          "navigationPath": "/#/studio"
+        },
+        {
+          "id": "s6-28-reject",
+          "strategy": "distinct",
+          "boundary": "document",
+          "navigationPath": "/#/studio"
+        },
+        {
+          "id": "s6-28-expire",
+          "strategy": "distinct",
+          "boundary": "document",
+          "navigationPath": "/#/studio"
+        },
+        {
+          "id": "s6-28-duplicate",
+          "strategy": "distinct",
+          "boundary": "document",
+          "navigationPath": "/#/studio"
+        },
+        {
+          "id": "s6-28-version-conflict",
+          "strategy": "distinct",
+          "boundary": "document",
+          "navigationPath": "/#/studio"
+        },
+        {
+          "id": "s6-29-grant",
+          "strategy": "distinct",
+          "boundary": "document",
+          "navigationPath": "/#/studio"
+        },
+        {
+          "id": "s6-29-revoke",
+          "strategy": "distinct",
+          "boundary": "document",
+          "navigationPath": "/#/studio"
+        },
+        {
+          "id": "s6-29-unauthorized-identity",
+          "strategy": "distinct",
+          "boundary": "document",
+          "navigationPath": "/#/studio"
+        },
+        {
+          "id": "s6-31-causal-navigation",
+          "strategy": "distinct",
+          "boundary": "document",
+          "navigationPath": "/#/studio"
+        },
+        {
+          "id": "s6-31-inaccessible-run",
+          "strategy": "distinct",
+          "boundary": "document",
+          "navigationPath": "/#/studio"
+        },
+        {
+          "id": "s6-31-future-parent-event",
+          "strategy": "distinct",
+          "boundary": "document",
+          "navigationPath": "/#/studio"
+        },
+        {
+          "id": "s6-31-depth-and-page",
+          "strategy": "distinct",
+          "boundary": "document",
+          "navigationPath": "/#/studio"
+        },
+        {
+          "id": "s6-34-history-no-write",
+          "strategy": "distinct",
+          "boundary": "document",
+          "navigationPath": "/#/studio",
+          "history": 1
+        }
+      ],
+      "dom": {
+        "runId": {
+          "selector": "select[aria-label]",
+          "property": "value"
+        },
+        "version": {
+          "selector": "[data-testid=world-version]",
+          "suffixInteger": true
+        },
+        "cursor": {
+          "selector": "input[type=range]",
+          "property": "value"
+        },
+        "timeline": {
+          "selector": "[aria-label='Event list'],[aria-label='事件列表']",
+          "timeline": true
+        },
+        "objectName": {
+          "selector": ":is([data-testid=\"candidate-object-name\"], [data-testid=\"object-name\"])"
+        },
+        "proofEndpoint": {
+          "selector": "[data-testid=proof-endpoint]"
+        },
+        "proofOperation": {
+          "selector": "[data-testid=proof-operation]"
+        },
+        "proofResolution": {
+          "selector": "[data-testid=proof-resolution]"
+        },
+        "proofScope": {
+          "selector": "[data-testid=proof-scope]"
+        },
+        "workflowLabel": {
+          "selector": "[data-testid='selected-event-details'] [data-testid='workflow-label']"
+        }
+      }
+    },
+    "assertions": {
+      "e2e-i-observed": {
+        "scene": "e2e-i-observed",
+        "expected": {
+          "state": {
+            "simulationTime": 0,
+            "version": 1
+          }
+        }
+      },
+      "e2e-o-observed": {
+        "scene": "e2e-o-observed",
+        "expected": {
+          "dom": {
+            "objectName": "流程 C"
+          },
+          "state": {
+            "simulationTime": 3,
+            "version": 6
+          }
+        }
+      },
+      "s6-04-observed": {
+        "scene": "s6-04-observed",
+        "expected": {
+          "dom": {
+            "objectName": "系统 B"
+          },
+          "state": {
+            "simulationTime": 1,
+            "version": 2
+          }
+        }
+      },
+      "s6-05-observed": {
+        "scene": "s6-05-observed",
+        "expected": {
+          "dom": {
+            "workflowLabel": "propagate-b"
+          },
+          "state": {
+            "simulationTime": 1,
+            "version": 2
+          }
+        }
+      },
+      "s6-06-observed": {
+        "scene": "s6-06-observed",
+        "expected": {
+          "dom": {
+            "objectName": "备用设备 D"
+          },
+          "state": {
+            "simulationTime": 1,
+            "version": 4
+          }
+        }
+      },
+      "s6-07-observed": {
+        "scene": "s6-07-observed",
+        "expected": {
+          "dom": {
+            "objectName": "备用设备 D"
+          },
+          "state": {
+            "simulationTime": 1,
+            "version": 2
+          }
+        }
+      },
+      "s6-08-observed": {
+        "scene": "s6-08-observed",
+        "expected": {
+          "state": {
+            "simulationTime": 1,
+            "version": 2
+          }
+        }
+      },
+      "s6-09-observed": {
+        "scene": "s6-09-observed",
+        "expected": {
+          "state": {
+            "simulationTime": 1,
+            "version": 3
+          }
+        }
+      },
+      "s6-10-observed": {
+        "scene": "s6-10-observed",
+        "expected": {
+          "dom": {
+            "objectName": "流程 C"
+          },
+          "state": {
+            "simulationTime": 3,
+            "version": 6
+          }
+        }
+      },
+      "s6-24-observed": {
+        "scene": "s6-24-observed",
+        "expected": {
+          "dom": {
+            "proofScope": "RUN_GRAPH",
+            "proofOperation": "PATH_RANKING"
+          }
+        }
+      },
+      "s6-25-observed": {
+        "scene": "s6-25-observed",
+        "expected": {
+          "dom": {
+            "proofResolution": "CONFLICT"
+          }
+        }
+      },
+      "s6-26-observed": {
+        "scene": "s6-26-observed",
+        "expected": {
+          "dom": {
+            "proofEndpoint": "person_a"
+          }
+        }
+      },
+      "s6-27-observed": {
+        "scene": "s6-27-observed",
+        "expected": {
+          "dom": {
+            "objectName": "备用设备 D"
+          },
+          "state": {
+            "simulationTime": 1,
+            "version": 2
+          }
+        }
+      },
+      "s6-28-observed": {
+        "scene": "s6-28-observed",
+        "expected": {
+          "dom": {
+            "objectName": "备用设备 D"
+          },
+          "state": {
+            "simulationTime": 1,
+            "version": 3
+          }
+        }
+      },
+      "s6-29-observed": {
+        "scene": "s6-29-observed",
+        "expected": {
+          "dom": {
+            "objectName": "备用设备 D"
+          },
+          "state": {
+            "simulationTime": 1,
+            "version": 3
+          }
+        }
+      },
+      "s6-30-observed": {
+        "scene": "s6-30-observed",
+        "expected": {
+          "dom": {
+            "objectName": "备用设备 D"
+          },
+          "state": {
+            "simulationTime": 1,
+            "version": 4
+          }
+        }
+      },
+      "s6-31-observed": {
+        "scene": "s6-31-observed",
+        "expected": {
+          "dom": {
+            "workflowLabel": "propagate-b"
+          },
+          "state": {
+            "simulationTime": 1,
+            "version": 2
+          }
+        }
+      },
+      "s6-32-observed": {
+        "scene": "s6-32-observed",
+        "expected": {
+          "dom": {
+            "workflowLabel": "request-backup"
+          },
+          "state": {
+            "simulationTime": 1,
+            "version": 2
+          }
+        }
+      },
+      "s6-33-observed": {
+        "scene": "s6-33-observed",
+        "expected": {
+          "dom": {
+            "objectName": "流程 C"
+          },
+          "state": {
+            "simulationTime": 3,
+            "version": 6
+          }
+        }
+      },
+      "s6-34-sse-reconnect": {
+        "scene": "s6-34-sse-reconnect",
+        "expected": {
+          "state": {
+            "simulationTime": 1,
+            "version": 2
+          }
+        }
+      },
+      "s6-34-run-switch-and-permission-change": {
+        "scene": "s6-34-run-switch-and-permission-change",
+        "expected": {
+          "state": {
+            "simulationTime": 1,
+            "version": 2
+          }
+        }
+      },
+      "s6-36-same-baseline-fork": {
+        "scene": "s6-36-same-baseline-fork",
+        "expected": {
+          "dom": {
+            "objectName": "流程 C"
+          },
+          "state": {
+            "simulationTime": 3,
+            "version": 6
+          }
+        }
+      },
+      "s6-36-different-coverage-fork": {
+        "scene": "s6-36-different-coverage-fork",
+        "expected": {
+          "dom": {
+            "objectName": "备用设备 D"
+          },
+          "state": {
+            "simulationTime": 1,
+            "version": 3
+          }
+        }
+      },
+      "s6-37-leak-ranking-proof": {
+        "scene": "s6-37-leak-ranking-proof",
+        "expected": {
+          "dom": {
+            "proofEndpoint": "person_a"
+          }
+        }
+      },
+      "s6-37-bank-one-cent-idempotency": {
+        "scene": "s6-37-bank-one-cent-idempotency",
+        "expected": {
+          "state": {
+            "simulationTime": 0,
+            "version": 1
+          }
+        }
+      },
+      "s6-38-observed": {
+        "scene": "s6-38-observed",
+        "expected": {
+          "dom": {
+            "objectName": "流程 C"
+          },
+          "state": {
+            "simulationTime": 3,
+            "version": 6
+          }
+        }
+      },
+      "s6-24-legacy-and-new-scenario": {
+        "scene": "s6-24-legacy-and-new-scenario",
+        "expected": {
+          "dom": {
+            "proofScope": "RUN_GRAPH",
+            "proofOperation": "PATH_RANKING"
+          }
+        }
+      },
+      "s6-24-roles-and-budget-negative": {
+        "scene": "s6-24-roles-and-budget-negative",
+        "expected": {
+          "dom": {
+            "proofScope": "RUN_GRAPH",
+            "proofOperation": "PATH_RANKING"
+          }
+        }
+      },
+      "s6-27-preview-and-explicit-approval": {
+        "scene": "s6-27-preview-and-explicit-approval",
+        "expected": {
+          "dom": {
+            "objectName": "备用设备 D"
+          },
+          "state": {
+            "simulationTime": 1,
+            "version": 2
+          }
+        }
+      },
+      "s6-27-unauthorized": {
+        "scene": "s6-27-unauthorized",
+        "expected": {
+          "state": {
+            "simulationTime": 1,
+            "version": 2
+          }
+        }
+      },
+      "s6-27-provider-timeout": {
+        "scene": "s6-27-provider-timeout",
+        "expected": {
+          "state": {
+            "simulationTime": 1,
+            "version": 2
+          }
+        }
+      },
+      "s6-28-approve": {
+        "scene": "s6-28-approve",
+        "expected": {
+          "dom": {
+            "objectName": "备用设备 D"
+          },
+          "state": {
+            "simulationTime": 1,
+            "version": 3
+          }
+        }
+      },
+      "s6-28-reject": {
+        "scene": "s6-28-reject",
+        "expected": {
+          "state": {
+            "simulationTime": 1,
+            "version": 2
+          }
+        }
+      },
+      "s6-28-expire": {
+        "scene": "s6-28-expire",
+        "expected": {
+          "state": {
+            "simulationTime": 1,
+            "version": 2
+          }
+        }
+      },
+      "s6-28-duplicate": {
+        "scene": "s6-28-duplicate",
+        "expected": {
+          "state": {
+            "simulationTime": 1,
+            "version": 3
+          }
+        }
+      },
+      "s6-28-version-conflict": {
+        "scene": "s6-28-version-conflict",
+        "expected": {
+          "state": {
+            "simulationTime": 1,
+            "version": 2
+          }
+        }
+      },
+      "s6-29-grant": {
+        "scene": "s6-29-grant",
+        "expected": {
+          "dom": {
+            "objectName": "备用设备 D"
+          },
+          "state": {
+            "simulationTime": 1,
+            "version": 3
+          }
+        }
+      },
+      "s6-29-revoke": {
+        "scene": "s6-29-revoke",
+        "expected": {
+          "state": {
+            "simulationTime": 1,
+            "version": 3
+          }
+        }
+      },
+      "s6-29-unauthorized-identity": {
+        "scene": "s6-29-unauthorized-identity",
+        "expected": {
+          "state": {
+            "simulationTime": 1,
+            "version": 3
+          }
+        }
+      },
+      "s6-31-causal-navigation": {
+        "scene": "s6-31-causal-navigation",
+        "expected": {
+          "dom": {
+            "workflowLabel": "propagate-b"
+          },
+          "state": {
+            "simulationTime": 1,
+            "version": 2
+          }
+        }
+      },
+      "s6-31-inaccessible-run": {
+        "scene": "s6-31-inaccessible-run",
+        "expected": {
+          "state": {
+            "simulationTime": 1,
+            "version": 2
+          }
+        }
+      },
+      "s6-31-future-parent-event": {
+        "scene": "s6-31-future-parent-event",
+        "expected": {
+          "state": {
+            "simulationTime": 1,
+            "version": 2
+          }
+        }
+      },
+      "s6-31-depth-and-page": {
+        "scene": "s6-31-depth-and-page",
+        "expected": {
+          "state": {
+            "simulationTime": 1,
+            "version": 2
+          }
+        }
+      },
+      "s6-34-history-no-write": {
+        "scene": "s6-34-history-no-write",
+        "expected": {
+          "history": {
+            "version": 0,
+            "simulationTime": 0
+          },
+          "dom": {
+            "cursor": "1",
+            "version": "0"
+          }
+        }
+      }
+    }
+  }
+}

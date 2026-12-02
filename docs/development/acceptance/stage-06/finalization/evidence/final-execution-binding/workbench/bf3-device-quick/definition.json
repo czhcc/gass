@@ -1,0 +1,207 @@
+{
+  "cwd": ".",
+  "argv": [
+    "node",
+    "review-fixtures/stage-06/browser.mjs",
+    "workbench"
+  ],
+  "fixtures": {
+    "review-fixtures/stage-06/browser.mjs": "030d568787942fe482916f1a4e62edf6852b5658f02cbe057d2d0227dfe2cc88",
+    "review-fixtures/stage-06/device-fixture-control.py": "e6501bac115a4949bcb92b0f930964b3d2420b74da1c74c92502b76121b52b13",
+    "review-fixtures/stage-06/device-closed-loop.py": "e3c9993b0926b0a3bf204dd2567c6aeefd147cae326843ef9804de41b21ad95f",
+    "docs/development/acceptance/stage-06/business-contract-precheck/device-scenario.json": "a018bc18a92433b3ee65627f6d053d584684fc24945660748ed65385a066da96",
+    "docs/development/acceptance/stage-06/6a/fixtures/jvm-request-recovery.py": "553802446b4c4a2690c3a053cb4168358585b2fc8c12adb277ebdea127f494d1",
+    "review-fixtures/stage-06/approval-recovery.py": "af65c7bae2eae2074a1a7c05eb457a69cd63889e14afe044d0d5dc60e28a62a6",
+    "review-fixtures/stage-06/workbench-device-cases.mjs": "1effe1f3366b93da5f89d6a2e695ab618ad6416bd14194929043499d1de2a16d"
+  },
+  "outputs": {
+    "ASSERTIONS": [
+      "cycle-1/assertions.json"
+    ],
+    "SCREENSHOT": [
+      "cycle-1/screen.png"
+    ],
+    "HTTP_SSE_TRACE": [
+      "cycle-1/http-sse.json"
+    ],
+    "BROWSER_TRACE": [
+      "cycle-1/browser.json"
+    ]
+  },
+  "runtime": {
+    "cycles": 1,
+    "builds": {
+      "backend": {
+        "artifact": "backend/target/bf3-device-quick-backend.jar",
+        "cwd": ".",
+        "argv": [
+          "python",
+          "-c",
+          "import shutil; shutil.copyfile('D:\\\\myprog\\\\idea_21\\\\gass\\\\backend\\\\target\\\\bf2src\\\\backend\\\\bootstart\\\\target\\\\bootstart-0.0.1-SNAPSHOT.jar','D:\\\\myprog\\\\idea_21\\\\gass\\\\backend\\\\target\\\\bf2src\\\\backend\\\\target\\\\bf3-device-quick-backend.jar')"
+        ]
+      },
+      "frontend": {
+        "artifact": "backend/target/bf3-device-quick-frontend",
+        "cwd": ".",
+        "argv": [
+          "python",
+          "-c",
+          "import shutil; shutil.copytree('D:\\\\myprog\\\\idea_21\\\\gass\\\\backend\\\\target\\\\stage6-final-dist-b','D:\\\\myprog\\\\idea_21\\\\gass\\\\backend\\\\target\\\\bf2src\\\\backend\\\\target\\\\bf3-device-quick-frontend')"
+        ]
+      }
+    },
+    "services": {
+      "backend": {
+        "argv": [
+          "java",
+          "-jar",
+          "{backendArtifact}",
+          "--server.address=127.0.0.1",
+          "--server.port={backendPort}",
+          "--spring.datasource.url=jdbc:sqlite:{database}"
+        ],
+        "readyPath": "/api/auth/me",
+        "readyStatus": 401
+      },
+      "frontend": {
+        "argv": [
+          "python",
+          "scripts/acceptance/stage6_product_proxy.py",
+          "{frontendPort}",
+          "{frontendArtifact}",
+          "{backendPort}"
+        ],
+        "readyPath": "/"
+      },
+      "browser": {
+        "argv": [
+          "chrome",
+          "--headless",
+          "--disable-gpu",
+          "--no-first-run",
+          "--no-default-browser-check",
+          "--disable-background-networking",
+          "--disable-features=ChromeWhatsNewUI",
+          "--no-sandbox",
+          "--remote-debugging-port={browserPort}",
+          "--user-data-dir={browserProfile}",
+          "about:blank"
+        ],
+        "readyPath": "/json/version"
+      }
+    }
+  },
+  "proof": {
+    "browser": {
+      "profile": "gass-workbench-v2",
+      "event": "simulation",
+      "seed": null,
+      "scenarios": [
+        {
+          "id": "s6-27-observed",
+          "strategy": "distinct",
+          "boundary": "document",
+          "navigationPath": "/#/studio"
+        },
+        {
+          "id": "s6-28-approve",
+          "strategy": "distinct",
+          "boundary": "document",
+          "navigationPath": "/#/studio"
+        },
+        {
+          "id": "s6-28-reject",
+          "strategy": "distinct",
+          "boundary": "document",
+          "navigationPath": "/#/studio"
+        },
+        {
+          "id": "s6-28-duplicate",
+          "strategy": "distinct",
+          "boundary": "document",
+          "navigationPath": "/#/studio"
+        }
+      ],
+      "dom": {
+        "runId": {
+          "selector": "select[aria-label]",
+          "property": "value"
+        },
+        "version": {
+          "selector": "[data-testid=world-version]",
+          "suffixInteger": true
+        },
+        "cursor": {
+          "selector": "input[type=range]",
+          "property": "value"
+        },
+        "timeline": {
+          "selector": "[aria-label='Event list'],[aria-label='事件列表']",
+          "timeline": true
+        },
+        "objectName": {
+          "selector": ":is([data-testid=\"candidate-object-name\"], [data-testid=\"object-name\"])"
+        },
+        "proofEndpoint": {
+          "selector": "[data-testid=proof-endpoint]"
+        },
+        "proofOperation": {
+          "selector": "[data-testid=proof-operation]"
+        },
+        "proofResolution": {
+          "selector": "[data-testid=proof-resolution]"
+        },
+        "proofScope": {
+          "selector": "[data-testid=proof-scope]"
+        },
+        "workflowLabel": {
+          "selector": "[data-testid='selected-event-details'] [data-testid='workflow-label']"
+        }
+      }
+    },
+    "assertions": {
+      "s6-27-observed": {
+        "scene": "s6-27-observed",
+        "expected": {
+          "dom": {
+            "objectName": "备用设备 D"
+          },
+          "state": {
+            "simulationTime": 1,
+            "version": 2
+          }
+        }
+      },
+      "s6-28-approve": {
+        "scene": "s6-28-approve",
+        "expected": {
+          "dom": {
+            "objectName": "备用设备 D"
+          },
+          "state": {
+            "simulationTime": 1,
+            "version": 3
+          }
+        }
+      },
+      "s6-28-reject": {
+        "scene": "s6-28-reject",
+        "expected": {
+          "state": {
+            "simulationTime": 1,
+            "version": 2
+          }
+        }
+      },
+      "s6-28-duplicate": {
+        "scene": "s6-28-duplicate",
+        "expected": {
+          "state": {
+            "simulationTime": 1,
+            "version": 3
+          }
+        }
+      }
+    }
+  }
+}

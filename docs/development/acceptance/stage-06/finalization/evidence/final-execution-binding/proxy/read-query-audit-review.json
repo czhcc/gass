@@ -1,0 +1,60 @@
+{
+  "reviewer": "/root/closeout_reviewer",
+  "reviewedAt": "2026-12-02T16:40:17.872541+08:00",
+  "artifacts": {
+    "bf3-device-live": {
+      "runtimeSha256": "b17aeb73f4af5619c9a7af58bd8326221d1c6e1baf498b16ba7193dde70bdffd",
+      "browserExit": 0
+    },
+    "bf3-device-authority": {
+      "runtimeSha256": "950df4ed872a3a1e092727403d3d3990cd24d3664e0db6f605ed8304bbdd1f9a",
+      "browserExit": 0
+    }
+  },
+  "realInterleavedSamples": [
+    {
+      "run": "8e0bf4b9-ee75-4cb9-bf5b-83b83878d14c",
+      "window": "s6-33-observed",
+      "artifact": "bf3-device-live",
+      "before": 38,
+      "after": 42,
+      "sameState": true,
+      "details": [
+        {
+          "event": "SUBTASK_COMPLETED",
+          "sequence": 39,
+          "identityVersion": 2,
+          "queryResults": 1,
+          "receipts": 0,
+          "rejected": {
+            "nonemptyReceipts": "product REST read crossed changes other than observed non-state audit",
+            "noQueryResults": "product REST read crossed changes other than observed non-state audit",
+            "newOutputVersion": "product REST read crossed changes other than observed non-state audit"
+          }
+        }
+      ]
+    },
+    {
+      "run": "0a27db6c-ba23-4f92-9272-8b93e40c88dc",
+      "window": "s6-29-grant",
+      "artifact": "bf3-device-authority",
+      "before": 43,
+      "after": 44,
+      "sameState": true,
+      "details": [
+        {
+          "event": "EXTERNAL_GRAPH_QUERY",
+          "sequence": 44,
+          "inputVersion": 2,
+          "provider": "s6-device-readonly-fixture",
+          "scope": "AUTHORIZED_EXTERNAL_TASK",
+          "rejected": {
+            "wrongProvider": "product REST read crossed changes other than observed non-state audit",
+            "wrongScope": "product REST read crossed changes other than observed non-state audit",
+            "wrongInputVersion": "product REST read crossed changes other than observed non-state audit"
+          }
+        }
+      ]
+    }
+  ]
+}

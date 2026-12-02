@@ -1,0 +1,192 @@
+{
+  "reviewer": "/root/closeout_reviewer",
+  "reviewedAt": "2026-12-02T16:48:35.363204+08:00",
+  "diagnostics": [
+    {
+      "artifact": "s6dwdev8",
+      "mode": "isolated diagnostic, not formal capture",
+      "rawSha256": "edfe5f103e3f66c886332ee29e018105a7b92b907514a8331a9e39bb7d5bbc10",
+      "exitCode": 0,
+      "scenes": [
+        {
+          "id": "s6-37-leak-ranking-proof",
+          "run": "df6256dc-725c-457f-a516-9a0131ee3746",
+          "before": [
+            0,
+            0
+          ],
+          "after": [
+            0,
+            0
+          ],
+          "gateStateVerdict": "TYPED_PASSED",
+          "browserProjectionMatches": true,
+          "networkGateRejection": null,
+          "rawEvents": 1,
+          "writes": 0
+        },
+        {
+          "id": "s6-37-bank-one-cent-idempotency",
+          "run": "59f51455-2b88-4007-b7df-7f2528a1e804",
+          "before": [
+            0,
+            0
+          ],
+          "after": [
+            0,
+            1
+          ],
+          "gateStateVerdict": "product device state differs from frozen expectations",
+          "browserProjectionMatches": true,
+          "networkGateRejection": null,
+          "rawEvents": 6,
+          "writes": 2
+        },
+        {
+          "id": "s6-38-observed",
+          "run": "325d0362-6bde-4c02-93d8-a48cd0c75fe4",
+          "before": [
+            1,
+            4
+          ],
+          "after": [
+            3,
+            6
+          ],
+          "gateStateVerdict": "TYPED_PASSED",
+          "browserProjectionMatches": true,
+          "networkGateRejection": null,
+          "rawEvents": 128,
+          "writes": 1
+        }
+      ]
+    },
+    {
+      "artifact": "s6dwdev9",
+      "mode": "isolated diagnostic, not formal capture",
+      "rawSha256": "ca13c339ec2279668d46324c80864b9314610b6e9f376d4530a75e6764cc4dcc",
+      "exitCode": 0,
+      "scenes": [
+        {
+          "id": "e2e-n-device-drive-and-fork",
+          "run": "00b0d0b4-a398-4891-9838-6df71db16f63",
+          "before": [
+            1,
+            3
+          ],
+          "after": [
+            3,
+            6
+          ],
+          "gateStateVerdict": "unapproved device event TASK_MEMORY_RESTORED at sequence 5",
+          "browserProjectionMatches": true,
+          "networkGateRejection": null,
+          "rawEvents": 80,
+          "writes": 3
+        },
+        {
+          "id": "e2e-n-deterministic-control",
+          "run": "c411456d-bb66-400c-be2e-5267e302530c",
+          "before": [
+            0,
+            0
+          ],
+          "after": [
+            3,
+            3
+          ],
+          "gateStateVerdict": "unapproved device event RULE_ACTION_SCHEDULED at sequence 10",
+          "browserProjectionMatches": true,
+          "networkGateRejection": null,
+          "rawEvents": 36,
+          "writes": 7
+        },
+        {
+          "id": "e2e-n-unaffected-E",
+          "run": "150a7348-1ad9-4124-a6c9-092b4eb6585b",
+          "before": [
+            0,
+            0
+          ],
+          "after": [
+            3,
+            6
+          ],
+          "gateStateVerdict": "TYPED_PASSED",
+          "browserProjectionMatches": true,
+          "networkGateRejection": "product REST read crossed changes other than observed non-state audit",
+          "rawEvents": 127,
+          "writes": 10
+        },
+        {
+          "id": "s6-35-device-A-B-C-D-E",
+          "run": "4099fb62-275d-4da9-b7b8-203f084a9fb5",
+          "before": [
+            0,
+            0
+          ],
+          "after": [
+            3,
+            6
+          ],
+          "gateStateVerdict": "TYPED_PASSED",
+          "browserProjectionMatches": true,
+          "networkGateRejection": null,
+          "rawEvents": 127,
+          "writes": 10
+        },
+        {
+          "id": "s6-35-deterministic-rule-without-model",
+          "run": "bc86c9ce-7c13-47eb-b289-4ca40940524a",
+          "before": [
+            0,
+            0
+          ],
+          "after": [
+            3,
+            3
+          ],
+          "gateStateVerdict": "unapproved device event RULE_ACTION_SCHEDULED at sequence 10",
+          "browserProjectionMatches": true,
+          "networkGateRejection": null,
+          "rawEvents": 36,
+          "writes": 7
+        },
+        {
+          "id": "s6-35-external-import-explicit-approval",
+          "run": "0b507a1b-b616-496c-ac0c-60839a624006",
+          "before": [
+            1,
+            2
+          ],
+          "after": [
+            1,
+            3
+          ],
+          "gateStateVerdict": "TYPED_PASSED",
+          "browserProjectionMatches": true,
+          "networkGateRejection": null,
+          "rawEvents": 54,
+          "writes": 2
+        },
+        {
+          "id": "s6-36-read-only-replay",
+          "run": "31dc4dd8-39bf-42fa-878b-b8c7bc07ded7",
+          "before": [
+            0,
+            0
+          ],
+          "after": [
+            0,
+            0
+          ],
+          "gateStateVerdict": "TYPED_PASSED",
+          "browserProjectionMatches": false,
+          "networkGateRejection": "history window contains a business write or unapproved read",
+          "rawEvents": 1,
+          "writes": 0
+        }
+      ]
+    }
+  ]
+}
