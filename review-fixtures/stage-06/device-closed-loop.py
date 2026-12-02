@@ -267,8 +267,8 @@ def start(product, scene):
         "simulationTime": OBSERVATION["time"], "parameters": {}}, key="fixture-t3-evaluation", status=204)
     fault = {"agentId": AUTHORITY["operator"], "expectedVersion": 0, "decision": {
         "actionType": "FAIL_A", "targetKind": "ENTITY", "targetId": "A", "parameters": {}, "reason": "T0 fault"}}
-    receipt = product.call("POST", f"/runs/{run}/actions", fault, key="fixture-fail-a")
-    assert product.call("POST", f"/runs/{run}/actions", fault, key="fixture-fail-a") == receipt
+    receipt = product.call("POST", f"/runs/{run}/actions", fault, key="s6-device-fault-a")
+    assert product.call("POST", f"/runs/{run}/actions", fault, key="s6-device-fault-a") == receipt
     checkpoint(product, run, "fault")
     return run
 

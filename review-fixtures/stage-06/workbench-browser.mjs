@@ -10,6 +10,7 @@ const pending = new Map();
 const responses = [];
 const streams = [];
 const requests = [];
+const streamCursors = new Map();
 let count = 0;
 
 await new Promise((resolve, reject) => {
@@ -19,9 +20,26 @@ await new Promise((resolve, reject) => {
 socket.addEventListener("message", ({ data }) => {
   const incoming = JSON.parse(data);
   if (incoming.method === "Network.requestWillBeSent") {
-    const { url, method } = incoming.params.request;
-    const path = new URL(url).pathname;
+    const { url, method, headers } = incoming.params.request;
+    const parsed = new URL(url);
+    const path = parsed.pathname;
     if (path.startsWith("/api/")) requests.push({ path, method });
+    if (path.endsWith("/stream")) {
+      const entry = streamCursors.get(incoming.params.requestId) ?? {};
+      Object.assign(entry, { path, after: parsed.searchParams.get("after"), eventCount: streams.length });
+      for (const [key, value] of Object.entries(headers)) {
+        if (key.toLowerCase() === "last-event-id") entry.lastEventId = value;
+      }
+      streamCursors.set(incoming.params.requestId, entry);
+    }
+  }
+  if (incoming.method === "Network.requestWillBeSentExtraInfo") {
+    const header = Object.entries(incoming.params.headers).find(([key]) => key.toLowerCase() === "last-event-id");
+    if (header) {
+      const entry = streamCursors.get(incoming.params.requestId) ?? {};
+      entry.lastEventId = header[1];
+      streamCursors.set(incoming.params.requestId, entry);
+    }
   }
   if (incoming.method === "Network.responseReceived") {
     const response = incoming.params.response;
@@ -226,7 +244,14 @@ try {
   const causal = await page("[...document.querySelectorAll('button')].filter(x=>/^Selected event|^Effect #|^Cause #/.test(x.innerText)).map(x=>x.innerText.trim())");
   await click("Show live state");
   await until("Boolean(" + dom('[aria-label="External knowledge"]') + ")", "live workbench");
+  const sequences = "[...document.querySelectorAll('[aria-label=\"Event list\"] > button')].map(el=>Number(el.innerText.trim().match(/^#([0-9]+)/)[1]))";
+  const selectAll = await page("[...document.querySelectorAll('label select')].some(el=>[...el.options].some(o=>o.value==='all'))");
+  assert.ok(selectAll, "all-event timeline scope is absent");
+  await select('label select:has(option[value="all"])', "all");
   const beforeOffline = await page(apiExpression(path + "/workbench"));
+  await until(sequences + ".at(-1)===" + beforeOffline.eventSequence, "timeline checkpoint before disconnect");
+  const timelineBeforeOffline = await page(sequences);
+  const streamCountBeforeOffline = streams.length;
   await send("Network.emulateNetworkConditions", { offline: true, latency: 0, downloadThroughput: 0, uploadThroughput: 0 });
   const revoke = await fetch(env.FIXTURE_BACKEND + "/api" + path + "/knowledge/grants/revoke", {
     method: "POST", headers: { Cookie: "JSESSIONID=" + env.FIXTURE_SESSION, "Content-Type": "application/json" },
@@ -239,6 +264,15 @@ try {
   const recovered = await page(apiExpression(path + "/workbench"));
   assert.equal(recovered.coverage.revision, revokeBody.eventSequence);
   assert.equal(recovered.stateVersion, beforeOffline.stateVersion);
+  const recoveredTimeline = await page(sequences);
+  const persistedAfterReconnect = await page(apiExpression(path + "/events"));
+  assert.deepEqual(recoveredTimeline, persistedAfterReconnect.map(event => event.sequence));
+  const relevantCursors = [...streamCursors.values()].filter(entry => entry.path === "/api" + path + "/stream");
+  const capture = { timelineBeforeOffline, recoveredTimeline, streamCountBeforeOffline,
+    streamCursors: relevantCursors, revoked: revokeBody.eventSequence, recovered: recovered.eventSequence,
+    observedCheckpoint: beforeOffline.eventSequence, persistedAfterReconnect,
+    approvalRequest: Number(env.FIXTURE_APPROVAL_SEQUENCE), approvalCandidate: env.FIXTURE_CANDIDATE,
+    approvalRequests: requests.filter(row => row.path === "/api" + path + "/knowledge/imports") };
   await select(runSelect, env.FIXTURE_CONTROL);
   await until(dom(runSelect) + "?.value === "
     + JSON.stringify(env.FIXTURE_CONTROL) + " && document.body.innerText.includes('No reasoning requests.')", "isolated run");
@@ -258,7 +292,7 @@ try {
   console.log(JSON.stringify({ browserVersion: info.Browser, primaryRun: env.FIXTURE_RUN, controlRun: env.FIXTURE_CONTROL,
     preview, provenance, causal, conflict, approvedAtVersion: liveState.version,
     initialPending: pendingRun.pendingReasoning, resumedCoverageRevision: recovered.coverage.revision,
-    reboundControlVersion: control.stateVersion, responses, streams, historical }));
+    reboundControlVersion: control.stateVersion, responses, streams, historical, capture }));
   }
 } finally {
   clearTimeout(timer);
