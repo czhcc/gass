@@ -604,7 +604,8 @@ def verify_content(capture, reports, definition, logs):
             verify_browser_facts(contract, cycles[1], validated, facts)
         sources.update(reports["BROWSER_TRACE"] | reports["HTTP_SSE_TRACE"])
     if product.uses_reasoning_recovery(definition):
-        recovery_facts = product.reasoning_recovery_facts(contract["assertions"], cycles)
+        recovery_facts = product.reasoning_recovery_facts(contract["assertions"], cycles,
+                                                         capture["runtime"]["builds"]["backend"])
         for number, cycle in cycles.items():
             gate.require(validated["STATE_TRACE"][number] == [cycle["observed"]["productReasoningRecovery"]],
                          "managed reasoning trace differs from independently observed execution")

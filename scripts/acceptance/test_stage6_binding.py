@@ -170,3 +170,23 @@ class BindingTest(unittest.TestCase):
         changed_case["eventMatch"]["forbidden"].clear()
         with self.assertRaises(gate.GateError):
             binding.verify_transition(self.contract, self.approval, changed, self.reviews, time, owner)
+
+        t3 = copy.deepcopy(self.final)
+        cases = t3["verification"][1]["capture"]["proof"]["state"]["cases"]
+        for ident in binding.DEVICE_T3_CASES:
+            cases[ident]["eventMatch"]["evaluation"] = binding.DEVICE_T3_EVALUATION
+        t3_owner = {**owner, "amendment": binding.DEVICE_T3_AMENDMENT,
+                    "deviceRulesSha256": binding.checksum({ident: cases[ident]["eventMatch"] for ident in ids})}
+        binding.verify_transition(self.contract, self.approval, t3, self.reviews, time, t3_owner)
+        with self.assertRaises(gate.GateError):
+            binding.verify_transition(self.contract, self.approval, t3, self.reviews, time, owner)
+        for case_id, field, value in (("s6-36-different-coverage-fork", "evaluation", binding.DEVICE_T3_EVALUATION),
+                                     ("s6-35-observed", "forbidden", [])):
+            case = cases[case_id]["eventMatch"]
+            before = case.copy()
+            case[field] = value
+            supplied = {**t3_owner, "deviceRulesSha256": binding.checksum({i: cases[i]["eventMatch"] for i in ids})}
+            with self.subTest(case_id=case_id, field=field), self.assertRaises(gate.GateError):
+                binding.verify_transition(self.contract, self.approval, t3, self.reviews, time, supplied)
+            case.clear()
+            case.update(before)

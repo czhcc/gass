@@ -16,12 +16,15 @@ BUSINESS_FILE = (STAGE_PATH / "business-contract.json").as_posix()
 CLAIM_EVENT = "REASONING_REQUEST_CLAIMED"
 CLAIM_AMENDMENT = "claim-audit-amendment-01"
 DEVICE_AMENDMENT = "device-event-adjudication-02"
+DEVICE_T3_AMENDMENT = "device-event-adjudication-03"
+DEVICE_T3_EVALUATION = "committed-local-review-t3"
 CLAIM_CASES = frozenset({
     "e2e-n-observed", "e2e-n-unaffected-E", "s6-35-device-A-B-C-D-E",
     "s6-35-external-import-explicit-approval", "s6-35-observed",
     "s6-36-different-coverage-fork", "s6-38-observed",
 })
 IMPORT_CUTOFF_CASES = {"s6-35-external-import-explicit-approval", "s6-36-different-coverage-fork"}
+DEVICE_T3_CASES = CLAIM_CASES - IMPORT_CUTOFF_CASES
 MANIFEST_FIELDS = (
     "schemaVersion", "manifestVersion", "stage", "baselineCommit", "baselineRecord", "plans", "scope",
     "previousStages", "prerequisiteRecords", "retrospective", "checks", "conditions", "verification", "execution",
@@ -115,7 +118,8 @@ def apply_finalization(original, final, owner, approval, earliest, latest):
     fields = {"schemaVersion", "stage", "status", "approverRole", "source", "approvedAt",
               "baselineCommit", "contractCommit", "contractSha256", "previousTrustedCommit",
               "infrastructure", "amendment"}
-    revised = isinstance(owner, dict) and owner.get("amendment") == DEVICE_AMENDMENT
+    amendment = owner.get("amendment") if isinstance(owner, dict) else None
+    revised = amendment in (DEVICE_AMENDMENT, DEVICE_T3_AMENDMENT)
     gate.require(isinstance(owner, dict) and owner.keys() == (fields | {"deviceRulesSha256"} if revised else fields),
                  "invalid independent finalization approval")
     prior = original["execution"]["infrastructure"]
@@ -130,7 +134,7 @@ def apply_finalization(original, final, owner, approval, earliest, latest):
                  and owner["contractSha256"] == approval["contractSha256"]
                  and owner["previousTrustedCommit"] == prior["commit"] != next_pin["commit"]
                  and owner["infrastructure"] == next_pin
-                 and owner["amendment"] in {CLAIM_AMENDMENT, DEVICE_AMENDMENT},
+                 and amendment in (CLAIM_AMENDMENT, DEVICE_AMENDMENT, DEVICE_T3_AMENDMENT),
                  "independent finalization approval identity or chronology differs")
     device = gate.index_by_id(original["verification"], "frozen verification").get("STAGE6-DEVICE-E2E", {})
     state = device.get("capture", {}).get("proof", {}).get("state", {})
@@ -144,6 +148,8 @@ def apply_finalization(original, final, owner, approval, earliest, latest):
         match["auxiliary"].append(CLAIM_EVENT)
         if revised:
             revise_device_lifecycle(match, ident)
+        if amendment == DEVICE_T3_AMENDMENT and ident in DEVICE_T3_CASES:
+            match["evaluation"] = DEVICE_T3_EVALUATION
     if revised:
         gate.require(owner["deviceRulesSha256"] == checksum({ident: cases[ident]["eventMatch"] for ident in CLAIM_CASES}),
                      "independent approval digest differs from the exact seven device rules")

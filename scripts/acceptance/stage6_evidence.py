@@ -6,7 +6,7 @@ import re
 from urllib.parse import urlsplit
 
 import stage_gate as gate
-from stage6_binding import CLAIM_CASES, CLAIM_EVENT, device_lifecycle
+from stage6_binding import CLAIM_CASES, CLAIM_EVENT, DEVICE_T3_CASES, DEVICE_T3_EVALUATION, device_lifecycle
 
 
 def verify_overall(result, review):
@@ -260,6 +260,10 @@ def validate_device_event_match(contract, *, allow_claim=False, case_id=None):
         gate.require(case_id in CLAIM_CASES and contract["lifecycle"] == device_lifecycle(case_id),
                      "device lifecycle is not authorized for this assertion")
         keys.add("lifecycle")
+    if isinstance(contract, dict) and "evaluation" in contract:
+        gate.require(case_id in DEVICE_T3_CASES and contract.get("lifecycle") == "through-activation"
+                     and contract["evaluation"] == DEVICE_T3_EVALUATION, "device T3 evaluation is not authorized")
+        keys.add("evaluation")
     gate.require(isinstance(contract, dict) and contract.keys() == keys
                  and contract["mode"] == "key-business-events", "unknown device event match mode")
 
@@ -524,8 +528,9 @@ def verify_device_lifecycle(events, run, mode, witness):
         final = one("REASONING_REQUEST_COMPLETED")
         action_id = payload(receipt)["actionRunId"]
         durable = [row for row in witness["actions"] if row["actionRunId"] == action_id]
+        worker_completed = task_event(action, "completed", "SUBTASK_COMPLETED")
         gate.require(ordered(expanded, second, begin, activation_read, accepted, receipt,
-                             task_event(action, "completed", "SUBTASK_COMPLETED"), completed, final)
+                             worker_completed, completed, final)
                      and projection(payload(final), {"requestId": request_id, "round": round_id, "stateVersion": 4})
                      and final["agentId"] == master["actor"]
                      and all(row["agentId"] == action["actor"] and projection(payload(row), {
@@ -555,6 +560,106 @@ def verify_device_lifecycle(events, run, mode, witness):
     return bound, consumed, identities
 
 
+def verify_device_t3(events, run, witness):
+    """Identify the single read-only terminal evaluation of the frozen device run."""
+    def one(kind, tick=3):
+        found = [event for event in events if event["simulationTime"] == tick and event["eventType"] == kind]
+        gate.require(len(found) == 1, f"device T3 must have one {kind}")
+        return found[0]
+
+    def matches(event, values, actor=None):
+        return projection(event, {"runId": run, "agentId": actor, "payload": values})
+
+    clock, tick, started = (one(kind) for kind in (
+        "SIMULATION_CLOCK_ADVANCED", "SIMULATION_EVENT_CREATED", "REASONING_ROUND_STARTED"))
+    parent, dispatch, query, worker_done, proof, master_done, round_done = (one(kind) for kind in (
+        "MASTER_TASK_STARTED", "SUBTASK_DISPATCHED", "GRAPH_QUERY_RESULT", "SUBTASK_COMPLETED",
+        "OBJECTIVE_COMPLETION_RECORDED", "MASTER_TASK_COMPLETED", "REASONING_ROUND_FINISHED"))
+    evaluated, closed, review = (one(kind) for kind in ("SCENARIO_EVALUATED", "RUN_COMPLETED", "OBJECTIVE_REVIEWED"))
+    ordered = (clock, tick, started, parent, dispatch, query, worker_done, proof, master_done,
+               round_done, evaluated, closed, review)
+    gate.require(all(a["sequence"] < b["sequence"] for a, b in zip(ordered, ordered[1:])),
+                 "device T3 evaluation or terminal audit is out of order")
+
+    objective = witness.get("objective")
+    revision = witness.get("coverageRevision")
+    version = 6
+    gate.require(type(revision) is int and revision >= 0 and projection(objective, {
+        "resolution": "RESOLVED", "scope": "RUN_GRAPH", "proof": "OBJECT_OBSERVATION",
+        "binding": {"entityId": "C"}, "timing": {"observationTick": 3}}),
+        "device evaluation is not bound to the frozen local objective or coverage")
+    digest = hashlib.sha256(json.dumps(objective, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
+    tasks = gate.index_by_id(witness["tasks"], "device task")
+    roles = gate.index_by_id(witness["agents"], "frozen device role")
+    master = parent["payload"].get("taskId")
+    worker = dispatch["payload"].get("taskId")
+    round_id = started["payload"].get("round")
+    activation_round = one("REASONING_ROUND_FINISHED", 1)["payload"].get("round")
+    gate.require(type(round_id) is int and type(activation_round) is int and round_id == activation_round + 1
+                 and master != worker
+                 and matches(clock, {"previousTime": 2, "stateVersion": version})
+                 and matches(tick, {"eventType": "FIXTURE_EVALUATION_TICK", "targetId": "C", "dueTime": 3})
+                 and matches(started, {"inputVersion": version, "round": round_id})
+                 and matches(parent, {"taskId": master, "parentTaskId": "", "inputVersion": version}, "s6-master")
+                 and matches(dispatch, {"taskId": worker, "parentTaskId": master, "inputVersion": version}, "s6-query")
+                 and matches(worker_done, {"taskId": worker, "parentTaskId": master, "status": "SUCCEEDED"}, "s6-query")
+                 and matches(master_done, {"taskId": master, "parentTaskId": "", "status": "SUCCEEDED"}, "s6-master")
+                 and projection(roles.get("s6-query"), {"visibleEntityIds": ["A", "B", "C"], "allowedActions": []})
+                 and projection(roles.get("s6-master"), {"allowedActions": []})
+                 and all(projection(tasks.get(ident), {"actor": role, "parent": ancestor, "round": round_id,
+                     "input": version, "output": version, "status": "SUCCEEDED", "started": begin["sequence"],
+                     "completed": end["sequence"]}) for ident, role, ancestor, begin, end in (
+                         (master, "s6-master", None, parent, master_done),
+                         (worker, "s6-query", master, dispatch, worker_done))),
+                 "device T3 evaluation tasks do not belong to the frozen read-only round")
+    gate.require(matches(query, {"taskId": worker, "parentTaskId": master, "scopeIds": ["A", "B", "C"],
+                     "tool": "graph_get_entity", "reused": False,
+                     "effectiveArguments": {"entityId": "C", "limit": 50, "offset": 0},
+                     "result": {"version": version, "coverageRevision": revision, "truncated": False,
+                         "scope": "AUTHORIZED_RUNTIME", "evidenceScope": "AUTHORIZED_RUN_GRAPH",
+                         "externalCoverage": "UNKNOWN", "relations": [], "entities": [{"id": "C", "type": "PROCESS",
+                             "properties": {"status": "RUNNING"}}]}}, "s6-query")
+                 and matches(proof, {"version": version, "round": round_id, "goalScope": "RUN_GRAPH",
+                     "objectiveContractSha256": digest, "coverageRevision": revision,
+                     "evidenceSequences": [query["sequence"]]}, "s6-master")
+                 and matches(round_done, {"stateVersion": version, "inputVersion": version, "round": round_id,
+                     "coverageRevision": revision})
+                 and matches(evaluated, {"objectiveStatus": "ANSWERED", "pendingWork": 0, "queueState": "HORIZON_REACHED",
+                     "outcome": {"result": "NO_CONDITIONS", "version": version, "evaluatedRound": round_id}})
+                 and matches(closed, {"objectiveStatus": "ANSWERED", "pendingWork": 0,
+                     "queueState": "HORIZON_REACHED", "reasonCode": "OBJECTIVE_REVIEW_COMPLETED"})
+                 and matches(review, {"status": "AVAILABLE", "round": round_id, "version": version,
+                     "review": {"evidenceSequences": [proof["sequence"]]}}, "s6-master"),
+                 "device T3 evaluation cites stale or unrelated evidence or terminates with pending work")
+    gate.require(not any(row["time"] == 3 for row in witness["actions"]), "device T3 evaluation committed an Action")
+    return {event["sequence"] for event in (started, parent, dispatch, query, worker_done, proof, master_done, round_done)}
+
+
+def verify_activation_delivery(matched, events, run):
+    """Keep both sides of the independent Worker and domain delivery ordering."""
+    worker, changed, enqueue, scheduled, delivered, next_tick = (matched[ident][0] for ident in (
+        "activation-complete", "activate-d", "activate-d-queued", "restore-c-scheduled", "activate-d-delivered", "clock-2"))
+    action = changed["payload"].get("actionRunId")
+    source = {"runId": run, "sequence": changed["sequence"]}
+    request_done, = [event for event in events if event["eventType"] == "REASONING_REQUEST_COMPLETED"
+                     and event["simulationTime"] == 1]
+    gate.require(isinstance(action, str) and action.strip()
+                 and worker["payload"].get("taskId") == changed["payload"].get("taskId")
+                 and enqueue["sequence"] < worker["sequence"] < request_done["sequence"] < next_tick["sequence"]
+                 and delivered["sequence"] < request_done["sequence"]
+                 and projection(enqueue["payload"], {"dueTime": 1, "scheduledEventId": f"domain:{action}",
+                     "input": {"actionRunId": action, "sourceEventRef": source}})
+                 and projection(scheduled["payload"], {"input": {"cause": {"correlationId": action},
+                     "decision": {"actionType": "RESTORE_C", "targetId": "C"}}})
+                 and projection(delivered["payload"], {"actionRunId": action, "sourceEventRef": source, "dueTime": 1,
+                     "scheduledEventId": f"domain:{action}"}),
+                 "device recovery delivery lost its committed activation or request boundary")
+    if "resumed" in matched:
+        resumed, = matched["resumed"]
+        gate.require(enqueue["sequence"] < resumed["sequence"] < next_tick["sequence"],
+                     "device resume is outside the committed T1 boundary")
+
+
 def check_device_events(contract, events, run, tail, final_time, *, case_id=None, claim_witness=None,
                         lifecycle_witness=None):
     validate_device_event_match(contract, allow_claim=case_id in CLAIM_CASES, case_id=case_id)
@@ -571,6 +676,9 @@ def check_device_events(contract, events, run, tail, final_time, *, case_id=None
     if "lifecycle" in contract:
         verify_claims(events, claim_witness)
         bound, consumed, identities = verify_device_lifecycle(events, run, contract["lifecycle"], lifecycle_witness)
+    evaluation = "evaluation" in contract
+    if evaluation:
+        consumed.update(verify_device_t3(events, run, lifecycle_witness))
     rules = []
     for rule in contract["required"]:
         match = rule["match"]
@@ -580,6 +688,10 @@ def check_device_events(contract, events, run, tail, final_time, *, case_id=None
             match = {**match, "payload": values}
         rules.append({**rule, "match": match})
     resolved_order = {"approval-request", "master-complete"} & bound.keys()
+    if evaluation:
+        resolved_order.add("activation-complete")
+        if case_id == "s6-38-observed":
+            resolved_order.add("resumed")
     matches = [[] for _ in rules]
     previous = -1
     for sequence, event in enumerate(events, 1):
@@ -606,6 +718,8 @@ def check_device_events(contract, events, run, tail, final_time, *, case_id=None
         causes[rule["id"]] = entries[0]["sequence"]
     if CLAIM_EVENT in contract["auxiliary"] and "lifecycle" not in contract:
         verify_claims(events, claim_witness)
+    if evaluation:
+        verify_activation_delivery({rule["id"]: entries for rule, entries in zip(rules, matches, strict=True)}, events, run)
 
 
 def validate_state(contract, minimum, *, sample):

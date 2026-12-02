@@ -33,7 +33,11 @@ class ReasoningRecoveryIdentityTest(unittest.TestCase):
         self.assertFalse(product.reasoning_assertions_supported({"s6-18-fault": {"phase": "recovered"},
                                                                  "s6-18-recovered": {"phase": "fault"}}))
         self.assertFalse(product.reasoning_assertions_supported({"s6-18-fault": {"phase": "fault"}}))
-        for prefix in ("s6-19", "s6-20", "s6-21", "s6-38", "e2e-o"):
+        for prefix in ("s6-19", "s6-20", "s6-21"):
+            with self.subTest(prefix=prefix):
+                self.assertTrue(product.reasoning_assertions_supported({**pair, f"{prefix}-fault": {"phase": "fault"},
+                                                                        f"{prefix}-recovered": {"phase": "recovered"}}))
+        for prefix in ("s6-38", "e2e-o"):
             with self.subTest(prefix=prefix):
                 self.assertFalse(product.reasoning_assertions_supported({**pair, f"{prefix}-fault": {"phase": "fault"},
                                                                          f"{prefix}-recovered": {"phase": "recovered"}}))
@@ -73,6 +77,20 @@ class ReasoningRecoveryIdentityTest(unittest.TestCase):
         point["sqliteRequests"][0]["request_id"] = "foreign"
         with self.assertRaisesRegex(gate.GateError, "REST requests differ"):
             product.check_reasoning_point(point, origin, run)
+
+    def test_late_gateway_trace_requires_actual_rejection_and_keeps_receipt(self):
+        run = "01234567-89ab-4def-8123-456789abcdef"
+        frame = {"runId": run, "version": 1, "simulationTime": 1}
+        receipt = {"runId": run, "eventType": "ACTION_ACCEPTED", "payload": {"actionType": "FAIL"}}
+        sample = {"run": run, "oldLease": 13, "actualRejection": "java.util.concurrent.CancellationException",
+                  "beforeState": frame, "afterState": frame, "proposal": {"actionType": "RESET", "targetId": "A"},
+                  "beforeRequest": {"status": "RUNNING", "requestId": "request-1"},
+                  "afterRequest": {"status": "CANCELLED", "requestId": "request-1"},
+                  "beforeReceipts": [receipt], "afterReceipts": [receipt]}
+        product.verify_late_gateway_trace(sample, set())
+        for mutation in ({"actualRejection": None}, {"afterReceipts": []}, {"oldLease": None}):
+            with self.assertRaises(gate.GateError):
+                product.verify_late_gateway_trace({**sample, **mutation}, set())
 
 
 class DeviceEventMatchTest(unittest.TestCase):

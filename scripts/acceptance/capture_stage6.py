@@ -250,6 +250,15 @@ def browser_observer(output, browser, backend, contract, tools, env, *, device=F
 
 
 def runtime_steps(repo, source, definition, output, values, tools, env, perform):
+    extension = product.approval_recovery_setup(repo, output, definition)
+    try:
+        return runtime_cycles(repo, source, definition, output, values, tools, env, perform, extension)
+    finally:
+        if extension:
+            extension["protocol"].close()
+
+
+def runtime_cycles(repo, source, definition, output, values, tools, env, perform, extension):
     runtime = definition["runtime"]
     contract = definition.get("proof", {})
     product_browser = contract.get("browser", {}).get("profile") == product.PROFILE
@@ -259,6 +268,7 @@ def runtime_steps(repo, source, definition, output, values, tools, env, perform)
         from secrets import token_hex
         local_password = token_hex(24)
     recovery_run = intervention = previous_reasoning = None
+    late_gateway = None
     record = {"schemaVersion": 1, "builds": {}, "cycles": []}
     for role, config in runtime["builds"].items():
         path = scoped(repo, config["artifact"])
@@ -270,6 +280,8 @@ def runtime_steps(repo, source, definition, output, values, tools, env, perform)
         values[f"{role}Artifact"] = path
         record["builds"][role] = {"sourceCommit": source, "path": str(path),
                                   "sha256": artifact_digest(path), "command": step}
+        if role == "backend" and reasoning_recovery and "s6-19-fault" in contract["assertions"]:
+            late_gateway = product.late_gateway_during_build(repo, definition, record["builds"][role])
     db = output / "isolated.sqlite"
     values["database"] = db
     values["browserProfile"] = output / "browser-profile"
@@ -306,6 +318,8 @@ def runtime_steps(repo, source, definition, output, values, tools, env, perform)
                 if role == "backend" and (product_browser or product_recovery):
                     service_env = {**cycle_env, "STUDIO_ADMIN_PASSWORD": local_password,
                                    "STUDIO_MODEL_KEY_FILE": str(output / "isolated.model.key")}
+                    if extension:
+                        service_env["STUDIO_KNOWLEDGE_PROVIDER_CONFIG"] = str(extension["configuration"])
                 if role == "frontend" and product_browser:
                     service_env = {**cycle_env, "STAGE6_AUTHORITY_KEY": recorder_key}
                 service = services.enter_context(launch(role, config, repo, output, values, tools, service_env, number))
@@ -321,6 +335,11 @@ def runtime_steps(repo, source, definition, output, values, tools, env, perform)
                 observations["productAuthentication"] = authenticated
                 product.validate_recovery(contract["recovery"])
                 measured = product.reasoning_recovery_cycle(repo, client, backend, db, previous_reasoning)
+                if late_gateway:
+                    measured["lateGateway"] = late_gateway
+                if extension:
+                    previous_extension = previous_reasoning["extended"] if previous_reasoning else None
+                    measured["extended"] = product.approval_recovery_cycle(client, backend, db, extension, previous_extension)
                 observations["productReasoningRecovery"] = measured
                 cycle_env["STAGE6_RECOVERY_RUNS"] = json.dumps({key: row["run"] for key, row in measured["cases"].items()})
                 previous_reasoning = measured
@@ -418,9 +437,15 @@ def execute(repo, request, output, tools):
         exit_code, runtime = runtime_steps(repo, identity["sourceCommit"], definition, output, values, tools, env, perform)
         steps = [cycle["command"] for cycle in runtime["cycles"]]
         if exit_code == 0 and product.uses_reasoning_recovery(definition):
-            product.verify_reasoning_recovery({cycle["number"]: cycle for cycle in runtime["cycles"]})
-            if not product.reasoning_assertions_supported(definition["proof"]["assertions"]):
-                print("Managed S6-18 and individual S6-19 checkpoints captured. Other recovery assertions remain blocked.")
+            assertions = definition["proof"]["assertions"]
+            if not product.reasoning_assertions_supported(assertions):
+                cycles = {cycle["number"]: cycle for cycle in runtime["cycles"]}
+                measurable = product.supported_recovery_rules(assertions)
+                if measurable:
+                    product.reasoning_recovery_facts(measurable, cycles, runtime["builds"]["backend"])
+                else:
+                    product.verify_reasoning_recovery(cycles)
+                print("Managed recovery observations captured. Assertions without their distinct managed evidence remain blocked.")
                 exit_code = 2
         if exit_code == 0:
             product.write_reports(identity, definition, runtime, output, write_json, file_digest)

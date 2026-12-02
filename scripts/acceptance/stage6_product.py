@@ -219,7 +219,12 @@ def device_lifecycle_witness(connection, run):
     scenario, rules = connection.execute("SELECT scenario_json,trigger_rules_json FROM simulation_run WHERE id=?",
                                          (run,)).fetchone()
     scenario = json.loads(scenario)
+    objective = (scenario.get("evaluationPolicy") or {}).get("objectiveContract")
+    coverage, = connection.execute(
+        "SELECT coalesce(max(sequence_no),0) FROM simulation_event WHERE run_id=?"
+        " AND event_type IN ('WORLD_EXPANDED','EXTERNAL_GRANT_REVOKED')", (run,)).fetchone()
     return {"tasks": tasks, "imports": imports, "actions": actions,
+            "objective": objective, "coverageRevision": coverage,
             "operators": scenario.get("expansionPolicy", {}).get("operators", []),
             "agents": [{key: agent[key] for key in ("id", "allowedActions", "visibleEntityIds")}
                        for agent in scenario["agents"]],
@@ -601,6 +606,17 @@ def receipt_recovery_facts(assertions):
 REASONING_RECOVERY_DRIVER = "review-fixtures/stage-06/jvm-recovery.py"
 RECOVERY_SEED = "docs/development/acceptance/stage-06/6a/fixtures/jvm-request-recovery.py"
 RECOVERY_SEED_SHA256 = "553802446b4c4a2690c3a053cb4168358585b2fc8c12adb277ebdea127f494d1"
+APPROVAL_RECOVERY_FIXTURES = {
+    "review-fixtures/stage-06/approval-recovery.py": "af65c7bae2eae2074a1a7c05eb457a69cd63889e14afe044d0d5dc60e28a62a6",
+    "review-fixtures/stage-06/recovery-approval-branches.py": "2c7e321e21b38f58d1fcf98c3ac5904abec28dbc51385188d0e1889336c334cf",
+}
+APPROVAL_DECISIONS = ("APPROVED", "REJECTED", "EXPIRED")
+BRANCH_CUTS = ("before-request", "after-request", "before-import", "after-import")
+REASONING_RECOVERY_GROUPS = ("s6-18", "s6-19", "s6-20", "s6-21")
+LATE_GATEWAY_SUITE = "com.trs.studio.ReviewerStage6LateProposalTest"
+LATE_GATEWAY_METHOD = "oldSdkGatewayReceivesAndRejectsTheLateProposal"
+LATE_GATEWAY_SOURCE = "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6LateProposalTest.java"
+LATE_GATEWAY_SHA256 = "ec1c3aa55641174b8c0d4b274fba3eb7c76d690fc71b3a3d4ee0380c8d8d4799"
 REASONING_FAULTS = {
     "before-enqueue": ("simulation_agent_request", "INSERT", "1=1"),
     "before-claim": ("simulation_agent_request", "UPDATE", "OLD.status='PENDING' AND NEW.status='RUNNING'"),
@@ -614,16 +630,26 @@ def uses_reasoning_recovery(definition):
             and definition.get("proof", {}).get("recovery", {}).get("profile") == PROFILE)
 
 
+def supported_recovery_rules(assertions):
+    accepted = {}
+    for group in REASONING_RECOVERY_GROUPS:
+        pair = {f"{group}-{phase}": {"phase": phase} for phase in ("fault", "recovered")}
+        if all(assertions.get(ident) == rule for ident, rule in pair.items()):
+            accepted.update(pair)
+    return accepted
+
+
 def reasoning_assertions_supported(assertions):
-    return assertions == {"s6-18-fault": {"phase": "fault"}, "s6-18-recovered": {"phase": "recovered"}}
+    return bool(assertions) and assertions == supported_recovery_rules(assertions)
 
 
 class ManagedReasoningApi:
     """Offers the archived seed only an authenticated adapter to this managed JVM."""
 
-    def __init__(self, client, origin):
+    def __init__(self, client, origin, database=None):
         self.client = client
         self.origin = origin
+        self.database = database
 
     def call(self, method, path, body=None, *, key=None):
         gate.require(method in {"GET", "POST"} and path.startswith("/") and not path.startswith("//"),
@@ -631,17 +657,83 @@ class ManagedReasoningApi:
         return checked(self.client, self.origin, "/api" + path, body={} if method == "POST" and body is None else body,
                        headers={"Idempotency-Key": key} if key else None)
 
+    def step(self, run, key):
+        return self.call("POST", f"/runs/{run}/step", key=key)
 
-def load_recovery_seed(repo):
+    def rows(self, statement, parameters):
+        with sqlite3.connect(self.database.resolve().as_uri() + "?mode=ro", uri=True) as direct:
+            return direct.execute(statement, parameters).fetchall()
+
+    def checkpoint(self, run):
+        frame = reasoning_snapshot(self.client, self.origin, self.database, run)
+        state = frame["state"]
+        return {"run": run, "time": state["simulationTime"], "version": state["version"], "state": state["entities"],
+                "requests": frame["requests"], "receipts": frame["receipts"],
+                "events": [{key: row[key] for key in ("sequence", "eventType", "simulationTime", "payload")}
+                           for row in frame["events"]]}
+
+
+def load_pinned_recovery_module(repo, relative, digest):
     from types import ModuleType
 
-    path = repo / RECOVERY_SEED
+    path = repo / relative
     raw = path.read_bytes()
-    gate.require(hashlib.sha256(raw).hexdigest() == RECOVERY_SEED_SHA256, "unrecognized managed recovery seed")
-    fixture = ModuleType("frozen_stage6_recovery_seed")
+    gate.require(hashlib.sha256(raw).hexdigest() == digest, "unrecognized managed recovery fixture")
+    fixture = ModuleType("frozen_stage6_" + path.stem.replace("-", "_"))
     fixture.__file__ = str(path)
     exec(compile(raw, str(path), "exec"), fixture.__dict__)
     return fixture
+
+
+def load_recovery_seed(repo):
+    return load_pinned_recovery_module(repo, RECOVERY_SEED, RECOVERY_SEED_SHA256)
+
+
+def approval_recovery_setup(repo, output, definition):
+    if not uses_reasoning_recovery(definition):
+        return None
+    cases = {ident.rsplit("-", 1)[0] for ident in definition["proof"]["assertions"]} & {"s6-20", "s6-21"}
+    if not cases:
+        return None
+    gate.require(all(definition["fixtures"].get(path) == digest for path, digest in APPROVAL_RECOVERY_FIXTURES.items()),
+                 "managed approvals and forks require exact pinned executable fixtures", 2)
+    approval, scenarios = [load_pinned_recovery_module(repo, path, digest)
+                           for path, digest in APPROVAL_RECOVERY_FIXTURES.items()]
+    seed = load_recovery_seed(repo)
+    protocol = approval.LocalProtocols()
+    configuration = output / "approval-knowledge-provider.json"
+    try:
+        configuration.write_text(json.dumps(protocol.config()), encoding="utf-8")
+    except BaseException:
+        protocol.close()
+        raise
+    return {"approval": approval, "scenarios": scenarios, "seed": seed,
+            "protocol": protocol, "configuration": configuration, "cases": cases}
+
+
+def approval_recovery_cycle(client, origin, db, setup, previous):
+    api = ManagedReasoningApi(client, origin, db)
+    approval, scenarios, seed, protocol = [setup[key] for key in ("approval", "scenarios", "seed", "protocol")]
+    observed = {}
+    if "s6-20" in setup["cases"]:
+        if previous is None:
+            scenario = approval.seed_approval(api, protocol, seed)
+            approvals = {}
+            for decision in APPROVAL_DECISIONS:
+                run = seed.start_failed_device(api, scenario)
+                api.step(run, "enqueue")
+                approvals[decision] = scenarios.pending(api, approval, protocol, run)
+        else:
+            approvals = {decision: scenarios.directive(api, approval, protocol, previous["approvals"][decision], decision)
+                         for decision in APPROVAL_DECISIONS}
+        observed["approvals"] = approvals
+    if "s6-21" in setup["cases"]:
+        if previous is None:
+            scenario = approval.seed_approval(api, protocol, seed)
+            observed["branches"] = scenarios.branch_cuts(api, approval, seed, protocol, scenario)
+        else:
+            observed["branches"] = scenarios.fork_historical_cuts(api, approval, protocol, dict(previous["branches"]))
+    return observed
 
 
 def reasoning_snapshot(client, origin, db, run):
@@ -899,11 +991,192 @@ def verify_reasoning_recovery(cycles):
                      "managed reasoning recovered a different scheduled workload")
 
 
-def reasoning_recovery_facts(assertions, cycles):
+def one_recovery_event(frame, event_type):
+    found = [row for row in frame["events"] if row["eventType"] == event_type]
+    gate.require(len(found) == 1, f"managed recovery does not contain a unique {event_type}")
+    return found[0]
+
+
+def late_gateway_line(log):
+    prefix = "STAGE6_LATE_PROPOSAL "
+    lines = [line.removeprefix(prefix) for line in log.splitlines() if line.startswith(prefix)]
+    gate.require(len(lines) == 1, "managed recovery has no unique observed late Action proposal")
+    return json.loads(lines[0], object_pairs_hook=gate.object_no_duplicates)
+
+
+def late_gateway_report(raw):
+    import xml.etree.ElementTree as ET
+
+    report = ET.fromstring(raw)
+    test, = report.findall("testcase")
+    gate.require(report.get("name") == LATE_GATEWAY_SUITE and test.get("name") == LATE_GATEWAY_METHOD
+                 and all(report.get(key) == "0" for key in ("failures", "errors", "skipped"))
+                 and not any(child.tag in {"failure", "error", "skipped"} or child.tag.startswith(("flaky", "rerun"))
+                             for child in test), "late proposal gateway JUnit did not pass exactly once")
+    return late_gateway_line(test.findtext("system-out", ""))
+
+
+def late_gateway_during_build(repo, definition, backend):
+    gate.require(definition["fixtures"].get(LATE_GATEWAY_SOURCE) == LATE_GATEWAY_SHA256
+                 and gate.sha256(repo / LATE_GATEWAY_SOURCE) == LATE_GATEWAY_SHA256,
+                 "late Action gateway JUnit is not the reviewed source overlay", 2)
+    path = repo / "backend/bootstart/target/surefire-reports" / f"TEST-{LATE_GATEWAY_SUITE}.xml"
+    raw = path.read_bytes()
+    observed = late_gateway_report(raw)
+    build_log = Path(backend["command"]["log"])
+    gate.require(observed == late_gateway_line(gate.read_log(build_log)),
+                 "late proposal JUnit does not reconcile with the actual managed build log")
+    with (build_log.parent / "late-gateway-junit.xml").open("xb") as report:
+        report.write(raw)
+    return {"evidenceOrigin": "IN_PROCESS_SPRING_JUNIT", "suite": LATE_GATEWAY_SUITE, "case": LATE_GATEWAY_METHOD,
+            "sourceSha256": LATE_GATEWAY_SHA256, "junitSha256": hashlib.sha256(raw).hexdigest(),
+            "buildLogSha256": backend["command"]["logSha256"], "observation": observed}
+
+
+def verify_late_gateway_trace(actual, used):
+    run = actual["run"]
+    before, after = actual["beforeRequest"], actual["afterRequest"]
+    receipt, = actual["beforeReceipts"]
+    gate.require(re.fullmatch(RUN, run) and run not in used and type(actual["oldLease"]) is int and actual["oldLease"] > 0
+                 and actual["actualRejection"] == "java.util.concurrent.CancellationException"
+                 and actual["beforeState"] == actual["afterState"]
+                 and actual["beforeState"]["runId"] == run and actual["beforeState"]["version"] == 1
+                 and actual["beforeState"]["simulationTime"] == 1
+                 and actual["proposal"]["actionType"] == "RESET" and actual["proposal"]["targetId"] == "A"
+                 and before["requestId"] == after["requestId"] and before["status"] == "RUNNING" and after["status"] == "CANCELLED"
+                 and actual["beforeReceipts"] == actual["afterReceipts"] and receipt["runId"] == run
+                 and receipt["eventType"] == "ACTION_ACCEPTED" and receipt["payload"]["actionType"] == "FAIL",
+                 "late proposal did not reach the expired gateway or changed the committed state")
+    return run
+
+
+def verify_late_gateway(late, backend, used):
+    build_step = backend["command"]
+    log = Path(build_step["log"])
+    gate.require(late["evidenceOrigin"] == "IN_PROCESS_SPRING_JUNIT"
+                 and late["suite"] == LATE_GATEWAY_SUITE and late["case"] == LATE_GATEWAY_METHOD
+                 and late["sourceSha256"] == LATE_GATEWAY_SHA256 and gate.HEX_64.fullmatch(late["junitSha256"])
+                 and late["buildLogSha256"] == build_step["logSha256"] == gate.sha256(log),
+                 "late proposal was not observed by the scoped JUnit build")
+    body = gate.read_log(log)
+    raw_junit = (log.parent / "late-gateway-junit.xml").read_bytes()
+    gate.require(late["junitSha256"] == hashlib.sha256(raw_junit).hexdigest()
+                 and late_gateway_report(raw_junit) == late_gateway_line(body) == late["observation"]
+                 and re.search(r"Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, [^\r\n]+ -- in "
+                               + re.escape(LATE_GATEWAY_SUITE), body),
+                 "late proposal raw source does not match the actual JUnit log")
+    return verify_late_gateway_trace(late["observation"], used)
+
+
+def verify_approval_restarts(prepared, resumed, used_runs):
+    gate.require(set(prepared) == set(resumed) == set(APPROVAL_DECISIONS), "three distinct approval cases are required")
+    references = set()
+    for decision, before in prepared.items():
+        observed = resumed[decision]
+        base, after = before["snapshot"], observed["resolved"]
+        run, candidate = base["run"], before["candidate"]
+        gate.require(run not in used_runs and re.fullmatch(RUN, run) and after["run"] == run
+                     and observed["beforeRestart"] == observed["reopened"] == base,
+                     "managed approval restarted the wrong run or reused a case")
+        used_runs.add(run)
+        request = one_recovery_event(base, "KNOWLEDGE_APPROVAL_REQUESTED")
+        resolution = one_recovery_event(after, "KNOWLEDGE_APPROVAL_RESOLVED")
+        approved = decision == "APPROVED"
+        gate.require(observed["candidateView"]["id"] == request["payload"]["candidateId"]
+                     == resolution["payload"]["candidateId"] == candidate
+                     and resolution["payload"]["decision"] == decision
+                     and resolution["payload"]["causeEventRef"] == {"runId": run, "sequence": request["sequence"]}
+                     and base["events"] == after["events"][:len(base["events"])]
+                     and base["time"] == after["time"] and base["receipts"] == after["receipts"]
+                     and after["version"] == base["version"] + int(approved)
+                     and not base["importRows"] and len(after["importRows"]) == int(approved)
+                     and after["relations"] == base["relations"]
+                     and [item for item in after["state"] if item["id"] == "A"] == base["state"]
+                     and not any(row["eventType"].startswith("RULE_") for row in after["events"][len(base["events"]):]),
+                     "managed approval decision did not preserve time and business facts")
+        before_request, = base["requests"]
+        after_request, = after["requests"]
+        gate.require(before_request["status"] == "WAITING_INPUT" and after_request["status"] == "COMPLETED"
+                     and after_request["requestId"] == before_request["requestId"], "managed pending approval was lost")
+        operation = observed["operation"]
+        if approved:
+            expansion = one_recovery_event(after, "WORLD_EXPANDED")
+            gate.require(operation["method"] == "POST" and operation["path"] == f"/runs/{run}/knowledge/imports"
+                         and operation["status"] == 200 and operation["receipt"]["receiptId"] == expansion["payload"]["receiptId"]
+                         and after["importRows"][0]["candidate_id"] == candidate,
+                         "approved knowledge has no observed owner operation and durable receipt")
+        elif decision == "REJECTED":
+            gate.require(operation == {"method": "POST", "path": f"/runs/{run}/knowledge/candidates/{candidate}/reject",
+                                       "status": 200}, "managed approval rejection has no observed owner operation")
+        else:
+            gate.require(operation["sqliteRowsChanged"] == 1 and operation["before"]["created_at"]
+                         > operation["after"]["created_at"] == 0, "managed expiry did not exercise its isolated clock boundary")
+        references.add(f"approval:{decision.lower()}:{run}")
+    return references
+
+
+def verify_branch_restarts(prepared, resumed, used_runs):
+    run = prepared["before-import"]["run"]
+    parent = resumed["parentAfter"]
+    gate.require(re.fullmatch(RUN, run) and run not in used_runs and parent["run"] == run
+                 and resumed["reopened"] == prepared["before-import"]
+                 and len(resumed["protocolCountsBeforeAndAfterForks"]) == 2
+                 and resumed["protocolCountsBeforeAndAfterForks"][0] == resumed["protocolCountsBeforeAndAfterForks"][1],
+                 "managed branch shares a case or changed after restart or fork")
+    used_runs.add(run)
+    cuts = resumed["cuts"]
+    gate.require(set(cuts) == {"fork-" + cut for cut in BRANCH_CUTS}, "managed branch cut inventory differs")
+    refs = set()
+    for cut in BRANCH_CUTS:
+        label = "fork-" + cut
+        row = cuts[label]
+        source, child, sequence = row["source"], row["child"], row["cutSequence"]
+        observed_parent = parent["events"][:sequence]
+        gate.require(source["run"] == run and source["events"] == observed_parent
+                     and source["events"][-1]["sequence"] == sequence and row["child"]["run"] not in used_runs
+                     and (cut == "after-import" or source == prepared[cut]), "managed fork is not from the actual cut")
+        used_runs.add(child["run"])
+        branch_event = one_recovery_event(child, "BRANCH_CREATED")
+        gate.require(branch_event["payload"] == {"parentRunId": run, "parentSequence": sequence, "label": label}
+                     and all(child[key] == source[key] for key in ("time", "version", "state", "relations", "readerScope"))
+                     and not child["receipts"] and all(item["lease_sequence"] is None for item in child["leases"])
+                     and not any(event["eventType"] in {"MODEL_REQUESTED", "ACTION_ACCEPTED"} for event in child["events"]),
+                     "managed fork changed state, authority or replayed effects")
+        request_key = lambda item: tuple(item[key] for key in ("requestId", "sources", "dueSimulationTime"))
+        queue_key = lambda item: tuple(item[key] for key in ("id", "type", "dueTime", "priority", "enqueueSequence"))
+        gate.require([request_key(item) for item in child["requests"]] == [request_key(item) for item in source["requests"]]
+                     and all(not item["taskIds"] and all(link["runId"] == run and link["sequence"] <= sequence
+                                                        for link in item["sources"]) for item in child["requests"])
+                     and [queue_key(item) for item in child["work"]] == [queue_key(item) for item in source["work"]
+                                                                        if item["status"] != "COMPLETED"]
+                     and [item["candidate_id"] for item in child["importRows"]] == [item["candidate_id"] for item in source["importRows"]],
+                     "managed fork changed requests, queue or origin")
+        refs.add(f"branch:{cut}:{child['run']}")
+    return refs
+
+
+def reasoning_recovery_facts(assertions, cycles, backend=None):
     gate.require(reasoning_assertions_supported(assertions),
                  "distinct recovery assertions require their own managed captures", 2)
     verify_reasoning_recovery(cycles)
-    return {ident: {f"reasoning:{case}:{rule['phase']}" for case in ("before-enqueue", "before-claim", "before-model")}
+    phases = {
+        "s6-18": {f"reasoning:{case}" for case in ("before-enqueue", "before-claim", "before-model")},
+    }
+    first, second = [cycles[index]["observed"]["productReasoningRecovery"] for index in (1, 2)]
+    used = {first["noFaultControl"]["state"]["runId"], first["pauseWhileReasoning"]["run"],
+            *(case["run"] for case in first["cases"].values())}
+    if "s6-19-fault" in assertions:
+        gate.require(backend is not None and first.get("lateGateway") == second.get("lateGateway")
+                     and isinstance(first.get("lateGateway"), dict), "late proposal is missing from a separately captured JUnit", 2)
+        run = verify_late_gateway(first["lateGateway"], backend, used)
+        used.add(run)
+        phases["s6-19"] = {f"reasoning:after-action:{first['cases']['after-action']['run']}",
+                           f"reasoning:pause:{first['pauseWhileReasoning']['run']}", f"spring-junit:late-proposal:{run}"}
+    if "s6-20-fault" in assertions:
+        phases["s6-20"] = verify_approval_restarts(first["extended"]["approvals"], second["extended"]["approvals"], used)
+    if "s6-21-fault" in assertions:
+        phases["s6-21"] = verify_branch_restarts(first["extended"]["branches"], second["extended"]["branches"], used)
+    return {ident: {f"{source}:{rule['phase']}" for source in phases[ident.rsplit("-", 1)[0]]}
             for ident, rule in assertions.items()}
 
 
@@ -1144,7 +1417,7 @@ def write_reports(identity, definition, runtime, output, write_json, file_digest
         write_json(output / definition["outputs"]["ASSERTIONS"][0], {**common, "assertions": assertions})
     elif contract.get("recovery", {}).get("profile") == PROFILE:
         if uses_reasoning_recovery(definition):
-            facts = reasoning_recovery_facts(contract["assertions"], cycles)
+            facts = reasoning_recovery_facts(contract["assertions"], cycles, runtime["builds"]["backend"])
             key = "productReasoningRecovery"
         else:
             facts = {ident: {reference} for ident, reference in receipt_recovery_facts(contract["assertions"]).items()}
