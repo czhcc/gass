@@ -27,14 +27,19 @@ const origin = computed(() => payload.value.actionOrigin ?? payload.value.origin
       <summary>{{ text('实际执行的查询及证据范围', 'Executed query and evidence scope') }}</summary>
       <p v-if="!payload.effectiveArguments">{{ text('此历史记录没有规范化查询参数。', 'Normalized query arguments are unavailable in this historical record.') }}</p>
       <pre class="max-h-64 overflow-auto">{{ JSON.stringify({ effectiveArguments: payload.effectiveArguments,
-        scopeIds: payload.scopeIds, stateVersion: query?.stateVersion ?? query?.version ?? payload.version,
+        scopeIds: payload.scopeIds, stateVersion: query?.stateVersion ?? query?.version ?? payload.inputVersion ?? payload.version,
         observationTime: event.simulationTime, externalCoverage: query?.externalCoverage ?? payload.coverage ?? 'UNKNOWN',
         queryResult: query }, null, 2) }}</pre>
     </details>
-    <p v-if="event.eventType === 'OBJECTIVE_COMPLETION_DEFERRED'" role="status">
-      {{ text('需要补充可核验的证明。', 'The completion request requires additional verifiable evidence.') }}
-      {{ payload.reason ?? payload.status }}
-    </p>
+    <section v-if="event.eventType === 'OBJECTIVE_COMPLETION_DEFERRED'"
+      :aria-label="text('完成证明核验', 'Completion verification')" class="space-y-1">
+      <p role="status">{{ text('需要补充可核验的证明。', 'The completion request requires additional verifiable evidence.') }}</p>
+      <p v-if="payload.goalScope">{{ text('结论要求的范围', 'Requested conclusion scope') }} · {{ payload.goalScope }}</p>
+      <p v-if="payload.reasonCode || payload.reason || payload.status">
+        {{ text('拒绝原因', 'Rejection reason') }} · {{ payload.reasonCode ?? payload.reason ?? payload.status }}
+      </p>
+      <p v-if="payload.remediation">{{ payload.remediation }}</p>
+    </section>
     <details v-if="detail.reasoning"><summary class="cursor-pointer text-slate-600">{{ lang === 'zh' ? '行动理由（原文）' : 'Action rationale (original)' }}</summary><p class="mt-2 whitespace-pre-wrap break-words leading-relaxed">{{ detail.reasoning }}</p></details>
     <details v-if="detail.originalReason"><summary class="cursor-pointer text-slate-600">{{ lang === 'zh' ? '引擎原始说明' : 'Original engine explanation' }}</summary><p class="mt-2 whitespace-pre-wrap break-words">{{ detail.originalReason }}</p></details>
     <details><summary class="cursor-pointer text-xs text-slate-500">{{ lang === 'zh' ? '技术详情（原始事件 JSON）' : 'Technical details (original event JSON)' }}</summary><pre class="mt-2 max-h-80 overflow-auto whitespace-pre-wrap break-all text-xs">{{ JSON.stringify(event, null, 2) }}</pre></details>

@@ -12,6 +12,18 @@ const proposed = event(1, 'ACTION_PROPOSED', { action: { actionType: 'REVOKE_SHA
 const accepted = event(2, 'ACTION_ACCEPTED', { actionType: 'REVOKE_SHARING', targetId: 'a', affectedRelationIds: ['share'], reason: 'Declarative CEL action committed as SIMULATED' });
 const context = { events: [proposed, accepted], entities, agents, relations: [] };
 
+it('shows the server reason, conclusion scope and remediation of a deferred proof', () => {
+  const deferred = event(4, 'OBJECTIVE_COMPLETION_DEFERRED', {
+    reasonCode: 'EXTERNAL_COVERAGE_INCOMPLETE', goalScope: 'EXTERNAL_GRAPH',
+    remediation: 'Supply a complete and authorized external coverage witness.',
+  });
+  render(EventDetails, { props: { event: deferred, context, lang: 'en' } });
+  const verification = screen.getByRole('region', { name: 'Completion verification' });
+  expect(verification.textContent).toContain('EXTERNAL_COVERAGE_INCOMPLETE');
+  expect(verification.textContent).toContain('EXTERNAL_GRAPH');
+  expect(verification.textContent).toContain('Supply a complete and authorized external coverage witness.');
+});
+
 it('labels rule work and displays its frozen revision and cause', () => {
   const queued = event(4, 'RULE_ACTION_SCHEDULED', { ruleId: 'r1', ruleRevision: 2, dueTime: 9,
     causeEventRef: { runId: 'parent', sequence: 3 }, actionOrigin: 'SYSTEM_RULE' }, null);

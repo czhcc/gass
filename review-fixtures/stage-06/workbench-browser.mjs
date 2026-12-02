@@ -8,6 +8,7 @@ const socket = new WebSocket(target.webSocketDebuggerUrl);
 const pending = new Map();
 const responses = [];
 const streams = [];
+const requests = [];
 let count = 0;
 
 await new Promise((resolve, reject) => {
@@ -16,6 +17,11 @@ await new Promise((resolve, reject) => {
 });
 socket.addEventListener("message", ({ data }) => {
   const incoming = JSON.parse(data);
+  if (incoming.method === "Network.requestWillBeSent") {
+    const { url, method } = incoming.params.request;
+    const path = new URL(url).pathname;
+    if (path.startsWith("/api/")) requests.push({ path, method });
+  }
   if (incoming.method === "Network.responseReceived") {
     const response = incoming.params.response;
     const path = new URL(response.url).pathname;
@@ -73,6 +79,7 @@ function dom(selector) {
   return "document.querySelector(" + JSON.stringify(selector) + ")";
 }
 const path = "/runs/" + env.FIXTURE_RUN;
+const deferred = JSON.parse(env.FIXTURE_CLOSEOUT_PROOF ?? "null");
 const timer = setTimeout(() => process.exit(2), 90000);
 try {
   await send("Network.enable");
@@ -87,6 +94,32 @@ try {
   await until("Boolean(" + button("Review candidate " + env.FIXTURE_CANDIDATE) + ")", "pending external candidate");
   const pendingRun = await page(apiExpression(path + "/workbench"));
   assert.equal(pendingRun.awaitingKnowledgeApproval, true);
+  let historical;
+  if (deferred) {
+    const incoming = "[aria-label=\"Completion verification\"]";
+    await click("#" + deferred.sequence + " ", "prefix");
+    await until(dom(incoming) + "?.innerText.includes(" + JSON.stringify(deferred.payload.reasonCode) + ")", "actual deferred proof reason");
+    const proofText = await page(dom(incoming) + ".innerText");
+    assert.match(proofText, /EXTERNAL_GRAPH/);
+    if (deferred.payload.remediation) assert.ok(proofText.includes(deferred.payload.remediation));
+    const before = await page("Promise.all([" + ["/state", "/events", "/tasks", "/usage", "/workbench"]
+      .map(endpoint => apiExpression(path + endpoint)).join(",") + "])");
+    const start = requests.length;
+    await click("#1 ", "prefix");
+    await until("document.body.innerText.includes('Viewing recorded historical state.')", "explicit historical mode");
+    const frame = await page(apiExpression(path + "/replay?sequence=1"));
+    assert.equal(frame.version, 0);
+    assert.equal(frame.simulationTime, 0);
+    const after = await page("Promise.all([" + ["/state", "/events", "/tasks", "/usage", "/workbench"]
+      .map(endpoint => apiExpression(path + endpoint)).join(",") + "])");
+    assert.deepEqual(after, before);
+    const observedRequests = requests.slice(start);
+    assert.ok(observedRequests.some(row => row.path.endsWith("/replay")));
+    assert.ok(observedRequests.every(row => row.method === "GET"), observedRequests);
+    historical = { sequence: 1, eventCount: after[1].length, stateVersion: frame.version,
+      simulationTime: frame.simulationTime, observedRequests, unchanged: true, proofText };
+    await click("Show live state");
+  }
   await click("Review candidate " + env.FIXTURE_CANDIDATE);
   await until("document.body.innerText.includes('Candidate and mapping preview')", "mapped candidate");
   const preview = await page(dom('[aria-label="External knowledge"] article') + ".innerText");
@@ -100,6 +133,18 @@ try {
   const provenanceQuery = dom('[aria-label="Field provenance"]');
   await until(provenanceQuery + "?.innerText.includes('EXTERNAL')", "external field provenance");
   const provenance = await page(provenanceQuery + ".innerText");
+  if (historical) {
+    const events = await page(apiExpression(path + "/events"));
+    const [imported] = events.filter(row => row.eventType === "WORLD_EXPANDED");
+    const byObject = path + "/knowledge/provenance?objectId=" + encodeURIComponent(added.id);
+    const old = await page(apiExpression(byObject + "&sequence=" + (imported.sequence - 1)));
+    const now = await page(apiExpression(byObject + "&sequence=" + imported.sequence));
+    assert.deepEqual(old, []);
+    assert.ok(now.some(row => row.origin === "EXTERNAL" && row.eventSequence === imported.sequence
+      && row.fields.includes("status")));
+    assert.deepEqual(await page(apiExpression(path + "/events")), events);
+    historical.importProvenance = { before: old, atImport: now };
+  }
   await click("#" + env.FIXTURE_APPROVAL_SEQUENCE + " ", "prefix");
   await click("Trace causes and effects");
   await until("Boolean(" + button("Effect #", "prefix") + ")", "persisted approval resolution link");
@@ -138,7 +183,7 @@ try {
   console.log(JSON.stringify({ browserVersion: info.Browser, primaryRun: env.FIXTURE_RUN, controlRun: env.FIXTURE_CONTROL,
     preview, provenance, causal, conflict, approvedAtVersion: liveState.version,
     initialPending: pendingRun.pendingReasoning, resumedCoverageRevision: recovered.coverage.revision,
-    reboundControlVersion: control.stateVersion, responses, streams }));
+    reboundControlVersion: control.stateVersion, responses, streams, historical }));
 } finally {
   clearTimeout(timer);
   socket.close();

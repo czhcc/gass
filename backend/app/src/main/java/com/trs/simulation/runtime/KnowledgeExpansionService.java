@@ -825,6 +825,9 @@ public class KnowledgeExpansionService {
     }
 
     private StoredCandidate candidate(String runId, String actor, String id, TaskScope task, boolean operatorApproval) {
+        if (operatorApproval) {
+            operatorPolicy(runId, actor);
+        }
         return db
                 .query(
                         """
