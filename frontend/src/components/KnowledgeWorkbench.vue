@@ -9,7 +9,7 @@ interface Settings { sources: string[]; pending: string[]; maxDepth: number; max
 interface Preview {
   inputVersion: number; coverageRevision?: number; mappingRevision: number; conflicts: string[];
   batch: { sourceVersion?: string; coverage: { completeness: string; queryScope?: string; hasMore?: boolean; truncated?: boolean };
-    entities: unknown[]; relations: unknown[] };
+    entities: { externalId: string; name?: string }[]; relations: unknown[] };
   changedFields?: Record<string, string[]>; readers?: Record<string, string[]>; actionRoles?: Record<string, string[]>;
 }
 const text = (zh: string, en: string) => props.lang === 'zh' ? zh : en;
@@ -136,6 +136,9 @@ async function operate(kind: 'query' | 'review' | 'approve' | 'reject' | 'revoke
       <p>{{ text('源版本', 'Source version') }} {{ preview.batch.sourceVersion ?? 'UNKNOWN' }} · {{ text('映射修订', 'Mapping revision') }} {{ preview.mappingRevision }}</p>
       <p>{{ text('覆盖范围', 'Coverage scope') }} {{ preview.batch.coverage.queryScope }} · {{ preview.batch.coverage.completeness }}
         <span v-if="preview.batch.coverage.truncated || preview.batch.coverage.hasMore"> · {{ text('结果不完整', 'Incomplete results') }}</span></p>
+      <ul v-if="preview.batch.entities.length" :aria-label="text('候选对象', 'Candidate objects')" class="list-disc pl-5">
+        <li v-for="entity in preview.batch.entities" :key="entity.externalId" data-testid="candidate-object-name">{{ entity.name || entity.externalId }}</li>
+      </ul>
       <p v-if="preview.conflicts.length">{{ text('现有值或身份冲突', 'Existing value or identity conflicts') }} {{ preview.conflicts.join(', ') }}</p>
       <details><summary>{{ text('对象、关系、字段映射和拟授权', 'Objects, relations, mapped fields and proposed grants') }}</summary>
         <pre class="max-h-60 overflow-auto">{{ JSON.stringify({ entities: preview.batch.entities, relations: preview.batch.relations,
