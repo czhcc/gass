@@ -138,7 +138,7 @@ final class HierarchyRuntimeHost implements HierarchyHost {
     /** Supplies the current frozen rule task to the coordinator. @author czhcc-trsdsj\codexsandboxoffline */
     @Override
     public TaskRequest reasoningRequest() {
-        return lease.request == null ? null : lease.request.task();
+        return reviewOnly || lease.request == null ? null : lease.request.task();
     }
 
     /** Applies explicit read and Action ceilings, including a read-only request. @author czhcc-trsdsj\codexsandboxoffline */
@@ -267,6 +267,24 @@ final class HierarchyRuntimeHost implements HierarchyHost {
                     SELECT COUNT(*) FROM simulation_task WHERE run_id=? AND round=? AND parent_task_id IS NOT NULL
                     """, Integer.class, id, round())
                             >= runs.requestLimits(id).delegations()) {
+                store.append(
+                        id,
+                        "AGENT_TOOL_CALL",
+                        state().simulationTime(),
+                        agent.id(),
+                        Map.of(
+                                "tool",
+                                "DELEGATE",
+                                "status",
+                                "REJECTED",
+                                "reasonCode",
+                                "MAX_REQUEST_DELEGATIONS",
+                                "requestId",
+                                lease.request.id(),
+                                "round",
+                                round(),
+                                "remainingRequests",
+                                runs.unfinishedReasoningRequests(id)));
                 throw new IllegalArgumentException("Reasoning request delegation limit reached");
             }
             var effective = parentId == null ? restrictRequest(agent) : taskAgent(scenario(), agent.id(), request);

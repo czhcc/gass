@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "previousCheckpoint": "10d85464d68fbc6a99c6b4e0819e1bb1edf8a92b",
+  "businessFailuresReproduced": [
+    {
+      "checkId": "S6-23",
+      "case": "objectiveReviewRemainsAvailableWhenTheLastRequestSettlesAtTheHorizon",
+      "before": "expected AVAILABLE, observed UNAVAILABLE",
+      "failureLogSha256": "9bada8c7e8e2f13acf2b858c9983f8dbfe3c94dcac6d40a7acd0a496168dbc37",
+      "after": "PASSED",
+      "cause": "Final read-only review inherited the released request lease and its narrower request scope."
+    },
+    {
+      "checkId": "S6-22",
+      "case": "requestLimitsRejectExtraDelegationsAndActionCommitsIndependently",
+      "before": "The tool rejected the extra delegation but no AGENT_TOOL_CALL rejection was persisted.",
+      "failureLogSha256": "61ac87dd335df9da4118ad8532c3a794cc648090972d5446ab307773fa4dc3ac",
+      "after": "PASSED",
+      "cause": "The delegation limit returned an SDK tool error before persisting the business audit result."
+    }
+  ],
+  "boundarySuite": {
+    "fixture": "backend/bootstart/src/test/java/com/trs/studio/Stage6BusinessBoundaryTest.java",
+    "fixtureSha256": "b2ea7d16ff5e40482f82e00f5725488a6b5372ee0e368934e897934011e66e92",
+    "junitSha256": "cd733a28e41c63a8036a9f28aa8b74f29870e67474dcf8d73aad94ff9d8313ae",
+    "passed": 7
+  },
+  "grantRevocation": {
+    "fixture": "review-fixtures/stage-06/grant-revocation.py",
+    "fixtureSha256": "b8fa5d1c511abc22e216e952ecadf24e07374278eda4466bfcf8b5ef91b88a89",
+    "productCode": "3aa430a1278eef48f2f28f318a5819796c423de9",
+    "evidence": "grant-revocation.json",
+    "sha256": "96a842d03f419c119570f833de8ac0d881ae19fcbbd0b15e5668884b07f3645b",
+    "exitCode": 0
+  },
+  "regression": [
+    { "command": "mvn -B -o verify", "exitCode": 0, "passed": 209, "failed": 0, "skipped": 0, "logSha256": "d97c8443095266c396eb0f0193aaf73639097e1859cb9622f24c62014cd395c7" },
+    { "command": "pnpm test", "exitCode": 0, "passed": 86, "logSha256": "e99fd96f3e9ec5df94c27245e10a2bd88e9417241cc6be3399ee80e6dbf1557d" },
+    { "command": "pnpm build --outDir <isolated output>", "exitCode": 0, "logSha256": "07b8c1ca396e4cf46ae68fab85dac786eccc6b585f8546ebd645b725b0153763" },
+    { "command": "python -B -m unittest discover -s scripts/acceptance -p test_stage*.py", "exitCode": 0, "passed": 101, "logSha256": "dbadf31ea4958f6b51182232a2c4618033954b566465c3f894e7406445b81219" }
+  ]
+}

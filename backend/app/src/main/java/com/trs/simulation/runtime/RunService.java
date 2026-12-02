@@ -1158,6 +1158,10 @@ public class RunService {
         return requests.actionCount(id, round);
     }
 
+    long unfinishedReasoningRequests(String id) {
+        return requests.unfinished(id);
+    }
+
     java.util.Set<String> reasoningScope(String id, ReasoningRequests.Request request) {
         return requests.scope(id, request);
     }
@@ -1220,14 +1224,15 @@ public class RunService {
     void checkInvocation(String id, Lease lease, boolean reviewOnly) {
         if (lease.cancelled || invocations.get(id) != lease)
             throw new CancellationException("Invocation is no longer active");
-        if (lease.request != null && !requests.owns(id, lease.request)) {
-            throw new CancellationException("Reasoning request lease or knowledge coverage changed");
-        }
         if (reviewOnly) {
-            if (get(id).activeRuntimeMs() >= Math.max(1, timeBudget) * 1000L
+            int reviewTimeBudget = limits(requests.limits(id)).timeBudget();
+            if (get(id).activeRuntimeMs() >= Math.max(1, reviewTimeBudget) * 1000L
                     || store.eventCount(id) >= store.scenario(id).maxEvents() - 1)
                 throw new CancellationException("Review budget exhausted");
             return;
+        }
+        if (lease.request != null && !requests.owns(id, lease.request)) {
+            throw new CancellationException("Reasoning request lease or knowledge coverage changed");
         }
         if (!List.of("PAUSED", "RUNNING").contains(get(id).status()))
             throw new CancellationException("Invocation is no longer active");
