@@ -4,6 +4,7 @@ import type {Agent,BusinessOutcome,Lang,RunEvent,TaskRecord} from '../types';
 import {agentDisplayName} from '../agentPresentation';
 import {actionLabels,executionSummary,publicNarrative,type NarrativeContext} from '../taskNarrative';
 const props=defineProps<NarrativeContext & {tasks:TaskRecord[];events:RunEvent[];agents:Agent[];cursor:number;lang:Lang;hideOutcome?:boolean}>();
+const emit=defineEmits<{evidence:[sequence:number]}>();
 const zh=computed(()=>props.lang==='zh');
 const visible=computed(()=>props.tasks.filter(t=>t.createdSequence<=props.cursor));
 const roots=computed(()=>visible.value.filter(t=>!t.parentTaskId));
@@ -11,7 +12,9 @@ const completed=(t:TaskRecord)=>t.completedSequence!==null&&t.completedSequence<
 const result=(t:TaskRecord)=>completed(t)?t.result:{};
 const report=(t:TaskRecord)=>result(t).report as {summary?:string;findings?:string[];nextTasks?:string[]}|undefined;
 const receipts=(t:TaskRecord)=>(result(t).receipts??[]) as {accepted:boolean;actionType:string;targetId:string;inputVersion:number;outputVersion:number;code:string}[];
-const queries=(t:TaskRecord)=>(result(t).queryResults??[]) as {version:number;totalObjects:number;totalRelations:number;truncated:boolean}[];
+const queries=(t:TaskRecord)=>(result(t).queryResults??[]) as {version:number;totalObjects:number;totalRelations:number;truncated:boolean;eventSequence?:number}[];
+const cited=(sequence:number|undefined):sequence is number =>
+  typeof sequence==='number' && sequence<=props.cursor && props.events.some(event=>event.sequence===sequence);
 const name=(id:string)=>agentDisplayName(props.agents.find(a=>a.id===id)??{id},props.lang);
 const objectName=(id:string)=>props.entities?.find(e=>e.id===id)?.name??id;
 const actionName=(id:string)=>{const definition=props.catalog?.agents.flatMap(a=>a.capabilities).find(c=>c.action.actionType===id)?.action;return definition?(zh.value?definition.nameZh:definition.nameEn):actionLabels[id]?.[zh.value?0:1]??id;};
@@ -47,7 +50,11 @@ const taskGoal=(task:TaskRecord)=>narrative(task.request.goal)||(props.agents.fi
             <summary class="cursor-pointer whitespace-normal">{{name(task.agentId)}} · {{status(task)}} · {{taskGoal(task)}}</summary>
             <p class="mt-2 text-xs">{{zh?'状态版本':'State version'}} {{task.inputVersion}} → {{completed(task)?task.outputVersion:'…'}}</p>
             <p v-if="completed(task)" class="mt-2 whitespace-pre-line text-xs">{{narrative(result(task).summary)||executionSummary([result(task)],lang)}}</p>
-            <p v-for="(query,i) in queries(task)" :key="'q'+i" class="mt-2 text-xs">{{zh?'查询证据':'Query evidence'}} · v{{query.version}} · {{query.totalObjects}} {{zh?'个对象':'objects'}} / {{query.totalRelations}} {{zh?'条关系':'relationships'}}{{query.truncated?(zh?'（已分页，非完整图谱）':' (paged projection)'):''}}</p>
+            <p v-for="(query,i) in queries(task)" :key="'q'+i" class="mt-2 text-xs">{{zh?'查询证据':'Query evidence'}} · v{{query.version}} · {{query.totalObjects}} {{zh?'个对象':'objects'}} / {{query.totalRelations}} {{zh?'条关系':'relationships'}}{{query.truncated?(zh?'（已分页，非完整图谱）':' (paged projection)'):''}}
+              <button v-if="cited(query.eventSequence)" type="button" class="text-blue-700" @click="emit('evidence',query.eventSequence)">
+                {{ zh ? '定位查询' : 'Open query event' }} #{{ query.eventSequence }}
+              </button>
+            </p>
             <p v-for="(receipt,i) in receipts(task)" :key="'r'+i" class="mt-2 text-xs">{{receipt.accepted?(zh?'引擎已接受':'Engine accepted'):(zh?'引擎已拒绝':'Engine rejected')}} · {{actionName(receipt.actionType)}} · {{objectName(receipt.targetId)}} · v{{receipt.inputVersion}} → v{{receipt.outputVersion}}</p>
             <details v-if="completed(task)" class="mt-2 text-xs"><summary>{{zh?'原始任务与结果':'Raw task and result'}}</summary><p class="mt-2 whitespace-pre-wrap">{{task.request.goal}}</p><pre class="mt-2 max-h-52 overflow-auto whitespace-pre-wrap break-all">{{JSON.stringify(task.result,null,2)}}</pre></details>
           </details>

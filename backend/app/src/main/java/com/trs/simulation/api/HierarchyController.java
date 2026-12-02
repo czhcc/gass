@@ -2,6 +2,7 @@ package com.trs.simulation.api;
 
 import com.trs.simulation.SimulationTypes.BusinessOutcome;
 import com.trs.simulation.SimulationTypes.ObjectiveDraft;
+import com.trs.simulation.SimulationTypes.State;
 import com.trs.simulation.SimulationTypes.TaskRecord;
 import com.trs.simulation.evaluation.ObjectiveDraftService;
 import com.trs.simulation.runtime.RunService;
@@ -13,6 +14,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 /** Authenticated configuration and trace endpoints for the shared hierarchy. @author czhcc-trsdsj\codexsandboxoffline */
@@ -31,6 +33,38 @@ public class HierarchyController {
 
     /** Input for generating editable goal conditions. @author czhcc-trsdsj\codexsandboxoffline */
     public record DraftRequest(String worldId, String modelId, String objective, int maxSteps) {}
+
+    /** Selects the world and objective text for server-side preview. @author czhcc-trsdsj\codexsandboxoffline */
+    public record PreviewRequest(String worldId, String objective, String objectiveScope) {}
+
+    /** Resolves an editable objective without a model call. @author czhcc-trsdsj\codexsandboxoffline */
+    @PostMapping("/scenario-objectives/preview")
+    public com.trs.simulation.contract.ObjectiveContract preview(@RequestBody PreviewRequest request) {
+        return drafts.preview(request.worldId(), request.objective(), request.objectiveScope());
+    }
+
+    /** Reads run metadata and the stored objective contract. @author czhcc-trsdsj\codexsandboxoffline */
+    @GetMapping("/runs/{id}/workbench")
+    public Map<String, Object> workbench(@PathVariable String id) {
+        return runs.workbench(id);
+    }
+
+    /** Retrieves bounded authorized causes and effects of a persisted event. @author czhcc-trsdsj\codexsandboxoffline */
+    @GetMapping("/runs/{id}/causality")
+    public RunService.CausalTrace causality(
+            @PathVariable String id,
+            @RequestParam long sequence,
+            @RequestParam(defaultValue = "2") int depth,
+            @RequestParam(defaultValue = "20") int limit,
+            @RequestParam(defaultValue = "0") int offset) {
+        return runs.causalPage(id, sequence, depth, limit, offset);
+    }
+
+    /** Reads an authorized causal checkpoint while remaining in the requesting run. @author czhcc-trsdsj\codexsandboxoffline */
+    @GetMapping("/runs/{id}/causal-snapshot")
+    public State causalSnapshot(@PathVariable String id, @RequestParam String origin, @RequestParam long sequence) {
+        return runs.causalSnapshot(id, origin, sequence);
+    }
 
     /** Generates a draft without saving it or invoking simulation actions. @author czhcc-trsdsj\codexsandboxoffline */
     @PostMapping("/scenario-objectives/draft")

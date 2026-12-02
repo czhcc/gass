@@ -100,6 +100,9 @@ export interface RuleSummary {
   scope: 'TYPE' | 'WORLD' | 'SCENARIO';
   scopeId?: string | null;
   enabled: boolean;
+  responseType?: string;
+  agentRequest?: { targetAgentId: string; objective: string; scopeIds: string[]; allowedActions: string[];
+    delayTicks: number; mergeKey?: string | null; mergeWindowTicks?: number | null };
 }
 
 export interface Run {
@@ -155,6 +158,24 @@ export interface ObjectiveDraft {
   conditions: GoalCondition[];
   unresolved: string[];
   mode: 'MOCK' | 'LLM';
+  objectiveContract?: ObjectiveContract;
+}
+export interface ObjectiveContract {
+  resolution: string; scope: string; completeness?: string; proof?: string; parserVersion: number;
+  binding?: Record<string, unknown>; timing?: { observationTick?: number; notBeforeTick?: number }; reason?: string;
+}
+export interface EventCoordinate { runId: string; sequence: number }
+export interface ReasoningRequest {
+  requestId: string; ruleId: string; ruleRevision: number; dueSimulationTime: number; status: string;
+  round?: number | null; inputVersion?: number | null; attempts: number;
+  sources: EventCoordinate[]; taskIds: string[];
+}
+export interface Workbench {
+  runId: string; eventSequence: number; simulationTime: number; stateVersion: number; round: number;
+  queueState: string; mode: string;
+  pendingEvents: number; pendingRules: number; pendingReasoning: number; awaitingKnowledgeApproval: boolean;
+  coverage?: { revision: number } | null;
+  evaluationPolicy?: { objectiveContract?: ObjectiveContract | null; mode: string } | null;
 }
 export interface ObjectiveReview {
   conclusion: string;
@@ -190,4 +211,5 @@ export interface CompareResult {
   leftMetrics: Record<string, unknown>;
   rightMetrics: Record<string, unknown>;
   summary: string;
+  comparableDataBaseline?: boolean | null;
 }

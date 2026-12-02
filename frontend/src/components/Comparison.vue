@@ -122,6 +122,9 @@ onBeforeUnmount(() => {
       role="img"
       :aria-label="lang === 'zh' ? '分支指标对比' : 'Branch metrics comparison'"
     />
+    <p v-if="result.comparableDataBaseline === false" role="status" class="rounded bg-amber-50 p-2 text-sm text-amber-900">
+      {{ lang === 'zh' ? '外部数据基线不同。请勿仅根据此比较推断干预效果。' : 'External data baselines differ. This comparison alone cannot establish the effect of an intervention.' }}
+    </p>
     <table class="w-full text-left text-sm">
       <thead>
         <tr>

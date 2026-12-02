@@ -52,6 +52,14 @@ const titles: Record<string, [string, string]> = {
   AGENT_STARTED: ['Agent 开始决策', 'Agent started a decision'], AGENT_OBSERVATION: ['Agent 获取观察', 'Agent observation'], AGENT_DECISION: ['Agent 作出决策', 'Agent decision'],
   AGENT_TOOL_CALL: ['Agent 查询图谱', 'Agent graph query'], USER_INTERVENTION: ['用户提出干预', 'User intervention'], ACTION_PROPOSED: ['行动等待校验', 'Action awaiting validation'],
   ACTION_ACCEPTED: ['行动已接受', 'Action accepted'], ACTION_REJECTED: ['行动被拒绝', 'Action rejected'], WORLD_STATE_CHANGED: ['图谱状态已更新', 'Graph state updated'],
+  WORLD_EXPANDED: ['已导入外部知识', 'External knowledge imported'],
+  KNOWLEDGE_APPROVAL_REQUESTED: ['已请求知识导入审批', 'Knowledge approval requested'],
+  KNOWLEDGE_APPROVAL_RESOLVED: ['知识导入审批已裁定', 'Knowledge approval resolved'],
+  EXTERNAL_GRANT_REVOKED: ['已撤销外部知识授权', 'Knowledge grant revoked'],
+  REASONING_REQUEST_ENQUEUED: ['研判请求已入队', 'Reasoning request enqueued'],
+  REASONING_REQUEST_MERGED: ['研判请求已合并', 'Reasoning request merged'],
+  REASONING_REQUEST_CLAIMED: ['已领取研判请求', 'Reasoning request claimed'],
+  OBJECTIVE_COMPLETION_DEFERRED: ['目标完成申请未获确认', 'Objective completion deferred'],
   SIMULATION_EVENT_SCHEDULED: ['已安排输入事件', 'Input event scheduled'], SIMULATION_EVENT_CREATED: ['输入事件已送达', 'Input event delivered'],
   SIMULATION_CLOCK_ADVANCED: ['已推进模拟时钟', 'Simulation clock advanced'],
   DOMAIN_EVENT_SCHEDULED: ['已安排领域事件', 'Domain event scheduled'], DOMAIN_EVENT_PROCESSED: ['领域事件已处理', 'Domain event processed'],
@@ -84,6 +92,7 @@ const properties: Record<string, [string, string]> = { reviewed: ['审查状态'
 const tools: Record<string, [string, string]> = { graph_search_entity: ['搜索可见对象', 'Search visible objects'], graph_get_entity: ['读取可见对象', 'Read a visible object'], graph_expand_relations: ['查询关系可达范围', 'Expand visible relationships'], graph_find_paths: ['查询图谱路径', 'Find graph paths'], graph_calculate_centrality: ['计算图谱中心性', 'Calculate centrality'], graph_get_subgraph: ['读取局部图谱', 'Read a subgraph'], graph_estimate_impact: ['估计潜在影响范围', 'Estimate potential impact'] };
 
 export function isKeyEvent(event: RunEvent) {
+  if (/^(REASONING_REQUEST_|KNOWLEDGE_|WORLD_EXPANDED$|EXTERNAL_GRANT_REVOKED$|RULE_REQUEST_|OBJECTIVE_COMPLETION_DEFERRED$)/.test(event.eventType)) return true;
   return event.eventType.startsWith('RUN_') || ['ACTION_ACCEPTED', 'ACTION_REJECTED', 'WORLD_STATE_CHANGED', 'SIMULATION_EVENT_CREATED', 'SIMULATION_EVENT_SCHEDULED', 'SIMULATION_CLOCK_ADVANCED', 'RULE_ACTION_SCHEDULED', 'RULE_ACTION_PROCESSED', 'BRANCH_CREATED', 'MASTER_REVIEW', 'SUBTASK_DISPATCHED', 'SUBTASK_COMPLETED', 'SCENARIO_EVALUATED', 'OBJECTIVE_REVIEWED', 'OBJECTIVE_COMPLETION_RECORDED'].includes(event.eventType);
 }
 

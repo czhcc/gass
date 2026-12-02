@@ -24,3 +24,24 @@
 补充真实证据经 Reviewer 核对。审批 JVM PID 为 20372 和 40740，三个不同的 runId 分别完成批准、拒绝和过期；三例恢复时钟和原 Action 收据均不变，仅批准例发生图谱扩展。取消观测核对同一 run/request 的 lease 清空、状态和收据；延迟回复发送期间连接取消，证据没有覆盖服务端收到过期 Action 的情况。 [JVM 审批证据](evidence/approval-recovery.json) · [取消证据](evidence/cancel-lease.json)
 
 **整体为 PARTIAL，建议暂不进入 6B。** 已批准的物理槽位进入独立绑定记录，部分验证和结构性阻塞分别登记。 [批准记录](../execution-binding-reviews.json) · [执行绑定清单](execution-bindings.json) · [有限批准及版本记录](claim-audit-amendment-01.json)
+
+## 6A 条件式实施检查点复核
+
+独立 Reviewer `/root/closeout_reviewer` 于 2026-12-02T09:36:05.0163720+08:00 复核修复提交 `86d90d5` 和实际全量输出。以下 12 项实际业务均已验证，正式执行绑定仍为 BLOCKED。整体绑定状态保持 PARTIAL。
+
+| 验证 | 断言 | 独立复核的业务结果 |
+| --- | --- | --- |
+| REQUEST | S6-02 | 重复请求去重、合法合并、预算停止，模型等待期间独立 SQLite 写入成功。 |
+| REQUEST | S6-14 | 同窗合并保留因果引用，跨窗及已领取请求独立，历史分支重放去重。 |
+| REQUEST | S6-15 | 优先级及同优先级 FIFO，快慢模型均保持 T1 和规则先行。 |
+| REQUEST | S6-17 | 不同有效授权不合并，真实撤销后对象和工具不可用。 |
+| REQUEST | S6-18 | 三个独立故障点的双 JVM 共库恢复，保留请求身份和时点，无重复业务效果。 |
+| REQUEST | S6-19 | 研判和 Action 提交后均可恢复，取消后旧真实工具入口拒绝执行。 |
+| REQUEST | S6-20 | 三个独立运行跨 JVM 分别完成批准、拒绝和过期，仅批准改变图谱版本，时钟保持 T1。 |
+| REQUEST | S6-21 | 入队、领取、研判完成、导入前后分支继承及撤销隔离通过。 |
+| REQUEST | S6-22 | 持久预算独立生效，委派超限留有拒绝原因，旧版本、覆盖修订和 lease 分别拒绝。 |
+| REQUEST | S6-23 | 未证明不等于达标，合法完成仍受待办和评价时点约束，终局报告可用。 |
+| AUTHORITY | S6-17 | 动态授权撤销、真实 SDK 工具拒绝及分支隔离通过。 |
+| AUTHORITY | S6-22 | 预算拒绝审计和过期依据拒绝通过。 |
+
+S6-22 的持久拒绝审计缺失和 S6-23 的终局研判错误均以原断言复现并修复。后端 209 项、前端 86 项、生产构建及 101 项门禁测试通过。独立 Reviewer 确认没有未关闭的重大业务问题，满足负责人的 6B 条件式开工要求。剩余兼容及执行绑定在第二层冻结前关闭。 [测试证据](evidence/business-checkpoint.json) · [遗留清单](../pending-acceptance-bindings.md)

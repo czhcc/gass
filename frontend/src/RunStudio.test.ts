@@ -220,3 +220,51 @@ describe("historical playback", () => {
     ]);
   });
 });
+
+it('backfills a stream gap and ignores duplicate or foreign events without overwriting historical playback', async () => {
+  const run = { id: 'scoped', scenarioId: 's', status: 'PAUSED', step: 0, maxSteps: 5, version: 0 };
+  const checkpoint = { runId: run.id, simulationTime: 0, version: 0, entities: [], relations: [] };
+  const current = { ...checkpoint, simulationTime: 3, version: 1 };
+  const event = (sequence: number, runId = run.id) => ({
+    runId, sequence, eventType: 'WORLD_STATE_CHANGED', simulationTime: sequence, agentId: null,
+    payload: { version: 1, after: { ...current, runId, simulationTime: sequence } },
+  });
+  const sources: TestStream[] = [];
+  class TestStream {
+    handler?: (message: MessageEvent) => void;
+    onopen?: () => void;
+    onerror?: () => void;
+    constructor() { sources.push(this); }
+    addEventListener(_name: string, handler: (message: MessageEvent) => void) { this.handler = handler; }
+    close() {}
+    emit(value: unknown) { this.handler?.(new MessageEvent('simulation', { data: JSON.stringify(value) })); }
+  }
+  let afterGap = false;
+  let releaseState: (() => void) | undefined;
+  let finalGap = false;
+  const pausedSnapshot = new Promise<void>(resolve => { releaseState = resolve; });
+  const fetcher = vi.fn(async (url: string) => ({ ok: true, json: async () => url === '/api/runs' ? [run]
+    : /\/(branches|agents|tasks|reasoning-requests)$/.test(url) ? [] : url.endsWith('/events') ? [event(1)]
+      : url.endsWith('/events?after=1') ? [event(2), event(3)] : url.endsWith('/events?after=3') && finalGap ? [event(4), event(5)]
+        : url.endsWith('/state') ? (afterGap ? pausedSnapshot.then(() => current) : checkpoint)
+        : url.includes('/replay?') ? checkpoint : url.endsWith('/workbench') ? { eventSequence: 3, round: 1 } : run }));
+  vi.stubGlobal('fetch', fetcher);
+  vi.stubGlobal('EventSource', TestStream);
+  render(RunStudio, { props: { lang: 'en', initialId: run.id } });
+  await waitFor(() => expect(sources.length).toBe(1));
+  sources[0]!.emit(event(99, 'foreign'));
+  afterGap = true;
+  sources[0]!.emit(event(3));
+  await waitFor(() => expect(fetcher.mock.calls.some(([url]) => url.endsWith('/events?after=1'))).toBe(true));
+  await screen.findByRole('button', { name: /#2 / });
+  await fireEvent.click(screen.getByRole('button', { name: /#2 / }));
+  finalGap = true;
+  sources[0]!.emit(event(5));
+  releaseState?.();
+  await screen.findByRole('button', { name: /#5 / });
+  sources[0]!.emit(event(1));
+  sources[0]!.emit(event(4));
+  await waitFor(() => expect(screen.getByTestId('world-version').textContent).toContain('0'));
+  expect(screen.queryByRole('button', { name: /#99 / })).toBeNull();
+  expect(screen.getAllByRole('button', { name: /#1 / })).toHaveLength(1);
+});

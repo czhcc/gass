@@ -1,0 +1,30 @@
+# 第六阶段正式验收前遗留事项
+
+本页执行负责人于 2026-12-02 下达的 6B 条件式开工授权。第六阶段正式验收仍使用原有基线、冻结业务契约与强制证据要求。第二层冻结前须关闭本页所有执行绑定及兼容事项。
+
+## 已登记的验收执行及兼容事项
+
+| 原检查 / 断言 | 实际验证结果与证据 | 尚未完成原因 | 责任 / 最迟关闭 |
+| --- | --- | --- | --- |
+| E2E-N / `e2e-n-observed`、`e2e-n-unaffected-E` | 两项冻结匹配器控制输入通过。加入真实 6A 领取事件后均拒绝。完整设备综合业务验证属于 6C。 [逐项证据](6a/evidence/claim-amendment-probe.json) | 固定审计类型不支持合法 `REASONING_REQUEST_CLAIMED`。 | 负责人确认有限兼容处理，实施方落实，独立 Reviewer 复验。第二层冻结前。 |
+| S6-35 / `s6-35-device-A-B-C-D-E`、`s6-35-external-import-explicit-approval`、`s6-35-observed` | 三项匹配器控制通过，加入真实领取事件后均拒绝。真实独立审批证据已归档，综合业务执行属于 6C。 [逐项证据](6a/evidence/claim-amendment-probe.json) · [审批证据](6a/evidence/approval-recovery.json) | 同一冻结审计类型限制。 | 实施方与独立 Reviewer，第二层冻结前。 |
+| S6-36 / `s6-36-different-coverage-fork`；S6-38 / `s6-38-observed` | 两项匹配器控制通过，加入真实领取事件后均拒绝。完整设备综合正反例属于 6C。 [逐项证据](6a/evidence/claim-amendment-probe.json) | 同一冻结审计类型限制。 | 实施方与独立 Reviewer，第二层冻结前。 |
+| 上述七个断言对应的第一层有限修订 | 独立复核原契约、拟修订逐路径摘要及冻结过渡拒绝。 [有限批准](6a/claim-audit-amendment-01.json) | 执行槽白名单排除 `eventMatch.auxiliary`，当前可信门禁无法应用已获原则批准的修订。 | 负责人明确适用方式，实施方落实受批修订，独立 Reviewer 复验。第二层冻结前。 |
+| S6-18～21、S6-38、E2E-O 的 `STAGE6-JVM-RECOVERY` 对应 fault/recovered 断言 | 6A 已独立观测不同故障及审批结果。6C 用例仍按其实施检查点运行。 [研判恢复](6a/evidence/jvm-request-recovery.json) · [审批恢复](6a/evidence/approval-recovery.json) | 当前受管入口固定一次 Action 收据写入故障，不能作为各场景的独立证据。每项均需对应实际故障或运行断面。 | 独立 Reviewer 核对，实施方按批准方式补正式自动绑定。第二层冻结前。 |
+| S6-02 / REQUEST `s6-02-observed` | 独立 Reviewer 核实重复命令、真实合并、预算停止，以及模型等待时可独立写入 SQLite。 [独立审查](6a/execution-binding-review.md) | 综合实证尚未完成自动门禁绑定。 | 实施方与独立 Reviewer，第二层冻结前。 |
+| S6-14 / REQUEST `s6-14-observed` | 独立 Reviewer 核实同窗合并、两个因果引用、跨窗不合并、领取后新建及历史分支的同源去重。 [独立审查](6a/execution-binding-review.md) | 实证尚未完成自动门禁绑定。 | 实施方与独立 Reviewer，第二层冻结前。 |
+| S6-18 / REQUEST `s6-18-observed` | 独立 Reviewer 核实入队前、领取前和领取后启动前的实际故障及双 JVM 共库恢复。 [原始观测](6a/evidence/jvm-request-recovery.json) | 自动门禁执行及类型化映射待完善。 | 实施方与独立 Reviewer，第二层冻结前。 |
+| S6-20 / REQUEST `s6-20-observed` | 独立 Reviewer 核实三个独立运行跨真实 JVM 后分别批准、拒绝、过期，模拟时间和既有收据不变。 [原始观测](6a/evidence/approval-recovery.json) | 自动门禁执行及类型化映射待完善。 | 实施方与独立 Reviewer，第二层冻结前。 |
+
+仍需业务验证或修复的行单独记录在 6A 独立审查中。对应业务要求实测通过且经 Reviewer 确认后，才可作为仅执行绑定的延期项列入上表。 [6A 独立审查](6a/execution-binding-review.md)
+
+| 原检查 / 断言 | 实际验证结果与证据 | 尚未完成原因 | 责任 / 最迟关闭 |
+| --- | --- | --- | --- |
+| S6-15 / REQUEST `s6-15-observed` | 双次实际模型调度对照验证同 T1、规则先行和同优先级 FIFO。 | 正式执行与类型化映射待绑定。 | 实施方及独立 Reviewer，第二层冻结前。 |
+| S6-17 / REQUEST、AUTHORITY `s6-17-observed`（各一） | 实际不同范围不合并，撤销后工具拒绝，分支仍继承各自权限。 [原始观测](6a/evidence/grant-revocation.json) | 两个验证定义的类型化绑定均待落实。 | 实施方及独立 Reviewer，第二层冻结前。 |
+| S6-19 / REQUEST `s6-19-observed` | 真实研判及收据写入故障的恢复、取消后过期工具拒绝通过。 [故障证据](6a/evidence/jvm-request-recovery.json) | 独立故障到冻结断言的自动入口待落实。 | 实施方及独立 Reviewer，第二层冻结前。 |
+| S6-21 / REQUEST `s6-21-observed` | 各切点历史继承与运行隔离通过，活动 lease 不随分支复制。 | 正式执行与类型化映射待绑定。 | 实施方及独立 Reviewer，第二层冻结前。 |
+| S6-22 / REQUEST、AUTHORITY `s6-22-observed`（各一） | 预算及持久拒绝审计、过期版本、覆盖修订及 lease 拒绝通过。 | 两个验证定义的类型化绑定均待落实。 | 实施方及独立 Reviewer，第二层冻结前。 |
+| S6-23 / REQUEST `s6-23-observed` | 未证明分流、目标时点、剩余请求及终局研判通过。 | 正式执行与类型化映射待绑定。 | 实施方及独立 Reviewer，第二层冻结前。 |
+
+本次新增八条断言对应的独立业务结果与日志摘要见 [6A 独立审查](6a/execution-binding-review.md) 和 [业务证据](6a/evidence/business-checkpoint.json)。

@@ -44,6 +44,21 @@ final class RunStateRepository {
                 State.class);
     }
 
+    State stateAtEvent(Event event) {
+        String id = event.runId();
+        var versions = db.queryForList("""
+                SELECT JSON_EXTRACT(payload_json,'$.version') FROM simulation_event
+                WHERE run_id=? AND sequence_no<=? AND event_type IN ('WORLD_STATE_CHANGED','WORLD_EXPANDED')
+                ORDER BY sequence_no DESC LIMIT 1
+                """, Long.class, id, event.sequence());
+        var snapshot = versions.isEmpty()
+                ? Json.read(
+                        one("SELECT state_json FROM simulation_snapshot WHERE run_id=? ORDER BY version LIMIT 1", id),
+                        State.class)
+                : replay(id, versions.getFirst());
+        return new State(id, event.simulationTime(), snapshot.version(), snapshot.entities(), snapshot.relations());
+    }
+
     List<Event> events(String id, long after) {
         state(id);
         return db.query(
@@ -60,11 +75,15 @@ final class RunStateRepository {
     }
 
     List<Event> fieldHistory(String id) {
+        return fieldHistory(id, null);
+    }
+
+    List<Event> fieldHistory(String id, Long sequence) {
         // A branch's baseline was taken at its recorded parent sequence, which remains immutable.
         return db.query(
                 """
                 WITH RECURSIVE lineage(run_id,depth,through_sequence) AS (
-                    SELECT ?,0,NULL
+                    SELECT ?,0,?
                     UNION ALL
                     SELECT b.parent_run_id,l.depth+1,b.parent_sequence
                     FROM simulation_branch b JOIN lineage l ON b.run_id=l.run_id
@@ -81,10 +100,17 @@ final class RunStateRepository {
                         row.getLong("simulation_time"),
                         row.getString("agent_id"),
                         Json.read(row.getString("payload_json"), Map.class)),
-                id);
+                id,
+                sequence);
     }
 
     Event event(RuleWork.EventRef ref) {
+        var event = eventOrNull(ref);
+        if (event == null) throw new IllegalStateException("Rule source event is missing");
+        return event;
+    }
+
+    Event eventOrNull(RuleWork.EventRef ref) {
         return db
                 .query(
                         """
@@ -102,7 +128,7 @@ final class RunStateRepository {
                         ref.sequence())
                 .stream()
                 .findFirst()
-                .orElseThrow(() -> new IllegalStateException("Rule source event is missing"));
+                .orElse(null);
     }
 
     ObjectiveProof.Context objectiveContext(String id) {
@@ -133,7 +159,7 @@ final class RunStateRepository {
     }
 
     Scenario scenario(String id) {
-        var scene = Json.read(one("SELECT scenario_json FROM simulation_run WHERE id=?", id), Scenario.class);
+        var scene = storedScenario(id);
         var policy = scene.evaluationPolicy();
         if (scene.objective() == null
                 || policy == null
@@ -147,6 +173,10 @@ final class RunStateRepository {
             legacyObjectives.put(id, contract);
         }
         return ObjectiveContractResolver.attach(scene, contract);
+    }
+
+    Scenario storedScenario(String id) {
+        return Json.read(one("SELECT scenario_json FROM simulation_run WHERE id=?", id), Scenario.class);
     }
 
     Scenario scopedScenario(String id) {

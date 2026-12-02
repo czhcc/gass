@@ -33,6 +33,7 @@ const ruleText = computed(() => props.lang === 'zh'
   : { tab: 'Rules', load: 'Load published rules', edit: 'Bind rules', save: 'Save rule bindings', cancel: 'Cancel',
       label: 'Published rules (selection enables strict event scheduling)', empty: 'No published rules apply to this scenario.', saved: 'Rule bindings saved.' });
 const objective = ref('');
+const objectiveScope = ref('');
 const objectiveConditions = ref<GoalCondition[]>([]);
 const draftingObjective = ref(false);
 const validObjectiveConditions = computed(() => !objective.value.trim() || objectiveConditions.value.every(condition =>
@@ -214,7 +215,8 @@ async function createScenario() {
       agents: configuredAgents,
       team: description ? { ...team, conditions } : team,
       ...(description ? { objective: description } : {}),
-      ...(newRuleIds.value.length ? { scheduling: strictScheduling, ruleIds: newRuleIds.value } : {}),
+      ...(newRuleIds.value.length || description && objectiveScope.value ? { scheduling: strictScheduling, ruleIds: newRuleIds.value } : {}),
+      ...(description && objectiveScope.value ? { evaluationPolicy: { objectiveScope: objectiveScope.value } } : {}),
     });
     scenarios.value.push(s);
   } catch (e) {
@@ -389,7 +391,7 @@ async function demo(domain: string) {
         <label>{{ t.maxSteps }}<input v-model.number="scenarioForm.maxSteps" type="number" min="1" max="20" step="1" required :disabled="busy" aria-describedby="scenario-rounds-help" :aria-invalid="!validRounds(scenarioForm.maxSteps)" /></label>
         <p id="scenario-rounds-help" class="text-xs text-slate-500">{{ t.roundsHelp }}</p>
         <p v-if="!validRounds(scenarioForm.maxSteps)" role="alert" class="text-sm text-red-700">{{ t.roundsInvalid }}</p>
-        <ObjectiveFields v-model:objective="objective" v-model:conditions="objectiveConditions" v-model:generating="draftingObjective"
+        <ObjectiveFields v-model:objective="objective" v-model:conditions="objectiveConditions" v-model:generating="draftingObjective" v-model:objective-scope="objectiveScope"
           :lang="lang" :world-id="scenarioForm.worldId" :model-id="scenarioForm.modelId" :max-steps="scenarioForm.maxSteps"
           :busy="busy" :valid-rounds="validRounds(scenarioForm.maxSteps)" />
         <fieldset v-if="customActions.length && !agentsJson.trim()" :disabled="busy" class="grid gap-2 rounded border border-slate-200 p-3">

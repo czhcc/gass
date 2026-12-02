@@ -367,3 +367,7 @@
 - 收尾固定测试提交 `aac089946d3b0f1c4f3b6e1784a0747964428324`。生产源码仍对应 6A 实施提交 `3aa430a1278eef48f2f28f318a5819796c423de9`。后端 202 项（新增 20 项）、前端 86 项、101 项门禁测试、生产构建及架构检查通过。三种审批决定均以各自的独立运行跨两个真实 JVM 共用 SQLite 验证。迟到 SDK Action 取消观测及原始研判恢复另有各自证据。 [实施报告](acceptance/stage-06/6a/implementation.md) · [证据索引](acceptance/stage-06/6a/evidence/index.json)
 - 独立 Reviewer 批准 G-04 的夹具绑定。研判及权限驱动单独登记其 10 项、2 项未完成断言和退出码 2。受管 JVM 的单一固定收据故障不能覆盖不同研判及审批故障。 [独立审查](acceptance/stage-06/6a/execution-binding-review.md) · [批准记录](acceptance/stage-06/execution-binding-reviews.json)
 - 七项设备兼容调整已记录有限批准及逐路径前后摘要。可信匹配器与冻结变更校验均拒绝，修订未应用，原始第一层契约、开工时间和受保护文件保留。状态为 **6A 收尾部分完成，建议暂不进入 6B**。 [有限变更记录](acceptance/stage-06/6a/claim-audit-amendment-01.json)
+
+### 6A 条件式检查点与 6B 开工
+
+2026-12-02 09:36:05 +08:00 独立 Reviewer 确认 12 项剩余断言已通过实际业务验证，6A 正式执行绑定保持 PARTIAL。后端 209 项、前端 86 项、生产构建及可信门禁 101 项均通过。依负责人授权进入 6B。第二层冻结前关闭设备审计兼容、故障专项及剩余自动执行绑定。 [独立审查](acceptance/stage-06/6a/execution-binding-review.md) · [遗留清单](acceptance/stage-06/pending-acceptance-bindings.md)

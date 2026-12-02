@@ -47,6 +47,82 @@ public class KnowledgeExpansionService {
     /** 单个运行和操作人专用的只读候选。 @author czhcc-trsdsj\codexsandboxoffline */
     public record Candidate(String id, String providerCode, long inputVersion, ExternalSubgraph batch) {}
 
+    /** Public settings available to this run's approved operator. @author czhcc-trsdsj\codexsandboxoffline */
+    public record WorkbenchSettings(List<String> sources, List<String> pending, int maxDepth, int maxEntities) {}
+
+    /** Read-only result of applying the frozen mapping to a candidate. @author czhcc-trsdsj\codexsandboxoffline */
+    public record CandidatePreview(
+            long inputVersion,
+            long coverageRevision,
+            int mappingRevision,
+            ExternalSubgraph batch,
+            List<String> conflicts,
+            Map<String, Set<String>> changedFields,
+            Map<String, Set<String>> readers,
+            Map<String, Set<String>> actionRoles) {}
+
+    /** Lists currently registered sources and decisions visible to this operator. @author czhcc-trsdsj\codexsandboxoffline */
+    public WorkbenchSettings settings(String runId, String operator) {
+        synchronized (runs) {
+            var policy = operatorPolicy(runId, operator);
+            var limits = runs.requestLimits(runId);
+            var sources = policy.sources().keySet().stream()
+                    .filter(code -> providers.get(code) != null)
+                    .sorted()
+                    .toList();
+            var pending =
+                    db
+                            .query("""
+                    SELECT candidate_id,provider_code FROM simulation_knowledge_candidate
+                    WHERE run_id=? AND response_json IS NOT NULL
+                    AND (task_id IS NOT NULL AND import_requested=1 OR task_id IS NULL AND actor_id=?)
+                    ORDER BY created_at DESC,candidate_id
+                    """, (row, index) -> Map.entry(row.getString(1), row.getString(2)), runId, operator)
+                            .stream()
+                            .filter(candidate -> policy.sources().containsKey(candidate.getValue()))
+                            .map(Map.Entry::getKey)
+                            .toList();
+            return new WorkbenchSettings(
+                    sources,
+                    pending,
+                    policy.maxDepth(),
+                    limits == null
+                            ? policy.maxEntitiesPerCall()
+                            : Math.min(policy.maxEntitiesPerCall(), limits.mcpMaxEntities()));
+        }
+    }
+
+    /** Applies existing ontology checks and authorization without writing state. @author czhcc-trsdsj\codexsandboxoffline */
+    public CandidatePreview preview(String runId, String operator, String id) {
+        synchronized (runs) {
+            var candidate = inspect(runId, operator, id);
+            var source =
+                    allowed(runId, operator, candidate.providerCode()).sources().get(candidate.providerCode());
+            var mapped = SubgraphImport.preview(
+                    store.frozenWorld(runId),
+                    store.state(runId),
+                    source.mapping(),
+                    identities(runId, source),
+                    candidate.batch());
+            var externalIds = candidate.batch().entities().stream()
+                    .map(ExternalSubgraph.ExternalEntity::externalId)
+                    .collect(Collectors.toSet());
+            return new CandidatePreview(
+                    candidate.inputVersion(),
+                    store.knowledgeCoverage(runId).revision(),
+                    source.mapping().revision(),
+                    candidate.batch(),
+                    mapped.conflicts(),
+                    mapped.changedFields(),
+                    source.readersByExternalId().entrySet().stream()
+                            .filter(entry -> externalIds.contains(entry.getKey()))
+                            .collect(Collectors.toUnmodifiableMap(Map.Entry::getKey, Map.Entry::getValue)),
+                    source.actionRolesByExternalId().entrySet().stream()
+                            .filter(entry -> externalIds.contains(entry.getKey()))
+                            .collect(Collectors.toUnmodifiableMap(Map.Entry::getKey, Map.Entry::getValue)));
+        }
+    }
+
     /** 独立于 Action 的数据导入收据，带字段来源和分币种导入增量。 @author czhcc-trsdsj\codexsandboxoffline */
     public record Receipt(
             String receiptId,
@@ -620,17 +696,29 @@ public class KnowledgeExpansionService {
 
     /** 从已持久字段来源读取外部事实，不再查询数据源。 @author czhcc-trsdsj\codexsandboxoffline */
     public List<Provenance> provenance(String runId, String operator, String objectId) {
+        return provenance(runId, operator, objectId, null);
+    }
+
+    /** Reads field lineage through the requested local event coordinate. @author czhcc-trsdsj\codexsandboxoffline */
+    public List<Provenance> provenance(String runId, String operator, String objectId, Long sequence) {
         synchronized (runs) {
             operatorPolicy(runId, operator);
-            return fieldProvenance(runId, objectId);
+            if (sequence != null && (sequence < 0 || sequence > store.eventCount(runId))) {
+                throw new IllegalArgumentException("Provenance event is outside this run");
+            }
+            return fieldProvenance(runId, objectId, sequence);
         }
     }
 
     private List<Provenance> fieldProvenance(String runId, String objectId) {
+        return fieldProvenance(runId, objectId, null);
+    }
+
+    private List<Provenance> fieldProvenance(String runId, String objectId, Long sequence) {
         if (objectId == null || objectId.isBlank()) {
             throw new IllegalArgumentException("A provenance object is required");
         }
-        var history = store.fieldHistory(runId);
+        var history = store.fieldHistory(runId, sequence);
         var sourceRuns = new LinkedHashMap<String, String>();
         for (var event : history) {
             if ("WORLD_EXPANDED".equals(event.eventType())
@@ -642,6 +730,7 @@ public class KnowledgeExpansionService {
         var rows = new java.util.ArrayList<Provenance>();
         for (var entry : imports) {
             var receipt = entry.receipt();
+            if (sequence != null && !sourceRuns.containsKey(receipt.receiptId())) continue;
             var fields = receipt.changedFields().get(objectId);
             if (fields == null) {
                 continue;

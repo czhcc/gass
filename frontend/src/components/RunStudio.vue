@@ -9,6 +9,10 @@ import {
 } from "vue";
 import { api, ApiError } from "../api";
 import { mergeEvents } from "../playback";
+import RunWorkbench from "./RunWorkbench.vue";
+import KnowledgeWorkbench from "./KnowledgeWorkbench.vue";
+import ObjectProvenance from "./ObjectProvenance.vue";
+import CausalTrace from "./CausalTrace.vue";
 import { usePlayback } from "../usePlayback";
 import ObjectActions from "./ObjectActions.vue";
 import EntityDetails from "./EntityDetails.vue";
@@ -27,6 +31,7 @@ import type {
   RunEvent,
   RunState,
   TaskRecord,
+  Workbench, ReasoningRequest, EventCoordinate,
 } from "../types";
 const Graph = defineAsyncComponent(() => import("./Graph.vue"));
 const Comparison = defineAsyncComponent(() => import("./Comparison.vue"));
@@ -58,13 +63,20 @@ const intervention = ref({
   parameters: "{}",
 });
 const selectedEntity = computed(() => state.value?.entities.find(e => e.id === selectedEntityId.value));
+const selectedRelationId = ref('');
+const selectedRelation = computed(() => state.value?.relations.find(edge => edge.id === selectedRelationId.value));
+const inheritedFrame = ref<{ point: EventCoordinate; state: RunState }>();
+let causalRevision = 0;
 const deletionId = ref<string | null>(null), deletionError = ref("");
 const dialog = ref<HTMLElement>(), cancelButton = ref<HTMLButtonElement>(), runSelect = ref<HTMLSelectElement>();
 let deletionTrigger: HTMLElement | undefined;
+const workbench = ref<Workbench>();
+const requests = ref<ReasoningRequest[]>([]);
 let source: EventSource | undefined,
   revision = 0,
-  taskRevision = 0,
+  liveRevision = 0,
   disposed = false;
+let refreshLive: (() => void) | undefined;
 const t = computed(() =>
   props.lang === "zh"
     ? {
@@ -243,103 +255,190 @@ async function listRuns() {
 }
 async function loadRun() {
   const generation = ++revision;
-  taskRevision++;
+  const runId = selected.value;
+  const path = '/runs/' + encodeURIComponent(runId);
+  const active = () => !disposed && generation === revision && selected.value === runId;
   seekRevision++;
+  causalRevision++;
+  inheritedFrame.value = undefined;
   source?.close();
+  refreshLive = undefined;
   stopPlayback();
   comparison.value = undefined;
   error.value = "";
   selectedEntityId.value = "";
-  if (!selected.value) {
-    actionCatalog.value = undefined;
-    info.value = undefined;
-    state.value = undefined;
-    agents.value = [];
-    tasks.value = [];
-    events.value = [];
-    baselineIds.value = [];
-    connection.value = "";
-    cursor.value = 0;
-    return;
+  selectedRelationId.value = "";
+  actionCatalog.value = undefined;
+  info.value = undefined;
+  state.value = undefined;
+  agents.value = [];
+  tasks.value = [];
+  requests.value = [];
+  workbench.value = undefined;
+  events.value = [];
+  baselineIds.value = [];
+  connection.value = "";
+  cursor.value = 0;
+  if (!runId) return;
+
+  let grantRevision = 0;
+  function readLive() {
+    const ticket = ++liveRevision;
+    const grantAtRead = grantRevision;
+    void Promise.all([
+      api<Workbench>(path + '/workbench'),
+      api<ReasoningRequest[]>(path + '/reasoning-requests'),
+      api<TaskRecord[]>(path + '/tasks'),
+    ]).then(([metadata, requestList, taskList]) => {
+      if (!active() || liveRevision !== ticket || grantAtRead !== grantRevision) return;
+      if (metadata?.runId === runId) workbench.value = metadata;
+      if (Array.isArray(requestList)) requests.value = requestList;
+      if (Array.isArray(taskList)) tasks.value = taskList;
+    }).catch(cause => {
+      if (!active() || liveRevision !== ticket || !(cause instanceof ApiError) || ![401, 403].includes(cause.status)) return;
+      workbench.value = undefined;
+      requests.value = [];
+      tasks.value = [];
+    });
   }
+  function append(incoming: RunEvent[]) {
+    const newest = maxSequence.value;
+    const additions = incoming.filter(event => event.runId === runId && Number.isSafeInteger(event.sequence) && event.sequence > newest);
+    if (!additions.length) return;
+    if (additions.some(event => event.eventType === 'EXTERNAL_GRANT_REVOKED')) {
+      grantRevision++;
+      actionCatalog.value = undefined;
+    }
+    events.value = mergeEvents(events.value, additions);
+    if (live.value) {
+      cursor.value = maxSequence.value;
+      for (const event of additions) {
+        const snapshot = event.payload.after as RunState | undefined;
+        if (!state.value) continue;
+        if (['WORLD_STATE_CHANGED', 'WORLD_EXPANDED'].includes(event.eventType)
+            && snapshot?.runId === runId && snapshot.version >= state.value.version) {
+          state.value = { ...snapshot, simulationTime: Math.max(state.value.simulationTime, snapshot.simulationTime) };
+        }
+        else state.value = { ...state.value, simulationTime: Math.max(state.value.simulationTime, event.simulationTime) };
+      }
+    }
+  }
+  let reconnecting = false;
+  let reconcile: Promise<void> | undefined;
+  let observedThrough = 0;
+  const buffered = new Map<number, RunEvent>();
+  function drain() {
+    const batch: RunEvent[] = [];
+    let next = maxSequence.value + 1;
+    while (buffered.has(next)) {
+      batch.push(buffered.get(next)!);
+      buffered.delete(next++);
+    }
+    append(batch);
+  }
+  function backfill() {
+    if (reconcile || !active()) return;
+    let consideredThrough = observedThrough;
+    let catalogGrant = grantRevision;
+    reconcile = (async () => {
+      try {
+        do {
+          const after = maxSequence.value;
+          consideredThrough = observedThrough;
+          const batch = await api<RunEvent[]>(path + '/events?after=' + after);
+          if (!active()) return;
+          for (const event of batch) if (event.runId === runId && event.sequence > maxSequence.value) buffered.set(event.sequence, event);
+          drain();
+          if (maxSequence.value === after) break;
+        } while (maxSequence.value < observedThrough || maxSequence.value % 2000 === 0);
+        catalogGrant = grantRevision;
+        const [current, run, catalog] = await Promise.all([
+          api<RunState>(path + '/state'), api<Run>(path), api<ActionCatalog>(path + '/action-capabilities'),
+        ]);
+        if (!active()) return;
+        if (live.value && current.runId === runId && current.version >= (state.value?.version ?? 0)
+            && current.simulationTime >= (state.value?.simulationTime ?? 0)) state.value = current;
+        if (run.id === runId && run.version >= (info.value?.version ?? 0) && run.step >= (info.value?.step ?? 0)) {
+          info.value = run;
+          runs.value = runs.value.map(item => item.id === run.id ? run : item);
+        }
+        if (grantRevision === catalogGrant && catalog?.version >= (state.value?.version ?? 0)) actionCatalog.value = catalog;
+        readLive();
+        if (!reconnecting) connection.value = t.value.connected;
+      } catch {
+        if (active()) connection.value = t.value.reconnecting;
+      } finally {
+        reconcile = undefined;
+        if (active() && (grantRevision !== catalogGrant || observedThrough > consideredThrough && maxSequence.value < observedThrough)) backfill();
+      }
+    })();
+  }
+
   try {
     const [r, a, e, s, baseline, catalog, taskList] = await Promise.all([
-      api<Run>("/runs/" + selected.value),
-      api<Agent[]>("/runs/" + selected.value + "/agents"),
-      api<RunEvent[]>("/runs/" + selected.value + "/events"),
-      api<RunState>("/runs/" + selected.value + "/state"),
-      api<RunState>("/runs/" + selected.value + "/replay?sequence=0"),
-      api<ActionCatalog>("/runs/" + selected.value + "/action-capabilities"),
-      api<TaskRecord[]>("/runs/" + selected.value + "/tasks"),
+      api<Run>(path), api<Agent[]>(path + '/agents'), api<RunEvent[]>(path + '/events'), api<RunState>(path + '/state'),
+      api<RunState>(path + '/replay?sequence=0'), api<ActionCatalog>(path + '/action-capabilities'), api<TaskRecord[]>(path + '/tasks'),
     ]);
-    if (generation !== revision || disposed) return;
+    if (!active()) return;
     info.value = r;
     actionCatalog.value = catalog;
     agents.value = a;
     tasks.value = Array.isArray(taskList) ? taskList : [];
-    events.value = e;
+    events.value = mergeEvents([], e.filter(event => event.runId === runId));
     state.value = s;
-    baselineIds.value = baseline.entities.map((e) => e.id);
-    cursor.value = e.at(-1)?.sequence ?? 0;
+    baselineIds.value = baseline.entities.map(entity => entity.id);
+    cursor.value = maxSequence.value;
     live.value = true;
-    const previousAgent =
-      a.find((agent) => agent.id === intervention.value.agentId) ?? a[0];
+    const previousAgent = a.find(agent => agent.id === intervention.value.agentId) ?? a[0];
     intervention.value.agentId = previousAgent?.id ?? "";
     if (!previousAgent?.allowedActions.includes(intervention.value.actionType))
       intervention.value.actionType = previousAgent?.allowedActions[0] ?? "";
-    if (typeof EventSource !== "undefined") {
-      source = new EventSource(
-        "/api/runs/" + selected.value + "/stream?after=" + maxSequence.value,
-      );
-      source.addEventListener("simulation", (message) => {
-        if (generation !== revision || disposed) return;
-        const event = JSON.parse((message as MessageEvent).data) as RunEvent;
-        events.value = mergeEvents(events.value, [event]);
-        if (['MASTER_TASK_STARTED','SUBTASK_DISPATCHED','MASTER_TASK_COMPLETED','SUBTASK_COMPLETED'].includes(event.eventType)) {
-          const taskGeneration = ++taskRevision;
-          void api<TaskRecord[]>('/runs/' + selected.value + '/tasks').then(value => { if (generation === revision && taskGeneration === taskRevision) tasks.value = value; }).catch(() => {});
+    readLive();
+    refreshLive = backfill;
+    if (typeof EventSource !== 'undefined') {
+      source = new EventSource('/api' + path + '/stream?after=' + maxSequence.value);
+      source.addEventListener('simulation', message => {
+        if (!active()) return;
+        let event: RunEvent;
+        try { event = JSON.parse((message as MessageEvent).data) as RunEvent; }
+        catch { return; }
+        if (!event || event.runId !== runId || !Number.isSafeInteger(event.sequence) || event.sequence <= maxSequence.value
+            || typeof event.eventType !== 'string' || !event.payload || !Number.isFinite(event.simulationTime)) return;
+        observedThrough = Math.max(observedThrough, event.sequence);
+        buffered.set(event.sequence, event);
+        if (event.sequence > maxSequence.value + 1) {
+          backfill();
+          return;
         }
-        connection.value = t.value.connected;
-        if (live.value) {
-          cursor.value = maxSequence.value;
-          if (state.value)
-            state.value = {
-              ...state.value,
-              simulationTime: event.simulationTime,
-            };
-          if (event.eventType === "WORLD_STATE_CHANGED")
-            state.value = event.payload.after as RunState;
-        }
-        if (event.eventType === "WORLD_STATE_CHANGED" || event.eventType === "ACTION_ACCEPTED")
-          void api<ActionCatalog>("/runs/" + selected.value + "/action-capabilities")
-            .then(catalog => {
-              if (generation === revision && catalog?.version >= (state.value?.version ?? 0)) actionCatalog.value = catalog;
-            })
-            .catch(() => {});
-        if (event.eventType.startsWith("RUN_"))
-          void api<Run>("/runs/" + selected.value)
-            .then((r) => {
-              if (generation === revision) {
-                info.value = r;
-                runs.value = runs.value.map(run => run.id === r.id ? r : run);
-              }
-            })
-            .catch(() => {});
+        const reference = event.sequence;
+        drain();
+        if (maxSequence.value > reference) backfill();
+        if (event.eventType.startsWith('RUN_') || ['ACTION_ACCEPTED', 'WORLD_EXPANDED', 'WORLD_STATE_CHANGED', 'EXTERNAL_GRANT_REVOKED'].includes(event.eventType))
+          backfill();
+        else if (/^(REASONING_REQUEST_|KNOWLEDGE_|MASTER_TASK_|SUBTASK_|RULE_)/.test(event.eventType)) readLive();
       });
       source.onopen = () => {
+        if (!active()) return;
+        const recovered = reconnecting;
+        reconnecting = false;
         connection.value = t.value.connected;
+        if (recovered || events.value.length === 2000) backfill();
       };
       source.onerror = () => {
+        if (!active()) return;
+        reconnecting = true;
         connection.value = t.value.reconnecting;
       };
     }
   } catch (e) {
-    if (generation === revision) error.value = String(e);
+    if (active()) error.value = String(e);
   }
 }
 let seekRevision = 0;
 async function seek(sequence: number, stop = true) {
   if (stop) stopPlayback();
+  causalRevision++;
+  inheritedFrame.value = undefined;
   const ticket = ++seekRevision;
   const id = selected.value;
   live.value = false;
@@ -351,15 +450,32 @@ async function seek(sequence: number, stop = true) {
     if (ticket === seekRevision && id === selected.value && !disposed) {
       state.value = s;
       selectedEntityId.value = "";
+      selectedRelationId.value = "";
     }
   } catch (e) {
-    error.value = String(e);
+    if (ticket === seekRevision && id === selected.value && !disposed) error.value = String(e);
   }
 }
 async function showObjectiveEvidence(sequence: number) {
   await seek(sequence);
   await nextTick();
   eventDetailsTarget.value?.scrollIntoView?.({ block: 'start' });
+}
+async function showCausalEvent(point: EventCoordinate) {
+  const runId = selected.value;
+  if (point.runId === runId) {
+    if (events.value.some(event => event.sequence === point.sequence)) await showObjectiveEvidence(point.sequence);
+    return;
+  }
+  const ticket = ++causalRevision;
+  try {
+    const query = new URLSearchParams({ origin: point.runId, sequence: String(point.sequence) });
+    const snapshot = await api<RunState>('/runs/' + encodeURIComponent(runId) + '/causal-snapshot?' + query);
+    if (ticket === causalRevision && selected.value === runId && snapshot.runId === point.runId)
+      inheritedFrame.value = { point, state: snapshot };
+  } catch (cause) {
+    if (ticket === causalRevision && selected.value === runId) error.value = String(cause);
+  }
 }
 async function command(action: string) {
   busy.value = true;
@@ -454,6 +570,11 @@ async function executeObjectAction(input: ObjectActionInput) {
 }
 function selectEntity(id: string) {
   selectedEntityId.value = id;
+  selectedRelationId.value = '';
+}
+function selectRelation(id: string) {
+  selectedRelationId.value = id;
+  selectedEntityId.value = '';
 }
 async function openDeletion(event: MouseEvent) {
   if (!selected.value || busy.value) return;
@@ -555,25 +676,25 @@ onBeforeUnmount(() => {
         }}</span
         ><button
           class="primary"
-          :disabled="busy || terminal || info.status !== 'PAUSED'"
+          :disabled="busy || !live || terminal || info.status !== 'PAUSED'"
           @click="command('step')"
         >
           {{ t.compute }}</button
         ><button
           class="secondary"
-          :disabled="busy || terminal || info.status !== 'PAUSED'"
+          :disabled="busy || !live || terminal || info.status !== 'PAUSED'"
           @click="command('resume')"
         >
           {{ t.resume }}</button
         ><button
           class="secondary"
-          :disabled="busy || info.status !== 'RUNNING'"
+          :disabled="busy || !live || info.status !== 'RUNNING'"
           @click="command('pause')"
         >
           {{ t.pause }}</button
         ><button
           class="secondary"
-          :disabled="busy || terminal"
+          :disabled="busy || !live || terminal"
           @click="command('stop')"
         >
           {{ t.stop }}</button
@@ -593,6 +714,8 @@ onBeforeUnmount(() => {
       </div>
     </div>
     <template v-if="state && info">
+      <RunWorkbench v-if="workbench" :metadata="workbench" :requests="requests" :lang="lang" :live="live" :sequence="cursor" @event="showObjectiveEvidence" />
+      <KnowledgeWorkbench v-if="workbench?.coverage && live" :key="selected" :run-id="selected" :version="state.version" :lang="lang" :event-sequence="workbench.eventSequence" :coverage-revision="workbench.coverage.revision" @updated="refreshLive?.()" />
       <ObjectiveResult v-if="info.objective && info.id === selected" :objective="info.objective" :max-steps="info.maxSteps"
         :events="shownEvents" :titles="eventDescriptions" :lang="lang" :context="eventContext" @evidence="showObjectiveEvidence" />
       <div class="min-w-0">
@@ -601,9 +724,8 @@ onBeforeUnmount(() => {
             <span data-testid="world-version"
               >{{ t.version }}: {{ state.version }}</span
             ><span>{{ t.time }}: {{ state.simulationTime }}</span
-            ><button class="text-blue-700" @click="loadRun">
-              {{ live ? t.live : t.history }}
-            </button>
+            ><span v-if="live">{{ lang === 'zh' ? '实时状态' : 'Live state' }}</span>
+            <button v-else class="text-blue-700" @click="loadRun">{{ t.live }}</button>
           </div>
           <Graph
             v-if="graphWorld"
@@ -612,15 +734,40 @@ onBeforeUnmount(() => {
             :highlight-id="highlight"
             :baseline-ids="baselineIds"
             @select="selectEntity"
+            @relation="selectRelation"
           />
           <div class="border-t border-slate-100 pt-4">
             <h3 class="font-semibold">{{ t.object }}</h3>
+            <div class="my-2 grid gap-2 sm:grid-cols-2">
+              <label>{{ lang === 'zh' ? '选择对象' : 'Select object' }}
+                <select :value="selectedEntityId" @change="selectEntity(($event.target as HTMLSelectElement).value)">
+                  <option value="">—</option>
+                  <option v-for="entity in state.entities" :key="entity.id" :value="entity.id">
+                    {{ entity.name }}{{ !baselineIds.includes(entity.id) ? (lang === 'zh' ? ' · 新增对象' : ' · Added object') : '' }}
+                  </option>
+                </select>
+              </label>
+              <label>{{ lang === 'zh' ? '选择关系' : 'Select relation' }}
+                <select :value="selectedRelationId" @change="selectRelation(($event.target as HTMLSelectElement).value)">
+                  <option value="">—</option>
+                  <option v-for="edge in state.relations" :key="edge.id" :value="edge.id">{{ edge.id }} · {{ edge.relationType }}</option>
+                </select>
+              </label>
+            </div>
             <EntityDetails v-if="selectedEntity" :entity="selectedEntity" :lang="lang" :catalog="actionCatalog" :live="live" />
+            <ObjectProvenance v-if="selectedEntity" :run-id="selected" :object-id="selectedEntity.id" :lang="lang"
+              :sequence="live ? undefined : cursor" :refresh="live ? workbench?.eventSequence : undefined" />
+            <template v-else-if="selectedRelation">
+              <p class="text-sm">{{ selectedRelation.sourceId }} → {{ selectedRelation.targetId }} ·
+                {{ selectedRelation.enabled ? (lang === 'zh' ? '已启用' : 'Enabled') : (lang === 'zh' ? '已禁用' : 'Disabled') }}</p>
+              <ObjectProvenance :run-id="selected" :object-id="'relation:' + selectedRelation.id" :lang="lang"
+                :sequence="live ? undefined : cursor" :refresh="live ? workbench?.eventSequence : undefined" />
+            </template>
             <p v-else class="mt-2 text-sm text-slate-500">{{ t.noObject }}</p>
           </div>
         </article>
       </div>
-      <HierarchyTrace :tasks="tasks" :events="events" :agents="agents" :cursor="cursor" :lang="lang" :entities="state.entities" :relations="state.relations" :catalog="actionCatalog" :hide-outcome="!!info.objective" />
+      <HierarchyTrace :tasks="tasks" :events="events" :agents="agents" :cursor="cursor" :lang="lang" :entities="state.entities" :relations="state.relations" :catalog="actionCatalog" :hide-outcome="!!info.objective" @evidence="showObjectiveEvidence" />
       <div class="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_340px]">
       <article class="panel min-w-0" :aria-label="t.events">
         <h3 class="mb-4 font-semibold">{{ t.events }}</h3>
@@ -679,6 +826,15 @@ onBeforeUnmount(() => {
         </div>
         <div v-if="latest" ref="eventDetailsTarget" class="mt-4">
           <EventDetails data-testid="selected-event-details" :event="latest" :context="eventContext" :lang="lang" />
+          <CausalTrace :run-id="selected" :sequence="latest.sequence" :lang="lang" @event="showCausalEvent" />
+          <section v-if="inheritedFrame" class="space-y-2 rounded bg-slate-50 p-3 text-sm"
+            :aria-label="lang === 'zh' ? '授权祖先快照' : 'Authorized ancestor snapshot'">
+            <h4 class="font-semibold">{{ lang === 'zh' ? '授权祖先快照' : 'Authorized ancestor snapshot' }} #{{ inheritedFrame.point.sequence }}</h4>
+            <p>T{{ inheritedFrame.state.simulationTime }} · {{ t.version }} {{ inheritedFrame.state.version }}</p>
+            <details><summary>{{ lang === 'zh' ? '可见对象和关系' : 'Visible objects and relations' }}</summary>
+              <pre class="max-h-60 overflow-auto">{{ JSON.stringify({ entities: inheritedFrame.state.entities, relations: inheritedFrame.state.relations }, null, 2) }}</pre>
+            </details>
+          </section>
         </div>
       </article>
         <aside class="panel min-w-0 self-start xl:max-h-[780px] xl:overflow-auto" :aria-label="t.agents">

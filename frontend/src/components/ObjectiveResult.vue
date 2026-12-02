@@ -7,9 +7,14 @@ const props = defineProps<{ objective: string; maxSteps: number; events: RunEven
 const emit = defineEmits<{ evidence: [sequence: number] }>();
 const text = (zh: string, en: string) => props.lang === 'zh' ? zh : en;
 const title = computed(() => text('目标与推演结果', 'Objective results'));
-const outcome = computed(() => [...props.events].reverse().find(event => event.eventType === 'SCENARIO_EVALUATED')?.payload.outcome as BusinessOutcome | undefined);
+const evaluation = computed(() => [...props.events].reverse().find(event => event.eventType === 'SCENARIO_EVALUATED'));
+const outcome = computed(() => evaluation.value?.payload.outcome as BusinessOutcome | undefined);
 const reviewEvent = computed(() => props.events.find(event => event.eventType === 'OBJECTIVE_REVIEWED'));
 const review = computed(() => reviewEvent.value?.payload.review as ObjectiveReview | undefined);
+const objectiveStatus = computed(() => [...props.events].reverse()
+  .filter(event => event.eventType === 'RUN_COMPLETED' || event.eventType === 'SCENARIO_EVALUATED')
+  .map(event => event.payload.objectiveStatus).find(value => typeof value === 'string'));
+const recordedProof = computed(() => props.events.some(event => event.eventType === 'OBJECTIVE_COMPLETION_RECORDED'));
 const conclusion = computed(() => readableNarrative(review.value?.conclusion, props.lang, props.context));
 const limitations = computed(() => readableNarrative(review.value?.limitations, props.lang, props.context));
 const history = computed(() => readableNarrative(review.value?.history ?? undefined, props.lang, props.context));
@@ -33,10 +38,16 @@ const evidenceText = (value: unknown) => typeof value === 'string' ? value : JSO
     <p class="mt-1 text-xs text-slate-600">{{ outcome
       ? text(`第 ${outcome.evaluatedRound} 轮结束后判定`, `Evaluated after round ${outcome.evaluatedRound}`)
       : text(`最迟在第 ${maxSteps} 轮结束时判定`, `Evaluation by the end of round ${maxSteps}`) }}</p>
+    <p v-if="objectiveStatus || recordedProof" class="mt-1 text-sm" role="status">
+      {{ text('文字目标状态', 'Text objective status') }} ·
+      {{ objectiveStatus ?? text('已记录可核验证明，等待运行判定', 'Verifiable proof recorded; awaiting run evaluation') }}
+    </p>
     <div class="mt-4 grid gap-3 xl:grid-cols-2">
       <article class="min-w-0 rounded border border-slate-200 p-3">
         <h4 class="font-medium">{{ text('引擎判定', 'Engine verdict') }}</h4>
         <p class="mt-2 text-sm" role="status">{{ verdict }}<span v-if="outcome" class="ml-2 text-xs text-slate-600">{{ text('状态版本', 'State version') }} {{ outcome.version }}</span></p>
+        <p v-if="outcome" class="text-xs text-slate-600">{{ text('实际评价时点', 'Actual evaluation tick') }}
+          T{{ evaluation?.simulationTime }}</p>
         <ul v-if="outcome?.conditions.length" class="mt-2 space-y-2 text-sm">
           <li v-for="condition in outcome.conditions" :key="condition.id" class="rounded bg-slate-50 p-2 break-words">
             <p>{{ lang === 'zh' ? condition.nameZh : condition.nameEn }} · {{ condition.error ? text('计算失败', 'Error') : condition.satisfied ? text('满足', 'Met') : text('未满足', 'Unmet') }}</p>

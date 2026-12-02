@@ -246,3 +246,16 @@ V7 仅新增计时与原因字段，不清理数据、不改写历史事件。�
 路径排名契约明确固定终点或全部可达终点，并约束起点、不同对象计数指标、对象类型及已指定的最大跳数。`GRAPH_QUERY_RESULT.effectiveArguments` 记录计算及缓存使用的参数。全部可达终点要求省略 `to`，固定终点要求匹配 `to`。全终点查询仅返回全域最优及并列项，服务端用指定终点查询验证该终点的排名。证明不充分时，延后事件可包含 `remediation`，给出补查条件。
 
 已配置只读来源的文字目标可以在 `evaluationPolicy` 中声明 `objectiveScope="EXTERNAL_GRAPH"`，并提供 `externalExistence` 对象，包含 `providerCode` 和 `externalId`。这是指定记录的正向存在性要求。只有该来源的授权 `GET_ENTITY` 审计确实返回该记录且来源版本、运行版本、覆盖修订和接收角色均可核对时，才能使用该事件编号完成目标。缺少记录的结果不构成不存在的证明。外部来源的 `COMPLETE` 仅适用于其声明的返回范围。
+## 第六阶段工作台补充接口
+
+以下接口沿用现有登录会话。知识接口还要求调用人属于该运行冻结的知识操作员范围。
+
+| 路径 | 用途和限制 |
+| --- | --- |
+| `POST /api/scenario-objectives/preview` | 接收 `worldId`、`objective` 和可选 `objectiveScope`，复用服务端解析器和已选世界的本体。响应包含解析状态、范围、证明、绑定、时点和原因。 |
+| `GET /api/runs/{id}/workbench` | 读取冻结评价配置、模拟时间、轮次、图谱版本、事件游标、覆盖修订及待办数。历史运行缺少已保存契约时，相应字段为空。 |
+| `GET /api/runs/{id}/causality?sequence=&depth=&limit=&offset=` | 从该运行的已持久化坐标查询原因和后果。深度允许 0 至 5，单次查询及总遍历最多保留 50 个可见节点。使用 `nextOffset` 继续查询，`restricted` 仅表示存在不可见或不在该分支内的关联。 |
+| `GET /api/runs/{id}/causal-snapshot?origin=&sequence=` | 读取来源运行在该事件的授权历史投影。当前分支仅能查看祖先继承截点及以前的事件。 |
+| `GET /api/runs/{id}/knowledge/settings` | 返回该操作员可用的已注册来源、待审候选与查询上限。 |
+| `GET /api/runs/{id}/knowledge/candidates/{candidateId}/preview` | 返回服务端可复核的映射结果、冲突、字段变化、拟授权及版本约束。导入继续通过已有审批接口。 |
+| `GET /api/runs/{id}/knowledge/provenance?objectId=&sequence=` | 可选 `sequence` 限定当前运行切点，分支自动包含继承截点的来源。关系使用 `relation:{id}`。 |

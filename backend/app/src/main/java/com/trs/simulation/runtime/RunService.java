@@ -425,6 +425,89 @@ public class RunService {
         return store.events(id, after);
     }
 
+    /** Identifies an event in its own durable run log. @author czhcc-trsdsj\codexsandboxoffline */
+    public record EventCoordinate(String runId, long sequence) {}
+
+    /** Projects an authorized event and the link through which it was reached. @author czhcc-trsdsj\codexsandboxoffline */
+    public record CausalNode(
+            EventCoordinate event,
+            EventCoordinate via,
+            String edge,
+            String eventType,
+            long simulationTime,
+            Map<String, Object> metadata) {}
+
+    /** Reports visible causal nodes and safe completeness indicators. @author czhcc-trsdsj\codexsandboxoffline */
+    public record CausalTrace(List<CausalNode> nodes, boolean truncated, boolean restricted, Integer nextOffset) {}
+
+    /** Traces durable causes and effects within one authorized run lineage. @author czhcc-trsdsj\codexsandboxoffline */
+    public synchronized CausalTrace causality(String id, long sequence, int depth, int limit) {
+        return new CausalTraceReader(db, store).read(id, sequence, depth, limit);
+    }
+
+    /** Pages only visible results in the bounded traversal. @author czhcc-trsdsj\codexsandboxoffline */
+    public synchronized CausalTrace causalPage(String id, long sequence, int depth, int limit, int offset) {
+        if (limit < 1 || limit > 50 || offset < 0 || offset >= 50)
+            throw new IllegalArgumentException("Invalid causal page");
+        int end = Math.min(50, offset + limit);
+        var trace = causality(id, sequence, depth, Math.min(50, end + 1));
+        int size = trace.nodes().size();
+        return new CausalTrace(
+                trace.nodes().subList(Math.min(offset, size), Math.min(end, size)),
+                trace.truncated() || size > end,
+                trace.restricted(),
+                size > end ? end : null);
+    }
+
+    /** Projects a historical coordinate only within the requesting run's visible ancestry. @author czhcc-trsdsj\codexsandboxoffline */
+    public synchronized State causalSnapshot(String id, String ancestor, long sequence) {
+        return new CausalTraceReader(db, store).snapshot(id, ancestor, sequence);
+    }
+
+    /** Reads persisted state, work counts and the frozen objective without executing business logic. @author czhcc-trsdsj\codexsandboxoffline */
+    public synchronized Map<String, Object> workbench(String id) {
+        var run = get(id);
+        var scene = store.storedScenario(id);
+        var current = state(id);
+        var result = new java.util.LinkedHashMap<String, Object>();
+        result.put("runId", id);
+        result.put("eventSequence", store.eventCount(id));
+        result.put("simulationTime", current.simulationTime());
+        result.put("stateVersion", current.version());
+        result.put("round", run.step());
+        result.put("status", run.status());
+        result.put("terminationReason", run.terminationReason());
+        result.put("coverage", store.knowledgeCoverage(id));
+        result.put("pendingReasoning", requests.unfinished(id));
+        result.put("awaitingKnowledgeApproval", store.pendingKnowledgeReview(id));
+        result.put("mode", scene.eventDriven() ? "EVENT_DRIVEN" : "TASK_DRIVEN");
+        var work = scene.eventDriven() ? eventClock.queue(id) : List.<Map<String, Object>>of();
+        var pending = work.stream()
+                .filter(item ->
+                        List.of("PENDING", "PROCESSING", "AWAITING_ACTION").contains(item.get("status")))
+                .toList();
+        result.put(
+                "pendingRules",
+                pending.stream()
+                        .filter(item -> "AUTO_ACTION".equals(item.get("type")))
+                        .count());
+        result.put(
+                "pendingEvents",
+                pending.stream()
+                        .filter(item -> !"AUTO_ACTION".equals(item.get("type")))
+                        .count());
+        result.put("evaluationPolicy", scene.evaluationPolicy());
+        result.put(
+                "queueState",
+                !pending.isEmpty()
+                                || requests.unfinished(id) > 0
+                                || reasoning.pending(id) != null
+                                || !scene.eventDriven() && scheduler.pendingEvents(id) > 0
+                        ? "PENDING"
+                        : "QUIESCENT");
+        return result;
+    }
+
     /** Reports strict scheduling metadata and work status without executing the queue. @author czhcc-trsdsj\codexsandboxoffline */
     public synchronized Map<String, Object> scheduling(String id) {
         var scene = store.scopedScenario(id);

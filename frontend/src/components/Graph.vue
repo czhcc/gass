@@ -11,7 +11,7 @@ const props = withDefaults(
   }>(),
   { lang: "zh", highlightId: "" },
 );
-const emit = defineEmits<{ select: [id: string] }>();
+const emit = defineEmits<{ select: [id: string]; relation: [id: string] }>();
 const element = ref<HTMLDivElement>();
 let graph: cytoscape.Core | undefined;
 let resize: ResizeObserver | undefined;
@@ -94,6 +94,7 @@ function update() {
       ],
     });
     graph.on("tap", "node", (e) => emit("select", e.target.id()));
+    graph.on("tap", "edge", (e) => emit("relation", e.target.id()));
   }
   const next = [
     ...props.world.entities.map((e) => ({

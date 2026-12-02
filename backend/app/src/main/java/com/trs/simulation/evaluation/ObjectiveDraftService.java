@@ -17,6 +17,7 @@ import java.time.Duration;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Semaphore;
 import java.util.concurrent.TimeUnit;
@@ -38,6 +39,16 @@ public class ObjectiveDraftService {
         this.worlds = worlds;
         this.models = models;
         this.profiles = profiles;
+    }
+
+    /** Describes the editable objective without selecting a model or persisting a scenario. @author czhcc-trsdsj\codexsandboxoffline */
+    public com.trs.simulation.contract.ObjectiveContract preview(String worldId, String objective, String scope) {
+        ScenarioProfiles.validateObjective(objective);
+        if (worldId == null || worldId.isBlank()) throw new IllegalArgumentException("Select a world");
+        if (scope != null && !Set.of("RUN_GRAPH", "EXTERNAL_GRAPH").contains(scope))
+            throw new IllegalArgumentException("Unknown objective scope");
+        var world = worlds.get(worldId);
+        return ObjectiveContractResolver.preview(objective, world.entities(), world.entityTypes(), scope);
     }
 
     /** Produces and validates a draft without writing a scenario or running actions. @author czhcc-trsdsj\codexsandboxoffline */

@@ -33,6 +33,19 @@ public class KnowledgeExpansionController {
     /** 确认导入时只接收服务端候选 ID。 @author czhcc-trsdsj\codexsandboxoffline */
     public record Import(String candidateId) {}
 
+    /** Lists operator-visible sources and pending candidates. @author czhcc-trsdsj\codexsandboxoffline */
+    @GetMapping("/settings")
+    public KnowledgeExpansionService.WorkbenchSettings settings(@PathVariable String runId, HttpSession session) {
+        return service.settings(runId, (String) session.getAttribute("username"));
+    }
+
+    /** Previews the server mapping of a particular candidate. @author czhcc-trsdsj\codexsandboxoffline */
+    @GetMapping("/candidates/{id}/preview")
+    public KnowledgeExpansionService.CandidatePreview preview(
+            @PathVariable String runId, @PathVariable String id, HttpSession session) {
+        return service.preview(runId, (String) session.getAttribute("username"), id);
+    }
+
     /** 查询外部图谱，不修改运行图谱。 @author czhcc-trsdsj\codexsandboxoffline */
     @PostMapping("/query")
     public Candidate query(@PathVariable String runId, @RequestBody Search request, HttpSession session) {
@@ -69,7 +82,11 @@ public class KnowledgeExpansionController {
 
     /** 查询指定对象的持久外部字段来源。 @author czhcc-trsdsj\codexsandboxoffline */
     @GetMapping("/provenance")
-    public List<Provenance> provenance(@PathVariable String runId, @RequestParam String objectId, HttpSession session) {
-        return service.provenance(runId, (String) session.getAttribute("username"), objectId);
+    public List<Provenance> provenance(
+            @PathVariable String runId,
+            @RequestParam String objectId,
+            @RequestParam(required = false) Long sequence,
+            HttpSession session) {
+        return service.provenance(runId, (String) session.getAttribute("username"), objectId, sequence);
     }
 }

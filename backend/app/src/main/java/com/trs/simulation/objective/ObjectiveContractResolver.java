@@ -106,6 +106,12 @@ public final class ObjectiveContractResolver {
         return resolve(objective, null, true, initial, Set.of(), entityTypes(initial));
     }
 
+    /** Resolves the draft against configured scope and the selected world's ontology. @author czhcc-trsdsj\codexsandboxoffline */
+    public static ObjectiveContract preview(String objective, List<Entity> initial, List<String> types, String scope) {
+        var policy = scope == null ? null : new EvaluationPolicy(null, null, null, null, null, null, null, scope);
+        return resolve(objective, policy, false, initial, Set.of(), types);
+    }
+
     /** Summarizes the old objectiveScope API without making a completion decision. @author czhcc-trsdsj\codexsandboxoffline */
     public static Scope scopeHint(String declared, String objective, boolean expansionEnabled) {
         var policy = new EvaluationPolicy(null, null, null, null, null, null, null, declared);
