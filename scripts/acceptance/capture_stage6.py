@@ -254,10 +254,11 @@ def runtime_steps(repo, source, definition, output, values, tools, env, perform)
     contract = definition.get("proof", {})
     product_browser = contract.get("browser", {}).get("profile") == product.PROFILE
     product_recovery = contract.get("recovery", {}).get("profile") == product.PROFILE
+    reasoning_recovery = product.uses_reasoning_recovery(definition)
     if product_browser or product_recovery:
         from secrets import token_hex
         local_password = token_hex(24)
-    recovery_run = intervention = None
+    recovery_run = intervention = previous_reasoning = None
     record = {"schemaVersion": 1, "builds": {}, "cycles": []}
     for role, config in runtime["builds"].items():
         path = scoped(repo, config["artifact"])
@@ -315,7 +316,15 @@ def runtime_steps(repo, source, definition, output, values, tools, env, perform)
                     service["artifactSha256"] = record["builds"][role]["sha256"]
             backend = cycle_env["STAGE6_BACKEND_URL"]
             observations = {}
-            if product_recovery:
+            if reasoning_recovery:
+                client, _cookie, authenticated = product.login(backend, local_password)
+                observations["productAuthentication"] = authenticated
+                product.validate_recovery(contract["recovery"])
+                measured = product.reasoning_recovery_cycle(repo, client, backend, db, previous_reasoning)
+                observations["productReasoningRecovery"] = measured
+                cycle_env["STAGE6_RECOVERY_RUNS"] = json.dumps({key: row["run"] for key, row in measured["cases"].items()})
+                previous_reasoning = measured
+            elif product_recovery:
                 client, _cookie, authenticated = product.login(backend, local_password)
                 observations["productAuthentication"] = authenticated
                 measured, recovery_run, intervention = product.recovery_step(
@@ -408,6 +417,11 @@ def execute(repo, request, output, tools):
     if "runtime" in definition:
         exit_code, runtime = runtime_steps(repo, identity["sourceCommit"], definition, output, values, tools, env, perform)
         steps = [cycle["command"] for cycle in runtime["cycles"]]
+        if exit_code == 0 and product.uses_reasoning_recovery(definition):
+            product.verify_reasoning_recovery({cycle["number"]: cycle for cycle in runtime["cycles"]})
+            if not product.reasoning_assertions_supported(definition["proof"]["assertions"]):
+                print("Managed S6-18 and individual S6-19 checkpoints captured. Other recovery assertions remain blocked.")
+                exit_code = 2
         if exit_code == 0:
             product.write_reports(identity, definition, runtime, output, write_json, file_digest)
     else:

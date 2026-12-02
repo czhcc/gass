@@ -6,7 +6,7 @@ import re
 from urllib.parse import urlsplit
 
 import stage_gate as gate
-from stage6_binding import CLAIM_CASES, CLAIM_EVENT
+from stage6_binding import CLAIM_CASES, CLAIM_EVENT, device_lifecycle
 
 
 def verify_overall(result, review):
@@ -254,8 +254,13 @@ DEVICE_AUDIT_EVENTS = {
 }
 
 
-def validate_device_event_match(contract, *, allow_claim=False):
-    gate.require(isinstance(contract, dict) and contract.keys() == {"mode", "required", "forbidden", "auxiliary"}
+def validate_device_event_match(contract, *, allow_claim=False, case_id=None):
+    keys = {"mode", "required", "forbidden", "auxiliary"}
+    if isinstance(contract, dict) and "lifecycle" in contract:
+        gate.require(case_id in CLAIM_CASES and contract["lifecycle"] == device_lifecycle(case_id),
+                     "device lifecycle is not authorized for this assertion")
+        keys.add("lifecycle")
+    gate.require(isinstance(contract, dict) and contract.keys() == keys
                  and contract["mode"] == "key-business-events", "unknown device event match mode")
 
     def valid_match(match, *, timed):
@@ -374,24 +379,221 @@ def verify_claims(events, witness):
                  "durable claim is missing from the journal")
 
 
-def check_device_events(contract, events, run, tail, final_time, *, case_id=None, claim_witness=None):
-    validate_device_event_match(contract, allow_claim=case_id in CLAIM_CASES)
+def verify_device_lifecycle(events, run, mode, witness):
+    """Bind the seven device cases to the durable approval and reasoning identities."""
+    gate.require(mode in {"through-import", "through-activation"}
+                 and required_fields(witness, {"tasks", "candidates", "imports", "actions", "operators", "agents", "rules"})
+                 and witness["operators"] == ["s6-operator"],
+                 "managed device lifecycle snapshot is missing")
+    tasks = gate.index_by_id(witness["tasks"], "device task")
+    candidates = gate.index_by_id(witness["candidates"], "device candidate")
+    imports = gate.index_by_id(witness["imports"], "device import")
+    roles = gate.index_by_id(witness["agents"], "frozen device role")
+
+    def one(kind, predicate=lambda event: True):
+        rows = [event for event in events if event["eventType"] == kind and event["simulationTime"] == 1
+                and predicate(event)]
+        gate.require(len(rows) == 1, f"expected one matching device {kind} at T1")
+        return rows[0]
+
+    def payload(event):
+        return event["payload"]
+
+    def ordered(*rows):
+        return all(left["sequence"] < right["sequence"] for left, right in zip(rows, rows[1:]))
+
+    def task_event(task, field, kind):
+        sequence = task[field]
+        gate.require(type(sequence) is int and 0 < sequence <= len(events), "device task event is missing")
+        event = events[sequence - 1]
+        gate.require(projection(event, {"eventType": kind, "agentId": task["actor"], "simulationTime": 1,
+                                        "payload": {"taskId": task["id"]}}),
+                     "device task identity does not match the durable journal")
+        if field == "completed":
+            gate.require(one(kind, lambda row: payload(row).get("taskId") == task["id"]) == event
+                         and payload(event).get("status") == task["status"],
+                         "device task completion was duplicated or disagrees with its terminal state")
+        return event
+
+    def graph_query(task, scope, edges, coverage):
+        event = one("GRAPH_QUERY_RESULT", lambda row: payload(row).get("taskId") == task["id"])
+        expected = {"taskId": task["id"], "parentTaskId": task["parent"], "scopeIds": scope,
+                    "tool": "graph_subgraph", "reused": False,
+                    "effectiveArguments": {"entityId": "", "depth": 2, "limit": 50, "offset": 0},
+                    "result": {"version": task["input"], "coverageRevision": coverage, "truncated": False,
+                               "externalCoverage": "UNKNOWN"}}
+        result = payload(event).get("result", {})
+        gate.require(event["agentId"] == task["actor"] and projection(payload(event), expected)
+                     and {row["id"] for row in result["entities"]} == set(scope)
+                     and {(row["sourceId"], row["targetId"]) for row in result["relations"]} == edges
+                     and ordered(task_event(task, "started", "SUBTASK_DISPATCHED"), event,
+                                 task_event(task, "completed", "SUBTASK_COMPLETED")),
+                     "device graph evidence has the wrong arguments, authority, version or relations")
+        return event
+
+    request = one("REASONING_REQUEST_ENQUEUED")
+    request_id = payload(request)["requestId"]
+    first = one(CLAIM_EVENT, lambda row: projection(payload(row), {"requestId": request_id, "inputVersion": 2,
+                                                                    "coverageRevision": 0}))
+    round_id = payload(first)["round"]
+    approval = one("KNOWLEDGE_APPROVAL_REQUESTED")
+    candidate_id = payload(approval)["candidateId"]
+    provider = "s6-device-readonly-fixture"
+    candidate = candidates.get(candidate_id)
+    worker = tasks.get(payload(approval)["taskId"])
+    gate.require(projection(candidate, {"provider": provider, "actor": "s6-provider-query", "version": 2,
+                                        "task": payload(approval)["taskId"], "coverage": 0, "requested": 1})
+                 and projection(worker, {"actor": candidate["actor"], "round": round_id, "input": 2})
+                 and projection(roles.get("s6-provider-query"), {"visibleEntityIds": ["C"], "allowedActions": []})
+                 and approval["agentId"] == worker["actor"] and payload(approval)["providerCode"] == provider,
+                 "device approval candidate or task has the wrong authority")
+    master = tasks.get(worker["parent"])
+    gate.require(projection(master, {"parent": None, "actor": "s6-master", "round": round_id, "input": 2,
+                                    "output": 2, "status": "SUCCEEDED"}) and first["agentId"] == master["actor"],
+                 "pre-approval master does not belong to the request")
+    started, ended = (task_event(master, "started", "MASTER_TASK_STARTED"),
+                      task_event(master, "completed", "MASTER_TASK_COMPLETED"))
+    lookup = one("EXTERNAL_GRAPH_QUERY")
+    gate.require(projection(payload(lookup), {"actor": worker["actor"], "taskId": worker["id"],
+                                             "candidateId": candidate_id, "providerCode": provider, "inputVersion": 2,
+                                             "coverageRevision": 0, "existenceWitness": "backup-D",
+                                             "parentAgentId": master["actor"], "sourceVersion": "s6-device-source-r1",
+                                             "scopeIds": ["C"], "coverage": {"queryScope": "AUTHORIZED_EXTERNAL_TASK",
+                                               "completeness": "PARTIAL", "truncated": False, "hasMore": False}}),
+                 "device external witness differs from its approval candidate")
+    local_task = [task for task in tasks.values() if projection(task, {
+        "parent": master["id"], "actor": "s6-query", "input": 2, "round": round_id, "status": "SUCCEEDED"})]
+    gate.require(len(local_task) == 1, "device dependency task is missing or duplicated")
+    gate.require(projection(roles.get("s6-query"), {"visibleEntityIds": ["A", "B", "C"], "allowedActions": []}),
+                 "device dependency task has the wrong frozen authority")
+    local = graph_query(local_task[0], ["A", "B", "C"], {("A", "B"), ("B", "C")}, 0)
+    waiting = one("REASONING_REQUEST_WAITING_INPUT")
+    resolution = one("KNOWLEDGE_APPROVAL_RESOLVED")
+    expanded = one("WORLD_EXPANDED")
+    gate.require(ordered(request, first, started, local, task_event(worker, "started", "SUBTASK_DISPATCHED"), lookup,
+                         approval, task_event(worker, "completed", "SUBTASK_COMPLETED"), ended, waiting, resolution, expanded)
+                 and projection(payload(waiting), {"requestId": request_id, "round": round_id, "stateVersion": 2})
+                 and waiting["agentId"] == master["actor"]
+                 and projection(payload(resolution), {"decision": "APPROVED", "approvedBy": "s6-operator",
+                                                      "candidateId": candidate_id,
+                                                      "causeEventRef": {"runId": run, "sequence": approval["sequence"]}})
+                 and projection(payload(expanded), {"receiptId": candidate_id, "providerCode": provider, "version": 3,
+                                                    "changed": True, "approvedBy": "s6-operator",
+                                                    "origin": "EXTERNAL_IMPORT"})
+                 and set(imports) == {candidate_id}
+                 and projection(imports[candidate_id], {"sequence": expanded["sequence"], "provider": provider,
+                                                        "receipt": {"stateVersion": 3, "simulationTime": 1,
+                                                                    "coverage": {"completeness": "PARTIAL"}}}),
+                 "device approval must precede a unique durable import for the same candidate")
+    bound = {"approval-request": approval["sequence"], "local-graph": local["sequence"]}
+    consumed = {ended["sequence"], waiting["sequence"]}
+    names = {"propagate-b", "settle-c", "restore-c", "request-backup"}
+    rules = [rule for rule in witness["rules"] if rule["name"] in names]
+    gate.require(len(rules) == len(names) and {rule["name"] for rule in rules} == names
+                 and len({rule["id"] for rule in rules}) == len(names)
+                 and all(rule["revision"] == 1 for rule in rules), "device rule identity differs from frozen publication")
+    identities = {"ruleId": {rule["name"]: rule["id"] for rule in rules}, "commandId": {}}
+    activations = [row for row in events if row["eventType"] == "ACTION_ACCEPTED"
+                   and payload(row).get("actionType") == "ACTIVATE_BACKUP_D"]
+    if mode == "through-import":
+        gate.require(not activations and events[-1] == expanded, "device import cutoff contains later effects")
+    else:
+        gate.require(len(activations) == 1, "device must commit exactly one activation")
+        accepted, = activations
+        second = one(CLAIM_EVENT, lambda row: projection(payload(row), {"requestId": request_id, "round": round_id,
+                           "inputVersion": 3, "coverageRevision": expanded["sequence"]}))
+        receipt = one("ACTION_TASK_RECEIPT", lambda row: payload(row).get("actionType") == "ACTIVATE_BACKUP_D")
+        action = tasks.get(payload(receipt)["taskId"])
+        backup = imports[candidate_id]["identities"]["entities"]["backup-D"]
+        gate.require(isinstance(backup, str) and backup not in {"A", "B", "C", "E"}
+                     and projection(imports[candidate_id]["receipt"], {
+                         "readers": {"s6-action": [backup]}, "actionRoles": {"s6-action": [backup]}})
+                     and projection(roles.get("s6-action"), {
+                         "visibleEntityIds": ["C"], "allowedActions": ["ACTIVATE_BACKUP_D"]})
+                     and projection(action, {"actor": "s6-action", "round": round_id, "input": 3, "output": 4,
+                                             "status": "SUCCEEDED"}),
+                     "device activation lacks the frozen Worker permission")
+        second_master = tasks.get(action["parent"])
+        gate.require(projection(second_master, {"parent": None, "actor": master["actor"], "round": round_id, "input": 3,
+                                                "output": 4, "status": "SUCCEEDED"})
+                     and second["agentId"] == master["actor"] and second_master["id"] != master["id"],
+                     "post-approval master is not a distinct task for the same round")
+        begin = task_event(second_master, "started", "MASTER_TASK_STARTED")
+        completed = task_event(second_master, "completed", "MASTER_TASK_COMPLETED")
+        activation_read = graph_query(action, ["C", backup], {(backup, "C")}, expanded["sequence"])
+        final = one("REASONING_REQUEST_COMPLETED")
+        action_id = payload(receipt)["actionRunId"]
+        durable = [row for row in witness["actions"] if row["actionRunId"] == action_id]
+        gate.require(ordered(expanded, second, begin, activation_read, accepted, receipt,
+                             task_event(action, "completed", "SUBTASK_COMPLETED"), completed, final)
+                     and projection(payload(final), {"requestId": request_id, "round": round_id, "stateVersion": 4})
+                     and final["agentId"] == master["actor"]
+                     and all(row["agentId"] == action["actor"] and projection(payload(row), {
+                         "commandId": payload(receipt)["commandId"], "targetId": backup, "inputVersion": 3,
+                         "outputVersion": 4, "actorId": action["actor"], "actionOrigin": "AGENT_ACTION",
+                         "actionRunId": action_id, "taskId": action["id"]})
+                             for row in (accepted, receipt))
+                     and payload(receipt)["accepted"] is True
+                     and len(durable) == 1 and projection(durable[0], {"command": payload(receipt)["commandId"],
+                             "origin": "AGENT_ACTION", "time": 1, "version": 4, "request": {"actorId": action["actor"],
+                             "decision": {"actionType": "ACTIVATE_BACKUP_D", "targetId": backup, "targetKind": "ENTITY"}}}),
+                     "device activation and completion must match the authorized durable receipt")
+        bound["master-complete"] = completed["sequence"]
+        identities["commandId"]["s6-device-activate-d"] = payload(receipt)["commandId"]
+        consumed.update((begin["sequence"], activation_read["sequence"], final["sequence"]))
+    queued = one("REASONING_ROUND_QUEUED")
+    start_round = one("REASONING_ROUND_STARTED")
+    audits = [queued, start_round]
+    gate.require(ordered(request, queued, start_round, first), "device audit round is out of order")
+    if mode == "through-activation":
+        finished = one("REASONING_ROUND_FINISHED")
+        gate.require(ordered(final, finished), "device audit round finished before the durable request")
+        audits.append(finished)
+    for event in audits:
+        gate.require(projection(payload(event), {"round": round_id, "inputVersion": 2}), "device audit round differs")
+        consumed.add(event["sequence"])
+    return bound, consumed, identities
+
+
+def check_device_events(contract, events, run, tail, final_time, *, case_id=None, claim_witness=None,
+                        lifecycle_witness=None):
+    validate_device_event_match(contract, allow_claim=case_id in CLAIM_CASES, case_id=case_id)
     gate.require(isinstance(events, list) and events and type(tail) is int and tail == len(events)
                  and type(final_time) is int and final_time >= 0,
                  "device event journal is incomplete at the observed database position")
-    rules = contract["required"]
-    matches = [[] for _ in rules]
-    previous = -1
     for sequence, event in enumerate(events, 1):
         gate.require(projection(event, {"runId": run, "sequence": sequence})
                      and isinstance(event.get("eventType"), str) and type(event.get("simulationTime")) is int
+                     and isinstance(event.get("payload"), dict)
                      and 0 <= event["simulationTime"] <= final_time, "device event journal identity or order differs")
         gate.require(not any(projection(event, rule) for rule in contract["forbidden"]), "forbidden device event")
-        indexes = [index for index, rule in enumerate(rules) if projection(event, rule["match"])]
+    bound, consumed, identities = {}, set(), {}
+    if "lifecycle" in contract:
+        verify_claims(events, claim_witness)
+        bound, consumed, identities = verify_device_lifecycle(events, run, contract["lifecycle"], lifecycle_witness)
+    rules = []
+    for rule in contract["required"]:
+        match = rule["match"]
+        if "payload" in match and identities:
+            values = {field: identities.get(field, {}).get(value, value) if isinstance(value, str) else value
+                      for field, value in match["payload"].items()}
+            match = {**match, "payload": values}
+        rules.append({**rule, "match": match})
+    resolved_order = {"approval-request", "master-complete"} & bound.keys()
+    matches = [[] for _ in rules]
+    previous = -1
+    for sequence, event in enumerate(events, 1):
+        indexes = [index for index, rule in enumerate(rules)
+                   if bound.get(rule["id"], sequence) == sequence and projection(event, rule["match"])]
         if not indexes:
-            gate.require(event["eventType"] in contract["auxiliary"], "unapproved device event")
+            gate.require(sequence in consumed or event["eventType"] in contract["auxiliary"],
+                         f"unapproved device event {event['eventType']} at sequence {sequence}")
             continue
-        gate.require(len(indexes) == 1 and indexes[0] >= previous, "ambiguous or out-of-order device event")
+        if len(indexes) == 1 and rules[indexes[0]]["id"] in resolved_order:
+            matches[indexes[0]].append(event)
+            continue
+        gate.require(len(indexes) == 1 and indexes[0] >= previous,
+                     f"ambiguous or out-of-order device event {event['eventType']} at sequence {sequence}")
         previous = indexes[0]
         matches[previous].append(event)
 
@@ -402,7 +604,7 @@ def check_device_events(contract, events, run, tail, final_time, *, case_id=None
             expected = {"payload": {"causeEventRef": {"runId": run, "sequence": causes[rule["causedBy"]]}}}
             gate.require(all(projection(event, expected) for event in entries), "device event causal reference differs")
         causes[rule["id"]] = entries[0]["sequence"]
-    if CLAIM_EVENT in contract["auxiliary"]:
+    if CLAIM_EVENT in contract["auxiliary"] and "lifecycle" not in contract:
         verify_claims(events, claim_witness)
 
 
@@ -434,7 +636,7 @@ def validate_state(contract, minimum, *, sample):
             roles = {"events", "receipts", "query"}
             if "eventMatch" in case:
                 gate.require(not expected["after"].keys() & roles, "device event matching modes cannot be combined")
-                validate_device_event_match(case["eventMatch"], allow_claim=ident in CLAIM_CASES)
+                validate_device_event_match(case["eventMatch"], allow_claim=ident in CLAIM_CASES, case_id=ident)
             else:
                 gate.require(any(isinstance(expected["after"].get(role), list) and expected["after"][role]
                                  for role in roles), "device state measurement roles require before and after observations")

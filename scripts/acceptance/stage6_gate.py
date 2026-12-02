@@ -603,7 +603,15 @@ def verify_content(capture, reports, definition, logs):
         else:
             verify_browser_facts(contract, cycles[1], validated, facts)
         sources.update(reports["BROWSER_TRACE"] | reports["HTTP_SSE_TRACE"])
-    if contract.get("recovery", {}).get("profile") == product.PROFILE:
+    if product.uses_reasoning_recovery(definition):
+        recovery_facts = product.reasoning_recovery_facts(contract["assertions"], cycles)
+        for number, cycle in cycles.items():
+            gate.require(validated["STATE_TRACE"][number] == [cycle["observed"]["productReasoningRecovery"]],
+                         "managed reasoning trace differs from independently observed execution")
+        for ident, observations in recovery_facts.items():
+            facts[ident].update(observations)
+        sources.update(reports["STATE_TRACE"])
+    elif contract.get("recovery", {}).get("profile") == product.PROFILE:
         recovery_facts = product.receipt_recovery_facts(contract["assertions"])
         product.verify_recovery(contract["recovery"], cycles)
         for number, cycle in cycles.items():

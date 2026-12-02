@@ -15,11 +15,13 @@ STAGE_PATH = PurePosixPath("docs/development/acceptance/stage-06")
 BUSINESS_FILE = (STAGE_PATH / "business-contract.json").as_posix()
 CLAIM_EVENT = "REASONING_REQUEST_CLAIMED"
 CLAIM_AMENDMENT = "claim-audit-amendment-01"
+DEVICE_AMENDMENT = "device-event-adjudication-02"
 CLAIM_CASES = frozenset({
     "e2e-n-observed", "e2e-n-unaffected-E", "s6-35-device-A-B-C-D-E",
     "s6-35-external-import-explicit-approval", "s6-35-observed",
     "s6-36-different-coverage-fork", "s6-38-observed",
 })
+IMPORT_CUTOFF_CASES = {"s6-35-external-import-explicit-approval", "s6-36-different-coverage-fork"}
 MANIFEST_FIELDS = (
     "schemaVersion", "manifestVersion", "stage", "baselineCommit", "baselineRecord", "plans", "scope",
     "previousStages", "prerequisiteRecords", "retrospective", "checks", "conditions", "verification", "execution",
@@ -93,12 +95,29 @@ def load_finalization_approval(repo):
     return gate.load_json(path)
 
 
+def device_lifecycle(case_id):
+    return "through-import" if case_id in IMPORT_CUTOFF_CASES else "through-activation"
+
+
+def revise_device_lifecycle(match, case_id):
+    """Replace just the mutually exclusive legacy event and bind the approved lifecycle."""
+    legacy = [rule for rule in match["required"] if rule["id"] == "legacy-import-request"]
+    gate.require(case_id in CLAIM_CASES and len(legacy) == 1
+                 and legacy[0]["match"]["eventType"] == "EXTERNAL_IMPORT_REQUESTED"
+                 and "lifecycle" not in match, "device lifecycle source differs from the approved amendment")
+    match["required"].remove(legacy[0])
+    match["forbidden"].append({"eventType": "EXTERNAL_IMPORT_REQUESTED"})
+    match["lifecycle"] = device_lifecycle(case_id)
+
+
 def apply_finalization(original, final, owner, approval, earliest, latest):
     """Apply the one owner-approved delta to a copy of the original contract."""
     fields = {"schemaVersion", "stage", "status", "approverRole", "source", "approvedAt",
               "baselineCommit", "contractCommit", "contractSha256", "previousTrustedCommit",
               "infrastructure", "amendment"}
-    gate.require(isinstance(owner, dict) and owner.keys() == fields, "invalid independent finalization approval")
+    revised = isinstance(owner, dict) and owner.get("amendment") == DEVICE_AMENDMENT
+    gate.require(isinstance(owner, dict) and owner.keys() == (fields | {"deviceRulesSha256"} if revised else fields),
+                 "invalid independent finalization approval")
     prior = original["execution"]["infrastructure"]
     next_pin = final["execution"]["infrastructure"]
     gate.require(type(owner["schemaVersion"]) is int and owner["schemaVersion"] == 1
@@ -111,7 +130,7 @@ def apply_finalization(original, final, owner, approval, earliest, latest):
                  and owner["contractSha256"] == approval["contractSha256"]
                  and owner["previousTrustedCommit"] == prior["commit"] != next_pin["commit"]
                  and owner["infrastructure"] == next_pin
-                 and owner["amendment"] == CLAIM_AMENDMENT,
+                 and owner["amendment"] in {CLAIM_AMENDMENT, DEVICE_AMENDMENT},
                  "independent finalization approval identity or chronology differs")
     device = gate.index_by_id(original["verification"], "frozen verification").get("STAGE6-DEVICE-E2E", {})
     state = device.get("capture", {}).get("proof", {}).get("state", {})
@@ -123,6 +142,11 @@ def apply_finalization(original, final, owner, approval, earliest, latest):
         gate.require(match.get("mode") == "key-business-events" and isinstance(match.get("auxiliary"), list)
                      and CLAIM_EVENT not in match["auxiliary"], "claim case identity or mode differs")
         match["auxiliary"].append(CLAIM_EVENT)
+        if revised:
+            revise_device_lifecycle(match, ident)
+    if revised:
+        gate.require(owner["deviceRulesSha256"] == checksum({ident: cases[ident]["eventMatch"] for ident in CLAIM_CASES}),
+                     "independent approval digest differs from the exact seven device rules")
     original["execution"]["infrastructure"] = copy.deepcopy(next_pin)
 
 

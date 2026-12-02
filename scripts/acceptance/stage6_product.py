@@ -136,6 +136,8 @@ def store_point(db, run, history=False, *, journal=False):
             point["eventJournalSha256"] = journal_digest(events)
             if conn.execute("SELECT 1 FROM sqlite_master WHERE name='simulation_agent_request'").fetchone():
                 point["claimWitness"] = request_claim_witness(conn, run)
+                if any(event["eventType"] == "KNOWLEDGE_APPROVAL_REQUESTED" for event in events):
+                    point["deviceLifecycleWitness"] = device_lifecycle_witness(conn, run)
         if history:
             point["runStatus"] = [status, step, active, termination]
 
@@ -191,6 +193,41 @@ def request_claim_witness(connection, run):
                  "lease": lease, "version": version, "coverage": coverage, "attempts": attempts,
                  "agentId": json.loads(spec)["targetAgentId"], "inherited": bool(inherited)}
                 for ident, round_id, due, created, claimed, lease, version, coverage, attempts, spec, inherited in rows]}
+
+
+def device_lifecycle_witness(connection, run):
+    """Read durable task, approval and Action identities from the same snapshot as the journal."""
+    def rows(query):
+        cursor = connection.execute(query, (run,))
+        names = [column[0] for column in cursor.description]
+        return [dict(zip(names, values, strict=True)) for values in cursor]
+
+    tasks = rows("SELECT task_id AS id,parent_task_id AS parent,agent_id AS actor,round,status,"
+                 " input_version AS input,output_version AS output,created_sequence AS started,"
+                 " completed_sequence AS completed,request_json AS request FROM simulation_task"
+                 " WHERE run_id=? ORDER BY task_id")
+    imports = rows("SELECT candidate_id AS id,provider_code AS provider,event_sequence AS sequence,"
+                   " identities_json AS identities,receipt_json AS receipt FROM simulation_knowledge_import"
+                   " WHERE run_id=? ORDER BY import_order")
+    actions = rows("SELECT command_id AS command,action_run_id AS actionRunId,origin,simulation_time AS time,"
+                   " state_version AS version,request_json AS request FROM simulation_action_receipt"
+                   " WHERE run_id=? ORDER BY origin,command_id")
+    for group, keys in ((tasks, ("request",)), (imports, ("identities", "receipt")), (actions, ("request",))):
+        for item in group:
+            for key in keys:
+                item[key] = json.loads(item[key])
+    scenario, rules = connection.execute("SELECT scenario_json,trigger_rules_json FROM simulation_run WHERE id=?",
+                                         (run,)).fetchone()
+    scenario = json.loads(scenario)
+    return {"tasks": tasks, "imports": imports, "actions": actions,
+            "operators": scenario.get("expansionPolicy", {}).get("operators", []),
+            "agents": [{key: agent[key] for key in ("id", "allowedActions", "visibleEntityIds")}
+                       for agent in scenario["agents"]],
+            "rules": [{key: rule[key] for key in ("id", "name", "revision")} for rule in json.loads(rules or "[]")],
+            "candidates": rows("SELECT candidate_id AS id,provider_code AS provider,actor_id AS actor,"
+                               " state_version AS version,task_id AS task,coverage_revision AS coverage,"
+                               " import_requested AS requested FROM simulation_knowledge_candidate"
+                               " WHERE run_id=? ORDER BY candidate_id")}
 
 
 def verify_rest_point(body, before, after, end, events):
@@ -344,7 +381,7 @@ def verify_reconnect(window, rows, proxy, persisted, policy, *, injected):
 
 
 HISTORY_READS = {"state", "replay", "events", "agents", "stream", "evaluation", "outcome", "tasks",
-                 "action-capabilities", "checkpoints"}
+                 "action-capabilities", "checkpoints", "workbench", "reasoning-requests"}
 WORKBENCH_READS = {"/api/auth/me", "/api/runs", "/api/branches", "/api/worlds", "/api/models",
                    "/api/scenarios", "/api/scenario-profiles"}
 
@@ -561,6 +598,315 @@ def receipt_recovery_facts(assertions):
     return {ident: "recovery:" + phase for ident, phase in phases.items()}
 
 
+REASONING_RECOVERY_DRIVER = "review-fixtures/stage-06/jvm-recovery.py"
+RECOVERY_SEED = "docs/development/acceptance/stage-06/6a/fixtures/jvm-request-recovery.py"
+RECOVERY_SEED_SHA256 = "553802446b4c4a2690c3a053cb4168358585b2fc8c12adb277ebdea127f494d1"
+REASONING_FAULTS = {
+    "before-enqueue": ("simulation_agent_request", "INSERT", "1=1"),
+    "before-claim": ("simulation_agent_request", "UPDATE", "OLD.status='PENDING' AND NEW.status='RUNNING'"),
+    "before-model": ("simulation_task", "INSERT", "1=1"),
+    "after-action": ("simulation_event", "INSERT", "NEW.event_type='MASTER_TASK_COMPLETED'"),
+}
+
+
+def uses_reasoning_recovery(definition):
+    return (definition.get("argv") == ["python", REASONING_RECOVERY_DRIVER]
+            and definition.get("proof", {}).get("recovery", {}).get("profile") == PROFILE)
+
+
+def reasoning_assertions_supported(assertions):
+    return assertions == {"s6-18-fault": {"phase": "fault"}, "s6-18-recovered": {"phase": "recovered"}}
+
+
+class ManagedReasoningApi:
+    """Offers the archived seed only an authenticated adapter to this managed JVM."""
+
+    def __init__(self, client, origin):
+        self.client = client
+        self.origin = origin
+
+    def call(self, method, path, body=None, *, key=None):
+        gate.require(method in {"GET", "POST"} and path.startswith("/") and not path.startswith("//"),
+                     "invalid recovery fixture request")
+        return checked(self.client, self.origin, "/api" + path, body={} if method == "POST" and body is None else body,
+                       headers={"Idempotency-Key": key} if key else None)
+
+
+def load_recovery_seed(repo):
+    from types import ModuleType
+
+    path = repo / RECOVERY_SEED
+    raw = path.read_bytes()
+    gate.require(hashlib.sha256(raw).hexdigest() == RECOVERY_SEED_SHA256, "unrecognized managed recovery seed")
+    fixture = ModuleType("frozen_stage6_recovery_seed")
+    fixture.__file__ = str(path)
+    exec(compile(raw, str(path), "exec"), fixture.__dict__)
+    return fixture
+
+
+def reasoning_snapshot(client, origin, db, run):
+    gate.require(re.fullmatch(RUN, run), "invalid observed request run")
+    route = f"/api/runs/{run}"
+    state = checked(client, origin, route + "/state")
+    events = checked(client, origin, route + "/events")
+    requests = checked(client, origin, route + "/reasoning-requests")
+    work = checked(client, origin, route + "/scheduling")["work"]
+    with sqlite3.connect(db.resolve().as_uri() + "?mode=ro", uri=True) as direct:
+        direct.row_factory = sqlite3.Row
+        persisted, = direct.execute("SELECT state_json FROM simulation_run WHERE id=?", (run,)).fetchone()
+        journal = direct.execute("SELECT sequence_no,event_type,simulation_time,agent_id,payload_json "
+                                 "FROM simulation_event WHERE run_id=? ORDER BY sequence_no", (run,)).fetchall()
+        pending = direct.execute("SELECT request_id, status, due_time, round, claimed_sequence, lease_sequence, "
+                                 "completed_sequence, attempts FROM simulation_agent_request WHERE run_id=? ORDER BY enqueue_order",
+                                 (run,)).fetchall()
+        receipts = direct.execute("SELECT origin,command_id,action_run_id,state_version,simulation_time, "
+                                  "json_extract(receipt_json,'$.actionType') AS action, "
+                                  "json_extract(receipt_json,'$.targetId') AS target "
+                                  "FROM simulation_action_receipt WHERE run_id=? ORDER BY state_version,command_id",
+                                  (run,)).fetchall()
+        scheduled = direct.execute("""
+            SELECT event_id AS id, CASE WHEN auto_action=1 THEN 'AUTO_ACTION' ELSE work_kind END AS type,
+                simulation_time AS dueTime, priority, enqueue_sequence AS enqueueSequence, work_status AS status, attempts
+            FROM simulation_scheduled_event WHERE run_id=? ORDER BY simulation_time,priority DESC,enqueue_sequence,event_id
+            """, (run,)).fetchall()
+    gate.require(state == json.loads(persisted) and state["runId"] == run, "managed recovery REST state differs from SQLite")
+    durable_events = [{"runId": run, "sequence": row[0], "eventType": row[1], "simulationTime": row[2],
+                       "agentId": row[3], "payload": json.loads(row[4])} for row in journal]
+    gate.require(events == durable_events, "managed recovery REST journal differs from SQLite")
+    gate.require([row["requestId"] for row in requests] == [row["request_id"] for row in pending],
+                 "managed recovery REST requests differ from SQLite")
+    gate.require(work == [dict(row) for row in scheduled], "managed recovery REST queue differs from SQLite")
+    gate.require([(row["action_run_id"], row["action"], row["target"], row["state_version"]) for row in receipts]
+                 == [(row["payload"]["actionRunId"], row["payload"]["actionType"], row["payload"]["targetId"],
+                      row["payload"]["outputVersion"]) for row in events if row["eventType"] == "ACTION_ACCEPTED"],
+                 "managed recovery action journal differs from SQLite receipts")
+    return {"address": origin + route, "state": state, "events": events, "requests": requests, "work": work,
+            "sqliteRequests": [dict(row) for row in pending], "receipts": [dict(row) for row in receipts]}
+
+
+def run_reasoning_http_step(client, origin, run, command):
+    route = f"/api/runs/{run}/step"
+    result = exchange(client, origin, route, body={}, headers={"Idempotency-Key": command})
+    return {"address": origin + route, "status": result["status"], "command": command}
+
+
+def reasoning_fault(client, origin, db, run, case):
+    table, operation, predicate = REASONING_FAULTS[case]
+    stderr_marker = "stage6 managed reasoning " + case
+    trigger = "stage6_fault_" + case.replace("-", "_")
+    # The target is a server-issued UUID and the trigger table/predicate are fixed by this supervisor.
+    gate.require(re.fullmatch(RUN, run), "invalid fault run ID")
+    sql = (f"CREATE TRIGGER {trigger} BEFORE {operation} ON {table} WHEN NEW.run_id='{run}' AND {predicate} "
+           f"BEGIN SELECT RAISE(ABORT,'{stderr_marker}'); END")
+    with sqlite3.connect(db) as direct:
+        direct.execute(sql)
+        direct.commit()
+    try:
+        return {**run_reasoning_http_step(client, origin, run, "managed-" + case),
+                "injectedTable": table, "injectedOperation": operation, "faultPoint": case, "trigger": trigger,
+                "logMarker": stderr_marker}
+    finally:
+        with sqlite3.connect(db) as direct:
+            direct.execute(f"DROP TRIGGER {trigger}")
+            direct.commit()
+
+
+def managed_reasoning_pause(client, origin, db, fixture, api):
+    from concurrent.futures import ThreadPoolExecutor
+
+    model = fixture.DelayedModel()
+    try:
+        scenario = fixture.seed(api, model.configure(api))
+        run = fixture.start_failed_device(api, scenario)
+        api.call("POST", f"/runs/{run}/step", key="enqueue")
+        with ThreadPoolExecutor(max_workers=1) as worker:
+            model.arm()
+            active = worker.submit(run_reasoning_http_step, client, origin, run, "managed-model-pause")
+            try:
+                gate.require(model.arrived.wait(8), "managed pause never reached the local model")
+                before = reasoning_snapshot(client, origin, db, run)
+                pause = exchange(client, origin, f"/api/runs/{run}/pause", body={})
+            finally:
+                model.release.set()
+            interrupted = active.result(timeout=10)
+        paused = reasoning_snapshot(client, origin, db, run)
+        retry = run_reasoning_http_step(client, origin, run, "managed-model-pause")
+        return {"run": run, "before": before, "paused": paused, "resumed": reasoning_snapshot(client, origin, db, run),
+                "pauseStatus": pause["status"], "interrupted": interrupted, "retry": retry,
+                "protocolMaxOutputTokens": model.max_tokens_observed}
+    finally:
+        model.close()
+
+
+def reasoning_recovery_cycle(repo, client, origin, db, previous):
+    api = ManagedReasoningApi(client, origin)
+    cases = {}
+    if previous is None:
+        fixture = load_recovery_seed(repo)
+        scenario = fixture.seed(api)
+        for case in REASONING_FAULTS:
+            run = fixture.start_failed_device(api, scenario)
+            if case != "before-enqueue":
+                api.call("POST", f"/runs/{run}/step", key="enqueue")
+            before = reasoning_snapshot(client, origin, db, run)
+            fault = reasoning_fault(client, origin, db, run, case)
+            cases[case] = {"run": run, "before": before, "fault": fault,
+                           "after": reasoning_snapshot(client, origin, db, run)}
+        control = fixture.start_failed_device(api, scenario)
+        for command in ("enqueue", "uninterrupted"):
+            api.call("POST", f"/runs/{control}/step", key=command)
+        return {"cases": cases, "noFaultControl": reasoning_snapshot(client, origin, db, control),
+                "pauseWhileReasoning": managed_reasoning_pause(client, origin, db, fixture, api)}
+    for case, measured in previous["cases"].items():
+        run = measured["run"]
+        before = reasoning_snapshot(client, origin, db, run)
+        operations = [run_reasoning_http_step(client, origin, run, measured["fault"]["command"])]
+        if case == "before-enqueue":
+            operations.append(run_reasoning_http_step(client, origin, run, "finish"))
+        cases[case] = {"run": run, "before": before, "steps": operations,
+                       "after": reasoning_snapshot(client, origin, db, run)}
+    return {"cases": cases}
+
+
+def check_reasoning_point(point, origin, run):
+    gate.require(re.fullmatch(RUN, run) and point["address"] == origin + f"/api/runs/{run}"
+                 and point["state"]["runId"] == run
+                 and all(row["runId"] == run and row["sequence"] == position
+                         for position, row in enumerate(point["events"], 1)),
+                 "managed reasoning checkpoint belongs to a different run or origin")
+    clock = point["state"]["simulationTime"]
+    actual = [(row["requestId"], row["status"], row["dueSimulationTime"], row["round"], row["attempts"])
+              for row in point["requests"]]
+    durable = [(row["request_id"], "READY" if row["status"] == "PENDING" and row["due_time"] <= clock else row["status"],
+                row["due_time"], row["round"], row["attempts"]) for row in point["sqliteRequests"]]
+    gate.require(actual == durable, "managed recovery REST requests differ from SQLite")
+
+
+def pause_lease_cleared(checkpoints):
+    active, paused, completed = [row["lease_sequence"] for row in checkpoints]
+    return active is not None and paused is None and completed is None
+
+
+def verify_reasoning_pause(pause, origin, used_runs):
+    run = pause["run"]
+    gate.require(run not in used_runs, "managed pause reused a recovery or no-fault run")
+    before, paused, resumed = [pause[phase] for phase in ("before", "paused", "resumed")]
+    for point in (before, paused, resumed):
+        check_reasoning_point(point, origin, run)
+    checkpoints = [point["sqliteRequests"][0] for point in (before, paused, resumed)]
+    gate.require(len({row["request_id"] for row in checkpoints}) == 1
+                 and [row["status"] for row in checkpoints] == ["RUNNING", "RUNNING", "COMPLETED"]
+                 and pause_lease_cleared(checkpoints)
+                 and pause["pauseStatus"] == pause["interrupted"]["status"] == pause["retry"]["status"] == 200
+                 and pause["interrupted"] == pause["retry"]
+                 and before["state"] == paused["state"] == resumed["state"]
+                 and before["receipts"] == paused["receipts"] == resumed["receipts"]
+                 and pause["protocolMaxOutputTokens"] and set(pause["protocolMaxOutputTokens"]) == {4096},
+                 "managed model pause lost its request or changed business state")
+
+
+def recovery_steps_match(case, steps, address):
+    names = ["managed-" + case]
+    if case == "before-enqueue":
+        names.append("finish")
+    return steps == [{"address": address, "status": 200, "command": command} for command in names]
+
+
+def recovery_journal_matches(case, failed, opened, simulation_time):
+    if opened[:len(failed)] != failed:
+        return False
+    appended = opened[len(failed):]
+    if case != "after-action":
+        return not appended
+    active = [(event["agentId"], event["payload"]["taskId"]) for event in failed
+              if event["eventType"] == "MASTER_TASK_STARTED"]
+    return (len(appended) == 1 and appended[0]["eventType"] == "MASTER_TASK_COMPLETED"
+            and appended[0]["simulationTime"] == simulation_time
+            and (appended[0]["agentId"], appended[0]["payload"].get("taskId")) in active
+            and appended[0]["payload"].get("status") == "CANCELLED"
+            and appended[0]["payload"].get("result", {}).get("message") == "Task cancelled after application restart"
+            and appended[0]["payload"].get("result", {}).get("receipts") == [])
+
+
+def verify_reasoning_recovery(cycles):
+    first, second = [cycles[index]["observed"]["productReasoningRecovery"] for index in (1, 2)]
+    origins = [cycles[index]["services"]["backend"]["address"] for index in (1, 2)]
+    for index, origin in enumerate(origins, 1):
+        verify_auth(cycles[index]["observed"]["productAuthentication"], origin)
+    gate.require(first["cases"].keys() == second["cases"].keys() == REASONING_FAULTS.keys(),
+                 "managed reasoning fault and recovery cases differ")
+    control = first["noFaultControl"]
+    control_run = control["state"]["runId"]
+    check_reasoning_point(control, origins[0], control_run)
+    used_runs = {control_run, *(case["run"] for case in first["cases"].values())}
+    gate.require(len(used_runs) == len(REASONING_FAULTS) + 1,
+                 "managed reasoning reused a run across distinct cases")
+    verify_reasoning_pause(first["pauseWhileReasoning"], origins[0], used_runs)
+    log = gate.read_log(Path(cycles[1]["services"]["backend"]["log"]))
+    for case, faulted in first["cases"].items():
+        restarted = second["cases"][case]
+        run = faulted["run"]
+        gate.require(run == restarted["run"], "managed reasoning restarted a different run")
+        for item, origin in ((faulted, origins[0]), (restarted, origins[1])):
+            for point in (item["before"], item["after"]):
+                check_reasoning_point(point, origin, run)
+        failure = faulted["fault"]
+        gate.require(failure == {"address": origins[0] + f"/api/runs/{run}/step", "status": 500,
+                                 "command": "managed-" + case, "injectedTable": REASONING_FAULTS[case][0],
+                                 "injectedOperation": REASONING_FAULTS[case][1],
+                                 "faultPoint": case, "trigger": "stage6_fault_" + case.replace("-", "_"),
+                                 "logMarker": "stage6 managed reasoning " + case}
+                     and "[SQLITE_CONSTRAINT_TRIGGER]" in log and failure["logMarker"] in log,
+                     "managed reasoning fault did not reach the approved SQLite write")
+        failed, opened, after = faulted["after"], restarted["before"], restarted["after"]
+        gate.require(failed["state"] == opened["state"] and failed["receipts"] == opened["receipts"]
+                     and failed["work"] == opened["work"]
+                     and recovery_journal_matches(case, failed["events"], opened["events"], failed["state"]["simulationTime"])
+                     and opened["events"] == after["events"][:len(opened["events"])]
+                     and all(row["lease_sequence"] is None for row in opened["sqliteRequests"] + after["sqliteRequests"])
+                     and recovery_steps_match(case, restarted["steps"], origins[1] + f"/api/runs/{run}/step")
+                     and len(after["sqliteRequests"]) == 1 and after["sqliteRequests"][0]["status"] == "COMPLETED",
+                     "managed reasoning failed to preserve the durable restart boundary")
+        gate.require({key: after["state"][key] for key in ("simulationTime", "version", "entities", "relations")}
+                     == {key: control["state"][key] for key in ("simulationTime", "version", "entities", "relations")}
+                     and [(row["origin"], row["state_version"], row["action"], row["target"]) for row in after["receipts"]]
+                     == [(row["origin"], row["state_version"], row["action"], row["target"]) for row in control["receipts"]]
+                     == [("USER_INTERVENTION", 1, "FAIL_DEVICE", "A"), ("AGENT_ACTION", 2, "RESET_DEVICE", "A")],
+                     "managed reasoning recovery differs from its no-fault control")
+        if case == "before-enqueue":
+            gate.require(not failed["sqliteRequests"] and not any(row["eventType"] == "REASONING_REQUEST_ENQUEUED"
+                                                               for row in failed["events"]), "enqueue fault was not atomic")
+        if case == "before-claim":
+            gate.require(len(failed["sqliteRequests"]) == 1 and failed["sqliteRequests"][0]["status"] == "PENDING"
+                         and failed["sqliteRequests"][0]["claimed_sequence"] is None,
+                         "fault did not interrupt before reasoning claim")
+        if case == "before-model":
+            old, = failed["sqliteRequests"]
+            current, = after["sqliteRequests"]
+            claims = [row for row in after["events"] if row["eventType"] == "REASONING_REQUEST_CLAIMED"]
+            gate.require(old["request_id"] == current["request_id"] and old["round"] == current["round"]
+                         and old["lease_sequence"] is not None and current["attempts"] == old["attempts"] + 1
+                         and len(claims) == 2 and claims[0]["sequence"] == old["lease_sequence"] == current["claimed_sequence"]
+                         and claims[1]["sequence"] > claims[0]["sequence"]
+                         and all(row["payload"]["requestId"] == old["request_id"] for row in claims)
+                         and not any(row["eventType"] == "MODEL_REQUESTED" for row in failed["events"]),
+                         "fault did not interrupt a claimed request before the model")
+        if case == "after-action":
+            gate.require(len(failed["receipts"]) == 2 and failed["receipts"] == after["receipts"],
+                         "committed reasoning action was lost or repeated")
+        gate.require([(row["type"], row["dueTime"], row["status"]) for row in after["work"]]
+                     == [(row["type"], row["dueTime"], row["status"]) for row in control["work"]],
+                     "managed reasoning recovered a different scheduled workload")
+
+
+def reasoning_recovery_facts(assertions, cycles):
+    gate.require(reasoning_assertions_supported(assertions),
+                 "distinct recovery assertions require their own managed captures", 2)
+    verify_reasoning_recovery(cycles)
+    return {ident: {f"reasoning:{case}:{rule['phase']}" for case in ("before-enqueue", "before-claim", "before-model")}
+            for ident, rule in assertions.items()}
+
+
 def verify_window(window, scene, frontend, backend, previous_end, previous_nav, loaders, proxy,
                   expected_authority, *, validate_history=True):
     end = verify_boundary(window, scene["boundary"], previous_end, previous_nav)
@@ -693,7 +1039,8 @@ def verify_device_state(spec, before, after, endpoint, case_id=None):
         gate.require(endpoint.get("eventJournalSha256") == journal_digest(after["events"]),
                      "device event journal differs from the independent SQLite observation")
         evidence.check_device_events(spec["eventMatch"], after["events"], after["runId"], endpoint["sequence"],
-                                     after["simulationTime"], case_id=case_id, claim_witness=endpoint.get("claimWitness"))
+                                     after["simulationTime"], case_id=case_id, claim_witness=endpoint.get("claimWitness"),
+                                     lifecycle_witness=endpoint.get("deviceLifecycleWitness"))
 
 
 def verify_browser(contract, cycle, reports, facts, *, validate_history=True):
@@ -796,14 +1143,19 @@ def write_reports(identity, definition, runtime, output, write_json, file_digest
         assertions = [{"id": ident, "status": "PASSED", "observationRefs": sorted(refs)} for ident, refs in facts.items()]
         write_json(output / definition["outputs"]["ASSERTIONS"][0], {**common, "assertions": assertions})
     elif contract.get("recovery", {}).get("profile") == PROFILE:
-        facts = receipt_recovery_facts(contract["assertions"])
-        verify_recovery(contract["recovery"], cycles)
+        if uses_reasoning_recovery(definition):
+            facts = reasoning_recovery_facts(contract["assertions"], cycles)
+            key = "productReasoningRecovery"
+        else:
+            facts = {ident: {reference} for ident, reference in receipt_recovery_facts(contract["assertions"]).items()}
+            verify_recovery(contract["recovery"], cycles)
+            key = "productRecovery"
         for number, phase in enumerate(("fault", "recovered"), 1):
             cycle = cycles[number]
-            doc = trace(number, [cycle["observed"]["productRecovery"]])
+            doc = trace(number, [cycle["observed"][key]])
             doc["database"] = cycle["databaseAfter"]
             write_json(output / definition["outputs"]["STATE_TRACE"][number - 1], doc)
-            assertions = [{"id": ident, "status": "PASSED", "observationRefs": [facts[ident]]}
+            assertions = [{"id": ident, "status": "PASSED", "observationRefs": sorted(facts[ident])}
                           for ident, rule in contract["assertions"].items() if rule["phase"] == phase]
             write_json(output / definition["outputs"]["ASSERTIONS"][number - 1], {**common, "assertions": assertions})
 

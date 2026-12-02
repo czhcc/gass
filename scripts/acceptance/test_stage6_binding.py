@@ -152,3 +152,21 @@ class BindingTest(unittest.TestCase):
                 owner["approvedAt"] = "2025-12-31T00:00:00+00:00"
             with self.subTest(change=change), self.assertRaises(gate.GateError):
                 binding.verify_transition(self.contract, self.approval, manifest, self.reviews, time, owner)
+
+        base_cases = self.base["verification"][1]["capture"]["proof"]["state"]["cases"]
+        legacy = {"id": "legacy-import-request", "match": {"eventType": "EXTERNAL_IMPORT_REQUESTED",
+                                                           "simulationTime": 1}, "count": 1}
+        for ident in ids:
+            base_cases[ident]["eventMatch"]["required"].append(copy.deepcopy(legacy))
+            final_cases[ident]["eventMatch"]["required"].append(copy.deepcopy(legacy))
+            binding.revise_device_lifecycle(final_cases[ident]["eventMatch"], ident)
+        owner = {**authorization, "amendment": binding.DEVICE_AMENDMENT,
+                 "deviceRulesSha256": binding.checksum({ident: final_cases[ident]["eventMatch"] for ident in ids})}
+        binding.verify_transition(self.contract, self.approval, self.final, self.reviews, time, owner)
+        with self.assertRaises(gate.GateError):
+            binding.verify_transition(self.contract, self.approval, self.final, self.reviews, time, authorization)
+        changed = copy.deepcopy(self.final)
+        changed_case = changed["verification"][1]["capture"]["proof"]["state"]["cases"][ids[0]]
+        changed_case["eventMatch"]["forbidden"].clear()
+        with self.assertRaises(gate.GateError):
+            binding.verify_transition(self.contract, self.approval, changed, self.reviews, time, owner)

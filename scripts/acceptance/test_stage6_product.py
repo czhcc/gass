@@ -19,6 +19,62 @@ class ReceiptRecoveryIdentityTest(unittest.TestCase):
                                             "s6-38-recovered": {"phase": "recovered"}})
 
 
+class ReasoningRecoveryIdentityTest(unittest.TestCase):
+    def test_new_driver_does_not_reinterpret_the_receipt_sample(self):
+        driver = ["python", "review-fixtures/stage-06/jvm-recovery.py"]
+        proof = {"recovery": {"profile": product.PROFILE}}
+        self.assertTrue(product.uses_reasoning_recovery({"argv": driver, "proof": proof}))
+        self.assertFalse(product.uses_reasoning_recovery({"argv": ["python", "scripts/acceptance/stage6_product_recovery_fixture.py"],
+                                                          "proof": proof}))
+
+    def test_supported_assertions_reject_unrelated_or_incomplete_phase_pairs(self):
+        pair = {"s6-18-fault": {"phase": "fault"}, "s6-18-recovered": {"phase": "recovered"}}
+        self.assertTrue(product.reasoning_assertions_supported(pair))
+        self.assertFalse(product.reasoning_assertions_supported({"s6-18-fault": {"phase": "recovered"},
+                                                                 "s6-18-recovered": {"phase": "fault"}}))
+        self.assertFalse(product.reasoning_assertions_supported({"s6-18-fault": {"phase": "fault"}}))
+        for prefix in ("s6-19", "s6-20", "s6-21", "s6-38", "e2e-o"):
+            with self.subTest(prefix=prefix):
+                self.assertFalse(product.reasoning_assertions_supported({**pair, f"{prefix}-fault": {"phase": "fault"},
+                                                                         f"{prefix}-recovered": {"phase": "recovered"}}))
+
+    def test_restart_allows_only_the_interrupted_task_cancellation_audit(self):
+        start = {"eventType": "MASTER_TASK_STARTED", "agentId": "master", "payload": {"taskId": "started-task"}}
+        cancel = {"eventType": "MASTER_TASK_COMPLETED", "agentId": "master", "simulationTime": 1,
+                  "payload": {"taskId": "started-task", "status": "CANCELLED", "result": {
+                      "message": "Task cancelled after application restart", "receipts": []}}}
+        self.assertTrue(product.recovery_journal_matches("after-action", [start], [start, cancel], 1))
+        self.assertFalse(product.recovery_journal_matches("before-model", [start], [start, cancel], 1))
+        self.assertFalse(product.recovery_journal_matches("after-action", [start], [start, cancel, cancel], 1))
+        wrong_task = {**cancel, "payload": {**cancel["payload"], "taskId": "not-started"}}
+        self.assertFalse(product.recovery_journal_matches("after-action", [start], [start, wrong_task], 1))
+
+    def test_rejects_unrelated_retry_and_paused_lease(self):
+        endpoint = "http://127.0.0.1:9044/api/runs/island/step"
+        expected = {"address": endpoint, "status": 200, "command": "managed-after-action"}
+        self.assertTrue(product.recovery_steps_match("after-action", [expected], endpoint))
+        self.assertFalse(product.recovery_steps_match("after-action", [{**expected, "command": "other"}], endpoint))
+        self.assertFalse(product.recovery_steps_match("after-action", [expected, expected], endpoint))
+        active = {"lease_sequence": 13}
+        cleared = {"lease_sequence": None}
+        self.assertTrue(product.pause_lease_cleared([active, cleared, cleared]))
+        self.assertFalse(product.pause_lease_cleared([active, active, cleared]))
+
+    def test_sqlite_request_cannot_replace_exact_rest_request(self):
+        run = "01234567-89ab-4def-8123-456789abcdef"
+        origin = "http://127.0.0.1:9044"
+        point = {"address": origin + "/api/runs/" + run, "events": [],
+                 "state": {"runId": run, "simulationTime": 1},
+                 "requests": [{"requestId": "r1", "status": "READY", "dueSimulationTime": 1,
+                               "round": None, "attempts": 0}],
+                 "sqliteRequests": [{"request_id": "r1", "status": "PENDING", "due_time": 1,
+                                     "round": None, "attempts": 0}]}
+        product.check_reasoning_point(point, origin, run)
+        point["sqliteRequests"][0]["request_id"] = "foreign"
+        with self.assertRaisesRegex(gate.GateError, "REST requests differ"):
+            product.check_reasoning_point(point, origin, run)
+
+
 class DeviceEventMatchTest(unittest.TestCase):
     def setUp(self):
         self.before = {"runId": "run", "version": 0, "simulationTime": 0}
@@ -235,6 +291,19 @@ class ProductEvidenceTest(unittest.TestCase):
         ):
             with self.subTest(altered=altered), self.assertRaises(gate.GateError):
                 product.verify_history(altered, ledger, "run", "authority")
+
+        for endpoint in ("workbench", "reasoning-requests"):
+            path = f"/api/runs/run/{endpoint}"
+            read = {**request, "ref": "b", "path": path, "sequence": 8}
+            forwarded = {**observed["a"], "path": path}
+            with self.subTest(endpoint=endpoint):
+                product.verify_history({**window, "requestCatalogue": [request, read]},
+                                       {**observed, "b": forwarded}, "run", "authority")
+                for change in ({"method": "POST"}, {"path": f"/api/runs/other/{endpoint}"},
+                               {"path": path + "/unknown"}):
+                    with self.subTest(change=change), self.assertRaisesRegex(gate.GateError, "unapproved read"):
+                        product.verify_history({**window, "requestCatalogue": [request, {**read, **change}]},
+                                               {**observed, "b": {**forwarded, **change}}, "run", "authority")
 
     def test_real_authentication_requires_unauthorized_and_authorized_observations(self):
         origin = "http://127.0.0.1:18081"
