@@ -1,5 +1,8 @@
 """Finite Stage 6 evidence checks for the real GASS workbench and recovery."""
 
+import ast
+from base64 import b64decode
+from http.client import IncompleteRead
 from http.cookiejar import CookieJar
 import hashlib
 import hmac
@@ -8,6 +11,7 @@ from pathlib import Path
 import re
 import sqlite3
 import sys
+from time import monotonic, sleep
 from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import HTTPCookieProcessor, ProxyHandler, Request, build_opener, HTTPRedirectHandler
@@ -138,6 +142,9 @@ def store_point(db, run, history=False, *, journal=False):
                 point["claimWitness"] = request_claim_witness(conn, run)
                 if any(event["eventType"] == "KNOWLEDGE_APPROVAL_REQUESTED" for event in events):
                     point["deviceLifecycleWitness"] = device_lifecycle_witness(conn, run)
+                elif any(event["eventType"] == "RULE_ACTION_SCHEDULED" for event in events):
+                    frozen, = conn.execute("SELECT trigger_rules_json FROM simulation_run WHERE id=?", (run,)).fetchone()
+                    point["deviceRuleWitness"] = {"rules": published_rule_identities(frozen)}
         if history:
             point["runStatus"] = [status, step, active, termination]
 
@@ -195,6 +202,10 @@ def request_claim_witness(connection, run):
                 for ident, round_id, due, created, claimed, lease, version, coverage, attempts, spec, inherited in rows]}
 
 
+def published_rule_identities(rules):
+    return [{key: rule[key] for key in ("id", "name", "revision")} for rule in json.loads(rules or "[]")]
+
+
 def device_lifecycle_witness(connection, run):
     """Read durable task, approval and Action identities from the same snapshot as the journal."""
     def rows(query):
@@ -228,25 +239,44 @@ def device_lifecycle_witness(connection, run):
             "operators": scenario.get("expansionPolicy", {}).get("operators", []),
             "agents": [{key: agent[key] for key in ("id", "allowedActions", "visibleEntityIds")}
                        for agent in scenario["agents"]],
-            "rules": [{key: rule[key] for key in ("id", "name", "revision")} for rule in json.loads(rules or "[]")],
+            "rules": published_rule_identities(rules),
             "candidates": rows("SELECT candidate_id AS id,provider_code AS provider,actor_id AS actor,"
                                " state_version AS version,task_id AS task,coverage_revision AS coverage,"
                                " import_requested AS requested FROM simulation_knowledge_candidate"
                                " WHERE run_id=? ORDER BY candidate_id")}
 
 
+def read_snapshot_audit(event, version):
+    kind = event["eventType"]
+    if kind == "SUBTASK_COMPLETED":
+        result = event.get("payload", {}).get("result", {})
+        return (evidence.projection(result, {"inputVersion": version, "outputVersion": version, "receipts": []})
+                and bool(result.get("queryResults")))
+    if kind == "EXTERNAL_GRAPH_QUERY":
+        return evidence.projection(event.get("payload"), {"inputVersion": version,
+            "providerCode": "s6-device-readonly-fixture", "coverage": {"queryScope": "AUTHORIZED_EXTERNAL_TASK"}})
+    return kind in {"MODEL_REQUESTED", "AGENT_STARTED", "SUBTASK_DISPATCHED"}
+
+
 def verify_rest_point(body, before, after, end, events):
     identity = ("runId", "parentRunId", "forkSequence")
     gate.require(all(isinstance(point, dict) and type(point.get("sequence")) is int and point["sequence"] >= 0
                      and all(key in point for key in identity) for point in (before, after, end))
-                 and before == after and body == before["state"]
+                 and {**before, "sequence": after["sequence"]} == after and body == before["state"]
                  and all(before[key] == end[key] for key in identity)
                  and body["runId"] == before["runId"] == end["state"]["runId"],
                  "product REST state differs from its independently observed logical point")
-    initial, final = before["sequence"], end["sequence"]
-    gate.require(initial <= final and body["version"] <= end["state"]["version"]
+    initial, sampled, final = before["sequence"], after["sequence"], end["sequence"]
+    gate.require(initial <= sampled <= final and body["version"] <= end["state"]["version"]
                  and body["simulationTime"] <= end["state"]["simulationTime"],
                  "product REST state differs from the window chronology")
+    during_read = [event for event in events if initial < event["sequence"] <= sampled]
+    gate.require(len(during_read) == sampled - initial and all(
+        event["runId"] == body["runId"] and event["sequence"] == sequence
+        and event["simulationTime"] == body["simulationTime"]
+        and read_snapshot_audit(event, body["version"])
+        for sequence, event in enumerate(during_read, initial + 1)),
+        "product REST read crossed changes other than observed non-state audit")
     if initial == final:
         gate.require(body == end["state"], "product REST state differs at the same event position")
         return
@@ -460,7 +490,7 @@ def verify_auth(auth, origin):
                           "login": 200, "identity": 200}, "managed product authentication and access isolation not observed")
 
 
-def login(origin, password):
+def login(origin, password, username="admin"):
     """Use credentials only in process memory for the isolated JVM account."""
     from time import monotonic, sleep
 
@@ -469,13 +499,13 @@ def login(origin, password):
     anonymous = exchange(client, origin, "/api/runs")["status"]
     invalid = exchange(client, origin, "/api/runs", headers={"Cookie": "JSESSIONID=invalid-stage6-session"})["status"]
     deadline = monotonic() + 20
-    body = {"username": "admin", "password": password}
+    body = {"username": username, "password": password}
     while (status := exchange(client, origin, "/api/auth/login", body=body)["status"]) != 200:
         if monotonic() > deadline:
             raise ValueError("isolated product login failed")
         sleep(0.2)
     identity = exchange(client, origin, "/api/auth/me")
-    if identity["body"] != {"username": "admin"}:
+    if identity["body"] != {"username": username}:
         raise ValueError("isolated product login returned an unexpected identity")
     observed = {"origin": origin, "anonymousRead": anonymous, "invalidSessionRead": invalid,
                 "login": status, "identity": identity["status"]}
@@ -606,10 +636,27 @@ def receipt_recovery_facts(assertions):
 REASONING_RECOVERY_DRIVER = "review-fixtures/stage-06/jvm-recovery.py"
 RECOVERY_SEED = "docs/development/acceptance/stage-06/6a/fixtures/jvm-request-recovery.py"
 RECOVERY_SEED_SHA256 = "553802446b4c4a2690c3a053cb4168358585b2fc8c12adb277ebdea127f494d1"
+APPROVAL_RUNTIME_FIXTURE = "review-fixtures/stage-06/approval-recovery.py"
 APPROVAL_RECOVERY_FIXTURES = {
-    "review-fixtures/stage-06/approval-recovery.py": "af65c7bae2eae2074a1a7c05eb457a69cd63889e14afe044d0d5dc60e28a62a6",
+    APPROVAL_RUNTIME_FIXTURE: "af65c7bae2eae2074a1a7c05eb457a69cd63889e14afe044d0d5dc60e28a62a6",
     "review-fixtures/stage-06/recovery-approval-branches.py": "2c7e321e21b38f58d1fcf98c3ac5904abec28dbc51385188d0e1889336c334cf",
 }
+DEVICE_CONTROL = "review-fixtures/stage-06/device-fixture-control.py"
+DEVICE_FIXTURE = "review-fixtures/stage-06/device-closed-loop.py"
+DEVICE_ORACLE = "docs/development/acceptance/stage-06/business-contract-precheck/device-scenario.json"
+DEVICE_RUNTIME_FIXTURES = {
+    DEVICE_FIXTURE: "da22bbfa4e2d90decf5c0776df6c4c2c26543b50f0eceafd86b7b01917c97224",
+    DEVICE_ORACLE: "a018bc18a92433b3ee65627f6d053d584684fc24945660748ed65385a066da96",
+    RECOVERY_SEED: RECOVERY_SEED_SHA256,
+    APPROVAL_RUNTIME_FIXTURE: APPROVAL_RECOVERY_FIXTURES[APPROVAL_RUNTIME_FIXTURE],
+}
+DEVICE_BROWSER_FIXTURES = {
+    **DEVICE_RUNTIME_FIXTURES,
+    DEVICE_CONTROL: "7a2b92c6d761eab513d049694a01ac549b1550a457da9787eac3a65826dff2b2",
+}
+DEVICE_OPERATOR = "s6-operator"
+DEVICE_UNRELATED = "s6-unrelated"
+DEVICE_RECOVERY_GROUPS = ("e2e-o", "s6-38")
 APPROVAL_DECISIONS = ("APPROVED", "REJECTED", "EXPIRED")
 BRANCH_CUTS = ("before-request", "after-request", "before-import", "after-import")
 REASONING_RECOVERY_GROUPS = ("s6-18", "s6-19", "s6-20", "s6-21")
@@ -651,11 +698,17 @@ class ManagedReasoningApi:
         self.origin = origin
         self.database = database
 
-    def call(self, method, path, body=None, *, key=None):
+    def exchange(self, method, path, body=None, *, key=None):
         gate.require(method in {"GET", "POST"} and path.startswith("/") and not path.startswith("//"),
                      "invalid recovery fixture request")
-        return checked(self.client, self.origin, "/api" + path, body={} if method == "POST" and body is None else body,
-                       headers={"Idempotency-Key": key} if key else None)
+        return exchange(self.client, self.origin, "/api" + path, body={} if method == "POST" and body is None else body,
+                        headers={"Idempotency-Key": key} if key else None)
+
+    def call(self, method, path, body=None, *, key=None, status=200):
+        response = self.exchange(method, path, body, key=key)
+        if response["status"] != status:
+            raise ValueError(f"managed fixture {method} {path} expected HTTP {status}, observed HTTP {response['status']}")
+        return response["body"]
 
     def step(self, run, key):
         return self.call("POST", f"/runs/{run}/step", key=key)
@@ -673,12 +726,29 @@ class ManagedReasoningApi:
                            for row in frame["events"]]}
 
 
+class ManagedDeviceApi(ManagedReasoningApi):
+    def checkpoint(self, run):
+        frame = super().checkpoint(run)
+        frame["receipts"] = [
+            {"sequence": row["sequence"], "action": row["payload"]["actionType"],
+             "origin": row["payload"]["actionOrigin"], "outputVersion": row["payload"]["outputVersion"],
+             "simulationTime": row["simulationTime"]}
+            for row in frame["events"] if row["eventType"] == "ACTION_ACCEPTED"
+        ]
+        return frame
+
+
+def read_pinned_fixture(repo, relative, digest):
+    raw = (repo / relative).read_bytes()
+    gate.require(hashlib.sha256(raw).hexdigest() == digest, "unrecognized managed fixture")
+    return raw
+
+
 def load_pinned_recovery_module(repo, relative, digest):
     from types import ModuleType
 
     path = repo / relative
-    raw = path.read_bytes()
-    gate.require(hashlib.sha256(raw).hexdigest() == digest, "unrecognized managed recovery fixture")
+    raw = read_pinned_fixture(repo, relative, digest)
     fixture = ModuleType("frozen_stage6_" + path.stem.replace("-", "_"))
     fixture.__file__ = str(path)
     exec(compile(raw, str(path), "exec"), fixture.__dict__)
@@ -687,6 +757,106 @@ def load_pinned_recovery_module(repo, relative, digest):
 
 def load_recovery_seed(repo):
     return load_pinned_recovery_module(repo, RECOVERY_SEED, RECOVERY_SEED_SHA256)
+
+
+def uses_managed_device_browser(definition):
+    if DEVICE_CONTROL not in definition.get("fixtures", {}):
+        return False
+    driver = definition.get("argv")
+    browser = definition.get("proof", {}).get("browser", {})
+    gate.require(browser.get("profile") == PROFILE and driver in [
+        ["node", "review-fixtures/stage-06/browser.mjs", "workbench"],
+        ["node", "review-fixtures/stage-06/device-e2e.mjs"],
+    ], "managed device fixtures require a bound real product browser command", 2)
+    return True
+
+
+def load_device_runtime(repo, definition):
+    from types import ModuleType
+
+    gate.require(all(definition["fixtures"].get(path) == digest for path, digest in DEVICE_RUNTIME_FIXTURES.items()),
+                 "managed device runtime requires its exact fixture pins", 2)
+    approval = load_pinned_recovery_module(repo, APPROVAL_RUNTIME_FIXTURE,
+                                           DEVICE_RUNTIME_FIXTURES[APPROVAL_RUNTIME_FIXTURE])
+    oracle = json.loads(read_pinned_fixture(repo, DEVICE_ORACLE, DEVICE_RUNTIME_FIXTURES[DEVICE_ORACLE]))
+    gate.require(oracle["authority"]["operator"] == DEVICE_OPERATOR, "device operator differs from approved oracle")
+    # Preserve the previously approved fixture verbatim while binding its three startup dependencies to checked bytes.
+    raw = read_pinned_fixture(repo, DEVICE_FIXTURE, DEVICE_RUNTIME_FIXTURES[DEVICE_FIXTURE])
+    source = str(repo / DEVICE_FIXTURE)
+    tree = ast.parse(raw, filename=source)
+    dependencies = {"APPROVAL": approval, "JVM": load_recovery_seed(repo), "ORACLE": oracle}
+    replaced = []
+    statements = []
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
+            name = node.targets[0].id
+            if name in dependencies:
+                replaced.append(name)
+                continue
+        statements.append(node)
+    gate.require(sorted(replaced) == sorted(dependencies), "managed device fixture startup composition changed", 2)
+    tree.body = statements
+    device = ModuleType("frozen_stage6_device_closed_loop")
+    device.__file__ = source
+    device.__dict__.update(dependencies)
+    exec(compile(tree, source, "exec"), device.__dict__)
+    return device
+
+
+def device_browser_setup(repo, output, definition):
+    if not uses_managed_device_browser(definition):
+        return None
+    device = load_device_runtime(repo, definition)
+    digest = DEVICE_BROWSER_FIXTURES[DEVICE_CONTROL]
+    gate.require(definition["fixtures"].get(DEVICE_CONTROL) == digest, "managed device browser requires exact control pin", 2)
+    control = load_pinned_recovery_module(repo, DEVICE_CONTROL, digest)
+    protocol = control.browser_protocol(device)
+    configuration = output / "browser-knowledge-provider.json"
+    try:
+        configuration.write_text(json.dumps(protocol.config()), encoding="utf-8")
+    except BaseException:
+        protocol.close()
+        raise
+    return {"device": device, "control": control.DeviceFixtureControl,
+            "protocol": protocol, "configuration": configuration}
+
+
+def device_operator_login(origin, local_password, database, username=DEVICE_OPERATOR):
+    # The product has only a bootstrap account API. Prepare the isolated fixture operator once.
+    gate.require(username in (DEVICE_OPERATOR, DEVICE_UNRELATED), "unapproved managed device account")
+    login(origin, local_password)
+    with sqlite3.connect(database) as direct:
+        direct.execute("INSERT INTO user_account (username,password_hash) SELECT ?, password_hash "
+                       "FROM user_account WHERE username='admin' ON CONFLICT (username) DO NOTHING", (username,))
+    return login(origin, local_password, username=username)
+
+
+def device_recovery_setup(repo, output, definition, approval_setup):
+    if not uses_reasoning_recovery(definition):
+        return None
+    cases = {group for group in DEVICE_RECOVERY_GROUPS if f"{group}-fault" in definition["proof"]["assertions"]}
+    if not cases:
+        return None
+    device = load_device_runtime(repo, definition)
+    protocol = device.Protocol()
+    try:
+        config = protocol.config()
+        if approval_setup:
+            config["sources"].extend(approval_setup["protocol"].config()["sources"])
+        configuration = output / "device-recovery-provider.json"
+        configuration.write_text(json.dumps(config), encoding="utf-8")
+    except BaseException:
+        protocol.close()
+        raise
+    return {"device": device, "protocol": protocol, "configuration": configuration, "cases": cases, "streams": {}}
+
+
+def device_recovery_close(setup):
+    try:
+        for stream in setup["streams"].values():
+            stream.close()
+    finally:
+        setup["protocol"].close()
 
 
 def approval_recovery_setup(repo, output, definition):
@@ -774,6 +944,230 @@ def reasoning_snapshot(client, origin, db, run):
                  "managed recovery action journal differs from SQLite receipts")
     return {"address": origin + route, "state": state, "events": events, "requests": requests, "work": work,
             "sqliteRequests": [dict(row) for row in pending], "receipts": [dict(row) for row in receipts]}
+
+
+def parse_device_stream(raw):
+    events = []
+    for message in raw.replace("\r\n", "\n").split("\n\n"):
+        fields = [line.partition(":") for line in message.splitlines() if line and not line.startswith(":")]
+        if not fields:
+            continue
+        values = {key: value.lstrip(" ") for key, separator, value in fields if separator}
+        gate.require(len(fields) == len(values) and set(values) == {"event", "id", "data"}
+                     and values["event"] == "simulation", "invalid managed device SSE frame")
+        event = json.loads(values["data"], object_pairs_hook=gate.object_no_duplicates)
+        gate.require(str(event.get("sequence")) == values["id"], "managed device SSE frame ID differs from journal sequence")
+        events.append(event)
+    return events
+
+
+def open_device_stream(client, origin, run, cursor, events):
+    gate.require(re.fullmatch(RUN, run) and type(cursor) is int and 0 <= cursor < len(events),
+                 "invalid managed device stream position")
+    address = origin + f"/api/runs/{run}/stream?after=0"
+    response = client.open(Request(address, headers={"Last-Event-ID": str(cursor), "Accept": "text/event-stream"}), timeout=12)
+    try:
+        media_type = response.headers.get_content_type()
+        gate.require(response.code == 200 and media_type == "text/event-stream", "managed device SSE did not return event stream")
+        raw, next_frame, received = bytearray(), bytearray(), []
+        while len(received) < len(events) - cursor:
+            line = response.readline(LIMIT + 1)
+            gate.require(line and len(raw) + len(line) <= LIMIT, "truncated or oversized managed device SSE")
+            raw.extend(line)
+            next_frame.extend(line)
+            if line in (b"\n", b"\r\n"):
+                received.extend(parse_device_stream(next_frame.decode("utf-8")))
+                next_frame.clear()
+        record = {"address": address, "lastEventId": cursor, "status": response.code,
+                  "mediaType": media_type, "frames": received, "raw": raw.decode("utf-8")}
+        verify_device_stream(record, origin, run, cursor, events)
+        return record, response
+    except BaseException:
+        response.close()
+        raise
+
+
+def verify_device_stream(stream, origin, run, cursor, events):
+    gate.require(type(cursor) is int and 0 <= cursor < len(events)
+                 and all(row["runId"] == run and row["sequence"] == index for index, row in enumerate(events, 1))
+                 and stream["address"] == origin + f"/api/runs/{run}/stream?after=0" and stream["lastEventId"] == cursor
+                 and stream["status"] == 200 and stream["mediaType"] == "text/event-stream"
+                 and stream["frames"] == events[cursor:] and parse_device_stream(stream["raw"]) == stream["frames"],
+                 "managed device SSE cursor or frames differ from the same-run durable journal")
+
+
+def device_stream_disconnect(response):
+    try:
+        for _ in range(16):
+            if not response.readline(4096):
+                return "EOF"
+    except (IncompleteRead, ConnectionResetError):
+        return "CONNECTION_CLOSED"
+    finally:
+        response.close()
+    raise ValueError("managed device old SSE connection did not close when its JVM stopped")
+
+
+def managed_device_action_fault(api, run):
+    gate.require(re.fullmatch(RUN, run), "invalid managed device Action boundary run")
+    marker = "stage6 managed device after-action " + run
+    with sqlite3.connect(api.database) as direct:
+        direct.execute("CREATE TRIGGER stage6_device_after_action BEFORE INSERT ON simulation_event "
+                       f"WHEN NEW.run_id='{run}' AND NEW.event_type='MASTER_TASK_COMPLETED' "
+                       f"BEGIN SELECT RAISE(ABORT,'{marker}'); END")
+    try:
+        request = run_reasoning_http_step(api.client, api.origin, run, "managed-device-after-action")
+        return {**request, "marker": marker}
+    finally:
+        with sqlite3.connect(api.database) as direct:
+            direct.execute("DROP TRIGGER stage6_device_after_action")
+
+
+def managed_device_recovery_cycle(client, origin, db, setup, previous):
+    device, protocol = setup["device"], setup["protocol"]
+    api = ManagedDeviceApi(client, origin, db)
+    if previous is None:
+        scenario = device.seed(api, protocol)["active"]
+
+        def approved_run():
+            run = device.start(api, scenario)
+            _, candidate = device.wait_for_approval(api, run, protocol)
+            device.approve(api, run, candidate)
+            return run
+
+        control_run = approved_run()
+        device.settle_request(api, control_run, protocol, True)
+        device.evaluate(api, control_run, protocol, "protected")
+        control = reasoning_snapshot(client, origin, db, control_run)
+        cases = {}
+        for case in sorted(setup["cases"]):
+            run = approved_run()
+            initial = reasoning_snapshot(client, origin, db, run)
+            failure = None
+            if case == "e2e-o":
+                device.activation_script(protocol, api, run)
+                failure = managed_device_action_fault(api, run)
+                gate.require(failure["status"] == 500 and not protocol.commands, "device Action fault was not observed")
+            else:
+                device.settle_request(api, run, protocol, True)
+            handoff = reasoning_snapshot(client, origin, db, run)
+            stream, setup["streams"][case] = open_device_stream(client, origin, run, len(handoff["events"]) - 1,
+                                                                   handoff["events"])
+            cases[case] = {"run": run, "initial": initial, "handoff": handoff, "stream": stream, "failure": failure}
+        return {"control": control, "cases": cases}
+
+    cases = {}
+    for case, recorded in previous["cases"].items():
+        run = recorded["run"]
+        disconnected = device_stream_disconnect(setup["streams"].pop(case))
+        reopened = reasoning_snapshot(client, origin, db, run)
+        if case == "e2e-o":
+            protocol.browser_evaluation = True
+            protocol.script(api, run, "activate", [("generate_response", {"response": device.APPROVAL.REPORT})])
+        else:
+            device.evaluate_script(protocol, api, run)
+        address = f"/api/runs/{run}/resume"
+        result = exchange(client, origin, address, body={})
+        gate.require(result["status"] == 200, "managed device resume was not accepted")
+        deadline = monotonic() + 25
+        while monotonic() < deadline:
+            journal = api.call("GET", f"/runs/{run}/events")
+            if any(row["eventType"] == "OBJECTIVE_REVIEWED" for row in journal):
+                final = reasoning_snapshot(client, origin, db, run)
+                break
+            sleep(0.1)
+        else:
+            raise ValueError("managed device recovery did not finish the frozen T3 evaluation")
+        cursor = recorded["stream"]["frames"][-1]["sequence"]
+        stream, response = open_device_stream(client, origin, run, cursor, final["events"])
+        response.close()
+        cases[case] = {"run": run, "reopened": reopened, "disconnected": disconnected, "final": final,
+                       "resume": {"address": origin + address, **result}, "stream": stream}
+    return {"cases": cases}
+
+
+def device_recovery_effects(frame):
+    return [(row["action"], row["target"], row["simulation_time"], row["state_version"], row["origin"])
+            for row in frame["receipts"]]
+
+
+def verify_device_restart_diagnostics(first_cycle, second_cycle, expected_cases):
+    """Check the backend-only device restart trace. This does not establish a Chrome proof."""
+    first_backend, second_backend = [cycle["services"]["backend"] for cycle in (first_cycle, second_cycle)]
+    origin_first, origin_second = first_backend["address"], second_backend["address"]
+    first, second = [cycle["observed"]["deviceRestartDiagnostic"] for cycle in (first_cycle, second_cycle)]
+    gate.require(first_backend["pid"] != second_backend["pid"] and origin_first != origin_second
+                 and first_cycle["databaseAfter"] == second_cycle["databaseBefore"] == second_cycle["databaseAfter"],
+                 "managed device did not restart a new JVM on the same isolated database")
+    gate.require(first["cases"].keys() == second["cases"].keys() == expected_cases,
+                 "managed device proof needs distinct recovery cases")
+    control = first["control"]
+    control_run = control["state"]["runId"]
+    check_reasoning_point(control, origin_first, control_run)
+    used = {control_run}
+    for case, fault in first["cases"].items():
+        run, handoff, initial = fault["run"], fault["handoff"], fault["initial"]
+        restored = second["cases"][case]
+        reopened, final = restored["reopened"], restored["final"]
+        gate.require(run not in used and restored["run"] == run, "managed device recovery selected an unrelated run")
+        used.add(run)
+        for actual, origin in ((initial, origin_first), (handoff, origin_first), (reopened, origin_second), (final, origin_second)):
+            check_reasoning_point(actual, origin, run)
+        gate.require((initial["state"]["simulationTime"], initial["state"]["version"]) == (1, 3)
+                     and (handoff["state"]["simulationTime"], handoff["state"]["version"]) == (1, 4)
+                     and (final["state"]["simulationTime"], final["state"]["version"]) == (3, 6)
+                     and initial["events"] == handoff["events"][:len(initial["events"])]
+                     and all(handoff[key] == reopened[key] for key in ("state", "receipts", "work"))
+                     and reopened["events"] == final["events"][:len(reopened["events"])]
+                     and recovery_journal_matches("after-action" if case == "e2e-o" else "settled-t1",
+                                                  handoff["events"], reopened["events"], 1),
+                     "managed device recovery did not preserve the T1/v4 handoff and journal order")
+        activation_effect = ("ACTIVATE_BACKUP_D", handoff["receipts"][-1]["target"], 1, 4, "AGENT_ACTION")
+        gate.require(device_recovery_effects(handoff) == device_recovery_effects(final)[:3]
+                     == [("FAIL_A", "A", 0, 1, "USER_INTERVENTION"), ("FAIL_B", "B", 1, 2, "SYSTEM_RULE"), activation_effect]
+                     and device_recovery_effects(final) == device_recovery_effects(control)
+                     and [row[0] for row in device_recovery_effects(final)[3:]] == ["SETTLE_C", "RESTORE_C"]
+                     and all(final["state"][key] == control["state"][key] for key in ("simulationTime", "version", "entities", "relations")),
+                     "managed device recovery effects differ from the independent no-fault control")
+        approval = one_recovery_event(initial, "KNOWLEDGE_APPROVAL_RESOLVED")
+        expanded = one_recovery_event(initial, "WORLD_EXPANDED")
+        proof = one_recovery_event(final, "OBJECTIVE_COMPLETION_RECORDED")
+        review = one_recovery_event(final, "OBJECTIVE_REVIEWED")
+        resumed = one_recovery_event(final, "RUN_RESUMED")
+        final_requests = final["sqliteRequests"]
+        gate.require(approval["payload"]["decision"] == "APPROVED" and expanded["payload"]["version"] == 3
+                     and resumed["simulationTime"] == 1 and resumed["sequence"] == len(reopened["events"]) + 1
+                     and proof["simulationTime"] == 3 and review["payload"]["status"] == "AVAILABLE"
+                     and review["payload"]["review"]["evidenceSequences"] == [proof["sequence"]]
+                     and len(final_requests) == 1 and final_requests[0]["status"] == "COMPLETED"
+                     and final_requests[0]["request_id"] == initial["sqliteRequests"][0]["request_id"]
+                     and not any(row["lease_sequence"] is not None for row in final_requests),
+                     "managed device recovery did not complete the same request and T3 objective proof")
+        gate.require(restored["resume"]["address"] == origin_second + f"/api/runs/{run}/resume"
+                     and restored["resume"]["status"] == 200 and restored["resume"]["body"]["id"] == run
+                     and restored["resume"]["body"]["status"] == "RUNNING" and restored["resume"]["body"]["version"] == 4
+                     and restored["disconnected"] in {"EOF", "CONNECTION_CLOSED"},
+                     "managed device recovery requires an observed disconnect and the actual same-run resume response")
+        verify_device_stream(fault["stream"], origin_first, run, len(handoff["events"]) - 1, handoff["events"])
+        verify_device_stream(restored["stream"], origin_second, run, len(handoff["events"]), final["events"])
+        if case == "e2e-o":
+            marker = "stage6 managed device after-action " + run
+            old, opened = handoff["sqliteRequests"][0], reopened["sqliteRequests"][0]
+            gate.require(fault["failure"] == {
+                "address": origin_first + f"/api/runs/{run}/step", "status": 500,
+                "command": "managed-device-after-action", "marker": marker,
+            } and marker in gate.read_log(Path(first_backend["log"]))
+                         and old["request_id"] == opened["request_id"] == final_requests[0]["request_id"]
+                         and old["status"] == "RUNNING" and old["lease_sequence"] is not None
+                         and opened["lease_sequence"] is None and final_requests[0]["attempts"] == old["attempts"] + 1,
+                         "managed device fault did not preserve the interrupted Action request and renew its lease")
+        else:
+            gate.require(fault["failure"] is None and handoff["sqliteRequests"][0]["status"] == "COMPLETED"
+                         and any(row["eventType"] == "SUBTASK_COMPLETED" and row["payload"].get("status") == "SUCCEEDED"
+                                 and row["payload"].get("result", {}).get("agentId") == "s6-action" for row in handoff["events"])
+                         and sum(row["type"] == "AUTO_ACTION" and row["dueTime"] == 2 and row["status"] == "PENDING"
+                                 for row in handoff["work"]) == 2,
+                         "managed S6-38 needs the successful original Worker and pending same-time T2 work")
 
 
 def run_reasoning_http_step(client, origin, run, command):
@@ -1180,8 +1574,48 @@ def reasoning_recovery_facts(assertions, cycles, backend=None):
             for ident, rule in assertions.items()}
 
 
+def verify_browser_operations(window, proxy, run, expected_authority, backend):
+    """Reconcile each non-authentication write observed in Chromium with its original proxy exchange."""
+    rows = window.get("writeRequests")
+    gate.require(isinstance(rows, list) and all(isinstance(row, dict) for row in rows),
+                 "missing browser write request catalogue")
+    observed = {ref: row for ref, row in proxy.items() if row.get("window") == window["id"]
+                and row.get("method") in {"POST", "PUT"} and not row.get("path", "").startswith("/api/auth/")}
+    refs = [row.get("ref") for row in rows]
+    gate.require(all(isinstance(ref, str) for ref in refs) and len(refs) == len(set(refs))
+                 and set(refs) == observed.keys(), "browser write catalogue is incomplete or repeated")
+    for row in rows:
+        origin = observed[row["ref"]]
+        nav = window["navigation"]
+        gate.require(row.get("frame") == nav["frame"] and row.get("loader") == nav["loader"]
+                     and type(row.get("requestSequence")) is int and type(row.get("responseSequence")) is int
+                     and window["start"] < row["requestSequence"] <= row["responseSequence"] <= window["end"]
+                     and origin.get("authority") == expected_authority and origin.get("forwarded") is True
+                     and isinstance(row.get("path"), str) and origin.get("upstream") == backend + row["path"]
+                     and all(origin.get(field) == row.get(field) for field in ("method", "path", "status")),
+                     "browser write crossed its live window, product route or authority")
+        exchange = origin.get("businessExchange", {})
+        decoded = {}
+        for name in ("request", "response"):
+            body = exchange.get(name, {})
+            gate.require(isinstance(body.get("base64"), str) and isinstance(body.get("sha256"), str),
+                         "browser write has no original HTTP body")
+            try:
+                raw = b64decode(body["base64"], validate=True)
+            except ValueError as error:
+                raise gate.GateError("browser write contains an invalid HTTP body") from error
+            gate.require(len(raw) <= LIMIT and hashlib.sha256(raw).hexdigest() == body["sha256"],
+                         "browser write HTTP body differs from its capture")
+            decoded[name] = raw
+        target = re.fullmatch(rf"/api/runs/({RUN})(?:/(.*))?", row["path"])
+        if target and target[1] != run:
+            gate.require(target[2] == "fork" and window.get("endPoint", {}).get("parentRunId") == target[1]
+                         and row["status"] == 200 and evidence.projection(json.loads(decoded["response"]), {"id": run}),
+                         "browser write belongs to a different run")
+
+
 def verify_window(window, scene, frontend, backend, previous_end, previous_nav, loaders, proxy,
-                  expected_authority, *, validate_history=True):
+                  expected_authority, *, validate_history=True, require_run_before=False):
     end = verify_boundary(window, scene["boundary"], previous_end, previous_nav)
     nav = window["navigation"]
     gate.require(nav["url"] + nav["route"] == frontend + scene["navigationPath"]
@@ -1209,6 +1643,8 @@ def verify_window(window, scene, frontend, backend, previous_end, previous_nav, 
     gate.require(endpoint == window.get("endPointAfter") and endpoint.get("state") == state
                  and (persisted[-1]["sequence"] if persisted else 0) == endpoint["sequence"],
                  "product window has no stable independent state and event position")
+    if require_run_before or "beforeObservation" in window:
+        verify_device_before(window, backend, run)
     for item in browser.values():
         product_run, op, cursor = run_route(item["address"], frontend)
         gate.require(run == product_run and item["status"] == 200 and item["method"] == "GET",
@@ -1275,6 +1711,8 @@ def verify_window(window, scene, frontend, backend, previous_end, previous_nav, 
             verify_history(window, proxy, run, expected_authority)
             gate.require(all(window["historyAfter"].get(key) == endpoint[key] for key in endpoint),
                          "history measurements do not identify the validated run position")
+    elif require_run_before or "writeRequests" in window:
+        verify_browser_operations(window, proxy, run, expected_authority, backend)
     return end, browser
 
 
@@ -1313,10 +1751,10 @@ def verify_device_state(spec, before, after, endpoint, case_id=None):
                      "device event journal differs from the independent SQLite observation")
         evidence.check_device_events(spec["eventMatch"], after["events"], after["runId"], endpoint["sequence"],
                                      after["simulationTime"], case_id=case_id, claim_witness=endpoint.get("claimWitness"),
-                                     lifecycle_witness=endpoint.get("deviceLifecycleWitness"))
+                                     lifecycle_witness=endpoint.get("deviceLifecycleWitness", endpoint.get("deviceRuleWitness")))
 
 
-def verify_browser(contract, cycle, reports, facts, *, validate_history=True):
+def verify_browser(contract, cycle, reports, facts, *, validate_history=True, require_run_before=False):
     definition = contract["browser"]
     scenes = slots(definition)
     windows = gate.index_by_id(cycle["observed"]["browserWindows"], "product browser execution")
@@ -1332,7 +1770,8 @@ def verify_browser(contract, cycle, reports, facts, *, validate_history=True):
     for scene in required:
         ident = scene["id"]
         previous_end, network[ident] = verify_window(windows[ident], scene, front, back, previous_end, navigation, loaders,
-                                                     proxy, expected_authority, validate_history=validate_history)
+                                                     proxy, expected_authority, validate_history=validate_history,
+                                                     require_run_before=require_run_before)
         navigation = windows[ident]["navigation"]
         if navigation["kind"] == "document":
             loaders.add(navigation["loader"])

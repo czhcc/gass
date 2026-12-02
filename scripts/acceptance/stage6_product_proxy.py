@@ -1,5 +1,7 @@
 """Serve the built workbench and forward its API to one managed loopback JVM."""
 
+from base64 import b64encode
+from hashlib import sha256
 from http.client import HTTPConnection
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
@@ -12,6 +14,37 @@ from urllib.parse import urlsplit
 from uuid import uuid4
 
 from stage6_product import DELIVERY_FAULT, LIMIT, RUN, authority, store_point
+
+
+READ_ROUTES = tuple(re.compile(route) for route in (
+    r"/api/auth/me", r"/api/(?:branches|models|scenario-profiles|scenarios|worlds|runs)",
+    r"/api/runs/compare", r"/api/rules/published", rf"/api/scenarios/{RUN}",
+    rf"/api/worlds/{RUN}(?:/graph)?", r"/api/domains/(?:bank|information)/(?:ontology|actions)",
+    rf"/api/runs/{RUN}(?:/(?:agents|state|graph|workbench|reasoning-requests|tasks|outcome|usage|events|stream|"
+    r"replay|evaluation|checkpoints|scheduling|action-capabilities|causality|causal-snapshot|rules))?",
+    rf"/api/runs/{RUN}/knowledge/(?:settings|provenance|candidates/{RUN}(?:/preview)?)",
+))
+WRITE_ROUTES = {method: tuple(re.compile(route) for route in routes) for method, routes in {
+    "POST": (r"/api/auth/(?:login|logout)", r"/api/scenario-objectives/preview", r"/api/scenarios",
+             rf"/api/scenarios/{RUN}/runs", rf"/api/runs/{RUN}/(?:initial-input|inject|step|pause|resume|stop|fork|actions)",
+             rf"/api/runs/{RUN}/knowledge/(?:query|imports|grants/revoke|candidates/{RUN}/reject)"),
+    "PUT": (rf"/api/scenarios/{RUN}",),
+}.items()}
+
+
+def approved_product_route(method, target, slot):
+    """Allow only workbench operations on the current managed JVM, with read-only replay windows."""
+    if not re.fullmatch(r"/api/[a-zA-Z0-9._?&=,%/-]+", target):
+        return False
+    route = urlsplit(target)
+    if method == "GET":
+        return any(rule.fullmatch(route.path) for rule in READ_ROUTES)
+    return ("history" not in slot and not route.query and "?" not in target
+            and any(rule.fullmatch(route.path) for rule in WRITE_ROUTES.get(method, ())))
+
+
+def observed_body(raw):
+    return {"sha256": sha256(raw).hexdigest(), "base64": b64encode(raw).decode("ascii")}
 
 
 def deliver_fault(response, send, record):
@@ -66,7 +99,10 @@ def serve(port, directory, upstream_port):
             self.observation_path = ledger / f"{ident}.json"
             self.observation = {"id": ident, "upstream": upstream + path, "path": path,
                                 "method": self.command, "status": code, "window": slot.get("id"),
-                                "authority": authority(key, self.headers.get("Cookie", ""))}
+                                "authority": authority(key, self.headers.get("Cookie", "")),
+                                "forwarded": getattr(self, "forwarded", False)}
+            if getattr(self, "business_exchange", None) is not None:
+                self.observation["businessExchange"] = self.business_exchange
             if re.fullmatch(rf"/api/runs/{RUN}/stream", path):
                 cursor = urlsplit(self.path).query
                 if re.fullmatch(r"after=[0-9]{1,19}", cursor):
@@ -109,19 +145,19 @@ def serve(port, directory, upstream_port):
                 self.send_error(404)
 
         def do_POST(self):
-            if re.fullmatch(r"/api/(?:auth/(?:login|logout)|runs/[0-9a-f-]+/(?:step|actions))", self.path):
-                self.forward()
-            else:
-                self.send_error(405)
+            self.forward()
+
+        def do_PUT(self):
+            self.forward()
 
         def forward(self):
-            if not re.fullmatch(r"/api/[a-zA-Z0-9._?&=,%/-]+", self.path) or ".." in urlsplit(self.path).path.split("/"):
-                self.send_error(400)
+            self.slot = self.active_slot()
+            if not approved_product_route(self.command, self.path, self.slot):
+                self.send_error(405)
                 return
             conn = HTTPConnection("127.0.0.1", upstream_port, timeout=30)
             assigned = False
             try:
-                self.slot = self.active_slot()
                 match = re.fullmatch(rf"/api/runs/({RUN})/state", self.path)
                 receipt = None
                 if match:
@@ -137,7 +173,12 @@ def serve(port, directory, upstream_port):
                 headers = {name: self.headers[name] for name in
                            ("Cookie", "Accept", "Content-Type", "Last-Event-ID", "Idempotency-Key")
                            if name in self.headers}
-                conn.request(self.command, self.path, self.rfile.read(length) if length else None, headers)
+                request_body = self.rfile.read(length) if length else b""
+                if len(request_body) != length:
+                    self.send_error(400)
+                    return
+                conn.request(self.command, self.path, request_body if length else None, headers)
+                self.forwarded = True
                 response = conn.getresponse()
                 if 300 <= response.status < 400:
                     self.send_error(502)
@@ -148,6 +189,13 @@ def serve(port, directory, upstream_port):
                     if len(body) > LIMIT:
                         raise ValueError("product state exceeds observation bound")
                     self.rest_point = {"before": receipt, "after": store_point(database, match[1])}
+                if self.command in WRITE_ROUTES and not self.path.startswith("/api/auth/"):
+                    body = response.read(LIMIT + 1)
+                    if len(body) > LIMIT:
+                        raise ValueError("business response exceeds observation bound")
+                    self.business_exchange = {"request": observed_body(request_body), "response": observed_body(body)}
+                    if "Idempotency-Key" in headers:
+                        self.business_exchange["idempotencyKey"] = headers["Idempotency-Key"]
                 inject = (self.slot.get("deliveryFault") == DELIVERY_FAULT and
                           re.fullmatch(rf"/api/runs/{RUN}/stream\?after=[0-9]+", self.path)
                           and response.status == 200 and response.getheader("Content-Type", "").startswith("text/event-stream"))
