@@ -3,10 +3,10 @@ package com.trs.studio;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.fasterxml.jackson.core.json.JsonWriteFeature;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.Map;
 import org.junit.jupiter.api.BeforeAll;
@@ -37,13 +37,13 @@ class ReviewerStage6HistoricalProofTest {
         var definition = cases.get(id);
         assertNotNull(definition, "frozen case missing: " + id);
         assertTrue(matches(actual, definition.path("expected")), () -> "Observed values differ for " + id + ": " + actual);
-        var encoded = JSON.writeValueAsString(Map.of(
+        var encoded = JSON.writer().with(JsonWriteFeature.ESCAPE_NON_ASCII).writeValueAsString(Map.of(
                 "id", "observed-" + id,
                 "suite", definition.path("suite").asText(),
                 "case", definition.path("case").asText(),
                 "fixture", definition.path("fixture").asText(),
                 "values", actual));
-        System.out.write(("STAGE6_MEASUREMENT " + encoded + "\n").getBytes(StandardCharsets.UTF_8));
+        System.out.println("STAGE6_MEASUREMENT " + encoded);
     }
 
     private static boolean matches(JsonNode value, JsonNode expected) {
