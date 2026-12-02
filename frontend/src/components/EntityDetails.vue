@@ -18,6 +18,7 @@ const pretty = (value: unknown) => JSON.stringify(value, null, 2);
 </script>
 <template>
   <section class="mt-3 space-y-4" aria-label="Object details">
+    <h4 class="font-semibold" data-testid="object-name">{{ entity.name }}</h4>
     <pre class="max-h-56 overflow-auto text-xs">{{ pretty(entity) }}</pre>
     <h4 class="font-semibold">{{ lang === 'zh' ? '对象 Action 详情' : 'Object action details' }}</h4>
     <p v-if="catalog" class="text-xs text-slate-500">{{ lang === 'zh' ? '以下展示本运行中 Agent 可见的对象 Action。' : 'Actions visible to agents in this run.' }}</p>

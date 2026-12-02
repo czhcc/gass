@@ -1,10 +1,20 @@
 import { afterEach, expect, it } from 'vitest';
 import { cleanup, render, screen, within } from '@testing-library/vue';
 import EventDetails from './components/EventDetails.vue';
+import EntityDetails from './components/EntityDetails.vue';
 import ObjectiveContractView from './components/ObjectiveContractView.vue';
 import type { RunEvent } from './types';
 
 afterEach(cleanup);
+
+it('identifies the entity selected in the current or historical object view', async () => {
+  const entity = { id: 'fixture-d', type: 'DEVICE', name: '备用设备 D', properties: {} };
+  const { rerender } = render(EntityDetails, { props: { entity, lang: 'zh' } });
+  expect(screen.getByRole('heading', { name: entity.name }).getAttribute('data-testid')).toBe('object-name');
+  await rerender({ entity: { ...entity, name: '历史设备 D' }, live: false });
+  expect(screen.getByRole('heading', { name: '历史设备 D' })).toBeTruthy();
+  expect(screen.queryByRole('heading', { name: entity.name })).toBeNull();
+});
 
 it('keeps the frozen contract status separately readable from the explanation', () => {
   render(ObjectiveContractView, { props: { lang: 'en', frozen: true, contract: {
