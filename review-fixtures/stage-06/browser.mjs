@@ -681,7 +681,11 @@ const drivers = {
         requestCount: () => requests.size, snapshots: from => [...requests.values()].slice(from) }),
 };
 
-const deadline = setTimeout(() => process.exit(2), 115_000);
+const workbenchLimit = slots.length > 20 ? Math.min(600_000, slots.length * 12_000) : 120_000;
+const deadline = setTimeout(() => {
+    console.error(`Workbench driver exceeded its ${workbenchLimit / 1000}-second observation limit`);
+    process.exit(2);
+}, workbenchLimit - 5_000);
 try {
     await new Promise((resolve, reject) => {
         socket.addEventListener("open", resolve, { once: true });
