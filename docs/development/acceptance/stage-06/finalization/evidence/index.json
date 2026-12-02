@@ -286,6 +286,46 @@
   ],
   "archived": [
     {
+      "path": "arbitration-execution/approval-recovery.json",
+      "sha256": "54465b13ee6cbe0bcfa21428646988ff6643c489b68f2168b54bd3787a8071c4",
+      "bytes": 207535
+    },
+    {
+      "path": "arbitration-execution/browser-observations.json",
+      "sha256": "20b37a5be219fa1396301f4bd1ac805699a196691a1e9d975b0bc48c69a095ce",
+      "bytes": 17866
+    },
+    {
+      "path": "arbitration-execution/execution-summary.json",
+      "sha256": "f8e41ecea6248e1fc228fc6bd87ba946acc66cb7c8d8f7911e761e65585536ce",
+      "bytes": 1835
+    },
+    {
+      "path": "arbitration-execution/grant-revocation.json",
+      "sha256": "1d860a92d83cb1b5318a948519893b77cd2e011931e166420c723c3ce6decb2b",
+      "bytes": 46979
+    },
+    {
+      "path": "arbitration-execution/request-assertions.json",
+      "sha256": "dbd1b31a024793ff8999d4ca6216fb1cf530eaa813b84180caf887b9430157b0",
+      "bytes": 4423
+    },
+    {
+      "path": "arbitration-execution/request-capture.json",
+      "sha256": "ba0fe81631aa62d4dc20cfe15ccda8b1a5c3de63c47a8766a46c33091bef3a88",
+      "bytes": 2369
+    },
+    {
+      "path": "arbitration-execution/request-recovery.json",
+      "sha256": "fda8f136d5495ba74884af3f7e9a0813064b1d0c31c8e0a2fd3bbabe1310aa21",
+      "bytes": 369189
+    },
+    {
+      "path": "arbitration-execution/scheduling.json",
+      "sha256": "83adc06d5dfd29b2f2c2726794648c4e4fa06f09556aea5df8b090e9633fdcf0",
+      "bytes": 4275
+    },
+    {
       "path": "bank-observations.json",
       "sha256": "541cf76c25bc18f05ff7dd2d82d1181e066502e4f5b6fe6fb3fe08699751b0cf",
       "bytes": 34311
@@ -456,6 +496,11 @@
       "bytes": 15014
     },
     {
+      "path": "migration-structural-preflight.json",
+      "sha256": "459f4957253eeda7879a1b8b385ae72f5d2e3b0a0f441b5893aea11b830a80dc",
+      "bytes": 1299
+    },
+    {
       "path": "real-product-isolation/cli-device-foreign-before.json",
       "sha256": "2729782dea9f9a86d08c2c6c7d93a584025fca5dd02e5e6095ec91fc366e28ee",
       "bytes": 361
@@ -567,5 +612,43 @@
       }
     ]
   },
-  "realProductCaptureSha256": "769adb238b87888cd38d7e6177114fd35b4371c6cd91083f1918ac24ab1ad316"
+  "realProductCaptureSha256": "769adb238b87888cd38d7e6177114fd35b4371c6cd91083f1918ac24ab1ad316",
+  "blockerAdjudication": {
+    "sourceCommit": "f6774146872415ad112eb7645db86a8706ce1ccd",
+    "requestCapture": "arbitration-execution/execution-summary.json",
+    "independentDeviceAdjudication": "../device-event-adjudication.proposal.json",
+    "newMigrationChecks": "migration-structural-preflight.json",
+    "engineeringRuns": [
+      {
+        "id": "arbitration-backend.log",
+        "exitCode": 0,
+        "passed": 212,
+        "localLogSha256": "9e3b0fe145df753c092e02a9a1e9116e4114c1f6b4347c3b3e22505366b2bee9"
+      },
+      {
+        "id": "arbitration-gate.log",
+        "exitCode": 0,
+        "passed": 105,
+        "localLogSha256": "70e1cedf2da24242020af2b201bc3f8978a49417a938af480fc5705adb0b39ad"
+      },
+      {
+        "id": "arbitration-isolated-capture.log",
+        "exitCode": 2,
+        "passed": 18,
+        "localLogSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "id": "arbitration-browser.log",
+        "exitCode": 0,
+        "passed": null,
+        "localLogSha256": "0322bb64dac9b22e92ab92927d7b011868e6218abd1ee108b4c7f4ada4f3217c"
+      },
+      {
+        "id": "arbitration-grant.log",
+        "exitCode": 0,
+        "passed": null,
+        "localLogSha256": "426a4307eb208fac4e0ce27bcb9c913727ba236e4114591f71223f2ef50e5d9a"
+      }
+    ]
+  }
 }

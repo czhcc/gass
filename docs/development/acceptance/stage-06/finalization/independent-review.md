@@ -10,3 +10,11 @@ Reviewer 为 `/root/closeout_reviewer`。保护代码复验完成于 `2026-12-02
 原始第一层 Git blob 及 SHA-256 在当前实现提交逐字节一致。独立核对同时发现七项审计允许名单之外的业务事件差额，本轮没有接受这些差额。复用同一条状态证据来补其他场景也不满足本次独立审查要求。 [差额原始证据](evidence/device-contract-gap.json)
 
 Reviewer 于 `2026-12-02T11:52:26.4806863+08:00` 核对两组完整隔离 CLI 复跑。使用原始 `git show` 字节导出的工具，两组均有 18 个文件与提案 Git blob、各自样例可信提交和清单摘要逐字节匹配。27 次原样基础设施 CLI 的退出码分布为 0 一次、1 十八次、2 八次。真实 GASS 设备样例七次的退出码分布为 0 一次、1 六次。34 份报告均有实际日志，所有 `nextStageAllowed=false`。先前 Windows CRLF 换行的运行保留在本地日志作为历史尝试。两个正例支持隔离链路验证，最终可信迁移仍须使用实际外部批准单独验证。 [原始 CLI 报告与索引](evidence/index.json)
+
+## 负责人裁决后的独立补验
+
+`/root/closeout_reviewer` 使用只读 SQLite 对照原始 127 条事件、真实 HTTP 和第一层冻结规则。独立确认审批互斥表达、两类 T1 查询用途、同一请求的两个不同 Master 任务以及单一持久完成。三个业务判断的适用范围、可接受的独立预期和仍须执行的拒绝反例已登记。实际拒绝与过期的原始分支也已核对。 [逐断言裁决](device-event-adjudication.proposal.json)
+
+`/root/reviewer` 于 `2026-12-02T13:26:05.566788+08:00` 独立批准 REQUEST 三个物理槽位。核对执行 `fdbed01dfcbe47a5a090e04c7ee91d1d` 的干净检出、8 个 Git blob、实际命令、16 个冻结 JUnit 方法和 2 个补充方法，各方法均无错误、失败、跳过或重试。两组 FIFO、领取前后旧 lease、已提交 Action 及迟到取消的对照、三个独立审批运行均与同次证据一致。REQUEST 退出 2，六项 REQUEST 及两项 AUTHORITY 保持阻塞。正式门禁未采纳补充证据为整个验证通过。 [原始观测及执行摘要](evidence/arbitration-execution/execution-summary.json) · [槽位审查](../execution-binding-reviews.json)
+
+同一会话复核归档历史证明 44 份原始摘要，14 个自然语言、6 个终点范围和 19 个查询执行语义观测均命中冻结投影。外部点查、权限失败及历史分支来源均有可复跑素材。原 36 个方法仍须使用同一次正式运行的唯一测量绑定；同场景无故障对照亦需实际执行。 [历史证据](../6c/evidence/archived-regression.json)

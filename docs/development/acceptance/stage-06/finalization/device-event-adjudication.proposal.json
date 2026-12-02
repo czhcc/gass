@@ -1,0 +1,1253 @@
+{
+  "schemaVersion": 1,
+  "status": "PENDING_OWNER_APPROVAL_FOR_FROZEN_RULE_CHANGE",
+  "verificationId": "STAGE6-DEVICE-E2E",
+  "originalFirstLayer": {
+    "commit": "78c45813ef1f356bf915c3d1df851342fb5952f0",
+    "sha256": "0005ce0841a1203755946da300cc2b2e3a014c09b54c2ed39dc8c0eee51dfcc4"
+  },
+  "preserveOriginalFirstLayer": true,
+  "independentReviewSession": "/root/closeout_reviewer",
+  "businessDefectsFoundInObservedChain": [],
+  "source": {
+    "path": "evidence/device-observations.json",
+    "sha256": "8abf55cf6f928b8d1b77b5b154a7916fda42432b3ca489d8b1054e658f057a6b",
+    "runId": "43e46bb6-1c13-4c33-a2cc-68cffbf12e32",
+    "fullEventCount": 127,
+    "sourceReconciliation": "SQLite mode=ro matches archived event projections"
+  },
+  "decisionGroups": {
+    "approval-lifecycle": {
+      "independentRequirement": "Exactly one live approval request and matching operator decision for the same run, candidate, provider, Worker task and reasoning request. Only approved import may update coverage or graph; keep T1 and forbid the legacy duplicate for this mode.",
+      "scope": "All seven; legacy-format fixture remains unchanged",
+      "negativeControlsProposed": [
+        "unrelated or foreign run/candidate",
+        "wrong or unauthorized operator",
+        "wrong provider or Worker task",
+        "legacy plus current duplicate lifecycle",
+        "repeat import",
+        "early import without decision"
+      ]
+    },
+    "dependency-read": {
+      "independentRequirement": "One required dependency query by the authorized dependency role before approval; exact tool graph_subgraph and effective arguments; A/B/C with A?B?C; same task and pre-import state and coverage revision.",
+      "negativeControlsProposed": [
+        "foreign attempt",
+        "stale state version or revision",
+        "wrong effective arguments",
+        "scope E or D before approval",
+        "cross-run evidence"
+      ]
+    },
+    "post-approval-read": {
+      "independentRequirement": "One separate authorized activation-purpose graph read after approval with C and resolved D, D?C, at the new state/coverage revision. Same Worker and active lease as the unique accepted simulated activation receipt; no write to E."
+    },
+    "import-cutoff": {
+      "independentRequirement": "At the independent import/fork observation cutoff, require the original T1/v3 state and no post-import activation effects or later activation-purpose read. Tie the fork to its actual parent/source sequence."
+    },
+    "master-task-completion": {
+      "independentRequirement": "For complete-chain cases identify the same durable request/round through WAITING_INPUT and post-approval claim, require exactly one terminal record for each distinct successful task, exactly one durable request COMPLETED and unique Action effect. Exclude cancelled attempts and independent evaluation tasks from satisfaction.",
+      "negativeControlsProposed": [
+        "duplicate terminal state for same task",
+        "pre-approval completion used as final",
+        "foreign request or round",
+        "stale lease",
+        "duplicate Action effect",
+        "evaluation-round master used as device result"
+      ]
+    }
+  },
+  "immutableRequirements": [
+    "full raw journal",
+    "scope and authorization constraints",
+    "exact logical time and causal edges",
+    "single rollout effect and idempotent receipt",
+    "recovery identity",
+    "forbidden events",
+    "state/coverage and E isolation",
+    "independent scene inputs and outcomes"
+  ],
+  "supportingRuntimeIdentifierBinding": "Bind rule instance and Action command from actual test setup and receipt identities. Never use a runtime UUID as an independent frozen expected value.",
+  "observedEvidence": {
+    "approval": {
+      "historicalEventActualCount": 0,
+      "approvalRequest": {
+        "sequence": 46,
+        "agentId": "s6-provider-query",
+        "eventType": "KNOWLEDGE_APPROVAL_REQUESTED",
+        "simulationTime": 1,
+        "payload": {
+          "taskId": "b4f3ff59-a63f-47de-bb63-332ed9840a42:device-30",
+          "providerCode": "s6-device-readonly-fixture",
+          "candidateId": "73644e72-3626-40c0-9485-ed4a1e069ec9"
+        }
+      },
+      "providerQuery": {
+        "sequence": 44,
+        "agentId": null,
+        "eventType": "EXTERNAL_GRAPH_QUERY",
+        "simulationTime": 1,
+        "payload": {
+          "actor": "s6-provider-query",
+          "taskId": "b4f3ff59-a63f-47de-bb63-332ed9840a42:device-30",
+          "candidateId": "73644e72-3626-40c0-9485-ed4a1e069ec9",
+          "providerCode": "s6-device-readonly-fixture",
+          "fetchedAt": "2026-01-01T00:00:00Z",
+          "sourceVersion": "s6-device-source-r1",
+          "coverage": {
+            "queryScope": "AUTHORIZED_EXTERNAL_TASK",
+            "completeness": "PARTIAL",
+            "truncated": false,
+            "hasMore": false
+          },
+          "inputVersion": 2,
+          "existenceWitness": "backup-D",
+          "parentAgentId": "s6-master",
+          "scopeIds": [
+            "C"
+          ],
+          "coverageRevision": 0
+        }
+      },
+      "resolved": {
+        "sequence": 53,
+        "agentId": null,
+        "eventType": "KNOWLEDGE_APPROVAL_RESOLVED",
+        "simulationTime": 1,
+        "payload": {
+          "candidateId": "73644e72-3626-40c0-9485-ed4a1e069ec9",
+          "decision": "APPROVED",
+          "causeEventRef": {
+            "runId": "43e46bb6-1c13-4c33-a2cc-68cffbf12e32",
+            "sequence": 46
+          },
+          "approvedBy": "s6-operator"
+        }
+      },
+      "expanded": {
+        "sequence": 54,
+        "agentId": null,
+        "eventType": "WORLD_EXPANDED",
+        "simulationTime": 1,
+        "payload": {
+          "version": 3,
+          "receiptId": "73644e72-3626-40c0-9485-ed4a1e069ec9",
+          "providerCode": "s6-device-readonly-fixture",
+          "origin": "EXTERNAL_IMPORT",
+          "changed": true,
+          "approvedBy": "s6-operator"
+        }
+      },
+      "waiting": {
+        "sequence": 52,
+        "agentId": "s6-master",
+        "eventType": "REASONING_REQUEST_WAITING_INPUT",
+        "simulationTime": 1,
+        "payload": {
+          "round": 1,
+          "requestId": "request:78f667eae76688b8f62b800960c477c6a37b5bb32b79f2a336d1b137b8aca101",
+          "stateVersion": 2
+        }
+      }
+    },
+    "queries": {
+      "dependency": {
+        "sequence": 37,
+        "agentId": "s6-query",
+        "eventType": "GRAPH_QUERY_RESULT",
+        "simulationTime": 1,
+        "payload": {
+          "arguments": {},
+          "tool": "graph_subgraph",
+          "result": {
+            "version": 2,
+            "scope": "AUTHORIZED_RUNTIME",
+            "evidence": "INFERRED",
+            "totalObjects": 3,
+            "totalRelations": 2,
+            "entities": [
+              {
+                "id": "A",
+                "type": "DEVICE",
+                "name": "设备 A",
+                "properties": {
+                  "status": "DOWN",
+                  "simulationEvidence": "SIMULATED"
+                }
+              },
+              {
+                "id": "B",
+                "type": "SYSTEM",
+                "name": "系统 B",
+                "properties": {
+                  "status": "DOWN",
+                  "simulationEvidence": "SIMULATED"
+                }
+              },
+              {
+                "id": "C",
+                "type": "PROCESS",
+                "name": "流程 C",
+                "properties": {
+                  "status": "RUNNING"
+                }
+              }
+            ],
+            "relations": [
+              {
+                "id": "A-B",
+                "sourceId": "A",
+                "targetId": "B",
+                "relationType": "DEPENDS",
+                "properties": {},
+                "enabled": true,
+                "evidence": "SIMULATED",
+                "source": null
+              },
+              {
+                "id": "B-C",
+                "sourceId": "B",
+                "targetId": "C",
+                "relationType": "DEPENDS",
+                "properties": {},
+                "enabled": true,
+                "evidence": "SIMULATED",
+                "source": null
+              }
+            ],
+            "truncated": false,
+            "offset": 0,
+            "limit": 50,
+            "coverageRevision": 0,
+            "externalCoverage": "UNKNOWN",
+            "evidenceScope": "AUTHORIZED_RUN_GRAPH"
+          },
+          "parentTaskId": "b4f3ff59-a63f-47de-bb63-332ed9840a42",
+          "taskId": "b4f3ff59-a63f-47de-bb63-332ed9840a42:device-27",
+          "scopeSize": 3,
+          "reused": false,
+          "scopeIds": [
+            "A",
+            "B",
+            "C"
+          ],
+          "effectiveArguments": {
+            "entityId": "",
+            "depth": 2,
+            "limit": 50,
+            "offset": 0
+          }
+        }
+      },
+      "activationRead": {
+        "sequence": 62,
+        "agentId": "s6-action",
+        "eventType": "GRAPH_QUERY_RESULT",
+        "simulationTime": 1,
+        "payload": {
+          "arguments": {},
+          "tool": "graph_subgraph",
+          "result": {
+            "version": 3,
+            "scope": "AUTHORIZED_RUNTIME",
+            "evidence": "INFERRED",
+            "totalObjects": 2,
+            "totalRelations": 1,
+            "entities": [
+              {
+                "id": "C",
+                "type": "PROCESS",
+                "name": "流程 C",
+                "properties": {
+                  "status": "RUNNING"
+                }
+              },
+              {
+                "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+                "type": "DEVICE",
+                "name": "备用设备 D",
+                "properties": {
+                  "status": "STANDBY"
+                }
+              }
+            ],
+            "relations": [
+              {
+                "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+                "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+                "targetId": "C",
+                "relationType": "BACKUP_FOR",
+                "properties": {},
+                "enabled": true,
+                "evidence": "EXTERNAL",
+                "source": "s6-device-readonly-fixture"
+              }
+            ],
+            "truncated": false,
+            "offset": 0,
+            "limit": 50,
+            "coverageRevision": 54,
+            "externalCoverage": "UNKNOWN",
+            "evidenceScope": "AUTHORIZED_RUN_GRAPH"
+          },
+          "parentTaskId": "8656c8fb-d409-4661-8b8c-a32f89b7b49f",
+          "taskId": "8656c8fb-d409-4661-8b8c-a32f89b7b49f:device-35",
+          "scopeSize": 2,
+          "reused": false,
+          "scopeIds": [
+            "C",
+            "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136"
+          ],
+          "effectiveArguments": {
+            "entityId": "",
+            "depth": 2,
+            "limit": 50,
+            "offset": 0
+          }
+        }
+      },
+      "claimBefore": {
+        "sequence": 30,
+        "agentId": "s6-master",
+        "eventType": "REASONING_REQUEST_CLAIMED",
+        "simulationTime": 1,
+        "payload": {
+          "inputVersion": 2,
+          "round": 1,
+          "requestId": "request:78f667eae76688b8f62b800960c477c6a37b5bb32b79f2a336d1b137b8aca101",
+          "coverageRevision": 0
+        }
+      },
+      "claimAfter": {
+        "sequence": 55,
+        "agentId": "s6-master",
+        "eventType": "REASONING_REQUEST_CLAIMED",
+        "simulationTime": 1,
+        "payload": {
+          "inputVersion": 3,
+          "round": 1,
+          "requestId": "request:78f667eae76688b8f62b800960c477c6a37b5bb32b79f2a336d1b137b8aca101",
+          "coverageRevision": 54
+        }
+      }
+    },
+    "completion": {
+      "firstMasterStart": {
+        "sequence": 32,
+        "agentId": "s6-master",
+        "eventType": "MASTER_TASK_STARTED",
+        "simulationTime": 1,
+        "payload": {
+          "inputVersion": 2,
+          "parentTaskId": "",
+          "taskId": "b4f3ff59-a63f-47de-bb63-332ed9840a42",
+          "request": {
+            "goal": "Investigate the service loss and available backup",
+            "scopeIds": [
+              "A",
+              "B",
+              "C"
+            ],
+            "allowedActions": [
+              "ACTIVATE_BACKUP_D"
+            ],
+            "inputEventId": null
+          }
+        }
+      },
+      "firstMaster": {
+        "sequence": 50,
+        "agentId": "s6-master",
+        "eventType": "MASTER_TASK_COMPLETED",
+        "simulationTime": 1,
+        "payload": {
+          "result": {
+            "report": {
+              "summary": "Review completed",
+              "findings": [],
+              "nextTasks": []
+            },
+            "reportSource": "MODEL",
+            "childTaskIds": [
+              "b4f3ff59-a63f-47de-bb63-332ed9840a42:device-27",
+              "b4f3ff59-a63f-47de-bb63-332ed9840a42:device-30"
+            ]
+          },
+          "status": "SUCCEEDED",
+          "parentTaskId": "",
+          "taskId": "b4f3ff59-a63f-47de-bb63-332ed9840a42"
+        }
+      },
+      "secondMasterStart": {
+        "sequence": 57,
+        "agentId": "s6-master",
+        "eventType": "MASTER_TASK_STARTED",
+        "simulationTime": 1,
+        "payload": {
+          "inputVersion": 3,
+          "parentTaskId": "",
+          "taskId": "8656c8fb-d409-4661-8b8c-a32f89b7b49f",
+          "request": {
+            "goal": "Investigate the service loss and available backup",
+            "scopeIds": [
+              "A",
+              "B",
+              "C"
+            ],
+            "allowedActions": [
+              "ACTIVATE_BACKUP_D"
+            ],
+            "inputEventId": null
+          }
+        }
+      },
+      "secondMaster": {
+        "sequence": 73,
+        "agentId": "s6-master",
+        "eventType": "MASTER_TASK_COMPLETED",
+        "simulationTime": 1,
+        "payload": {
+          "result": {
+            "report": {
+              "summary": "Review completed",
+              "findings": [],
+              "nextTasks": []
+            },
+            "reportSource": "MODEL",
+            "childTaskIds": [
+              "8656c8fb-d409-4661-8b8c-a32f89b7b49f:device-35"
+            ]
+          },
+          "status": "SUCCEEDED",
+          "parentTaskId": "",
+          "taskId": "8656c8fb-d409-4661-8b8c-a32f89b7b49f"
+        }
+      },
+      "durableRequestCompleted": {
+        "sequence": 81,
+        "agentId": "s6-master",
+        "eventType": "REASONING_REQUEST_COMPLETED",
+        "simulationTime": 1,
+        "payload": {
+          "round": 1,
+          "requestId": "request:78f667eae76688b8f62b800960c477c6a37b5bb32b79f2a336d1b137b8aca101",
+          "stateVersion": 4
+        }
+      },
+      "separateEvaluation": [
+        121
+      ]
+    }
+  },
+  "executedNegativeDecisions": {
+    "rejected": {
+      "runId": "8299c47d-e44b-4e88-b091-b7166aa71b84",
+      "time": 1,
+      "version": 2,
+      "decisions": [
+        "REJECTED"
+      ],
+      "importSequences": [],
+      "activationSequences": []
+    },
+    "expired": {
+      "runId": "b03ac547-f1df-40c4-b116-838fc6fd17bc",
+      "time": 1,
+      "version": 2,
+      "decisions": [
+        "EXPIRED"
+      ],
+      "importSequences": [],
+      "activationSequences": []
+    }
+  },
+  "cases": [
+    {
+      "checkId": "E2E-N",
+      "assertionId": "e2e-n-observed",
+      "originalFrozenRules": [
+        {
+          "id": "local-graph",
+          "match": {
+            "eventType": "GRAPH_QUERY_RESULT",
+            "simulationTime": 1
+          },
+          "count": 1
+        },
+        {
+          "id": "legacy-import-request",
+          "match": {
+            "eventType": "EXTERNAL_IMPORT_REQUESTED",
+            "simulationTime": 1,
+            "payload": {
+              "providerCode": "s6-device-readonly-fixture"
+            }
+          },
+          "count": 1
+        },
+        {
+          "id": "approval-request",
+          "match": {
+            "eventType": "KNOWLEDGE_APPROVAL_REQUESTED",
+            "simulationTime": 1,
+            "payload": {
+              "providerCode": "s6-device-readonly-fixture"
+            }
+          },
+          "count": 1
+        },
+        {
+          "id": "master-complete",
+          "match": {
+            "eventType": "MASTER_TASK_COMPLETED",
+            "simulationTime": 1
+          },
+          "count": 1
+        }
+      ],
+      "frozenAfter": {
+        "simulationTime": 3,
+        "version": 6,
+        "entities": [
+          {
+            "id": "A",
+            "name": "设备 A",
+            "properties": {
+              "status": "DOWN"
+            }
+          },
+          {
+            "id": "B",
+            "name": "系统 B",
+            "properties": {
+              "status": "DOWN"
+            }
+          },
+          {
+            "id": "C",
+            "name": "流程 C",
+            "properties": {
+              "status": "RUNNING"
+            }
+          },
+          {
+            "id": "E",
+            "name": "无关设备 E",
+            "properties": {
+              "status": "UP"
+            }
+          },
+          {
+            "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+            "name": "备用设备 D",
+            "properties": {
+              "status": "ACTIVE"
+            }
+          }
+        ],
+        "relations": [
+          {
+            "id": "A-B",
+            "sourceId": "A",
+            "targetId": "B",
+            "enabled": true
+          },
+          {
+            "id": "B-C",
+            "sourceId": "B",
+            "targetId": "C",
+            "enabled": true
+          },
+          {
+            "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+            "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+            "targetId": "C",
+            "relationType": "BACKUP_FOR",
+            "enabled": true,
+            "evidence": "EXTERNAL",
+            "source": "s6-device-readonly-fixture"
+          }
+        ]
+      },
+      "evidenceForExpressionDifference": "same-run shared witness, not an independent run of this case",
+      "proposedChanges": [
+        "approval-lifecycle",
+        "dependency-read",
+        "post-approval-read",
+        "master-task-completion"
+      ]
+    },
+    {
+      "checkId": "E2E-N",
+      "assertionId": "e2e-n-unaffected-E",
+      "originalFrozenRules": [
+        {
+          "id": "local-graph",
+          "match": {
+            "eventType": "GRAPH_QUERY_RESULT",
+            "simulationTime": 1
+          },
+          "count": 1
+        },
+        {
+          "id": "legacy-import-request",
+          "match": {
+            "eventType": "EXTERNAL_IMPORT_REQUESTED",
+            "simulationTime": 1,
+            "payload": {
+              "providerCode": "s6-device-readonly-fixture"
+            }
+          },
+          "count": 1
+        },
+        {
+          "id": "approval-request",
+          "match": {
+            "eventType": "KNOWLEDGE_APPROVAL_REQUESTED",
+            "simulationTime": 1,
+            "payload": {
+              "providerCode": "s6-device-readonly-fixture"
+            }
+          },
+          "count": 1
+        },
+        {
+          "id": "master-complete",
+          "match": {
+            "eventType": "MASTER_TASK_COMPLETED",
+            "simulationTime": 1
+          },
+          "count": 1
+        }
+      ],
+      "frozenAfter": {
+        "simulationTime": 3,
+        "version": 6,
+        "entities": [
+          {
+            "id": "A",
+            "name": "设备 A",
+            "properties": {
+              "status": "DOWN"
+            }
+          },
+          {
+            "id": "B",
+            "name": "系统 B",
+            "properties": {
+              "status": "DOWN"
+            }
+          },
+          {
+            "id": "C",
+            "name": "流程 C",
+            "properties": {
+              "status": "RUNNING"
+            }
+          },
+          {
+            "id": "E",
+            "name": "无关设备 E",
+            "properties": {
+              "status": "UP"
+            }
+          },
+          {
+            "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+            "name": "备用设备 D",
+            "properties": {
+              "status": "ACTIVE"
+            }
+          }
+        ],
+        "relations": [
+          {
+            "id": "A-B",
+            "sourceId": "A",
+            "targetId": "B",
+            "enabled": true
+          },
+          {
+            "id": "B-C",
+            "sourceId": "B",
+            "targetId": "C",
+            "enabled": true
+          },
+          {
+            "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+            "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+            "targetId": "C",
+            "relationType": "BACKUP_FOR",
+            "enabled": true,
+            "evidence": "EXTERNAL",
+            "source": "s6-device-readonly-fixture"
+          }
+        ]
+      },
+      "evidenceForExpressionDifference": "same-run shared witness, not an independent run of this case",
+      "proposedChanges": [
+        "approval-lifecycle",
+        "dependency-read",
+        "post-approval-read",
+        "master-task-completion"
+      ]
+    },
+    {
+      "checkId": "S6-35",
+      "assertionId": "s6-35-device-A-B-C-D-E",
+      "originalFrozenRules": [
+        {
+          "id": "local-graph",
+          "match": {
+            "eventType": "GRAPH_QUERY_RESULT",
+            "simulationTime": 1
+          },
+          "count": 1
+        },
+        {
+          "id": "legacy-import-request",
+          "match": {
+            "eventType": "EXTERNAL_IMPORT_REQUESTED",
+            "simulationTime": 1,
+            "payload": {
+              "providerCode": "s6-device-readonly-fixture"
+            }
+          },
+          "count": 1
+        },
+        {
+          "id": "approval-request",
+          "match": {
+            "eventType": "KNOWLEDGE_APPROVAL_REQUESTED",
+            "simulationTime": 1,
+            "payload": {
+              "providerCode": "s6-device-readonly-fixture"
+            }
+          },
+          "count": 1
+        },
+        {
+          "id": "master-complete",
+          "match": {
+            "eventType": "MASTER_TASK_COMPLETED",
+            "simulationTime": 1
+          },
+          "count": 1
+        }
+      ],
+      "frozenAfter": {
+        "simulationTime": 3,
+        "version": 6,
+        "entities": [
+          {
+            "id": "A",
+            "name": "设备 A",
+            "properties": {
+              "status": "DOWN"
+            }
+          },
+          {
+            "id": "B",
+            "name": "系统 B",
+            "properties": {
+              "status": "DOWN"
+            }
+          },
+          {
+            "id": "C",
+            "name": "流程 C",
+            "properties": {
+              "status": "RUNNING"
+            }
+          },
+          {
+            "id": "E",
+            "name": "无关设备 E",
+            "properties": {
+              "status": "UP"
+            }
+          },
+          {
+            "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+            "name": "备用设备 D",
+            "properties": {
+              "status": "ACTIVE"
+            }
+          }
+        ],
+        "relations": [
+          {
+            "id": "A-B",
+            "sourceId": "A",
+            "targetId": "B",
+            "enabled": true
+          },
+          {
+            "id": "B-C",
+            "sourceId": "B",
+            "targetId": "C",
+            "enabled": true
+          },
+          {
+            "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+            "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+            "targetId": "C",
+            "relationType": "BACKUP_FOR",
+            "enabled": true,
+            "evidence": "EXTERNAL",
+            "source": "s6-device-readonly-fixture"
+          }
+        ]
+      },
+      "evidenceForExpressionDifference": "same-run shared witness, not an independent run of this case",
+      "proposedChanges": [
+        "approval-lifecycle",
+        "dependency-read",
+        "post-approval-read",
+        "master-task-completion"
+      ]
+    },
+    {
+      "checkId": "S6-35",
+      "assertionId": "s6-35-external-import-explicit-approval",
+      "originalFrozenRules": [
+        {
+          "id": "local-graph",
+          "match": {
+            "eventType": "GRAPH_QUERY_RESULT",
+            "simulationTime": 1
+          },
+          "count": 1
+        },
+        {
+          "id": "legacy-import-request",
+          "match": {
+            "eventType": "EXTERNAL_IMPORT_REQUESTED",
+            "simulationTime": 1,
+            "payload": {
+              "providerCode": "s6-device-readonly-fixture"
+            }
+          },
+          "count": 1
+        },
+        {
+          "id": "approval-request",
+          "match": {
+            "eventType": "KNOWLEDGE_APPROVAL_REQUESTED",
+            "simulationTime": 1,
+            "payload": {
+              "providerCode": "s6-device-readonly-fixture"
+            }
+          },
+          "count": 1
+        }
+      ],
+      "frozenAfter": {
+        "simulationTime": 1,
+        "version": 3,
+        "entities": [
+          {
+            "id": "A",
+            "name": "设备 A",
+            "properties": {
+              "status": "DOWN"
+            }
+          },
+          {
+            "id": "B",
+            "name": "系统 B",
+            "properties": {
+              "status": "DOWN"
+            }
+          },
+          {
+            "id": "C",
+            "name": "流程 C",
+            "properties": {
+              "status": "RUNNING"
+            }
+          },
+          {
+            "id": "E",
+            "name": "无关设备 E",
+            "properties": {
+              "status": "UP"
+            }
+          },
+          {
+            "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+            "name": "备用设备 D",
+            "properties": {
+              "status": "STANDBY"
+            }
+          }
+        ],
+        "relations": [
+          {
+            "id": "A-B",
+            "sourceId": "A",
+            "targetId": "B",
+            "enabled": true
+          },
+          {
+            "id": "B-C",
+            "sourceId": "B",
+            "targetId": "C",
+            "enabled": true
+          },
+          {
+            "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+            "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+            "targetId": "C",
+            "relationType": "BACKUP_FOR",
+            "enabled": true,
+            "evidence": "EXTERNAL",
+            "source": "s6-device-readonly-fixture"
+          }
+        ]
+      },
+      "evidenceForExpressionDifference": "same-run shared witness, not an independent run of this case",
+      "proposedChanges": [
+        "approval-lifecycle",
+        "dependency-read",
+        "import-cutoff"
+      ]
+    },
+    {
+      "checkId": "S6-35",
+      "assertionId": "s6-35-observed",
+      "originalFrozenRules": [
+        {
+          "id": "local-graph",
+          "match": {
+            "eventType": "GRAPH_QUERY_RESULT",
+            "simulationTime": 1
+          },
+          "count": 1
+        },
+        {
+          "id": "legacy-import-request",
+          "match": {
+            "eventType": "EXTERNAL_IMPORT_REQUESTED",
+            "simulationTime": 1,
+            "payload": {
+              "providerCode": "s6-device-readonly-fixture"
+            }
+          },
+          "count": 1
+        },
+        {
+          "id": "approval-request",
+          "match": {
+            "eventType": "KNOWLEDGE_APPROVAL_REQUESTED",
+            "simulationTime": 1,
+            "payload": {
+              "providerCode": "s6-device-readonly-fixture"
+            }
+          },
+          "count": 1
+        },
+        {
+          "id": "master-complete",
+          "match": {
+            "eventType": "MASTER_TASK_COMPLETED",
+            "simulationTime": 1
+          },
+          "count": 1
+        }
+      ],
+      "frozenAfter": {
+        "simulationTime": 3,
+        "version": 6,
+        "entities": [
+          {
+            "id": "A",
+            "name": "设备 A",
+            "properties": {
+              "status": "DOWN"
+            }
+          },
+          {
+            "id": "B",
+            "name": "系统 B",
+            "properties": {
+              "status": "DOWN"
+            }
+          },
+          {
+            "id": "C",
+            "name": "流程 C",
+            "properties": {
+              "status": "RUNNING"
+            }
+          },
+          {
+            "id": "E",
+            "name": "无关设备 E",
+            "properties": {
+              "status": "UP"
+            }
+          },
+          {
+            "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+            "name": "备用设备 D",
+            "properties": {
+              "status": "ACTIVE"
+            }
+          }
+        ],
+        "relations": [
+          {
+            "id": "A-B",
+            "sourceId": "A",
+            "targetId": "B",
+            "enabled": true
+          },
+          {
+            "id": "B-C",
+            "sourceId": "B",
+            "targetId": "C",
+            "enabled": true
+          },
+          {
+            "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+            "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+            "targetId": "C",
+            "relationType": "BACKUP_FOR",
+            "enabled": true,
+            "evidence": "EXTERNAL",
+            "source": "s6-device-readonly-fixture"
+          }
+        ]
+      },
+      "evidenceForExpressionDifference": "same-run shared witness, not an independent run of this case",
+      "proposedChanges": [
+        "approval-lifecycle",
+        "dependency-read",
+        "post-approval-read",
+        "master-task-completion"
+      ]
+    },
+    {
+      "checkId": "S6-36",
+      "assertionId": "s6-36-different-coverage-fork",
+      "originalFrozenRules": [
+        {
+          "id": "local-graph",
+          "match": {
+            "eventType": "GRAPH_QUERY_RESULT",
+            "simulationTime": 1
+          },
+          "count": 1
+        },
+        {
+          "id": "legacy-import-request",
+          "match": {
+            "eventType": "EXTERNAL_IMPORT_REQUESTED",
+            "simulationTime": 1,
+            "payload": {
+              "providerCode": "s6-device-readonly-fixture"
+            }
+          },
+          "count": 1
+        },
+        {
+          "id": "approval-request",
+          "match": {
+            "eventType": "KNOWLEDGE_APPROVAL_REQUESTED",
+            "simulationTime": 1,
+            "payload": {
+              "providerCode": "s6-device-readonly-fixture"
+            }
+          },
+          "count": 1
+        }
+      ],
+      "frozenAfter": {
+        "simulationTime": 1,
+        "version": 3,
+        "entities": [
+          {
+            "id": "A",
+            "name": "设备 A",
+            "properties": {
+              "status": "DOWN"
+            }
+          },
+          {
+            "id": "B",
+            "name": "系统 B",
+            "properties": {
+              "status": "DOWN"
+            }
+          },
+          {
+            "id": "C",
+            "name": "流程 C",
+            "properties": {
+              "status": "RUNNING"
+            }
+          },
+          {
+            "id": "E",
+            "name": "无关设备 E",
+            "properties": {
+              "status": "UP"
+            }
+          },
+          {
+            "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+            "name": "备用设备 D",
+            "properties": {
+              "status": "STANDBY"
+            }
+          }
+        ],
+        "relations": [
+          {
+            "id": "A-B",
+            "sourceId": "A",
+            "targetId": "B",
+            "enabled": true
+          },
+          {
+            "id": "B-C",
+            "sourceId": "B",
+            "targetId": "C",
+            "enabled": true
+          },
+          {
+            "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+            "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+            "targetId": "C",
+            "relationType": "BACKUP_FOR",
+            "enabled": true,
+            "evidence": "EXTERNAL",
+            "source": "s6-device-readonly-fixture"
+          }
+        ]
+      },
+      "evidenceForExpressionDifference": "same-run shared witness, not an independent run of this case",
+      "proposedChanges": [
+        "approval-lifecycle",
+        "dependency-read",
+        "import-cutoff"
+      ]
+    },
+    {
+      "checkId": "S6-38",
+      "assertionId": "s6-38-observed",
+      "originalFrozenRules": [
+        {
+          "id": "local-graph",
+          "match": {
+            "eventType": "GRAPH_QUERY_RESULT",
+            "simulationTime": 1
+          },
+          "count": 1
+        },
+        {
+          "id": "legacy-import-request",
+          "match": {
+            "eventType": "EXTERNAL_IMPORT_REQUESTED",
+            "simulationTime": 1,
+            "payload": {
+              "providerCode": "s6-device-readonly-fixture"
+            }
+          },
+          "count": 1
+        },
+        {
+          "id": "approval-request",
+          "match": {
+            "eventType": "KNOWLEDGE_APPROVAL_REQUESTED",
+            "simulationTime": 1,
+            "payload": {
+              "providerCode": "s6-device-readonly-fixture"
+            }
+          },
+          "count": 1
+        },
+        {
+          "id": "master-complete",
+          "match": {
+            "eventType": "MASTER_TASK_COMPLETED",
+            "simulationTime": 1
+          },
+          "count": 1
+        }
+      ],
+      "frozenAfter": {
+        "simulationTime": 3,
+        "version": 6,
+        "entities": [
+          {
+            "id": "A",
+            "name": "设备 A",
+            "properties": {
+              "status": "DOWN"
+            }
+          },
+          {
+            "id": "B",
+            "name": "系统 B",
+            "properties": {
+              "status": "DOWN"
+            }
+          },
+          {
+            "id": "C",
+            "name": "流程 C",
+            "properties": {
+              "status": "RUNNING"
+            }
+          },
+          {
+            "id": "E",
+            "name": "无关设备 E",
+            "properties": {
+              "status": "UP"
+            }
+          },
+          {
+            "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+            "name": "备用设备 D",
+            "properties": {
+              "status": "ACTIVE"
+            }
+          }
+        ],
+        "relations": [
+          {
+            "id": "A-B",
+            "sourceId": "A",
+            "targetId": "B",
+            "enabled": true
+          },
+          {
+            "id": "B-C",
+            "sourceId": "B",
+            "targetId": "C",
+            "enabled": true
+          },
+          {
+            "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+            "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+            "targetId": "C",
+            "relationType": "BACKUP_FOR",
+            "enabled": true,
+            "evidence": "EXTERNAL",
+            "source": "s6-device-readonly-fixture"
+          }
+        ]
+      },
+      "evidenceForExpressionDifference": "same-run shared witness, not an independent run of this case",
+      "proposedChanges": [
+        "approval-lifecycle",
+        "dependency-read",
+        "post-approval-read",
+        "master-task-completion"
+      ]
+    }
+  ]
+}

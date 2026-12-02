@@ -385,3 +385,7 @@
 ### 第六阶段正式验收前集中收尾
 
 状态 **BLOCKED，第二层草案待补齐**。在原业务基线和第一层冻结之上形成门禁提案 `ed35b19749501f10d2b6d6883046d8cec8bf0aa3`。本轮独立批准两条夹具摘要。后端 212 项、前端 91 项、原样累计 110 项、门禁 105 项通过，生产构建、格式、架构与 34 次隔离 CLI 核验完成。真实设备复跑确认冻结审批事件和数量存在超出七项领取兼容的差额。独立多故障受管采集、两组 12 项断言、浏览器及历史类型化绑定仍待关闭。第二层核对草案 SHA-256 为 `966c42364831e4707c71bf316e59352ecd4e200058f6babf84ab437161049f9d`。 [集中收尾报告](acceptance/stage-06/finalization/report.md) · [独立复核](acceptance/stage-06/finalization/independent-review.md) · [门禁迁移提案](acceptance/stage-06/finalization/trusted-migration.proposal.json)
+
+#### 正式验收阻塞裁决与补验
+
+独立复核确认设备审批日志、两次 T1 查询与 Master 两阶段任务均具有可追溯业务含义。七条冻结断言的限定修订统一待负责人批准。REQUEST 准备执行提交 `f6774146872415ad112eb7645db86a8706ce1ccd` 接入调度、三处队列故障、研判/Action 恢复和三种审批决定的实证。Reviewer 独立批准三个物理槽位，18 个 JUnit 方法通过，整个 REQUEST 退出 2。REQUEST 六项、AUTHORITY 两项及受管恢复、完整浏览器和历史类型化执行仍待完成。可信工具维持 `ed35b19749501f10d2b6d6883046d8cec8bf0aa3`，真实 Git 结构预检通过，正式迁移待独立批准。最新第二层核对草案 SHA-256 为 `62e54e96492f8aed9618b0880ccd4779656bc1cb63b17ff1fcab9dcb5dcc85ab`。整体维持 **BLOCKED**。 [裁决清单](acceptance/stage-06/finalization/device-event-adjudication.proposal.json) · [集中收尾报告](acceptance/stage-06/finalization/report.md)

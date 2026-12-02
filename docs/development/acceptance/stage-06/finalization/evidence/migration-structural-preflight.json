@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "status": "STRUCTURAL_PREFLIGHT_ONLY",
+  "checkedAt": "2026-12-02T13:21:23.098030+08:00",
+  "ownerApprovalUsed": false,
+  "sourceCommitUnderTest": "f6774146872415ad112eb7645db86a8706ce1ccd",
+  "originalBaseline": "5f516fb155353dcd02ff1ec3d6d8c4fca97e3f11",
+  "originalFirstFreeze": "78c45813ef1f356bf915c3d1df851342fb5952f0",
+  "trustedToolsProposal": "ed35b19749501f10d2b6d6883046d8cec8bf0aa3",
+  "protectedGitBlobsMatched": 18,
+  "mode": "In-memory fixture arguments to verify_infrastructure on actual Git ancestry; no owner approval created",
+  "positiveStructuralCheck": true,
+  "negativeControls": [
+    {
+      "check": "without-external-migration-input",
+      "rejected": true,
+      "reason": "infrastructure commit is not in candidate history"
+    },
+    {
+      "check": "self-declared-candidate-pin",
+      "rejected": true,
+      "reason": "an independently trusted infrastructure SHA is required"
+    },
+    {
+      "check": "later-business-version-as-baseline",
+      "rejected": true,
+      "reason": "independently approved infrastructure migration is outside candidate history"
+    },
+    {
+      "check": "review-predates-tool-commit",
+      "rejected": true,
+      "reason": "migration approval predates the reviewed protected-tools commit"
+    }
+  ]
+}

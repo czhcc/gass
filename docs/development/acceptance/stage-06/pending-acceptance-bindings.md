@@ -56,3 +56,7 @@
 本轮关闭两条夹具摘要路径（权限 37、研判 45），连同 G-04 原批准记入核对草案。独立复核保留两组原有 12 项正式断言 `BLOCKED`。448 条路径均保有原索引及摘要，逐条状态见本轮索引。 [路径索引](finalization/binding-inventory.json) · [批准记录](execution-binding-reviews.json)
 
 七项领取审计已形成限范围实现及提案。当前真实设备执行同时确认其余冻结谓词的实际差额，重点为两类互斥审批事件的并列要求、T1 查询或 Master 完成的次数及设备业务标识。受管故障也仍需实际绑定各断面。正式冻结继续阻塞。 [集中收尾报告](finalization/report.md) · [独立复核](finalization/independent-review.md)
+
+## 负责人裁决后的补验
+
+S6-15、S6-18、S6-19、S6-20 已接入同次 REQUEST 准备执行和实际独立补充观测。整个 REQUEST 仍有六项待绑定，AUTHORITY 仍有两项。新 SQLite 记录共库双 JVM 在重开后、首次推进前清空旧 lease 的实际断面。正式受管恢复、浏览器和历史类型化证明继续在第二层冻结前关闭。七项设备审批、图查询和 Master 完成表达修订待负责人批准。 [裁决清单](finalization/device-event-adjudication.proposal.json) · [本轮报告](finalization/report.md)

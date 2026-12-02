@@ -22442,12 +22442,17 @@
         "cwd": ".",
         "argv": [
           "python",
-          "review-fixtures/stage-06/run-junit.py",
-          "request"
+          "review-fixtures/stage-06/run-reviewer-request.py"
         ],
         "fixtures": {
           "review-fixtures/stage-06/run-junit.py": "212bcd7e5d07f373deebb726146cd176a500347ad29c8731c15ea2e95318a6cc",
-          "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6RequestTest.java": "429384430f4de8716b479446e5a2b7bdd53ccddd1c96fae6041b40fc6ec10d06"
+          "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6RequestTest.java": "429384430f4de8716b479446e5a2b7bdd53ccddd1c96fae6041b40fc6ec10d06",
+          "review-fixtures/stage-06/run-reviewer-request.py": "6447f9e64782e21b13f2045adc92e15025d79584e8e9b4770762218c8b5165ee",
+          "review-fixtures/stage-06/reviewer-recovery.py": "ba6c468807c46247b0d01549c89fea1d63de3e8c1f08bdc2344e2eef6e878aeb",
+          "review-fixtures/stage-06/approval-recovery.py": "8ffe2fc7f98165c26add5bcb50baf629cb1496a41c8d3efd02bb29b671aded44",
+          "docs/development/acceptance/stage-06/6a/fixtures/jvm-request-recovery.py": "553802446b4c4a2690c3a053cb4168358585b2fc8c12adb277ebdea127f494d1",
+          "backend/bootstart/src/test/java/com/trs/studio/Stage6BusinessBoundaryTest.java": "28c06fb20173d4e7ab7e40c89d7d85b003ea2a5e4039a49af95719ecb49155a9",
+          "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6ApprovalScenario.java": "a821149faf1bebf860270723c2f29f94e9c4eb938a02d87b0866b8a6e80eb899"
         },
         "outputs": {
           "TEST_REPORT": [
@@ -22475,6 +22480,10 @@
             "checks_s6_21_observed",
             "checks_s6_22_observed",
             "checks_s6_23_observed"
+          ],
+          "com.trs.studio.Stage6BusinessBoundaryTest": [
+            "aLateActionReachingTheServerWithACancelledLeaseCannotCommit",
+            "equalPriorityFollowsObservedEnqueueOrderDespiteDifferentModelLatency"
           ]
         }
       },
