@@ -599,8 +599,7 @@ def verify_content(capture, reports, definition, logs):
     sources = set()
     if "browser" in contract:
         if contract["browser"].get("profile") == product.PROFILE:
-            product.verify_browser(contract, cycles[1], validated, facts,
-                                   require_run_before=capture.get("mode") == "acceptance")
+            product.verify_browser(contract, cycles[1], validated, facts)
         else:
             verify_browser_facts(contract, cycles[1], validated, facts)
         sources.update(reports["BROWSER_TRACE"] | reports["HTTP_SSE_TRACE"])

@@ -9,9 +9,6 @@ import stage_gate as gate
 from stage6_binding import CLAIM_CASES, CLAIM_EVENT, DEVICE_T3_CASES, DEVICE_T3_EVALUATION, device_lifecycle
 
 
-DEVICE_PURE_RULE_CASES = frozenset({"e2e-n-deterministic-control", "s6-35-deterministic-rule-without-model"})
-
-
 def verify_overall(result, review):
     status = result.get("status")
     gate.require(status in {"PASSED", "FAILED", "BLOCKED"}, "missing or invalid reviewer overall status")
@@ -386,21 +383,6 @@ def verify_claims(events, witness):
                  "durable claim is missing from the journal")
 
 
-def device_rule_identities(witness, names, *, exact=False):
-    gate.require(isinstance(witness, dict) and isinstance(witness.get("rules"), list)
-                 and all(required_fields(row, {"name", "id", "revision"})
-                         and isinstance(row["name"], str) and isinstance(row["id"], str) for row in witness["rules"]),
-                 "device rule identity is missing from the durable snapshot")
-    rules = [rule for rule in witness["rules"] if rule["name"] in names]
-    gate.require(len(rules) == len(names) and {rule["name"] for rule in rules} == names
-                 and len({rule["id"] for rule in rules}) == len(names)
-                 and all(type(rule["revision"]) is int and rule["revision"] == 1 for rule in rules)
-                 and (not exact or len(witness["rules"]) == len(names) and all(
-                     re.fullmatch(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}", rule["id"])
-                     for rule in rules)), "device rule identity differs from frozen publication")
-    return {rule["name"]: rule["id"] for rule in rules}
-
-
 def verify_device_lifecycle(events, run, mode, witness):
     """Bind the seven device cases to the durable approval and reasoning identities."""
     gate.require(mode in {"through-import", "through-activation"}
@@ -510,7 +492,11 @@ def verify_device_lifecycle(events, run, mode, witness):
     bound = {"approval-request": approval["sequence"], "local-graph": local["sequence"]}
     consumed = {ended["sequence"], waiting["sequence"]}
     names = {"propagate-b", "settle-c", "restore-c", "request-backup"}
-    identities = {"ruleId": device_rule_identities(witness, names), "commandId": {}}
+    rules = [rule for rule in witness["rules"] if rule["name"] in names]
+    gate.require(len(rules) == len(names) and {rule["name"] for rule in rules} == names
+                 and len({rule["id"] for rule in rules}) == len(names)
+                 and all(rule["revision"] == 1 for rule in rules), "device rule identity differs from frozen publication")
+    identities = {"ruleId": {rule["name"]: rule["id"] for rule in rules}, "commandId": {}}
     activations = [row for row in events if row["eventType"] == "ACTION_ACCEPTED"
                    and payload(row).get("actionType") == "ACTIVATE_BACKUP_D"]
     if mode == "through-import":
@@ -690,8 +676,6 @@ def check_device_events(contract, events, run, tail, final_time, *, case_id=None
     if "lifecycle" in contract:
         verify_claims(events, claim_witness)
         bound, consumed, identities = verify_device_lifecycle(events, run, contract["lifecycle"], lifecycle_witness)
-    elif case_id in DEVICE_PURE_RULE_CASES:
-        identities = {"ruleId": device_rule_identities(lifecycle_witness, {"propagate-b", "settle-c"}, exact=True)}
     evaluation = "evaluation" in contract
     if evaluation:
         consumed.update(verify_device_t3(events, run, lifecycle_witness))

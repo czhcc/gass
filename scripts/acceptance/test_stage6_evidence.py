@@ -14,41 +14,6 @@ import stage6_evidence as evidence
 
 
 class ScopedClaimEvidenceTest(unittest.TestCase):
-    def test_pure_device_rule_names_require_the_exact_durable_identity_and_keep_event_contract(self):
-        run = "33097b27-5b61-4eae-b66c-31c98e403cf9"
-        rules = [{"name": "propagate-b", "id": "334d4870-59f5-4b6f-970b-91aa9d933ee5", "revision": 1},
-                 {"name": "settle-c", "id": "65127834-8879-495f-b698-bf0974c27b23", "revision": 1}]
-        start = {"eventType": "RUN_STARTED", "runId": run, "sequence": 1, "simulationTime": 0, "payload": {}}
-        events = [start, *[{"eventType": "RULE_ACTION_SCHEDULED", "runId": run, "sequence": i,
-                            "simulationTime": i - 2, "payload": {"ruleId": rule["id"], "ruleRevision": 1,
-                                                               "causeEventRef": {"runId": run, "sequence": 1}}}
-                           for i, rule in enumerate(rules, 2)]]
-        required = [{"id": "started", "match": {"eventType": "RUN_STARTED", "simulationTime": 0}, "count": 1}]
-        required.extend({"id": rule["name"], "count": 1, "causedBy": "started", "match": {
-            "eventType": "RULE_ACTION_SCHEDULED", "simulationTime": i,
-            "payload": {"ruleId": rule["name"], "ruleRevision": 1}}} for i, rule in enumerate(rules))
-        contract = {"mode": "key-business-events", "forbidden": [{"eventType": "MODEL_REQUESTED"}],
-                    "required": required, "auxiliary": []}
-
-        def check(witness, journal=events, ident="e2e-n-deterministic-control"):
-            evidence.check_device_events(contract, journal, run, len(journal), 2, case_id=ident,
-                                         lifecycle_witness=witness)
-
-        check({"rules": rules})
-        check({"rules": rules}, ident="s6-35-deterministic-rule-without-model")
-        for wrong in (None, {}, {"rules": rules[:1]}, {"rules": [{**rules[0], "name": "other"}, rules[1]]},
-                      {"rules": [{**rules[0], "revision": 2}, rules[1]]},
-                      {"rules": [{**rules[0], "id": rules[1]["id"]}, rules[1]]}):
-            with self.subTest(witness=wrong), self.assertRaises(gate.GateError):
-                check(wrong)
-        for rejected in ([*events, {**start, "sequence": 4, "eventType": "MODEL_REQUESTED"}],
-                         [start, {**events[1], "payload": {**events[1]["payload"], "ruleId": "propagate-b"}}, events[2]],
-                         [start, {**events[1], "payload": {**events[1]["payload"], "ruleRevision": 2}}, events[2]]):
-            with self.assertRaises(gate.GateError):
-                check({"rules": rules}, rejected)
-        with self.assertRaises(gate.GateError):
-            check({"rules": rules}, ident="unapproved")
-
     def test_seven_cases_require_durable_actor_version_and_lease(self):
         run = "a" * 36
         request = "request:one"

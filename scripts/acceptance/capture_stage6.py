@@ -252,25 +252,13 @@ def browser_observer(output, browser, backend, contract, tools, env, *, device=F
 def runtime_steps(repo, source, definition, output, values, tools, env, perform):
     extension = product.approval_recovery_setup(repo, output, definition)
     try:
-        device_browser = product.device_browser_setup(repo, output, definition)
-        try:
-            device_recovery = product.device_recovery_setup(repo, output, definition, extension)
-            try:
-                return runtime_cycles(repo, source, definition, output, values, tools, env, perform, extension,
-                                      device_browser, device_recovery)
-            finally:
-                if device_recovery:
-                    product.device_recovery_close(device_recovery)
-        finally:
-            if device_browser:
-                device_browser["protocol"].close()
+        return runtime_cycles(repo, source, definition, output, values, tools, env, perform, extension)
     finally:
         if extension:
             extension["protocol"].close()
 
 
-def runtime_cycles(repo, source, definition, output, values, tools, env, perform, extension, device_browser=None,
-                   device_recovery=None):
+def runtime_cycles(repo, source, definition, output, values, tools, env, perform, extension):
     runtime = definition["runtime"]
     contract = definition.get("proof", {})
     product_browser = contract.get("browser", {}).get("profile") == product.PROFILE
@@ -279,7 +267,7 @@ def runtime_cycles(repo, source, definition, output, values, tools, env, perform
     if product_browser or product_recovery:
         from secrets import token_hex
         local_password = token_hex(24)
-    recovery_run = intervention = previous_reasoning = previous_device = None
+    recovery_run = intervention = previous_reasoning = None
     late_gateway = None
     record = {"schemaVersion": 1, "builds": {}, "cycles": []}
     for role, config in runtime["builds"].items():
@@ -330,8 +318,8 @@ def runtime_cycles(repo, source, definition, output, values, tools, env, perform
                 if role == "backend" and (product_browser or product_recovery):
                     service_env = {**cycle_env, "STUDIO_ADMIN_PASSWORD": local_password,
                                    "STUDIO_MODEL_KEY_FILE": str(output / "isolated.model.key")}
-                    if provider := device_recovery or extension or device_browser:
-                        service_env["STUDIO_KNOWLEDGE_PROVIDER_CONFIG"] = str(provider["configuration"])
+                    if extension:
+                        service_env["STUDIO_KNOWLEDGE_PROVIDER_CONFIG"] = str(extension["configuration"])
                 if role == "frontend" and product_browser:
                     service_env = {**cycle_env, "STAGE6_AUTHORITY_KEY": recorder_key}
                 service = services.enter_context(launch(role, config, repo, output, values, tools, service_env, number))
@@ -352,11 +340,6 @@ def runtime_cycles(repo, source, definition, output, values, tools, env, perform
                 if extension:
                     previous_extension = previous_reasoning["extended"] if previous_reasoning else None
                     measured["extended"] = product.approval_recovery_cycle(client, backend, db, extension, previous_extension)
-                if device_recovery:
-                    device_client, _device_cookie, _device_auth = product.device_operator_login(backend, local_password, db)
-                    previous_device = product.managed_device_recovery_cycle(device_client, backend, db, device_recovery,
-                                                                            previous_device)
-                    observations["deviceRestartDiagnostic"] = previous_device
                 observations["productReasoningRecovery"] = measured
                 cycle_env["STAGE6_RECOVERY_RUNS"] = json.dumps({key: row["run"] for key, row in measured["cases"].items()})
                 previous_reasoning = measured
@@ -375,21 +358,8 @@ def runtime_cycles(repo, source, definition, output, values, tools, env, perform
             if "browser" in contract:
                 devtools = values["cycleOutput"] / "devtools"
                 observer_env = cycle_env
-                fixture_browser_env = {}
                 if product_browser:
-                    if device_browser:
-                        client, cookie, authenticated = product.device_operator_login(backend, local_password, db)
-                        denied_client, _denied_cookie, _denied_auth = product.device_operator_login(
-                            backend, local_password, db, product.DEVICE_UNRELATED)
-                        fixture = device_browser["control"](device_browser["device"],
-                                                             product.ManagedDeviceApi(client, backend, db),
-                                                             device_browser["protocol"],
-                                                             product.ManagedDeviceApi(denied_client, backend, db))
-                        services.callback(fixture.close)
-                        fixture_browser_env = {"STAGE6_DEVICE_FIXTURE_ORIGIN": fixture.origin,
-                                               "STAGE6_DEVICE_FIXTURE_TOKEN": fixture.token}
-                    else:
-                        client, cookie, authenticated = product.login(backend, local_password)
+                    client, cookie, authenticated = product.login(backend, local_password)
                     observations["productAuthentication"] = authenticated
                     run_id = product.seed_information(client, backend) if contract["browser"].get("seed") == "information-demo" else ""
                     cycle_env["STAGE6_GASS_RUN"] = run_id
@@ -400,14 +370,12 @@ def runtime_cycles(repo, source, definition, output, values, tools, env, perform
                                     "STAGE6_OBSERVER_PYTHON": sys.executable}
                 with browser_observer(devtools, cycle_env["STAGE6_BROWSER_URL"], backend, contract["browser"],
                                       tools, observer_env, device=product_browser and "state" in contract) as target:
-                    browser_env = {**cycle_env, **fixture_browser_env, "STAGE6_BROWSER_TARGET": target,
+                    browser_env = {**cycle_env, "STAGE6_BROWSER_TARGET": target,
                                    "STAGE6_BROWSER_CHECKPOINTS": str(devtools / "requests")}
                     if "state" in contract:
                         browser_env["STAGE6_DATABASE_IDENTITY"] = json.dumps(database_identity(db))
                     step = perform(values, browser_env, output / f"command-{number}.log")
                 observations["browserWindows"] = gate.load_json(devtools / "windows.json")
-                if device_browser and fixture.fork_comparisons:
-                    observations["deviceForkComparisons"] = fixture.fork_comparisons
                 if product_browser:
                     observations["proxyRoutes"] = [gate.load_json(path) for path in
                                                    sorted(Path(cycle_env["STAGE6_PROXY_OBSERVATIONS"]).glob("*.json"))]
@@ -427,8 +395,6 @@ def runtime_cycles(repo, source, definition, output, values, tools, env, perform
         record["cycles"].append(cycle)
         if exit_code:
             break
-    if not exit_code and device_recovery:
-        product.verify_device_restart_diagnostics(*record["cycles"], device_recovery["cases"])
     return exit_code, record
 
 

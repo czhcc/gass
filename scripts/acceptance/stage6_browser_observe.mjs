@@ -241,22 +241,6 @@ async function observeWindow(id, start, before, selectors, stateAddress, boundar
     if (navigations.at(-1) !== current) throw Error("navigation changed during independent observation");
     const window = { id, start, end: product ? boundary : ordinal, navigation, network, dom, before, state,
         ...(product ? { events, restStates, endPoint, endPointAfter } : {}) };
-    if (product && !Object.hasOwn(scene, "history")) {
-        window.writeRequests = [];
-        for (const [id, observed] of requests) {
-            const url = new URL(observed.request.url);
-            if (observed.sequence <= start || observed.sequence > boundary || observed.frameId !== navigation.frame
-                    || observed.loaderId !== navigation.loader || url.origin !== productOrigin
-                    || !url.pathname.startsWith("/api/") || url.pathname.startsWith("/api/auth/")
-                    || !["POST", "PUT"].includes(observed.request.method)) continue;
-            const reply = responses.get(id);
-            const correlated = reply?.sequence <= boundary && reply.loaderId === navigation.loader ? reply : undefined;
-            window.writeRequests.push({ ref: correlated ? routeRef(correlated.response.headers) : null,
-                requestSequence: observed.sequence, responseSequence: correlated?.sequence ?? null,
-                frame: observed.frameId, loader: observed.loaderId, method: observed.request.method,
-                path: url.pathname, status: correlated?.response.status ?? null });
-        }
-    }
     if (product && (scene.deliveryFault || scene.reconnect)) {
         window.sseConnections = sseConnections.filter(({ request, response }) =>
             belongs(request, response) && response.response.url.startsWith(api + "stream?after=")
@@ -270,25 +254,15 @@ async function observeWindow(id, start, before, selectors, stateAddress, boundar
             row.frame === navigation.frame && row.address.startsWith(api + "stream?after="));
     }
     if (product && Object.hasOwn(scene, "history")) {
-        const replayURL = api + "replay?sequence=" + scene.history;
-        const replayResponse = [...responses].find(([requestId, row]) =>
-            requests.get(requestId)?.sequence > start && row.response.url === replayURL && row.response.status === 200);
-        let replay;
-        if (replayResponse) {
-            const [id, { response }] = replayResponse;
-            replay = { position: scene.history, ref: routeRef(response.headers), actual: await responseBody(id),
-                witness: await snapshot(backendOrigin + productPath(dom.runId, "replay") + "?sequence=" + scene.history) };
-        }
-        const historyAfter = await databasePoint(dom.runId, true);
-        const historyEnd = ordinal;
         const catalogue = [];
         const otherRequests = [];
+        let replay;
         for (const [requestId, item] of requests) {
-            if (item.sequence <= start || item.sequence > historyEnd) continue;
+            if (item.sequence <= start || item.sequence > boundary) continue;
             const url = new URL(item.request.url);
             if (url.protocol !== "http:" && url.protocol !== "https:") continue;
             const observed = responses.get(requestId);
-            const response = observed?.sequence <= historyEnd ? observed.response : null;
+            const response = observed?.sequence <= boundary ? observed.response : null;
             if (url.origin !== productOrigin || !url.pathname.startsWith("/api/")) {
                 otherRequests.push({ origin: url.origin, path: url.pathname, method: item.request.method,
                     status: response?.status ?? null, sequence: item.sequence });
@@ -297,9 +271,13 @@ async function observeWindow(id, start, before, selectors, stateAddress, boundar
             catalogue.push({ ref: response ? routeRef(response.headers) : null, method: item.request.method,
                 path: url.pathname, status: response?.status ?? null, frame: item.frameId,
                 loader: item.loaderId, sequence: item.sequence });
+            if (response?.status === 200 && response.url === api + "replay?sequence=" + scene.history) {
+                replay = { position: scene.history, ref: routeRef(response.headers), actual: await responseBody(requestId),
+                    witness: await snapshot(backendOrigin + productPath(dom.runId, "replay") + "?sequence=" + scene.history) };
+            }
         }
-        Object.assign(window, { end: historyEnd, requestCatalogue: catalogue, otherRequests, historyBefore,
-            historyAfter, historyReplay: replay });
+        Object.assign(window, { requestCatalogue: catalogue, otherRequests, historyBefore,
+            historyAfter: await databasePoint(dom.runId, true), historyReplay: replay });
     }
     return window;
 }
@@ -314,31 +292,15 @@ async function waitFor(path) {
 async function setWindow(scene) {
     const path = process.env.STAGE6_PROXY_WINDOW;
     await writeFile(path + ".tmp", JSON.stringify(scene));
-    for (let attempt = 0; ; attempt++) {
-        try {
-            await rename(path + ".tmp", path);
-            return;
-        } catch (error) {
-            // A short-lived proxy read can hold the destination during Windows' atomic replace.
-            if (process.platform !== "win32" || !["EPERM", "EBUSY"].includes(error.code) || attempt === 9) throw error;
-            await new Promise(resolve => setTimeout(resolve, 20));
-        }
-    }
+    await rename(path + ".tmp", path);
 }
 
-const { slots, state, boundaries, scenes, device } = JSON.parse(await readFile(join(output, "scene-contract.json"), "utf8"));
-const observationLimit = product && !device && slots.length > 20 ? Math.min(600_000, slots.length * 12_000) : 120_000;
-const deadline = setTimeout(() => {
-    console.error(`Browser observation exceeded its ${observationLimit / 1000}-second limit`);
-    process.exit(2);
-}, observationLimit);
+const deadline = setTimeout(() => process.exit(2), 120_000);
 try {
-    if (socket.readyState !== WebSocket.OPEN) {
-        await new Promise((resolve, reject) => {
-            socket.addEventListener("open", resolve, { once: true });
-            socket.addEventListener("error", reject, { once: true });
-        });
-    }
+    await new Promise((resolve, reject) => {
+        socket.addEventListener("open", resolve, { once: true });
+        socket.addEventListener("error", reject, { once: true });
+    });
     await call("Page.enable");
     await call("Network.enable");
     if (product) {
@@ -350,6 +312,7 @@ try {
         if (!cookie.success) throw Error("isolated browser authentication failed");
     }
     const selectors = JSON.parse(await readFile(join(output, "dom-contract.json"), "utf8"));
+    const { slots, state, boundaries, scenes, device } = JSON.parse(await readFile(join(output, "scene-contract.json"), "utf8"));
     const windows = [];
     let before = product ? (!device && process.env.STAGE6_GASS_RUN
         ? await snapshot(backendOrigin + productPath(process.env.STAGE6_GASS_RUN, "state")) : null) : await snapshot(state);
@@ -359,18 +322,16 @@ try {
         const scene = scenes?.[id];
         let historyBefore;
         let beforeObservation;
-        let nomination;
         if (product) {
             const begin = join(output, "requests", `begin-${index}`);
             if (!await waitFor(begin)) break;
             start = ordinal;
             await setWindow(scene);
             let run = windows.at(-1)?.dom.runId || process.env.STAGE6_GASS_RUN;
-            const input = await readFile(begin, "utf8");
-            if (device || input.trim()) {
-                nomination = JSON.parse(input);
+            if (device) {
+                const nomination = JSON.parse(await readFile(begin, "utf8"));
                 if (!nomination || typeof nomination.runId !== "string" || Object.keys(nomination).length !== 1) {
-                    throw Error("product window requires its run ID before observation");
+                    throw Error("device window requires its run ID before observation");
                 }
                 run = nomination.runId;
                 const address = backendOrigin + productPath(run, "state");
@@ -378,29 +339,29 @@ try {
                 before = await snapshot(address);
                 const pointAfter = await databasePoint(run);
                 if (before.status !== 200 || before.address !== address || before.body.runId !== run) {
-                    throw Error("product window before state is missing or belongs to another run");
+                    throw Error("device window before state is missing or belongs to another run");
                 }
                 beforeObservation = { runId: run, sequence: ordinal, point, pointAfter };
             }
             if (Object.hasOwn(scene, "history")) {
                 historyBefore = await databasePoint(run, true);
             }
-            if (nomination && [...requests.values()].some(({ sequence, request }) => {
+            if (device && [...requests.values()].some(({ sequence, request }) => {
                 if (sequence <= start || ["GET", "HEAD", "OPTIONS"].includes(request.method)) return false;
                 const url = new URL(request.url);
                 return [productOrigin, backendOrigin].includes(url.origin) && url.pathname.startsWith("/api/");
             })) {
-                throw Error("product business request arrived before the observer was ready");
+                throw Error("device business request arrived before the observer was ready");
             }
             await writeFile(join(output, "requests", `ready-${index}`), "", { flag: "wx" });
         }
         const request = join(output, "requests", `checkpoint-${index}`);
         if (!await waitFor(request)) break;
-        const window = await observeWindow(id, start, before, selectors, state, boundaries?.[id], scene, historyBefore);
         if (product) await setWindow({});
-        if (nomination) {
+        const window = await observeWindow(id, start, before, selectors, state, boundaries?.[id], scene, historyBefore);
+        if (device) {
             if (!window || window.dom.runId !== beforeObservation.runId) {
-                throw Error("product observed run does not match its nominated before state");
+                throw Error("device observed run does not match its nominated before state");
             }
             window.beforeObservation = beforeObservation;
         }

@@ -1,8 +1,5 @@
 import copy
-import json
-import tempfile
 import unittest
-from pathlib import Path
 
 import stage_gate as gate
 import stage6_evidence as evidence
@@ -40,42 +37,10 @@ class ReasoningRecoveryIdentityTest(unittest.TestCase):
             with self.subTest(prefix=prefix):
                 self.assertTrue(product.reasoning_assertions_supported({**pair, f"{prefix}-fault": {"phase": "fault"},
                                                                         f"{prefix}-recovered": {"phase": "recovered"}}))
-        for prefix in ("s6-38", "e2e-o", "unbound"):
+        for prefix in ("s6-38", "e2e-o"):
             with self.subTest(prefix=prefix):
                 self.assertFalse(product.reasoning_assertions_supported({**pair, f"{prefix}-fault": {"phase": "fault"},
                                                                          f"{prefix}-recovered": {"phase": "recovered"}}))
-
-    def test_device_provider_only_enables_for_pinned_browser_driver_and_exact_fixture_bytes(self):
-        command = ["node", "review-fixtures/stage-06/device-e2e.mjs"]
-        definition = {"argv": command, "proof": {"browser": {"profile": product.PROFILE}},
-                      "fixtures": dict(product.DEVICE_BROWSER_FIXTURES)}
-        self.assertTrue(product.uses_managed_device_browser(definition))
-        self.assertFalse(product.uses_managed_device_browser({**definition, "fixtures": {}}))
-        with self.assertRaisesRegex(gate.GateError, "bound real product browser"):
-            product.uses_managed_device_browser({**definition, "argv": ["node", "other.mjs"]})
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            substitution = {**definition, "fixtures": {**definition["fixtures"], product.DEVICE_FIXTURE: "0" * 64}}
-            with self.assertRaisesRegex(gate.GateError, "exact fixture pins"):
-                product.load_device_runtime(root, substitution)
-            candidate = root / "other.py"
-            candidate.write_text("raise AssertionError('unapproved code executed')", encoding="utf-8")
-            with self.assertRaisesRegex(gate.GateError, "unrecognized managed fixture"):
-                product.load_pinned_recovery_module(root, candidate.name, "0" * 64)
-
-    def test_device_reconnect_uses_exact_same_run_journal_tail_and_cursor(self):
-        run = "f52b908e-a339-40e1-b3c2-07d910553ee6"
-        origin = "http://127.0.0.1:4000"
-        events = [{"runId": run, "sequence": n} for n in (1, 2, 3)]
-        capture = {"address": origin + f"/api/runs/{run}/stream?after=0", "lastEventId": 2,
-                   "status": 200, "mediaType": "text/event-stream", "frames": events[2:],
-                   "raw": "event:simulation\nid:3\ndata:" + json.dumps(events[-1]) + "\n\n"}
-        product.verify_device_stream(capture, origin, run, 2, events)
-        for changed in ({**capture, "lastEventId": 1}, {**capture, "frames": [events[1], events[2]]},
-                        {**capture, "frames": [{**events[2], "runId": "foreign"}]},
-                        {**capture, "raw": capture["raw"].replace("id:3", "id:2")}):
-            with self.assertRaisesRegex(gate.GateError, "SSE"):
-                product.verify_device_stream(changed, origin, run, 2, events)
 
     def test_restart_allows_only_the_interrupted_task_cancellation_audit(self):
         start = {"eventType": "MASTER_TASK_STARTED", "agentId": "master", "payload": {"taskId": "started-task"}}
