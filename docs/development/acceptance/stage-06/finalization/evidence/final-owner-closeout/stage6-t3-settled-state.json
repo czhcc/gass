@@ -1,0 +1,177 @@
+{
+  "assertion": "s6-38-observed",
+  "source": "read-only SQLite committed snapshot and terminal journal",
+  "proofScope": "DEVICE_BUSINESS_PREFLIGHT",
+  "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+  "before": {
+    "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+    "simulationTime": 1,
+    "version": 4,
+    "entities": [
+      {
+        "id": "A",
+        "type": "DEVICE",
+        "name": "\u8bbe\u5907 A",
+        "properties": {
+          "status": "DOWN",
+          "simulationEvidence": "SIMULATED"
+        }
+      },
+      {
+        "id": "B",
+        "type": "SYSTEM",
+        "name": "\u7cfb\u7edf B",
+        "properties": {
+          "status": "DOWN",
+          "simulationEvidence": "SIMULATED"
+        }
+      },
+      {
+        "id": "C",
+        "type": "PROCESS",
+        "name": "\u6d41\u7a0b C",
+        "properties": {
+          "status": "RUNNING"
+        }
+      },
+      {
+        "id": "E",
+        "type": "DEVICE",
+        "name": "\u65e0\u5173\u8bbe\u5907 E",
+        "properties": {
+          "status": "UP"
+        }
+      },
+      {
+        "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+        "type": "DEVICE",
+        "name": "\u5907\u7528\u8bbe\u5907 D",
+        "properties": {
+          "status": "ACTIVE",
+          "simulationEvidence": "SIMULATED"
+        }
+      }
+    ],
+    "relations": [
+      {
+        "id": "A-B",
+        "sourceId": "A",
+        "targetId": "B",
+        "relationType": "DEPENDS",
+        "properties": {},
+        "enabled": true,
+        "evidence": "SIMULATED",
+        "source": null
+      },
+      {
+        "id": "B-C",
+        "sourceId": "B",
+        "targetId": "C",
+        "relationType": "DEPENDS",
+        "properties": {},
+        "enabled": true,
+        "evidence": "SIMULATED",
+        "source": null
+      },
+      {
+        "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+        "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+        "targetId": "C",
+        "relationType": "BACKUP_FOR",
+        "properties": {},
+        "enabled": true,
+        "evidence": "EXTERNAL",
+        "source": "s6-device-readonly-fixture"
+      }
+    ]
+  },
+  "after": {
+    "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+    "simulationTime": 3,
+    "version": 6,
+    "entities": [
+      {
+        "id": "A",
+        "type": "DEVICE",
+        "name": "\u8bbe\u5907 A",
+        "properties": {
+          "status": "DOWN",
+          "simulationEvidence": "SIMULATED"
+        }
+      },
+      {
+        "id": "B",
+        "type": "SYSTEM",
+        "name": "\u7cfb\u7edf B",
+        "properties": {
+          "status": "DOWN",
+          "simulationEvidence": "SIMULATED"
+        }
+      },
+      {
+        "id": "C",
+        "type": "PROCESS",
+        "name": "\u6d41\u7a0b C",
+        "properties": {
+          "status": "RUNNING",
+          "simulationEvidence": "SIMULATED"
+        }
+      },
+      {
+        "id": "E",
+        "type": "DEVICE",
+        "name": "\u65e0\u5173\u8bbe\u5907 E",
+        "properties": {
+          "status": "UP"
+        }
+      },
+      {
+        "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+        "type": "DEVICE",
+        "name": "\u5907\u7528\u8bbe\u5907 D",
+        "properties": {
+          "status": "ACTIVE",
+          "simulationEvidence": "SIMULATED"
+        }
+      }
+    ],
+    "relations": [
+      {
+        "id": "A-B",
+        "sourceId": "A",
+        "targetId": "B",
+        "relationType": "DEPENDS",
+        "properties": {},
+        "enabled": true,
+        "evidence": "SIMULATED",
+        "source": null
+      },
+      {
+        "id": "B-C",
+        "sourceId": "B",
+        "targetId": "C",
+        "relationType": "DEPENDS",
+        "properties": {},
+        "enabled": true,
+        "evidence": "SIMULATED",
+        "source": null
+      },
+      {
+        "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+        "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+        "targetId": "C",
+        "relationType": "BACKUP_FOR",
+        "properties": {},
+        "enabled": true,
+        "evidence": "EXTERNAL",
+        "source": "s6-device-readonly-fixture"
+      }
+    ]
+  },
+  "journalSha256": "bfed04d8ff6c1ad1240de786cd8bc5e2637a46f4c95b593eee49a1283722bf21",
+  "preserve": [
+    "runId",
+    "relations"
+  ],
+  "passed": true
+}

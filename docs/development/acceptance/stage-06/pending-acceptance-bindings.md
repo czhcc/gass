@@ -68,3 +68,14 @@ S6-15、S6-18、S6-19、S6-20 已接入同次 REQUEST 准备执行和实际独�
 - 七项设备生命周期修订已获负责人批准并过逐字段独立审查。两项导入截点的规则与真实诊断窗口一致。五项完整 T3 场景仍因原恢复排队与 Worker 完成顺序、未登记的 T3 评价事件而拒绝，待负责人裁决。 [有限修订](finalization/device-limited-amendment-02.json) · [原始差额](finalization/evidence/continuous-closeout/device-order-dispute.json)
 - S6-18 的两条受管恢复断言已有干净检出的原生类型化实测。S6-19 有受管暂停和已提交 Action 后恢复的真实证据，迟到服务端拒绝还未绑定到受管运行。S6-20、S6-21、E2E-O 和 S6-38 继续要求各自的受管独立链路，冻结的 12 条断言继续保留。 [受管原始证据](finalization/evidence/continuous-closeout/managed-recovery/summary.json)
 - 已完成一条实际工作台只读历史窗口的补充核验。全量浏览器仍受运行工作台只展示规则 UUID，以及冲突节点缺少单独枚举观测值约束。须处理真实可显示内容和认可的观测方式，并按原 46/14 场景补齐。 [浏览器与剩余事项](finalization/report.md)
+
+## 剩余差异裁决后的现行遗留
+
+| 检查或物理范围 | 实际结果 | 第二层冻结前仍需处理 |
+| --- | --- | --- |
+| E2E-N、S6-35、S6-38 五条 T3 事件断言 | 负责人批准范围内的五份规则已合入核对草案。普通 127 条日志及实际 S6-38 两段恢复被分别核对。T1 成功 Worker、提交、恢复入队和真实 `/resume` 全有原事件。T3 八条均关联实际授权只读证据，11 个负例拒绝。 | 登记新可信工具后，按正式窗口分别取得整套证据。 [实际修订](finalization/device-limited-amendment-03.json) |
+| `STAGE6-BROWSER` 与 `STAGE6-DEVICE-E2E` | 七条独立批准的 DOM 选择器已进入草案。工作台 18 个不同冻结窗口已取得受管诊断证据，另有真实候选、规则名和设备正例。 | 工作台还有 28 窗未完整执行绑定，设备 14 窗仍需按原要求采集和对账。浏览器代理拒绝冻结流程的业务 POST，跨运行历史前态须对应当前窗口。需明确允许的受控路由和前态绑定边界。 [原始浏览器证据](finalization/evidence/final-owner-closeout/browser/index.json) |
+| `STAGE6-JVM-RECOVERY` | S6-18～21 8 条冻结断言以实际工具及 Git 版本独立执行退出 0，夹具物理槽获批。S6-19 旧提案从真实进程内网关标明来源，独立于双 JVM 受管 HTTP。 | E2E-O 与 S6-38 各两条仍需把各自的浏览器断线、故障、恢复和无故障对照纳入同一次可信证明。原完整 12 条实测退出 2。 [双 JVM 证据](finalization/evidence/final-owner-closeout/recovery/exact-managed-rerun-index.json) |
+| 可信迁移 | 负责人指定的 `0c70f5b` 已取得真实仓库外登记。后继工具 `765aab0` 的 Git 内容和独立回归已核对。 | 新工具含七个受保护文件变更，需负责人另行登记仓库外可信审批。 [登记与迁移](finalization/trusted-migration.registration-02.json) · [新候选](finalization/trusted-migration.proposal-03.json) |
+
+REQUEST 16/16、AUTHORITY 4/4 与历史类型化证明 36/36 的现有范围继续适用。第二层草案状态 `DRAFT_BLOCKED`，责任为实施方补绑定、独立 Reviewer 逐窗复验及负责人确认信任边界。

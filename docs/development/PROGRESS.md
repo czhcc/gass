@@ -395,3 +395,9 @@
 负责人批准的七项设备事件修订已过独立逐字段核对。原第一层冻结文件、历史批准和实际开工时间保留。独立复跑已完成 REQUEST 的 16 项及 AUTHORITY 的 4 项冻结断言，S6-18 三处真正故障和同场景对照已有受管类型化证据。新可信候选 `0c70f5bce3fa69ab3a42261175b00db91013a377` 完成原始 Git 字节的 34 次隔离 CLI 核验。五个 T3 场景在原 Worker 与恢复规则顺序及额外评价事件上仍需裁决，完整受管恢复和浏览器正式绑定继续阻塞。 [本轮报告](acceptance/stage-06/finalization/report.md) · [新迁移材料](acceptance/stage-06/finalization/trusted-migration.proposal-02.json)
 
 历史 36 项冻结证明、110 项原样累计及 4 项补充测试已在准备提交 `98ce949915325b9adff4983eadfde80631bdf99e` 实跑通过并获独立路径批准。当前后端 214 项、前端 91 项、门禁 110 项及构建、格式和架构检查通过。最新第二层核对草案 SHA-256 为 `915bce6e78d5d60fcaa6220d294570a0ce0a882e89f5edf4675f29ebafc0ff56`。状态 **BLOCKED**。 [独立复核](acceptance/stage-06/finalization/independent-review.md) · [实测证据](acceptance/stage-06/finalization/evidence/index.json)
+
+#### 剩余差异裁决与最终收尾
+
+第六阶段保持 **BLOCKED**。五项获批 T3 修订已进入核对草案，保留原第一层、开工时间和原始失败；真实 Chromium 核对冻结规则名称、独立目标状态及授权对象名称，独立批准七条选择器。18 个工作台窗口通过各自受管核验，余 28 个和设备完整场景待绑定。S6-18～21 的八条受管证明通过，恢复夹具路径已获批。全量恢复 12 条仍退出 2，E2E-O 与 S6-38 各两条待完成。 [本轮独立复核](acceptance/stage-06/finalization/owner-closeout-independent-review.md) · [本轮实证](acceptance/stage-06/finalization/evidence/index.json)
+
+`0c70f5bce3fa69ab3a42261175b00db91013a377` 已按实际仓库外记录登记。后继兼容工具 `765aab0c495d0f27be3e922d81f5ab8e9d3af625` 需按流程另行登记。后端常规 215 项及隔离含旧提案 216 项、前端 94 项、门禁 111 项均通过。第二层核对草案摘要 `d320502204a79111252e5490708f08399ef59666e5302cd2dade48af7e1adfe2`，保留 154 项检查、151 项适用和 3 项不适用、358 条验证关联及 65 个场景变体。 [集中收尾](acceptance/stage-06/finalization/report.md) · [遗留与信任边界](acceptance/stage-06/pending-acceptance-bindings.md)

@@ -27,3 +27,4 @@ Reviewer 于 `2026-12-02T11:52:26.4806863+08:00` 核对两组完整隔离 CLI �
 - `/root/closeout_reviewer` 于 `2026-12-02T14:25:41.6384802+08:00` 核对原始 Git 夹具和两次真实 JVM 捕获，批准 `[41,capture,fixtures]`，验证 S6-18 的故障与恢复类型化证据和同一 SQLite。该验证不覆盖原恢复定义中的其他十条断言。 [受管实证](evidence/continuous-closeout/managed-recovery/summary.json)
 - 同一 Reviewer 于 `2026-12-02T14:26:11.2668747+08:00` 核对 18 个原始 Git blob、两组实际 CLI 报告及六个迁移结构拒绝。观察到两个隔离正例退出 0，其余 32 项按预期拒绝，全部 `nextStageAllowed=false`。正式负责人外置批准尚待确认。 [独立 CLI 核验](evidence/continuous-closeout/trusted-cli/summary.json)
 - 同一 Reviewer 于 `2026-12-02T14:34:07.2701193+08:00` 独立批准历史 `[44,capture,argv]` 和 `[44,capture,fixtures]`。隔离运行从实际准备 SHA 稳定复跑，退出 0，36 个固定方法及逐项唯一测量均通过。同轮 110 个原累计和 4 个补充方法通过。独立检查拒绝缺失观测与引用其他运行。 [执行摘要](evidence/continuous-closeout/historical/summary.json)
+最新独立复核见[剩余差异独立复核](owner-closeout-independent-review.md)。该轮单独批准七条浏览器选择器和一条恢复夹具路径，保留完整验收阻塞状态。

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "device-event-adjudication-03",
+  "status": "OWNER_SCOPE_APPROVED_REVIEWED_PENDING_TOOL_REGISTRATION",
+  "approvalSource": "项目负责人本轮《GASS 第六阶段剩余验收差异裁决及最终收尾》第二节，仅限五项设备顺序与评价表达",
+  "firstLayerCommit": "78c45813ef1f356bf915c3d1df851342fb5952f0",
+  "firstLayerSha256": "0005ce0841a1203755946da300cc2b2e3a014c09b54c2ed39dc8c0eee51dfcc4",
+  "priorAmendment": "device-limited-amendment-02.json",
+  "priorDeviceRulesSha256": "cef81c2ebf446b623c6657db6b47eabfe74c81c7a6356e49c0e8d4d466cf1f20",
+  "deviceRulesSha256": "00c33b053493b46a18765be7724e061bcd69a74398c32948c06098610a253490",
+  "toolCommit": "765aab0c495d0f27be3e922d81f5ab8e9d3af625",
+  "changes": [
+    {"checkId": "E2E-N", "assertionId": "e2e-n-observed"},
+    {"checkId": "E2E-N", "assertionId": "e2e-n-unaffected-E"},
+    {"checkId": "S6-35", "assertionId": "s6-35-device-A-B-C-D-E"},
+    {"checkId": "S6-35", "assertionId": "s6-35-observed"},
+    {"checkId": "S6-38", "assertionId": "s6-38-observed"}
+  ],
+  "onlyChangedField": {"pathSuffix": ["eventMatch", "evaluation"], "from": null, "to": "committed-local-review-t3"},
+  "t1Semantics": "原 Worker 成功事件属于实际提交 Action 的同一任务，可先于或后于域调度和投递。任务及投递均处于同一持久请求完成前。恢复规则继续由原激活动作触发，预定 T2。S6-38 的一次真实 RUN_RESUMED 仅允许在提交并入队之后、T2 之前。",
+  "t3Events": [
+    "REASONING_ROUND_STARTED",
+    "MASTER_TASK_STARTED",
+    "SUBTASK_DISPATCHED",
+    "GRAPH_QUERY_RESULT",
+    "SUBTASK_COMPLETED",
+    "OBJECTIVE_COMPLETION_RECORDED",
+    "MASTER_TASK_COMPLETED",
+    "REASONING_ROUND_FINISHED"
+  ],
+  "preserved": ["原完整事件日志和禁止事件", "全部其他设备事件匹配规则与导入截点", "原动作收据、业务效果唯一性与恢复", "授权、状态版本、覆盖修订、时点与因果", "冻结的前后状态与 preserve 字段"],
+  "reviewer": {"role": "REVIEWER", "sessionId": "/root/closeout_reviewer", "checkedAt": "2026-12-02T15:00:37.1700493+08:00"},
+  "evidence": [
+    "evidence/continuous-closeout/device-order-dispute.json",
+    "evidence/final-owner-closeout/stage6-t3-results.json",
+    "evidence/final-owner-closeout/stage6-t3-settled-results.json",
+    "evidence/final-owner-closeout/stage6-t3-settled-state.json"
+  ]
+}

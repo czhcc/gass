@@ -117,3 +117,27 @@ REQUEST 和 AUTHORITY 两个定义已经完成本次独立执行绑定。干净�
 最新第二层核对草案状态为 **`DRAFT_BLOCKED`**，SHA-256 为 `915bce6e78d5d60fcaa6220d294570a0ce0a882e89f5edf4675f29ebafc0ff56`。保留 154 项检查、151 项适用、3 项不适用、358 条关联、65 个变体及 448 条执行路径。42 个适用验证定义通过静态预检，工作台、设备两个定义仍被拒绝。受管恢复静态定义已具备夹具，但原 12 条的完整运行覆盖仍不足。14 笔独立审查记录对应 10 条不同物理路径，旧记录与路径前后摘要均在案。 [核对草案](check-manifest.draft.json) · [逐路径索引](binding-inventory.json) · [静态预检](definition-preflight.json)
 
 工程回归通过后端 214 项、前端 91 项和门禁 110 项，生产构建、Spotless 与模块架构检查均通过。原有 105 项门禁覆盖保留。完整设备序列、浏览器窗口和剩余受管恢复断言仍须完成，故当前阶段保持 **BLOCKED**。 [总证据索引](evidence/index.json)
+
+## 剩余差异裁决后的状态
+
+**`BLOCKED`。** 第二层草案保留 154 项检查、151 项适用、3 项不适用、358 条验证关联、65 个场景变体及 448 条物理路径。42 个适用定义通过静态预检，工作台及设备两个定义仍有未完成的执行字段。原 REQUEST 16/16、AUTHORITY 4/4 和历史证明 36/36 的定义、绑定及历史实测记录保留。正式验收仍须在实际候选上运行。 [最新草案](check-manifest.draft.json) · [路径清单](binding-inventory.json) · [静态预检](definition-preflight.json)
+
+### 设备五项与工作台
+
+五项 T3 断言按负责人授权增加单一固定模式。该模式允许 Worker 完成先于同 T1 的恢复调度，同时把任务和恢复域事件绑定到已提交的同一 Action 及原因果坐标。保留完整事件、T2 调度、重复效果拒绝和 T3 之前队列完成。T3 八条新增业务审计均属于对 C 的一次只读评价，核验了实际任务权限、版本、覆盖修订、证据指纹、真实查询引用及终局零待办。普通 127 条完整日志通过限定匹配。错误时点、错误上下文、陈旧覆盖、重复证明和额外 Action 等 11 个反例被拒绝。原始失败的完整事件和两个 T1 导入截点保持原样。 [有限修订](device-limited-amendment-03.json) · [事件实测](evidence/final-owner-closeout/stage6-t3-results.json)
+
+S6-38 有两个真实且不同的恢复断面。Action 提交、原 Worker 尚未完成时中断的运行证明旧任务被取消、同一持久请求重领、已生效 Action 的唯一收据保留。另一运行从完整 T1/v4 检查点重开同库，原 Worker 成功 #71、恢复规则入队 #79，实际 `/resume` 写入 T1 #83，随后到 T3/v6。第二次运行复算原 before/after 及 preserve 的运行 ID 和关系通过。两次执行分别留存，原冻结成功 Worker 不用取消事件替代。 [中断恢复](evidence/final-owner-closeout/recovery/device-resume-s638-v2/device-resume-observations.json) · [T1 续演](evidence/final-owner-closeout/recovery/device-resume-s638-settled/device-resume-observations.json) · [状态对账](evidence/final-owner-closeout/stage6-t3-settled-state.json)
+
+工作台从现有已授权的工作台接口读取运行真实规则快照，只展示 `id/revision/name` 投影。事件按该运行及规则 ID、修订号定位，旧记录或未知修订保留 UUID。目标状态和原因各自可见，范围、证明类型和绑定终点使用冻结契约值。候选预览和图谱详情直接展示已授权对象的名称。Chromium 实测了 `propagate-b`、`request-backup`、`CONFLICT` 及 D 审批前后的名称。独立 Reviewer 批准七条 DOM 选择器，各自已登记前后摘要。工作台 **18/46** 个不同冻结窗口有受管实证，余 **28** 个仍缺完整绑定。设备 **14** 窗口整体仍未完成。 [Chromium 证据及原始文件](evidence/final-owner-closeout/browser/index.json) · [独立复核](owner-closeout-independent-review.md)
+
+### 恢复绑定与可信版本
+
+S6-18、S6-19、S6-20、S6-21 的 8 条原断言已在 `765aab0c495d0f27be3e922d81f5ab8e9d3af625` 干净隔离执行中通过。S6-19 的迟到请求单独由真实 Spring JVM 向原生产 `HierarchyHost.execute` 提交，旧 lease 被拒绝且状态、收据保持；该来源与受管 HTTP 恢复分开登记。批准、拒绝、过期使用不同运行，四个分支切点使用不同子运行。独立 Reviewer 已批准恢复夹具路径。全量 12 条另在不同双 JVM 和同库上执行并退出 2，未出具类型化正式报告。E2E-O 和 S6-38 的各两条依赖完整受管恢复与浏览器证据的断言尚未绑定。两项各自已有真实业务及 Chromium 对照，可用于后续受管连接。 [原 8/12 隔离实测](evidence/final-owner-closeout/recovery/exact-managed-rerun-index.json)
+
+`0c70f5bce3fa69ab3a42261175b00db91013a377` 已按本轮明确批准登记。仓库外记录实际写入时间 `2026-12-02T14:51:35.105311+08:00`，独立校验了全部 18 个受保护文件、原第一层摘要以及 Git 祖先关系。后继 `765aab0c495d0f27be3e922d81f5ab8e9d3af625` 含 T3 和恢复的七个必要受保护文件差异，已完成独立实测，仍须重新登记仓库外可信身份。原基线、原第一层和开工时间完整保留。 [实际登记](trusted-migration.registration-02.json) · [后继候选及 18 个摘要](trusted-migration.proposal-03.json)
+
+### 剩余准入阻塞
+
+受保护浏览器代理的业务写入白名单拒绝正式浏览器中的目标预览、审批、权限及分支操作。普通工作台历史观察在切换运行后仍使用上一个窗口的身份作为前态。真实浏览器业务执行及隔离诊断证据已归档。要关闭余下窗口，需确定这些业务路由允许的最小受管范围，并按当前观测窗口绑定正确运行；也需确认负责 E2E-O 和 S6-38 的浏览器断线、单独故障、同库及对照是否可纳入同一可信采集链。上述信任边界变化留待负责人一次确认，原保护与缺证拒绝继续生效。正式设备逐窗的完整事件、前后态及 preserve 仍须独立采集。 [遗留明细](../pending-acceptance-bindings.md)
+
+本轮最新业务展示提交为 `1ac0c9b4440985d133b93ddcfc18d838c0edf9e0`，独立工作台驱动提交为 `ad0a9759614799a158b87bd2cb225c83c7c9f15c`。常规后端 215 项、带独立旧提案夹具隔离后端 216 项、前端 94 项及受保护工具 111 项通过，Spotless、架构与生产构建通过。新工具实际 Git 字节复跑了 27 条原隔离 CLI 和 7 条真实设备隔离 CLI，正反例退出码符合预期，`nextStageAllowed` 均为 `false`。新增归档中使用工具目录别名的文件同时记录原始和归档 SHA-256。 [证据索引](evidence/index.json)

@@ -1,0 +1,149 @@
+{
+  "cwd": ".",
+  "argv": [
+    "node",
+    "review-fixtures/stage-06/browser.mjs",
+    "workbench"
+  ],
+  "fixtures": {
+    "review-fixtures/stage-06/browser.mjs": null
+  },
+  "outputs": {
+    "ASSERTIONS": [
+      "cycle-1/assertions.json"
+    ],
+    "SCREENSHOT": [
+      "cycle-1/screen.png"
+    ],
+    "HTTP_SSE_TRACE": [
+      "cycle-1/http-sse.json"
+    ],
+    "BROWSER_TRACE": [
+      "cycle-1/browser.json"
+    ]
+  },
+  "runtime": {
+    "cycles": 1,
+    "builds": {
+      "backend": {
+        "artifact": "backend/target/bf2-rank-fixed-backend.jar",
+        "cwd": ".",
+        "argv": [
+          "python",
+          "-c",
+          "import shutil; shutil.copyfile('D:\\\\myprog\\\\idea_21\\\\gass\\\\backend\\\\target\\\\bf2src\\\\backend\\\\bootstart\\\\target\\\\bootstart-0.0.1-SNAPSHOT.jar','D:\\\\myprog\\\\idea_21\\\\gass\\\\backend\\\\target\\\\bf2src\\\\backend\\\\target\\\\bf2-rank-fixed-backend.jar')"
+        ]
+      },
+      "frontend": {
+        "artifact": "backend/target/bf2-rank-fixed-frontend",
+        "cwd": ".",
+        "argv": [
+          "python",
+          "-c",
+          "import shutil; shutil.copytree('D:\\\\myprog\\\\idea_21\\\\gass\\\\backend\\\\target\\\\stage6-final-dist','D:\\\\myprog\\\\idea_21\\\\gass\\\\backend\\\\target\\\\bf2src\\\\backend\\\\target\\\\bf2-rank-fixed-frontend')"
+        ]
+      }
+    },
+    "services": {
+      "backend": {
+        "argv": [
+          "java",
+          "-jar",
+          "{backendArtifact}",
+          "--server.address=127.0.0.1",
+          "--server.port={backendPort}",
+          "--spring.datasource.url=jdbc:sqlite:{database}"
+        ],
+        "readyPath": "/api/auth/me",
+        "readyStatus": 401
+      },
+      "frontend": {
+        "argv": [
+          "python",
+          "scripts/acceptance/stage6_product_proxy.py",
+          "{frontendPort}",
+          "{frontendArtifact}",
+          "{backendPort}"
+        ],
+        "readyPath": "/"
+      },
+      "browser": {
+        "argv": [
+          "chrome",
+          "--headless",
+          "--disable-gpu",
+          "--no-first-run",
+          "--no-default-browser-check",
+          "--disable-background-networking",
+          "--disable-features=ChromeWhatsNewUI",
+          "--no-sandbox",
+          "--remote-debugging-port={browserPort}",
+          "--user-data-dir={browserProfile}",
+          "about:blank"
+        ],
+        "readyPath": "/json/version"
+      }
+    }
+  },
+  "proof": {
+    "browser": {
+      "profile": "gass-workbench-v2",
+      "event": "simulation",
+      "seed": null,
+      "scenarios": [
+        {
+          "id": "s6-26-observed",
+          "strategy": "distinct",
+          "boundary": "document",
+          "navigationPath": "/#/studio"
+        }
+      ],
+      "dom": {
+        "runId": {
+          "selector": "select[aria-label]",
+          "property": "value"
+        },
+        "version": {
+          "selector": "[data-testid=world-version]",
+          "suffixInteger": true
+        },
+        "cursor": {
+          "selector": "input[type=range]",
+          "property": "value"
+        },
+        "timeline": {
+          "selector": "[aria-label='Event list'],[aria-label='事件列表']",
+          "timeline": true
+        },
+        "objectName": {
+          "selector": "[data-testid=object-name]"
+        },
+        "proofEndpoint": {
+          "selector": "[data-testid=proof-endpoint]"
+        },
+        "proofOperation": {
+          "selector": "[data-testid=proof-operation]"
+        },
+        "proofResolution": {
+          "selector": "[data-testid=proof-resolution]"
+        },
+        "proofScope": {
+          "selector": "[data-testid=proof-scope]"
+        },
+        "workflowLabel": {
+          "selector": "[data-testid='selected-event-details'] [data-testid='workflow-label']"
+        }
+      }
+    },
+    "assertions": {
+      "s6-26-observed": {
+        "scene": "s6-26-observed",
+        "expected": {
+          "dom": {
+            "proofEndpoint": "person_a"
+          }
+        }
+      }
+    }
+  }
+}

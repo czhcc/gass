@@ -1,0 +1,1226 @@
+{
+  "runId": "ac9ab4dfbb994f2786f61bfbe713d27c",
+  "sourceCommit": "WORKTREE-DIAGNOSTIC",
+  "cycle": 1,
+  "services": {
+    "backend": {
+      "address": "http://127.0.0.1:57572",
+      "pid": 55464
+    },
+    "frontend": {
+      "address": "http://127.0.0.1:61066",
+      "pid": 20912
+    },
+    "browser": {
+      "address": "http://127.0.0.1:61071",
+      "pid": 62948
+    }
+  },
+  "observations": [
+    {
+      "id": "70264.18",
+      "kind": "HTTP",
+      "method": "GET",
+      "address": "http://127.0.0.1:61066/api/runs/40ffeea7-6c7d-4f73-9b93-811b6e766cf0/state",
+      "status": 200,
+      "body": {
+        "runId": "40ffeea7-6c7d-4f73-9b93-811b6e766cf0",
+        "simulationTime": 0,
+        "version": 0,
+        "entities": [
+          {
+            "id": "A",
+            "type": "DEVICE",
+            "name": "设备 A",
+            "properties": {
+              "status": "UP"
+            }
+          },
+          {
+            "id": "B",
+            "type": "SYSTEM",
+            "name": "系统 B",
+            "properties": {
+              "status": "UP"
+            }
+          },
+          {
+            "id": "C",
+            "type": "PROCESS",
+            "name": "流程 C",
+            "properties": {
+              "status": "RUNNING"
+            }
+          },
+          {
+            "id": "E",
+            "type": "DEVICE",
+            "name": "无关设备 E",
+            "properties": {
+              "status": "UP"
+            }
+          }
+        ],
+        "relations": [
+          {
+            "id": "A-B",
+            "sourceId": "A",
+            "targetId": "B",
+            "relationType": "DEPENDS",
+            "properties": {},
+            "enabled": true,
+            "evidence": "SIMULATED",
+            "source": null
+          },
+          {
+            "id": "B-C",
+            "sourceId": "B",
+            "targetId": "C",
+            "relationType": "DEPENDS",
+            "properties": {},
+            "enabled": true,
+            "evidence": "SIMULATED",
+            "source": null
+          }
+        ]
+      },
+      "proxyRef": "39182be73d584f3baba75af4e7afa16d"
+    },
+    {
+      "id": "70264.52",
+      "kind": "HTTP",
+      "method": "GET",
+      "address": "http://127.0.0.1:61066/api/runs/40ffeea7-6c7d-4f73-9b93-811b6e766cf0/state",
+      "status": 200,
+      "body": {
+        "runId": "40ffeea7-6c7d-4f73-9b93-811b6e766cf0",
+        "simulationTime": 1,
+        "version": 2,
+        "entities": [
+          {
+            "id": "A",
+            "type": "DEVICE",
+            "name": "设备 A",
+            "properties": {
+              "status": "DOWN",
+              "simulationEvidence": "SIMULATED"
+            }
+          },
+          {
+            "id": "B",
+            "type": "SYSTEM",
+            "name": "系统 B",
+            "properties": {
+              "status": "DOWN",
+              "simulationEvidence": "SIMULATED"
+            }
+          },
+          {
+            "id": "C",
+            "type": "PROCESS",
+            "name": "流程 C",
+            "properties": {
+              "status": "RUNNING"
+            }
+          },
+          {
+            "id": "E",
+            "type": "DEVICE",
+            "name": "无关设备 E",
+            "properties": {
+              "status": "UP"
+            }
+          }
+        ],
+        "relations": [
+          {
+            "id": "A-B",
+            "sourceId": "A",
+            "targetId": "B",
+            "relationType": "DEPENDS",
+            "properties": {},
+            "enabled": true,
+            "evidence": "SIMULATED",
+            "source": null
+          },
+          {
+            "id": "B-C",
+            "sourceId": "B",
+            "targetId": "C",
+            "relationType": "DEPENDS",
+            "properties": {},
+            "enabled": true,
+            "evidence": "SIMULATED",
+            "source": null
+          }
+        ]
+      },
+      "proxyRef": "d5c87e473a6441ccbf0b43b8748d1cd3"
+    },
+    {
+      "id": "message:70264.26:187",
+      "kind": "SSE",
+      "address": "http://127.0.0.1:61066/api/runs/40ffeea7-6c7d-4f73-9b93-811b6e766cf0/stream?after=1",
+      "status": 200,
+      "mimeType": "text/event-stream",
+      "event": "simulation",
+      "eventId": "2",
+      "requestId": "70264.26",
+      "data": {
+        "runId": "40ffeea7-6c7d-4f73-9b93-811b6e766cf0",
+        "sequence": 2,
+        "eventType": "USER_INTERVENTION",
+        "simulationTime": 0,
+        "agentId": "s6-operator",
+        "payload": {
+          "runId": "40ffeea7-6c7d-4f73-9b93-811b6e766cf0",
+          "actionRunId": "dae06ee8-7dae-4636-8d01-574d6354528f",
+          "commandId": "s6-device-fault-a",
+          "actorId": "s6-operator",
+          "actionOrigin": "USER_INTERVENTION",
+          "inputVersion": 0,
+          "outputVersion": 1,
+          "relatedIds": [
+            "A"
+          ],
+          "origin": "USER",
+          "evidence": "HYPOTHESIS",
+          "decision": {
+            "actionType": "FAIL_A",
+            "targetId": "A",
+            "parameters": {},
+            "reason": "T0 fault",
+            "targetKind": "ENTITY"
+          }
+        }
+      },
+      "method": "GET",
+      "proxyRef": "b330c38d71e94cc6b81e1fc953fc7972",
+      "delivery": "native",
+      "authority": "8b45be73116b229f669ba591d6e47e12ec181b6a2eb6b5e2e47f23123f10c793"
+    },
+    {
+      "id": "message:70264.26:189",
+      "kind": "SSE",
+      "address": "http://127.0.0.1:61066/api/runs/40ffeea7-6c7d-4f73-9b93-811b6e766cf0/stream?after=1",
+      "status": 200,
+      "mimeType": "text/event-stream",
+      "event": "simulation",
+      "eventId": "3",
+      "requestId": "70264.26",
+      "data": {
+        "runId": "40ffeea7-6c7d-4f73-9b93-811b6e766cf0",
+        "sequence": 3,
+        "eventType": "ACTION_PROPOSED",
+        "simulationTime": 0,
+        "agentId": "s6-operator",
+        "payload": {
+          "runId": "40ffeea7-6c7d-4f73-9b93-811b6e766cf0",
+          "actionRunId": "dae06ee8-7dae-4636-8d01-574d6354528f",
+          "commandId": "s6-device-fault-a",
+          "actorId": "s6-operator",
+          "actionOrigin": "USER_INTERVENTION",
+          "inputVersion": 0,
+          "outputVersion": 1,
+          "relatedIds": [
+            "A"
+          ],
+          "action": {
+            "actionType": "FAIL_A",
+            "targetId": "A",
+            "parameters": {},
+            "reason": "T0 fault",
+            "targetKind": "ENTITY"
+          }
+        }
+      },
+      "method": "GET",
+      "proxyRef": "b330c38d71e94cc6b81e1fc953fc7972",
+      "delivery": "native",
+      "authority": "8b45be73116b229f669ba591d6e47e12ec181b6a2eb6b5e2e47f23123f10c793"
+    },
+    {
+      "id": "message:70264.26:190",
+      "kind": "SSE",
+      "address": "http://127.0.0.1:61066/api/runs/40ffeea7-6c7d-4f73-9b93-811b6e766cf0/stream?after=1",
+      "status": 200,
+      "mimeType": "text/event-stream",
+      "event": "simulation",
+      "eventId": "4",
+      "requestId": "70264.26",
+      "data": {
+        "runId": "40ffeea7-6c7d-4f73-9b93-811b6e766cf0",
+        "sequence": 4,
+        "eventType": "ACTION_ACCEPTED",
+        "simulationTime": 0,
+        "agentId": "s6-operator",
+        "payload": {
+          "runId": "40ffeea7-6c7d-4f73-9b93-811b6e766cf0",
+          "actionRunId": "dae06ee8-7dae-4636-8d01-574d6354528f",
+          "commandId": "s6-device-fault-a",
+          "actorId": "s6-operator",
+          "actionOrigin": "USER_INTERVENTION",
+          "inputVersion": 0,
+          "outputVersion": 1,
+          "relatedIds": [
+            "A"
+          ],
+          "actionType": "FAIL_A",
+          "affectedRelationIds": [],
+          "targetId": "A",
+          "targetKind": "ENTITY",
+          "code": "ACTION_ACCEPTED",
+          "reason": "Declarative CEL action committed as SIMULATED"
+        }
+      },
+      "method": "GET",
+      "proxyRef": "b330c38d71e94cc6b81e1fc953fc7972",
+      "delivery": "native",
+      "authority": "8b45be73116b229f669ba591d6e47e12ec181b6a2eb6b5e2e47f23123f10c793"
+    },
+    {
+      "id": "message:70264.26:192",
+      "kind": "SSE",
+      "address": "http://127.0.0.1:61066/api/runs/40ffeea7-6c7d-4f73-9b93-811b6e766cf0/stream?after=1",
+      "status": 200,
+      "mimeType": "text/event-stream",
+      "event": "simulation",
+      "eventId": "5",
+      "requestId": "70264.26",
+      "data": {
+        "runId": "40ffeea7-6c7d-4f73-9b93-811b6e766cf0",
+        "sequence": 5,
+        "eventType": "WORLD_STATE_CHANGED",
+        "simulationTime": 0,
+        "agentId": "s6-operator",
+        "payload": {
+          "runId": "40ffeea7-6c7d-4f73-9b93-811b6e766cf0",
+          "actionRunId": "dae06ee8-7dae-4636-8d01-574d6354528f",
+          "commandId": "s6-device-fault-a",
+          "actorId": "s6-operator",
+          "actionOrigin": "USER_INTERVENTION",
+          "inputVersion": 0,
+          "outputVersion": 1,
+          "relatedIds": [
+            "A"
+          ],
+          "version": 1,
+          "evidence": "SIMULATED",
+          "before": {
+            "runId": "40ffeea7-6c7d-4f73-9b93-811b6e766cf0",
+            "simulationTime": 0,
+            "version": 0,
+            "entities": [
+              {
+                "id": "A",
+                "type": "DEVICE",
+                "name": "设备 A",
+                "properties": {
+                  "status": "UP"
+                }
+              },
+              {
+                "id": "B",
+                "type": "SYSTEM",
+                "name": "系统 B",
+                "properties": {
+                  "status": "UP"
+                }
+              },
+              {
+                "id": "C",
+                "type": "PROCESS",
+                "name": "流程 C",
+                "properties": {
+                  "status": "RUNNING"
+                }
+              },
+              {
+                "id": "E",
+                "type": "DEVICE",
+                "name": "无关设备 E",
+                "properties": {
+                  "status": "UP"
+                }
+              }
+            ],
+            "relations": [
+              {
+                "id": "A-B",
+                "sourceId": "A",
+                "targetId": "B",
+                "relationType": "DEPENDS",
+                "properties": {},
+                "enabled": true,
+                "evidence": "SIMULATED",
+                "source": null
+              },
+              {
+                "id": "B-C",
+                "sourceId": "B",
+                "targetId": "C",
+                "relationType": "DEPENDS",
+                "properties": {},
+                "enabled": true,
+                "evidence": "SIMULATED",
+                "source": null
+              }
+            ]
+          },
+          "after": {
+            "runId": "40ffeea7-6c7d-4f73-9b93-811b6e766cf0",
+            "simulationTime": 0,
+            "version": 1,
+            "entities": [
+              {
+                "id": "A",
+                "type": "DEVICE",
+                "name": "设备 A",
+                "properties": {
+                  "status": "DOWN",
+                  "simulationEvidence": "SIMULATED"
+                }
+              },
+              {
+                "id": "B",
+                "type": "SYSTEM",
+                "name": "系统 B",
+                "properties": {
+                  "status": "UP"
+                }
+              },
+              {
+                "id": "C",
+                "type": "PROCESS",
+                "name": "流程 C",
+                "properties": {
+                  "status": "RUNNING"
+                }
+              },
+              {
+                "id": "E",
+                "type": "DEVICE",
+                "name": "无关设备 E",
+                "properties": {
+                  "status": "UP"
+                }
+              }
+            ],
+            "relations": [
+              {
+                "id": "A-B",
+                "sourceId": "A",
+                "targetId": "B",
+                "relationType": "DEPENDS",
+                "properties": {},
+                "enabled": true,
+                "evidence": "SIMULATED",
+                "source": null
+              },
+              {
+                "id": "B-C",
+                "sourceId": "B",
+                "targetId": "C",
+                "relationType": "DEPENDS",
+                "properties": {},
+                "enabled": true,
+                "evidence": "SIMULATED",
+                "source": null
+              }
+            ]
+          },
+          "stateDiff": [
+            {
+              "kind": "ENTITY",
+              "id": "A",
+              "operation": "UPDATED",
+              "fields": [
+                {
+                  "code": "properties.simulationEvidence",
+                  "beforePresent": false,
+                  "before": null,
+                  "afterPresent": true,
+                  "after": "SIMULATED"
+                },
+                {
+                  "code": "properties.status",
+                  "beforePresent": true,
+                  "before": "UP",
+                  "afterPresent": true,
+                  "after": "DOWN"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "method": "GET",
+      "proxyRef": "b330c38d71e94cc6b81e1fc953fc7972",
+      "delivery": "native",
+      "authority": "8b45be73116b229f669ba591d6e47e12ec181b6a2eb6b5e2e47f23123f10c793"
+    },
+    {
+      "id": "message:70264.26:193",
+      "kind": "SSE",
+      "address": "http://127.0.0.1:61066/api/runs/40ffeea7-6c7d-4f73-9b93-811b6e766cf0/stream?after=1",
+      "status": 200,
+      "mimeType": "text/event-stream",
+      "event": "simulation",
+      "eventId": "6",
+      "requestId": "70264.26",
+      "data": {
+        "runId": "40ffeea7-6c7d-4f73-9b93-811b6e766cf0",
+        "sequence": 6,
+        "eventType": "DOMAIN_EVENT_SCHEDULED",
+        "simulationTime": 0,
+        "agentId": null,
+        "payload": {
+          "input": {
+            "actionRunId": "dae06ee8-7dae-4636-8d01-574d6354528f",
+            "stateVersion": 1,
+            "sourceEventRef": {
+              "runId": "40ffeea7-6c7d-4f73-9b93-811b6e766cf0",
+              "sequence": 5
+            }
+          },
+          "dueTime": 0,
+          "scheduledEventId": "domain:dae06ee8-7dae-4636-8d01-574d6354528f",
+          "priority": 0
+        }
+      },
+      "method": "GET",
+      "proxyRef": "b330c38d71e94cc6b81e1fc953fc7972",
+      "delivery": "native",
+      "authority": "8b45be73116b229f669ba591d6e47e12ec181b6a2eb6b5e2e47f23123f10c793"
+    },
+    {
+      "id": "message:70264.26:194",
+      "kind": "SSE",
+      "address": "http://127.0.0.1:61066/api/runs/40ffeea7-6c7d-4f73-9b93-811b6e766cf0/stream?after=1",
+      "status": 200,
+      "mimeType": "text/event-stream",
+      "event": "simulation",
+      "eventId": "7",
+      "requestId": "70264.26",
+      "data": {
+        "runId": "40ffeea7-6c7d-4f73-9b93-811b6e766cf0",
+        "sequence": 7,
+        "eventType": "RULE_MATCH_RECORDED",
+        "simulationTime": 0,
+        "agentId": "rule:98415eb7-8e7c-48ac-a1f9-ad678d1229d4",
+        "payload": {
+          "actionOrigin": "SYSTEM_RULE",
+          "ruleRevision": 1,
+          "ruleId": "98415eb7-8e7c-48ac-a1f9-ad678d1229d4",
+          "causeEventRef": {
+            "runId": "40ffeea7-6c7d-4f73-9b93-811b6e766cf0",
+            "sequence": 5
+          },
+          "code": "NO_MATCH_OR_TARGET",
+          "matchCount": 0
+        }
+      },
+      "method": "GET",
+      "proxyRef": "b330c38d71e94cc6b81e1fc953fc7972",
+      "delivery": "native",
+      "authority": "8b45be73116b229f669ba591d6e47e12ec181b6a2eb6b5e2e47f23123f10c793"
+    },
+    {
+      "id": "message:70264.26:198",
+      "kind": "SSE",
+      "address": "http://127.0.0.1:61066/api/runs/40ffeea7-6c7d-4f73-9b93-811b6e766cf0/stream?after=1",
+      "status": 200,
+      "mimeType": "text/event-stream",
+      "event": "simulation",
+      "eventId": "8",
+      "requestId": "70264.26",
+      "data": {
+        "runId": "40ffeea7-6c7d-4f73-9b93-811b6e766cf0",
+        "sequence": 8,
+        "eventType": "RULE_MATCH_RECORDED",
+        "simulationTime": 0,
+        "agentId": "rule:fe5942dd-6ad3-4337-b176-2cf277554a34",
+        "payload": {
+          "actionOrigin": "SYSTEM_RULE",
+          "ruleRevision": 1,
+          "ruleId": "fe5942dd-6ad3-4337-b176-2cf277554a34",
+          "causeEventRef": {
+            "runId": "40ffeea7-6c7d-4f73-9b93-811b6e766cf0",
+            "sequence": 5
+          },
+          "code": "MATCHED",
+          "matchCount": 1
+        }
+      },
+      "method": "GET",
+      "proxyRef": "b330c38d71e94cc6b81e1fc953fc7972",
+      "delivery": "native",
+      "authority": "8b45be73116b229f669ba591d6e47e12ec181b6a2eb6b5e2e47f23123f10c793"
+    },
+    {
+      "id": "message:70264.26:202",
+      "kind": "SSE",
+      "address": "http://127.0.0.1:61066/api/runs/40ffeea7-6c7d-4f73-9b93-811b6e766cf0/stream?after=1",
+      "status": 200,
+      "mimeType": "text/event-stream",
+      "event": "simulation",
+      "eventId": "9",
+      "requestId": "70264.26",
+      "data": {
+        "runId": "40ffeea7-6c7d-4f73-9b93-811b6e766cf0",
+        "sequence": 9,
+        "eventType": "RULE_ACTION_SCHEDULED",
+        "simulationTime": 0,
+        "agentId": null,
+        "payload": {
+          "input": {
+            "cause": {
+              "causeEventRef": {
+                "runId": "40ffeea7-6c7d-4f73-9b93-811b6e766cf0",
+                "sequence": 5
+              },
+              "ruleId": "fe5942dd-6ad3-4337-b176-2cf277554a34",
+              "ruleRevision": 1,
+              "causeDepth": 1,
+              "correlationId": "dae06ee8-7dae-4636-8d01-574d6354528f"
+            },
+            "targetType": "SYSTEM",
+            "decision": {
+              "actionType": "FAIL_B",
+              "targetId": "B",
+              "parameters": {},
+              "reason": "Triggered by rule",
+              "targetKind": "ENTITY"
+            }
+          },
+          "dueTime": 1,
+          "scheduledEventId": "auto:fbbeddbf1bb7eb588540bfab151d48decdf8a55655edc7c0aff9ad4d6a0288b0",
+          "priority": 10,
+          "causeEventRef": {
+            "runId": "40ffeea7-6c7d-4f73-9b93-811b6e766cf0",
+            "sequence": 5
+          },
+          "ruleId": "fe5942dd-6ad3-4337-b176-2cf277554a34",
+          "ruleRevision": 1,
+          "actionOrigin": "SYSTEM_RULE"
+        }
+      },
+      "method": "GET",
+      "proxyRef": "b330c38d71e94cc6b81e1fc953fc7972",
+      "delivery": "native",
+      "authority": "8b45be73116b229f669ba591d6e47e12ec181b6a2eb6b5e2e47f23123f10c793"
+    },
+    {
+      "id": "message:70264.26:206",
+      "kind": "SSE",
+      "address": "http://127.0.0.1:61066/api/runs/40ffeea7-6c7d-4f73-9b93-811b6e766cf0/stream?after=1",
+      "status": 200,
+      "mimeType": "text/event-stream",
+      "event": "simulation",
+      "eventId": "10",
+      "requestId": "70264.26",
+      "data": {
+        "runId": "40ffeea7-6c7d-4f73-9b93-811b6e766cf0",
+        "sequence": 10,
+        "eventType": "DOMAIN_EVENT_PROCESSED",
+        "simulationTime": 0,
+        "agentId": null,
+        "payload": {
+          "actionRunId": "dae06ee8-7dae-4636-8d01-574d6354528f",
+          "stateVersion": 1,
+          "sourceEventRef": {
+            "runId": "40ffeea7-6c7d-4f73-9b93-811b6e766cf0",
+            "sequence": 5
+          },
+          "scheduledEventId": "domain:dae06ee8-7dae-4636-8d01-574d6354528f",
+          "dueTime": 0,
+          "enqueueSequence": 1,
+          "priority": 0
+        }
+      },
+      "method": "GET",
+      "proxyRef": "b330c38d71e94cc6b81e1fc953fc7972",
+      "delivery": "native",
+      "authority": "8b45be73116b229f669ba591d6e47e12ec181b6a2eb6b5e2e47f23123f10c793"
+    },
+    {
+      "id": "message:70264.26:208",
+      "kind": "SSE",
+      "address": "http://127.0.0.1:61066/api/runs/40ffeea7-6c7d-4f73-9b93-811b6e766cf0/stream?after=1",
+      "status": 200,
+      "mimeType": "text/event-stream",
+      "event": "simulation",
+      "eventId": "11",
+      "requestId": "70264.26",
+      "data": {
+        "runId": "40ffeea7-6c7d-4f73-9b93-811b6e766cf0",
+        "sequence": 11,
+        "eventType": "SIMULATION_CLOCK_ADVANCED",
+        "simulationTime": 1,
+        "agentId": null,
+        "payload": {
+          "previousTime": 0,
+          "stateVersion": 1
+        }
+      },
+      "method": "GET",
+      "proxyRef": "b330c38d71e94cc6b81e1fc953fc7972",
+      "delivery": "native",
+      "authority": "8b45be73116b229f669ba591d6e47e12ec181b6a2eb6b5e2e47f23123f10c793"
+    },
+    {
+      "id": "message:70264.26:209",
+      "kind": "SSE",
+      "address": "http://127.0.0.1:61066/api/runs/40ffeea7-6c7d-4f73-9b93-811b6e766cf0/stream?after=1",
+      "status": 200,
+      "mimeType": "text/event-stream",
+      "event": "simulation",
+      "eventId": "12",
+      "requestId": "70264.26",
+      "data": {
+        "runId": "40ffeea7-6c7d-4f73-9b93-811b6e766cf0",
+        "sequence": 12,
+        "eventType": "RULE_ACTION_DECISION",
+        "simulationTime": 1,
+        "agentId": "rule:fe5942dd-6ad3-4337-b176-2cf277554a34",
+        "payload": {
+          "runId": "40ffeea7-6c7d-4f73-9b93-811b6e766cf0",
+          "actionRunId": "c070e005-4c37-43d1-ad12-6ed56191cfd0",
+          "commandId": "auto:fbbeddbf1bb7eb588540bfab151d48decdf8a55655edc7c0aff9ad4d6a0288b0",
+          "actorId": "rule:fe5942dd-6ad3-4337-b176-2cf277554a34",
+          "actionOrigin": "SYSTEM_RULE",
+          "causeEventRef": {
+            "runId": "40ffeea7-6c7d-4f73-9b93-811b6e766cf0",
+            "sequence": 5
+          },
+          "ruleId": "fe5942dd-6ad3-4337-b176-2cf277554a34",
+          "ruleRevision": 1,
+          "causeDepth": 1,
+          "correlationId": "dae06ee8-7dae-4636-8d01-574d6354528f",
+          "inputVersion": 1,
+          "outputVersion": 2,
+          "relatedIds": [
+            "B"
+          ],
+          "origin": "RULE",
+          "evidence": "HYPOTHESIS",
+          "decision": {
+            "actionType": "FAIL_B",
+            "targetId": "B",
+            "parameters": {},
+            "reason": "Triggered by rule",
+            "targetKind": "ENTITY"
+          }
+        }
+      },
+      "method": "GET",
+      "proxyRef": "b330c38d71e94cc6b81e1fc953fc7972",
+      "delivery": "native",
+      "authority": "8b45be73116b229f669ba591d6e47e12ec181b6a2eb6b5e2e47f23123f10c793"
+    },
+    {
+      "id": "message:70264.26:213",
+      "kind": "SSE",
+      "address": "http://127.0.0.1:61066/api/runs/40ffeea7-6c7d-4f73-9b93-811b6e766cf0/stream?after=1",
+      "status": 200,
+      "mimeType": "text/event-stream",
+      "event": "simulation",
+      "eventId": "13",
+      "requestId": "70264.26",
+      "data": {
+        "runId": "40ffeea7-6c7d-4f73-9b93-811b6e766cf0",
+        "sequence": 13,
+        "eventType": "ACTION_PROPOSED",
+        "simulationTime": 1,
+        "agentId": "rule:fe5942dd-6ad3-4337-b176-2cf277554a34",
+        "payload": {
+          "runId": "40ffeea7-6c7d-4f73-9b93-811b6e766cf0",
+          "actionRunId": "c070e005-4c37-43d1-ad12-6ed56191cfd0",
+          "commandId": "auto:fbbeddbf1bb7eb588540bfab151d48decdf8a55655edc7c0aff9ad4d6a0288b0",
+          "actorId": "rule:fe5942dd-6ad3-4337-b176-2cf277554a34",
+          "actionOrigin": "SYSTEM_RULE",
+          "causeEventRef": {
+            "runId": "40ffeea7-6c7d-4f73-9b93-811b6e766cf0",
+            "sequence": 5
+          },
+          "ruleId": "fe5942dd-6ad3-4337-b176-2cf277554a34",
+          "ruleRevision": 1,
+          "causeDepth": 1,
+          "correlationId": "dae06ee8-7dae-4636-8d01-574d6354528f",
+          "inputVersion": 1,
+          "outputVersion": 2,
+          "relatedIds": [
+            "B"
+          ],
+          "action": {
+            "actionType": "FAIL_B",
+            "targetId": "B",
+            "parameters": {},
+            "reason": "Triggered by rule",
+            "targetKind": "ENTITY"
+          }
+        }
+      },
+      "method": "GET",
+      "proxyRef": "b330c38d71e94cc6b81e1fc953fc7972",
+      "delivery": "native",
+      "authority": "8b45be73116b229f669ba591d6e47e12ec181b6a2eb6b5e2e47f23123f10c793"
+    },
+    {
+      "id": "message:70264.26:214",
+      "kind": "SSE",
+      "address": "http://127.0.0.1:61066/api/runs/40ffeea7-6c7d-4f73-9b93-811b6e766cf0/stream?after=1",
+      "status": 200,
+      "mimeType": "text/event-stream",
+      "event": "simulation",
+      "eventId": "14",
+      "requestId": "70264.26",
+      "data": {
+        "runId": "40ffeea7-6c7d-4f73-9b93-811b6e766cf0",
+        "sequence": 14,
+        "eventType": "ACTION_ACCEPTED",
+        "simulationTime": 1,
+        "agentId": "rule:fe5942dd-6ad3-4337-b176-2cf277554a34",
+        "payload": {
+          "runId": "40ffeea7-6c7d-4f73-9b93-811b6e766cf0",
+          "actionRunId": "c070e005-4c37-43d1-ad12-6ed56191cfd0",
+          "commandId": "auto:fbbeddbf1bb7eb588540bfab151d48decdf8a55655edc7c0aff9ad4d6a0288b0",
+          "actorId": "rule:fe5942dd-6ad3-4337-b176-2cf277554a34",
+          "actionOrigin": "SYSTEM_RULE",
+          "causeEventRef": {
+            "runId": "40ffeea7-6c7d-4f73-9b93-811b6e766cf0",
+            "sequence": 5
+          },
+          "ruleId": "fe5942dd-6ad3-4337-b176-2cf277554a34",
+          "ruleRevision": 1,
+          "causeDepth": 1,
+          "correlationId": "dae06ee8-7dae-4636-8d01-574d6354528f",
+          "inputVersion": 1,
+          "outputVersion": 2,
+          "relatedIds": [
+            "B"
+          ],
+          "actionType": "FAIL_B",
+          "affectedRelationIds": [],
+          "targetId": "B",
+          "targetKind": "ENTITY",
+          "code": "ACTION_ACCEPTED",
+          "reason": "Declarative CEL action committed as SIMULATED"
+        }
+      },
+      "method": "GET",
+      "proxyRef": "b330c38d71e94cc6b81e1fc953fc7972",
+      "delivery": "native",
+      "authority": "8b45be73116b229f669ba591d6e47e12ec181b6a2eb6b5e2e47f23123f10c793"
+    },
+    {
+      "id": "message:70264.26:215",
+      "kind": "SSE",
+      "address": "http://127.0.0.1:61066/api/runs/40ffeea7-6c7d-4f73-9b93-811b6e766cf0/stream?after=1",
+      "status": 200,
+      "mimeType": "text/event-stream",
+      "event": "simulation",
+      "eventId": "15",
+      "requestId": "70264.26",
+      "data": {
+        "runId": "40ffeea7-6c7d-4f73-9b93-811b6e766cf0",
+        "sequence": 15,
+        "eventType": "WORLD_STATE_CHANGED",
+        "simulationTime": 1,
+        "agentId": "rule:fe5942dd-6ad3-4337-b176-2cf277554a34",
+        "payload": {
+          "runId": "40ffeea7-6c7d-4f73-9b93-811b6e766cf0",
+          "actionRunId": "c070e005-4c37-43d1-ad12-6ed56191cfd0",
+          "commandId": "auto:fbbeddbf1bb7eb588540bfab151d48decdf8a55655edc7c0aff9ad4d6a0288b0",
+          "actorId": "rule:fe5942dd-6ad3-4337-b176-2cf277554a34",
+          "actionOrigin": "SYSTEM_RULE",
+          "causeEventRef": {
+            "runId": "40ffeea7-6c7d-4f73-9b93-811b6e766cf0",
+            "sequence": 5
+          },
+          "ruleId": "fe5942dd-6ad3-4337-b176-2cf277554a34",
+          "ruleRevision": 1,
+          "causeDepth": 1,
+          "correlationId": "dae06ee8-7dae-4636-8d01-574d6354528f",
+          "inputVersion": 1,
+          "outputVersion": 2,
+          "relatedIds": [
+            "B"
+          ],
+          "version": 2,
+          "evidence": "SIMULATED",
+          "before": {
+            "runId": "40ffeea7-6c7d-4f73-9b93-811b6e766cf0",
+            "simulationTime": 1,
+            "version": 1,
+            "entities": [
+              {
+                "id": "A",
+                "type": "DEVICE",
+                "name": "设备 A",
+                "properties": {
+                  "status": "DOWN",
+                  "simulationEvidence": "SIMULATED"
+                }
+              },
+              {
+                "id": "B",
+                "type": "SYSTEM",
+                "name": "系统 B",
+                "properties": {
+                  "status": "UP"
+                }
+              },
+              {
+                "id": "C",
+                "type": "PROCESS",
+                "name": "流程 C",
+                "properties": {
+                  "status": "RUNNING"
+                }
+              },
+              {
+                "id": "E",
+                "type": "DEVICE",
+                "name": "无关设备 E",
+                "properties": {
+                  "status": "UP"
+                }
+              }
+            ],
+            "relations": [
+              {
+                "id": "A-B",
+                "sourceId": "A",
+                "targetId": "B",
+                "relationType": "DEPENDS",
+                "properties": {},
+                "enabled": true,
+                "evidence": "SIMULATED",
+                "source": null
+              },
+              {
+                "id": "B-C",
+                "sourceId": "B",
+                "targetId": "C",
+                "relationType": "DEPENDS",
+                "properties": {},
+                "enabled": true,
+                "evidence": "SIMULATED",
+                "source": null
+              }
+            ]
+          },
+          "after": {
+            "runId": "40ffeea7-6c7d-4f73-9b93-811b6e766cf0",
+            "simulationTime": 1,
+            "version": 2,
+            "entities": [
+              {
+                "id": "A",
+                "type": "DEVICE",
+                "name": "设备 A",
+                "properties": {
+                  "status": "DOWN",
+                  "simulationEvidence": "SIMULATED"
+                }
+              },
+              {
+                "id": "B",
+                "type": "SYSTEM",
+                "name": "系统 B",
+                "properties": {
+                  "status": "DOWN",
+                  "simulationEvidence": "SIMULATED"
+                }
+              },
+              {
+                "id": "C",
+                "type": "PROCESS",
+                "name": "流程 C",
+                "properties": {
+                  "status": "RUNNING"
+                }
+              },
+              {
+                "id": "E",
+                "type": "DEVICE",
+                "name": "无关设备 E",
+                "properties": {
+                  "status": "UP"
+                }
+              }
+            ],
+            "relations": [
+              {
+                "id": "A-B",
+                "sourceId": "A",
+                "targetId": "B",
+                "relationType": "DEPENDS",
+                "properties": {},
+                "enabled": true,
+                "evidence": "SIMULATED",
+                "source": null
+              },
+              {
+                "id": "B-C",
+                "sourceId": "B",
+                "targetId": "C",
+                "relationType": "DEPENDS",
+                "properties": {},
+                "enabled": true,
+                "evidence": "SIMULATED",
+                "source": null
+              }
+            ]
+          },
+          "stateDiff": [
+            {
+              "kind": "ENTITY",
+              "id": "B",
+              "operation": "UPDATED",
+              "fields": [
+                {
+                  "code": "properties.simulationEvidence",
+                  "beforePresent": false,
+                  "before": null,
+                  "afterPresent": true,
+                  "after": "SIMULATED"
+                },
+                {
+                  "code": "properties.status",
+                  "beforePresent": true,
+                  "before": "UP",
+                  "afterPresent": true,
+                  "after": "DOWN"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "method": "GET",
+      "proxyRef": "b330c38d71e94cc6b81e1fc953fc7972",
+      "delivery": "native",
+      "authority": "8b45be73116b229f669ba591d6e47e12ec181b6a2eb6b5e2e47f23123f10c793"
+    },
+    {
+      "id": "message:70264.26:216",
+      "kind": "SSE",
+      "address": "http://127.0.0.1:61066/api/runs/40ffeea7-6c7d-4f73-9b93-811b6e766cf0/stream?after=1",
+      "status": 200,
+      "mimeType": "text/event-stream",
+      "event": "simulation",
+      "eventId": "16",
+      "requestId": "70264.26",
+      "data": {
+        "runId": "40ffeea7-6c7d-4f73-9b93-811b6e766cf0",
+        "sequence": 16,
+        "eventType": "DOMAIN_EVENT_SCHEDULED",
+        "simulationTime": 1,
+        "agentId": null,
+        "payload": {
+          "input": {
+            "actionRunId": "c070e005-4c37-43d1-ad12-6ed56191cfd0",
+            "stateVersion": 2,
+            "sourceEventRef": {
+              "runId": "40ffeea7-6c7d-4f73-9b93-811b6e766cf0",
+              "sequence": 15
+            }
+          },
+          "dueTime": 1,
+          "scheduledEventId": "domain:c070e005-4c37-43d1-ad12-6ed56191cfd0",
+          "priority": 0
+        }
+      },
+      "method": "GET",
+      "proxyRef": "b330c38d71e94cc6b81e1fc953fc7972",
+      "delivery": "native",
+      "authority": "8b45be73116b229f669ba591d6e47e12ec181b6a2eb6b5e2e47f23123f10c793"
+    },
+    {
+      "id": "message:70264.26:217",
+      "kind": "SSE",
+      "address": "http://127.0.0.1:61066/api/runs/40ffeea7-6c7d-4f73-9b93-811b6e766cf0/stream?after=1",
+      "status": 200,
+      "mimeType": "text/event-stream",
+      "event": "simulation",
+      "eventId": "17",
+      "requestId": "70264.26",
+      "data": {
+        "runId": "40ffeea7-6c7d-4f73-9b93-811b6e766cf0",
+        "sequence": 17,
+        "eventType": "RULE_ACTION_PROCESSED",
+        "simulationTime": 1,
+        "agentId": "rule:fe5942dd-6ad3-4337-b176-2cf277554a34",
+        "payload": {
+          "scheduledEventId": "auto:fbbeddbf1bb7eb588540bfab151d48decdf8a55655edc7c0aff9ad4d6a0288b0",
+          "ruleId": "fe5942dd-6ad3-4337-b176-2cf277554a34",
+          "causeEventRef": {
+            "runId": "40ffeea7-6c7d-4f73-9b93-811b6e766cf0",
+            "sequence": 5
+          },
+          "actionRunId": "c070e005-4c37-43d1-ad12-6ed56191cfd0",
+          "code": "ACTION_ACCEPTED",
+          "actionOrigin": "SYSTEM_RULE",
+          "accepted": true,
+          "ruleRevision": 1
+        }
+      },
+      "method": "GET",
+      "proxyRef": "b330c38d71e94cc6b81e1fc953fc7972",
+      "delivery": "native",
+      "authority": "8b45be73116b229f669ba591d6e47e12ec181b6a2eb6b5e2e47f23123f10c793"
+    },
+    {
+      "id": "message:70264.26:221",
+      "kind": "SSE",
+      "address": "http://127.0.0.1:61066/api/runs/40ffeea7-6c7d-4f73-9b93-811b6e766cf0/stream?after=1",
+      "status": 200,
+      "mimeType": "text/event-stream",
+      "event": "simulation",
+      "eventId": "18",
+      "requestId": "70264.26",
+      "data": {
+        "runId": "40ffeea7-6c7d-4f73-9b93-811b6e766cf0",
+        "sequence": 18,
+        "eventType": "RULE_MATCH_RECORDED",
+        "simulationTime": 1,
+        "agentId": "rule:98415eb7-8e7c-48ac-a1f9-ad678d1229d4",
+        "payload": {
+          "actionOrigin": "SYSTEM_RULE",
+          "ruleRevision": 1,
+          "ruleId": "98415eb7-8e7c-48ac-a1f9-ad678d1229d4",
+          "causeEventRef": {
+            "runId": "40ffeea7-6c7d-4f73-9b93-811b6e766cf0",
+            "sequence": 15
+          },
+          "code": "MATCHED",
+          "matchCount": 1
+        }
+      },
+      "method": "GET",
+      "proxyRef": "b330c38d71e94cc6b81e1fc953fc7972",
+      "delivery": "native",
+      "authority": "8b45be73116b229f669ba591d6e47e12ec181b6a2eb6b5e2e47f23123f10c793"
+    },
+    {
+      "id": "message:70264.26:225",
+      "kind": "SSE",
+      "address": "http://127.0.0.1:61066/api/runs/40ffeea7-6c7d-4f73-9b93-811b6e766cf0/stream?after=1",
+      "status": 200,
+      "mimeType": "text/event-stream",
+      "event": "simulation",
+      "eventId": "19",
+      "requestId": "70264.26",
+      "data": {
+        "runId": "40ffeea7-6c7d-4f73-9b93-811b6e766cf0",
+        "sequence": 19,
+        "eventType": "RULE_MATCH_RECORDED",
+        "simulationTime": 1,
+        "agentId": "rule:fe5942dd-6ad3-4337-b176-2cf277554a34",
+        "payload": {
+          "actionOrigin": "SYSTEM_RULE",
+          "ruleRevision": 1,
+          "ruleId": "fe5942dd-6ad3-4337-b176-2cf277554a34",
+          "causeEventRef": {
+            "runId": "40ffeea7-6c7d-4f73-9b93-811b6e766cf0",
+            "sequence": 15
+          },
+          "code": "NO_MATCH_OR_TARGET",
+          "matchCount": 0
+        }
+      },
+      "method": "GET",
+      "proxyRef": "b330c38d71e94cc6b81e1fc953fc7972",
+      "delivery": "native",
+      "authority": "8b45be73116b229f669ba591d6e47e12ec181b6a2eb6b5e2e47f23123f10c793"
+    },
+    {
+      "id": "message:70264.26:229",
+      "kind": "SSE",
+      "address": "http://127.0.0.1:61066/api/runs/40ffeea7-6c7d-4f73-9b93-811b6e766cf0/stream?after=1",
+      "status": 200,
+      "mimeType": "text/event-stream",
+      "event": "simulation",
+      "eventId": "20",
+      "requestId": "70264.26",
+      "data": {
+        "runId": "40ffeea7-6c7d-4f73-9b93-811b6e766cf0",
+        "sequence": 20,
+        "eventType": "RULE_ACTION_SCHEDULED",
+        "simulationTime": 1,
+        "agentId": null,
+        "payload": {
+          "input": {
+            "cause": {
+              "causeEventRef": {
+                "runId": "40ffeea7-6c7d-4f73-9b93-811b6e766cf0",
+                "sequence": 15
+              },
+              "ruleId": "98415eb7-8e7c-48ac-a1f9-ad678d1229d4",
+              "ruleRevision": 1,
+              "causeDepth": 2,
+              "correlationId": "dae06ee8-7dae-4636-8d01-574d6354528f"
+            },
+            "targetType": "PROCESS",
+            "decision": {
+              "actionType": "SETTLE_C",
+              "targetId": "C",
+              "parameters": {},
+              "reason": "Triggered by rule",
+              "targetKind": "ENTITY"
+            }
+          },
+          "dueTime": 2,
+          "scheduledEventId": "auto:f44dfd2971b544c9cbb2a07e3df86a74007fb7746776830d1976f3da7ea29d72",
+          "priority": 20,
+          "causeEventRef": {
+            "runId": "40ffeea7-6c7d-4f73-9b93-811b6e766cf0",
+            "sequence": 15
+          },
+          "ruleId": "98415eb7-8e7c-48ac-a1f9-ad678d1229d4",
+          "ruleRevision": 1,
+          "actionOrigin": "SYSTEM_RULE"
+        }
+      },
+      "method": "GET",
+      "proxyRef": "b330c38d71e94cc6b81e1fc953fc7972",
+      "delivery": "native",
+      "authority": "8b45be73116b229f669ba591d6e47e12ec181b6a2eb6b5e2e47f23123f10c793"
+    },
+    {
+      "id": "message:70264.26:233",
+      "kind": "SSE",
+      "address": "http://127.0.0.1:61066/api/runs/40ffeea7-6c7d-4f73-9b93-811b6e766cf0/stream?after=1",
+      "status": 200,
+      "mimeType": "text/event-stream",
+      "event": "simulation",
+      "eventId": "21",
+      "requestId": "70264.26",
+      "data": {
+        "runId": "40ffeea7-6c7d-4f73-9b93-811b6e766cf0",
+        "sequence": 21,
+        "eventType": "DOMAIN_EVENT_PROCESSED",
+        "simulationTime": 1,
+        "agentId": null,
+        "payload": {
+          "actionRunId": "c070e005-4c37-43d1-ad12-6ed56191cfd0",
+          "stateVersion": 2,
+          "sourceEventRef": {
+            "runId": "40ffeea7-6c7d-4f73-9b93-811b6e766cf0",
+            "sequence": 15
+          },
+          "scheduledEventId": "domain:c070e005-4c37-43d1-ad12-6ed56191cfd0",
+          "dueTime": 1,
+          "enqueueSequence": 3,
+          "priority": 0
+        }
+      },
+      "method": "GET",
+      "proxyRef": "b330c38d71e94cc6b81e1fc953fc7972",
+      "delivery": "native",
+      "authority": "8b45be73116b229f669ba591d6e47e12ec181b6a2eb6b5e2e47f23123f10c793"
+    }
+  ]
+}

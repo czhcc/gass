@@ -1,0 +1,108 @@
+{
+  "mode": "infrastructure",
+  "candidateCommit": "633ba89849e90b1d556dcb44a30f671a78763151",
+  "sourceCommit": "633ba89849e90b1d556dcb44a30f671a78763151",
+  "attempt": 1,
+  "sessionId": "fresh-full-recovery-refusal",
+  "runId": "87f9f17e7548413191b9019e183a3684",
+  "verificationId": "STAGE6-JVM-RECOVERY",
+  "target": "candidate",
+  "definition": {
+    "cwd": ".",
+    "argv": [
+      "python",
+      "review-fixtures/stage-06/jvm-recovery.py"
+    ],
+    "fixtures": {
+      "review-fixtures/stage-06/jvm-recovery.py": "272466633549f0775c50876d2d61a5c1db69ed3f4336363551c8900866fc7d86",
+      "scripts/acceptance/stage6_product_recovery_fixture.py": "bef1fa3f22f2fe6f404ca943a0ec66ae49ddfed0e182a8d114f295df5d24b4e9",
+      "docs/development/acceptance/stage-06/6a/fixtures/jvm-request-recovery.py": "553802446b4c4a2690c3a053cb4168358585b2fc8c12adb277ebdea127f494d1"
+    },
+    "outputs": {
+      "ASSERTIONS": [
+        "cycle-1/assertions.json",
+        "cycle-2/assertions.json"
+      ],
+      "STATE_TRACE": [
+        "cycle-1/state.json",
+        "cycle-2/state.json"
+      ]
+    },
+    "runtime": {
+      "cycles": 2,
+      "builds": {
+        "backend": {
+          "cwd": "backend",
+          "argv": [
+            "mvn",
+            "-B",
+            "clean",
+            "package"
+          ],
+          "artifact": "backend/bootstart/target/bootstart-0.0.1-SNAPSHOT.jar"
+        }
+      },
+      "services": {
+        "backend": {
+          "argv": [
+            "java",
+            "-jar",
+            "{backendArtifact}",
+            "--server.address=127.0.0.1",
+            "--server.port={backendPort}",
+            "--spring.datasource.url=jdbc:sqlite:{database}"
+          ],
+          "readyPath": "/api/auth/me",
+          "readyStatus": 401
+        }
+      }
+    },
+    "proof": {
+      "recovery": {
+        "profile": "gass-workbench-v2",
+        "commandId": "baseline-recovery",
+        "action": "DISABLE_SYNC",
+        "target": "sync_st",
+        "faultPoint": "action-receipt-insert"
+      },
+      "assertions": {
+        "e2e-o-fault": {
+          "phase": "fault"
+        },
+        "e2e-o-recovered": {
+          "phase": "recovered"
+        },
+        "s6-18-fault": {
+          "phase": "fault"
+        },
+        "s6-18-recovered": {
+          "phase": "recovered"
+        },
+        "s6-19-fault": {
+          "phase": "fault"
+        },
+        "s6-19-recovered": {
+          "phase": "recovered"
+        },
+        "s6-20-fault": {
+          "phase": "fault"
+        },
+        "s6-20-recovered": {
+          "phase": "recovered"
+        },
+        "s6-21-fault": {
+          "phase": "fault"
+        },
+        "s6-21-recovered": {
+          "phase": "recovered"
+        },
+        "s6-38-fault": {
+          "phase": "fault"
+        },
+        "s6-38-recovered": {
+          "phase": "recovered"
+        }
+      }
+    }
+  }
+}

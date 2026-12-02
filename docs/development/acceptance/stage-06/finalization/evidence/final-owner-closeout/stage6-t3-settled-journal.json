@@ -1,0 +1,4112 @@
+{
+  "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+  "events": [
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 1,
+      "agentId": null,
+      "eventType": "RUN_STARTED",
+      "simulationTime": 0,
+      "payload": {
+        "mode": "EVENT_DRIVEN",
+        "status": "PAUSED",
+        "outputVersion": 0,
+        "actionOrigin": "INITIALIZATION"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 2,
+      "agentId": null,
+      "eventType": "SIMULATION_EVENT_SCHEDULED",
+      "simulationTime": 0,
+      "payload": {
+        "input": {
+          "eventType": "FIXTURE_EVALUATION_TICK",
+          "targetId": "C",
+          "simulationTime": 3,
+          "parameters": {}
+        },
+        "dueTime": 3,
+        "scheduledEventId": "fixture-t3-evaluation",
+        "priority": 0
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 3,
+      "agentId": "s6-operator",
+      "eventType": "USER_INTERVENTION",
+      "simulationTime": 0,
+      "payload": {
+        "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+        "actionRunId": "9d310b31-a1b0-47b4-bcaf-5b127c00e127",
+        "commandId": "s6-device-fault-a",
+        "actorId": "s6-operator",
+        "actionOrigin": "USER_INTERVENTION",
+        "inputVersion": 0,
+        "outputVersion": 1,
+        "relatedIds": [
+          "A"
+        ],
+        "origin": "USER",
+        "evidence": "HYPOTHESIS",
+        "decision": {
+          "actionType": "FAIL_A",
+          "targetId": "A",
+          "parameters": {},
+          "reason": "T0 fault",
+          "targetKind": "ENTITY"
+        }
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 4,
+      "agentId": "s6-operator",
+      "eventType": "ACTION_PROPOSED",
+      "simulationTime": 0,
+      "payload": {
+        "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+        "actionRunId": "9d310b31-a1b0-47b4-bcaf-5b127c00e127",
+        "commandId": "s6-device-fault-a",
+        "actorId": "s6-operator",
+        "actionOrigin": "USER_INTERVENTION",
+        "inputVersion": 0,
+        "outputVersion": 1,
+        "relatedIds": [
+          "A"
+        ],
+        "action": {
+          "actionType": "FAIL_A",
+          "targetId": "A",
+          "parameters": {},
+          "reason": "T0 fault",
+          "targetKind": "ENTITY"
+        }
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 5,
+      "agentId": "s6-operator",
+      "eventType": "ACTION_ACCEPTED",
+      "simulationTime": 0,
+      "payload": {
+        "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+        "actionRunId": "9d310b31-a1b0-47b4-bcaf-5b127c00e127",
+        "commandId": "s6-device-fault-a",
+        "actorId": "s6-operator",
+        "actionOrigin": "USER_INTERVENTION",
+        "inputVersion": 0,
+        "outputVersion": 1,
+        "relatedIds": [
+          "A"
+        ],
+        "actionType": "FAIL_A",
+        "affectedRelationIds": [],
+        "targetId": "A",
+        "targetKind": "ENTITY",
+        "code": "ACTION_ACCEPTED",
+        "reason": "Declarative CEL action committed as SIMULATED"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 6,
+      "agentId": "s6-operator",
+      "eventType": "WORLD_STATE_CHANGED",
+      "simulationTime": 0,
+      "payload": {
+        "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+        "actionRunId": "9d310b31-a1b0-47b4-bcaf-5b127c00e127",
+        "commandId": "s6-device-fault-a",
+        "actorId": "s6-operator",
+        "actionOrigin": "USER_INTERVENTION",
+        "inputVersion": 0,
+        "outputVersion": 1,
+        "relatedIds": [
+          "A"
+        ],
+        "version": 1,
+        "evidence": "SIMULATED",
+        "before": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "simulationTime": 0,
+          "version": 0,
+          "entities": [
+            {
+              "id": "A",
+              "type": "DEVICE",
+              "name": "\u8bbe\u5907 A",
+              "properties": {
+                "status": "UP"
+              }
+            },
+            {
+              "id": "B",
+              "type": "SYSTEM",
+              "name": "\u7cfb\u7edf B",
+              "properties": {
+                "status": "UP"
+              }
+            },
+            {
+              "id": "C",
+              "type": "PROCESS",
+              "name": "\u6d41\u7a0b C",
+              "properties": {
+                "status": "RUNNING"
+              }
+            },
+            {
+              "id": "E",
+              "type": "DEVICE",
+              "name": "\u65e0\u5173\u8bbe\u5907 E",
+              "properties": {
+                "status": "UP"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "A-B",
+              "sourceId": "A",
+              "targetId": "B",
+              "relationType": "DEPENDS",
+              "properties": {},
+              "enabled": true,
+              "evidence": "SIMULATED",
+              "source": null
+            },
+            {
+              "id": "B-C",
+              "sourceId": "B",
+              "targetId": "C",
+              "relationType": "DEPENDS",
+              "properties": {},
+              "enabled": true,
+              "evidence": "SIMULATED",
+              "source": null
+            }
+          ]
+        },
+        "after": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "simulationTime": 0,
+          "version": 1,
+          "entities": [
+            {
+              "id": "A",
+              "type": "DEVICE",
+              "name": "\u8bbe\u5907 A",
+              "properties": {
+                "status": "DOWN",
+                "simulationEvidence": "SIMULATED"
+              }
+            },
+            {
+              "id": "B",
+              "type": "SYSTEM",
+              "name": "\u7cfb\u7edf B",
+              "properties": {
+                "status": "UP"
+              }
+            },
+            {
+              "id": "C",
+              "type": "PROCESS",
+              "name": "\u6d41\u7a0b C",
+              "properties": {
+                "status": "RUNNING"
+              }
+            },
+            {
+              "id": "E",
+              "type": "DEVICE",
+              "name": "\u65e0\u5173\u8bbe\u5907 E",
+              "properties": {
+                "status": "UP"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "A-B",
+              "sourceId": "A",
+              "targetId": "B",
+              "relationType": "DEPENDS",
+              "properties": {},
+              "enabled": true,
+              "evidence": "SIMULATED",
+              "source": null
+            },
+            {
+              "id": "B-C",
+              "sourceId": "B",
+              "targetId": "C",
+              "relationType": "DEPENDS",
+              "properties": {},
+              "enabled": true,
+              "evidence": "SIMULATED",
+              "source": null
+            }
+          ]
+        },
+        "stateDiff": [
+          {
+            "kind": "ENTITY",
+            "id": "A",
+            "operation": "UPDATED",
+            "fields": [
+              {
+                "code": "properties.simulationEvidence",
+                "beforePresent": false,
+                "before": null,
+                "afterPresent": true,
+                "after": "SIMULATED"
+              },
+              {
+                "code": "properties.status",
+                "beforePresent": true,
+                "before": "UP",
+                "afterPresent": true,
+                "after": "DOWN"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 7,
+      "agentId": null,
+      "eventType": "DOMAIN_EVENT_SCHEDULED",
+      "simulationTime": 0,
+      "payload": {
+        "input": {
+          "actionRunId": "9d310b31-a1b0-47b4-bcaf-5b127c00e127",
+          "stateVersion": 1,
+          "sourceEventRef": {
+            "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+            "sequence": 6
+          }
+        },
+        "dueTime": 0,
+        "scheduledEventId": "domain:9d310b31-a1b0-47b4-bcaf-5b127c00e127",
+        "priority": 0
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 8,
+      "agentId": "rule:460e2160-d123-496c-9f18-ed59060b819a",
+      "eventType": "RULE_MATCH_RECORDED",
+      "simulationTime": 0,
+      "payload": {
+        "matchCount": 0,
+        "actionOrigin": "SYSTEM_RULE",
+        "ruleRevision": 1,
+        "ruleId": "460e2160-d123-496c-9f18-ed59060b819a",
+        "causeEventRef": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "sequence": 6
+        },
+        "code": "NO_MATCH_OR_TARGET"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 9,
+      "agentId": "rule:04eed9c7-8a80-4b02-9063-c3c717a798fc",
+      "eventType": "RULE_MATCH_RECORDED",
+      "simulationTime": 0,
+      "payload": {
+        "matchCount": 1,
+        "actionOrigin": "SYSTEM_RULE",
+        "ruleRevision": 1,
+        "ruleId": "04eed9c7-8a80-4b02-9063-c3c717a798fc",
+        "causeEventRef": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "sequence": 6
+        },
+        "code": "MATCHED"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 10,
+      "agentId": "rule:1b8f4ec7-aa19-40b5-8b0d-cd6e8669c26f",
+      "eventType": "RULE_MATCH_RECORDED",
+      "simulationTime": 0,
+      "payload": {
+        "matchCount": 0,
+        "actionOrigin": "SYSTEM_RULE",
+        "ruleRevision": 1,
+        "ruleId": "1b8f4ec7-aa19-40b5-8b0d-cd6e8669c26f",
+        "causeEventRef": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "sequence": 6
+        },
+        "code": "NO_MATCH_OR_TARGET"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 11,
+      "agentId": "rule:e8f242c2-62e7-40f1-bbc5-31c0313e12ca",
+      "eventType": "RULE_MATCH_RECORDED",
+      "simulationTime": 0,
+      "payload": {
+        "matchCount": 0,
+        "actionOrigin": "SYSTEM_RULE",
+        "ruleRevision": 1,
+        "ruleId": "e8f242c2-62e7-40f1-bbc5-31c0313e12ca",
+        "causeEventRef": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "sequence": 6
+        },
+        "code": "NO_MATCH_OR_TARGET"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 12,
+      "agentId": null,
+      "eventType": "RULE_ACTION_SCHEDULED",
+      "simulationTime": 0,
+      "payload": {
+        "input": {
+          "cause": {
+            "causeEventRef": {
+              "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+              "sequence": 6
+            },
+            "ruleId": "04eed9c7-8a80-4b02-9063-c3c717a798fc",
+            "ruleRevision": 1,
+            "causeDepth": 1,
+            "correlationId": "9d310b31-a1b0-47b4-bcaf-5b127c00e127"
+          },
+          "targetType": "SYSTEM",
+          "decision": {
+            "actionType": "FAIL_B",
+            "targetId": "B",
+            "parameters": {},
+            "reason": "Triggered by rule",
+            "targetKind": "ENTITY"
+          }
+        },
+        "dueTime": 1,
+        "scheduledEventId": "auto:a6dd8dc95773034260549de26cde062b1884f4ff8442bc657a37e4f4261500b7",
+        "priority": 10,
+        "causeEventRef": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "sequence": 6
+        },
+        "ruleId": "04eed9c7-8a80-4b02-9063-c3c717a798fc",
+        "ruleRevision": 1,
+        "actionOrigin": "SYSTEM_RULE"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 13,
+      "agentId": null,
+      "eventType": "DOMAIN_EVENT_PROCESSED",
+      "simulationTime": 0,
+      "payload": {
+        "actionRunId": "9d310b31-a1b0-47b4-bcaf-5b127c00e127",
+        "stateVersion": 1,
+        "sourceEventRef": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "sequence": 6
+        },
+        "scheduledEventId": "domain:9d310b31-a1b0-47b4-bcaf-5b127c00e127",
+        "dueTime": 0,
+        "enqueueSequence": 2,
+        "priority": 0
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 14,
+      "agentId": null,
+      "eventType": "SIMULATION_CLOCK_ADVANCED",
+      "simulationTime": 1,
+      "payload": {
+        "previousTime": 0,
+        "stateVersion": 1
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 15,
+      "agentId": "rule:04eed9c7-8a80-4b02-9063-c3c717a798fc",
+      "eventType": "RULE_ACTION_DECISION",
+      "simulationTime": 1,
+      "payload": {
+        "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+        "actionRunId": "57569629-8ba0-4bd4-acf8-c5c8459da252",
+        "commandId": "auto:a6dd8dc95773034260549de26cde062b1884f4ff8442bc657a37e4f4261500b7",
+        "actorId": "rule:04eed9c7-8a80-4b02-9063-c3c717a798fc",
+        "actionOrigin": "SYSTEM_RULE",
+        "causeEventRef": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "sequence": 6
+        },
+        "ruleId": "04eed9c7-8a80-4b02-9063-c3c717a798fc",
+        "ruleRevision": 1,
+        "causeDepth": 1,
+        "correlationId": "9d310b31-a1b0-47b4-bcaf-5b127c00e127",
+        "inputVersion": 1,
+        "outputVersion": 2,
+        "relatedIds": [
+          "B"
+        ],
+        "origin": "RULE",
+        "evidence": "HYPOTHESIS",
+        "decision": {
+          "actionType": "FAIL_B",
+          "targetId": "B",
+          "parameters": {},
+          "reason": "Triggered by rule",
+          "targetKind": "ENTITY"
+        }
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 16,
+      "agentId": "rule:04eed9c7-8a80-4b02-9063-c3c717a798fc",
+      "eventType": "ACTION_PROPOSED",
+      "simulationTime": 1,
+      "payload": {
+        "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+        "actionRunId": "57569629-8ba0-4bd4-acf8-c5c8459da252",
+        "commandId": "auto:a6dd8dc95773034260549de26cde062b1884f4ff8442bc657a37e4f4261500b7",
+        "actorId": "rule:04eed9c7-8a80-4b02-9063-c3c717a798fc",
+        "actionOrigin": "SYSTEM_RULE",
+        "causeEventRef": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "sequence": 6
+        },
+        "ruleId": "04eed9c7-8a80-4b02-9063-c3c717a798fc",
+        "ruleRevision": 1,
+        "causeDepth": 1,
+        "correlationId": "9d310b31-a1b0-47b4-bcaf-5b127c00e127",
+        "inputVersion": 1,
+        "outputVersion": 2,
+        "relatedIds": [
+          "B"
+        ],
+        "action": {
+          "actionType": "FAIL_B",
+          "targetId": "B",
+          "parameters": {},
+          "reason": "Triggered by rule",
+          "targetKind": "ENTITY"
+        }
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 17,
+      "agentId": "rule:04eed9c7-8a80-4b02-9063-c3c717a798fc",
+      "eventType": "ACTION_ACCEPTED",
+      "simulationTime": 1,
+      "payload": {
+        "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+        "actionRunId": "57569629-8ba0-4bd4-acf8-c5c8459da252",
+        "commandId": "auto:a6dd8dc95773034260549de26cde062b1884f4ff8442bc657a37e4f4261500b7",
+        "actorId": "rule:04eed9c7-8a80-4b02-9063-c3c717a798fc",
+        "actionOrigin": "SYSTEM_RULE",
+        "causeEventRef": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "sequence": 6
+        },
+        "ruleId": "04eed9c7-8a80-4b02-9063-c3c717a798fc",
+        "ruleRevision": 1,
+        "causeDepth": 1,
+        "correlationId": "9d310b31-a1b0-47b4-bcaf-5b127c00e127",
+        "inputVersion": 1,
+        "outputVersion": 2,
+        "relatedIds": [
+          "B"
+        ],
+        "actionType": "FAIL_B",
+        "affectedRelationIds": [],
+        "targetId": "B",
+        "targetKind": "ENTITY",
+        "code": "ACTION_ACCEPTED",
+        "reason": "Declarative CEL action committed as SIMULATED"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 18,
+      "agentId": "rule:04eed9c7-8a80-4b02-9063-c3c717a798fc",
+      "eventType": "WORLD_STATE_CHANGED",
+      "simulationTime": 1,
+      "payload": {
+        "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+        "actionRunId": "57569629-8ba0-4bd4-acf8-c5c8459da252",
+        "commandId": "auto:a6dd8dc95773034260549de26cde062b1884f4ff8442bc657a37e4f4261500b7",
+        "actorId": "rule:04eed9c7-8a80-4b02-9063-c3c717a798fc",
+        "actionOrigin": "SYSTEM_RULE",
+        "causeEventRef": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "sequence": 6
+        },
+        "ruleId": "04eed9c7-8a80-4b02-9063-c3c717a798fc",
+        "ruleRevision": 1,
+        "causeDepth": 1,
+        "correlationId": "9d310b31-a1b0-47b4-bcaf-5b127c00e127",
+        "inputVersion": 1,
+        "outputVersion": 2,
+        "relatedIds": [
+          "B"
+        ],
+        "version": 2,
+        "evidence": "SIMULATED",
+        "before": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "simulationTime": 1,
+          "version": 1,
+          "entities": [
+            {
+              "id": "A",
+              "type": "DEVICE",
+              "name": "\u8bbe\u5907 A",
+              "properties": {
+                "status": "DOWN",
+                "simulationEvidence": "SIMULATED"
+              }
+            },
+            {
+              "id": "B",
+              "type": "SYSTEM",
+              "name": "\u7cfb\u7edf B",
+              "properties": {
+                "status": "UP"
+              }
+            },
+            {
+              "id": "C",
+              "type": "PROCESS",
+              "name": "\u6d41\u7a0b C",
+              "properties": {
+                "status": "RUNNING"
+              }
+            },
+            {
+              "id": "E",
+              "type": "DEVICE",
+              "name": "\u65e0\u5173\u8bbe\u5907 E",
+              "properties": {
+                "status": "UP"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "A-B",
+              "sourceId": "A",
+              "targetId": "B",
+              "relationType": "DEPENDS",
+              "properties": {},
+              "enabled": true,
+              "evidence": "SIMULATED",
+              "source": null
+            },
+            {
+              "id": "B-C",
+              "sourceId": "B",
+              "targetId": "C",
+              "relationType": "DEPENDS",
+              "properties": {},
+              "enabled": true,
+              "evidence": "SIMULATED",
+              "source": null
+            }
+          ]
+        },
+        "after": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "simulationTime": 1,
+          "version": 2,
+          "entities": [
+            {
+              "id": "A",
+              "type": "DEVICE",
+              "name": "\u8bbe\u5907 A",
+              "properties": {
+                "status": "DOWN",
+                "simulationEvidence": "SIMULATED"
+              }
+            },
+            {
+              "id": "B",
+              "type": "SYSTEM",
+              "name": "\u7cfb\u7edf B",
+              "properties": {
+                "status": "DOWN",
+                "simulationEvidence": "SIMULATED"
+              }
+            },
+            {
+              "id": "C",
+              "type": "PROCESS",
+              "name": "\u6d41\u7a0b C",
+              "properties": {
+                "status": "RUNNING"
+              }
+            },
+            {
+              "id": "E",
+              "type": "DEVICE",
+              "name": "\u65e0\u5173\u8bbe\u5907 E",
+              "properties": {
+                "status": "UP"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "A-B",
+              "sourceId": "A",
+              "targetId": "B",
+              "relationType": "DEPENDS",
+              "properties": {},
+              "enabled": true,
+              "evidence": "SIMULATED",
+              "source": null
+            },
+            {
+              "id": "B-C",
+              "sourceId": "B",
+              "targetId": "C",
+              "relationType": "DEPENDS",
+              "properties": {},
+              "enabled": true,
+              "evidence": "SIMULATED",
+              "source": null
+            }
+          ]
+        },
+        "stateDiff": [
+          {
+            "kind": "ENTITY",
+            "id": "B",
+            "operation": "UPDATED",
+            "fields": [
+              {
+                "code": "properties.simulationEvidence",
+                "beforePresent": false,
+                "before": null,
+                "afterPresent": true,
+                "after": "SIMULATED"
+              },
+              {
+                "code": "properties.status",
+                "beforePresent": true,
+                "before": "UP",
+                "afterPresent": true,
+                "after": "DOWN"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 19,
+      "agentId": null,
+      "eventType": "DOMAIN_EVENT_SCHEDULED",
+      "simulationTime": 1,
+      "payload": {
+        "input": {
+          "actionRunId": "57569629-8ba0-4bd4-acf8-c5c8459da252",
+          "stateVersion": 2,
+          "sourceEventRef": {
+            "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+            "sequence": 18
+          }
+        },
+        "dueTime": 1,
+        "scheduledEventId": "domain:57569629-8ba0-4bd4-acf8-c5c8459da252",
+        "priority": 0
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 20,
+      "agentId": "rule:04eed9c7-8a80-4b02-9063-c3c717a798fc",
+      "eventType": "RULE_ACTION_PROCESSED",
+      "simulationTime": 1,
+      "payload": {
+        "scheduledEventId": "auto:a6dd8dc95773034260549de26cde062b1884f4ff8442bc657a37e4f4261500b7",
+        "ruleId": "04eed9c7-8a80-4b02-9063-c3c717a798fc",
+        "causeEventRef": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "sequence": 6
+        },
+        "actionRunId": "57569629-8ba0-4bd4-acf8-c5c8459da252",
+        "code": "ACTION_ACCEPTED",
+        "actionOrigin": "SYSTEM_RULE",
+        "accepted": true,
+        "ruleRevision": 1
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 21,
+      "agentId": "rule:460e2160-d123-496c-9f18-ed59060b819a",
+      "eventType": "RULE_MATCH_RECORDED",
+      "simulationTime": 1,
+      "payload": {
+        "matchCount": 1,
+        "actionOrigin": "SYSTEM_RULE",
+        "ruleRevision": 1,
+        "ruleId": "460e2160-d123-496c-9f18-ed59060b819a",
+        "causeEventRef": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "sequence": 18
+        },
+        "code": "MATCHED"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 22,
+      "agentId": "rule:04eed9c7-8a80-4b02-9063-c3c717a798fc",
+      "eventType": "RULE_MATCH_RECORDED",
+      "simulationTime": 1,
+      "payload": {
+        "matchCount": 0,
+        "actionOrigin": "SYSTEM_RULE",
+        "ruleRevision": 1,
+        "ruleId": "04eed9c7-8a80-4b02-9063-c3c717a798fc",
+        "causeEventRef": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "sequence": 18
+        },
+        "code": "NO_MATCH_OR_TARGET"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 23,
+      "agentId": "rule:1b8f4ec7-aa19-40b5-8b0d-cd6e8669c26f",
+      "eventType": "RULE_MATCH_RECORDED",
+      "simulationTime": 1,
+      "payload": {
+        "matchCount": 1,
+        "actionOrigin": "SYSTEM_RULE",
+        "ruleRevision": 1,
+        "ruleId": "1b8f4ec7-aa19-40b5-8b0d-cd6e8669c26f",
+        "causeEventRef": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "sequence": 18
+        },
+        "code": "MATCHED"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 24,
+      "agentId": "rule:e8f242c2-62e7-40f1-bbc5-31c0313e12ca",
+      "eventType": "RULE_MATCH_RECORDED",
+      "simulationTime": 1,
+      "payload": {
+        "matchCount": 0,
+        "actionOrigin": "SYSTEM_RULE",
+        "ruleRevision": 1,
+        "ruleId": "e8f242c2-62e7-40f1-bbc5-31c0313e12ca",
+        "causeEventRef": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "sequence": 18
+        },
+        "code": "NO_MATCH_OR_TARGET"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 25,
+      "agentId": null,
+      "eventType": "RULE_ACTION_SCHEDULED",
+      "simulationTime": 1,
+      "payload": {
+        "input": {
+          "cause": {
+            "causeEventRef": {
+              "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+              "sequence": 18
+            },
+            "ruleId": "460e2160-d123-496c-9f18-ed59060b819a",
+            "ruleRevision": 1,
+            "causeDepth": 2,
+            "correlationId": "9d310b31-a1b0-47b4-bcaf-5b127c00e127"
+          },
+          "targetType": "PROCESS",
+          "decision": {
+            "actionType": "SETTLE_C",
+            "targetId": "C",
+            "parameters": {},
+            "reason": "Triggered by rule",
+            "targetKind": "ENTITY"
+          }
+        },
+        "dueTime": 2,
+        "scheduledEventId": "auto:dfb05d6df7809a2d3af5f71d51b57fdec88e93827bf9121cb6c25e87db1e0663",
+        "priority": 20,
+        "causeEventRef": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "sequence": 18
+        },
+        "ruleId": "460e2160-d123-496c-9f18-ed59060b819a",
+        "ruleRevision": 1,
+        "actionOrigin": "SYSTEM_RULE"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 26,
+      "agentId": "s6-master",
+      "eventType": "REASONING_REQUEST_ENQUEUED",
+      "simulationTime": 1,
+      "payload": {
+        "causeEventRef": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "sequence": 18
+        },
+        "ruleId": "1b8f4ec7-aa19-40b5-8b0d-cd6e8669c26f",
+        "priority": 10,
+        "correlationId": "9d310b31-a1b0-47b4-bcaf-5b127c00e127",
+        "dueSimulationTime": 1,
+        "ruleRevision": 1,
+        "requestId": "request:42c49e2f1c9805324b9e6951e184fdc8195e8e0fad8f0b7a0a942e729f3e9e30"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 27,
+      "agentId": null,
+      "eventType": "DOMAIN_EVENT_PROCESSED",
+      "simulationTime": 1,
+      "payload": {
+        "actionRunId": "57569629-8ba0-4bd4-acf8-c5c8459da252",
+        "stateVersion": 2,
+        "sourceEventRef": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "sequence": 18
+        },
+        "scheduledEventId": "domain:57569629-8ba0-4bd4-acf8-c5c8459da252",
+        "dueTime": 1,
+        "enqueueSequence": 4,
+        "priority": 0
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 28,
+      "agentId": null,
+      "eventType": "REASONING_ROUND_QUEUED",
+      "simulationTime": 1,
+      "payload": {
+        "inputVersion": 2,
+        "round": 1
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 29,
+      "agentId": null,
+      "eventType": "REASONING_ROUND_STARTED",
+      "simulationTime": 1,
+      "payload": {
+        "inputVersion": 2,
+        "round": 1
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 30,
+      "agentId": "s6-master",
+      "eventType": "REASONING_REQUEST_CLAIMED",
+      "simulationTime": 1,
+      "payload": {
+        "round": 1,
+        "requestId": "request:42c49e2f1c9805324b9e6951e184fdc8195e8e0fad8f0b7a0a942e729f3e9e30",
+        "inputVersion": 2,
+        "coverageRevision": 0
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 31,
+      "agentId": "s6-master",
+      "eventType": "AGENT_STARTED",
+      "simulationTime": 1,
+      "payload": {
+        "role": "MASTER",
+        "taskId": "e3f65ab2-bf88-4efe-aee1-18045ae778db",
+        "modelMode": "LLM"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 32,
+      "agentId": "s6-master",
+      "eventType": "MASTER_TASK_STARTED",
+      "simulationTime": 1,
+      "payload": {
+        "parentTaskId": "",
+        "taskId": "e3f65ab2-bf88-4efe-aee1-18045ae778db",
+        "request": {
+          "goal": "Investigate the service loss and available backup",
+          "scopeIds": [
+            "A",
+            "B",
+            "C"
+          ],
+          "allowedActions": [
+            "ACTIVATE_BACKUP_D"
+          ],
+          "inputEventId": null
+        },
+        "inputVersion": 2
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 33,
+      "agentId": "s6-master",
+      "eventType": "MODEL_REQUESTED",
+      "simulationTime": 1,
+      "payload": {
+        "modelId": "b46a854c-f962-44af-ad93-e3535c8e4576",
+        "taskId": "e3f65ab2-bf88-4efe-aee1-18045ae778db",
+        "modelMode": "LLM",
+        "reservedOutputTokens": 4096,
+        "requestNumber": 1
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 34,
+      "agentId": "s6-query",
+      "eventType": "AGENT_STARTED",
+      "simulationTime": 1,
+      "payload": {
+        "role": "QUERY",
+        "taskId": "e3f65ab2-bf88-4efe-aee1-18045ae778db:device-20",
+        "modelMode": "LLM"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 35,
+      "agentId": "s6-query",
+      "eventType": "SUBTASK_DISPATCHED",
+      "simulationTime": 1,
+      "payload": {
+        "parentTaskId": "e3f65ab2-bf88-4efe-aee1-18045ae778db",
+        "taskId": "e3f65ab2-bf88-4efe-aee1-18045ae778db:device-20",
+        "request": {
+          "goal": "Read device A/B/C dependency at T1",
+          "scopeIds": [],
+          "allowedActions": [],
+          "inputEventId": null
+        },
+        "inputVersion": 2
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 36,
+      "agentId": "s6-query",
+      "eventType": "MODEL_REQUESTED",
+      "simulationTime": 1,
+      "payload": {
+        "modelId": "b46a854c-f962-44af-ad93-e3535c8e4576",
+        "taskId": "e3f65ab2-bf88-4efe-aee1-18045ae778db:device-20",
+        "modelMode": "LLM",
+        "reservedOutputTokens": 4096,
+        "requestNumber": 2
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 37,
+      "agentId": "s6-query",
+      "eventType": "GRAPH_QUERY_RESULT",
+      "simulationTime": 1,
+      "payload": {
+        "result": {
+          "version": 2,
+          "scope": "AUTHORIZED_RUNTIME",
+          "evidence": "INFERRED",
+          "totalObjects": 3,
+          "totalRelations": 2,
+          "entities": [
+            {
+              "id": "A",
+              "type": "DEVICE",
+              "name": "\u8bbe\u5907 A",
+              "properties": {
+                "status": "DOWN",
+                "simulationEvidence": "SIMULATED"
+              }
+            },
+            {
+              "id": "B",
+              "type": "SYSTEM",
+              "name": "\u7cfb\u7edf B",
+              "properties": {
+                "status": "DOWN",
+                "simulationEvidence": "SIMULATED"
+              }
+            },
+            {
+              "id": "C",
+              "type": "PROCESS",
+              "name": "\u6d41\u7a0b C",
+              "properties": {
+                "status": "RUNNING"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "A-B",
+              "sourceId": "A",
+              "targetId": "B",
+              "relationType": "DEPENDS",
+              "properties": {},
+              "enabled": true,
+              "evidence": "SIMULATED",
+              "source": null
+            },
+            {
+              "id": "B-C",
+              "sourceId": "B",
+              "targetId": "C",
+              "relationType": "DEPENDS",
+              "properties": {},
+              "enabled": true,
+              "evidence": "SIMULATED",
+              "source": null
+            }
+          ],
+          "truncated": false,
+          "offset": 0,
+          "limit": 50,
+          "coverageRevision": 0,
+          "externalCoverage": "UNKNOWN",
+          "evidenceScope": "AUTHORIZED_RUN_GRAPH"
+        },
+        "parentTaskId": "e3f65ab2-bf88-4efe-aee1-18045ae778db",
+        "taskId": "e3f65ab2-bf88-4efe-aee1-18045ae778db:device-20",
+        "scopeSize": 3,
+        "reused": false,
+        "scopeIds": [
+          "A",
+          "B",
+          "C"
+        ],
+        "effectiveArguments": {
+          "offset": 0,
+          "entityId": "",
+          "depth": 2,
+          "limit": 50
+        },
+        "arguments": {},
+        "tool": "graph_subgraph"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 38,
+      "agentId": "s6-query",
+      "eventType": "MODEL_REQUESTED",
+      "simulationTime": 1,
+      "payload": {
+        "modelId": "b46a854c-f962-44af-ad93-e3535c8e4576",
+        "taskId": "e3f65ab2-bf88-4efe-aee1-18045ae778db:device-20",
+        "modelMode": "LLM",
+        "reservedOutputTokens": 4096,
+        "requestNumber": 3
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 39,
+      "agentId": "s6-query",
+      "eventType": "SUBTASK_COMPLETED",
+      "simulationTime": 1,
+      "payload": {
+        "status": "SUCCEEDED",
+        "parentTaskId": "e3f65ab2-bf88-4efe-aee1-18045ae778db",
+        "taskId": "e3f65ab2-bf88-4efe-aee1-18045ae778db:device-20",
+        "result": {
+          "taskId": "e3f65ab2-bf88-4efe-aee1-18045ae778db:device-20",
+          "agentId": "s6-query",
+          "inputVersion": 2,
+          "outputVersion": 2,
+          "queryResults": [
+            {
+              "version": 2,
+              "scope": "AUTHORIZED_RUNTIME",
+              "evidence": "INFERRED",
+              "totalObjects": 3,
+              "totalRelations": 2,
+              "entities": [
+                {
+                  "id": "A",
+                  "type": "DEVICE",
+                  "name": "\u8bbe\u5907 A",
+                  "properties": {
+                    "status": "DOWN",
+                    "simulationEvidence": "SIMULATED"
+                  }
+                },
+                {
+                  "id": "B",
+                  "type": "SYSTEM",
+                  "name": "\u7cfb\u7edf B",
+                  "properties": {
+                    "status": "DOWN",
+                    "simulationEvidence": "SIMULATED"
+                  }
+                },
+                {
+                  "id": "C",
+                  "type": "PROCESS",
+                  "name": "\u6d41\u7a0b C",
+                  "properties": {
+                    "status": "RUNNING"
+                  }
+                }
+              ],
+              "relations": [
+                {
+                  "id": "A-B",
+                  "sourceId": "A",
+                  "targetId": "B",
+                  "relationType": "DEPENDS",
+                  "properties": {},
+                  "enabled": true,
+                  "evidence": "SIMULATED",
+                  "source": null
+                },
+                {
+                  "id": "B-C",
+                  "sourceId": "B",
+                  "targetId": "C",
+                  "relationType": "DEPENDS",
+                  "properties": {},
+                  "enabled": true,
+                  "evidence": "SIMULATED",
+                  "source": null
+                }
+              ],
+              "truncated": false,
+              "offset": 0,
+              "limit": 50,
+              "coverageRevision": 0,
+              "externalCoverage": "UNKNOWN",
+              "evidenceScope": "AUTHORIZED_RUN_GRAPH",
+              "eventSequence": 37,
+              "reused": false
+            }
+          ],
+          "receipts": [],
+          "remainingActionAttemptsThisRound": 4,
+          "summary": "Tool results recorded.",
+          "status": "SUCCEEDED"
+        }
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 40,
+      "agentId": "s6-master",
+      "eventType": "MODEL_REQUESTED",
+      "simulationTime": 1,
+      "payload": {
+        "modelId": "b46a854c-f962-44af-ad93-e3535c8e4576",
+        "taskId": "e3f65ab2-bf88-4efe-aee1-18045ae778db",
+        "modelMode": "LLM",
+        "reservedOutputTokens": 4096,
+        "requestNumber": 4
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 41,
+      "agentId": "s6-provider-query",
+      "eventType": "AGENT_STARTED",
+      "simulationTime": 1,
+      "payload": {
+        "role": "QUERY",
+        "taskId": "e3f65ab2-bf88-4efe-aee1-18045ae778db:device-23",
+        "modelMode": "LLM"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 42,
+      "agentId": "s6-provider-query",
+      "eventType": "SUBTASK_DISPATCHED",
+      "simulationTime": 1,
+      "payload": {
+        "parentTaskId": "e3f65ab2-bf88-4efe-aee1-18045ae778db",
+        "taskId": "e3f65ab2-bf88-4efe-aee1-18045ae778db:device-23",
+        "request": {
+          "goal": "Read backup-D and its link to process-C",
+          "scopeIds": [],
+          "allowedActions": [],
+          "inputEventId": null
+        },
+        "inputVersion": 2
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 43,
+      "agentId": "s6-provider-query",
+      "eventType": "MODEL_REQUESTED",
+      "simulationTime": 1,
+      "payload": {
+        "modelId": "b46a854c-f962-44af-ad93-e3535c8e4576",
+        "taskId": "e3f65ab2-bf88-4efe-aee1-18045ae778db:device-23",
+        "modelMode": "LLM",
+        "reservedOutputTokens": 4096,
+        "requestNumber": 5
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 44,
+      "agentId": null,
+      "eventType": "EXTERNAL_GRAPH_QUERY",
+      "simulationTime": 1,
+      "payload": {
+        "actor": "s6-provider-query",
+        "taskId": "e3f65ab2-bf88-4efe-aee1-18045ae778db:device-23",
+        "candidateId": "3c4aa5f8-1274-48e4-9397-6e93b378d789",
+        "providerCode": "s6-device-readonly-fixture",
+        "fetchedAt": "2026-01-01T00:00:00Z",
+        "sourceVersion": "s6-device-source-r1",
+        "coverage": {
+          "queryScope": "AUTHORIZED_EXTERNAL_TASK",
+          "completeness": "PARTIAL",
+          "truncated": false,
+          "hasMore": false
+        },
+        "inputVersion": 2,
+        "existenceWitness": "backup-D",
+        "parentAgentId": "s6-master",
+        "scopeIds": [
+          "C"
+        ],
+        "coverageRevision": 0
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 45,
+      "agentId": "s6-provider-query",
+      "eventType": "MODEL_REQUESTED",
+      "simulationTime": 1,
+      "payload": {
+        "modelId": "b46a854c-f962-44af-ad93-e3535c8e4576",
+        "taskId": "e3f65ab2-bf88-4efe-aee1-18045ae778db:device-23",
+        "modelMode": "LLM",
+        "reservedOutputTokens": 4096,
+        "requestNumber": 6
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 46,
+      "agentId": "s6-provider-query",
+      "eventType": "KNOWLEDGE_APPROVAL_REQUESTED",
+      "simulationTime": 1,
+      "payload": {
+        "providerCode": "s6-device-readonly-fixture",
+        "candidateId": "3c4aa5f8-1274-48e4-9397-6e93b378d789",
+        "taskId": "e3f65ab2-bf88-4efe-aee1-18045ae778db:device-23"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 47,
+      "agentId": "s6-provider-query",
+      "eventType": "MODEL_REQUESTED",
+      "simulationTime": 1,
+      "payload": {
+        "modelId": "b46a854c-f962-44af-ad93-e3535c8e4576",
+        "taskId": "e3f65ab2-bf88-4efe-aee1-18045ae778db:device-23",
+        "modelMode": "LLM",
+        "reservedOutputTokens": 4096,
+        "requestNumber": 7
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 48,
+      "agentId": "s6-provider-query",
+      "eventType": "SUBTASK_COMPLETED",
+      "simulationTime": 1,
+      "payload": {
+        "status": "NO_EVIDENCE",
+        "parentTaskId": "e3f65ab2-bf88-4efe-aee1-18045ae778db",
+        "taskId": "e3f65ab2-bf88-4efe-aee1-18045ae778db:device-23",
+        "result": {
+          "taskId": "e3f65ab2-bf88-4efe-aee1-18045ae778db:device-23",
+          "agentId": "s6-provider-query",
+          "inputVersion": 2,
+          "outputVersion": 2,
+          "queryResults": [],
+          "receipts": [],
+          "remainingActionAttemptsThisRound": 4,
+          "summary": "Tool results recorded.",
+          "status": "NO_EVIDENCE"
+        }
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 49,
+      "agentId": "s6-master",
+      "eventType": "MODEL_REQUESTED",
+      "simulationTime": 1,
+      "payload": {
+        "modelId": "b46a854c-f962-44af-ad93-e3535c8e4576",
+        "taskId": "e3f65ab2-bf88-4efe-aee1-18045ae778db",
+        "modelMode": "LLM",
+        "reservedOutputTokens": 4096,
+        "requestNumber": 8
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 50,
+      "agentId": "s6-master",
+      "eventType": "MASTER_TASK_COMPLETED",
+      "simulationTime": 1,
+      "payload": {
+        "status": "SUCCEEDED",
+        "parentTaskId": "",
+        "taskId": "e3f65ab2-bf88-4efe-aee1-18045ae778db",
+        "result": {
+          "reportSource": "MODEL",
+          "childTaskIds": [
+            "e3f65ab2-bf88-4efe-aee1-18045ae778db:device-20",
+            "e3f65ab2-bf88-4efe-aee1-18045ae778db:device-23"
+          ],
+          "report": {
+            "summary": "Review completed",
+            "findings": [],
+            "nextTasks": []
+          }
+        }
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 51,
+      "agentId": "s6-master",
+      "eventType": "MASTER_REVIEW",
+      "simulationTime": 1,
+      "payload": {
+        "reportSource": "MODEL",
+        "version": 2,
+        "report": {
+          "summary": "Review completed",
+          "findings": [],
+          "nextTasks": []
+        },
+        "taskId": "e3f65ab2-bf88-4efe-aee1-18045ae778db",
+        "scopeIds": [
+          "A",
+          "B",
+          "C"
+        ]
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 52,
+      "agentId": "s6-master",
+      "eventType": "REASONING_REQUEST_WAITING_INPUT",
+      "simulationTime": 1,
+      "payload": {
+        "round": 1,
+        "requestId": "request:42c49e2f1c9805324b9e6951e184fdc8195e8e0fad8f0b7a0a942e729f3e9e30",
+        "stateVersion": 2
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 53,
+      "agentId": null,
+      "eventType": "KNOWLEDGE_APPROVAL_RESOLVED",
+      "simulationTime": 1,
+      "payload": {
+        "causeEventRef": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "sequence": 46
+        },
+        "approvedBy": "s6-operator",
+        "candidateId": "3c4aa5f8-1274-48e4-9397-6e93b378d789",
+        "decision": "APPROVED"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 54,
+      "agentId": null,
+      "eventType": "WORLD_EXPANDED",
+      "simulationTime": 1,
+      "payload": {
+        "providerCode": "s6-device-readonly-fixture",
+        "origin": "EXTERNAL_IMPORT",
+        "changed": true,
+        "approvedBy": "s6-operator",
+        "version": 3,
+        "receiptId": "3c4aa5f8-1274-48e4-9397-6e93b378d789"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 55,
+      "agentId": "s6-master",
+      "eventType": "REASONING_REQUEST_CLAIMED",
+      "simulationTime": 1,
+      "payload": {
+        "round": 1,
+        "requestId": "request:42c49e2f1c9805324b9e6951e184fdc8195e8e0fad8f0b7a0a942e729f3e9e30",
+        "inputVersion": 3,
+        "coverageRevision": 54
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 56,
+      "agentId": "s6-master",
+      "eventType": "AGENT_STARTED",
+      "simulationTime": 1,
+      "payload": {
+        "role": "MASTER",
+        "taskId": "6b96f2e8-59da-439d-ac0d-430c097efdea",
+        "modelMode": "LLM"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 57,
+      "agentId": "s6-master",
+      "eventType": "MASTER_TASK_STARTED",
+      "simulationTime": 1,
+      "payload": {
+        "parentTaskId": "",
+        "taskId": "6b96f2e8-59da-439d-ac0d-430c097efdea",
+        "request": {
+          "goal": "Investigate the service loss and available backup",
+          "scopeIds": [
+            "A",
+            "B",
+            "C"
+          ],
+          "allowedActions": [
+            "ACTIVATE_BACKUP_D"
+          ],
+          "inputEventId": null
+        },
+        "inputVersion": 3
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 58,
+      "agentId": "s6-master",
+      "eventType": "MODEL_REQUESTED",
+      "simulationTime": 1,
+      "payload": {
+        "modelId": "b46a854c-f962-44af-ad93-e3535c8e4576",
+        "taskId": "6b96f2e8-59da-439d-ac0d-430c097efdea",
+        "modelMode": "LLM",
+        "reservedOutputTokens": 4096,
+        "requestNumber": 9
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 59,
+      "agentId": "s6-action",
+      "eventType": "AGENT_STARTED",
+      "simulationTime": 1,
+      "payload": {
+        "role": "ACTION",
+        "taskId": "6b96f2e8-59da-439d-ac0d-430c097efdea:device-28",
+        "modelMode": "LLM"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 60,
+      "agentId": "s6-action",
+      "eventType": "SUBTASK_DISPATCHED",
+      "simulationTime": 1,
+      "payload": {
+        "parentTaskId": "6b96f2e8-59da-439d-ac0d-430c097efdea",
+        "taskId": "6b96f2e8-59da-439d-ac0d-430c097efdea:device-28",
+        "request": {
+          "goal": "Activate approved backup D locally at T1",
+          "scopeIds": [],
+          "allowedActions": [],
+          "inputEventId": null
+        },
+        "inputVersion": 3
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 61,
+      "agentId": "s6-action",
+      "eventType": "MODEL_REQUESTED",
+      "simulationTime": 1,
+      "payload": {
+        "modelId": "b46a854c-f962-44af-ad93-e3535c8e4576",
+        "taskId": "6b96f2e8-59da-439d-ac0d-430c097efdea:device-28",
+        "modelMode": "LLM",
+        "reservedOutputTokens": 4096,
+        "requestNumber": 10
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 62,
+      "agentId": "s6-action",
+      "eventType": "GRAPH_QUERY_RESULT",
+      "simulationTime": 1,
+      "payload": {
+        "result": {
+          "version": 3,
+          "scope": "AUTHORIZED_RUNTIME",
+          "evidence": "INFERRED",
+          "totalObjects": 2,
+          "totalRelations": 1,
+          "entities": [
+            {
+              "id": "C",
+              "type": "PROCESS",
+              "name": "\u6d41\u7a0b C",
+              "properties": {
+                "status": "RUNNING"
+              }
+            },
+            {
+              "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "type": "DEVICE",
+              "name": "\u5907\u7528\u8bbe\u5907 D",
+              "properties": {
+                "status": "STANDBY"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+              "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "targetId": "C",
+              "relationType": "BACKUP_FOR",
+              "properties": {},
+              "enabled": true,
+              "evidence": "EXTERNAL",
+              "source": "s6-device-readonly-fixture"
+            }
+          ],
+          "truncated": false,
+          "offset": 0,
+          "limit": 50,
+          "coverageRevision": 54,
+          "externalCoverage": "UNKNOWN",
+          "evidenceScope": "AUTHORIZED_RUN_GRAPH"
+        },
+        "parentTaskId": "6b96f2e8-59da-439d-ac0d-430c097efdea",
+        "taskId": "6b96f2e8-59da-439d-ac0d-430c097efdea:device-28",
+        "scopeSize": 2,
+        "reused": false,
+        "scopeIds": [
+          "C",
+          "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136"
+        ],
+        "effectiveArguments": {
+          "offset": 0,
+          "entityId": "",
+          "depth": 2,
+          "limit": 50
+        },
+        "arguments": {},
+        "tool": "graph_subgraph"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 63,
+      "agentId": "s6-action",
+      "eventType": "MODEL_REQUESTED",
+      "simulationTime": 1,
+      "payload": {
+        "modelId": "b46a854c-f962-44af-ad93-e3535c8e4576",
+        "taskId": "6b96f2e8-59da-439d-ac0d-430c097efdea:device-28",
+        "modelMode": "LLM",
+        "reservedOutputTokens": 4096,
+        "requestNumber": 11
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 64,
+      "agentId": "s6-action",
+      "eventType": "AGENT_DECISION",
+      "simulationTime": 1,
+      "payload": {
+        "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+        "actionRunId": "a1b51443-2a07-4c1a-be99-214e0166ec69",
+        "commandId": "task:6b96f2e8-59da-439d-ac0d-430c097efdea:device-28",
+        "actorId": "s6-action",
+        "actionOrigin": "AGENT_ACTION",
+        "inputVersion": 3,
+        "outputVersion": 4,
+        "taskId": "6b96f2e8-59da-439d-ac0d-430c097efdea:device-28",
+        "relatedIds": [
+          "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136"
+        ],
+        "origin": "AGENT",
+        "evidence": "HYPOTHESIS",
+        "decision": {
+          "actionType": "ACTIVATE_BACKUP_D",
+          "targetId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+          "parameters": {},
+          "reason": "Enable approved backup D",
+          "targetKind": "ENTITY"
+        }
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 65,
+      "agentId": "s6-action",
+      "eventType": "ACTION_PROPOSED",
+      "simulationTime": 1,
+      "payload": {
+        "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+        "actionRunId": "a1b51443-2a07-4c1a-be99-214e0166ec69",
+        "commandId": "task:6b96f2e8-59da-439d-ac0d-430c097efdea:device-28",
+        "actorId": "s6-action",
+        "actionOrigin": "AGENT_ACTION",
+        "inputVersion": 3,
+        "outputVersion": 4,
+        "taskId": "6b96f2e8-59da-439d-ac0d-430c097efdea:device-28",
+        "relatedIds": [
+          "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136"
+        ],
+        "action": {
+          "actionType": "ACTIVATE_BACKUP_D",
+          "targetId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+          "parameters": {},
+          "reason": "Enable approved backup D",
+          "targetKind": "ENTITY"
+        }
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 66,
+      "agentId": "s6-action",
+      "eventType": "ACTION_ACCEPTED",
+      "simulationTime": 1,
+      "payload": {
+        "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+        "actionRunId": "a1b51443-2a07-4c1a-be99-214e0166ec69",
+        "commandId": "task:6b96f2e8-59da-439d-ac0d-430c097efdea:device-28",
+        "actorId": "s6-action",
+        "actionOrigin": "AGENT_ACTION",
+        "inputVersion": 3,
+        "outputVersion": 4,
+        "taskId": "6b96f2e8-59da-439d-ac0d-430c097efdea:device-28",
+        "relatedIds": [
+          "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136"
+        ],
+        "actionType": "ACTIVATE_BACKUP_D",
+        "affectedRelationIds": [],
+        "targetId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+        "targetKind": "ENTITY",
+        "code": "ACTION_ACCEPTED",
+        "reason": "Declarative CEL action committed as SIMULATED"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 67,
+      "agentId": "s6-action",
+      "eventType": "WORLD_STATE_CHANGED",
+      "simulationTime": 1,
+      "payload": {
+        "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+        "actionRunId": "a1b51443-2a07-4c1a-be99-214e0166ec69",
+        "commandId": "task:6b96f2e8-59da-439d-ac0d-430c097efdea:device-28",
+        "actorId": "s6-action",
+        "actionOrigin": "AGENT_ACTION",
+        "inputVersion": 3,
+        "outputVersion": 4,
+        "taskId": "6b96f2e8-59da-439d-ac0d-430c097efdea:device-28",
+        "relatedIds": [
+          "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136"
+        ],
+        "version": 4,
+        "evidence": "SIMULATED",
+        "before": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "simulationTime": 1,
+          "version": 3,
+          "entities": [
+            {
+              "id": "A",
+              "type": "DEVICE",
+              "name": "\u8bbe\u5907 A",
+              "properties": {
+                "status": "DOWN",
+                "simulationEvidence": "SIMULATED"
+              }
+            },
+            {
+              "id": "B",
+              "type": "SYSTEM",
+              "name": "\u7cfb\u7edf B",
+              "properties": {
+                "status": "DOWN",
+                "simulationEvidence": "SIMULATED"
+              }
+            },
+            {
+              "id": "C",
+              "type": "PROCESS",
+              "name": "\u6d41\u7a0b C",
+              "properties": {
+                "status": "RUNNING"
+              }
+            },
+            {
+              "id": "E",
+              "type": "DEVICE",
+              "name": "\u65e0\u5173\u8bbe\u5907 E",
+              "properties": {
+                "status": "UP"
+              }
+            },
+            {
+              "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "type": "DEVICE",
+              "name": "\u5907\u7528\u8bbe\u5907 D",
+              "properties": {
+                "status": "STANDBY"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "A-B",
+              "sourceId": "A",
+              "targetId": "B",
+              "relationType": "DEPENDS",
+              "properties": {},
+              "enabled": true,
+              "evidence": "SIMULATED",
+              "source": null
+            },
+            {
+              "id": "B-C",
+              "sourceId": "B",
+              "targetId": "C",
+              "relationType": "DEPENDS",
+              "properties": {},
+              "enabled": true,
+              "evidence": "SIMULATED",
+              "source": null
+            },
+            {
+              "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+              "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "targetId": "C",
+              "relationType": "BACKUP_FOR",
+              "properties": {},
+              "enabled": true,
+              "evidence": "EXTERNAL",
+              "source": "s6-device-readonly-fixture"
+            }
+          ]
+        },
+        "after": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "simulationTime": 1,
+          "version": 4,
+          "entities": [
+            {
+              "id": "A",
+              "type": "DEVICE",
+              "name": "\u8bbe\u5907 A",
+              "properties": {
+                "status": "DOWN",
+                "simulationEvidence": "SIMULATED"
+              }
+            },
+            {
+              "id": "B",
+              "type": "SYSTEM",
+              "name": "\u7cfb\u7edf B",
+              "properties": {
+                "status": "DOWN",
+                "simulationEvidence": "SIMULATED"
+              }
+            },
+            {
+              "id": "C",
+              "type": "PROCESS",
+              "name": "\u6d41\u7a0b C",
+              "properties": {
+                "status": "RUNNING"
+              }
+            },
+            {
+              "id": "E",
+              "type": "DEVICE",
+              "name": "\u65e0\u5173\u8bbe\u5907 E",
+              "properties": {
+                "status": "UP"
+              }
+            },
+            {
+              "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "type": "DEVICE",
+              "name": "\u5907\u7528\u8bbe\u5907 D",
+              "properties": {
+                "status": "ACTIVE",
+                "simulationEvidence": "SIMULATED"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "A-B",
+              "sourceId": "A",
+              "targetId": "B",
+              "relationType": "DEPENDS",
+              "properties": {},
+              "enabled": true,
+              "evidence": "SIMULATED",
+              "source": null
+            },
+            {
+              "id": "B-C",
+              "sourceId": "B",
+              "targetId": "C",
+              "relationType": "DEPENDS",
+              "properties": {},
+              "enabled": true,
+              "evidence": "SIMULATED",
+              "source": null
+            },
+            {
+              "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+              "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "targetId": "C",
+              "relationType": "BACKUP_FOR",
+              "properties": {},
+              "enabled": true,
+              "evidence": "EXTERNAL",
+              "source": "s6-device-readonly-fixture"
+            }
+          ]
+        },
+        "stateDiff": [
+          {
+            "kind": "ENTITY",
+            "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+            "operation": "UPDATED",
+            "fields": [
+              {
+                "code": "properties.simulationEvidence",
+                "beforePresent": false,
+                "before": null,
+                "afterPresent": true,
+                "after": "SIMULATED"
+              },
+              {
+                "code": "properties.status",
+                "beforePresent": true,
+                "before": "STANDBY",
+                "afterPresent": true,
+                "after": "ACTIVE"
+              }
+            ]
+          }
+        ],
+        "inputEventId": ""
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 68,
+      "agentId": "s6-action",
+      "eventType": "ACTION_TASK_RECEIPT",
+      "simulationTime": 1,
+      "payload": {
+        "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+        "actionRunId": "a1b51443-2a07-4c1a-be99-214e0166ec69",
+        "commandId": "task:6b96f2e8-59da-439d-ac0d-430c097efdea:device-28",
+        "actorId": "s6-action",
+        "actionOrigin": "AGENT_ACTION",
+        "inputVersion": 3,
+        "outputVersion": 4,
+        "taskId": "6b96f2e8-59da-439d-ac0d-430c097efdea:device-28",
+        "relatedIds": [
+          "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136"
+        ],
+        "accepted": true,
+        "code": "ACTION_ACCEPTED",
+        "message": "Declarative CEL action committed as SIMULATED",
+        "actionType": "ACTIVATE_BACKUP_D",
+        "targetId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+        "parameters": {},
+        "affectedRelationIds": []
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 69,
+      "agentId": null,
+      "eventType": "DOMAIN_EVENT_SCHEDULED",
+      "simulationTime": 1,
+      "payload": {
+        "input": {
+          "actionRunId": "a1b51443-2a07-4c1a-be99-214e0166ec69",
+          "stateVersion": 4,
+          "sourceEventRef": {
+            "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+            "sequence": 67
+          }
+        },
+        "dueTime": 1,
+        "scheduledEventId": "domain:a1b51443-2a07-4c1a-be99-214e0166ec69",
+        "priority": 0
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 70,
+      "agentId": "s6-action",
+      "eventType": "MODEL_REQUESTED",
+      "simulationTime": 1,
+      "payload": {
+        "modelId": "b46a854c-f962-44af-ad93-e3535c8e4576",
+        "taskId": "6b96f2e8-59da-439d-ac0d-430c097efdea:device-28",
+        "modelMode": "LLM",
+        "reservedOutputTokens": 4096,
+        "requestNumber": 12
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 71,
+      "agentId": "s6-action",
+      "eventType": "SUBTASK_COMPLETED",
+      "simulationTime": 1,
+      "payload": {
+        "status": "SUCCEEDED",
+        "parentTaskId": "6b96f2e8-59da-439d-ac0d-430c097efdea",
+        "taskId": "6b96f2e8-59da-439d-ac0d-430c097efdea:device-28",
+        "result": {
+          "taskId": "6b96f2e8-59da-439d-ac0d-430c097efdea:device-28",
+          "agentId": "s6-action",
+          "inputVersion": 3,
+          "outputVersion": 4,
+          "queryResults": [
+            {
+              "version": 3,
+              "scope": "AUTHORIZED_RUNTIME",
+              "evidence": "INFERRED",
+              "totalObjects": 2,
+              "totalRelations": 1,
+              "entities": [
+                {
+                  "id": "C",
+                  "type": "PROCESS",
+                  "name": "\u6d41\u7a0b C",
+                  "properties": {
+                    "status": "RUNNING"
+                  }
+                },
+                {
+                  "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+                  "type": "DEVICE",
+                  "name": "\u5907\u7528\u8bbe\u5907 D",
+                  "properties": {
+                    "status": "STANDBY"
+                  }
+                }
+              ],
+              "relations": [
+                {
+                  "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+                  "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+                  "targetId": "C",
+                  "relationType": "BACKUP_FOR",
+                  "properties": {},
+                  "enabled": true,
+                  "evidence": "EXTERNAL",
+                  "source": "s6-device-readonly-fixture"
+                }
+              ],
+              "truncated": false,
+              "offset": 0,
+              "limit": 50,
+              "coverageRevision": 54,
+              "externalCoverage": "UNKNOWN",
+              "evidenceScope": "AUTHORIZED_RUN_GRAPH",
+              "eventSequence": 62,
+              "reused": false
+            }
+          ],
+          "receipts": [
+            {
+              "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+              "actionRunId": "a1b51443-2a07-4c1a-be99-214e0166ec69",
+              "commandId": "task:6b96f2e8-59da-439d-ac0d-430c097efdea:device-28",
+              "actorId": "s6-action",
+              "actionOrigin": "AGENT_ACTION",
+              "inputVersion": 3,
+              "outputVersion": 4,
+              "taskId": "6b96f2e8-59da-439d-ac0d-430c097efdea:device-28",
+              "relatedIds": [
+                "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136"
+              ],
+              "accepted": true,
+              "code": "ACTION_ACCEPTED",
+              "message": "Declarative CEL action committed as SIMULATED",
+              "actionType": "ACTIVATE_BACKUP_D",
+              "targetId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "parameters": {},
+              "affectedRelationIds": []
+            }
+          ],
+          "remainingActionAttemptsThisRound": 3,
+          "summary": "Tool results recorded.",
+          "status": "SUCCEEDED",
+          "inputEventId": ""
+        }
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 72,
+      "agentId": "s6-master",
+      "eventType": "MODEL_REQUESTED",
+      "simulationTime": 1,
+      "payload": {
+        "modelId": "b46a854c-f962-44af-ad93-e3535c8e4576",
+        "taskId": "6b96f2e8-59da-439d-ac0d-430c097efdea",
+        "modelMode": "LLM",
+        "reservedOutputTokens": 4096,
+        "requestNumber": 13
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 73,
+      "agentId": "s6-master",
+      "eventType": "MASTER_TASK_COMPLETED",
+      "simulationTime": 1,
+      "payload": {
+        "status": "SUCCEEDED",
+        "parentTaskId": "",
+        "taskId": "6b96f2e8-59da-439d-ac0d-430c097efdea",
+        "result": {
+          "reportSource": "MODEL",
+          "childTaskIds": [
+            "6b96f2e8-59da-439d-ac0d-430c097efdea:device-28"
+          ],
+          "report": {
+            "summary": "Review completed",
+            "findings": [],
+            "nextTasks": []
+          }
+        }
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 74,
+      "agentId": "s6-master",
+      "eventType": "MASTER_REVIEW",
+      "simulationTime": 1,
+      "payload": {
+        "reportSource": "MODEL",
+        "version": 4,
+        "report": {
+          "summary": "Review completed",
+          "findings": [],
+          "nextTasks": []
+        },
+        "taskId": "6b96f2e8-59da-439d-ac0d-430c097efdea",
+        "scopeIds": [
+          "A",
+          "B",
+          "C",
+          "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136"
+        ]
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 75,
+      "agentId": "rule:460e2160-d123-496c-9f18-ed59060b819a",
+      "eventType": "RULE_MATCH_RECORDED",
+      "simulationTime": 1,
+      "payload": {
+        "matchCount": 0,
+        "actionOrigin": "SYSTEM_RULE",
+        "ruleRevision": 1,
+        "ruleId": "460e2160-d123-496c-9f18-ed59060b819a",
+        "causeEventRef": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "sequence": 67
+        },
+        "code": "NO_MATCH_OR_TARGET"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 76,
+      "agentId": "rule:04eed9c7-8a80-4b02-9063-c3c717a798fc",
+      "eventType": "RULE_MATCH_RECORDED",
+      "simulationTime": 1,
+      "payload": {
+        "matchCount": 0,
+        "actionOrigin": "SYSTEM_RULE",
+        "ruleRevision": 1,
+        "ruleId": "04eed9c7-8a80-4b02-9063-c3c717a798fc",
+        "causeEventRef": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "sequence": 67
+        },
+        "code": "NO_MATCH_OR_TARGET"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 77,
+      "agentId": "rule:1b8f4ec7-aa19-40b5-8b0d-cd6e8669c26f",
+      "eventType": "RULE_MATCH_RECORDED",
+      "simulationTime": 1,
+      "payload": {
+        "matchCount": 0,
+        "actionOrigin": "SYSTEM_RULE",
+        "ruleRevision": 1,
+        "ruleId": "1b8f4ec7-aa19-40b5-8b0d-cd6e8669c26f",
+        "causeEventRef": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "sequence": 67
+        },
+        "code": "NO_MATCH_OR_TARGET"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 78,
+      "agentId": "rule:e8f242c2-62e7-40f1-bbc5-31c0313e12ca",
+      "eventType": "RULE_MATCH_RECORDED",
+      "simulationTime": 1,
+      "payload": {
+        "matchCount": 1,
+        "actionOrigin": "SYSTEM_RULE",
+        "ruleRevision": 1,
+        "ruleId": "e8f242c2-62e7-40f1-bbc5-31c0313e12ca",
+        "causeEventRef": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "sequence": 67
+        },
+        "code": "MATCHED"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 79,
+      "agentId": null,
+      "eventType": "RULE_ACTION_SCHEDULED",
+      "simulationTime": 1,
+      "payload": {
+        "input": {
+          "cause": {
+            "causeEventRef": {
+              "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+              "sequence": 67
+            },
+            "ruleId": "e8f242c2-62e7-40f1-bbc5-31c0313e12ca",
+            "ruleRevision": 1,
+            "causeDepth": 1,
+            "correlationId": "a1b51443-2a07-4c1a-be99-214e0166ec69"
+          },
+          "targetType": "PROCESS",
+          "decision": {
+            "actionType": "RESTORE_C",
+            "targetId": "C",
+            "parameters": {},
+            "reason": "Triggered by rule",
+            "targetKind": "ENTITY"
+          }
+        },
+        "dueTime": 2,
+        "scheduledEventId": "auto:be70981b8360795fff55486221546df111535b0709d372d3a31253f71c7eeb26",
+        "priority": 10,
+        "causeEventRef": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "sequence": 67
+        },
+        "ruleId": "e8f242c2-62e7-40f1-bbc5-31c0313e12ca",
+        "ruleRevision": 1,
+        "actionOrigin": "SYSTEM_RULE"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 80,
+      "agentId": null,
+      "eventType": "DOMAIN_EVENT_PROCESSED",
+      "simulationTime": 1,
+      "payload": {
+        "actionRunId": "a1b51443-2a07-4c1a-be99-214e0166ec69",
+        "stateVersion": 4,
+        "sourceEventRef": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "sequence": 67
+        },
+        "scheduledEventId": "domain:a1b51443-2a07-4c1a-be99-214e0166ec69",
+        "dueTime": 1,
+        "enqueueSequence": 6,
+        "priority": 0
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 81,
+      "agentId": "s6-master",
+      "eventType": "REASONING_REQUEST_COMPLETED",
+      "simulationTime": 1,
+      "payload": {
+        "round": 1,
+        "requestId": "request:42c49e2f1c9805324b9e6951e184fdc8195e8e0fad8f0b7a0a942e729f3e9e30",
+        "stateVersion": 4
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 82,
+      "agentId": null,
+      "eventType": "REASONING_ROUND_FINISHED",
+      "simulationTime": 1,
+      "payload": {
+        "round": 1,
+        "stateVersion": 4,
+        "inputVersion": 2,
+        "coverageRevision": 54
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 83,
+      "agentId": null,
+      "eventType": "RUN_RESUMED",
+      "simulationTime": 1,
+      "payload": {}
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 84,
+      "agentId": null,
+      "eventType": "SIMULATION_CLOCK_ADVANCED",
+      "simulationTime": 2,
+      "payload": {
+        "stateVersion": 4,
+        "previousTime": 1
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 85,
+      "agentId": "rule:460e2160-d123-496c-9f18-ed59060b819a",
+      "eventType": "RULE_ACTION_DECISION",
+      "simulationTime": 2,
+      "payload": {
+        "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+        "actionRunId": "4d527f9e-0d9e-4f87-8e20-e88351085f4b",
+        "commandId": "auto:dfb05d6df7809a2d3af5f71d51b57fdec88e93827bf9121cb6c25e87db1e0663",
+        "actorId": "rule:460e2160-d123-496c-9f18-ed59060b819a",
+        "actionOrigin": "SYSTEM_RULE",
+        "causeEventRef": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "sequence": 18
+        },
+        "ruleId": "460e2160-d123-496c-9f18-ed59060b819a",
+        "ruleRevision": 1,
+        "causeDepth": 2,
+        "correlationId": "9d310b31-a1b0-47b4-bcaf-5b127c00e127",
+        "inputVersion": 4,
+        "outputVersion": 5,
+        "relatedIds": [
+          "C"
+        ],
+        "decision": {
+          "actionType": "SETTLE_C",
+          "targetId": "C",
+          "parameters": {},
+          "reason": "Triggered by rule",
+          "targetKind": "ENTITY"
+        },
+        "evidence": "HYPOTHESIS",
+        "origin": "RULE"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 86,
+      "agentId": "rule:460e2160-d123-496c-9f18-ed59060b819a",
+      "eventType": "ACTION_PROPOSED",
+      "simulationTime": 2,
+      "payload": {
+        "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+        "actionRunId": "4d527f9e-0d9e-4f87-8e20-e88351085f4b",
+        "commandId": "auto:dfb05d6df7809a2d3af5f71d51b57fdec88e93827bf9121cb6c25e87db1e0663",
+        "actorId": "rule:460e2160-d123-496c-9f18-ed59060b819a",
+        "actionOrigin": "SYSTEM_RULE",
+        "causeEventRef": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "sequence": 18
+        },
+        "ruleId": "460e2160-d123-496c-9f18-ed59060b819a",
+        "ruleRevision": 1,
+        "causeDepth": 2,
+        "correlationId": "9d310b31-a1b0-47b4-bcaf-5b127c00e127",
+        "inputVersion": 4,
+        "outputVersion": 5,
+        "relatedIds": [
+          "C"
+        ],
+        "action": {
+          "actionType": "SETTLE_C",
+          "targetId": "C",
+          "parameters": {},
+          "reason": "Triggered by rule",
+          "targetKind": "ENTITY"
+        }
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 87,
+      "agentId": "rule:460e2160-d123-496c-9f18-ed59060b819a",
+      "eventType": "ACTION_ACCEPTED",
+      "simulationTime": 2,
+      "payload": {
+        "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+        "actionRunId": "4d527f9e-0d9e-4f87-8e20-e88351085f4b",
+        "commandId": "auto:dfb05d6df7809a2d3af5f71d51b57fdec88e93827bf9121cb6c25e87db1e0663",
+        "actorId": "rule:460e2160-d123-496c-9f18-ed59060b819a",
+        "actionOrigin": "SYSTEM_RULE",
+        "causeEventRef": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "sequence": 18
+        },
+        "ruleId": "460e2160-d123-496c-9f18-ed59060b819a",
+        "ruleRevision": 1,
+        "causeDepth": 2,
+        "correlationId": "9d310b31-a1b0-47b4-bcaf-5b127c00e127",
+        "inputVersion": 4,
+        "outputVersion": 5,
+        "relatedIds": [
+          "C"
+        ],
+        "reason": "Declarative CEL action committed as SIMULATED",
+        "code": "ACTION_ACCEPTED",
+        "targetKind": "ENTITY",
+        "targetId": "C",
+        "affectedRelationIds": [],
+        "actionType": "SETTLE_C"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 88,
+      "agentId": "rule:460e2160-d123-496c-9f18-ed59060b819a",
+      "eventType": "WORLD_STATE_CHANGED",
+      "simulationTime": 2,
+      "payload": {
+        "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+        "actionRunId": "4d527f9e-0d9e-4f87-8e20-e88351085f4b",
+        "commandId": "auto:dfb05d6df7809a2d3af5f71d51b57fdec88e93827bf9121cb6c25e87db1e0663",
+        "actorId": "rule:460e2160-d123-496c-9f18-ed59060b819a",
+        "actionOrigin": "SYSTEM_RULE",
+        "causeEventRef": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "sequence": 18
+        },
+        "ruleId": "460e2160-d123-496c-9f18-ed59060b819a",
+        "ruleRevision": 1,
+        "causeDepth": 2,
+        "correlationId": "9d310b31-a1b0-47b4-bcaf-5b127c00e127",
+        "inputVersion": 4,
+        "outputVersion": 5,
+        "relatedIds": [
+          "C"
+        ],
+        "stateDiff": [
+          {
+            "kind": "ENTITY",
+            "id": "C",
+            "operation": "UPDATED",
+            "fields": [
+              {
+                "code": "properties.simulationEvidence",
+                "beforePresent": false,
+                "before": null,
+                "afterPresent": true,
+                "after": "SIMULATED"
+              },
+              {
+                "code": "properties.status",
+                "beforePresent": true,
+                "before": "RUNNING",
+                "afterPresent": true,
+                "after": "STOPPED"
+              }
+            ]
+          }
+        ],
+        "after": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "simulationTime": 2,
+          "version": 5,
+          "entities": [
+            {
+              "id": "A",
+              "type": "DEVICE",
+              "name": "\u8bbe\u5907 A",
+              "properties": {
+                "status": "DOWN",
+                "simulationEvidence": "SIMULATED"
+              }
+            },
+            {
+              "id": "B",
+              "type": "SYSTEM",
+              "name": "\u7cfb\u7edf B",
+              "properties": {
+                "status": "DOWN",
+                "simulationEvidence": "SIMULATED"
+              }
+            },
+            {
+              "id": "C",
+              "type": "PROCESS",
+              "name": "\u6d41\u7a0b C",
+              "properties": {
+                "status": "STOPPED",
+                "simulationEvidence": "SIMULATED"
+              }
+            },
+            {
+              "id": "E",
+              "type": "DEVICE",
+              "name": "\u65e0\u5173\u8bbe\u5907 E",
+              "properties": {
+                "status": "UP"
+              }
+            },
+            {
+              "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "type": "DEVICE",
+              "name": "\u5907\u7528\u8bbe\u5907 D",
+              "properties": {
+                "status": "ACTIVE",
+                "simulationEvidence": "SIMULATED"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "A-B",
+              "sourceId": "A",
+              "targetId": "B",
+              "relationType": "DEPENDS",
+              "properties": {},
+              "enabled": true,
+              "evidence": "SIMULATED",
+              "source": null
+            },
+            {
+              "id": "B-C",
+              "sourceId": "B",
+              "targetId": "C",
+              "relationType": "DEPENDS",
+              "properties": {},
+              "enabled": true,
+              "evidence": "SIMULATED",
+              "source": null
+            },
+            {
+              "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+              "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "targetId": "C",
+              "relationType": "BACKUP_FOR",
+              "properties": {},
+              "enabled": true,
+              "evidence": "EXTERNAL",
+              "source": "s6-device-readonly-fixture"
+            }
+          ]
+        },
+        "before": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "simulationTime": 2,
+          "version": 4,
+          "entities": [
+            {
+              "id": "A",
+              "type": "DEVICE",
+              "name": "\u8bbe\u5907 A",
+              "properties": {
+                "status": "DOWN",
+                "simulationEvidence": "SIMULATED"
+              }
+            },
+            {
+              "id": "B",
+              "type": "SYSTEM",
+              "name": "\u7cfb\u7edf B",
+              "properties": {
+                "status": "DOWN",
+                "simulationEvidence": "SIMULATED"
+              }
+            },
+            {
+              "id": "C",
+              "type": "PROCESS",
+              "name": "\u6d41\u7a0b C",
+              "properties": {
+                "status": "RUNNING"
+              }
+            },
+            {
+              "id": "E",
+              "type": "DEVICE",
+              "name": "\u65e0\u5173\u8bbe\u5907 E",
+              "properties": {
+                "status": "UP"
+              }
+            },
+            {
+              "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "type": "DEVICE",
+              "name": "\u5907\u7528\u8bbe\u5907 D",
+              "properties": {
+                "status": "ACTIVE",
+                "simulationEvidence": "SIMULATED"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "A-B",
+              "sourceId": "A",
+              "targetId": "B",
+              "relationType": "DEPENDS",
+              "properties": {},
+              "enabled": true,
+              "evidence": "SIMULATED",
+              "source": null
+            },
+            {
+              "id": "B-C",
+              "sourceId": "B",
+              "targetId": "C",
+              "relationType": "DEPENDS",
+              "properties": {},
+              "enabled": true,
+              "evidence": "SIMULATED",
+              "source": null
+            },
+            {
+              "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+              "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "targetId": "C",
+              "relationType": "BACKUP_FOR",
+              "properties": {},
+              "enabled": true,
+              "evidence": "EXTERNAL",
+              "source": "s6-device-readonly-fixture"
+            }
+          ]
+        },
+        "evidence": "SIMULATED",
+        "version": 5
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 89,
+      "agentId": null,
+      "eventType": "DOMAIN_EVENT_SCHEDULED",
+      "simulationTime": 2,
+      "payload": {
+        "priority": 0,
+        "scheduledEventId": "domain:4d527f9e-0d9e-4f87-8e20-e88351085f4b",
+        "dueTime": 2,
+        "input": {
+          "stateVersion": 5,
+          "actionRunId": "4d527f9e-0d9e-4f87-8e20-e88351085f4b",
+          "sourceEventRef": {
+            "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+            "sequence": 88
+          }
+        }
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 90,
+      "agentId": "rule:460e2160-d123-496c-9f18-ed59060b819a",
+      "eventType": "RULE_ACTION_PROCESSED",
+      "simulationTime": 2,
+      "payload": {
+        "scheduledEventId": "auto:dfb05d6df7809a2d3af5f71d51b57fdec88e93827bf9121cb6c25e87db1e0663",
+        "ruleRevision": 1,
+        "accepted": true,
+        "actionOrigin": "SYSTEM_RULE",
+        "code": "ACTION_ACCEPTED",
+        "actionRunId": "4d527f9e-0d9e-4f87-8e20-e88351085f4b",
+        "causeEventRef": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "sequence": 18
+        },
+        "ruleId": "460e2160-d123-496c-9f18-ed59060b819a"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 91,
+      "agentId": "rule:e8f242c2-62e7-40f1-bbc5-31c0313e12ca",
+      "eventType": "RULE_ACTION_DECISION",
+      "simulationTime": 2,
+      "payload": {
+        "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+        "actionRunId": "326b9de0-04eb-466a-aedf-eb49fc60bd69",
+        "commandId": "auto:be70981b8360795fff55486221546df111535b0709d372d3a31253f71c7eeb26",
+        "actorId": "rule:e8f242c2-62e7-40f1-bbc5-31c0313e12ca",
+        "actionOrigin": "SYSTEM_RULE",
+        "causeEventRef": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "sequence": 67
+        },
+        "ruleId": "e8f242c2-62e7-40f1-bbc5-31c0313e12ca",
+        "ruleRevision": 1,
+        "causeDepth": 1,
+        "correlationId": "a1b51443-2a07-4c1a-be99-214e0166ec69",
+        "inputVersion": 5,
+        "outputVersion": 6,
+        "relatedIds": [
+          "C"
+        ],
+        "decision": {
+          "actionType": "RESTORE_C",
+          "targetId": "C",
+          "parameters": {},
+          "reason": "Triggered by rule",
+          "targetKind": "ENTITY"
+        },
+        "evidence": "HYPOTHESIS",
+        "origin": "RULE"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 92,
+      "agentId": "rule:e8f242c2-62e7-40f1-bbc5-31c0313e12ca",
+      "eventType": "ACTION_PROPOSED",
+      "simulationTime": 2,
+      "payload": {
+        "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+        "actionRunId": "326b9de0-04eb-466a-aedf-eb49fc60bd69",
+        "commandId": "auto:be70981b8360795fff55486221546df111535b0709d372d3a31253f71c7eeb26",
+        "actorId": "rule:e8f242c2-62e7-40f1-bbc5-31c0313e12ca",
+        "actionOrigin": "SYSTEM_RULE",
+        "causeEventRef": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "sequence": 67
+        },
+        "ruleId": "e8f242c2-62e7-40f1-bbc5-31c0313e12ca",
+        "ruleRevision": 1,
+        "causeDepth": 1,
+        "correlationId": "a1b51443-2a07-4c1a-be99-214e0166ec69",
+        "inputVersion": 5,
+        "outputVersion": 6,
+        "relatedIds": [
+          "C"
+        ],
+        "action": {
+          "actionType": "RESTORE_C",
+          "targetId": "C",
+          "parameters": {},
+          "reason": "Triggered by rule",
+          "targetKind": "ENTITY"
+        }
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 93,
+      "agentId": "rule:e8f242c2-62e7-40f1-bbc5-31c0313e12ca",
+      "eventType": "ACTION_ACCEPTED",
+      "simulationTime": 2,
+      "payload": {
+        "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+        "actionRunId": "326b9de0-04eb-466a-aedf-eb49fc60bd69",
+        "commandId": "auto:be70981b8360795fff55486221546df111535b0709d372d3a31253f71c7eeb26",
+        "actorId": "rule:e8f242c2-62e7-40f1-bbc5-31c0313e12ca",
+        "actionOrigin": "SYSTEM_RULE",
+        "causeEventRef": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "sequence": 67
+        },
+        "ruleId": "e8f242c2-62e7-40f1-bbc5-31c0313e12ca",
+        "ruleRevision": 1,
+        "causeDepth": 1,
+        "correlationId": "a1b51443-2a07-4c1a-be99-214e0166ec69",
+        "inputVersion": 5,
+        "outputVersion": 6,
+        "relatedIds": [
+          "C"
+        ],
+        "reason": "Declarative CEL action committed as SIMULATED",
+        "code": "ACTION_ACCEPTED",
+        "targetKind": "ENTITY",
+        "targetId": "C",
+        "affectedRelationIds": [],
+        "actionType": "RESTORE_C"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 94,
+      "agentId": "rule:e8f242c2-62e7-40f1-bbc5-31c0313e12ca",
+      "eventType": "WORLD_STATE_CHANGED",
+      "simulationTime": 2,
+      "payload": {
+        "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+        "actionRunId": "326b9de0-04eb-466a-aedf-eb49fc60bd69",
+        "commandId": "auto:be70981b8360795fff55486221546df111535b0709d372d3a31253f71c7eeb26",
+        "actorId": "rule:e8f242c2-62e7-40f1-bbc5-31c0313e12ca",
+        "actionOrigin": "SYSTEM_RULE",
+        "causeEventRef": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "sequence": 67
+        },
+        "ruleId": "e8f242c2-62e7-40f1-bbc5-31c0313e12ca",
+        "ruleRevision": 1,
+        "causeDepth": 1,
+        "correlationId": "a1b51443-2a07-4c1a-be99-214e0166ec69",
+        "inputVersion": 5,
+        "outputVersion": 6,
+        "relatedIds": [
+          "C"
+        ],
+        "stateDiff": [
+          {
+            "kind": "ENTITY",
+            "id": "C",
+            "operation": "UPDATED",
+            "fields": [
+              {
+                "code": "properties.status",
+                "beforePresent": true,
+                "before": "STOPPED",
+                "afterPresent": true,
+                "after": "RUNNING"
+              }
+            ]
+          }
+        ],
+        "after": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "simulationTime": 2,
+          "version": 6,
+          "entities": [
+            {
+              "id": "A",
+              "type": "DEVICE",
+              "name": "\u8bbe\u5907 A",
+              "properties": {
+                "status": "DOWN",
+                "simulationEvidence": "SIMULATED"
+              }
+            },
+            {
+              "id": "B",
+              "type": "SYSTEM",
+              "name": "\u7cfb\u7edf B",
+              "properties": {
+                "status": "DOWN",
+                "simulationEvidence": "SIMULATED"
+              }
+            },
+            {
+              "id": "C",
+              "type": "PROCESS",
+              "name": "\u6d41\u7a0b C",
+              "properties": {
+                "status": "RUNNING",
+                "simulationEvidence": "SIMULATED"
+              }
+            },
+            {
+              "id": "E",
+              "type": "DEVICE",
+              "name": "\u65e0\u5173\u8bbe\u5907 E",
+              "properties": {
+                "status": "UP"
+              }
+            },
+            {
+              "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "type": "DEVICE",
+              "name": "\u5907\u7528\u8bbe\u5907 D",
+              "properties": {
+                "status": "ACTIVE",
+                "simulationEvidence": "SIMULATED"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "A-B",
+              "sourceId": "A",
+              "targetId": "B",
+              "relationType": "DEPENDS",
+              "properties": {},
+              "enabled": true,
+              "evidence": "SIMULATED",
+              "source": null
+            },
+            {
+              "id": "B-C",
+              "sourceId": "B",
+              "targetId": "C",
+              "relationType": "DEPENDS",
+              "properties": {},
+              "enabled": true,
+              "evidence": "SIMULATED",
+              "source": null
+            },
+            {
+              "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+              "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "targetId": "C",
+              "relationType": "BACKUP_FOR",
+              "properties": {},
+              "enabled": true,
+              "evidence": "EXTERNAL",
+              "source": "s6-device-readonly-fixture"
+            }
+          ]
+        },
+        "before": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "simulationTime": 2,
+          "version": 5,
+          "entities": [
+            {
+              "id": "A",
+              "type": "DEVICE",
+              "name": "\u8bbe\u5907 A",
+              "properties": {
+                "status": "DOWN",
+                "simulationEvidence": "SIMULATED"
+              }
+            },
+            {
+              "id": "B",
+              "type": "SYSTEM",
+              "name": "\u7cfb\u7edf B",
+              "properties": {
+                "status": "DOWN",
+                "simulationEvidence": "SIMULATED"
+              }
+            },
+            {
+              "id": "C",
+              "type": "PROCESS",
+              "name": "\u6d41\u7a0b C",
+              "properties": {
+                "status": "STOPPED",
+                "simulationEvidence": "SIMULATED"
+              }
+            },
+            {
+              "id": "E",
+              "type": "DEVICE",
+              "name": "\u65e0\u5173\u8bbe\u5907 E",
+              "properties": {
+                "status": "UP"
+              }
+            },
+            {
+              "id": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "type": "DEVICE",
+              "name": "\u5907\u7528\u8bbe\u5907 D",
+              "properties": {
+                "status": "ACTIVE",
+                "simulationEvidence": "SIMULATED"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "A-B",
+              "sourceId": "A",
+              "targetId": "B",
+              "relationType": "DEPENDS",
+              "properties": {},
+              "enabled": true,
+              "evidence": "SIMULATED",
+              "source": null
+            },
+            {
+              "id": "B-C",
+              "sourceId": "B",
+              "targetId": "C",
+              "relationType": "DEPENDS",
+              "properties": {},
+              "enabled": true,
+              "evidence": "SIMULATED",
+              "source": null
+            },
+            {
+              "id": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3",
+              "sourceId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+              "targetId": "C",
+              "relationType": "BACKUP_FOR",
+              "properties": {},
+              "enabled": true,
+              "evidence": "EXTERNAL",
+              "source": "s6-device-readonly-fixture"
+            }
+          ]
+        },
+        "evidence": "SIMULATED",
+        "version": 6
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 95,
+      "agentId": null,
+      "eventType": "DOMAIN_EVENT_SCHEDULED",
+      "simulationTime": 2,
+      "payload": {
+        "priority": 0,
+        "scheduledEventId": "domain:326b9de0-04eb-466a-aedf-eb49fc60bd69",
+        "dueTime": 2,
+        "input": {
+          "stateVersion": 6,
+          "actionRunId": "326b9de0-04eb-466a-aedf-eb49fc60bd69",
+          "sourceEventRef": {
+            "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+            "sequence": 94
+          }
+        }
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 96,
+      "agentId": "rule:e8f242c2-62e7-40f1-bbc5-31c0313e12ca",
+      "eventType": "RULE_ACTION_PROCESSED",
+      "simulationTime": 2,
+      "payload": {
+        "scheduledEventId": "auto:be70981b8360795fff55486221546df111535b0709d372d3a31253f71c7eeb26",
+        "ruleRevision": 1,
+        "accepted": true,
+        "actionOrigin": "SYSTEM_RULE",
+        "code": "ACTION_ACCEPTED",
+        "actionRunId": "326b9de0-04eb-466a-aedf-eb49fc60bd69",
+        "causeEventRef": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "sequence": 67
+        },
+        "ruleId": "e8f242c2-62e7-40f1-bbc5-31c0313e12ca"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 97,
+      "agentId": "rule:460e2160-d123-496c-9f18-ed59060b819a",
+      "eventType": "RULE_MATCH_RECORDED",
+      "simulationTime": 2,
+      "payload": {
+        "matchCount": 0,
+        "code": "NO_MATCH_OR_TARGET",
+        "causeEventRef": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "sequence": 88
+        },
+        "ruleId": "460e2160-d123-496c-9f18-ed59060b819a",
+        "ruleRevision": 1,
+        "actionOrigin": "SYSTEM_RULE"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 98,
+      "agentId": "rule:04eed9c7-8a80-4b02-9063-c3c717a798fc",
+      "eventType": "RULE_MATCH_RECORDED",
+      "simulationTime": 2,
+      "payload": {
+        "matchCount": 0,
+        "code": "NO_MATCH_OR_TARGET",
+        "causeEventRef": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "sequence": 88
+        },
+        "ruleId": "04eed9c7-8a80-4b02-9063-c3c717a798fc",
+        "ruleRevision": 1,
+        "actionOrigin": "SYSTEM_RULE"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 99,
+      "agentId": "rule:1b8f4ec7-aa19-40b5-8b0d-cd6e8669c26f",
+      "eventType": "RULE_MATCH_RECORDED",
+      "simulationTime": 2,
+      "payload": {
+        "matchCount": 0,
+        "code": "NO_MATCH_OR_TARGET",
+        "causeEventRef": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "sequence": 88
+        },
+        "ruleId": "1b8f4ec7-aa19-40b5-8b0d-cd6e8669c26f",
+        "ruleRevision": 1,
+        "actionOrigin": "SYSTEM_RULE"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 100,
+      "agentId": "rule:e8f242c2-62e7-40f1-bbc5-31c0313e12ca",
+      "eventType": "RULE_MATCH_RECORDED",
+      "simulationTime": 2,
+      "payload": {
+        "matchCount": 0,
+        "code": "NO_MATCH_OR_TARGET",
+        "causeEventRef": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "sequence": 88
+        },
+        "ruleId": "e8f242c2-62e7-40f1-bbc5-31c0313e12ca",
+        "ruleRevision": 1,
+        "actionOrigin": "SYSTEM_RULE"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 101,
+      "agentId": null,
+      "eventType": "DOMAIN_EVENT_PROCESSED",
+      "simulationTime": 2,
+      "payload": {
+        "stateVersion": 5,
+        "actionRunId": "4d527f9e-0d9e-4f87-8e20-e88351085f4b",
+        "sourceEventRef": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "sequence": 88
+        },
+        "scheduledEventId": "domain:4d527f9e-0d9e-4f87-8e20-e88351085f4b",
+        "dueTime": 2,
+        "enqueueSequence": 8,
+        "priority": 0
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 102,
+      "agentId": "rule:460e2160-d123-496c-9f18-ed59060b819a",
+      "eventType": "RULE_MATCH_RECORDED",
+      "simulationTime": 2,
+      "payload": {
+        "matchCount": 0,
+        "code": "NO_MATCH_OR_TARGET",
+        "causeEventRef": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "sequence": 94
+        },
+        "ruleId": "460e2160-d123-496c-9f18-ed59060b819a",
+        "ruleRevision": 1,
+        "actionOrigin": "SYSTEM_RULE"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 103,
+      "agentId": "rule:04eed9c7-8a80-4b02-9063-c3c717a798fc",
+      "eventType": "RULE_MATCH_RECORDED",
+      "simulationTime": 2,
+      "payload": {
+        "matchCount": 0,
+        "code": "NO_MATCH_OR_TARGET",
+        "causeEventRef": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "sequence": 94
+        },
+        "ruleId": "04eed9c7-8a80-4b02-9063-c3c717a798fc",
+        "ruleRevision": 1,
+        "actionOrigin": "SYSTEM_RULE"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 104,
+      "agentId": "rule:1b8f4ec7-aa19-40b5-8b0d-cd6e8669c26f",
+      "eventType": "RULE_MATCH_RECORDED",
+      "simulationTime": 2,
+      "payload": {
+        "matchCount": 0,
+        "code": "NO_MATCH_OR_TARGET",
+        "causeEventRef": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "sequence": 94
+        },
+        "ruleId": "1b8f4ec7-aa19-40b5-8b0d-cd6e8669c26f",
+        "ruleRevision": 1,
+        "actionOrigin": "SYSTEM_RULE"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 105,
+      "agentId": "rule:e8f242c2-62e7-40f1-bbc5-31c0313e12ca",
+      "eventType": "RULE_MATCH_RECORDED",
+      "simulationTime": 2,
+      "payload": {
+        "matchCount": 0,
+        "code": "NO_MATCH_OR_TARGET",
+        "causeEventRef": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "sequence": 94
+        },
+        "ruleId": "e8f242c2-62e7-40f1-bbc5-31c0313e12ca",
+        "ruleRevision": 1,
+        "actionOrigin": "SYSTEM_RULE"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 106,
+      "agentId": null,
+      "eventType": "DOMAIN_EVENT_PROCESSED",
+      "simulationTime": 2,
+      "payload": {
+        "stateVersion": 6,
+        "actionRunId": "326b9de0-04eb-466a-aedf-eb49fc60bd69",
+        "sourceEventRef": {
+          "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+          "sequence": 94
+        },
+        "scheduledEventId": "domain:326b9de0-04eb-466a-aedf-eb49fc60bd69",
+        "dueTime": 2,
+        "enqueueSequence": 9,
+        "priority": 0
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 107,
+      "agentId": null,
+      "eventType": "SIMULATION_CLOCK_ADVANCED",
+      "simulationTime": 3,
+      "payload": {
+        "stateVersion": 6,
+        "previousTime": 2
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 108,
+      "agentId": null,
+      "eventType": "SIMULATION_EVENT_CREATED",
+      "simulationTime": 3,
+      "payload": {
+        "eventType": "FIXTURE_EVALUATION_TICK",
+        "targetId": "C",
+        "simulationTime": 3,
+        "parameters": {},
+        "scheduledEventId": "fixture-t3-evaluation",
+        "dueTime": 3,
+        "enqueueSequence": 1,
+        "priority": 0
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 109,
+      "agentId": null,
+      "eventType": "REASONING_ROUND_STARTED",
+      "simulationTime": 3,
+      "payload": {
+        "round": 2,
+        "inputVersion": 6
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 110,
+      "agentId": "s6-master",
+      "eventType": "AGENT_STARTED",
+      "simulationTime": 3,
+      "payload": {
+        "modelMode": "LLM",
+        "taskId": "be9d313e-284d-4b24-8106-fbc2e3dcfab4",
+        "role": "MASTER"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 111,
+      "agentId": "s6-master",
+      "eventType": "MASTER_TASK_STARTED",
+      "simulationTime": 3,
+      "payload": {
+        "inputVersion": 6,
+        "request": {
+          "goal": "At tick 3, observe C in the current authorized run graph.",
+          "scopeIds": [],
+          "allowedActions": [],
+          "inputEventId": null
+        },
+        "taskId": "be9d313e-284d-4b24-8106-fbc2e3dcfab4",
+        "parentTaskId": ""
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 112,
+      "agentId": "s6-master",
+      "eventType": "MODEL_REQUESTED",
+      "simulationTime": 3,
+      "payload": {
+        "requestNumber": 14,
+        "reservedOutputTokens": 4096,
+        "modelMode": "LLM",
+        "taskId": "be9d313e-284d-4b24-8106-fbc2e3dcfab4",
+        "modelId": "b46a854c-f962-44af-ad93-e3535c8e4576"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 113,
+      "agentId": "s6-query",
+      "eventType": "AGENT_STARTED",
+      "simulationTime": 3,
+      "payload": {
+        "modelMode": "LLM",
+        "taskId": "be9d313e-284d-4b24-8106-fbc2e3dcfab4:device-33",
+        "role": "QUERY"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 114,
+      "agentId": "s6-query",
+      "eventType": "SUBTASK_DISPATCHED",
+      "simulationTime": 3,
+      "payload": {
+        "inputVersion": 6,
+        "request": {
+          "goal": "Observe committed C at T3",
+          "scopeIds": [],
+          "allowedActions": [],
+          "inputEventId": null
+        },
+        "taskId": "be9d313e-284d-4b24-8106-fbc2e3dcfab4:device-33",
+        "parentTaskId": "be9d313e-284d-4b24-8106-fbc2e3dcfab4"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 115,
+      "agentId": "s6-query",
+      "eventType": "MODEL_REQUESTED",
+      "simulationTime": 3,
+      "payload": {
+        "requestNumber": 15,
+        "reservedOutputTokens": 4096,
+        "modelMode": "LLM",
+        "taskId": "be9d313e-284d-4b24-8106-fbc2e3dcfab4:device-33",
+        "modelId": "b46a854c-f962-44af-ad93-e3535c8e4576"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 116,
+      "agentId": "s6-query",
+      "eventType": "GRAPH_QUERY_RESULT",
+      "simulationTime": 3,
+      "payload": {
+        "tool": "graph_get_entity",
+        "arguments": {
+          "entityId": "C"
+        },
+        "effectiveArguments": {
+          "limit": 50,
+          "entityId": "C",
+          "offset": 0
+        },
+        "scopeIds": [
+          "A",
+          "B",
+          "C"
+        ],
+        "reused": false,
+        "scopeSize": 3,
+        "taskId": "be9d313e-284d-4b24-8106-fbc2e3dcfab4:device-33",
+        "parentTaskId": "be9d313e-284d-4b24-8106-fbc2e3dcfab4",
+        "result": {
+          "version": 6,
+          "scope": "AUTHORIZED_RUNTIME",
+          "evidence": "INFERRED",
+          "totalObjects": 1,
+          "totalRelations": 0,
+          "entities": [
+            {
+              "id": "C",
+              "type": "PROCESS",
+              "name": "\u6d41\u7a0b C",
+              "properties": {
+                "status": "RUNNING",
+                "simulationEvidence": "SIMULATED"
+              }
+            }
+          ],
+          "relations": [],
+          "truncated": false,
+          "offset": 0,
+          "limit": 50,
+          "coverageRevision": 54,
+          "externalCoverage": "UNKNOWN",
+          "evidenceScope": "AUTHORIZED_RUN_GRAPH"
+        }
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 117,
+      "agentId": "s6-query",
+      "eventType": "MODEL_REQUESTED",
+      "simulationTime": 3,
+      "payload": {
+        "requestNumber": 16,
+        "reservedOutputTokens": 4096,
+        "modelMode": "LLM",
+        "taskId": "be9d313e-284d-4b24-8106-fbc2e3dcfab4:device-33",
+        "modelId": "b46a854c-f962-44af-ad93-e3535c8e4576"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 118,
+      "agentId": "s6-query",
+      "eventType": "SUBTASK_COMPLETED",
+      "simulationTime": 3,
+      "payload": {
+        "result": {
+          "taskId": "be9d313e-284d-4b24-8106-fbc2e3dcfab4:device-33",
+          "agentId": "s6-query",
+          "inputVersion": 6,
+          "outputVersion": 6,
+          "queryResults": [
+            {
+              "version": 6,
+              "scope": "AUTHORIZED_RUNTIME",
+              "evidence": "INFERRED",
+              "totalObjects": 1,
+              "totalRelations": 0,
+              "entities": [
+                {
+                  "id": "C",
+                  "type": "PROCESS",
+                  "name": "\u6d41\u7a0b C",
+                  "properties": {
+                    "status": "RUNNING",
+                    "simulationEvidence": "SIMULATED"
+                  }
+                }
+              ],
+              "relations": [],
+              "truncated": false,
+              "offset": 0,
+              "limit": 50,
+              "coverageRevision": 54,
+              "externalCoverage": "UNKNOWN",
+              "evidenceScope": "AUTHORIZED_RUN_GRAPH",
+              "eventSequence": 116,
+              "reused": false
+            }
+          ],
+          "receipts": [],
+          "remainingActionAttemptsThisRound": 4,
+          "summary": "Tool results recorded.",
+          "status": "SUCCEEDED"
+        },
+        "taskId": "be9d313e-284d-4b24-8106-fbc2e3dcfab4:device-33",
+        "parentTaskId": "be9d313e-284d-4b24-8106-fbc2e3dcfab4",
+        "status": "SUCCEEDED"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 119,
+      "agentId": "s6-master",
+      "eventType": "MODEL_REQUESTED",
+      "simulationTime": 3,
+      "payload": {
+        "requestNumber": 17,
+        "reservedOutputTokens": 4096,
+        "modelMode": "LLM",
+        "taskId": "be9d313e-284d-4b24-8106-fbc2e3dcfab4",
+        "modelId": "b46a854c-f962-44af-ad93-e3535c8e4576"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 120,
+      "agentId": "s6-master",
+      "eventType": "OBJECTIVE_COMPLETION_RECORDED",
+      "simulationTime": 3,
+      "payload": {
+        "summary": "\u5df2\u89c2\u6d4b\u5f53\u524d\u6388\u6743\u8fd0\u884c\u56fe\u8c31\u4e2d\u7684\u5bf9\u8c61 C\u3002\u5916\u90e8\u5168\u91cf\u6570\u636e\u672a\u9a8c\u8bc1\u3002",
+        "round": 2,
+        "version": 6,
+        "evidenceSequences": [
+          116
+        ],
+        "goalScope": "RUN_GRAPH",
+        "objectiveContractSha256": "08d184fcc0acf348efefb5aae21a8668d746ef5cd293b32b7722c8377a235e10",
+        "coverageRevision": 54
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 121,
+      "agentId": "s6-master",
+      "eventType": "MODEL_REQUESTED",
+      "simulationTime": 3,
+      "payload": {
+        "requestNumber": 18,
+        "reservedOutputTokens": 4096,
+        "modelMode": "LLM",
+        "taskId": "be9d313e-284d-4b24-8106-fbc2e3dcfab4",
+        "modelId": "b46a854c-f962-44af-ad93-e3535c8e4576"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 122,
+      "agentId": "s6-master",
+      "eventType": "MASTER_TASK_COMPLETED",
+      "simulationTime": 3,
+      "payload": {
+        "result": {
+          "report": {
+            "summary": "\u4e3b Agent \u672a\u8fd4\u56de\u6709\u6548\u7684\u7ed3\u6784\u5316\u62a5\u544a\u3002\u5df2\u4ece\u6267\u884c\u8bb0\u5f55\u6c47\u603b\uff1a\u5b50\u4efb\u52a1\u7ed3\u675f 1 \u9879\uff0c\u5f15\u64ce\u63a5\u53d7\u884c\u52a8 0 \u6b21\uff0c\u8bb0\u5f55\u56fe\u67e5\u8be2 1 \u6b21\u3002",
+            "completedTasks": 1,
+            "acceptedActions": 0,
+            "queryCount": 1,
+            "evidenceSequences": [
+              116
+            ]
+          },
+          "childTaskIds": [
+            "be9d313e-284d-4b24-8106-fbc2e3dcfab4:device-33"
+          ],
+          "reportSource": "ENGINE_FALLBACK"
+        },
+        "taskId": "be9d313e-284d-4b24-8106-fbc2e3dcfab4",
+        "parentTaskId": "",
+        "status": "SUCCEEDED"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 123,
+      "agentId": "s6-master",
+      "eventType": "MASTER_REVIEW",
+      "simulationTime": 3,
+      "payload": {
+        "reportSource": "ENGINE_FALLBACK",
+        "scopeIds": [
+          "A",
+          "B",
+          "C",
+          "E",
+          "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136"
+        ],
+        "taskId": "be9d313e-284d-4b24-8106-fbc2e3dcfab4",
+        "report": {
+          "summary": "\u4e3b Agent \u672a\u8fd4\u56de\u6709\u6548\u7684\u7ed3\u6784\u5316\u62a5\u544a\u3002\u5df2\u4ece\u6267\u884c\u8bb0\u5f55\u6c47\u603b\uff1a\u5b50\u4efb\u52a1\u7ed3\u675f 1 \u9879\uff0c\u5f15\u64ce\u63a5\u53d7\u884c\u52a8 0 \u6b21\uff0c\u8bb0\u5f55\u56fe\u67e5\u8be2 1 \u6b21\u3002",
+          "completedTasks": 1,
+          "acceptedActions": 0,
+          "queryCount": 1,
+          "evidenceSequences": [
+            116
+          ]
+        },
+        "version": 6
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 124,
+      "agentId": null,
+      "eventType": "REASONING_ROUND_FINISHED",
+      "simulationTime": 3,
+      "payload": {
+        "inputVersion": 6,
+        "stateVersion": 6,
+        "round": 2,
+        "coverageRevision": 54
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 125,
+      "agentId": null,
+      "eventType": "SCENARIO_EVALUATED",
+      "simulationTime": 3,
+      "payload": {
+        "queueState": "HORIZON_REACHED",
+        "pendingWork": 0,
+        "outcome": {
+          "result": "NO_CONDITIONS",
+          "evaluatedRound": 2,
+          "version": 6,
+          "conditions": []
+        },
+        "objectiveStatus": "ANSWERED"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 126,
+      "agentId": null,
+      "eventType": "RUN_COMPLETED",
+      "simulationTime": 3,
+      "payload": {
+        "queueState": "HORIZON_REACHED",
+        "reasonCode": "OBJECTIVE_REVIEW_COMPLETED",
+        "pendingWork": 0,
+        "objectiveStatus": "ANSWERED"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 127,
+      "agentId": "s6-master",
+      "eventType": "MODEL_REQUESTED",
+      "simulationTime": 3,
+      "payload": {
+        "requestNumber": 19,
+        "reservedOutputTokens": 4096,
+        "modelMode": "LLM",
+        "taskId": "objective-review",
+        "modelId": "b46a854c-f962-44af-ad93-e3535c8e4576"
+      }
+    },
+    {
+      "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+      "sequence": 128,
+      "agentId": "s6-master",
+      "eventType": "OBJECTIVE_REVIEWED",
+      "simulationTime": 3,
+      "payload": {
+        "status": "AVAILABLE",
+        "review": {
+          "conclusion": "\u5df2\u89c2\u6d4b\u5f53\u524d\u6388\u6743\u8fd0\u884c\u56fe\u8c31\u4e2d\u7684\u5bf9\u8c61 C\u3002\u5916\u90e8\u5168\u91cf\u6570\u636e\u672a\u9a8c\u8bc1\u3002",
+          "evidenceSequences": [
+            120
+          ],
+          "limitations": "\u7ed3\u8bba\u4ec5\u9002\u7528\u4e8e\u5f53\u524d\u6388\u6743\u56fe\u8c31\u53ca\u5df2\u9a8c\u8bc1\u7684\u67e5\u8be2\u8303\u56f4\u3002",
+          "history": null,
+          "finalState": null
+        },
+        "mode": "LLM",
+        "round": 2,
+        "version": 6
+      }
+    }
+  ],
+  "claims": {
+    "initialVersion": 0,
+    "initialCoverageRevision": 0,
+    "requests": [
+      {
+        "id": "request:42c49e2f1c9805324b9e6951e184fdc8195e8e0fad8f0b7a0a942e729f3e9e30",
+        "round": 1,
+        "due": 1,
+        "created": 26,
+        "claimed": 30,
+        "lease": null,
+        "version": 3,
+        "coverage": 54,
+        "attempts": 2,
+        "agentId": "s6-master",
+        "inherited": false
+      }
+    ]
+  },
+  "lifecycle": {
+    "tasks": [
+      {
+        "id": "6b96f2e8-59da-439d-ac0d-430c097efdea",
+        "parent": null,
+        "actor": "s6-master",
+        "round": 1,
+        "status": "SUCCEEDED",
+        "input": 3,
+        "output": 4,
+        "started": 57,
+        "completed": 73,
+        "request": {
+          "goal": "Investigate the service loss and available backup",
+          "scopeIds": [
+            "A",
+            "B",
+            "C"
+          ],
+          "allowedActions": [
+            "ACTIVATE_BACKUP_D"
+          ],
+          "inputEventId": null
+        }
+      },
+      {
+        "id": "6b96f2e8-59da-439d-ac0d-430c097efdea:device-28",
+        "parent": "6b96f2e8-59da-439d-ac0d-430c097efdea",
+        "actor": "s6-action",
+        "round": 1,
+        "status": "SUCCEEDED",
+        "input": 3,
+        "output": 4,
+        "started": 60,
+        "completed": 71,
+        "request": {
+          "goal": "Activate approved backup D locally at T1",
+          "scopeIds": [],
+          "allowedActions": [],
+          "inputEventId": null
+        }
+      },
+      {
+        "id": "be9d313e-284d-4b24-8106-fbc2e3dcfab4",
+        "parent": null,
+        "actor": "s6-master",
+        "round": 2,
+        "status": "SUCCEEDED",
+        "input": 6,
+        "output": 6,
+        "started": 111,
+        "completed": 122,
+        "request": {
+          "goal": "At tick 3, observe C in the current authorized run graph.",
+          "scopeIds": [],
+          "allowedActions": [],
+          "inputEventId": null
+        }
+      },
+      {
+        "id": "be9d313e-284d-4b24-8106-fbc2e3dcfab4:device-33",
+        "parent": "be9d313e-284d-4b24-8106-fbc2e3dcfab4",
+        "actor": "s6-query",
+        "round": 2,
+        "status": "SUCCEEDED",
+        "input": 6,
+        "output": 6,
+        "started": 114,
+        "completed": 118,
+        "request": {
+          "goal": "Observe committed C at T3",
+          "scopeIds": [],
+          "allowedActions": [],
+          "inputEventId": null
+        }
+      },
+      {
+        "id": "e3f65ab2-bf88-4efe-aee1-18045ae778db",
+        "parent": null,
+        "actor": "s6-master",
+        "round": 1,
+        "status": "SUCCEEDED",
+        "input": 2,
+        "output": 2,
+        "started": 32,
+        "completed": 50,
+        "request": {
+          "goal": "Investigate the service loss and available backup",
+          "scopeIds": [
+            "A",
+            "B",
+            "C"
+          ],
+          "allowedActions": [
+            "ACTIVATE_BACKUP_D"
+          ],
+          "inputEventId": null
+        }
+      },
+      {
+        "id": "e3f65ab2-bf88-4efe-aee1-18045ae778db:device-20",
+        "parent": "e3f65ab2-bf88-4efe-aee1-18045ae778db",
+        "actor": "s6-query",
+        "round": 1,
+        "status": "SUCCEEDED",
+        "input": 2,
+        "output": 2,
+        "started": 35,
+        "completed": 39,
+        "request": {
+          "goal": "Read device A/B/C dependency at T1",
+          "scopeIds": [],
+          "allowedActions": [],
+          "inputEventId": null
+        }
+      },
+      {
+        "id": "e3f65ab2-bf88-4efe-aee1-18045ae778db:device-23",
+        "parent": "e3f65ab2-bf88-4efe-aee1-18045ae778db",
+        "actor": "s6-provider-query",
+        "round": 1,
+        "status": "NO_EVIDENCE",
+        "input": 2,
+        "output": 2,
+        "started": 42,
+        "completed": 48,
+        "request": {
+          "goal": "Read backup-D and its link to process-C",
+          "scopeIds": [],
+          "allowedActions": [],
+          "inputEventId": null
+        }
+      }
+    ],
+    "imports": [
+      {
+        "id": "3c4aa5f8-1274-48e4-9397-6e93b378d789",
+        "provider": "s6-device-readonly-fixture",
+        "sequence": 54,
+        "identities": {
+          "entities": {
+            "process-C": "C",
+            "backup-D": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136"
+          },
+          "relations": {
+            "backup-link-D-C": "kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3"
+          }
+        },
+        "receipt": {
+          "receiptId": "3c4aa5f8-1274-48e4-9397-6e93b378d789",
+          "providerCode": "s6-device-readonly-fixture",
+          "sourceVersion": "s6-device-source-r1",
+          "fetchedAt": "2026-01-01T00:00:00Z",
+          "mappingRevision": 1,
+          "eventSequence": 54,
+          "simulationTime": 1,
+          "stateVersion": 3,
+          "changed": true,
+          "coverage": {
+            "queryScope": "AUTHORIZED_EXTERNAL_TASK",
+            "completeness": "PARTIAL",
+            "truncated": false,
+            "hasMore": false
+          },
+          "changedFields": {
+            "relation:kg_0096a338ebbfda73d27d824afe46dd7d7ff77f3cd979df7db05d6fbeebbeb3e3": [],
+            "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136": [
+              "status"
+            ]
+          },
+          "conflicts": [],
+          "importedBalanceMinor": {},
+          "readers": {
+            "s6-master": [
+              "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136"
+            ],
+            "s6-action": [
+              "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136"
+            ],
+            "s6-provider-query": [
+              "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136"
+            ]
+          },
+          "actionRoles": {
+            "s6-action": [
+              "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136"
+            ]
+          }
+        }
+      }
+    ],
+    "actions": [
+      {
+        "command": "task:6b96f2e8-59da-439d-ac0d-430c097efdea:device-28",
+        "actionRunId": "a1b51443-2a07-4c1a-be99-214e0166ec69",
+        "origin": "AGENT_ACTION",
+        "time": 1,
+        "version": 4,
+        "request": {
+          "actorId": "s6-action",
+          "decision": {
+            "actionType": "ACTIVATE_BACKUP_D",
+            "targetId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136",
+            "parameters": {},
+            "reason": "Enable approved backup D",
+            "targetKind": "ENTITY"
+          },
+          "inputEventId": null
+        }
+      },
+      {
+        "command": "auto:a6dd8dc95773034260549de26cde062b1884f4ff8442bc657a37e4f4261500b7",
+        "actionRunId": "57569629-8ba0-4bd4-acf8-c5c8459da252",
+        "origin": "SYSTEM_RULE",
+        "time": 1,
+        "version": 2,
+        "request": {
+          "actorId": "rule:04eed9c7-8a80-4b02-9063-c3c717a798fc",
+          "decision": {
+            "actionType": "FAIL_B",
+            "targetId": "B",
+            "parameters": {},
+            "reason": "Triggered by rule",
+            "targetKind": "ENTITY"
+          },
+          "inputEventId": null,
+          "cause": {
+            "causeEventRef": {
+              "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+              "sequence": 6
+            },
+            "ruleId": "04eed9c7-8a80-4b02-9063-c3c717a798fc",
+            "ruleRevision": 1,
+            "causeDepth": 1,
+            "correlationId": "9d310b31-a1b0-47b4-bcaf-5b127c00e127"
+          }
+        }
+      },
+      {
+        "command": "auto:be70981b8360795fff55486221546df111535b0709d372d3a31253f71c7eeb26",
+        "actionRunId": "326b9de0-04eb-466a-aedf-eb49fc60bd69",
+        "origin": "SYSTEM_RULE",
+        "time": 2,
+        "version": 6,
+        "request": {
+          "actorId": "rule:e8f242c2-62e7-40f1-bbc5-31c0313e12ca",
+          "decision": {
+            "actionType": "RESTORE_C",
+            "targetId": "C",
+            "parameters": {},
+            "reason": "Triggered by rule",
+            "targetKind": "ENTITY"
+          },
+          "inputEventId": null,
+          "cause": {
+            "causeEventRef": {
+              "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+              "sequence": 67
+            },
+            "ruleId": "e8f242c2-62e7-40f1-bbc5-31c0313e12ca",
+            "ruleRevision": 1,
+            "causeDepth": 1,
+            "correlationId": "a1b51443-2a07-4c1a-be99-214e0166ec69"
+          }
+        }
+      },
+      {
+        "command": "auto:dfb05d6df7809a2d3af5f71d51b57fdec88e93827bf9121cb6c25e87db1e0663",
+        "actionRunId": "4d527f9e-0d9e-4f87-8e20-e88351085f4b",
+        "origin": "SYSTEM_RULE",
+        "time": 2,
+        "version": 5,
+        "request": {
+          "actorId": "rule:460e2160-d123-496c-9f18-ed59060b819a",
+          "decision": {
+            "actionType": "SETTLE_C",
+            "targetId": "C",
+            "parameters": {},
+            "reason": "Triggered by rule",
+            "targetKind": "ENTITY"
+          },
+          "inputEventId": null,
+          "cause": {
+            "causeEventRef": {
+              "runId": "fb7e6315-4b05-4139-b067-81630138ee1d",
+              "sequence": 18
+            },
+            "ruleId": "460e2160-d123-496c-9f18-ed59060b819a",
+            "ruleRevision": 1,
+            "causeDepth": 2,
+            "correlationId": "9d310b31-a1b0-47b4-bcaf-5b127c00e127"
+          }
+        }
+      },
+      {
+        "command": "s6-device-fault-a",
+        "actionRunId": "9d310b31-a1b0-47b4-bcaf-5b127c00e127",
+        "origin": "USER_INTERVENTION",
+        "time": 0,
+        "version": 1,
+        "request": {
+          "actorId": "s6-operator",
+          "decision": {
+            "actionType": "FAIL_A",
+            "targetId": "A",
+            "parameters": {},
+            "reason": "T0 fault",
+            "targetKind": "ENTITY"
+          },
+          "inputEventId": null,
+          "expectedVersion": 0
+        }
+      }
+    ],
+    "objective": {
+      "schemaVersion": 1,
+      "parserVersion": 1,
+      "objectiveSha256": "2e62994879e940699f1b11025680ca5910fe4c46746b910a586dd35637cf48c7",
+      "resolution": "RESOLVED",
+      "scope": "RUN_GRAPH",
+      "completeness": "QUERY",
+      "proof": "OBJECT_OBSERVATION",
+      "binding": {
+        "entityId": "C"
+      },
+      "timing": {
+        "observationTick": 3
+      }
+    },
+    "coverageRevision": 54,
+    "operators": [
+      "s6-operator"
+    ],
+    "agents": [
+      {
+        "id": "s6-master",
+        "allowedActions": [],
+        "visibleEntityIds": [
+          "A",
+          "B",
+          "C",
+          "E"
+        ]
+      },
+      {
+        "id": "s6-query",
+        "allowedActions": [],
+        "visibleEntityIds": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      {
+        "id": "s6-provider-query",
+        "allowedActions": [],
+        "visibleEntityIds": [
+          "C"
+        ]
+      },
+      {
+        "id": "s6-action",
+        "allowedActions": [
+          "ACTIVATE_BACKUP_D"
+        ],
+        "visibleEntityIds": [
+          "C"
+        ]
+      },
+      {
+        "id": "s6-operator",
+        "allowedActions": [
+          "FAIL_A"
+        ],
+        "visibleEntityIds": [
+          "A"
+        ]
+      },
+      {
+        "id": "s6-unrelated",
+        "allowedActions": [],
+        "visibleEntityIds": [
+          "E"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "id": "460e2160-d123-496c-9f18-ed59060b819a",
+        "name": "settle-c",
+        "revision": 1
+      },
+      {
+        "id": "04eed9c7-8a80-4b02-9063-c3c717a798fc",
+        "name": "propagate-b",
+        "revision": 1
+      },
+      {
+        "id": "1b8f4ec7-aa19-40b5-8b0d-cd6e8669c26f",
+        "name": "request-backup",
+        "revision": 1
+      },
+      {
+        "id": "e8f242c2-62e7-40f1-bbc5-31c0313e12ca",
+        "name": "restore-c",
+        "revision": 1
+      }
+    ],
+    "candidates": [
+      {
+        "id": "3c4aa5f8-1274-48e4-9397-6e93b378d789",
+        "provider": "s6-device-readonly-fixture",
+        "actor": "s6-provider-query",
+        "version": 2,
+        "task": "e3f65ab2-bf88-4efe-aee1-18045ae778db:device-23",
+        "coverage": 0,
+        "requested": 1
+      }
+    ]
+  },
+  "journalSha256": "bfed04d8ff6c1ad1240de786cd8bc5e2637a46f4c95b593eee49a1283722bf21"
+}

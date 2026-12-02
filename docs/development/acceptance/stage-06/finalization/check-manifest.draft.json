@@ -9531,22 +9531,22 @@
                 "timeline": true
               },
               "objectName": {
-                "selector": null
+                "selector": ":is([data-testid=\"candidate-object-name\"], [data-testid=\"object-name\"])"
               },
               "proofEndpoint": {
-                "selector": null
+                "selector": "[data-testid=proof-endpoint]"
               },
               "proofOperation": {
-                "selector": null
+                "selector": "[data-testid=proof-operation]"
               },
               "proofResolution": {
-                "selector": null
+                "selector": "[data-testid=proof-resolution]"
               },
               "proofScope": {
-                "selector": null
+                "selector": "[data-testid=proof-scope]"
               },
               "workflowLabel": {
-                "selector": null
+                "selector": "[data-testid='selected-event-details'] [data-testid='workflow-label']"
               }
             }
           },
@@ -10742,7 +10742,7 @@
                 "timeline": true
               },
               "objectName": {
-                "selector": null
+                "selector": "[data-testid=object-name]"
               },
               "proofEndpoint": {
                 "selector": null
@@ -12294,7 +12294,8 @@
                     "RULE_MATCH_RECORDED",
                     "REASONING_REQUEST_CLAIMED"
                   ],
-                  "lifecycle": "through-activation"
+                  "lifecycle": "through-activation",
+                  "evaluation": "committed-local-review-t3"
                 }
               },
               "s6-35-observed": {
@@ -13047,7 +13048,8 @@
                     "RULE_MATCH_RECORDED",
                     "REASONING_REQUEST_CLAIMED"
                   ],
-                  "lifecycle": "through-activation"
+                  "lifecycle": "through-activation",
+                  "evaluation": "committed-local-review-t3"
                 }
               },
               "s6-36-same-baseline-fork": {
@@ -14966,7 +14968,8 @@
                     "RULE_MATCH_RECORDED",
                     "REASONING_REQUEST_CLAIMED"
                   ],
-                  "lifecycle": "through-activation"
+                  "lifecycle": "through-activation",
+                  "evaluation": "committed-local-review-t3"
                 }
               },
               "e2e-n-device-drive-and-fork": {
@@ -16664,7 +16667,8 @@
                     "RULE_MATCH_RECORDED",
                     "REASONING_REQUEST_CLAIMED"
                   ],
-                  "lifecycle": "through-activation"
+                  "lifecycle": "through-activation",
+                  "evaluation": "committed-local-review-t3"
                 }
               },
               "s6-35-device-A-B-C-D-E": {
@@ -17417,7 +17421,8 @@
                     "RULE_MATCH_RECORDED",
                     "REASONING_REQUEST_CLAIMED"
                   ],
-                  "lifecycle": "through-activation"
+                  "lifecycle": "through-activation",
+                  "evaluation": "committed-local-review-t3"
                 }
               },
               "s6-35-deterministic-rule-without-model": {
@@ -18742,7 +18747,10 @@
         "fixtures": {
           "review-fixtures/stage-06/jvm-recovery.py": "272466633549f0775c50876d2d61a5c1db69ed3f4336363551c8900866fc7d86",
           "scripts/acceptance/stage6_product_recovery_fixture.py": "bef1fa3f22f2fe6f404ca943a0ec66ae49ddfed0e182a8d114f295df5d24b4e9",
-          "docs/development/acceptance/stage-06/6a/fixtures/jvm-request-recovery.py": "553802446b4c4a2690c3a053cb4168358585b2fc8c12adb277ebdea127f494d1"
+          "docs/development/acceptance/stage-06/6a/fixtures/jvm-request-recovery.py": "553802446b4c4a2690c3a053cb4168358585b2fc8c12adb277ebdea127f494d1",
+          "review-fixtures/stage-06/approval-recovery.py": "af65c7bae2eae2074a1a7c05eb457a69cd63889e14afe044d0d5dc60e28a62a6",
+          "review-fixtures/stage-06/recovery-approval-branches.py": "2c7e321e21b38f58d1fcf98c3ac5904abec28dbc51385188d0e1889336c334cf",
+          "backend/bootstart/src/test/java/com/trs/studio/ReviewerStage6LateProposalTest.java": "ec1c3aa55641174b8c0d4b274fba3eb7c76d690fc71b3a3d4ee0380c8d8d4799"
         },
         "outputs": {
           "ASSERTIONS": [
@@ -22726,24 +22734,24 @@
     "evidenceContractVersion": 2,
     "infrastructure": {
       "schemaVersion": 1,
-      "commit": "0c70f5bce3fa69ab3a42261175b00db91013a377",
+      "commit": "765aab0c495d0f27be3e922d81f5ab8e9d3af625",
       "files": {
-        "scripts/acceptance/capture_stage6.py": "058770f03cd298c8819740c1a3039ce56be37788e8d1cdfc894b45cc88e92518",
-        "scripts/acceptance/stage6_binding.py": "449b0a3b14983d72566ca4d182da458762078fbb55b5cd1afca960db61a6c2c1",
+        "scripts/acceptance/capture_stage6.py": "462814395cb8a145f31374f46a9972af94ea69115f7454196dcd985ab035fb63",
+        "scripts/acceptance/stage6_binding.py": "2d056cf864a45765324bb6b022dce7b4030295d5fa2fa9691d05af91edd7390a",
         "scripts/acceptance/stage6_browser_observe.mjs": "40c765be57c586a85a6da272929730c2eef85bc58a4840498d0ebf5828c057cf",
-        "scripts/acceptance/stage6_evidence.py": "f9cf00a71b7bbd0e9aab6e7f1683654ddcfda0491365dd9325cfb75ecb6a6020",
-        "scripts/acceptance/stage6_gate.py": "53ff838bfd4289b17bc666e11bfd934031bbbe333a3b2dbbbd4c71e9fbb139b6",
+        "scripts/acceptance/stage6_evidence.py": "6b563eebb502b7302b377fab0f009a538f5a1e5bc3b15bd964c05b2c303278cc",
+        "scripts/acceptance/stage6_gate.py": "5417264b1e48814ac395537e937b4c42f4321374905d913612a2a7491577f198",
         "scripts/acceptance/stage6_infra_smoke.py": "da53335da494f78a42891f8360659910452e1bc2266be68e87203b5efb71b759",
         "scripts/acceptance/stage6_observe.py": "5a3d7d0a4072f04b49ff903af2ae5020b5cee0b6c88521b1e0bd96aa39b9effa",
-        "scripts/acceptance/stage6_product.py": "aa08365353bfea0b939c26738e0bea816c5143309be306b12812c7b94bede6fd",
+        "scripts/acceptance/stage6_product.py": "1bea75c8dd0678d075aa480b4e9aacaf677d49d606c230aec61c33b412df3bf0",
         "scripts/acceptance/stage6_product_proxy.py": "22a521b7ad51f8639e39ee7efef7b463b1109a64be18f92da398f3effba82fcd",
         "scripts/acceptance/stage6_verifications.json": "3c67e213df591ad3822ecf19f249f393d9f41ff05d6c491d84fa0ec28fd10215",
         "scripts/acceptance/stage_gate.py": "08c878ee60efb1f92fc53b797885194f476d4494cb1169c06c2324147ab8385b",
-        "scripts/acceptance/test_stage6_binding.py": "9786718c178d431fb281950f20741ef7632ce3cbf2f672d5551f01496a5e5f1d",
+        "scripts/acceptance/test_stage6_binding.py": "3eda2d77ce4b511619fc365f368853ca1602d98e70a462f1ab72fdc97e45fd46",
         "scripts/acceptance/test_stage6_capture.py": "aa1a29353bc496300c02e76eaef6cb0f7845a204fe6fceee204e1ac002663db6",
         "scripts/acceptance/test_stage6_evidence.py": "0805f2c7bc0ca3c75b46218ead6ee886197318254429d1d8114c6998197a5f95",
         "scripts/acceptance/test_stage6_gate.py": "66395671c2b86f632d0134d89fa6207d4c1aa7be8852acd26b1a092e559f74a8",
-        "scripts/acceptance/test_stage6_product.py": "a03057be7ee7072215f179d4f1dcc52ab1eb2b78aa51a5417fdfed555e9a4801",
+        "scripts/acceptance/test_stage6_product.py": "86ac7ac275f74e96a3e3acf49a9e0ef25a393f78ba4a0845ae3d29fc3a1b9d88",
         "scripts/acceptance/test_stage6_redesign.py": "7c832d760fa7db6cf06cd80e178bf18bbe82df4264522946494a1a421a54b604",
         "scripts/acceptance/test_stage_gate.py": "4c38a5e061d8758f9f1e3154c4a080149d4cbc521c50c4a5f99259918e1a2905"
       }
