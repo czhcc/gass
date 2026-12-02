@@ -1,0 +1,1094 @@
+{
+  "before": {
+    "run": "086cce5d-fd33-48fb-8911-bffc43d6a581",
+    "time": 0,
+    "version": 1,
+    "state": [
+      {
+        "id": "account_a",
+        "type": "BANK_ACCOUNT",
+        "name": "\u8d26\u6237 A",
+        "properties": {
+          "balanceMinor": 1000000000,
+          "currency": "CNY"
+        }
+      },
+      {
+        "id": "account_b",
+        "type": "BANK_ACCOUNT",
+        "name": "\u8d26\u6237 B",
+        "properties": {
+          "balanceMinor": 200000000,
+          "currency": "CNY"
+        }
+      },
+      {
+        "id": "kg_f93b806252e425d97e77bc4b6bfef6b4c1732b9144f3c21f2440f96764134fc8",
+        "type": "BANK_ACCOUNT",
+        "name": "Bank compatibility C",
+        "properties": {
+          "balanceMinor": 5000,
+          "currency": "CNY"
+        }
+      }
+    ],
+    "requests": [],
+    "receipts": [],
+    "events": [
+      {
+        "sequence": 1,
+        "eventType": "RUN_STARTED",
+        "simulationTime": 0,
+        "payload": {
+          "outputVersion": 0,
+          "status": "PAUSED",
+          "mode": "EVENT_DRIVEN",
+          "actionOrigin": "INITIALIZATION"
+        }
+      },
+      {
+        "sequence": 2,
+        "eventType": "EXTERNAL_GRAPH_QUERY",
+        "simulationTime": 0,
+        "payload": {
+          "actor": "admin",
+          "candidateId": "35226e48-a92b-472c-a2e1-7a91fd16d0b1",
+          "providerCode": "stage6-bank-compatibility-readonly",
+          "fetchedAt": "2026-01-01T00:00:00Z",
+          "sourceVersion": "stage6-bank-r1",
+          "coverage": {
+            "queryScope": "single account",
+            "completeness": "PARTIAL",
+            "truncated": false,
+            "hasMore": false
+          },
+          "inputVersion": 0
+        }
+      },
+      {
+        "sequence": 3,
+        "eventType": "WORLD_EXPANDED",
+        "simulationTime": 0,
+        "payload": {
+          "version": 1,
+          "approvedBy": "admin",
+          "changed": true,
+          "origin": "EXTERNAL_IMPORT",
+          "providerCode": "stage6-bank-compatibility-readonly",
+          "receiptId": "35226e48-a92b-472c-a2e1-7a91fd16d0b1"
+        }
+      }
+    ]
+  },
+  "transfer": {
+    "run": "086cce5d-fd33-48fb-8911-bffc43d6a581",
+    "time": 0,
+    "version": 2,
+    "state": [
+      {
+        "id": "account_a",
+        "type": "BANK_ACCOUNT",
+        "name": "\u8d26\u6237 A",
+        "properties": {
+          "balanceMinor": 1000000001,
+          "currency": "CNY",
+          "balanceEvidence": "SIMULATED"
+        }
+      },
+      {
+        "id": "account_b",
+        "type": "BANK_ACCOUNT",
+        "name": "\u8d26\u6237 B",
+        "properties": {
+          "balanceMinor": 200000000,
+          "currency": "CNY"
+        }
+      },
+      {
+        "id": "kg_f93b806252e425d97e77bc4b6bfef6b4c1732b9144f3c21f2440f96764134fc8",
+        "type": "BANK_ACCOUNT",
+        "name": "Bank compatibility C",
+        "properties": {
+          "balanceMinor": 4999,
+          "currency": "CNY",
+          "balanceEvidence": "SIMULATED"
+        }
+      },
+      {
+        "id": "transaction_2",
+        "type": "TRANSACTION",
+        "name": "\u6a21\u62df\u8f6c\u8d26 / Simulated transfer",
+        "properties": {
+          "sourceId": "kg_f93b806252e425d97e77bc4b6bfef6b4c1732b9144f3c21f2440f96764134fc8",
+          "currency": "CNY",
+          "amountMinor": 1,
+          "evidence": "SIMULATED",
+          "targetId": "account_a"
+        }
+      }
+    ],
+    "requests": [],
+    "receipts": [
+      {
+        "sequence": 6,
+        "action": "TRANSFER",
+        "origin": "USER_INTERVENTION",
+        "outputVersion": 2,
+        "simulationTime": 0
+      }
+    ],
+    "events": [
+      {
+        "sequence": 1,
+        "eventType": "RUN_STARTED",
+        "simulationTime": 0,
+        "payload": {
+          "outputVersion": 0,
+          "status": "PAUSED",
+          "mode": "EVENT_DRIVEN",
+          "actionOrigin": "INITIALIZATION"
+        }
+      },
+      {
+        "sequence": 2,
+        "eventType": "EXTERNAL_GRAPH_QUERY",
+        "simulationTime": 0,
+        "payload": {
+          "actor": "admin",
+          "candidateId": "35226e48-a92b-472c-a2e1-7a91fd16d0b1",
+          "providerCode": "stage6-bank-compatibility-readonly",
+          "fetchedAt": "2026-01-01T00:00:00Z",
+          "sourceVersion": "stage6-bank-r1",
+          "coverage": {
+            "queryScope": "single account",
+            "completeness": "PARTIAL",
+            "truncated": false,
+            "hasMore": false
+          },
+          "inputVersion": 0
+        }
+      },
+      {
+        "sequence": 3,
+        "eventType": "WORLD_EXPANDED",
+        "simulationTime": 0,
+        "payload": {
+          "version": 1,
+          "approvedBy": "admin",
+          "changed": true,
+          "origin": "EXTERNAL_IMPORT",
+          "providerCode": "stage6-bank-compatibility-readonly",
+          "receiptId": "35226e48-a92b-472c-a2e1-7a91fd16d0b1"
+        }
+      },
+      {
+        "sequence": 4,
+        "eventType": "USER_INTERVENTION",
+        "simulationTime": 0,
+        "payload": {
+          "runId": "086cce5d-fd33-48fb-8911-bffc43d6a581",
+          "actionRunId": "9d15e058-03f5-4398-8cc7-c4926859d0a9",
+          "commandId": "one-cent",
+          "actorId": "bank",
+          "actionOrigin": "USER_INTERVENTION",
+          "inputVersion": 1,
+          "outputVersion": 2,
+          "relatedIds": [
+            "account_a",
+            "kg_f93b806252e425d97e77bc4b6bfef6b4c1732b9144f3c21f2440f96764134fc8",
+            "transaction_2"
+          ],
+          "decision": {
+            "actionType": "TRANSFER",
+            "targetId": "account_a",
+            "parameters": {
+              "sourceId": "kg_f93b806252e425d97e77bc4b6bfef6b4c1732b9144f3c21f2440f96764134fc8",
+              "amount": "0.01",
+              "currency": "CNY"
+            },
+            "reason": "One cent",
+            "targetKind": "ENTITY"
+          },
+          "evidence": "HYPOTHESIS",
+          "origin": "USER"
+        }
+      },
+      {
+        "sequence": 5,
+        "eventType": "ACTION_PROPOSED",
+        "simulationTime": 0,
+        "payload": {
+          "runId": "086cce5d-fd33-48fb-8911-bffc43d6a581",
+          "actionRunId": "9d15e058-03f5-4398-8cc7-c4926859d0a9",
+          "commandId": "one-cent",
+          "actorId": "bank",
+          "actionOrigin": "USER_INTERVENTION",
+          "inputVersion": 1,
+          "outputVersion": 2,
+          "relatedIds": [
+            "account_a",
+            "kg_f93b806252e425d97e77bc4b6bfef6b4c1732b9144f3c21f2440f96764134fc8",
+            "transaction_2"
+          ],
+          "action": {
+            "actionType": "TRANSFER",
+            "targetId": "account_a",
+            "parameters": {
+              "sourceId": "kg_f93b806252e425d97e77bc4b6bfef6b4c1732b9144f3c21f2440f96764134fc8",
+              "amount": "0.01",
+              "currency": "CNY"
+            },
+            "reason": "One cent",
+            "targetKind": "ENTITY"
+          }
+        }
+      },
+      {
+        "sequence": 6,
+        "eventType": "ACTION_ACCEPTED",
+        "simulationTime": 0,
+        "payload": {
+          "runId": "086cce5d-fd33-48fb-8911-bffc43d6a581",
+          "actionRunId": "9d15e058-03f5-4398-8cc7-c4926859d0a9",
+          "commandId": "one-cent",
+          "actorId": "bank",
+          "actionOrigin": "USER_INTERVENTION",
+          "inputVersion": 1,
+          "outputVersion": 2,
+          "relatedIds": [
+            "account_a",
+            "kg_f93b806252e425d97e77bc4b6bfef6b4c1732b9144f3c21f2440f96764134fc8",
+            "transaction_2"
+          ],
+          "reason": "Declarative CEL action committed as SIMULATED",
+          "code": "ACTION_ACCEPTED",
+          "targetKind": "ENTITY",
+          "targetId": "account_a",
+          "affectedRelationIds": [],
+          "actionType": "TRANSFER"
+        }
+      },
+      {
+        "sequence": 7,
+        "eventType": "WORLD_STATE_CHANGED",
+        "simulationTime": 0,
+        "payload": {
+          "runId": "086cce5d-fd33-48fb-8911-bffc43d6a581",
+          "actionRunId": "9d15e058-03f5-4398-8cc7-c4926859d0a9",
+          "commandId": "one-cent",
+          "actorId": "bank",
+          "actionOrigin": "USER_INTERVENTION",
+          "inputVersion": 1,
+          "outputVersion": 2,
+          "relatedIds": [
+            "account_a",
+            "kg_f93b806252e425d97e77bc4b6bfef6b4c1732b9144f3c21f2440f96764134fc8",
+            "transaction_2"
+          ],
+          "after": {
+            "runId": "086cce5d-fd33-48fb-8911-bffc43d6a581",
+            "simulationTime": 0,
+            "version": 2,
+            "entities": [
+              {
+                "id": "account_a",
+                "type": "BANK_ACCOUNT",
+                "name": "\u8d26\u6237 A",
+                "properties": {
+                  "balanceMinor": 1000000001,
+                  "currency": "CNY",
+                  "balanceEvidence": "SIMULATED"
+                }
+              },
+              {
+                "id": "account_b",
+                "type": "BANK_ACCOUNT",
+                "name": "\u8d26\u6237 B",
+                "properties": {
+                  "balanceMinor": 200000000,
+                  "currency": "CNY"
+                }
+              },
+              {
+                "id": "kg_f93b806252e425d97e77bc4b6bfef6b4c1732b9144f3c21f2440f96764134fc8",
+                "type": "BANK_ACCOUNT",
+                "name": "Bank compatibility C",
+                "properties": {
+                  "balanceMinor": 4999,
+                  "currency": "CNY",
+                  "balanceEvidence": "SIMULATED"
+                }
+              },
+              {
+                "id": "transaction_2",
+                "type": "TRANSACTION",
+                "name": "\u6a21\u62df\u8f6c\u8d26 / Simulated transfer",
+                "properties": {
+                  "sourceId": "kg_f93b806252e425d97e77bc4b6bfef6b4c1732b9144f3c21f2440f96764134fc8",
+                  "currency": "CNY",
+                  "amountMinor": 1,
+                  "evidence": "SIMULATED",
+                  "targetId": "account_a"
+                }
+              }
+            ],
+            "relations": [
+              {
+                "id": "transfer_ab",
+                "sourceId": "account_a",
+                "targetId": "account_b",
+                "relationType": "TRANSFER_TO",
+                "properties": {},
+                "enabled": true,
+                "evidence": "FACT",
+                "source": "example input"
+              }
+            ]
+          },
+          "before": {
+            "runId": "086cce5d-fd33-48fb-8911-bffc43d6a581",
+            "simulationTime": 0,
+            "version": 1,
+            "entities": [
+              {
+                "id": "account_a",
+                "type": "BANK_ACCOUNT",
+                "name": "\u8d26\u6237 A",
+                "properties": {
+                  "balanceMinor": 1000000000,
+                  "currency": "CNY"
+                }
+              },
+              {
+                "id": "account_b",
+                "type": "BANK_ACCOUNT",
+                "name": "\u8d26\u6237 B",
+                "properties": {
+                  "balanceMinor": 200000000,
+                  "currency": "CNY"
+                }
+              },
+              {
+                "id": "kg_f93b806252e425d97e77bc4b6bfef6b4c1732b9144f3c21f2440f96764134fc8",
+                "type": "BANK_ACCOUNT",
+                "name": "Bank compatibility C",
+                "properties": {
+                  "balanceMinor": 5000,
+                  "currency": "CNY"
+                }
+              }
+            ],
+            "relations": [
+              {
+                "id": "transfer_ab",
+                "sourceId": "account_a",
+                "targetId": "account_b",
+                "relationType": "TRANSFER_TO",
+                "properties": {},
+                "enabled": true,
+                "evidence": "FACT",
+                "source": "example input"
+              }
+            ]
+          },
+          "evidence": "SIMULATED",
+          "version": 2,
+          "stateDiff": [
+            {
+              "kind": "ENTITY",
+              "id": "account_a",
+              "operation": "UPDATED",
+              "fields": [
+                {
+                  "code": "properties.balanceEvidence",
+                  "beforePresent": false,
+                  "before": null,
+                  "afterPresent": true,
+                  "after": "SIMULATED"
+                },
+                {
+                  "code": "properties.balanceMinor",
+                  "beforePresent": true,
+                  "before": 1000000000,
+                  "afterPresent": true,
+                  "after": 1000000001
+                }
+              ]
+            },
+            {
+              "kind": "ENTITY",
+              "id": "kg_f93b806252e425d97e77bc4b6bfef6b4c1732b9144f3c21f2440f96764134fc8",
+              "operation": "UPDATED",
+              "fields": [
+                {
+                  "code": "properties.balanceEvidence",
+                  "beforePresent": false,
+                  "before": null,
+                  "afterPresent": true,
+                  "after": "SIMULATED"
+                },
+                {
+                  "code": "properties.balanceMinor",
+                  "beforePresent": true,
+                  "before": 5000,
+                  "afterPresent": true,
+                  "after": 4999
+                }
+              ]
+            },
+            {
+              "kind": "ENTITY",
+              "id": "transaction_2",
+              "operation": "CREATED",
+              "fields": [
+                {
+                  "code": "name",
+                  "beforePresent": false,
+                  "before": null,
+                  "afterPresent": true,
+                  "after": "\u6a21\u62df\u8f6c\u8d26 / Simulated transfer"
+                },
+                {
+                  "code": "properties.amountMinor",
+                  "beforePresent": false,
+                  "before": null,
+                  "afterPresent": true,
+                  "after": 1
+                },
+                {
+                  "code": "properties.currency",
+                  "beforePresent": false,
+                  "before": null,
+                  "afterPresent": true,
+                  "after": "CNY"
+                },
+                {
+                  "code": "properties.evidence",
+                  "beforePresent": false,
+                  "before": null,
+                  "afterPresent": true,
+                  "after": "SIMULATED"
+                },
+                {
+                  "code": "properties.sourceId",
+                  "beforePresent": false,
+                  "before": null,
+                  "afterPresent": true,
+                  "after": "kg_f93b806252e425d97e77bc4b6bfef6b4c1732b9144f3c21f2440f96764134fc8"
+                },
+                {
+                  "code": "properties.targetId",
+                  "beforePresent": false,
+                  "before": null,
+                  "afterPresent": true,
+                  "after": "account_a"
+                },
+                {
+                  "code": "type",
+                  "beforePresent": false,
+                  "before": null,
+                  "afterPresent": true,
+                  "after": "TRANSACTION"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "afterReimport": {
+    "run": "086cce5d-fd33-48fb-8911-bffc43d6a581",
+    "time": 0,
+    "version": 2,
+    "state": [
+      {
+        "id": "account_a",
+        "type": "BANK_ACCOUNT",
+        "name": "\u8d26\u6237 A",
+        "properties": {
+          "balanceMinor": 1000000001,
+          "currency": "CNY",
+          "balanceEvidence": "SIMULATED"
+        }
+      },
+      {
+        "id": "account_b",
+        "type": "BANK_ACCOUNT",
+        "name": "\u8d26\u6237 B",
+        "properties": {
+          "balanceMinor": 200000000,
+          "currency": "CNY"
+        }
+      },
+      {
+        "id": "kg_f93b806252e425d97e77bc4b6bfef6b4c1732b9144f3c21f2440f96764134fc8",
+        "type": "BANK_ACCOUNT",
+        "name": "Bank compatibility C",
+        "properties": {
+          "balanceMinor": 4999,
+          "currency": "CNY",
+          "balanceEvidence": "SIMULATED"
+        }
+      },
+      {
+        "id": "transaction_2",
+        "type": "TRANSACTION",
+        "name": "\u6a21\u62df\u8f6c\u8d26 / Simulated transfer",
+        "properties": {
+          "sourceId": "kg_f93b806252e425d97e77bc4b6bfef6b4c1732b9144f3c21f2440f96764134fc8",
+          "currency": "CNY",
+          "amountMinor": 1,
+          "evidence": "SIMULATED",
+          "targetId": "account_a"
+        }
+      }
+    ],
+    "requests": [],
+    "receipts": [
+      {
+        "sequence": 6,
+        "action": "TRANSFER",
+        "origin": "USER_INTERVENTION",
+        "outputVersion": 2,
+        "simulationTime": 0
+      }
+    ],
+    "events": [
+      {
+        "sequence": 1,
+        "eventType": "RUN_STARTED",
+        "simulationTime": 0,
+        "payload": {
+          "outputVersion": 0,
+          "status": "PAUSED",
+          "mode": "EVENT_DRIVEN",
+          "actionOrigin": "INITIALIZATION"
+        }
+      },
+      {
+        "sequence": 2,
+        "eventType": "EXTERNAL_GRAPH_QUERY",
+        "simulationTime": 0,
+        "payload": {
+          "actor": "admin",
+          "candidateId": "35226e48-a92b-472c-a2e1-7a91fd16d0b1",
+          "providerCode": "stage6-bank-compatibility-readonly",
+          "fetchedAt": "2026-01-01T00:00:00Z",
+          "sourceVersion": "stage6-bank-r1",
+          "coverage": {
+            "queryScope": "single account",
+            "completeness": "PARTIAL",
+            "truncated": false,
+            "hasMore": false
+          },
+          "inputVersion": 0
+        }
+      },
+      {
+        "sequence": 3,
+        "eventType": "WORLD_EXPANDED",
+        "simulationTime": 0,
+        "payload": {
+          "version": 1,
+          "approvedBy": "admin",
+          "changed": true,
+          "origin": "EXTERNAL_IMPORT",
+          "providerCode": "stage6-bank-compatibility-readonly",
+          "receiptId": "35226e48-a92b-472c-a2e1-7a91fd16d0b1"
+        }
+      },
+      {
+        "sequence": 4,
+        "eventType": "USER_INTERVENTION",
+        "simulationTime": 0,
+        "payload": {
+          "runId": "086cce5d-fd33-48fb-8911-bffc43d6a581",
+          "actionRunId": "9d15e058-03f5-4398-8cc7-c4926859d0a9",
+          "commandId": "one-cent",
+          "actorId": "bank",
+          "actionOrigin": "USER_INTERVENTION",
+          "inputVersion": 1,
+          "outputVersion": 2,
+          "relatedIds": [
+            "account_a",
+            "kg_f93b806252e425d97e77bc4b6bfef6b4c1732b9144f3c21f2440f96764134fc8",
+            "transaction_2"
+          ],
+          "decision": {
+            "actionType": "TRANSFER",
+            "targetId": "account_a",
+            "parameters": {
+              "sourceId": "kg_f93b806252e425d97e77bc4b6bfef6b4c1732b9144f3c21f2440f96764134fc8",
+              "amount": "0.01",
+              "currency": "CNY"
+            },
+            "reason": "One cent",
+            "targetKind": "ENTITY"
+          },
+          "evidence": "HYPOTHESIS",
+          "origin": "USER"
+        }
+      },
+      {
+        "sequence": 5,
+        "eventType": "ACTION_PROPOSED",
+        "simulationTime": 0,
+        "payload": {
+          "runId": "086cce5d-fd33-48fb-8911-bffc43d6a581",
+          "actionRunId": "9d15e058-03f5-4398-8cc7-c4926859d0a9",
+          "commandId": "one-cent",
+          "actorId": "bank",
+          "actionOrigin": "USER_INTERVENTION",
+          "inputVersion": 1,
+          "outputVersion": 2,
+          "relatedIds": [
+            "account_a",
+            "kg_f93b806252e425d97e77bc4b6bfef6b4c1732b9144f3c21f2440f96764134fc8",
+            "transaction_2"
+          ],
+          "action": {
+            "actionType": "TRANSFER",
+            "targetId": "account_a",
+            "parameters": {
+              "sourceId": "kg_f93b806252e425d97e77bc4b6bfef6b4c1732b9144f3c21f2440f96764134fc8",
+              "amount": "0.01",
+              "currency": "CNY"
+            },
+            "reason": "One cent",
+            "targetKind": "ENTITY"
+          }
+        }
+      },
+      {
+        "sequence": 6,
+        "eventType": "ACTION_ACCEPTED",
+        "simulationTime": 0,
+        "payload": {
+          "runId": "086cce5d-fd33-48fb-8911-bffc43d6a581",
+          "actionRunId": "9d15e058-03f5-4398-8cc7-c4926859d0a9",
+          "commandId": "one-cent",
+          "actorId": "bank",
+          "actionOrigin": "USER_INTERVENTION",
+          "inputVersion": 1,
+          "outputVersion": 2,
+          "relatedIds": [
+            "account_a",
+            "kg_f93b806252e425d97e77bc4b6bfef6b4c1732b9144f3c21f2440f96764134fc8",
+            "transaction_2"
+          ],
+          "reason": "Declarative CEL action committed as SIMULATED",
+          "code": "ACTION_ACCEPTED",
+          "targetKind": "ENTITY",
+          "targetId": "account_a",
+          "affectedRelationIds": [],
+          "actionType": "TRANSFER"
+        }
+      },
+      {
+        "sequence": 7,
+        "eventType": "WORLD_STATE_CHANGED",
+        "simulationTime": 0,
+        "payload": {
+          "runId": "086cce5d-fd33-48fb-8911-bffc43d6a581",
+          "actionRunId": "9d15e058-03f5-4398-8cc7-c4926859d0a9",
+          "commandId": "one-cent",
+          "actorId": "bank",
+          "actionOrigin": "USER_INTERVENTION",
+          "inputVersion": 1,
+          "outputVersion": 2,
+          "relatedIds": [
+            "account_a",
+            "kg_f93b806252e425d97e77bc4b6bfef6b4c1732b9144f3c21f2440f96764134fc8",
+            "transaction_2"
+          ],
+          "after": {
+            "runId": "086cce5d-fd33-48fb-8911-bffc43d6a581",
+            "simulationTime": 0,
+            "version": 2,
+            "entities": [
+              {
+                "id": "account_a",
+                "type": "BANK_ACCOUNT",
+                "name": "\u8d26\u6237 A",
+                "properties": {
+                  "balanceMinor": 1000000001,
+                  "currency": "CNY",
+                  "balanceEvidence": "SIMULATED"
+                }
+              },
+              {
+                "id": "account_b",
+                "type": "BANK_ACCOUNT",
+                "name": "\u8d26\u6237 B",
+                "properties": {
+                  "balanceMinor": 200000000,
+                  "currency": "CNY"
+                }
+              },
+              {
+                "id": "kg_f93b806252e425d97e77bc4b6bfef6b4c1732b9144f3c21f2440f96764134fc8",
+                "type": "BANK_ACCOUNT",
+                "name": "Bank compatibility C",
+                "properties": {
+                  "balanceMinor": 4999,
+                  "currency": "CNY",
+                  "balanceEvidence": "SIMULATED"
+                }
+              },
+              {
+                "id": "transaction_2",
+                "type": "TRANSACTION",
+                "name": "\u6a21\u62df\u8f6c\u8d26 / Simulated transfer",
+                "properties": {
+                  "sourceId": "kg_f93b806252e425d97e77bc4b6bfef6b4c1732b9144f3c21f2440f96764134fc8",
+                  "currency": "CNY",
+                  "amountMinor": 1,
+                  "evidence": "SIMULATED",
+                  "targetId": "account_a"
+                }
+              }
+            ],
+            "relations": [
+              {
+                "id": "transfer_ab",
+                "sourceId": "account_a",
+                "targetId": "account_b",
+                "relationType": "TRANSFER_TO",
+                "properties": {},
+                "enabled": true,
+                "evidence": "FACT",
+                "source": "example input"
+              }
+            ]
+          },
+          "before": {
+            "runId": "086cce5d-fd33-48fb-8911-bffc43d6a581",
+            "simulationTime": 0,
+            "version": 1,
+            "entities": [
+              {
+                "id": "account_a",
+                "type": "BANK_ACCOUNT",
+                "name": "\u8d26\u6237 A",
+                "properties": {
+                  "balanceMinor": 1000000000,
+                  "currency": "CNY"
+                }
+              },
+              {
+                "id": "account_b",
+                "type": "BANK_ACCOUNT",
+                "name": "\u8d26\u6237 B",
+                "properties": {
+                  "balanceMinor": 200000000,
+                  "currency": "CNY"
+                }
+              },
+              {
+                "id": "kg_f93b806252e425d97e77bc4b6bfef6b4c1732b9144f3c21f2440f96764134fc8",
+                "type": "BANK_ACCOUNT",
+                "name": "Bank compatibility C",
+                "properties": {
+                  "balanceMinor": 5000,
+                  "currency": "CNY"
+                }
+              }
+            ],
+            "relations": [
+              {
+                "id": "transfer_ab",
+                "sourceId": "account_a",
+                "targetId": "account_b",
+                "relationType": "TRANSFER_TO",
+                "properties": {},
+                "enabled": true,
+                "evidence": "FACT",
+                "source": "example input"
+              }
+            ]
+          },
+          "evidence": "SIMULATED",
+          "version": 2,
+          "stateDiff": [
+            {
+              "kind": "ENTITY",
+              "id": "account_a",
+              "operation": "UPDATED",
+              "fields": [
+                {
+                  "code": "properties.balanceEvidence",
+                  "beforePresent": false,
+                  "before": null,
+                  "afterPresent": true,
+                  "after": "SIMULATED"
+                },
+                {
+                  "code": "properties.balanceMinor",
+                  "beforePresent": true,
+                  "before": 1000000000,
+                  "afterPresent": true,
+                  "after": 1000000001
+                }
+              ]
+            },
+            {
+              "kind": "ENTITY",
+              "id": "kg_f93b806252e425d97e77bc4b6bfef6b4c1732b9144f3c21f2440f96764134fc8",
+              "operation": "UPDATED",
+              "fields": [
+                {
+                  "code": "properties.balanceEvidence",
+                  "beforePresent": false,
+                  "before": null,
+                  "afterPresent": true,
+                  "after": "SIMULATED"
+                },
+                {
+                  "code": "properties.balanceMinor",
+                  "beforePresent": true,
+                  "before": 5000,
+                  "afterPresent": true,
+                  "after": 4999
+                }
+              ]
+            },
+            {
+              "kind": "ENTITY",
+              "id": "transaction_2",
+              "operation": "CREATED",
+              "fields": [
+                {
+                  "code": "name",
+                  "beforePresent": false,
+                  "before": null,
+                  "afterPresent": true,
+                  "after": "\u6a21\u62df\u8f6c\u8d26 / Simulated transfer"
+                },
+                {
+                  "code": "properties.amountMinor",
+                  "beforePresent": false,
+                  "before": null,
+                  "afterPresent": true,
+                  "after": 1
+                },
+                {
+                  "code": "properties.currency",
+                  "beforePresent": false,
+                  "before": null,
+                  "afterPresent": true,
+                  "after": "CNY"
+                },
+                {
+                  "code": "properties.evidence",
+                  "beforePresent": false,
+                  "before": null,
+                  "afterPresent": true,
+                  "after": "SIMULATED"
+                },
+                {
+                  "code": "properties.sourceId",
+                  "beforePresent": false,
+                  "before": null,
+                  "afterPresent": true,
+                  "after": "kg_f93b806252e425d97e77bc4b6bfef6b4c1732b9144f3c21f2440f96764134fc8"
+                },
+                {
+                  "code": "properties.targetId",
+                  "beforePresent": false,
+                  "before": null,
+                  "afterPresent": true,
+                  "after": "account_a"
+                },
+                {
+                  "code": "type",
+                  "beforePresent": false,
+                  "before": null,
+                  "afterPresent": true,
+                  "after": "TRANSACTION"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 8,
+        "eventType": "EXTERNAL_GRAPH_QUERY",
+        "simulationTime": 0,
+        "payload": {
+          "actor": "admin",
+          "candidateId": "6c996f67-0590-4d8e-a47b-11ac2892ce83",
+          "providerCode": "stage6-bank-compatibility-readonly",
+          "fetchedAt": "2026-01-01T00:00:00Z",
+          "sourceVersion": "stage6-bank-r1",
+          "coverage": {
+            "queryScope": "single account",
+            "completeness": "PARTIAL",
+            "truncated": false,
+            "hasMore": false
+          },
+          "inputVersion": 2
+        }
+      },
+      {
+        "sequence": 9,
+        "eventType": "WORLD_EXPANDED",
+        "simulationTime": 0,
+        "payload": {
+          "version": 2,
+          "approvedBy": "admin",
+          "changed": false,
+          "origin": "EXTERNAL_IMPORT",
+          "providerCode": "stage6-bank-compatibility-readonly",
+          "receiptId": "6c996f67-0590-4d8e-a47b-11ac2892ce83"
+        }
+      }
+    ]
+  },
+  "firstImport": {
+    "receiptId": "35226e48-a92b-472c-a2e1-7a91fd16d0b1",
+    "providerCode": "stage6-bank-compatibility-readonly",
+    "sourceVersion": "stage6-bank-r1",
+    "fetchedAt": "2026-01-01T00:00:00Z",
+    "mappingRevision": 1,
+    "eventSequence": 3,
+    "simulationTime": 0,
+    "stateVersion": 1,
+    "changed": true,
+    "coverage": {
+      "queryScope": "single account",
+      "completeness": "PARTIAL",
+      "truncated": false,
+      "hasMore": false
+    },
+    "changedFields": {
+      "kg_f93b806252e425d97e77bc4b6bfef6b4c1732b9144f3c21f2440f96764134fc8": [
+        "balanceMinor",
+        "currency"
+      ]
+    },
+    "conflicts": [],
+    "importedBalanceMinor": {
+      "CNY": 5000
+    },
+    "readers": {
+      "bank": [
+        "kg_f93b806252e425d97e77bc4b6bfef6b4c1732b9144f3c21f2440f96764134fc8"
+      ]
+    },
+    "actionRoles": {
+      "bank": [
+        "kg_f93b806252e425d97e77bc4b6bfef6b4c1732b9144f3c21f2440f96764134fc8"
+      ]
+    }
+  },
+  "reimport": {
+    "receiptId": "6c996f67-0590-4d8e-a47b-11ac2892ce83",
+    "providerCode": "stage6-bank-compatibility-readonly",
+    "sourceVersion": "stage6-bank-r1",
+    "fetchedAt": "2026-01-01T00:00:00Z",
+    "mappingRevision": 1,
+    "eventSequence": 9,
+    "simulationTime": 0,
+    "stateVersion": 2,
+    "changed": false,
+    "coverage": {
+      "queryScope": "single account",
+      "completeness": "PARTIAL",
+      "truncated": false,
+      "hasMore": false
+    },
+    "changedFields": {},
+    "conflicts": [
+      "kg_f93b806252e425d97e77bc4b6bfef6b4c1732b9144f3c21f2440f96764134fc8"
+    ],
+    "importedBalanceMinor": {},
+    "readers": {
+      "bank": [
+        "kg_f93b806252e425d97e77bc4b6bfef6b4c1732b9144f3c21f2440f96764134fc8"
+      ]
+    },
+    "actionRoles": {
+      "bank": [
+        "kg_f93b806252e425d97e77bc4b6bfef6b4c1732b9144f3c21f2440f96764134fc8"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "origin": "EXTERNAL",
+      "receiptId": "35226e48-a92b-472c-a2e1-7a91fd16d0b1",
+      "providerCode": "stage6-bank-compatibility-readonly",
+      "externalId": "legacy-C",
+      "sourceVersion": "stage6-bank-r1",
+      "fetchedAt": "2026-01-01T00:00:00Z",
+      "eventSequence": 3,
+      "simulationTime": 0,
+      "stateVersion": 1,
+      "fields": [
+        "currency",
+        "balanceMinor"
+      ],
+      "sourceRunId": "086cce5d-fd33-48fb-8911-bffc43d6a581"
+    },
+    {
+      "origin": "SIMULATED",
+      "receiptId": "9d15e058-03f5-4398-8cc7-c4926859d0a9",
+      "providerCode": null,
+      "externalId": null,
+      "sourceVersion": null,
+      "fetchedAt": null,
+      "eventSequence": 7,
+      "simulationTime": 0,
+      "stateVersion": 2,
+      "fields": [
+        "properties.balanceMinor",
+        "properties.balanceEvidence"
+      ],
+      "sourceRunId": "086cce5d-fd33-48fb-8911-bffc43d6a581"
+    }
+  ],
+  "readOnlyMcp": [
+    {
+      "method": "initialize",
+      "arguments": null
+    },
+    {
+      "method": "notifications/initialized",
+      "arguments": null
+    },
+    {
+      "method": "tools/list",
+      "arguments": null
+    },
+    {
+      "method": "tools/call",
+      "arguments": {
+        "selector": "legacy-C",
+        "depth": 0,
+        "limit": 1
+      }
+    },
+    {
+      "method": "initialize",
+      "arguments": null
+    },
+    {
+      "method": "notifications/initialized",
+      "arguments": null
+    },
+    {
+      "method": "tools/list",
+      "arguments": null
+    },
+    {
+      "method": "tools/call",
+      "arguments": {
+        "selector": "legacy-C",
+        "depth": 0,
+        "limit": 1
+      }
+    }
+  ]
+}

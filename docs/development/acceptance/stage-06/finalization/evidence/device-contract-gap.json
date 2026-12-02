@@ -1,0 +1,1874 @@
+{
+  "status": "BLOCKED",
+  "sourcePath": "device-observations.json",
+  "sourceSha256": "8abf55cf6f928b8d1b77b5b154a7916fda42432b3ca489d8b1054e658f057a6b",
+  "journal": "browserRun.events",
+  "runId": "43e46bb6-1c13-4c33-a2cc-68cffbf12e32",
+  "rawEventCount": 127,
+  "cases": {
+    "e2e-n-observed": {
+      "comparisonRole": "shared diagnostic witness, not a scene binding",
+      "cardinalityGaps": [
+        {
+          "rule": "operator-fault",
+          "predicate": {
+            "eventType": "USER_INTERVENTION",
+            "simulationTime": 0,
+            "payload": {
+              "commandId": "s6-device-fault-a"
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "fault-a-receipt",
+          "predicate": {
+            "eventType": "ACTION_ACCEPTED",
+            "simulationTime": 0,
+            "payload": {
+              "inputVersion": 0,
+              "outputVersion": 1,
+              "commandId": "s6-device-fault-a",
+              "targetId": "A"
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "fault-a",
+          "predicate": {
+            "eventType": "WORLD_STATE_CHANGED",
+            "simulationTime": 0,
+            "payload": {
+              "inputVersion": 0,
+              "outputVersion": 1,
+              "commandId": "s6-device-fault-a",
+              "version": 1
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "propagate-b-scheduled",
+          "predicate": {
+            "eventType": "RULE_ACTION_SCHEDULED",
+            "simulationTime": 0,
+            "payload": {
+              "ruleId": "propagate-b",
+              "ruleRevision": 1,
+              "dueTime": 1
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "fault-b-receipt",
+          "predicate": {
+            "eventType": "ACTION_ACCEPTED",
+            "simulationTime": 1,
+            "payload": {
+              "inputVersion": 1,
+              "outputVersion": 2,
+              "ruleId": "propagate-b",
+              "ruleRevision": 1,
+              "actionOrigin": "SYSTEM_RULE",
+              "targetId": "B"
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "fault-b",
+          "predicate": {
+            "eventType": "WORLD_STATE_CHANGED",
+            "simulationTime": 1,
+            "payload": {
+              "inputVersion": 1,
+              "outputVersion": 2,
+              "ruleId": "propagate-b",
+              "ruleRevision": 1,
+              "actionOrigin": "SYSTEM_RULE",
+              "version": 2
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "settle-c-scheduled",
+          "predicate": {
+            "eventType": "RULE_ACTION_SCHEDULED",
+            "simulationTime": 1,
+            "payload": {
+              "ruleId": "settle-c",
+              "ruleRevision": 1,
+              "dueTime": 2
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "request",
+          "predicate": {
+            "eventType": "REASONING_REQUEST_ENQUEUED",
+            "simulationTime": 1,
+            "payload": {
+              "ruleId": "request-backup",
+              "ruleRevision": 1
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "local-graph",
+          "predicate": {
+            "eventType": "GRAPH_QUERY_RESULT",
+            "simulationTime": 1
+          },
+          "expectedCount": 1,
+          "actualSequences": [
+            37,
+            62
+          ]
+        },
+        {
+          "rule": "legacy-import-request",
+          "predicate": {
+            "eventType": "EXTERNAL_IMPORT_REQUESTED",
+            "simulationTime": 1,
+            "payload": {
+              "providerCode": "s6-device-readonly-fixture"
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "activate-d-receipt",
+          "predicate": {
+            "eventType": "ACTION_ACCEPTED",
+            "simulationTime": 1,
+            "payload": {
+              "inputVersion": 3,
+              "outputVersion": 4,
+              "commandId": "s6-device-activate-d",
+              "targetId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136"
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "activate-d",
+          "predicate": {
+            "eventType": "WORLD_STATE_CHANGED",
+            "simulationTime": 1,
+            "payload": {
+              "inputVersion": 3,
+              "outputVersion": 4,
+              "commandId": "s6-device-activate-d",
+              "version": 4
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "activation-task-receipt",
+          "predicate": {
+            "eventType": "ACTION_TASK_RECEIPT",
+            "simulationTime": 1,
+            "payload": {
+              "commandId": "s6-device-activate-d",
+              "accepted": true
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "restore-c-scheduled",
+          "predicate": {
+            "eventType": "RULE_ACTION_SCHEDULED",
+            "simulationTime": 1,
+            "payload": {
+              "ruleId": "restore-c",
+              "ruleRevision": 1,
+              "dueTime": 2
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "master-complete",
+          "predicate": {
+            "eventType": "MASTER_TASK_COMPLETED",
+            "simulationTime": 1
+          },
+          "expectedCount": 1,
+          "actualSequences": [
+            50,
+            73
+          ]
+        },
+        {
+          "rule": "settle-c-receipt",
+          "predicate": {
+            "eventType": "ACTION_ACCEPTED",
+            "simulationTime": 2,
+            "payload": {
+              "inputVersion": 4,
+              "outputVersion": 5,
+              "ruleId": "settle-c",
+              "ruleRevision": 1,
+              "actionOrigin": "SYSTEM_RULE",
+              "targetId": "C"
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "settle-c",
+          "predicate": {
+            "eventType": "WORLD_STATE_CHANGED",
+            "simulationTime": 2,
+            "payload": {
+              "inputVersion": 4,
+              "outputVersion": 5,
+              "ruleId": "settle-c",
+              "ruleRevision": 1,
+              "actionOrigin": "SYSTEM_RULE",
+              "version": 5
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "restore-c-receipt",
+          "predicate": {
+            "eventType": "ACTION_ACCEPTED",
+            "simulationTime": 2,
+            "payload": {
+              "inputVersion": 5,
+              "outputVersion": 6,
+              "ruleId": "restore-c",
+              "ruleRevision": 1,
+              "actionOrigin": "SYSTEM_RULE",
+              "targetId": "C"
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "restore-c",
+          "predicate": {
+            "eventType": "WORLD_STATE_CHANGED",
+            "simulationTime": 2,
+            "payload": {
+              "inputVersion": 5,
+              "outputVersion": 6,
+              "ruleId": "restore-c",
+              "ruleRevision": 1,
+              "actionOrigin": "SYSTEM_RULE",
+              "version": 6
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        }
+      ],
+      "unmatchedTypes": {
+        "USER_INTERVENTION": 1,
+        "ACTION_ACCEPTED": 5,
+        "WORLD_STATE_CHANGED": 5,
+        "RULE_ACTION_SCHEDULED": 3,
+        "REASONING_REQUEST_ENQUEUED": 1,
+        "REASONING_ROUND_QUEUED": 1,
+        "REASONING_ROUND_STARTED": 2,
+        "REASONING_REQUEST_WAITING_INPUT": 1,
+        "MASTER_TASK_STARTED": 2,
+        "ACTION_TASK_RECEIPT": 1,
+        "REASONING_REQUEST_COMPLETED": 1,
+        "REASONING_ROUND_FINISHED": 2,
+        "SUBTASK_DISPATCHED": 1,
+        "GRAPH_QUERY_RESULT": 1,
+        "SUBTASK_COMPLETED": 1,
+        "OBJECTIVE_COMPLETION_RECORDED": 1,
+        "MASTER_TASK_COMPLETED": 1
+      }
+    },
+    "e2e-n-unaffected-E": {
+      "comparisonRole": "shared diagnostic witness, not a scene binding",
+      "cardinalityGaps": [
+        {
+          "rule": "operator-fault",
+          "predicate": {
+            "eventType": "USER_INTERVENTION",
+            "simulationTime": 0,
+            "payload": {
+              "commandId": "s6-device-fault-a"
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "fault-a-receipt",
+          "predicate": {
+            "eventType": "ACTION_ACCEPTED",
+            "simulationTime": 0,
+            "payload": {
+              "inputVersion": 0,
+              "outputVersion": 1,
+              "commandId": "s6-device-fault-a",
+              "targetId": "A"
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "fault-a",
+          "predicate": {
+            "eventType": "WORLD_STATE_CHANGED",
+            "simulationTime": 0,
+            "payload": {
+              "inputVersion": 0,
+              "outputVersion": 1,
+              "commandId": "s6-device-fault-a",
+              "version": 1
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "propagate-b-scheduled",
+          "predicate": {
+            "eventType": "RULE_ACTION_SCHEDULED",
+            "simulationTime": 0,
+            "payload": {
+              "ruleId": "propagate-b",
+              "ruleRevision": 1,
+              "dueTime": 1
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "fault-b-receipt",
+          "predicate": {
+            "eventType": "ACTION_ACCEPTED",
+            "simulationTime": 1,
+            "payload": {
+              "inputVersion": 1,
+              "outputVersion": 2,
+              "ruleId": "propagate-b",
+              "ruleRevision": 1,
+              "actionOrigin": "SYSTEM_RULE",
+              "targetId": "B"
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "fault-b",
+          "predicate": {
+            "eventType": "WORLD_STATE_CHANGED",
+            "simulationTime": 1,
+            "payload": {
+              "inputVersion": 1,
+              "outputVersion": 2,
+              "ruleId": "propagate-b",
+              "ruleRevision": 1,
+              "actionOrigin": "SYSTEM_RULE",
+              "version": 2
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "settle-c-scheduled",
+          "predicate": {
+            "eventType": "RULE_ACTION_SCHEDULED",
+            "simulationTime": 1,
+            "payload": {
+              "ruleId": "settle-c",
+              "ruleRevision": 1,
+              "dueTime": 2
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "request",
+          "predicate": {
+            "eventType": "REASONING_REQUEST_ENQUEUED",
+            "simulationTime": 1,
+            "payload": {
+              "ruleId": "request-backup",
+              "ruleRevision": 1
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "local-graph",
+          "predicate": {
+            "eventType": "GRAPH_QUERY_RESULT",
+            "simulationTime": 1
+          },
+          "expectedCount": 1,
+          "actualSequences": [
+            37,
+            62
+          ]
+        },
+        {
+          "rule": "legacy-import-request",
+          "predicate": {
+            "eventType": "EXTERNAL_IMPORT_REQUESTED",
+            "simulationTime": 1,
+            "payload": {
+              "providerCode": "s6-device-readonly-fixture"
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "activate-d-receipt",
+          "predicate": {
+            "eventType": "ACTION_ACCEPTED",
+            "simulationTime": 1,
+            "payload": {
+              "inputVersion": 3,
+              "outputVersion": 4,
+              "commandId": "s6-device-activate-d",
+              "targetId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136"
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "activate-d",
+          "predicate": {
+            "eventType": "WORLD_STATE_CHANGED",
+            "simulationTime": 1,
+            "payload": {
+              "inputVersion": 3,
+              "outputVersion": 4,
+              "commandId": "s6-device-activate-d",
+              "version": 4
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "activation-task-receipt",
+          "predicate": {
+            "eventType": "ACTION_TASK_RECEIPT",
+            "simulationTime": 1,
+            "payload": {
+              "commandId": "s6-device-activate-d",
+              "accepted": true
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "restore-c-scheduled",
+          "predicate": {
+            "eventType": "RULE_ACTION_SCHEDULED",
+            "simulationTime": 1,
+            "payload": {
+              "ruleId": "restore-c",
+              "ruleRevision": 1,
+              "dueTime": 2
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "master-complete",
+          "predicate": {
+            "eventType": "MASTER_TASK_COMPLETED",
+            "simulationTime": 1
+          },
+          "expectedCount": 1,
+          "actualSequences": [
+            50,
+            73
+          ]
+        },
+        {
+          "rule": "settle-c-receipt",
+          "predicate": {
+            "eventType": "ACTION_ACCEPTED",
+            "simulationTime": 2,
+            "payload": {
+              "inputVersion": 4,
+              "outputVersion": 5,
+              "ruleId": "settle-c",
+              "ruleRevision": 1,
+              "actionOrigin": "SYSTEM_RULE",
+              "targetId": "C"
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "settle-c",
+          "predicate": {
+            "eventType": "WORLD_STATE_CHANGED",
+            "simulationTime": 2,
+            "payload": {
+              "inputVersion": 4,
+              "outputVersion": 5,
+              "ruleId": "settle-c",
+              "ruleRevision": 1,
+              "actionOrigin": "SYSTEM_RULE",
+              "version": 5
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "restore-c-receipt",
+          "predicate": {
+            "eventType": "ACTION_ACCEPTED",
+            "simulationTime": 2,
+            "payload": {
+              "inputVersion": 5,
+              "outputVersion": 6,
+              "ruleId": "restore-c",
+              "ruleRevision": 1,
+              "actionOrigin": "SYSTEM_RULE",
+              "targetId": "C"
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "restore-c",
+          "predicate": {
+            "eventType": "WORLD_STATE_CHANGED",
+            "simulationTime": 2,
+            "payload": {
+              "inputVersion": 5,
+              "outputVersion": 6,
+              "ruleId": "restore-c",
+              "ruleRevision": 1,
+              "actionOrigin": "SYSTEM_RULE",
+              "version": 6
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        }
+      ],
+      "unmatchedTypes": {
+        "USER_INTERVENTION": 1,
+        "ACTION_ACCEPTED": 5,
+        "WORLD_STATE_CHANGED": 5,
+        "RULE_ACTION_SCHEDULED": 3,
+        "REASONING_REQUEST_ENQUEUED": 1,
+        "REASONING_ROUND_QUEUED": 1,
+        "REASONING_ROUND_STARTED": 2,
+        "REASONING_REQUEST_WAITING_INPUT": 1,
+        "MASTER_TASK_STARTED": 2,
+        "ACTION_TASK_RECEIPT": 1,
+        "REASONING_REQUEST_COMPLETED": 1,
+        "REASONING_ROUND_FINISHED": 2,
+        "SUBTASK_DISPATCHED": 1,
+        "GRAPH_QUERY_RESULT": 1,
+        "SUBTASK_COMPLETED": 1,
+        "OBJECTIVE_COMPLETION_RECORDED": 1,
+        "MASTER_TASK_COMPLETED": 1
+      }
+    },
+    "s6-35-device-A-B-C-D-E": {
+      "comparisonRole": "shared diagnostic witness, not a scene binding",
+      "cardinalityGaps": [
+        {
+          "rule": "operator-fault",
+          "predicate": {
+            "eventType": "USER_INTERVENTION",
+            "simulationTime": 0,
+            "payload": {
+              "commandId": "s6-device-fault-a"
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "fault-a-receipt",
+          "predicate": {
+            "eventType": "ACTION_ACCEPTED",
+            "simulationTime": 0,
+            "payload": {
+              "inputVersion": 0,
+              "outputVersion": 1,
+              "commandId": "s6-device-fault-a",
+              "targetId": "A"
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "fault-a",
+          "predicate": {
+            "eventType": "WORLD_STATE_CHANGED",
+            "simulationTime": 0,
+            "payload": {
+              "inputVersion": 0,
+              "outputVersion": 1,
+              "commandId": "s6-device-fault-a",
+              "version": 1
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "propagate-b-scheduled",
+          "predicate": {
+            "eventType": "RULE_ACTION_SCHEDULED",
+            "simulationTime": 0,
+            "payload": {
+              "ruleId": "propagate-b",
+              "ruleRevision": 1,
+              "dueTime": 1
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "fault-b-receipt",
+          "predicate": {
+            "eventType": "ACTION_ACCEPTED",
+            "simulationTime": 1,
+            "payload": {
+              "inputVersion": 1,
+              "outputVersion": 2,
+              "ruleId": "propagate-b",
+              "ruleRevision": 1,
+              "actionOrigin": "SYSTEM_RULE",
+              "targetId": "B"
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "fault-b",
+          "predicate": {
+            "eventType": "WORLD_STATE_CHANGED",
+            "simulationTime": 1,
+            "payload": {
+              "inputVersion": 1,
+              "outputVersion": 2,
+              "ruleId": "propagate-b",
+              "ruleRevision": 1,
+              "actionOrigin": "SYSTEM_RULE",
+              "version": 2
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "settle-c-scheduled",
+          "predicate": {
+            "eventType": "RULE_ACTION_SCHEDULED",
+            "simulationTime": 1,
+            "payload": {
+              "ruleId": "settle-c",
+              "ruleRevision": 1,
+              "dueTime": 2
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "request",
+          "predicate": {
+            "eventType": "REASONING_REQUEST_ENQUEUED",
+            "simulationTime": 1,
+            "payload": {
+              "ruleId": "request-backup",
+              "ruleRevision": 1
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "local-graph",
+          "predicate": {
+            "eventType": "GRAPH_QUERY_RESULT",
+            "simulationTime": 1
+          },
+          "expectedCount": 1,
+          "actualSequences": [
+            37,
+            62
+          ]
+        },
+        {
+          "rule": "legacy-import-request",
+          "predicate": {
+            "eventType": "EXTERNAL_IMPORT_REQUESTED",
+            "simulationTime": 1,
+            "payload": {
+              "providerCode": "s6-device-readonly-fixture"
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "activate-d-receipt",
+          "predicate": {
+            "eventType": "ACTION_ACCEPTED",
+            "simulationTime": 1,
+            "payload": {
+              "inputVersion": 3,
+              "outputVersion": 4,
+              "commandId": "s6-device-activate-d",
+              "targetId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136"
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "activate-d",
+          "predicate": {
+            "eventType": "WORLD_STATE_CHANGED",
+            "simulationTime": 1,
+            "payload": {
+              "inputVersion": 3,
+              "outputVersion": 4,
+              "commandId": "s6-device-activate-d",
+              "version": 4
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "activation-task-receipt",
+          "predicate": {
+            "eventType": "ACTION_TASK_RECEIPT",
+            "simulationTime": 1,
+            "payload": {
+              "commandId": "s6-device-activate-d",
+              "accepted": true
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "restore-c-scheduled",
+          "predicate": {
+            "eventType": "RULE_ACTION_SCHEDULED",
+            "simulationTime": 1,
+            "payload": {
+              "ruleId": "restore-c",
+              "ruleRevision": 1,
+              "dueTime": 2
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "master-complete",
+          "predicate": {
+            "eventType": "MASTER_TASK_COMPLETED",
+            "simulationTime": 1
+          },
+          "expectedCount": 1,
+          "actualSequences": [
+            50,
+            73
+          ]
+        },
+        {
+          "rule": "settle-c-receipt",
+          "predicate": {
+            "eventType": "ACTION_ACCEPTED",
+            "simulationTime": 2,
+            "payload": {
+              "inputVersion": 4,
+              "outputVersion": 5,
+              "ruleId": "settle-c",
+              "ruleRevision": 1,
+              "actionOrigin": "SYSTEM_RULE",
+              "targetId": "C"
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "settle-c",
+          "predicate": {
+            "eventType": "WORLD_STATE_CHANGED",
+            "simulationTime": 2,
+            "payload": {
+              "inputVersion": 4,
+              "outputVersion": 5,
+              "ruleId": "settle-c",
+              "ruleRevision": 1,
+              "actionOrigin": "SYSTEM_RULE",
+              "version": 5
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "restore-c-receipt",
+          "predicate": {
+            "eventType": "ACTION_ACCEPTED",
+            "simulationTime": 2,
+            "payload": {
+              "inputVersion": 5,
+              "outputVersion": 6,
+              "ruleId": "restore-c",
+              "ruleRevision": 1,
+              "actionOrigin": "SYSTEM_RULE",
+              "targetId": "C"
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "restore-c",
+          "predicate": {
+            "eventType": "WORLD_STATE_CHANGED",
+            "simulationTime": 2,
+            "payload": {
+              "inputVersion": 5,
+              "outputVersion": 6,
+              "ruleId": "restore-c",
+              "ruleRevision": 1,
+              "actionOrigin": "SYSTEM_RULE",
+              "version": 6
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        }
+      ],
+      "unmatchedTypes": {
+        "USER_INTERVENTION": 1,
+        "ACTION_ACCEPTED": 5,
+        "WORLD_STATE_CHANGED": 5,
+        "RULE_ACTION_SCHEDULED": 3,
+        "REASONING_REQUEST_ENQUEUED": 1,
+        "REASONING_ROUND_QUEUED": 1,
+        "REASONING_ROUND_STARTED": 2,
+        "REASONING_REQUEST_WAITING_INPUT": 1,
+        "MASTER_TASK_STARTED": 2,
+        "ACTION_TASK_RECEIPT": 1,
+        "REASONING_REQUEST_COMPLETED": 1,
+        "REASONING_ROUND_FINISHED": 2,
+        "SUBTASK_DISPATCHED": 1,
+        "GRAPH_QUERY_RESULT": 1,
+        "SUBTASK_COMPLETED": 1,
+        "OBJECTIVE_COMPLETION_RECORDED": 1,
+        "MASTER_TASK_COMPLETED": 1
+      }
+    },
+    "s6-35-external-import-explicit-approval": {
+      "comparisonRole": "shared diagnostic witness, not a scene binding",
+      "cardinalityGaps": [
+        {
+          "rule": "operator-fault",
+          "predicate": {
+            "eventType": "USER_INTERVENTION",
+            "simulationTime": 0,
+            "payload": {
+              "commandId": "s6-device-fault-a"
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "fault-a-receipt",
+          "predicate": {
+            "eventType": "ACTION_ACCEPTED",
+            "simulationTime": 0,
+            "payload": {
+              "inputVersion": 0,
+              "outputVersion": 1,
+              "commandId": "s6-device-fault-a",
+              "targetId": "A"
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "fault-a",
+          "predicate": {
+            "eventType": "WORLD_STATE_CHANGED",
+            "simulationTime": 0,
+            "payload": {
+              "inputVersion": 0,
+              "outputVersion": 1,
+              "commandId": "s6-device-fault-a",
+              "version": 1
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "propagate-b-scheduled",
+          "predicate": {
+            "eventType": "RULE_ACTION_SCHEDULED",
+            "simulationTime": 0,
+            "payload": {
+              "ruleId": "propagate-b",
+              "ruleRevision": 1,
+              "dueTime": 1
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "fault-b-receipt",
+          "predicate": {
+            "eventType": "ACTION_ACCEPTED",
+            "simulationTime": 1,
+            "payload": {
+              "inputVersion": 1,
+              "outputVersion": 2,
+              "ruleId": "propagate-b",
+              "ruleRevision": 1,
+              "actionOrigin": "SYSTEM_RULE",
+              "targetId": "B"
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "fault-b",
+          "predicate": {
+            "eventType": "WORLD_STATE_CHANGED",
+            "simulationTime": 1,
+            "payload": {
+              "inputVersion": 1,
+              "outputVersion": 2,
+              "ruleId": "propagate-b",
+              "ruleRevision": 1,
+              "actionOrigin": "SYSTEM_RULE",
+              "version": 2
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "settle-c-scheduled",
+          "predicate": {
+            "eventType": "RULE_ACTION_SCHEDULED",
+            "simulationTime": 1,
+            "payload": {
+              "ruleId": "settle-c",
+              "ruleRevision": 1,
+              "dueTime": 2
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "request",
+          "predicate": {
+            "eventType": "REASONING_REQUEST_ENQUEUED",
+            "simulationTime": 1,
+            "payload": {
+              "ruleId": "request-backup",
+              "ruleRevision": 1
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "local-graph",
+          "predicate": {
+            "eventType": "GRAPH_QUERY_RESULT",
+            "simulationTime": 1
+          },
+          "expectedCount": 1,
+          "actualSequences": [
+            37,
+            62
+          ]
+        },
+        {
+          "rule": "legacy-import-request",
+          "predicate": {
+            "eventType": "EXTERNAL_IMPORT_REQUESTED",
+            "simulationTime": 1,
+            "payload": {
+              "providerCode": "s6-device-readonly-fixture"
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        }
+      ],
+      "unmatchedTypes": {
+        "USER_INTERVENTION": 1,
+        "ACTION_ACCEPTED": 5,
+        "WORLD_STATE_CHANGED": 5,
+        "RULE_ACTION_SCHEDULED": 3,
+        "REASONING_REQUEST_ENQUEUED": 1,
+        "REASONING_ROUND_QUEUED": 1,
+        "REASONING_ROUND_STARTED": 2,
+        "MASTER_TASK_COMPLETED": 3,
+        "REASONING_REQUEST_WAITING_INPUT": 1,
+        "MASTER_TASK_STARTED": 2,
+        "SUBTASK_DISPATCHED": 2,
+        "ACTION_TASK_RECEIPT": 1,
+        "DOMAIN_EVENT_SCHEDULED": 3,
+        "SUBTASK_COMPLETED": 2,
+        "DOMAIN_EVENT_PROCESSED": 3,
+        "REASONING_REQUEST_COMPLETED": 1,
+        "REASONING_ROUND_FINISHED": 2,
+        "SIMULATION_CLOCK_ADVANCED": 2,
+        "SIMULATION_EVENT_CREATED": 1,
+        "GRAPH_QUERY_RESULT": 1,
+        "OBJECTIVE_COMPLETION_RECORDED": 1,
+        "SCENARIO_EVALUATED": 1,
+        "RUN_COMPLETED": 1,
+        "OBJECTIVE_REVIEWED": 1
+      }
+    },
+    "s6-35-observed": {
+      "comparisonRole": "shared diagnostic witness, not a scene binding",
+      "cardinalityGaps": [
+        {
+          "rule": "operator-fault",
+          "predicate": {
+            "eventType": "USER_INTERVENTION",
+            "simulationTime": 0,
+            "payload": {
+              "commandId": "s6-device-fault-a"
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "fault-a-receipt",
+          "predicate": {
+            "eventType": "ACTION_ACCEPTED",
+            "simulationTime": 0,
+            "payload": {
+              "inputVersion": 0,
+              "outputVersion": 1,
+              "commandId": "s6-device-fault-a",
+              "targetId": "A"
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "fault-a",
+          "predicate": {
+            "eventType": "WORLD_STATE_CHANGED",
+            "simulationTime": 0,
+            "payload": {
+              "inputVersion": 0,
+              "outputVersion": 1,
+              "commandId": "s6-device-fault-a",
+              "version": 1
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "propagate-b-scheduled",
+          "predicate": {
+            "eventType": "RULE_ACTION_SCHEDULED",
+            "simulationTime": 0,
+            "payload": {
+              "ruleId": "propagate-b",
+              "ruleRevision": 1,
+              "dueTime": 1
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "fault-b-receipt",
+          "predicate": {
+            "eventType": "ACTION_ACCEPTED",
+            "simulationTime": 1,
+            "payload": {
+              "inputVersion": 1,
+              "outputVersion": 2,
+              "ruleId": "propagate-b",
+              "ruleRevision": 1,
+              "actionOrigin": "SYSTEM_RULE",
+              "targetId": "B"
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "fault-b",
+          "predicate": {
+            "eventType": "WORLD_STATE_CHANGED",
+            "simulationTime": 1,
+            "payload": {
+              "inputVersion": 1,
+              "outputVersion": 2,
+              "ruleId": "propagate-b",
+              "ruleRevision": 1,
+              "actionOrigin": "SYSTEM_RULE",
+              "version": 2
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "settle-c-scheduled",
+          "predicate": {
+            "eventType": "RULE_ACTION_SCHEDULED",
+            "simulationTime": 1,
+            "payload": {
+              "ruleId": "settle-c",
+              "ruleRevision": 1,
+              "dueTime": 2
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "request",
+          "predicate": {
+            "eventType": "REASONING_REQUEST_ENQUEUED",
+            "simulationTime": 1,
+            "payload": {
+              "ruleId": "request-backup",
+              "ruleRevision": 1
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "local-graph",
+          "predicate": {
+            "eventType": "GRAPH_QUERY_RESULT",
+            "simulationTime": 1
+          },
+          "expectedCount": 1,
+          "actualSequences": [
+            37,
+            62
+          ]
+        },
+        {
+          "rule": "legacy-import-request",
+          "predicate": {
+            "eventType": "EXTERNAL_IMPORT_REQUESTED",
+            "simulationTime": 1,
+            "payload": {
+              "providerCode": "s6-device-readonly-fixture"
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "activate-d-receipt",
+          "predicate": {
+            "eventType": "ACTION_ACCEPTED",
+            "simulationTime": 1,
+            "payload": {
+              "inputVersion": 3,
+              "outputVersion": 4,
+              "commandId": "s6-device-activate-d",
+              "targetId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136"
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "activate-d",
+          "predicate": {
+            "eventType": "WORLD_STATE_CHANGED",
+            "simulationTime": 1,
+            "payload": {
+              "inputVersion": 3,
+              "outputVersion": 4,
+              "commandId": "s6-device-activate-d",
+              "version": 4
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "activation-task-receipt",
+          "predicate": {
+            "eventType": "ACTION_TASK_RECEIPT",
+            "simulationTime": 1,
+            "payload": {
+              "commandId": "s6-device-activate-d",
+              "accepted": true
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "restore-c-scheduled",
+          "predicate": {
+            "eventType": "RULE_ACTION_SCHEDULED",
+            "simulationTime": 1,
+            "payload": {
+              "ruleId": "restore-c",
+              "ruleRevision": 1,
+              "dueTime": 2
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "master-complete",
+          "predicate": {
+            "eventType": "MASTER_TASK_COMPLETED",
+            "simulationTime": 1
+          },
+          "expectedCount": 1,
+          "actualSequences": [
+            50,
+            73
+          ]
+        },
+        {
+          "rule": "settle-c-receipt",
+          "predicate": {
+            "eventType": "ACTION_ACCEPTED",
+            "simulationTime": 2,
+            "payload": {
+              "inputVersion": 4,
+              "outputVersion": 5,
+              "ruleId": "settle-c",
+              "ruleRevision": 1,
+              "actionOrigin": "SYSTEM_RULE",
+              "targetId": "C"
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "settle-c",
+          "predicate": {
+            "eventType": "WORLD_STATE_CHANGED",
+            "simulationTime": 2,
+            "payload": {
+              "inputVersion": 4,
+              "outputVersion": 5,
+              "ruleId": "settle-c",
+              "ruleRevision": 1,
+              "actionOrigin": "SYSTEM_RULE",
+              "version": 5
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "restore-c-receipt",
+          "predicate": {
+            "eventType": "ACTION_ACCEPTED",
+            "simulationTime": 2,
+            "payload": {
+              "inputVersion": 5,
+              "outputVersion": 6,
+              "ruleId": "restore-c",
+              "ruleRevision": 1,
+              "actionOrigin": "SYSTEM_RULE",
+              "targetId": "C"
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "restore-c",
+          "predicate": {
+            "eventType": "WORLD_STATE_CHANGED",
+            "simulationTime": 2,
+            "payload": {
+              "inputVersion": 5,
+              "outputVersion": 6,
+              "ruleId": "restore-c",
+              "ruleRevision": 1,
+              "actionOrigin": "SYSTEM_RULE",
+              "version": 6
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        }
+      ],
+      "unmatchedTypes": {
+        "USER_INTERVENTION": 1,
+        "ACTION_ACCEPTED": 5,
+        "WORLD_STATE_CHANGED": 5,
+        "RULE_ACTION_SCHEDULED": 3,
+        "REASONING_REQUEST_ENQUEUED": 1,
+        "REASONING_ROUND_QUEUED": 1,
+        "REASONING_ROUND_STARTED": 2,
+        "REASONING_REQUEST_WAITING_INPUT": 1,
+        "MASTER_TASK_STARTED": 2,
+        "ACTION_TASK_RECEIPT": 1,
+        "REASONING_REQUEST_COMPLETED": 1,
+        "REASONING_ROUND_FINISHED": 2,
+        "SUBTASK_DISPATCHED": 1,
+        "GRAPH_QUERY_RESULT": 1,
+        "SUBTASK_COMPLETED": 1,
+        "OBJECTIVE_COMPLETION_RECORDED": 1,
+        "MASTER_TASK_COMPLETED": 1
+      }
+    },
+    "s6-36-different-coverage-fork": {
+      "comparisonRole": "shared diagnostic witness, not a scene binding",
+      "cardinalityGaps": [
+        {
+          "rule": "operator-fault",
+          "predicate": {
+            "eventType": "USER_INTERVENTION",
+            "simulationTime": 0,
+            "payload": {
+              "commandId": "s6-device-fault-a"
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "fault-a-receipt",
+          "predicate": {
+            "eventType": "ACTION_ACCEPTED",
+            "simulationTime": 0,
+            "payload": {
+              "inputVersion": 0,
+              "outputVersion": 1,
+              "commandId": "s6-device-fault-a",
+              "targetId": "A"
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "fault-a",
+          "predicate": {
+            "eventType": "WORLD_STATE_CHANGED",
+            "simulationTime": 0,
+            "payload": {
+              "inputVersion": 0,
+              "outputVersion": 1,
+              "commandId": "s6-device-fault-a",
+              "version": 1
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "propagate-b-scheduled",
+          "predicate": {
+            "eventType": "RULE_ACTION_SCHEDULED",
+            "simulationTime": 0,
+            "payload": {
+              "ruleId": "propagate-b",
+              "ruleRevision": 1,
+              "dueTime": 1
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "fault-b-receipt",
+          "predicate": {
+            "eventType": "ACTION_ACCEPTED",
+            "simulationTime": 1,
+            "payload": {
+              "inputVersion": 1,
+              "outputVersion": 2,
+              "ruleId": "propagate-b",
+              "ruleRevision": 1,
+              "actionOrigin": "SYSTEM_RULE",
+              "targetId": "B"
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "fault-b",
+          "predicate": {
+            "eventType": "WORLD_STATE_CHANGED",
+            "simulationTime": 1,
+            "payload": {
+              "inputVersion": 1,
+              "outputVersion": 2,
+              "ruleId": "propagate-b",
+              "ruleRevision": 1,
+              "actionOrigin": "SYSTEM_RULE",
+              "version": 2
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "settle-c-scheduled",
+          "predicate": {
+            "eventType": "RULE_ACTION_SCHEDULED",
+            "simulationTime": 1,
+            "payload": {
+              "ruleId": "settle-c",
+              "ruleRevision": 1,
+              "dueTime": 2
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "request",
+          "predicate": {
+            "eventType": "REASONING_REQUEST_ENQUEUED",
+            "simulationTime": 1,
+            "payload": {
+              "ruleId": "request-backup",
+              "ruleRevision": 1
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "local-graph",
+          "predicate": {
+            "eventType": "GRAPH_QUERY_RESULT",
+            "simulationTime": 1
+          },
+          "expectedCount": 1,
+          "actualSequences": [
+            37,
+            62
+          ]
+        },
+        {
+          "rule": "legacy-import-request",
+          "predicate": {
+            "eventType": "EXTERNAL_IMPORT_REQUESTED",
+            "simulationTime": 1,
+            "payload": {
+              "providerCode": "s6-device-readonly-fixture"
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        }
+      ],
+      "unmatchedTypes": {
+        "USER_INTERVENTION": 1,
+        "ACTION_ACCEPTED": 5,
+        "WORLD_STATE_CHANGED": 5,
+        "RULE_ACTION_SCHEDULED": 3,
+        "REASONING_REQUEST_ENQUEUED": 1,
+        "REASONING_ROUND_QUEUED": 1,
+        "REASONING_ROUND_STARTED": 2,
+        "MASTER_TASK_COMPLETED": 3,
+        "REASONING_REQUEST_WAITING_INPUT": 1,
+        "MASTER_TASK_STARTED": 2,
+        "SUBTASK_DISPATCHED": 2,
+        "ACTION_TASK_RECEIPT": 1,
+        "DOMAIN_EVENT_SCHEDULED": 3,
+        "SUBTASK_COMPLETED": 2,
+        "DOMAIN_EVENT_PROCESSED": 3,
+        "REASONING_REQUEST_COMPLETED": 1,
+        "REASONING_ROUND_FINISHED": 2,
+        "SIMULATION_CLOCK_ADVANCED": 2,
+        "SIMULATION_EVENT_CREATED": 1,
+        "GRAPH_QUERY_RESULT": 1,
+        "OBJECTIVE_COMPLETION_RECORDED": 1,
+        "SCENARIO_EVALUATED": 1,
+        "RUN_COMPLETED": 1,
+        "OBJECTIVE_REVIEWED": 1
+      }
+    },
+    "s6-38-observed": {
+      "comparisonRole": "shared diagnostic witness, not a scene binding",
+      "cardinalityGaps": [
+        {
+          "rule": "operator-fault",
+          "predicate": {
+            "eventType": "USER_INTERVENTION",
+            "simulationTime": 0,
+            "payload": {
+              "commandId": "s6-device-fault-a"
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "fault-a-receipt",
+          "predicate": {
+            "eventType": "ACTION_ACCEPTED",
+            "simulationTime": 0,
+            "payload": {
+              "inputVersion": 0,
+              "outputVersion": 1,
+              "commandId": "s6-device-fault-a",
+              "targetId": "A"
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "fault-a",
+          "predicate": {
+            "eventType": "WORLD_STATE_CHANGED",
+            "simulationTime": 0,
+            "payload": {
+              "inputVersion": 0,
+              "outputVersion": 1,
+              "commandId": "s6-device-fault-a",
+              "version": 1
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "propagate-b-scheduled",
+          "predicate": {
+            "eventType": "RULE_ACTION_SCHEDULED",
+            "simulationTime": 0,
+            "payload": {
+              "ruleId": "propagate-b",
+              "ruleRevision": 1,
+              "dueTime": 1
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "fault-b-receipt",
+          "predicate": {
+            "eventType": "ACTION_ACCEPTED",
+            "simulationTime": 1,
+            "payload": {
+              "inputVersion": 1,
+              "outputVersion": 2,
+              "ruleId": "propagate-b",
+              "ruleRevision": 1,
+              "actionOrigin": "SYSTEM_RULE",
+              "targetId": "B"
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "fault-b",
+          "predicate": {
+            "eventType": "WORLD_STATE_CHANGED",
+            "simulationTime": 1,
+            "payload": {
+              "inputVersion": 1,
+              "outputVersion": 2,
+              "ruleId": "propagate-b",
+              "ruleRevision": 1,
+              "actionOrigin": "SYSTEM_RULE",
+              "version": 2
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "settle-c-scheduled",
+          "predicate": {
+            "eventType": "RULE_ACTION_SCHEDULED",
+            "simulationTime": 1,
+            "payload": {
+              "ruleId": "settle-c",
+              "ruleRevision": 1,
+              "dueTime": 2
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "request",
+          "predicate": {
+            "eventType": "REASONING_REQUEST_ENQUEUED",
+            "simulationTime": 1,
+            "payload": {
+              "ruleId": "request-backup",
+              "ruleRevision": 1
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "local-graph",
+          "predicate": {
+            "eventType": "GRAPH_QUERY_RESULT",
+            "simulationTime": 1
+          },
+          "expectedCount": 1,
+          "actualSequences": [
+            37,
+            62
+          ]
+        },
+        {
+          "rule": "legacy-import-request",
+          "predicate": {
+            "eventType": "EXTERNAL_IMPORT_REQUESTED",
+            "simulationTime": 1,
+            "payload": {
+              "providerCode": "s6-device-readonly-fixture"
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "activate-d-receipt",
+          "predicate": {
+            "eventType": "ACTION_ACCEPTED",
+            "simulationTime": 1,
+            "payload": {
+              "inputVersion": 3,
+              "outputVersion": 4,
+              "commandId": "s6-device-activate-d",
+              "targetId": "kg_9c8c37a8dfe3db6584dcf0508118aaef86469b2399ef9b15ff2814b23b3cb136"
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "activate-d",
+          "predicate": {
+            "eventType": "WORLD_STATE_CHANGED",
+            "simulationTime": 1,
+            "payload": {
+              "inputVersion": 3,
+              "outputVersion": 4,
+              "commandId": "s6-device-activate-d",
+              "version": 4
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "activation-task-receipt",
+          "predicate": {
+            "eventType": "ACTION_TASK_RECEIPT",
+            "simulationTime": 1,
+            "payload": {
+              "commandId": "s6-device-activate-d",
+              "accepted": true
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "resumed",
+          "predicate": {
+            "eventType": "RUN_RESUMED",
+            "simulationTime": 1
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "restore-c-scheduled",
+          "predicate": {
+            "eventType": "RULE_ACTION_SCHEDULED",
+            "simulationTime": 1,
+            "payload": {
+              "ruleId": "restore-c",
+              "ruleRevision": 1,
+              "dueTime": 2
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "master-complete",
+          "predicate": {
+            "eventType": "MASTER_TASK_COMPLETED",
+            "simulationTime": 1
+          },
+          "expectedCount": 1,
+          "actualSequences": [
+            50,
+            73
+          ]
+        },
+        {
+          "rule": "settle-c-receipt",
+          "predicate": {
+            "eventType": "ACTION_ACCEPTED",
+            "simulationTime": 2,
+            "payload": {
+              "inputVersion": 4,
+              "outputVersion": 5,
+              "ruleId": "settle-c",
+              "ruleRevision": 1,
+              "actionOrigin": "SYSTEM_RULE",
+              "targetId": "C"
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "settle-c",
+          "predicate": {
+            "eventType": "WORLD_STATE_CHANGED",
+            "simulationTime": 2,
+            "payload": {
+              "inputVersion": 4,
+              "outputVersion": 5,
+              "ruleId": "settle-c",
+              "ruleRevision": 1,
+              "actionOrigin": "SYSTEM_RULE",
+              "version": 5
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "restore-c-receipt",
+          "predicate": {
+            "eventType": "ACTION_ACCEPTED",
+            "simulationTime": 2,
+            "payload": {
+              "inputVersion": 5,
+              "outputVersion": 6,
+              "ruleId": "restore-c",
+              "ruleRevision": 1,
+              "actionOrigin": "SYSTEM_RULE",
+              "targetId": "C"
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        },
+        {
+          "rule": "restore-c",
+          "predicate": {
+            "eventType": "WORLD_STATE_CHANGED",
+            "simulationTime": 2,
+            "payload": {
+              "inputVersion": 5,
+              "outputVersion": 6,
+              "ruleId": "restore-c",
+              "ruleRevision": 1,
+              "actionOrigin": "SYSTEM_RULE",
+              "version": 6
+            }
+          },
+          "expectedCount": 1,
+          "actualSequences": []
+        }
+      ],
+      "unmatchedTypes": {
+        "USER_INTERVENTION": 1,
+        "ACTION_ACCEPTED": 5,
+        "WORLD_STATE_CHANGED": 5,
+        "RULE_ACTION_SCHEDULED": 3,
+        "REASONING_REQUEST_ENQUEUED": 1,
+        "REASONING_ROUND_QUEUED": 1,
+        "REASONING_ROUND_STARTED": 2,
+        "REASONING_REQUEST_WAITING_INPUT": 1,
+        "MASTER_TASK_STARTED": 2,
+        "ACTION_TASK_RECEIPT": 1,
+        "REASONING_REQUEST_COMPLETED": 1,
+        "REASONING_ROUND_FINISHED": 2,
+        "SUBTASK_DISPATCHED": 1,
+        "GRAPH_QUERY_RESULT": 1,
+        "SUBTASK_COMPLETED": 1,
+        "OBJECTIVE_COMPLETION_RECORDED": 1,
+        "MASTER_TASK_COMPLETED": 1
+      }
+    }
+  },
+  "note": "The same live journal exposes shared predicates; it does not certify a different scenario."
+}

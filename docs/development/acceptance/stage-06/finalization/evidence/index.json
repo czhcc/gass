@@ -1,0 +1,571 @@
+{
+  "schemaVersion": 1,
+  "status": "ENGINEERING_AND_NARROW_INFRASTRUCTURE_REPLAY_WITH_OPEN_FORMAL_BINDINGS",
+  "formalStage6Run": false,
+  "businessImplementationCommit": "5474e86bf342868ad7695e98d1bba7426c781e08",
+  "protectedToolsCommit": "ed35b19749501f10d2b6d6883046d8cec8bf0aa3",
+  "commands": [
+    {
+      "id": "backend",
+      "command": "mvn -B -o -f backend/pom.xml verify",
+      "passed": 212,
+      "exitCode": 0,
+      "localLog": "docs/development/acceptance/stage-06/target/finalization-backend.log",
+      "localLogSha256": "0ac17ddce07a5dc5cd47306ebc08c4098eb511020b437730d464ca8be40cda34"
+    },
+    {
+      "id": "frontend",
+      "command": "pnpm --config.verify-deps-before-run=false run test",
+      "passed": 91,
+      "exitCode": 0,
+      "localLog": "docs/development/acceptance/stage-06/target/finalization-frontend.log",
+      "localLogSha256": "8eebf34badb96ba06670d567fec2341287cb7f7a96c93bdfc308e4b5d2d8b40d"
+    },
+    {
+      "id": "production-build",
+      "command": "pnpm --config.verify-deps-before-run=false run build --outDir <output>",
+      "passed": null,
+      "exitCode": 0,
+      "localLog": "docs/development/acceptance/stage-06/target/finalization-build.log",
+      "localLogSha256": "486820ab15a22a1e93dbf930d5168957ea3c78510b5132bc0eaea328b4be87ac"
+    },
+    {
+      "id": "architecture",
+      "command": "python -B docs/development/acceptance/stage-06/resolution-evidence/architecture.py",
+      "passed": 1,
+      "exitCode": 0,
+      "localLog": "docs/development/acceptance/stage-06/target/finalization-architecture.log",
+      "localLogSha256": "46a678dbb7778002435bc796993ac99e8a98dbcdc0125ca958668e33c3c483e4"
+    },
+    {
+      "id": "historical-fixtures",
+      "command": "mvn -B -o -f <isolated-backend>/pom.xml -Dtest=ReviewerStage2*,ReviewerStage3*,ReviewerStage4*,ReviewerStage5*,ReviewerQueryObjectiveTest -Dsurefire.failIfNoSpecifiedTests=false test",
+      "passed": 110,
+      "exitCode": 0,
+      "localLog": "docs/development/acceptance/stage-06/target/finalization-historical.log",
+      "localLogSha256": "61635b038616202362c0a8f7ff21c0eea715ba35043c7a751a710a83b6d402cb"
+    },
+    {
+      "id": "gate",
+      "command": "python -B -m unittest discover -s scripts/acceptance -p test_stage*.py",
+      "passed": 105,
+      "exitCode": 0,
+      "localLog": "docs/development/acceptance/stage-06/target/finalization-gate.log",
+      "localLogSha256": "0e367ece051a1123520e529343452ddb336c57fcd096293352971da2da7ba0ab"
+    },
+    {
+      "id": "isolated-cli",
+      "command": "python -B <git-blob-export>/scripts/acceptance/stage6_infra_smoke.py --history-repo <local-repo> --output <short-local-path> --java <jdk> --chrome <chrome> --node <node> --sqlite-jar <sqlite-jdbc>",
+      "passed": null,
+      "exitCode": 0,
+      "localLog": "docs/development/acceptance/stage-06/target/finalization-cli-exact.log",
+      "localLogSha256": "e68381419f79a5391b847a6d04f449849deb669ab2d8c2163a9372b4b0ae2a35"
+    },
+    {
+      "id": "device",
+      "command": "python -B review-fixtures/stage-06/device-closed-loop.py --java <jdk> --jar <built-jar> --output <isolated-output> --extended --browser <chrome> --dist <production-build>",
+      "passed": null,
+      "exitCode": 0,
+      "localLog": "docs/development/acceptance/stage-06/target/finalization-device.log",
+      "localLogSha256": "9d79b316163387487ebfec20820e685f66c1606c3a3e347c8bbd6274a4c811ea"
+    },
+    {
+      "id": "bank",
+      "command": "python -B review-fixtures/stage-06/bank-compatibility.py --java <jdk> --jar <built-jar> --output <isolated-output>",
+      "passed": null,
+      "exitCode": 0,
+      "localLog": "docs/development/acceptance/stage-06/target/finalization-bank.log",
+      "localLogSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "isolated-cli-real-device",
+      "command": "python -B <git-blob-export>/scripts/acceptance/stage6_infra_smoke.py --history-repo <local-repo> --real-product --device-events --output <short-local-path> --java <jdk> --chrome <chrome> --node <node> --mvn <mvn> --pnpm <pnpm> --frontend-dependencies <installed-dependencies>",
+      "exitCode": 0,
+      "localLog": "docs/development/acceptance/stage-06/target/finalization-cli-real-exact.log",
+      "localLogSha256": "e68381419f79a5391b847a6d04f449849deb669ab2d8c2163a9372b4b0ae2a35"
+    }
+  ],
+  "deviceSummary": {
+    "browserRunId": "43e46bb6-1c13-4c33-a2cc-68cffbf12e32",
+    "interventionVersion": 6,
+    "controlVersion": 4,
+    "evaluationTick": 3,
+    "sameBaselineComparable": true,
+    "differentBaselineComparable": false
+  },
+  "isolatedCli": [
+    {
+      "case": "cli-assertion-mismatch",
+      "status": "FAILED",
+      "exitCode": 1,
+      "nextStageAllowed": false,
+      "reason": "assertion was not backed by an observed browser scenario or frozen evidence rule"
+    },
+    {
+      "case": "cli-browser-crossed-scene",
+      "status": "BLOCKED",
+      "exitCode": 2,
+      "nextStageAllowed": false,
+      "reason": "browser case browser-navigation-two lacks required HTTP/SSE observations"
+    },
+    {
+      "case": "cli-candidate-mismatch",
+      "status": "FAILED",
+      "exitCode": 1,
+      "nextStageAllowed": false,
+      "reason": "review candidateCommit mismatch"
+    },
+    {
+      "case": "cli-command-mismatch",
+      "status": "FAILED",
+      "exitCode": 1,
+      "nextStageAllowed": false,
+      "reason": "command is not bound to the current attested execution: STAGE6-BROWSER"
+    },
+    {
+      "case": "cli-device-disagrees",
+      "status": "FAILED",
+      "exitCode": 1,
+      "nextStageAllowed": false,
+      "reason": "device state trace differs from independent before and after snapshots"
+    },
+    {
+      "case": "cli-device-sse-missing",
+      "status": "BLOCKED",
+      "exitCode": 2,
+      "nextStageAllowed": false,
+      "reason": "browser case browser-reads-managed-backend lacks required HTTP/SSE observations"
+    },
+    {
+      "case": "cli-evidence-version-1",
+      "status": "FAILED",
+      "exitCode": 1,
+      "nextStageAllowed": false,
+      "reason": "Stage 6 requires evidence contract version 2"
+    },
+    {
+      "case": "cli-evidence-version-3",
+      "status": "FAILED",
+      "exitCode": 1,
+      "nextStageAllowed": false,
+      "reason": "Stage 6 requires evidence contract version 2"
+    },
+    {
+      "case": "cli-evidence-version-None",
+      "status": "FAILED",
+      "exitCode": 1,
+      "nextStageAllowed": false,
+      "reason": "Stage 6 requires evidence contract version 2"
+    },
+    {
+      "case": "cli-failed-check",
+      "status": "FAILED",
+      "exitCode": 1,
+      "nextStageAllowed": false,
+      "reason": "required review check G-01: FAILED"
+    },
+    {
+      "case": "cli-formal-refusal",
+      "status": "FAILED",
+      "exitCode": 1,
+      "nextStageAllowed": false,
+      "reason": "infrastructure fixture and formal Stage 6 inputs may not be mixed"
+    },
+    {
+      "case": "cli-missing-evidence",
+      "status": "BLOCKED",
+      "exitCode": 2,
+      "nextStageAllowed": false,
+      "reason": "missing candidate-bound evidence for S6-04"
+    },
+    {
+      "case": "cli-missing-fault",
+      "status": "FAILED",
+      "exitCode": 1,
+      "nextStageAllowed": false,
+      "reason": "recovery trace does not reconcile independently observed fault and snapshots"
+    },
+    {
+      "case": "cli-missing-reconciliation",
+      "status": "BLOCKED",
+      "exitCode": 2,
+      "nextStageAllowed": false,
+      "reason": "browser case browser-reads-managed-backend lacks state reconciliation"
+    },
+    {
+      "case": "cli-missing-snapshots",
+      "status": "FAILED",
+      "exitCode": 1,
+      "nextStageAllowed": false,
+      "reason": "recovery trace does not reconcile independently observed fault and snapshots"
+    },
+    {
+      "case": "cli-missing-sse",
+      "status": "BLOCKED",
+      "exitCode": 2,
+      "nextStageAllowed": false,
+      "reason": "browser case browser-reads-managed-backend lacks required HTTP/SSE observations"
+    },
+    {
+      "case": "cli-mock-http",
+      "status": "BLOCKED",
+      "exitCode": 2,
+      "nextStageAllowed": false,
+      "reason": "HTTP/SSE report does not match the independent DevTools observation"
+    },
+    {
+      "case": "cli-open-major",
+      "status": "FAILED",
+      "exitCode": 1,
+      "nextStageAllowed": false,
+      "reason": "unresolved MAJOR issue SAMPLE-MAJOR"
+    },
+    {
+      "case": "cli-overall-blocked",
+      "status": "BLOCKED",
+      "exitCode": 2,
+      "nextStageAllowed": false,
+      "reason": "reviewer overall status is BLOCKED"
+    },
+    {
+      "case": "cli-overall-failed",
+      "status": "FAILED",
+      "exitCode": 1,
+      "nextStageAllowed": false,
+      "reason": "reviewer overall status is FAILED"
+    },
+    {
+      "case": "cli-overall-mismatch",
+      "status": "FAILED",
+      "exitCode": 1,
+      "nextStageAllowed": false,
+      "reason": "Markdown and JSON overall decisions differ"
+    },
+    {
+      "case": "cli-positive",
+      "status": "PASSED",
+      "exitCode": 0,
+      "nextStageAllowed": false,
+      "reason": null
+    },
+    {
+      "case": "cli-protected-content-modified",
+      "status": "FAILED",
+      "exitCode": 1,
+      "nextStageAllowed": false,
+      "reason": "executing infrastructure differs: scripts/acceptance/stage6_verifications.json"
+    },
+    {
+      "case": "cli-regression-disagrees",
+      "status": "FAILED",
+      "exitCode": 1,
+      "nextStageAllowed": false,
+      "reason": "state trace differs from actual measured state"
+    },
+    {
+      "case": "cli-regression-empty",
+      "status": "BLOCKED",
+      "exitCode": 2,
+      "nextStageAllowed": false,
+      "reason": "state trace or actual measured state is missing"
+    },
+    {
+      "case": "cli-regression-placeholder",
+      "status": "FAILED",
+      "exitCode": 1,
+      "nextStageAllowed": false,
+      "reason": "state trace is not valid JSON"
+    },
+    {
+      "case": "cli-regression-unrelated-assertion",
+      "status": "FAILED",
+      "exitCode": 1,
+      "nextStageAllowed": false,
+      "reason": "assertion actual-receipt does not cite its verified observations"
+    }
+  ],
+  "archived": [
+    {
+      "path": "bank-observations.json",
+      "sha256": "541cf76c25bc18f05ff7dd2d82d1181e066502e4f5b6fe6fb3fe08699751b0cf",
+      "bytes": 34311
+    },
+    {
+      "path": "device-contract-gap.json",
+      "sha256": "54a7deb75c47f67c3af6c9cfad722ee361ff4e4a8ac976db77fbbb9f5b40c38f",
+      "bytes": 53109
+    },
+    {
+      "path": "device-observations.json",
+      "sha256": "8abf55cf6f928b8d1b77b5b154a7916fda42432b3ca489d8b1054e658f057a6b",
+      "bytes": 997630
+    },
+    {
+      "path": "device-verdict.png",
+      "sha256": "6c80d64901b0accdcfe7d307d0d0cd769f8b8b5bd4894c7c7c309df042c22ada",
+      "bytes": 29450
+    },
+    {
+      "path": "historical-fixture-pins.json",
+      "sha256": "39c5e455e781c0951330eff64e748a7ef904daaf9e49697c66d1678421d3a0f8",
+      "bytes": 9623
+    },
+    {
+      "path": "isolation/cli-assertion-mismatch.json",
+      "sha256": "6c3bb09501ad50c7bdea1cec78d1a705756f7d9b6babeebf760c0c5dbae48c6e",
+      "bytes": 368
+    },
+    {
+      "path": "isolation/cli-browser-crossed-scene.json",
+      "sha256": "d5719d7ccbaf3dad76c946ef1121b99db6baa150c2539fd7195b311656244be9",
+      "bytes": 361
+    },
+    {
+      "path": "isolation/cli-candidate-mismatch.json",
+      "sha256": "3ad51bfb57d0d2b04af1efb831e31529d318a433a3f2a762031180f014cb9882",
+      "bytes": 319
+    },
+    {
+      "path": "isolation/cli-command-mismatch.json",
+      "sha256": "1051f90fc17bfaf3baefee55a42250af1079826ff4acf586aaa79dce3dc384b2",
+      "bytes": 358
+    },
+    {
+      "path": "isolation/cli-device-disagrees.json",
+      "sha256": "fa3269fc093fe7f23eae60e25cc8d2c8f68ae5d6e8105dfe6a9ca7b0eb73bf17",
+      "bytes": 358
+    },
+    {
+      "path": "isolation/cli-device-sse-missing.json",
+      "sha256": "950baa0173bfdf57f5757e2c5754e0c2215526d182d4a956c18d9b98f7a85f4d",
+      "bytes": 368
+    },
+    {
+      "path": "isolation/cli-evidence-version-1.json",
+      "sha256": "786eb01c747405f013b1a97ca0445d1e07dead67ab4c229569436429977326d8",
+      "bytes": 332
+    },
+    {
+      "path": "isolation/cli-evidence-version-3.json",
+      "sha256": "bc466719d6561c7e5a465698cd08ccc79c2098509939ae0d62d329b307a99661",
+      "bytes": 332
+    },
+    {
+      "path": "isolation/cli-evidence-version-None.json",
+      "sha256": "e143a9a2095699b8e4b87b1a934aacfab30613da8035a754a763e49d7879c0bd",
+      "bytes": 332
+    },
+    {
+      "path": "isolation/cli-failed-check.json",
+      "sha256": "5112ab09e19771a1d7f69a59c7ae72308ecb8b06b77b9c081ae7f6f5571a3424",
+      "bytes": 322
+    },
+    {
+      "path": "isolation/cli-formal-refusal.json",
+      "sha256": "f9b7f0b1071a4e44c1c2fd3d2a1abbd172393e9dec67fa9dd68452bdf6dd4cc0",
+      "bytes": 315
+    },
+    {
+      "path": "isolation/cli-missing-evidence.json",
+      "sha256": "1343cbec70dccad5582501564d25ce249937ac300b78ab578c3e57d83bd7cd3a",
+      "bytes": 331
+    },
+    {
+      "path": "isolation/cli-missing-fault.json",
+      "sha256": "fe0d1237698f77acd38fcbf84e3d4948411fef664387c0f834e84fcefa6ab440",
+      "bytes": 364
+    },
+    {
+      "path": "isolation/cli-missing-reconciliation.json",
+      "sha256": "ab0e0eb59aa2ff2bd9267cfff6164a727eed74da02be8e9ea86dc53855924f16",
+      "bytes": 358
+    },
+    {
+      "path": "isolation/cli-missing-snapshots.json",
+      "sha256": "b609ec99fd68430eddb57d442b16fac74c9864901fdb9fc30afec6d786b275b2",
+      "bytes": 364
+    },
+    {
+      "path": "isolation/cli-missing-sse.json",
+      "sha256": "73229be9ddf76426126d3a96eb5bdc92382e3bac454c4e62cadd1246f0bbf805",
+      "bytes": 368
+    },
+    {
+      "path": "isolation/cli-mock-http.json",
+      "sha256": "7ce8b74c703b211ba05afec9fadc766484a9e2fc13d2c24f1faa2f910d8ea148",
+      "bytes": 356
+    },
+    {
+      "path": "isolation/cli-open-major.json",
+      "sha256": "f8dc7134d8a42b789bc6f187e695a4e30638ab94e5dd05ed89caff897c4d411f",
+      "bytes": 323
+    },
+    {
+      "path": "isolation/cli-overall-blocked.json",
+      "sha256": "b273f462159b502421f89bd05a3419e5704da194f4adb65bf31699333121389c",
+      "bytes": 323
+    },
+    {
+      "path": "isolation/cli-overall-failed.json",
+      "sha256": "46081fb7c808dc66fdbd93b9e8923ac19736fe436c21ba72fc940d6d77d5e943",
+      "bytes": 321
+    },
+    {
+      "path": "isolation/cli-overall-mismatch.json",
+      "sha256": "81bb8e53fe8b5c43a983a20cd7dc2f53b7964172aa82e454dcefaf617f9dc5e4",
+      "bytes": 330
+    },
+    {
+      "path": "isolation/cli-positive.json",
+      "sha256": "2bf20efe5bc523609d748738533aa36acafb41902a51d124ac90c2b894039a7a",
+      "bytes": 1254
+    },
+    {
+      "path": "isolation/cli-protected-content-modified.json",
+      "sha256": "8c4ca52d0c178939b115cb840eaf0d9ca3fcdb8b4adda86cfa8474a7fba38fe1",
+      "bytes": 366
+    },
+    {
+      "path": "isolation/cli-regression-disagrees.json",
+      "sha256": "5460adb4924d897792c14c87ca285de1e24e89532a63dd4e17d09170257a1306",
+      "bytes": 334
+    },
+    {
+      "path": "isolation/cli-regression-empty.json",
+      "sha256": "fe6dc3cfe28f926bef1a49197051a7d1f18ffbbc251086ea4c8331c561eaacd5",
+      "bytes": 336
+    },
+    {
+      "path": "isolation/cli-regression-placeholder.json",
+      "sha256": "c6288e803c59d2950cf23eef516dd957f939f4c1adbfd55c13a1c7f038d7d178",
+      "bytes": 317
+    },
+    {
+      "path": "isolation/cli-regression-unrelated-assertion.json",
+      "sha256": "bff2b1846ec7ceca9cd003414349a78f3a006e399752c9391cbe93d4d8453458",
+      "bytes": 352
+    },
+    {
+      "path": "isolation/infrastructure-sample-report.json",
+      "sha256": "00d6d1927e3d3d6cb532f4d00890217edf63104189827d1f6c417b5c1b8b6944",
+      "bytes": 622
+    },
+    {
+      "path": "junit-totals.json",
+      "sha256": "aa2f53d929832a7cb5d31785671a21c3aa4e3043f6a82b62dfb903d5865dab1d",
+      "bytes": 15014
+    },
+    {
+      "path": "real-product-isolation/cli-device-foreign-before.json",
+      "sha256": "2729782dea9f9a86d08c2c6c7d93a584025fca5dd02e5e6095ec91fc366e28ee",
+      "bytes": 361
+    },
+    {
+      "path": "real-product-isolation/cli-device-journal-origin.json",
+      "sha256": "3541ea0e550ea3d2584b7529ed40349ec93eaa32e202b08f8e673afbb6580553",
+      "bytes": 356
+    },
+    {
+      "path": "real-product-isolation/cli-device-missing-before.json",
+      "sha256": "d67d1b8e72aef3cff8f75a1040befd5273dda5a80b41effc9fff95cd9a3e4388",
+      "bytes": 361
+    },
+    {
+      "path": "real-product-isolation/cli-device-truncated.json",
+      "sha256": "40db661a6138f561e6bb67a2af1b42c45d6c6538f75f04883ddc6cda31347027",
+      "bytes": 335
+    },
+    {
+      "path": "real-product-isolation/cli-formal-refusal.json",
+      "sha256": "71466a4ba95296559b1ea8d99b10c368fe3efadee9cd87d4cc003317d35f3d61",
+      "bytes": 315
+    },
+    {
+      "path": "real-product-isolation/cli-owner-mismatch.json",
+      "sha256": "0f13668fe4060cd2b93de373479588f781b29b384eb04cb7da5b5a52ede26fa0",
+      "bytes": 356
+    },
+    {
+      "path": "real-product-isolation/cli-positive.json",
+      "sha256": "0b2073ed8ed692b78da5239cc4a72da79b27774c3ea53037528fbc163d703ec3",
+      "bytes": 1106
+    }
+  ],
+  "realProductIsolatedCli": [
+    {
+      "case": "cli-device-foreign-before",
+      "status": "FAILED",
+      "exitCode": 1,
+      "nextStageAllowed": false,
+      "reason": "device window before state is missing or belongs to another run or window"
+    },
+    {
+      "case": "cli-device-journal-origin",
+      "status": "FAILED",
+      "exitCode": 1,
+      "nextStageAllowed": false,
+      "reason": "device event journal differs from the independent SQLite observation"
+    },
+    {
+      "case": "cli-device-missing-before",
+      "status": "FAILED",
+      "exitCode": 1,
+      "nextStageAllowed": false,
+      "reason": "device window before state is missing or belongs to another run or window"
+    },
+    {
+      "case": "cli-device-truncated",
+      "status": "FAILED",
+      "exitCode": 1,
+      "nextStageAllowed": false,
+      "reason": "device trace lacks actual before/after evidence"
+    },
+    {
+      "case": "cli-formal-refusal",
+      "status": "FAILED",
+      "exitCode": 1,
+      "nextStageAllowed": false,
+      "reason": "infrastructure fixture and formal Stage 6 inputs may not be mixed"
+    },
+    {
+      "case": "cli-owner-mismatch",
+      "status": "FAILED",
+      "exitCode": 1,
+      "nextStageAllowed": false,
+      "reason": "business contract does not match independently approved Git identity"
+    },
+    {
+      "case": "cli-positive",
+      "status": "PASSED",
+      "exitCode": 0,
+      "nextStageAllowed": false,
+      "reason": null
+    }
+  ],
+  "protectedSampleToolStatus": {
+    "sourceCommit": "ed35b19749501f10d2b6d6883046d8cec8bf0aa3",
+    "exportMethod": "git show (raw stdout bytes)",
+    "samples": [
+      {
+        "case": "isolation",
+        "matchingProtectedGitBlobs": 18,
+        "countsByExitCode": {
+          "1": 18,
+          "2": 8,
+          "0": 1
+        },
+        "actualPositiveReportSha256": "2bf20efe5bc523609d748738533aa36acafb41902a51d124ac90c2b894039a7a"
+      },
+      {
+        "case": "real-product-isolation",
+        "matchingProtectedGitBlobs": 18,
+        "countsByExitCode": {
+          "1": 6,
+          "0": 1
+        },
+        "actualPositiveReportSha256": "0b2073ed8ed692b78da5239cc4a72da79b27774c3ea53037528fbc163d703ec3"
+      }
+    ]
+  },
+  "realProductCaptureSha256": "769adb238b87888cd38d7e6177114fd35b4371c6cd91083f1918ac24ab1ad316"
+}

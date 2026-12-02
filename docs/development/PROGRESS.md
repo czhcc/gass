@@ -381,3 +381,7 @@
 6B 收尾提交 `635c5e880701d5236a1dbae376724f615fe00dbc` 修复操作员候选存在性差异和目标完成拒绝显示问题。2026-12-02 10:33:24 +08:00 独立 Reviewer 确认满足负责人授权条件，实际进入 6C。 [6B 补验](acceptance/stage-06/6b/execution-binding-review.md)
 
 6C 最终业务实施提交为 `5474e86bf342868ad7695e98d1bba7426c781e08`。设备同基线干预分支为 T3/v6，C 恢复运行，未干预分支为 T3/v4，C 停止。浏览器、同 SQLite 双 JVM 恢复和历史银行兼容通过。后端 212 项、前端 91 项、归档累计 110 项、可信门禁 101 项均通过，生产构建、格式及架构检查通过。正式绑定保持 PARTIAL，等待负责人批准集中关闭遗留项。 [6C 实施报告](acceptance/stage-06/6c/implementation.md) · [独立业务验证](acceptance/stage-06/6c/independent-business-review.md) · [验收前遗留](acceptance/stage-06/pending-acceptance-bindings.md)
+
+### 第六阶段正式验收前集中收尾
+
+状态 **BLOCKED，第二层草案待补齐**。在原业务基线和第一层冻结之上形成门禁提案 `ed35b19749501f10d2b6d6883046d8cec8bf0aa3`。本轮独立批准两条夹具摘要。后端 212 项、前端 91 项、原样累计 110 项、门禁 105 项通过，生产构建、格式、架构与 34 次隔离 CLI 核验完成。真实设备复跑确认冻结审批事件和数量存在超出七项领取兼容的差额。独立多故障受管采集、两组 12 项断言、浏览器及历史类型化绑定仍待关闭。第二层核对草案 SHA-256 为 `966c42364831e4707c71bf316e59352ecd4e200058f6babf84ab437161049f9d`。 [集中收尾报告](acceptance/stage-06/finalization/report.md) · [独立复核](acceptance/stage-06/finalization/independent-review.md) · [门禁迁移提案](acceptance/stage-06/finalization/trusted-migration.proposal.json)
