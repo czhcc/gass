@@ -18,6 +18,7 @@ def replay(java, jar, output):
     controls = []
     before_stop = {}
     reopened = {}
+    writers = []
 
     class ObservedProduct(fixture.Product):
         def __init__(self, executable, artifact, work, number):
@@ -55,6 +56,22 @@ def replay(java, jar, output):
                 before_stop[run] = observed
             return observed
 
+        def call(self, method, path, body=None, **kwargs):
+            if method == "POST" and path.startswith("/runs/") and path.endswith("/pause"):
+                run = path.split("/")[2]
+                snapshot = self.checkpoint(run)
+                pending, = snapshot["sqliteRequests"]
+                assert pending["status"] == "RUNNING" and pending["lease_sequence"] is not None
+                with sqlite3.connect(self.database, timeout=1) as writer:
+                    writer.execute("BEGIN IMMEDIATE")
+                    writer.execute("CREATE TABLE IF NOT EXISTS reviewer_write_probe(run_id TEXT PRIMARY KEY)")
+                    writer.execute("INSERT INTO reviewer_write_probe VALUES (?)", (run,))
+                with sqlite3.connect(self.database.resolve().as_uri() + "?mode=ro", uri=True) as observer:
+                    assert observer.execute("SELECT run_id FROM reviewer_write_probe WHERE run_id=?", (run,)).fetchall() == [(run,)]
+                writers.append({"run": run, "requestId": pending["request_id"],
+                                "leaseSequence": pending["lease_sequence"], "committed": True})
+            return super().call(method, path, body, **kwargs)
+
     original_seed = fixture.seed
 
     def seed_with_control(product, model=None):
@@ -73,6 +90,9 @@ def replay(java, jar, output):
     assert first["pid"] != second["pid"] and (first["pid"], second["pid"]) == (result["firstPid"], result["secondPid"])
     assert first["inode"] > 0 and (first["device"], first["inode"]) == (second["device"], second["inode"])
     cases = result["cases"]
+    writer, = writers
+    paused = cases["pause-during-model"]["paused"]
+    assert writer["run"] == paused["run"] and writer["requestId"] == paused["requests"][0]["requestId"]
     runs = {case["afterRestart"]["run"] for case in cases.values() if "afterRestart" in case}
     assert len(runs) == len(cases) - 1
     control, = controls
@@ -108,7 +128,8 @@ def replay(java, jar, output):
         assert (at_open["time"], at_open["version"], at_open["sqliteReceipts"]) == (
             before["time"], before["version"], before["sqliteReceipts"]
         )
-    return {**result, "jvmDatabaseIdentity": launches, "noFaultControl": control, "afterOpenBeforeResume": reopened}
+    return {**result, "jvmDatabaseIdentity": launches, "noFaultControl": control,
+            "afterOpenBeforeResume": reopened, "independentWriterDuringModel": writer}
 
 
 if __name__ == "__main__":

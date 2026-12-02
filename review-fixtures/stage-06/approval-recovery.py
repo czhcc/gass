@@ -197,7 +197,12 @@ def exercise(java, jar, output, module, protocol):
             second.call("GET", f"/runs/{run}/knowledge/candidates/{candidate}")
             if decision == "APPROVED":
                 second.call("POST", f"/runs/{run}/knowledge/imports", {"candidateId": candidate})
+                protocol_counts = len(protocol.mcp), protocol.number
                 forks = check_forks(second, run)
+                after_forks = len(protocol.mcp), protocol.number
+                assert after_forks == protocol_counts
+                for fork in forks.values():
+                    fork["protocolCountsBeforeAndAfter"] = [protocol_counts, after_forks]
             elif decision == "REJECTED":
                 second.call("POST", f"/runs/{run}/knowledge/candidates/{candidate}/reject", {})
             else:
@@ -242,7 +247,19 @@ def check_forks(product, run):
         active, = product.rows("SELECT COUNT(*) FROM simulation_agent_request "
                                "WHERE run_id=? AND lease_sequence IS NOT NULL", (child,))[0]
         assert active == 0
-        results[label] = {"cutSequence": event["sequence"], "child": frame}
+        parent_request, = parent["requests"]
+        child_request, = frame["requests"]
+        assert child_request["requestId"] == parent_request["requestId"]
+        assert child_request["sources"] == parent_request["sources"]
+        assert all(source["sequence"] <= event["sequence"] for source in child_request["sources"])
+        assert not child_request["taskIds"] and not frame["receipts"]
+        authorized = next(row["visibleEntityIds"] for row in product.call("GET", f"/runs/{child}/agents")
+                          if row["id"] == "reader")
+        expected_authorized = {"A"} if version == 1 else {entity["id"] for entity in frame["state"]}
+        assert set(authorized) == expected_authorized
+        assert product.checkpoint(run) == parent
+        results[label] = {"cutSequence": event["sequence"], "child": frame,
+                          "authorizedReaderIds": authorized, "activeLeases": active}
     return results
 
 

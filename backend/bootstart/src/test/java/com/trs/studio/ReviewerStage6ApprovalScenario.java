@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
+import com.trs.simulation.SimulationTypes.EvaluationPolicy;
 import com.trs.simulation.SimulationTypes.GoalCondition;
 import com.trs.simulation.SimulationTypes.Scenario;
 import com.trs.simulation.SimulationTypes.SchedulingPolicy;
@@ -26,6 +27,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 import org.springframework.boot.test.context.TestConfiguration;
@@ -41,15 +43,51 @@ final class ReviewerStage6ApprovalScenario {
     private ReviewerStage6ApprovalScenario() {}
 
     static void verify(ReviewerStage6Scenario fixture) throws Exception {
+        verify(fixture, false);
+    }
+
+    static void verifyAnsweredWaits(ReviewerStage6Scenario fixture) throws Exception {
+        verify(fixture, true);
+    }
+
+    private static void verify(ReviewerStage6Scenario fixture, boolean answeredFirst) throws Exception {
         var server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
         var phase = new AtomicInteger();
         var call = new AtomicInteger();
         var observedRun = new AtomicReference<String>();
+        var provingObjective = new AtomicBoolean(answeredFirst);
         server.createContext("/v1/chat/completions", exchange -> {
             try (exchange) {
                 Map<?, ?> input = Json.read(
                         new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8), Map.class);
                 int current = phase.getAndIncrement();
+                if (provingObjective.get()) {
+                    switch (current) {
+                        case 0 -> reply(exchange, call.incrementAndGet(), "reader", Map.of("goal", "Observe B"));
+                        case 1 ->
+                            reply(
+                                    exchange,
+                                    call.incrementAndGet(),
+                                    "graph_query",
+                                    Map.of("tool", "graph_get_entity", "arguments", Map.of("entityId", "B")));
+                        case 2 -> reply(exchange, call.incrementAndGet(), null, Map.of());
+                        case 3 -> {
+                            var events = fixture.runs.events(observedRun.get(), 0);
+                            var query = events.stream()
+                                    .filter(event -> "GRAPH_QUERY_RESULT".equals(event.eventType()))
+                                    .findFirst()
+                                    .orElseThrow();
+                            reply(
+                                    exchange,
+                                    call.incrementAndGet(),
+                                    "complete_objective",
+                                    Map.of("summary", "Observed B", "evidenceSequences", List.of(query.sequence())));
+                        }
+                        default ->
+                            reply(exchange, call.incrementAndGet(), "generate_response", Map.of("response", REPORT));
+                    }
+                    return;
+                }
                 String tool = "generate_response";
                 Map<String, ?> arguments = Map.of("response", REPORT);
                 if (current == 0) {
@@ -92,7 +130,7 @@ final class ReviewerStage6ApprovalScenario {
                     "Assess the external candidate",
                     List.of("A"),
                     List.of(),
-                    1L,
+                    answeredFirst ? 2L : 1L,
                     null,
                     null,
                     Map.of(PROVIDER, List.of("D")));
@@ -125,24 +163,47 @@ final class ReviewerStage6ApprovalScenario {
                                     "ACTION",
                                     List.of("FAIL", "RESET"),
                                     List.of("graph_metrics")),
-                            fixture.role("reader", model.id(), "QUERY", List.of(), List.of("graph_subgraph"))),
+                            fixture.role(
+                                    "reader",
+                                    model.id(),
+                                    "QUERY",
+                                    List.of(),
+                                    List.of("graph_subgraph", "graph_get_entity"))),
                     20,
                     400,
                     new TeamConfig(
-                            "master", 5, 4, List.of(), List.of(new GoalCondition("never", "Never", "Never", "false"))),
-                    null,
+                            "master",
+                            5,
+                            4,
+                            List.of(),
+                            answeredFirst ? List.of() : List.of(new GoalCondition("never", "Never", "Never", "false"))),
+                    answeredFirst ? "Observe B in the current authorized run graph." : null,
                     new SchedulingPolicy(1, "EVENT_DRIVEN", "TICK", 35),
-                    null,
+                    answeredFirst
+                            ? new EvaluationPolicy("TEXT_ONLY", 1, 1L, null, null, false, "OBJECTIVE", "RUN_GRAPH")
+                            : null,
                     List.of(rule),
                     new ExpansionPolicy(Set.of("owner"), Map.of(PROVIDER, source), 5, 2, 5, 10, 10)));
-            for (String expected : List.of("APPROVED", "REJECTED", "EXPIRED")) {
+            for (String expected : answeredFirst ? List.of("REJECTED") : List.of("APPROVED", "REJECTED", "EXPIRED")) {
                 phase.set(0);
                 var run = fixture.runs.create(scene.id());
                 observedRun.set(run.id());
                 fixture.fail(run);
                 fixture.runs.step(run.id(), "match");
+                if (answeredFirst) {
+                    assertEquals("PENDING", fixture.first(run).get("status"));
+                    var proofs = fixture.events(run, "OBJECTIVE_COMPLETION_RECORDED");
+                    assertEquals(1, proofs.size(), () -> Json.write(fixture.runs.events(run.id(), 0)));
+                    var proof = proofs.getFirst();
+                    assertEquals(0, proof.simulationTime());
+                    assertTrue(fixture.events(run, "RUN_COMPLETED").isEmpty());
+                    provingObjective.set(false);
+                    phase.set(0);
+                }
                 fixture.runs.step(run.id(), "approval");
                 assertEquals("WAITING_INPUT", fixture.first(run).get("status"));
+                if (answeredFirst)
+                    assertTrue(fixture.events(run, "RUN_COMPLETED").isEmpty());
                 var requested = fixture.one(run, "KNOWLEDGE_APPROVAL_REQUESTED");
                 String candidate = (String) requested.payload().get("candidateId");
                 fixture.runs.recover();
@@ -165,13 +226,31 @@ final class ReviewerStage6ApprovalScenario {
                 assertEquals(expected, resolved.payload().get("decision"));
                 assertEquals(candidate, resolved.payload().get("candidateId"));
                 assertEquals(requested.simulationTime(), resolved.simulationTime());
-                assertEquals(1, fixture.runs.state(run.id()).simulationTime());
+                assertEquals(answeredFirst ? 2 : 1, fixture.runs.state(run.id()).simulationTime());
                 assertEquals(
                         "APPROVED".equals(expected) ? 2 : 1,
                         fixture.runs.state(run.id()).version());
                 assertEquals("COMPLETED", fixture.first(run).get("status"));
                 assertTrue(fixture.events(run, "RULE_ACTION_SCHEDULED").isEmpty());
                 assertEquals(1, fixture.events(run, "WORLD_STATE_CHANGED").size());
+                if (answeredFirst) {
+                    var proof = fixture.one(run, "OBJECTIVE_COMPLETION_RECORDED");
+                    var completed = fixture.one(run, "RUN_COMPLETED");
+                    assertEquals("ANSWERED", completed.payload().get("objectiveStatus"));
+                    assertTrue(proof.sequence() < requested.sequence() && resolved.sequence() < completed.sequence());
+                    System.out.println("STAGE6_ANSWER_APPROVAL "
+                            + Json.write(Map.of(
+                                    "run",
+                                    run.id(),
+                                    "proof",
+                                    proof,
+                                    "requested",
+                                    requested,
+                                    "resolved",
+                                    resolved,
+                                    "completed",
+                                    completed)));
+                }
             }
         } finally {
             server.stop(0);

@@ -24,6 +24,7 @@ import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.CountDownLatch;
@@ -39,6 +40,96 @@ import org.springframework.test.util.ReflectionTestUtils;
 
 /** Independent 6A business controls that do not depend on the gate capture format. @author czhcc-trsdsj\codexsandboxoffline */
 class Stage6BusinessBoundaryTest extends ReviewerStage6Scenario {
+    @Test
+    void repeatedAndMergedAdmissionsKeepTheirSourceKeysAndOnlyOneModelRound() throws Exception {
+        try (var protocol = new Loopback(0, ignored -> report())) {
+            var world = world();
+            String rule = publish(world, request(world, 3, 2, 5L, List.of()));
+            var run = scene(world, protocol.register(this), List.of(rule), 20, null, null);
+            holdOpen(run);
+            fail(run);
+            runs.step(run.id(), "first admission");
+            var enqueued = one(run, "REASONING_REQUEST_ENQUEUED");
+            Object requestId = first(run).get("requestId");
+            fail(run);
+            runs.step(run.id(), "first admission");
+            assertEquals(enqueued, one(run, "REASONING_REQUEST_ENQUEUED"));
+            assertEquals(1, admissionSources(run, requestId).size());
+
+            transition(run, "restore", "RESET", 1);
+            transition(run, "second source", "FAIL", 2);
+            runs.step(run.id(), "merge second source");
+            var merged = one(run, "REASONING_REQUEST_MERGED");
+            assertEquals(requestId, merged.payload().get("requestId"));
+            var expected = List.of(enqueued, merged).stream()
+                    .map(event -> (Map<?, ?>) event.payload().get("causeEventRef"))
+                    .map(ref ->
+                            Map.of("runId", ref.get("runId"), "sequence", ((Number) ref.get("sequence")).longValue()))
+                    .toList();
+            var sources = admissionSources(run, requestId);
+            assertEquals(2, sources.size());
+            assertEquals(
+                    2,
+                    sources.stream()
+                            .map(row -> row.get("source_key"))
+                            .distinct()
+                            .count());
+            assertEquals(
+                    expected,
+                    sources.stream()
+                            .map(row ->
+                                    Map.of("runId", row.get("source_run_id"), "sequence", row.get("source_sequence")))
+                            .toList());
+            assertEquals(0, protocol.calls.get());
+            var fork = history.fork(run.id(), enqueued.sequence(), "before second source", "source-cut");
+            assertEquals(sources.subList(0, 1), admissionSources(fork, requestId));
+
+            runs.step(run.id(), "single merged round");
+            assertEquals(1, protocol.calls.get());
+            assertEquals(1, calls(run));
+            assertEquals(1, runs.tasks(run.id()).size());
+            assertEquals(
+                    requestId, one(run, "REASONING_REQUEST_COMPLETED").payload().get("requestId"));
+            assertEquals(sources, admissionSources(run, requestId));
+            assertEquals(0, calls(fork));
+            assertTrue(runs.tasks(fork.id()).isEmpty());
+            System.out.println("STAGE6_ADMISSION "
+                    + Json.write(Map.of(
+                            "run",
+                            run.id(),
+                            "branch",
+                            fork.id(),
+                            "requestId",
+                            requestId,
+                            "sources",
+                            sources,
+                            "enqueue",
+                            enqueued,
+                            "merge",
+                            merged,
+                            "modelCalls",
+                            protocol.calls.get(),
+                            "tasks",
+                            runs.tasks(run.id()).size())));
+        }
+    }
+
+    private List<Map<String, Object>> admissionSources(Run run, Object requestId) {
+        var rows = db.queryForList("""
+                SELECT source_key,source_run_id,source_sequence FROM simulation_agent_request_source
+                WHERE run_id=? AND request_id=? ORDER BY recorded_sequence,source_key
+                """, run.id(), requestId);
+        return rows.stream()
+                .map(row -> Map.of(
+                        "source_key",
+                        Objects.requireNonNull(row.get("source_key")),
+                        "source_run_id",
+                        row.get("source_run_id"),
+                        "source_sequence",
+                        ((Number) row.get("source_sequence")).longValue()))
+                .toList();
+    }
+
     @Test
     void objectiveReviewRemainsAvailableWhenTheLastRequestSettlesAtTheHorizon() {
         var world = world();
@@ -58,6 +149,11 @@ class Stage6BusinessBoundaryTest extends ReviewerStage6Scenario {
         assertEquals("COMPLETED", runs.get(run.id()).status());
         assertEquals(1, runs.state(run.id()).simulationTime());
         assertEquals("AVAILABLE", one(run, "OBJECTIVE_REVIEWED").payload().get("status"));
+    }
+
+    @Test
+    void anAnsweredObjectiveStillWaitsForThePendingOwnerDecision() throws Exception {
+        ReviewerStage6ApprovalScenario.verifyAnsweredWaits(this);
     }
 
     @Test
