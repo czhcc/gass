@@ -1,12 +1,13 @@
 // Exercise the frozen workbench cases through a browser owned by the independent observer.
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { dirname, join } from "node:path";
 import { createInterface } from "node:readline";
 import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
+import { managedDeviceCases } from "./workbench-device-cases.mjs";
 
 const env = process.env;
 const frontend = new URL(env.STAGE6_FRONTEND_URL);
@@ -22,6 +23,8 @@ const socket = new WebSocket(target.webSocketDebuggerUrl);
 const calls = new Map();
 const requests = new Map();
 const frames = [];
+let responseHold;
+let streamBreak;
 let next = 0;
 let credential;
 
@@ -39,6 +42,26 @@ socket.addEventListener("message", ({ data }) => {
     if (row.method === "Network.eventSourceMessageReceived" && row.params.eventName === "simulation") {
         const { requestId, eventId, data: payload } = row.params;
         frames.push({ requestId, eventId, event: JSON.parse(payload) });
+    }
+    if (row.method === "Fetch.requestPaused" && responseHold) {
+        const { request, responseStatusCode, requestId } = row.params;
+        if (request.url === responseHold.address && responseStatusCode === 200 && !responseHold.requestId) {
+            responseHold.requestId = requestId;
+        } else {
+            void send("Fetch.continueRequest", { requestId });
+        }
+    }
+    if (row.method === "Fetch.requestPaused" && streamBreak) {
+        const { request, requestId, networkId } = row.params;
+        if (request.url.startsWith(streamBreak.address) && !streamBreak.requestId) {
+            streamBreak.requestId = requestId;
+            streamBreak.networkId = networkId;
+        } else {
+            void send("Fetch.continueRequest", { requestId });
+        }
+    }
+    if (row.method === "Network.loadingFailed" && streamBreak?.networkId === row.params.requestId) {
+        streamBreak.error = row.params.errorText;
     }
     if (calls.has(row.id)) {
         const { resolve, reject } = calls.get(row.id);
@@ -82,6 +105,22 @@ async function api(path, { method = "GET", body, key, status = 200 } = {}) {
     return result;
 }
 
+async function browserCall(path, { body, key, status = 200 } = {}) {
+    const content = body === undefined ? undefined : JSON.stringify(body);
+    const headers = { ...(content === undefined ? {} : { "Content-Type": "application/json" }),
+        ...(key ? { "Idempotency-Key": key } : {}) };
+    const response = await page(`(async () => {
+        const received = await fetch(${JSON.stringify("/api" + path)}, {
+            method: 'POST', headers: ${JSON.stringify(headers)}, body: ${JSON.stringify(content)},
+        });
+        const text = await received.text();
+        return { status: received.status, body: text && received.headers.get('Content-Type')?.includes('application/json')
+            ? JSON.parse(text) : null };
+    })()`);
+    assert.equal(response.status, status, `${path}: ${response.body?.message ?? "unexpected browser response"}`);
+    return response.body;
+}
+
 const node = selector => `document.querySelector(${JSON.stringify(selector)})`;
 const option = "select[aria-label]";
 const buttons = "[aria-label='Event list'],[aria-label='事件列表']";
@@ -97,7 +136,7 @@ async function select(selector, value) {
     })()`);
 }
 
-async function chooseRun(run, seenRequests) {
+async function chooseRun(run, seenRequests = new Set(requests.keys())) {
     const address = new URL(`/api${runPath(run)}/stream?after=`, frontend).href;
     await eventually(() => page(`[...(${node(option)}?.options ?? [])]
         .some(option => option.value === ${JSON.stringify(run)})`), "the workbench run list");
@@ -136,6 +175,42 @@ async function clickButton(...names) {
         !button.disabled && ${JSON.stringify(names)}.includes(button.textContent.trim())))()`;
     await eventually(() => page(`Boolean(${match})`), names.join(" / "));
     await page(`${match}.click()`);
+}
+
+async function holdResponse(path) {
+    assert.equal(responseHold, undefined);
+    const address = new URL("/api" + path, frontend).href;
+    const held = { address };
+    responseHold = held;
+    await send("Fetch.enable", { patterns: [{ urlPattern: address, requestStage: "Response" }] });
+    return {
+        captured: () => eventually(() => Boolean(held.requestId), "the formerly selected run's actual held HTTP response"),
+        release: async () => {
+            assert.ok(held.requestId);
+            await send("Fetch.continueResponse", { requestId: held.requestId });
+            await send("Fetch.disable");
+            responseHold = undefined;
+        },
+    };
+}
+
+async function disconnectStream(run, whileDisconnected) {
+    assert.equal(streamBreak, undefined);
+    const address = new URL(`/api${runPath(run)}/stream?after=`, frontend).href;
+    const current = { address };
+    streamBreak = current;
+    await send("Fetch.enable", { patterns: [{ urlPattern: address + "*", requestStage: "Request" }] });
+    try {
+        await clickButton("刷新", "Refresh");
+        await eventually(() => Boolean(current.requestId), "the native EventSource opening after the real refresh");
+        await send("Fetch.failRequest", { requestId: current.requestId, errorReason: "InternetDisconnected" });
+        await eventually(() => typeof current.error === "string", "Chrome reporting a real failed EventSource request");
+        await whileDisconnected();
+        return current.error;
+    } finally {
+        await send("Fetch.disable");
+        streamBreak = undefined;
+    }
 }
 
 function balance(state, id) {
@@ -319,11 +394,37 @@ async function rankingSetup(kind) {
         assert.deepEqual((await api(runPath(run) + "/workbench")).evaluationPolicy.objectiveContract, before);
         additional.changedDraft = later;
     }
-    return { run, preview, additional, modelOperations: model.operations };
+    return { run, preview, additional, modelOperations: model.operations, draft: { world: world.id, objective, scope } };
 }
 
-async function ranking(run, kind, { preview, additional, modelOperations }) {
+async function previewDraft(draft, preview, run) {
+    await page("location.hash = '#/scenarios'");
+    const world = `select:has(option[value=${JSON.stringify(draft.world)}])`;
+    await eventually(() => page(`Boolean(${node(world)})`), "the real scenario editor and frozen world");
+    await select(world, draft.world);
+    await page(`(() => {
+        const input = ${node('textarea[maxlength="2000"]')};
+        input.value = ${JSON.stringify(draft.objective)};
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+    })()`);
+    await select('select:has(option[value="EXTERNAL_GRAPH"])', draft.scope);
+    const previous = new Set(requests.keys());
+    await clickButton("Preview objective contract", "预览目标契约");
+    await eventually(() => [...requests].some(([id, row]) => !previous.has(id) && row.method === "POST"
+        && new URL(row.address).pathname === "/api/scenario-objectives/preview" && row.status === 200),
+    "the managed product's real preview response");
+    await observeDom('[data-testid="proof-resolution"]', preview.resolution);
+    await observeDom('[data-testid="proof-scope"]', preview.scope);
+    if (preview.proof) await observeDom('[data-testid="proof-operation"]', preview.proof);
+    if (preview.binding?.to) await observeDom('[data-testid="proof-endpoint"]', preview.binding.to);
+    const seen = new Set(requests.keys());
+    await page("location.hash = '#/studio'");
+    await chooseRun(run, seen);
+}
+
+async function ranking(run, kind, { preview, additional, modelOperations, draft }) {
     const path = runPath(run);
+    await previewDraft(draft, preview, run);
     const before = await api(path + "/workbench");
     assert.deepEqual(before.evaluationPolicy.objectiveContract, preview);
     await api(path + "/inject", { method: "POST", key: "review-ranking-note", status: 204,
@@ -331,6 +432,7 @@ async function ranking(run, kind, { preview, additional, modelOperations }) {
     if (kind === "targeted") {
         await eventually(() => frames.some(row => row.event.runId === run && row.event.eventType === "SIMULATION_EVENT_SCHEDULED"),
             "the visible authorized input before ranking");
+        const beforeStep = new Set(requests.keys());
         await clickButton("Compute one step", "计算单步");
         let completed;
         await eventually(async () => {
@@ -348,6 +450,9 @@ async function ranking(run, kind, { preview, additional, modelOperations }) {
             additional.modelOperations = modelOperations;
             return true;
         }, "the persisted fixed-endpoint proof used for actual objective completion");
+        await eventually(() => [...requests].some(([id, request]) => !beforeStep.has(id)
+            && request.method === "POST" && request.status === 200
+            && new URL(request.address).pathname === `/api${path}/step`), "the actual completed browser step response");
     }
     if (kind === "conflict") await observeDom('[data-testid="proof-resolution"]', "CONFLICT");
     else {
@@ -365,6 +470,13 @@ async function history(run) {
     await eventually(() => [...requests.values()].some(row => row.address === replay && row.status === 200),
         "the authenticated browser replay response");
     return { position: 1 };
+}
+
+async function historySetup() {
+    if (env.STAGE6_GASS_RUN) return env.STAGE6_GASS_RUN;
+    await api("/models/mock", { method: "POST", body: {} });
+    const world = await api("/examples/information-leak", { method: "POST", body: {} });
+    return (await api("/examples/information/demo", { method: "POST", body: { worldId: world.id, maxSteps: 8 } })).id;
 }
 
 const processes = new Set();
@@ -555,7 +667,7 @@ const drivers = {
     "s6-26-observed": { setup: () => rankingSetup("targeted"), exercise: (run, setup) => ranking(run, "targeted", setup) },
     "s6-37-leak-ranking-proof": { setup: () => rankingSetup("targeted"), exercise: (run, setup) => ranking(run, "targeted", setup) },
     "s6-37-bank-one-cent-idempotency": { setup: bankSetup, exercise: run => bank(run, false) },
-    "s6-34-history-no-write": { setup: async () => env.STAGE6_GASS_RUN, exercise: history },
+    "s6-34-history-no-write": { setup: historySetup, exercise: history },
     "s6-31-observed": { setup: deviceSetup, exercise: (run, setup) => deviceCausality(run, setup, "rule") },
     "s6-31-causal-navigation": { setup: deviceSetup, exercise: (run, setup) => deviceCausality(run, setup, "rule") },
     "s6-31-inaccessible-run": { setup: deviceSetup, exercise: (run, setup) => deviceCausality(run, setup, "inaccessible") },
@@ -564,6 +676,9 @@ const drivers = {
     "s6-34-sse-reconnect": { setup: deviceSetup, exercise: (run, setup) => deviceCausality(run, setup, "transport") },
     "s6-24-legacy-and-new-scenario": { setup: () => rankingSetup("legacy"), exercise: (run, setup) => ranking(run, "local", setup) },
     "s6-24-roles-and-budget-negative": { setup: () => rankingSetup("budget"), exercise: (run, setup) => ranking(run, "local", setup) },
+    ...managedDeviceCases({ api, browserCall, page, eventually, observeDom, node, clickButton, select, selectEvent,
+        chooseRun, holdResponse, disconnectStream,
+        requestCount: () => requests.size, snapshots: from => [...requests.values()].slice(from) }),
 };
 
 const deadline = setTimeout(() => process.exit(2), 115_000);
@@ -580,28 +695,40 @@ try {
     const unsupported = slots.filter(id => !drivers[id]);
     if (unsupported.length) throw Error("Missing independent browser workflows: " + unsupported.join(", "));
     const observations = [];
+    const screenshots = join(env.STAGE6_CYCLE_OUTPUT, "workbench-windows");
+    mkdirSync(screenshots);
     for (const [index, id] of slots.entries()) {
         const driver = drivers[id];
         const setup = await driver.setup();
         const run = typeof setup === "string" ? setup : setup?.run;
         assert.ok(run, "The frozen scene seed is required for " + id);
-        if (Object.hasOwn(scenes[id], "history") && (observations.at(-1)?.run ?? env.STAGE6_GASS_RUN) !== run) {
-            throw Error("The independent history observer would compare different runs for " + id);
+        if (Object.hasOwn(scenes[id], "history") && (await page("location.href")) !== "about:blank") {
+            await send("Page.navigate", { url: "about:blank" });
+            await eventually(() => page("location.href === 'about:blank'"), "the previous run's window to close");
         }
         const seen = frames.length;
         const seenRequests = new Set(requests.keys());
-        writeFileSync(join(checkpoints, `begin-${index}`), "", { flag: "wx" });
+        const nomination = join(checkpoints, `begin-${index}`);
+        writeFileSync(nomination + ".tmp", JSON.stringify({ runId: run }), { flag: "wx" });
+        renameSync(nomination + ".tmp", nomination);
         await eventually(() => existsSync(join(checkpoints, `ready-${index}`)), "the independent observer");
         const route = new URL(scenes[id].navigationPath, frontend).href;
         if ((await page("location.href")) === route) await send("Page.reload", { ignoreCache: true });
         else await send("Page.navigate", { url: route });
         await chooseRun(run, seenRequests);
+        if (scenes[id].deliveryFault) {
+            const timelineScope = 'select:has(option[value="all"])';
+            await eventually(() => page(`Boolean(${node(timelineScope)})`), "the full workbench timeline scope");
+            await select(timelineScope, "all");
+        }
         const witness = await driver.exercise(run, setup);
         if (!Object.hasOwn(scenes[id], "history")) {
             await eventually(() => frames.slice(seen).some(row => row.event.runId === run), "a persisted live event");
         }
         writeFileSync(join(checkpoints, `checkpoint-${index}`), "", { flag: "wx" });
         await eventually(() => existsSync(join(checkpoints, `observed-${index}`)), "the independent browser checkpoint");
+        const image = await send("Page.captureScreenshot", { format: "png" });
+        writeFileSync(join(screenshots, id + ".png"), Buffer.from(image.data, "base64"), { flag: "wx" });
         observations.push({ id, run, witness });
     }
     const screenshot = await send("Page.captureScreenshot", { format: "png" });
