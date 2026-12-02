@@ -1,0 +1,212 @@
+{
+  "scope": "isolated PREPARATION, not formal candidate acceptance",
+  "candidateCommit": "e1d27b573bca2433759ffc185fa40a6e33bfda62",
+  "checkId": "S6-19",
+  "verificationId": "STAGE6-REGRESSION-PROOF",
+  "assertionId": "s6-19-expired-lease-after-cancel",
+  "commandArgv": [
+    "mvn",
+    "-B",
+    "-o",
+    "-s",
+    "<isolated offline cache settings>",
+    "clean",
+    "package"
+  ],
+  "cwd": "backend",
+  "environment": {
+    "os": "Windows",
+    "java": "21.0.8",
+    "maven": "3.9.16",
+    "db": "isolated temporary SQLite",
+    "model": "in-process deterministic localhost SDK HTTP fixture",
+    "fixtureSourceSha256": "ec1c3aa55641174b8c0d4b274fba3eb7c76d690fc71b3a3d4ee0380c8d8d4799"
+  },
+  "actualExit": 0,
+  "case": {
+    "name": "oldSdkGatewayReceivesAndRejectsTheLateProposal",
+    "classname": "com.trs.studio.ReviewerStage6LateProposalTest",
+    "time": "0.097"
+  },
+  "actualBuildLogLines": [
+    "[INFO] Tests run: 216, Failures: 0, Errors: 0, Skipped: 0",
+    "[INFO] BUILD SUCCESS",
+    "[INFO] Finished at: 2026-12-02T17:30:45+08:00"
+  ],
+  "actualRawArtifacts": {
+    "mavenBuildLogSha256": "315f6d25a7d2c508eddce4af82e37023478cc95bce417a2413f23b9592d1e843",
+    "junitSuiteSha256": "40027573dc77a45e2c97936d40ca704641adc4613231f15627b8b99246ef3540"
+  },
+  "archivedExcerpts": {
+    "build-stdout-marker.txt": "32690898a1cb80ad5115e370dc8cebc08126612a6629dc1494402995ebd4cd23",
+    "junit-case-excerpt.xml": "cbdccfea997e5527b97d1da7fe8631a7d4330706db8ba68d2baa05f3d958a388"
+  },
+  "logAndJUnitMarkersByteEquivalentAfterDecode": true,
+  "observedResult": {
+    "beforeRequest": {
+      "requestId": "request:b603d4af5dcba01745c3ff3a95b55fe0d32bfa2d89596d394a0a66c1403db677",
+      "ruleId": "5be43356-939b-4e72-a4d5-deef4a5f982b",
+      "ruleRevision": 1,
+      "dueSimulationTime": 1,
+      "priority": 4,
+      "status": "RUNNING",
+      "round": 1,
+      "inputVersion": 1,
+      "coverageRevision": null,
+      "attempts": 1,
+      "sources": [
+        {
+          "runId": "ffc5d2c3-5bd2-47bf-a47f-7b38a6c3d5b0",
+          "sequence": 5
+        }
+      ],
+      "taskIds": [
+        "41229386-1e2e-4f85-b856-7e495b9e2e9d",
+        "41229386-1e2e-4f85-b856-7e495b9e2e9d:witness-0"
+      ]
+    },
+    "afterReceipts": [
+      {
+        "runId": "ffc5d2c3-5bd2-47bf-a47f-7b38a6c3d5b0",
+        "sequence": 4,
+        "eventType": "ACTION_ACCEPTED",
+        "simulationTime": 0,
+        "agentId": "operator",
+        "payload": {
+          "runId": "ffc5d2c3-5bd2-47bf-a47f-7b38a6c3d5b0",
+          "actionRunId": "2fb01375-db03-45ea-b473-c6e763b054f3",
+          "commandId": "fail",
+          "actorId": "operator",
+          "actionOrigin": "USER_INTERVENTION",
+          "inputVersion": 0,
+          "outputVersion": 1,
+          "relatedIds": [
+            "A"
+          ],
+          "actionType": "FAIL",
+          "reason": "Declarative CEL action committed as SIMULATED",
+          "code": "ACTION_ACCEPTED",
+          "targetKind": "ENTITY",
+          "targetId": "A",
+          "affectedRelationIds": []
+        }
+      }
+    ],
+    "run": "ffc5d2c3-5bd2-47bf-a47f-7b38a6c3d5b0",
+    "afterRequest": {
+      "requestId": "request:b603d4af5dcba01745c3ff3a95b55fe0d32bfa2d89596d394a0a66c1403db677",
+      "ruleId": "5be43356-939b-4e72-a4d5-deef4a5f982b",
+      "ruleRevision": 1,
+      "dueSimulationTime": 1,
+      "priority": 4,
+      "status": "CANCELLED",
+      "round": 1,
+      "inputVersion": 1,
+      "coverageRevision": null,
+      "attempts": 1,
+      "sources": [
+        {
+          "runId": "ffc5d2c3-5bd2-47bf-a47f-7b38a6c3d5b0",
+          "sequence": 5
+        }
+      ],
+      "taskIds": [
+        "41229386-1e2e-4f85-b856-7e495b9e2e9d",
+        "41229386-1e2e-4f85-b856-7e495b9e2e9d:witness-0"
+      ]
+    },
+    "actualRejection": "java.util.concurrent.CancellationException",
+    "beforeState": {
+      "runId": "ffc5d2c3-5bd2-47bf-a47f-7b38a6c3d5b0",
+      "simulationTime": 1,
+      "version": 1,
+      "entities": [
+        {
+          "id": "A",
+          "type": "DEVICE",
+          "name": "A",
+          "properties": {
+            "status": "FAILED",
+            "simulationEvidence": "SIMULATED"
+          }
+        },
+        {
+          "id": "B",
+          "type": "DEVICE",
+          "name": "B",
+          "properties": {
+            "status": "READY"
+          }
+        }
+      ],
+      "relations": []
+    },
+    "oldLease": 13,
+    "proposal": {
+      "actionType": "RESET",
+      "targetId": "A",
+      "parameters": {},
+      "reason": "independent synthetic fixture",
+      "targetKind": "ENTITY"
+    },
+    "beforeReceipts": [
+      {
+        "runId": "ffc5d2c3-5bd2-47bf-a47f-7b38a6c3d5b0",
+        "sequence": 4,
+        "eventType": "ACTION_ACCEPTED",
+        "simulationTime": 0,
+        "agentId": "operator",
+        "payload": {
+          "runId": "ffc5d2c3-5bd2-47bf-a47f-7b38a6c3d5b0",
+          "actionRunId": "2fb01375-db03-45ea-b473-c6e763b054f3",
+          "commandId": "fail",
+          "actorId": "operator",
+          "actionOrigin": "USER_INTERVENTION",
+          "inputVersion": 0,
+          "outputVersion": 1,
+          "relatedIds": [
+            "A"
+          ],
+          "actionType": "FAIL",
+          "reason": "Declarative CEL action committed as SIMULATED",
+          "code": "ACTION_ACCEPTED",
+          "targetKind": "ENTITY",
+          "targetId": "A",
+          "affectedRelationIds": []
+        }
+      }
+    ],
+    "afterState": {
+      "runId": "ffc5d2c3-5bd2-47bf-a47f-7b38a6c3d5b0",
+      "simulationTime": 1,
+      "version": 1,
+      "entities": [
+        {
+          "id": "A",
+          "type": "DEVICE",
+          "name": "A",
+          "properties": {
+            "status": "FAILED",
+            "simulationEvidence": "SIMULATED"
+          }
+        },
+        {
+          "id": "B",
+          "type": "DEVICE",
+          "name": "B",
+          "properties": {
+            "status": "READY"
+          }
+        }
+      ],
+      "relations": []
+    }
+  },
+  "expected": {
+    "oldLeaseRejectedByGateway": true,
+    "noNewActionReceipt": true,
+    "beforeAfterStateIdentical": true,
+    "sameRequestCancelled": true
+  },
+  "originalJunitExcerptSha256": "ae54dc9f7fe5fa9b24afa3556da6d4d96e7f94d411bea72511a54902b4192cd9"
+}

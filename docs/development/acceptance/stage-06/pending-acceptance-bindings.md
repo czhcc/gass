@@ -91,3 +91,7 @@ REQUEST 16/16、AUTHORITY 4/4 与历史类型化证明 36/36 的现有范围继�
 | 后继可信工具 | `765aab0` 已登记，`f8ac927` 已独立核对 18 个保护摘要并取得真实代表证据，待独立负责人确认 | 仅按最终候选的 Git 原始摘要登记仓外批准，在用于冻结前完成。 |
 
 四个物理槽已记录 Reviewer 及前后摘要，44/44 个适用定义静态通过。工作台和设备的动态全量定义、恢复四条及后继可信登记继续阻塞。[收尾报告](finalization/report.md) · [独立审查](finalization/final-execution-independent-review.md) · [证据索引](finalization/evidence/index.json)
+
+## 修订执行契约的当前阻塞
+
+两个 `empty-legacy` 浏览器断言仍为强制未验证。独立核查原始合成库及历史证据未找到合格空运行。取得带真实来源的 T0/v0 空运行后，须在原冻结两个窗口独立执行，核对历史快照、真实空图、只读和零模型调用。负责人如认定应支持实时空图，须明确产品入口及只读权限语义后针对原场景验证。其余本轮聚焦差异均取得准备阶段实证。原自动门禁保留真实 BLOCKED，拟改用第六阶段限定 A/B 准入，待负责人另行批准冻结及正式验收。[准备结论及证据](finalization/revised-acceptance-readiness.md)

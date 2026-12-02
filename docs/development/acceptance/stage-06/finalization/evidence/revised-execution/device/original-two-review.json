@@ -1,0 +1,346 @@
+{
+  "reviewer": "/root/closeout_reviewer",
+  "reviewedAt": "2026-12-02T17:29:52.095376+08:00",
+  "sourceExitCode": 0,
+  "inputHashes": {
+    "record.json": "7738efea8bf2a9843bfbf65759f43a0c6f5dd03920daf119c36ede835cfabe5e",
+    "windows.json": "5b051b7abd0dc064d3859badead0d925f8310a8764a364165c5248e96605a12f",
+    "device-exercises.json": "06b2249e669aaedea5421c4151103a7181d93d71938b52887f92b7721a3cd02d",
+    "device-scenario.json": "a018bc18a92433b3ee65627f6d053d584684fc24945660748ed65385a066da96"
+  },
+  "reports": [
+    {
+      "assertion": "s6-36-same-baseline-fork",
+      "run": "0cbbc69f-208b-4442-bac2-6897c1aa8e4e",
+      "parent": "08dc5634-a27a-4a0f-8cec-97a3c92308b4",
+      "cut": 54,
+      "fullRawEvents": 80,
+      "domAndNetworkMatched": true,
+      "originalGateRejection": "unapproved device event TASK_MEMORY_RESTORED at sequence 5",
+      "matchedFrozenRequired": {
+        "branch": 1,
+        "branch-clock": 2,
+        "branch-local-task-memory": 3,
+        "branch-provider-task-memory": 4,
+        "branch-a-memory": 6,
+        "branch-b-memory": 7,
+        "activation-task": 13,
+        "activate-d-receipt": 19,
+        "activate-d": 20,
+        "activation-task-receipt": 21,
+        "activate-d-queued": 22,
+        "restore-c-scheduled": 32,
+        "activate-d-delivered": 33,
+        "activation-complete": 24,
+        "master-complete": 26,
+        "clock-2": 36,
+        "settle-c-receipt": 39,
+        "settle-c": 40,
+        "settle-c-queued": 41,
+        "restore-c-receipt": 45,
+        "restore-c": 46,
+        "restore-c-queued": 47,
+        "settle-c-delivered": 53,
+        "restore-c-delivered": 58,
+        "clock-3": 59,
+        "evaluation-tick": 60,
+        "evaluated": 77,
+        "finished": 78,
+        "local-proof": 80
+      },
+      "reconciledAdditionalEvents": [
+        {
+          "sequence": 5,
+          "event": "TASK_MEMORY_RESTORED",
+          "time": 1,
+          "agent": "s6-master"
+        },
+        {
+          "sequence": 8,
+          "event": "REASONING_REQUEST_CLAIMED",
+          "time": 1,
+          "agent": "s6-master"
+        },
+        {
+          "sequence": 10,
+          "event": "MASTER_TASK_STARTED",
+          "time": 1,
+          "agent": "s6-master"
+        },
+        {
+          "sequence": 15,
+          "event": "GRAPH_QUERY_RESULT",
+          "time": 1,
+          "agent": "s6-action"
+        },
+        {
+          "sequence": 34,
+          "event": "REASONING_REQUEST_COMPLETED",
+          "time": 1,
+          "agent": "s6-master"
+        },
+        {
+          "sequence": 35,
+          "event": "REASONING_ROUND_FINISHED",
+          "time": 1,
+          "agent": null
+        },
+        {
+          "sequence": 61,
+          "event": "REASONING_ROUND_STARTED",
+          "time": 3,
+          "agent": null
+        },
+        {
+          "sequence": 63,
+          "event": "MASTER_TASK_STARTED",
+          "time": 3,
+          "agent": "s6-master"
+        },
+        {
+          "sequence": 66,
+          "event": "SUBTASK_DISPATCHED",
+          "time": 3,
+          "agent": "s6-query"
+        },
+        {
+          "sequence": 68,
+          "event": "GRAPH_QUERY_RESULT",
+          "time": 3,
+          "agent": "s6-query"
+        },
+        {
+          "sequence": 70,
+          "event": "SUBTASK_COMPLETED",
+          "time": 3,
+          "agent": "s6-query"
+        },
+        {
+          "sequence": 72,
+          "event": "OBJECTIVE_COMPLETION_RECORDED",
+          "time": 3,
+          "agent": "s6-master"
+        },
+        {
+          "sequence": 74,
+          "event": "MASTER_TASK_COMPLETED",
+          "time": 3,
+          "agent": "s6-master"
+        },
+        {
+          "sequence": 76,
+          "event": "REASONING_ROUND_FINISHED",
+          "time": 3,
+          "agent": null
+        }
+      ],
+      "memory": [
+        {
+          "child": 3,
+          "parent": 39,
+          "kind": "SUBTASK_COMPLETED",
+          "agent": "s6-query"
+        },
+        {
+          "child": 4,
+          "parent": 48,
+          "kind": "SUBTASK_COMPLETED",
+          "agent": "s6-provider-query"
+        },
+        {
+          "child": 5,
+          "parent": 51,
+          "kind": "MASTER_REVIEW",
+          "agent": "s6-master"
+        },
+        {
+          "child": 6,
+          "parent": 5,
+          "kind": "ACTION_ACCEPTED",
+          "agent": "s6-operator"
+        },
+        {
+          "child": 7,
+          "parent": 17,
+          "kind": "ACTION_ACCEPTED",
+          "agent": "rule:b1e9f207-6f7e-4e98-9c9e-0a63f9323483"
+        }
+      ],
+      "receipts": 3,
+      "terminalTime": 3,
+      "terminalVersion": 6,
+      "liveLeaseDirectlyRecordedByThisBrowserArtifact": false,
+      "rawFile": "s6-36-same-baseline-fork-raw.json",
+      "rawSha256": "4f4f3080fcd7f7e3f6dbe8257506f362368df5e6f5c7a6ec74fe0ad89defc991"
+    },
+    {
+      "assertion": "e2e-n-device-drive-and-fork",
+      "run": "31658958-cb68-4f0f-9113-103910a553ee",
+      "parent": "97bafae6-5760-4aaa-a4f9-1ae0c7fb3e70",
+      "cut": 54,
+      "fullRawEvents": 80,
+      "domAndNetworkMatched": true,
+      "originalGateRejection": "unapproved device event TASK_MEMORY_RESTORED at sequence 5",
+      "matchedFrozenRequired": {
+        "branch": 1,
+        "branch-clock": 2,
+        "branch-local-task-memory": 3,
+        "branch-provider-task-memory": 4,
+        "branch-a-memory": 6,
+        "branch-b-memory": 7,
+        "activation-task": 13,
+        "activate-d-receipt": 19,
+        "activate-d": 20,
+        "activation-task-receipt": 21,
+        "activate-d-queued": 22,
+        "restore-c-scheduled": 32,
+        "activate-d-delivered": 33,
+        "activation-complete": 24,
+        "master-complete": 26,
+        "clock-2": 36,
+        "settle-c-receipt": 39,
+        "settle-c": 40,
+        "settle-c-queued": 41,
+        "restore-c-receipt": 45,
+        "restore-c": 46,
+        "restore-c-queued": 47,
+        "settle-c-delivered": 53,
+        "restore-c-delivered": 58,
+        "clock-3": 59,
+        "evaluation-tick": 60,
+        "evaluated": 77,
+        "finished": 78,
+        "local-proof": 80
+      },
+      "reconciledAdditionalEvents": [
+        {
+          "sequence": 5,
+          "event": "TASK_MEMORY_RESTORED",
+          "time": 1,
+          "agent": "s6-master"
+        },
+        {
+          "sequence": 8,
+          "event": "REASONING_REQUEST_CLAIMED",
+          "time": 1,
+          "agent": "s6-master"
+        },
+        {
+          "sequence": 10,
+          "event": "MASTER_TASK_STARTED",
+          "time": 1,
+          "agent": "s6-master"
+        },
+        {
+          "sequence": 15,
+          "event": "GRAPH_QUERY_RESULT",
+          "time": 1,
+          "agent": "s6-action"
+        },
+        {
+          "sequence": 34,
+          "event": "REASONING_REQUEST_COMPLETED",
+          "time": 1,
+          "agent": "s6-master"
+        },
+        {
+          "sequence": 35,
+          "event": "REASONING_ROUND_FINISHED",
+          "time": 1,
+          "agent": null
+        },
+        {
+          "sequence": 61,
+          "event": "REASONING_ROUND_STARTED",
+          "time": 3,
+          "agent": null
+        },
+        {
+          "sequence": 63,
+          "event": "MASTER_TASK_STARTED",
+          "time": 3,
+          "agent": "s6-master"
+        },
+        {
+          "sequence": 66,
+          "event": "SUBTASK_DISPATCHED",
+          "time": 3,
+          "agent": "s6-query"
+        },
+        {
+          "sequence": 68,
+          "event": "GRAPH_QUERY_RESULT",
+          "time": 3,
+          "agent": "s6-query"
+        },
+        {
+          "sequence": 70,
+          "event": "SUBTASK_COMPLETED",
+          "time": 3,
+          "agent": "s6-query"
+        },
+        {
+          "sequence": 72,
+          "event": "OBJECTIVE_COMPLETION_RECORDED",
+          "time": 3,
+          "agent": "s6-master"
+        },
+        {
+          "sequence": 74,
+          "event": "MASTER_TASK_COMPLETED",
+          "time": 3,
+          "agent": "s6-master"
+        },
+        {
+          "sequence": 76,
+          "event": "REASONING_ROUND_FINISHED",
+          "time": 3,
+          "agent": null
+        }
+      ],
+      "memory": [
+        {
+          "child": 3,
+          "parent": 39,
+          "kind": "SUBTASK_COMPLETED",
+          "agent": "s6-query"
+        },
+        {
+          "child": 4,
+          "parent": 48,
+          "kind": "SUBTASK_COMPLETED",
+          "agent": "s6-provider-query"
+        },
+        {
+          "child": 5,
+          "parent": 51,
+          "kind": "MASTER_REVIEW",
+          "agent": "s6-master"
+        },
+        {
+          "child": 6,
+          "parent": 5,
+          "kind": "ACTION_ACCEPTED",
+          "agent": "s6-operator"
+        },
+        {
+          "child": 7,
+          "parent": 17,
+          "kind": "ACTION_ACCEPTED",
+          "agent": "rule:b1e9f207-6f7e-4e98-9c9e-0a63f9323483"
+        }
+      ],
+      "receipts": 3,
+      "terminalTime": 3,
+      "terminalVersion": 6,
+      "liveLeaseDirectlyRecordedByThisBrowserArtifact": false,
+      "rawFile": "e2e-n-device-drive-and-fork-raw.json",
+      "rawSha256": "c6b8447c6df167b0bed8e14111696df98968ba5d594c72fe221db492816d26db"
+    }
+  ],
+  "scope": "Independent oracle verification over complete original Chromium/SQLite evidence. No formal matcher adjustment or overall acceptance.",
+  "explicitLimits": [
+    "Live transient lease and same-cut control collected separately in isolated native rerun.",
+    "Original match is retained and still rejects both. Two task callbacks use causal ordering rather than the original literal order."
+  ]
+}

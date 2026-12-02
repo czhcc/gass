@@ -1,0 +1,110 @@
+{
+  "scope": "INDEPENDENT_REVIEW_EVIDENCE_ONLY",
+  "stageAcceptanceStarted": false,
+  "scenes": {
+    "s6-38": {
+      "assertions": [
+        "s6-38-fault",
+        "s6-38-recovered"
+      ],
+      "run": "151e3595-a29a-42af-a4dc-f5c98b7112f4",
+      "firstJvm": 17144,
+      "secondJvm": 56268,
+      "firstJvmExit": 1,
+      "chromePid": 63084,
+      "chromeTarget": "B9B8C7E878C206CD5EB57A8B528E6ECB",
+      "loader": "2F349CF406549FD450E7E3EF499E13B0",
+      "sqlite": {
+        "device": 8814135919202905279,
+        "inode": 562949962870394
+      },
+      "authentication": [
+        "s6-operator",
+        "s6-operator"
+      ],
+      "replay": [
+        83,
+        128,
+        46
+      ],
+      "actionReceipts": [
+        "FAIL_A",
+        "FAIL_B",
+        "ACTIVATE_BACKUP_D",
+        "SETTLE_C",
+        "RESTORE_C"
+      ],
+      "sourceCommit": "e1d27b573bca2433759ffc185fa40a6e33bfda62",
+      "jarSha256": "7a558cc6e1672f5f236aa97ad1c70a057c60b467b4beb23106e3dff0085babe2",
+      "driverSha256": {
+        "python": "296ce8338adb9002c6fed133529d42cac4b17097364e03f7457e1ffa359bd21a",
+        "node": "e6f51c685e6bb5ac42bec78340572f62a5ead5d26f299933771766bf13cdb7c1"
+      },
+      "evidence": {
+        "s6-38-review-v2/backend-1.log": "3b7bae474dd85c04c6482b0109ba767f4dcdaa759aa007b1b4f6c4f24451796b",
+        "s6-38-review-v2/backend-2.log": "210e1129d39549e3beeca5ee3a51ca9b62147928df5100799a4f93c2baccf846",
+        "s6-38-review-v2/chrome-cdp.json": "e10b12466b302ec7c1ce42adb4924f490ed4096578a3715c88fd79e501b5f39b",
+        "s6-38-review-v2/http-proxy.json": "f105ab9f5c1eac6d7e96a1cd138d0513cc2f8070c0e1defbb51b63ddd5fb06a3",
+        "s6-38-review-v2/recovery-observations.json": "b721e688b86e0b92f6bab3f2a0c3c61984098188039c0d53879e361a238f644e",
+        "s6-38-review-v2/at-fault.png": "fb1f0868aaefefcc53966d92eea68008dbe1b870be17e155e1e41ce3c87b02e3",
+        "s6-38-review-v2/after-recovery.png": "909ded7d337f9d852e1b8603f0780084ffd3e45a44b78b3ae737d737bc13275b"
+      }
+    },
+    "e2e-o": {
+      "assertions": [
+        "e2e-o-fault",
+        "e2e-o-recovered"
+      ],
+      "run": "df7cc49c-5e58-46aa-a7d5-b3fba630deb2",
+      "firstJvm": 17508,
+      "secondJvm": 27152,
+      "firstJvmExit": 1,
+      "chromePid": 40328,
+      "chromeTarget": "093C6E092D35EBEEA5D82684337970CC",
+      "loader": "523247CAEFF6D5F9EC2C112A098A4029",
+      "sqlite": {
+        "device": 8814135919202905279,
+        "inode": 281474986162270
+      },
+      "authentication": [
+        "s6-operator",
+        "s6-operator"
+      ],
+      "replay": [
+        71,
+        132,
+        62
+      ],
+      "actionReceipts": [
+        "FAIL_A",
+        "FAIL_B",
+        "ACTIVATE_BACKUP_D",
+        "SETTLE_C",
+        "RESTORE_C"
+      ],
+      "sourceCommit": "e1d27b573bca2433759ffc185fa40a6e33bfda62",
+      "jarSha256": "7a558cc6e1672f5f236aa97ad1c70a057c60b467b4beb23106e3dff0085babe2",
+      "driverSha256": {
+        "python": "beed443279a161c2256a327d189e28249820142ec9bd80e9ea8eb8e33882193a",
+        "node": "e6f51c685e6bb5ac42bec78340572f62a5ead5d26f299933771766bf13cdb7c1"
+      },
+      "evidence": {
+        "e2e-o-review-v3/backend-1.log": "907dcd7fa11b2e2ed0a15937aa85f7f9c55be84eb57da7ffae1fa0c603067a12",
+        "e2e-o-review-v3/backend-2.log": "a24ea11a1fe08175547add54b10734b9f37dff07f75d523f8a5875f05c2e8978",
+        "e2e-o-review-v3/chrome-cdp.json": "32cc26252451106dcbd365c814d684ec93e6a3c48acd48d456980b755e8a26c9",
+        "e2e-o-review-v3/http-proxy.json": "73d1ab83a93934554f077a090ee7a486ca393c747ebb69e42cf2db315d1092ad",
+        "e2e-o-review-v3/recovery-observations.json": "41220d30817e8dbcc435da237d222bd09ebdb33ba5c577533dc812fc730caf66",
+        "e2e-o-review-v3/at-fault.png": "5b668339943e2c9133b079ad43cc6b5fa243fdb4d7592fe1299ce82803313f4d",
+        "e2e-o-review-v3/after-recovery.png": "914d0d79340bfa6b1beb216c5a96cea9bf14f6428fda9b77a343866fb354b57c"
+      }
+    }
+  },
+  "lateAction": {
+    "test": "ReviewerStage6LateProposalTest.oldSdkGatewayReceivesAndRejectsTheLateProposal",
+    "mavenExit": 0,
+    "markerCount": 1,
+    "logSha256": "4aae78e92118cdbcfc13cccd18030445b24c009f65b54e7bbc6a816131886775",
+    "markerSha256": "189cab77ef75a33ab9a01d4148de320fb641aedd113300fa24d95fe2c239d21e",
+    "stateAndOriginalReceiptPreserved": true
+  }
+}

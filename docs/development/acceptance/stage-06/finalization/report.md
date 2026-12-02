@@ -171,3 +171,7 @@ S6-18、S6-19、S6-20、S6-21 的 8 条原断言已在 `765aab0c495d0f27be3e922d
 工程回归通过后端 215 项、前端 94 项、生产构建、Spotless、架构检查和新工具精确 Git 字节的门禁 118 项。前一保护文件提交 `83e887ff0187ac65a47f3019122ef0a2efe67ab2` 的原 27 条与设备 7 条隔离 CLI 正反例退出均符合预期，最终采集等待提交另由精确 Git 字节运行门禁与代表性真实浏览器检查。后端及前端生产代码本轮无变化。
 
 已登记可信版本仍为 `765aab0c495d0f27be3e922d81f5ab8e9d3af625`。后继提案 `f8ac9272541f02c22723c261842bef182a02de40` 相对该版本修改九个受保护文件，独立核对全部 18 个 Git 原始文件摘要。可信身份实测拒绝用既有批准验证后继工具。预检以内存测试记录验证结构兼容，未生成负责人批准。第二层草案 SHA-256 为 `693e2d41eaf61faa171d3bcfa3addd677b02ffd66af10799d9f9931e07a2f2c8`。当前状态 **BLOCKED**。[逐路径索引](binding-inventory.json) · [预检](definition-preflight.json) · [独立复核](final-execution-independent-review.md) · [后继工具摘要](trusted-migration.proposal-04.json) · [证据索引](evidence/index.json)
+
+## 验收机制收敛后的准备状态
+
+**BLOCKED**。修订覆盖映射包含 123 项 A、28 项 B 和 3 项原批准不适用。按同一冻结逻辑复验工作台四个单会话差异、设备两个同源分支、四条跨两 JVM 同 Chrome 恢复和真实迟到 Action，保留全部原始证据及旧门禁拒绝。仅 `s6-11-observed`、`s6-34-i18n-keyboard-and-errors` 未找到满足原空图输入的真实历史运行，阶段准备仍缺两条强制证据。已登记原工具 18 项摘要与准备提交一致，后继工具保持独立辅助身份。原门禁独立执行报告为 BLOCKED/2、`nextStageAllowed=false`。[修订准备结论](revised-acceptance-readiness.md) · [执行映射](revised-acceptance.draft.json) · [契约摘要](revised-acceptance.bundle.sha256)

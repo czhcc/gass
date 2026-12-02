@@ -1,0 +1,211 @@
+{
+  "cwd": ".",
+  "argv": [
+    "node",
+    "review-fixtures/stage-06/browser.mjs",
+    "workbench"
+  ],
+  "fixtures": {
+    "review-fixtures/stage-06/browser.mjs": "38786e632453046f062be5efbe99eac9f981e2cd2e0f8c16bfc8eafa44a4f4ee",
+    "review-fixtures/stage-06/device-closed-loop.py": "da22bbfa4e2d90decf5c0776df6c4c2c26543b50f0eceafd86b7b01917c97224",
+    "docs/development/acceptance/stage-06/business-contract-precheck/device-scenario.json": "a018bc18a92433b3ee65627f6d053d584684fc24945660748ed65385a066da96",
+    "docs/development/acceptance/stage-06/6a/fixtures/jvm-request-recovery.py": "553802446b4c4a2690c3a053cb4168358585b2fc8c12adb277ebdea127f494d1",
+    "review-fixtures/stage-06/approval-recovery.py": "af65c7bae2eae2074a1a7c05eb457a69cd63889e14afe044d0d5dc60e28a62a6",
+    "review-fixtures/stage-06/device-fixture-control.py": "7a2b92c6d761eab513d049694a01ac549b1550a457da9787eac3a65826dff2b2",
+    "review-fixtures/stage-06/workbench-device-cases.mjs": "937c05ff791cd0bbc99fd6f64f3543319d16f7eaf50193cbfd99ac0b4811216a"
+  },
+  "outputs": {
+    "ASSERTIONS": [
+      "cycle-1/assertions.json"
+    ],
+    "SCREENSHOT": [
+      "cycle-1/screen.png"
+    ],
+    "HTTP_SSE_TRACE": [
+      "cycle-1/http-sse.json"
+    ],
+    "BROWSER_TRACE": [
+      "cycle-1/browser.json"
+    ]
+  },
+  "runtime": {
+    "cycles": 1,
+    "builds": {
+      "backend": {
+        "artifact": "backend/target/four-windows-terminal-check-backend.jar",
+        "cwd": ".",
+        "argv": [
+          "python",
+          "-c",
+          "import shutil; shutil.copyfile('D:\\\\myprog\\\\idea_21\\\\gass\\\\backend\\\\target\\\\bf3-exact-src\\\\backend\\\\bootstart\\\\target\\\\bootstart-0.0.1-SNAPSHOT.jar','D:\\\\myprog\\\\idea_21\\\\gass\\\\backend\\\\target\\\\rw-live-src\\\\backend\\\\target\\\\four-windows-terminal-check-backend.jar')"
+        ]
+      },
+      "frontend": {
+        "artifact": "backend/target/four-windows-terminal-check-frontend",
+        "cwd": ".",
+        "argv": [
+          "python",
+          "-c",
+          "import shutil; shutil.copytree('D:\\\\myprog\\\\idea_21\\\\gass\\\\backend\\\\target\\\\stage6-final-dist-b','D:\\\\myprog\\\\idea_21\\\\gass\\\\backend\\\\target\\\\rw-live-src\\\\backend\\\\target\\\\four-windows-terminal-check-frontend')"
+        ]
+      }
+    },
+    "services": {
+      "backend": {
+        "argv": [
+          "java",
+          "-jar",
+          "{backendArtifact}",
+          "--server.address=127.0.0.1",
+          "--server.port={backendPort}",
+          "--spring.datasource.url=jdbc:sqlite:{database}"
+        ],
+        "readyPath": "/api/auth/me",
+        "readyStatus": 401
+      },
+      "frontend": {
+        "argv": [
+          "python",
+          "scripts/acceptance/stage6_product_proxy.py",
+          "{frontendPort}",
+          "{frontendArtifact}",
+          "{backendPort}"
+        ],
+        "readyPath": "/"
+      },
+      "browser": {
+        "argv": [
+          "chrome",
+          "--headless",
+          "--disable-gpu",
+          "--no-first-run",
+          "--no-default-browser-check",
+          "--disable-background-networking",
+          "--disable-features=ChromeWhatsNewUI",
+          "--no-sandbox",
+          "--remote-debugging-port={browserPort}",
+          "--user-data-dir={browserProfile}",
+          "about:blank"
+        ],
+        "readyPath": "/json/version"
+      }
+    }
+  },
+  "proof": {
+    "browser": {
+      "profile": "gass-workbench-v2",
+      "event": "simulation",
+      "seed": null,
+      "scenarios": [
+        {
+          "id": "e2e-o-observed",
+          "strategy": "distinct",
+          "boundary": "document",
+          "navigationPath": "/#/studio",
+          "deliveryFault": "reverse-first-pair-repeat",
+          "reconnect": {
+            "strategy": "checkpoint"
+          }
+        },
+        {
+          "id": "s6-37-bank-one-cent-idempotency",
+          "strategy": "distinct",
+          "boundary": "document",
+          "navigationPath": "/#/studio"
+        },
+        {
+          "id": "s6-38-observed",
+          "strategy": "distinct",
+          "boundary": "document",
+          "navigationPath": "/#/studio"
+        },
+        {
+          "id": "s6-27-unauthorized",
+          "strategy": "distinct",
+          "boundary": "document",
+          "navigationPath": "/#/studio"
+        }
+      ],
+      "dom": {
+        "runId": {
+          "selector": "select[aria-label]",
+          "property": "value"
+        },
+        "version": {
+          "selector": "[data-testid=world-version]",
+          "suffixInteger": true
+        },
+        "cursor": {
+          "selector": "input[type=range]",
+          "property": "value"
+        },
+        "timeline": {
+          "selector": "[aria-label='Event list'],[aria-label='事件列表']",
+          "timeline": true
+        },
+        "objectName": {
+          "selector": ":is([data-testid=\"candidate-object-name\"], [data-testid=\"object-name\"])"
+        },
+        "proofEndpoint": {
+          "selector": "[data-testid=proof-endpoint]"
+        },
+        "proofOperation": {
+          "selector": "[data-testid=proof-operation]"
+        },
+        "proofResolution": {
+          "selector": "[data-testid=proof-resolution]"
+        },
+        "proofScope": {
+          "selector": "[data-testid=proof-scope]"
+        },
+        "workflowLabel": {
+          "selector": "[data-testid='selected-event-details'] [data-testid='workflow-label']"
+        }
+      }
+    },
+    "assertions": {
+      "e2e-o-observed": {
+        "scene": "e2e-o-observed",
+        "expected": {
+          "dom": {
+            "objectName": "流程 C"
+          },
+          "state": {
+            "simulationTime": 3,
+            "version": 6
+          }
+        }
+      },
+      "s6-37-bank-one-cent-idempotency": {
+        "scene": "s6-37-bank-one-cent-idempotency",
+        "expected": {
+          "state": {
+            "simulationTime": 0,
+            "version": 1
+          }
+        }
+      },
+      "s6-38-observed": {
+        "scene": "s6-38-observed",
+        "expected": {
+          "dom": {
+            "objectName": "流程 C"
+          },
+          "state": {
+            "simulationTime": 3,
+            "version": 6
+          }
+        }
+      },
+      "s6-27-unauthorized": {
+        "scene": "s6-27-unauthorized",
+        "expected": {
+          "state": {
+            "simulationTime": 1,
+            "version": 2
+          }
+        }
+      }
+    }
+  }
+}

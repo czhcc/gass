@@ -1,0 +1,957 @@
+{
+  "deployed": {
+    "mode": "ACTUAL_OFFLINE_LOCAL_PRODUCT",
+    "emptyWorld": {
+      "method": "POST",
+      "route": "/api/worlds",
+      "status": 200,
+      "response": {
+        "id": "80dd5227-c60f-4426-9bda-f593f8696af2",
+        "name": "Independent exact empty workbench input",
+        "domainCode": "information",
+        "entityTypes": [
+          "PERSON"
+        ],
+        "relationTypes": [],
+        "entities": [],
+        "relations": [],
+        "version": 1,
+        "ontology": {
+          "version": 3,
+          "types": [
+            {
+              "targetKind": "ENTITY",
+              "type": "DOCUMENT",
+              "actions": [
+                {
+                  "actionType": "MARK_REVIEWED",
+                  "nameZh": "\u6807\u8bb0\u5ba1\u67e5",
+                  "nameEn": "Mark reviewed",
+                  "description": "\u8bb0\u5f55\u6a21\u62df\u5ba1\u67e5\uff0c\u6267\u884c\u5f15\u64ce\u5c06\u5f53\u524d\u5bf9\u8c61\u6807\u8bb0\u4e3a\u5df2\u5ba1\u67e5\uff1b\u7ed3\u8bba\u586b\u5199\u5728\u884c\u52a8\u7406\u7531\u4e2d\u3002",
+                  "parametersSchema": {
+                    "required": [],
+                    "additionalProperties": false,
+                    "properties": {},
+                    "type": "object"
+                  },
+                  "preconditions": [
+                    "NOT_REVIEWED"
+                  ],
+                  "effect": "SET_REVIEWED",
+                  "program": {
+                    "version": 1,
+                    "conditions": [
+                      {
+                        "expression": "!has(target.properties.reviewed) || target.properties.reviewed != true",
+                        "messageZh": "\u6b64\u5bf9\u8c61\u5df2\u5ba1\u67e5",
+                        "messageEn": "Object is already reviewed"
+                      }
+                    ],
+                    "operations": [
+                      {
+                        "op": "SET_PROPERTY",
+                        "arguments": {
+                          "object": "target.id",
+                          "property": "'reviewed'",
+                          "value": "true"
+                        }
+                      },
+                      {
+                        "op": "SET_PROPERTY",
+                        "arguments": {
+                          "object": "target.id",
+                          "property": "'reviewEvidence'",
+                          "value": "'SIMULATED'"
+                        }
+                      }
+                    ],
+                    "parameterOptions": {}
+                  }
+                },
+                {
+                  "actionType": "ANALYZE_RELATIONS",
+                  "nameZh": "\u5206\u6790\u5173\u7cfb",
+                  "nameEn": "Analyze relations",
+                  "description": "\u53ea\u8bfb\u5206\u6790\u5f53\u524d\u5bf9\u8c61\u7684\u5173\u7cfb\uff0c\u4e0d\u4fee\u6539\u56fe\u8c31\uff1b\u8def\u5f84\u53ef\u8fbe\u4e0d\u4ee3\u8868\u5df2\u7ecf\u53d1\u751f\u6cc4\u5bc6\u3002",
+                  "parametersSchema": {
+                    "required": [],
+                    "additionalProperties": false,
+                    "properties": {},
+                    "type": "object"
+                  },
+                  "preconditions": [],
+                  "effect": "READ_ONLY",
+                  "program": {
+                    "version": 1,
+                    "conditions": [],
+                    "operations": [],
+                    "parameterOptions": {}
+                  }
+                },
+                {
+                  "actionType": "SIMULATE_PROPAGATION",
+                  "nameZh": "\u6a21\u62df\u63a5\u6536\u4f20\u64ad",
+                  "nameEn": "Simulate exposure",
+                  "description": "\u6cbf\u542f\u7528\u7684\u76f4\u63a5\u5173\u7cfb\uff0c\u6a21\u62df\u5f53\u524d\u5bf9\u8c61\u4ece\u9009\u5b9a\u6765\u6e90\u63a5\u6536\u4fe1\u606f\uff1b\u7ed3\u679c\u4e0d\u4ee3\u8868\u771f\u5b9e\u6cc4\u5bc6\u3002",
+                  "parametersSchema": {
+                    "required": [
+                      "sourceId"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "sourceId": {
+                        "type": "string",
+                        "description": "\u4f20\u64ad\u6765\u6e90\u5bf9\u8c61 ID\uff1a\u5f53\u524d\u5bf9\u8c61\u901a\u8fc7\u542f\u7528\u7684\u76f4\u63a5\u5173\u7cfb\u4ece\u8be5\u5bf9\u8c61\u6a21\u62df\u63a5\u6536\u4fe1\u606f\u3002",
+                        "format": "entity-id"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "preconditions": [
+                    "NOT_EXPOSED",
+                    "ENABLED_DIRECT_SOURCE"
+                  ],
+                  "effect": "EXPOSE_ENTITY",
+                  "program": {
+                    "version": 1,
+                    "conditions": [
+                      {
+                        "expression": "!has(target.properties.exposed) || target.properties.exposed != true",
+                        "messageZh": "\u6b64\u5bf9\u8c61\u5df2\u6a21\u62df\u66b4\u9732",
+                        "messageEn": "Object is already simulated exposed"
+                      }
+                    ],
+                    "operations": [
+                      {
+                        "op": "SET_PROPERTY",
+                        "arguments": {
+                          "object": "target.id",
+                          "property": "'exposed'",
+                          "value": "true"
+                        }
+                      },
+                      {
+                        "op": "SET_PROPERTY",
+                        "arguments": {
+                          "object": "target.id",
+                          "property": "'exposureEvidence'",
+                          "value": "'SIMULATED'"
+                        }
+                      },
+                      {
+                        "op": "SET_PROPERTY",
+                        "arguments": {
+                          "object": "target.id",
+                          "property": "'exposureSource'",
+                          "value": "params.sourceId"
+                        }
+                      }
+                    ],
+                    "parameterOptions": {
+                      "sourceId": "entities.filter(e, (e.type == 'DOCUMENT' || (has(e.properties.exposed) && e.properties.exposed == true)) && relations.exists(r, r.enabled && r.sourceId == e.id && r.targetId == target.id)).map(e, e.id)"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "targetKind": "ENTITY",
+              "type": "PERSON",
+              "actions": [
+                {
+                  "actionType": "MARK_REVIEWED",
+                  "nameZh": "\u6807\u8bb0\u5ba1\u67e5",
+                  "nameEn": "Mark reviewed",
+                  "description": "\u8bb0\u5f55\u6a21\u62df\u5ba1\u67e5\uff0c\u6267\u884c\u5f15\u64ce\u5c06\u5f53\u524d\u5bf9\u8c61\u6807\u8bb0\u4e3a\u5df2\u5ba1\u67e5\uff1b\u7ed3\u8bba\u586b\u5199\u5728\u884c\u52a8\u7406\u7531\u4e2d\u3002",
+                  "parametersSchema": {
+                    "required": [],
+                    "additionalProperties": false,
+                    "properties": {},
+                    "type": "object"
+                  },
+                  "preconditions": [
+                    "NOT_REVIEWED"
+                  ],
+                  "effect": "SET_REVIEWED",
+                  "program": {
+                    "version": 1,
+                    "conditions": [
+                      {
+                        "expression": "!has(target.properties.reviewed) || target.properties.reviewed != true",
+                        "messageZh": "\u6b64\u5bf9\u8c61\u5df2\u5ba1\u67e5",
+                        "messageEn": "Object is already reviewed"
+                      }
+                    ],
+                    "operations": [
+                      {
+                        "op": "SET_PROPERTY",
+                        "arguments": {
+                          "object": "target.id",
+                          "property": "'reviewed'",
+                          "value": "true"
+                        }
+                      },
+                      {
+                        "op": "SET_PROPERTY",
+                        "arguments": {
+                          "object": "target.id",
+                          "property": "'reviewEvidence'",
+                          "value": "'SIMULATED'"
+                        }
+                      }
+                    ],
+                    "parameterOptions": {}
+                  }
+                },
+                {
+                  "actionType": "ANALYZE_RELATIONS",
+                  "nameZh": "\u5206\u6790\u5173\u7cfb",
+                  "nameEn": "Analyze relations",
+                  "description": "\u53ea\u8bfb\u5206\u6790\u5f53\u524d\u5bf9\u8c61\u7684\u5173\u7cfb\uff0c\u4e0d\u4fee\u6539\u56fe\u8c31\uff1b\u8def\u5f84\u53ef\u8fbe\u4e0d\u4ee3\u8868\u5df2\u7ecf\u53d1\u751f\u6cc4\u5bc6\u3002",
+                  "parametersSchema": {
+                    "required": [],
+                    "additionalProperties": false,
+                    "properties": {},
+                    "type": "object"
+                  },
+                  "preconditions": [],
+                  "effect": "READ_ONLY",
+                  "program": {
+                    "version": 1,
+                    "conditions": [],
+                    "operations": [],
+                    "parameterOptions": {}
+                  }
+                },
+                {
+                  "actionType": "SIMULATE_PROPAGATION",
+                  "nameZh": "\u6a21\u62df\u63a5\u6536\u4f20\u64ad",
+                  "nameEn": "Simulate exposure",
+                  "description": "\u6cbf\u542f\u7528\u7684\u76f4\u63a5\u5173\u7cfb\uff0c\u6a21\u62df\u5f53\u524d\u5bf9\u8c61\u4ece\u9009\u5b9a\u6765\u6e90\u63a5\u6536\u4fe1\u606f\uff1b\u7ed3\u679c\u4e0d\u4ee3\u8868\u771f\u5b9e\u6cc4\u5bc6\u3002",
+                  "parametersSchema": {
+                    "required": [
+                      "sourceId"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "sourceId": {
+                        "type": "string",
+                        "description": "\u4f20\u64ad\u6765\u6e90\u5bf9\u8c61 ID\uff1a\u5f53\u524d\u5bf9\u8c61\u901a\u8fc7\u542f\u7528\u7684\u76f4\u63a5\u5173\u7cfb\u4ece\u8be5\u5bf9\u8c61\u6a21\u62df\u63a5\u6536\u4fe1\u606f\u3002",
+                        "format": "entity-id"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "preconditions": [
+                    "NOT_EXPOSED",
+                    "ENABLED_DIRECT_SOURCE"
+                  ],
+                  "effect": "EXPOSE_ENTITY",
+                  "program": {
+                    "version": 1,
+                    "conditions": [
+                      {
+                        "expression": "!has(target.properties.exposed) || target.properties.exposed != true",
+                        "messageZh": "\u6b64\u5bf9\u8c61\u5df2\u6a21\u62df\u66b4\u9732",
+                        "messageEn": "Object is already simulated exposed"
+                      }
+                    ],
+                    "operations": [
+                      {
+                        "op": "SET_PROPERTY",
+                        "arguments": {
+                          "object": "target.id",
+                          "property": "'exposed'",
+                          "value": "true"
+                        }
+                      },
+                      {
+                        "op": "SET_PROPERTY",
+                        "arguments": {
+                          "object": "target.id",
+                          "property": "'exposureEvidence'",
+                          "value": "'SIMULATED'"
+                        }
+                      },
+                      {
+                        "op": "SET_PROPERTY",
+                        "arguments": {
+                          "object": "target.id",
+                          "property": "'exposureSource'",
+                          "value": "params.sourceId"
+                        }
+                      }
+                    ],
+                    "parameterOptions": {
+                      "sourceId": "entities.filter(e, (e.type == 'DOCUMENT' || (has(e.properties.exposed) && e.properties.exposed == true)) && relations.exists(r, r.enabled && r.sourceId == e.id && r.targetId == target.id)).map(e, e.id)"
+                    }
+                  }
+                },
+                {
+                  "actionType": "REVOKE_SHARING",
+                  "nameZh": "\u64a4\u9500\u5171\u4eab",
+                  "nameEn": "Revoke sharing",
+                  "description": "\u7531\u5f53\u524d\u4eba\u5458\u64a4\u9500\u5411\u9009\u5b9a\u63a5\u6536\u5bf9\u8c61\u7684\u5171\u4eab\uff0c\u6267\u884c\u5f15\u64ce\u7981\u7528\u5bf9\u5e94\u51fa\u5411\u5171\u4eab\u5173\u7cfb\u3002",
+                  "parametersSchema": {
+                    "required": [
+                      "recipientId"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "recipientId": {
+                        "type": "string",
+                        "description": "\u5171\u4eab\u63a5\u6536\u5bf9\u8c61 ID\uff1a\u7531\u5f53\u524d\u4eba\u5458\u64a4\u9500\u5411\u8be5\u5bf9\u8c61\u7684\u5171\u4eab\u3002",
+                        "format": "entity-id"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "preconditions": [
+                    "ENABLED_SHARING_RECIPIENT"
+                  ],
+                  "effect": "REVOKE_SHARING_WITH",
+                  "program": {
+                    "version": 1,
+                    "conditions": [],
+                    "operations": [
+                      {
+                        "op": "DISABLE_RELATIONS",
+                        "arguments": {
+                          "source": "target.id",
+                          "target": "params.recipientId",
+                          "relationType": "'SHARED_WITH'"
+                        }
+                      }
+                    ],
+                    "parameterOptions": {
+                      "recipientId": "relations.filter(r, r.enabled && r.sourceId == target.id && r.relationType == 'SHARED_WITH').map(r, r.targetId)"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "targetKind": "ENTITY",
+              "type": "SYSTEM",
+              "actions": [
+                {
+                  "actionType": "MARK_REVIEWED",
+                  "nameZh": "\u6807\u8bb0\u5ba1\u67e5",
+                  "nameEn": "Mark reviewed",
+                  "description": "\u8bb0\u5f55\u6a21\u62df\u5ba1\u67e5\uff0c\u6267\u884c\u5f15\u64ce\u5c06\u5f53\u524d\u5bf9\u8c61\u6807\u8bb0\u4e3a\u5df2\u5ba1\u67e5\uff1b\u7ed3\u8bba\u586b\u5199\u5728\u884c\u52a8\u7406\u7531\u4e2d\u3002",
+                  "parametersSchema": {
+                    "required": [],
+                    "additionalProperties": false,
+                    "properties": {},
+                    "type": "object"
+                  },
+                  "preconditions": [
+                    "NOT_REVIEWED"
+                  ],
+                  "effect": "SET_REVIEWED",
+                  "program": {
+                    "version": 1,
+                    "conditions": [
+                      {
+                        "expression": "!has(target.properties.reviewed) || target.properties.reviewed != true",
+                        "messageZh": "\u6b64\u5bf9\u8c61\u5df2\u5ba1\u67e5",
+                        "messageEn": "Object is already reviewed"
+                      }
+                    ],
+                    "operations": [
+                      {
+                        "op": "SET_PROPERTY",
+                        "arguments": {
+                          "object": "target.id",
+                          "property": "'reviewed'",
+                          "value": "true"
+                        }
+                      },
+                      {
+                        "op": "SET_PROPERTY",
+                        "arguments": {
+                          "object": "target.id",
+                          "property": "'reviewEvidence'",
+                          "value": "'SIMULATED'"
+                        }
+                      }
+                    ],
+                    "parameterOptions": {}
+                  }
+                },
+                {
+                  "actionType": "ANALYZE_RELATIONS",
+                  "nameZh": "\u5206\u6790\u5173\u7cfb",
+                  "nameEn": "Analyze relations",
+                  "description": "\u53ea\u8bfb\u5206\u6790\u5f53\u524d\u5bf9\u8c61\u7684\u5173\u7cfb\uff0c\u4e0d\u4fee\u6539\u56fe\u8c31\uff1b\u8def\u5f84\u53ef\u8fbe\u4e0d\u4ee3\u8868\u5df2\u7ecf\u53d1\u751f\u6cc4\u5bc6\u3002",
+                  "parametersSchema": {
+                    "required": [],
+                    "additionalProperties": false,
+                    "properties": {},
+                    "type": "object"
+                  },
+                  "preconditions": [],
+                  "effect": "READ_ONLY",
+                  "program": {
+                    "version": 1,
+                    "conditions": [],
+                    "operations": [],
+                    "parameterOptions": {}
+                  }
+                },
+                {
+                  "actionType": "SIMULATE_PROPAGATION",
+                  "nameZh": "\u6a21\u62df\u63a5\u6536\u4f20\u64ad",
+                  "nameEn": "Simulate exposure",
+                  "description": "\u6cbf\u542f\u7528\u7684\u76f4\u63a5\u5173\u7cfb\uff0c\u6a21\u62df\u5f53\u524d\u5bf9\u8c61\u4ece\u9009\u5b9a\u6765\u6e90\u63a5\u6536\u4fe1\u606f\uff1b\u7ed3\u679c\u4e0d\u4ee3\u8868\u771f\u5b9e\u6cc4\u5bc6\u3002",
+                  "parametersSchema": {
+                    "required": [
+                      "sourceId"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "sourceId": {
+                        "type": "string",
+                        "description": "\u4f20\u64ad\u6765\u6e90\u5bf9\u8c61 ID\uff1a\u5f53\u524d\u5bf9\u8c61\u901a\u8fc7\u542f\u7528\u7684\u76f4\u63a5\u5173\u7cfb\u4ece\u8be5\u5bf9\u8c61\u6a21\u62df\u63a5\u6536\u4fe1\u606f\u3002",
+                        "format": "entity-id"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "preconditions": [
+                    "NOT_EXPOSED",
+                    "ENABLED_DIRECT_SOURCE"
+                  ],
+                  "effect": "EXPOSE_ENTITY",
+                  "program": {
+                    "version": 1,
+                    "conditions": [
+                      {
+                        "expression": "!has(target.properties.exposed) || target.properties.exposed != true",
+                        "messageZh": "\u6b64\u5bf9\u8c61\u5df2\u6a21\u62df\u66b4\u9732",
+                        "messageEn": "Object is already simulated exposed"
+                      }
+                    ],
+                    "operations": [
+                      {
+                        "op": "SET_PROPERTY",
+                        "arguments": {
+                          "object": "target.id",
+                          "property": "'exposed'",
+                          "value": "true"
+                        }
+                      },
+                      {
+                        "op": "SET_PROPERTY",
+                        "arguments": {
+                          "object": "target.id",
+                          "property": "'exposureEvidence'",
+                          "value": "'SIMULATED'"
+                        }
+                      },
+                      {
+                        "op": "SET_PROPERTY",
+                        "arguments": {
+                          "object": "target.id",
+                          "property": "'exposureSource'",
+                          "value": "params.sourceId"
+                        }
+                      }
+                    ],
+                    "parameterOptions": {
+                      "sourceId": "entities.filter(e, (e.type == 'DOCUMENT' || (has(e.properties.exposed) && e.properties.exposed == true)) && relations.exists(r, r.enabled && r.sourceId == e.id && r.targetId == target.id)).map(e, e.id)"
+                    }
+                  }
+                },
+                {
+                  "actionType": "DISABLE_SYNC",
+                  "nameZh": "\u7981\u7528\u540c\u6b65",
+                  "nameEn": "Disable sync",
+                  "description": "\u7531\u5f53\u524d\u7cfb\u7edf\u505c\u6b62\u5411\u9009\u5b9a\u5bf9\u8c61\u7684\u540c\u6b65\uff0c\u6267\u884c\u5f15\u64ce\u7981\u7528\u5bf9\u5e94\u51fa\u5411\u540c\u6b65\u5173\u7cfb\u3002",
+                  "parametersSchema": {
+                    "required": [
+                      "destinationId"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "destinationId": {
+                        "type": "string",
+                        "description": "\u540c\u6b65\u76ee\u6807\u5bf9\u8c61 ID\uff1a\u7531\u5f53\u524d\u7cfb\u7edf\u505c\u6b62\u5411\u8be5\u5bf9\u8c61\u7684\u540c\u6b65\u3002",
+                        "format": "entity-id"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "preconditions": [
+                    "ENABLED_SYNC_DESTINATION"
+                  ],
+                  "effect": "DISABLE_SYNC_TO",
+                  "program": {
+                    "version": 1,
+                    "conditions": [],
+                    "operations": [
+                      {
+                        "op": "DISABLE_RELATIONS",
+                        "arguments": {
+                          "source": "target.id",
+                          "target": "params.destinationId",
+                          "relationType": "'SYNCS_TO'"
+                        }
+                      }
+                    ],
+                    "parameterOptions": {
+                      "destinationId": "relations.filter(r, r.enabled && r.sourceId == target.id && r.relationType == 'SYNCS_TO').map(r, r.targetId)"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "targetKind": "ENTITY",
+              "type": "ORGANIZATION",
+              "actions": [
+                {
+                  "actionType": "MARK_REVIEWED",
+                  "nameZh": "\u6807\u8bb0\u5ba1\u67e5",
+                  "nameEn": "Mark reviewed",
+                  "description": "\u8bb0\u5f55\u6a21\u62df\u5ba1\u67e5\uff0c\u6267\u884c\u5f15\u64ce\u5c06\u5f53\u524d\u5bf9\u8c61\u6807\u8bb0\u4e3a\u5df2\u5ba1\u67e5\uff1b\u7ed3\u8bba\u586b\u5199\u5728\u884c\u52a8\u7406\u7531\u4e2d\u3002",
+                  "parametersSchema": {
+                    "required": [],
+                    "additionalProperties": false,
+                    "properties": {},
+                    "type": "object"
+                  },
+                  "preconditions": [
+                    "NOT_REVIEWED"
+                  ],
+                  "effect": "SET_REVIEWED",
+                  "program": {
+                    "version": 1,
+                    "conditions": [
+                      {
+                        "expression": "!has(target.properties.reviewed) || target.properties.reviewed != true",
+                        "messageZh": "\u6b64\u5bf9\u8c61\u5df2\u5ba1\u67e5",
+                        "messageEn": "Object is already reviewed"
+                      }
+                    ],
+                    "operations": [
+                      {
+                        "op": "SET_PROPERTY",
+                        "arguments": {
+                          "object": "target.id",
+                          "property": "'reviewed'",
+                          "value": "true"
+                        }
+                      },
+                      {
+                        "op": "SET_PROPERTY",
+                        "arguments": {
+                          "object": "target.id",
+                          "property": "'reviewEvidence'",
+                          "value": "'SIMULATED'"
+                        }
+                      }
+                    ],
+                    "parameterOptions": {}
+                  }
+                },
+                {
+                  "actionType": "ANALYZE_RELATIONS",
+                  "nameZh": "\u5206\u6790\u5173\u7cfb",
+                  "nameEn": "Analyze relations",
+                  "description": "\u53ea\u8bfb\u5206\u6790\u5f53\u524d\u5bf9\u8c61\u7684\u5173\u7cfb\uff0c\u4e0d\u4fee\u6539\u56fe\u8c31\uff1b\u8def\u5f84\u53ef\u8fbe\u4e0d\u4ee3\u8868\u5df2\u7ecf\u53d1\u751f\u6cc4\u5bc6\u3002",
+                  "parametersSchema": {
+                    "required": [],
+                    "additionalProperties": false,
+                    "properties": {},
+                    "type": "object"
+                  },
+                  "preconditions": [],
+                  "effect": "READ_ONLY",
+                  "program": {
+                    "version": 1,
+                    "conditions": [],
+                    "operations": [],
+                    "parameterOptions": {}
+                  }
+                },
+                {
+                  "actionType": "SIMULATE_PROPAGATION",
+                  "nameZh": "\u6a21\u62df\u63a5\u6536\u4f20\u64ad",
+                  "nameEn": "Simulate exposure",
+                  "description": "\u6cbf\u542f\u7528\u7684\u76f4\u63a5\u5173\u7cfb\uff0c\u6a21\u62df\u5f53\u524d\u5bf9\u8c61\u4ece\u9009\u5b9a\u6765\u6e90\u63a5\u6536\u4fe1\u606f\uff1b\u7ed3\u679c\u4e0d\u4ee3\u8868\u771f\u5b9e\u6cc4\u5bc6\u3002",
+                  "parametersSchema": {
+                    "required": [
+                      "sourceId"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "sourceId": {
+                        "type": "string",
+                        "description": "\u4f20\u64ad\u6765\u6e90\u5bf9\u8c61 ID\uff1a\u5f53\u524d\u5bf9\u8c61\u901a\u8fc7\u542f\u7528\u7684\u76f4\u63a5\u5173\u7cfb\u4ece\u8be5\u5bf9\u8c61\u6a21\u62df\u63a5\u6536\u4fe1\u606f\u3002",
+                        "format": "entity-id"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "preconditions": [
+                    "NOT_EXPOSED",
+                    "ENABLED_DIRECT_SOURCE"
+                  ],
+                  "effect": "EXPOSE_ENTITY",
+                  "program": {
+                    "version": 1,
+                    "conditions": [
+                      {
+                        "expression": "!has(target.properties.exposed) || target.properties.exposed != true",
+                        "messageZh": "\u6b64\u5bf9\u8c61\u5df2\u6a21\u62df\u66b4\u9732",
+                        "messageEn": "Object is already simulated exposed"
+                      }
+                    ],
+                    "operations": [
+                      {
+                        "op": "SET_PROPERTY",
+                        "arguments": {
+                          "object": "target.id",
+                          "property": "'exposed'",
+                          "value": "true"
+                        }
+                      },
+                      {
+                        "op": "SET_PROPERTY",
+                        "arguments": {
+                          "object": "target.id",
+                          "property": "'exposureEvidence'",
+                          "value": "'SIMULATED'"
+                        }
+                      },
+                      {
+                        "op": "SET_PROPERTY",
+                        "arguments": {
+                          "object": "target.id",
+                          "property": "'exposureSource'",
+                          "value": "params.sourceId"
+                        }
+                      }
+                    ],
+                    "parameterOptions": {
+                      "sourceId": "entities.filter(e, (e.type == 'DOCUMENT' || (has(e.properties.exposed) && e.properties.exposed == true)) && relations.exists(r, r.enabled && r.sourceId == e.id && r.targetId == target.id)).map(e, e.id)"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "emptyAttempts": [
+      {
+        "method": "POST",
+        "route": "/api/scenarios",
+        "status": 400,
+        "response": {
+          "message": "Invalid agent visibility/budget"
+        }
+      },
+      {
+        "method": "POST",
+        "route": "/api/scenarios",
+        "status": 400,
+        "response": {
+          "message": "Requires 1 to 20 agents"
+        }
+      },
+      {
+        "method": "POST",
+        "route": "/api/examples/information/demo",
+        "status": 400,
+        "response": {
+          "message": "CEL evaluation failed: evaluation error at <input>:38: Index out of bounds: 0"
+        }
+      }
+    ],
+    "emptyRunsCreated": 0,
+    "ordinaryLegacyControl": [
+      {
+        "method": "GET",
+        "route": "/api/runs/b30e840d-2aa5-4d83-83a4-67a0585e5101/state",
+        "status": 200,
+        "response": {
+          "runId": "b30e840d-2aa5-4d83-83a4-67a0585e5101",
+          "simulationTime": 0,
+          "version": 0,
+          "entities": [
+            {
+              "id": "document_f",
+              "type": "DOCUMENT",
+              "name": "\u6587\u4ef6 F",
+              "properties": {
+                "reviewed": false
+              }
+            },
+            {
+              "id": "person_a",
+              "type": "PERSON",
+              "name": "\u4eba\u5458 A",
+              "properties": {
+                "reviewed": false
+              }
+            },
+            {
+              "id": "person_b",
+              "type": "PERSON",
+              "name": "\u4eba\u5458 B",
+              "properties": {
+                "reviewed": false
+              }
+            },
+            {
+              "id": "person_c",
+              "type": "PERSON",
+              "name": "\u4eba\u5458 C",
+              "properties": {
+                "reviewed": false
+              }
+            },
+            {
+              "id": "system_s",
+              "type": "SYSTEM",
+              "name": "\u7cfb\u7edf S",
+              "properties": {
+                "reviewed": false
+              }
+            },
+            {
+              "id": "system_t",
+              "type": "SYSTEM",
+              "name": "\u7cfb\u7edf T",
+              "properties": {
+                "reviewed": false
+              }
+            },
+            {
+              "id": "organization_d",
+              "type": "ORGANIZATION",
+              "name": "\u673a\u6784 D",
+              "properties": {
+                "reviewed": false
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "access_a",
+              "sourceId": "document_f",
+              "targetId": "person_a",
+              "relationType": "ACCESSED_BY",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            },
+            {
+              "id": "access_b",
+              "sourceId": "document_f",
+              "targetId": "person_b",
+              "relationType": "ACCESSED_BY",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            },
+            {
+              "id": "stored_s",
+              "sourceId": "document_f",
+              "targetId": "system_s",
+              "relationType": "STORED_IN",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            },
+            {
+              "id": "share_ac",
+              "sourceId": "person_a",
+              "targetId": "person_c",
+              "relationType": "SHARED_WITH",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            },
+            {
+              "id": "sync_st",
+              "sourceId": "system_s",
+              "targetId": "system_t",
+              "relationType": "SYNCS_TO",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            },
+            {
+              "id": "contact_cd",
+              "sourceId": "person_c",
+              "targetId": "organization_d",
+              "relationType": "CONTACTS",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            }
+          ]
+        }
+      },
+      {
+        "method": "GET",
+        "route": "/api/runs/b30e840d-2aa5-4d83-83a4-67a0585e5101/replay?sequence=0",
+        "status": 200,
+        "response": {
+          "runId": "b30e840d-2aa5-4d83-83a4-67a0585e5101",
+          "simulationTime": 0,
+          "version": 0,
+          "entities": [
+            {
+              "id": "document_f",
+              "type": "DOCUMENT",
+              "name": "\u6587\u4ef6 F",
+              "properties": {
+                "reviewed": false
+              }
+            },
+            {
+              "id": "person_a",
+              "type": "PERSON",
+              "name": "\u4eba\u5458 A",
+              "properties": {
+                "reviewed": false
+              }
+            },
+            {
+              "id": "person_b",
+              "type": "PERSON",
+              "name": "\u4eba\u5458 B",
+              "properties": {
+                "reviewed": false
+              }
+            },
+            {
+              "id": "person_c",
+              "type": "PERSON",
+              "name": "\u4eba\u5458 C",
+              "properties": {
+                "reviewed": false
+              }
+            },
+            {
+              "id": "system_s",
+              "type": "SYSTEM",
+              "name": "\u7cfb\u7edf S",
+              "properties": {
+                "reviewed": false
+              }
+            },
+            {
+              "id": "system_t",
+              "type": "SYSTEM",
+              "name": "\u7cfb\u7edf T",
+              "properties": {
+                "reviewed": false
+              }
+            },
+            {
+              "id": "organization_d",
+              "type": "ORGANIZATION",
+              "name": "\u673a\u6784 D",
+              "properties": {
+                "reviewed": false
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "access_a",
+              "sourceId": "document_f",
+              "targetId": "person_a",
+              "relationType": "ACCESSED_BY",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            },
+            {
+              "id": "access_b",
+              "sourceId": "document_f",
+              "targetId": "person_b",
+              "relationType": "ACCESSED_BY",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            },
+            {
+              "id": "stored_s",
+              "sourceId": "document_f",
+              "targetId": "system_s",
+              "relationType": "STORED_IN",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            },
+            {
+              "id": "share_ac",
+              "sourceId": "person_a",
+              "targetId": "person_c",
+              "relationType": "SHARED_WITH",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            },
+            {
+              "id": "sync_st",
+              "sourceId": "system_s",
+              "targetId": "system_t",
+              "relationType": "SYNCS_TO",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            },
+            {
+              "id": "contact_cd",
+              "sourceId": "person_c",
+              "targetId": "organization_d",
+              "relationType": "CONTACTS",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            }
+          ]
+        }
+      }
+    ],
+    "ordinaryLegacyWorldEdit": {
+      "method": "PUT",
+      "route": "/api/worlds/demo-information",
+      "status": 400,
+      "response": {
+        "message": "World update removes entities visible to an existing scenario"
+      }
+    },
+    "runCountAfterControl": 1
+  },
+  "archiveSearch": {
+    "scope": "tracked docs/development and review-fixtures JSON/JSONL/NDJSON evidence",
+    "filesParsed": 2117,
+    "filesNotDecoded": [
+      "docs/development/review/stage-06-gate/evidence/round-02/regression-trace-boundary/placeholder/stage6-regression-proof/state.json"
+    ],
+    "runStateObjects": 14895,
+    "emptyRunStateHits": [],
+    "trackedDatabaseAssets": []
+  }
+}
