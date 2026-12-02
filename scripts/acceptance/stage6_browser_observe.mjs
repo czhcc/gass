@@ -326,12 +326,19 @@ async function setWindow(scene) {
     }
 }
 
-const deadline = setTimeout(() => process.exit(2), 120_000);
+const { slots, state, boundaries, scenes, device } = JSON.parse(await readFile(join(output, "scene-contract.json"), "utf8"));
+const observationLimit = product && !device && slots.length > 20 ? Math.min(600_000, slots.length * 12_000) : 120_000;
+const deadline = setTimeout(() => {
+    console.error(`Browser observation exceeded its ${observationLimit / 1000}-second limit`);
+    process.exit(2);
+}, observationLimit);
 try {
-    await new Promise((resolve, reject) => {
-        socket.addEventListener("open", resolve, { once: true });
-        socket.addEventListener("error", reject, { once: true });
-    });
+    if (socket.readyState !== WebSocket.OPEN) {
+        await new Promise((resolve, reject) => {
+            socket.addEventListener("open", resolve, { once: true });
+            socket.addEventListener("error", reject, { once: true });
+        });
+    }
     await call("Page.enable");
     await call("Network.enable");
     if (product) {
@@ -343,7 +350,6 @@ try {
         if (!cookie.success) throw Error("isolated browser authentication failed");
     }
     const selectors = JSON.parse(await readFile(join(output, "dom-contract.json"), "utf8"));
-    const { slots, state, boundaries, scenes, device } = JSON.parse(await readFile(join(output, "scene-contract.json"), "utf8"));
     const windows = [];
     let before = product ? (!device && process.env.STAGE6_GASS_RUN
         ? await snapshot(backendOrigin + productPath(process.env.STAGE6_GASS_RUN, "state")) : null) : await snapshot(state);
