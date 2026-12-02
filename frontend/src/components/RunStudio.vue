@@ -825,7 +825,8 @@ onBeforeUnmount(() => {
           <p v-if="!timelineEvents.length" class="text-sm text-slate-500">{{ lang === 'zh' ? '当前筛选下暂无事件。' : 'No events match this filter.' }}</p>
         </div>
         <div v-if="latest" ref="eventDetailsTarget" class="mt-4">
-          <EventDetails data-testid="selected-event-details" :event="latest" :context="eventContext" :lang="lang" />
+          <EventDetails data-testid="selected-event-details" :event="latest" :context="eventContext" :lang="lang"
+            :frozen-rules="workbench?.runId === latest.runId ? workbench?.frozenRules : undefined" />
           <CausalTrace :run-id="selected" :sequence="latest.sequence" :lang="lang" @event="showCausalEvent" />
           <section v-if="inheritedFrame" class="space-y-2 rounded bg-slate-50 p-3 text-sm"
             :aria-label="lang === 'zh' ? '授权祖先快照' : 'Authorized ancestor snapshot'">
@@ -882,7 +883,8 @@ onBeforeUnmount(() => {
               >
                 #{{ event.sequence }} {{ eventDescriptions.get(event.sequence)?.title }}
               </summary>
-              <EventDetails class="mt-2" :event="event" :context="eventContext" :lang="lang" />
+              <EventDetails class="mt-2" :event="event" :context="eventContext" :lang="lang"
+                :frozen-rules="workbench?.runId === event.runId ? workbench?.frozenRules : undefined" />
             </details>
           </article>
         </aside>

@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { describeEvent, type EventContext } from '../eventPresentation';
-import type { Lang, RunEvent } from '../types';
-const props = defineProps<{ event: RunEvent; context: EventContext; lang: Lang }>();
+import type { FrozenRuleLabel, Lang, RunEvent } from '../types';
+const props = defineProps<{ event: RunEvent; context: EventContext; lang: Lang; frozenRules?: FrozenRuleLabel[] }>();
 const detail = computed(() => describeEvent(props.event, props.context, props.lang));
 const text = (zh: string, en: string) => props.lang === 'zh' ? zh : en;
 const payload = computed(() => props.event.payload);
+const ruleName = computed(() => props.frozenRules?.find(rule =>
+  rule.id === payload.value.ruleId && rule.revision === payload.value.ruleRevision)?.name);
 const query = computed(() => payload.value.result as Record<string, unknown> | undefined);
 const origin = computed(() => payload.value.actionOrigin ?? payload.value.origin ??
   (props.event.eventType === 'WORLD_EXPANDED' ? 'EXTERNAL_IMPORT' : undefined));
@@ -16,7 +18,12 @@ const origin = computed(() => payload.value.actionOrigin ?? payload.value.origin
     <p class="text-xs text-slate-500">{{ lang === 'zh' ? '执行方' : 'Actor' }}：<span>{{ detail.actor }}</span></p>
     <dl v-if="origin || payload.ruleId || payload.actionRunId || payload.requestId" class="grid gap-2 break-all sm:grid-cols-2">
       <div v-if="origin"><dt>{{ text('事件来源', 'Event origin') }}</dt><dd>{{ origin }}</dd></div>
-      <div v-if="payload.ruleId"><dt>{{ text('规则修订', 'Rule revision') }}</dt><dd>{{ payload.ruleId }} @{{ payload.ruleRevision ?? 'UNKNOWN' }}</dd></div>
+      <div v-if="payload.ruleId">
+        <dt>{{ text('规则修订', 'Rule revision') }}</dt>
+        <dd><strong v-if="ruleName" class="block" data-testid="workflow-label">{{ ruleName }}</strong>
+          <span :class="{ 'text-xs text-slate-500': ruleName }">{{ payload.ruleId }} @{{ payload.ruleRevision ?? 'UNKNOWN' }}</span>
+        </dd>
+      </div>
       <div v-if="payload.requestId"><dt>{{ text('研判请求', 'Reasoning request') }}</dt><dd>{{ payload.requestId }}</dd></div>
       <div v-if="payload.actionRunId || payload.receiptId"><dt>{{ text('收据', 'Receipt') }}</dt><dd>{{ payload.actionRunId ?? payload.receiptId }}</dd></div>
     </dl>

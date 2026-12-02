@@ -498,6 +498,12 @@ public class RunService {
                         .count());
         result.put("evaluationPolicy", scene.evaluationPolicy());
         result.put(
+                "frozenRules",
+                eventClock.frozenRules(id).stream()
+                        .filter(rule -> rule.name() != null && !rule.name().isBlank())
+                        .map(rule -> Map.of("id", rule.id(), "revision", rule.revision(), "name", rule.name()))
+                        .toList());
+        result.put(
                 "queueState",
                 !pending.isEmpty()
                                 || requests.unfinished(id) > 0

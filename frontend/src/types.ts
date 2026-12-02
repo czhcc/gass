@@ -162,8 +162,9 @@ export interface ObjectiveDraft {
 }
 export interface ObjectiveContract {
   resolution: string; scope: string; completeness?: string; proof?: string; parserVersion: number;
-  binding?: Record<string, unknown>; timing?: { observationTick?: number; notBeforeTick?: number }; reason?: string;
+  binding?: Record<string, unknown> & { to?: string }; timing?: { observationTick?: number; notBeforeTick?: number }; reason?: string;
 }
+export interface FrozenRuleLabel { id: string; revision: number; name: string }
 export interface EventCoordinate { runId: string; sequence: number }
 export interface ReasoningRequest {
   requestId: string; ruleId: string; ruleRevision: number; dueSimulationTime: number; status: string;
@@ -175,6 +176,7 @@ export interface Workbench {
   queueState: string; mode: string;
   pendingEvents: number; pendingRules: number; pendingReasoning: number; awaitingKnowledgeApproval: boolean;
   coverage?: { revision: number } | null;
+  frozenRules?: FrozenRuleLabel[];
   evaluationPolicy?: { objectiveContract?: ObjectiveContract | null; mode: string } | null;
 }
 export interface ObjectiveReview {
