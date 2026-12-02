@@ -1,0 +1,430 @@
+{
+    "stage05FixtureInput":  "docs/development/review/stage-05/closeout/attempt-05/fixtures",
+    "sourceImplementation":  "5474e86bf342868ad7695e98d1bba7426c781e08",
+    "fixtureSettings":  [
+                            "REVIEWER_FIXTURE_PASSWORD for the synthetic local account",
+                            "REVIEWER_STAGE5_OUTPUT",
+                            "REVIEWER_REPAIR_OUTPUT"
+                        ],
+    "reproduction":  "Isolated Git export of backend, overlay identical 6C source, restore archived fixture basenames from their evidence-prefixed names and run the original tests",
+    "junit":  {
+                  "name":  "archived regression",
+                  "command":  "mvn -B -o -Dtest=ReviewerStage2*,ReviewerStage3*,ReviewerStage4*,ReviewerStage5*,ReviewerQueryObjectiveTest -Dsurefire.failIfNoSpecifiedTests=false test",
+                  "exitCode":  0,
+                  "log":  "docs/development/acceptance/stage-06/target/6c-cumulative/regression-final.log",
+                  "sha256":  "fd1f74d34a536fec2ac67f4c3f7c34743c872fbc4ace009c5e47bcaac4c14dbb",
+                  "passed":  110
+              },
+    "testClasses":  [
+                        {
+                            "class":  "com.trs.simulation.runtime.ReviewerStage5ProofTest",
+                            "count":  1,
+                            "failed":  0,
+                            "errors":  0,
+                            "skipped":  0,
+                            "sha256":  "8b8e43384ef18db28a6caed9a19c6d1e5c81ab8072151af76d5e2132b3283021"
+                        },
+                        {
+                            "class":  "com.trs.studio.ReviewerQueryObjectiveTest",
+                            "count":  7,
+                            "failed":  0,
+                            "errors":  0,
+                            "skipped":  0,
+                            "sha256":  "969881e8aca47fd3bfd33c332116f875f02ead45186b0f1c7aa75b4fe65f888c"
+                        },
+                        {
+                            "class":  "com.trs.studio.ReviewerStage2CommitTest",
+                            "count":  2,
+                            "failed":  0,
+                            "errors":  0,
+                            "skipped":  0,
+                            "sha256":  "7a1a61ae7324108d5306b54cede8087c74d3bb167d468e64790e4693313e855a"
+                        },
+                        {
+                            "class":  "com.trs.studio.ReviewerStage2EvidenceTest",
+                            "count":  2,
+                            "failed":  0,
+                            "errors":  0,
+                            "skipped":  0,
+                            "sha256":  "a986a06d0354dc9124495f0517ca8d65165e9e77b0d9aa51431d2dd72e53bb15"
+                        },
+                        {
+                            "class":  "com.trs.studio.ReviewerStage2OntologyTest",
+                            "count":  2,
+                            "failed":  0,
+                            "errors":  0,
+                            "skipped":  0,
+                            "sha256":  "c23babcd985bbc27ef1629550deda4c82bc4080017e3c2ac3b87a822528c3013"
+                        },
+                        {
+                            "class":  "com.trs.studio.ReviewerStage2VisibilityTest",
+                            "count":  2,
+                            "failed":  0,
+                            "errors":  0,
+                            "skipped":  0,
+                            "sha256":  "659964c7b8c964bc569a7d7eb377af6d1897411365ee764f117e0e8a2e444bb7"
+                        },
+                        {
+                            "class":  "com.trs.studio.ReviewerStage3EvaluationTest",
+                            "count":  4,
+                            "failed":  0,
+                            "errors":  0,
+                            "skipped":  0,
+                            "sha256":  "55c39617b6f38702631463c596366a60f7fb5473c495a54bf81da9540467f88d"
+                        },
+                        {
+                            "class":  "com.trs.studio.ReviewerStage3PauseTest",
+                            "count":  1,
+                            "failed":  0,
+                            "errors":  0,
+                            "skipped":  0,
+                            "sha256":  "2b616a31c029fd8ddebafe4b76e22748aacbe34c20dd2e5654659c6db7fe909b"
+                        },
+                        {
+                            "class":  "com.trs.studio.ReviewerStage3RecoveryTest",
+                            "count":  2,
+                            "failed":  0,
+                            "errors":  0,
+                            "skipped":  0,
+                            "sha256":  "35a9b306bc6919cab531cd404971ce1a98460affe425747f7bb751dc9e4de013"
+                        },
+                        {
+                            "class":  "com.trs.studio.ReviewerStage3SchedulerTest",
+                            "count":  3,
+                            "failed":  0,
+                            "errors":  0,
+                            "skipped":  0,
+                            "sha256":  "11c9384785de4f82746477f135bca857d18297eb04329c73c6a6c89cc3e095b8"
+                        },
+                        {
+                            "class":  "com.trs.studio.ReviewerStage3TerminationFlowTest",
+                            "count":  2,
+                            "failed":  0,
+                            "errors":  0,
+                            "skipped":  0,
+                            "sha256":  "a0081fabb13dc24a00ba2e37287eae92999c30555f04cf37c65148b62436f363"
+                        },
+                        {
+                            "class":  "com.trs.studio.ReviewerStage4ManagementTest",
+                            "count":  2,
+                            "failed":  0,
+                            "errors":  0,
+                            "skipped":  0,
+                            "sha256":  "ed4b792742bfd7bdaf98e57f1b79eb67de93a5afacc9e6086daef63b2ea9c79e"
+                        },
+                        {
+                            "class":  "com.trs.studio.ReviewerStage4ObjectiveFlowTest",
+                            "count":  2,
+                            "failed":  0,
+                            "errors":  0,
+                            "skipped":  0,
+                            "sha256":  "b951c137dd4ac9e9f4a8bd594109dad7808398ebf77699e5106a51fd1f742d86"
+                        },
+                        {
+                            "class":  "com.trs.studio.ReviewerStage4PropagationTest",
+                            "count":  3,
+                            "failed":  0,
+                            "errors":  0,
+                            "skipped":  0,
+                            "sha256":  "6e6c58548ed63c86a45a71c299500b903fabbf15df578c41ccd5be4a731e28b5"
+                        },
+                        {
+                            "class":  "com.trs.studio.ReviewerStage4RecoveryTest",
+                            "count":  7,
+                            "failed":  0,
+                            "errors":  0,
+                            "skipped":  0,
+                            "sha256":  "bd9a40cf599f708e1540298e7da2fdeb95599d5f4c0a6732d9e26065e68179d4"
+                        },
+                        {
+                            "class":  "com.trs.studio.ReviewerStage4RuleSafetyTest",
+                            "count":  5,
+                            "failed":  0,
+                            "errors":  0,
+                            "skipped":  0,
+                            "sha256":  "5bd9d99f822673cc7d591e1d017d035a354638f7a38a7b1d71d38cac508695a2"
+                        },
+                        {
+                            "class":  "com.trs.studio.ReviewerStage5AuthorityTest",
+                            "count":  3,
+                            "failed":  0,
+                            "errors":  0,
+                            "skipped":  0,
+                            "sha256":  "14c4026e843098b36c857fd2c703f67da0b14cc8a7642f40c4e2b8baae4d7e18"
+                        },
+                        {
+                            "class":  "com.trs.studio.ReviewerStage5BranchRepairTest",
+                            "count":  1,
+                            "failed":  0,
+                            "errors":  0,
+                            "skipped":  0,
+                            "sha256":  "367117696e524ee6ecb7c183af259f165e83e02685460002f0afb21336af0e48"
+                        },
+                        {
+                            "class":  "com.trs.studio.ReviewerStage5EvidenceTest",
+                            "count":  2,
+                            "failed":  0,
+                            "errors":  0,
+                            "skipped":  0,
+                            "sha256":  "79884e67671f6a3d23522e89681e964369df5939a33024ad6791172cad591ee3"
+                        },
+                        {
+                            "class":  "com.trs.studio.ReviewerStage5ExecutedProofTest",
+                            "count":  19,
+                            "failed":  0,
+                            "errors":  0,
+                            "skipped":  0,
+                            "sha256":  "c68918fe94443c5e74eab7f3309fc82d5a4ff06e4174a45af556b142039e0dd4"
+                        },
+                        {
+                            "class":  "com.trs.studio.ReviewerStage5GlobalClaimTest",
+                            "count":  1,
+                            "failed":  0,
+                            "errors":  0,
+                            "skipped":  0,
+                            "sha256":  "7863e6361b377939350e0a3d20c3b6dc0ab7ba14dafeeaef5573c7df6251326c"
+                        },
+                        {
+                            "class":  "com.trs.studio.ReviewerStage5ImportTest",
+                            "count":  3,
+                            "failed":  0,
+                            "errors":  0,
+                            "skipped":  0,
+                            "sha256":  "a9d66a76b6b9490a43b38b31d9673c24bfb07f854a21192c853721c7f7612165"
+                        },
+                        {
+                            "class":  "com.trs.studio.ReviewerStage5McpContractTest",
+                            "count":  2,
+                            "failed":  0,
+                            "errors":  0,
+                            "skipped":  0,
+                            "sha256":  "9db3cba46eea9c6cd99e3e2ad9c8de5743f84f17930ef273aaec161d7933d7c3"
+                        },
+                        {
+                            "class":  "com.trs.studio.ReviewerStage5NaturalScopeTest",
+                            "count":  14,
+                            "failed":  0,
+                            "errors":  0,
+                            "skipped":  0,
+                            "sha256":  "e88f71e884b1a722cd124afb3d27e27745aa44445804c1b1dc988c6a008c1b7a"
+                        },
+                        {
+                            "class":  "com.trs.studio.ReviewerStage5ProviderTest",
+                            "count":  4,
+                            "failed":  0,
+                            "errors":  0,
+                            "skipped":  0,
+                            "sha256":  "d6194e048800fa64543fc53e9fe54c0d09419a5ace824153296fb256bb40e291"
+                        },
+                        {
+                            "class":  "com.trs.studio.ReviewerStage5RankingDomainTest",
+                            "count":  6,
+                            "failed":  0,
+                            "errors":  0,
+                            "skipped":  0,
+                            "sha256":  "b519a8d5ef2c7fd5c65929b69d2ea1978d18fa6c0213a81c1a220a7afa01fa9b"
+                        },
+                        {
+                            "class":  "com.trs.studio.ReviewerStage5ReplayTest",
+                            "count":  2,
+                            "failed":  0,
+                            "errors":  0,
+                            "skipped":  0,
+                            "sha256":  "681895a071ff6dae1a057dc477c7f04f71093d48a22bd1b30b4082f17ec41350"
+                        },
+                        {
+                            "class":  "com.trs.studio.ReviewerStage5ScopeMatrixTest",
+                            "count":  4,
+                            "failed":  0,
+                            "errors":  0,
+                            "skipped":  0,
+                            "sha256":  "ea14578ba6139802e62875e0d3664850f09f9d7234f33b2e748cb5803015f204"
+                        },
+                        {
+                            "class":  "com.trs.studio.ReviewerStage5TimingTest",
+                            "count":  2,
+                            "failed":  0,
+                            "errors":  0,
+                            "skipped":  0,
+                            "sha256":  "e1447647ba20814249d3148c90838b459ccbb1d973a2afbdd4f39dd1c4b73b94"
+                        }
+                    ],
+    "caseCaptures":  [
+                         {
+                             "file":  "stage-05/branch-reimport.json",
+                             "sha256":  "e85f7ecc0a6229d668dbb3a68f304266de7b4d7d5cb648d1a9cd0dde855c9051"
+                         },
+                         {
+                             "file":  "stage-05/executed-all-matched.json",
+                             "sha256":  "6abd5c83d6151b720d02f23bbcb6bf57daa3fd4af25ebb600cbd3890ed1c79dd"
+                         },
+                         {
+                             "file":  "stage-05/executed-all-narrow-end.json",
+                             "sha256":  "29768c0bf8c29f714ee8f84855a153a4664fb5a182d60f78761e13799a34e391"
+                         },
+                         {
+                             "file":  "stage-05/executed-all-wrong-origin.json",
+                             "sha256":  "a493d4a78ff58df0e4f8cc0689b5fae1c424b2962a9b950989f2ac245f878666"
+                         },
+                         {
+                             "file":  "stage-05/executed-different-valid-metric-type.json",
+                             "sha256":  "7eaab1c7cc21a751a27b1d67eb88bb0550a32c08469a9d9712df96c0ecc9f163"
+                         },
+                         {
+                             "file":  "stage-05/executed-explicit-depth-match.json",
+                             "sha256":  "9bcf8cbdd31d256dae502ac64e0de168a60c5c0e51fd48a4da7630097adf2420"
+                         },
+                         {
+                             "file":  "stage-05/executed-explicit-depth-too-deep.json",
+                             "sha256":  "31040b0bc869280beb882c06b235394d4b42fa9252e13db684bd0dc5d871b0fd"
+                         },
+                         {
+                             "file":  "stage-05/executed-explicit-depth-too-shallow.json",
+                             "sha256":  "9a063ddc49ae2a00262c990bb2395c2dda2d0d29ba82f65deb33c908da846b1c"
+                         },
+                         {
+                             "file":  "stage-05/executed-fixed-all-endpoints.json",
+                             "sha256":  "0b3c73de8f35c300cf4e29323aafe9696456f71dc3731f94dfd8e7b10a7ddc8d"
+                         },
+                         {
+                             "file":  "stage-05/executed-fixed-matched.json",
+                             "sha256":  "a98dc4d2a9f1c9136039d8c425a7bf5d315911067f77ff5b8ffdb6127d169702"
+                         },
+                         {
+                             "file":  "stage-05/executed-fixed-wrong-end.json",
+                             "sha256":  "f5418f1c8f80adc68d474a947413b92c3681637443c11bc27704dbc88cf171f3"
+                         },
+                         {
+                             "file":  "stage-05/executed-point-correct-object.json",
+                             "sha256":  "297a81e6d9cdc32f5961105489632b8a04c9c920df3178e1c37f9af7b2abd437"
+                         },
+                         {
+                             "file":  "stage-05/executed-point-instead-of-ranking.json",
+                             "sha256":  "323b4c30b1c555674dcaf375eb2ce4a7857e75c5d9f63686fc771c6f16748977"
+                         },
+                         {
+                             "file":  "stage-05/executed-point-wrong-object.json",
+                             "sha256":  "85480f601999d73042596c066090525580d22bf0bd2a150f441524198309b6e9"
+                         },
+                         {
+                             "file":  "stage-05/executed-ranking-instead-of-observation.json",
+                             "sha256":  "cc05db61cf55a68bdec713198cba8c1c3ae67e96466e29429868758ea36be6e8"
+                         },
+                         {
+                             "file":  "stage-05/executed-shortest-instead-of-ranking.json",
+                             "sha256":  "82ac50340b8b01a745b303911f1bee887f322a5b22977a1c6ae8520a50d0c85b"
+                         },
+                         {
+                             "file":  "stage-05/executed-tied-results-truncated.json",
+                             "sha256":  "6df91a66bd5c3b511992130b3504403801c56e3dcce5c65b56a54644d1924361"
+                         },
+                         {
+                             "file":  "stage-05/executed-unbounded-short-search-exhausted.json",
+                             "sha256":  "f9e7d7e891193191538e4e1eb24da02f48e484feff171604e92d060d11c29b1a"
+                         },
+                         {
+                             "file":  "stage-05/executed-unbounded-with-depth-cut.json",
+                             "sha256":  "368ea9d929ba9d5df4e52cf5e56a4a45807cb3520c5c03889c17259f56d2b48e"
+                         },
+                         {
+                             "file":  "stage-05/executed-wrong-type.json",
+                             "sha256":  "bd2f71b204531ca391f63fb7bd8c383c76be9e7c827d0551ea6b0db1a9d0816d"
+                         },
+                         {
+                             "file":  "stage-05/external-witness.json",
+                             "sha256":  "8d13e578f49fc653903ff0a14d1137d8053298cff7928e072626234bf4ff8832"
+                         },
+                         {
+                             "file":  "stage-05/natural-chinese-bounded-ranking.json",
+                             "sha256":  "86fc6e84a875685d551935d16619dac29742638b81a243703500269cef020a2f"
+                         },
+                         {
+                             "file":  "stage-05/natural-external-explicit.json",
+                             "sha256":  "6e881ea11366caed057ebeaf306e7baa5620d3d7cbf923bd6b0e5e05be0c80c7"
+                         },
+                         {
+                             "file":  "stage-05/natural-grounded-observation.json",
+                             "sha256":  "f2d352c4e7e7a73cb45544a07c5bc98f1ec7cef7563176254e62b62a7325e9ff"
+                         },
+                         {
+                             "file":  "stage-05/natural-known-bounded-ranking.json",
+                             "sha256":  "b675b9e56d40f5f030c019d4c70796526f8638ca1faad4b16ee8355987322308"
+                         },
+                         {
+                             "file":  "stage-05/natural-mismatched-observation.json",
+                             "sha256":  "42b2684f4e734643a51d4abcfaf06d39ab272612c6aec662503503316009e8d0"
+                         },
+                         {
+                             "file":  "stage-05/natural-mixed-local-then-provider.json",
+                             "sha256":  "837646551b37a33f12f2fb419d9384838a36f267dc2863f2daee0ca4ed7c730f"
+                         },
+                         {
+                             "file":  "stage-05/natural-paraphrased-bounded-ranking.json",
+                             "sha256":  "3e4f0d31c3d12f02dc0fd93205838a819232218d75921ae78399b5460182cb4f"
+                         },
+                         {
+                             "file":  "stage-05/natural-provider-implicit-maximum.json",
+                             "sha256":  "773af5cbf3e54b7379c7db9aeb8b9b0b53d3825c3ade2aa8aa360d347ba4935a"
+                         },
+                         {
+                             "file":  "stage-05/natural-structured-local-conflicts-with-goal.json",
+                             "sha256":  "de02f70dee8c54148d8e26dce322dfbb0660bfdd9c18e6148c612b615faa827b"
+                         },
+                         {
+                             "file":  "stage-05/natural-structured-local-explicit-external-conflict.json",
+                             "sha256":  "21046a3941f9b8ca6af8e3caac04227902f16b87cf24a1ba972b3b6e92f3255e"
+                         },
+                         {
+                             "file":  "stage-05/natural-structured-local.json",
+                             "sha256":  "210cb2317d502af1ab0cc6f5a67990d8167420bce973ae6c48b66d007c2dcaa0"
+                         },
+                         {
+                             "file":  "stage-05/natural-timed-bounded-ranking.json",
+                             "sha256":  "9efb2c32815a00f156ca50529565fb5fe6d89748ba787330cf21919fd560051f"
+                         },
+                         {
+                             "file":  "stage-05/natural-timed-implicit-maximum.json",
+                             "sha256":  "4bda75c5fed7db383e2e120ea1e441e745509de0ef562f20abf78564d27ea989"
+                         },
+                         {
+                             "file":  "stage-05/natural-unknown-network.json",
+                             "sha256":  "ec411c555941ae4daa3005d4a60a77f63c238fba5c4925bf07d4b140cea4f987"
+                         },
+                         {
+                             "file":  "stage-05/ranking-all-paths-no-target.json",
+                             "sha256":  "5ee6cc467c00bb75a579dbd004fec624527e040341b4517d89ebcfe78880988c"
+                         },
+                         {
+                             "file":  "stage-05/ranking-all-paths-one-target.json",
+                             "sha256":  "845b43b8ef7e55e6ba92d3f78169792ddb77667aa733e75e72a256a553b94105"
+                         },
+                         {
+                             "file":  "stage-05/ranking-targeted-match.json",
+                             "sha256":  "3b0c35091795bb365c8c47bc6cebf85857514feeb98db58fe7cc343683a99e9a"
+                         },
+                         {
+                             "file":  "stage-05/ranking-targeted-mismatch.json",
+                             "sha256":  "00b2d692962b531c7bf6c521edf7d6ad5cddea2fe0a51a62fef353033d02cb13"
+                         },
+                         {
+                             "file":  "stage-05/ranking-timed-positive.json",
+                             "sha256":  "ad711644283bb7a73152775af274264f2802e1eb333612cb6962e80cd5a9ab91"
+                         },
+                         {
+                             "file":  "stage-05/ranking-unresolved-extended-domain.json",
+                             "sha256":  "105d03d592f1fd4cd73c05d83cd78829898516e6985738b46f43677d47efdca9"
+                         },
+                         {
+                             "file":  "stage-05/scope-external.json",
+                             "sha256":  "a44a71aa087d10a40de309504a5ab5045fb517f5fb9583577d077202d6316275"
+                         },
+                         {
+                             "file":  "stage-05/scope-local.json",
+                             "sha256":  "f8ed9d749d3fffae9c5226518aa2c551972aeb13fcfbda85665e985c48f1c285"
+                         },
+                         {
+                             "file":  "stage-05/scope-timed-provider.json",
+                             "sha256":  "d20f4113bd76b192f147cbf8010494ca9c5f91497cc1ad220756baa8f41cbfb1"
+                         }
+                     ]
+}

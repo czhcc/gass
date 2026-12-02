@@ -375,3 +375,9 @@
 ### 6B 工作台实施检查点
 
 工作台实施提交 `2ed7ec707d581f192baec434f24b4042a1262ab9` 已在开发分支完成。后端 212 项、前端 90 项、生产构建、格式、架构和 101 项可信门禁测试通过。独立 Reviewer 于 2026-12-02 10:10:24 +08:00 核实真实浏览器复跑。正式浏览器与共享累计证明绑定保持 PARTIAL，后续综合场景仍属 6C。 [实施成果](acceptance/stage-06/6b/implementation.md) · [独立审查](acceptance/stage-06/6b/execution-binding-review.md) · [遗留清单](acceptance/stage-06/pending-acceptance-bindings.md)
+
+### 6C 综合业务实施检查点
+
+6B 收尾提交 `635c5e880701d5236a1dbae376724f615fe00dbc` 修复操作员候选存在性差异和目标完成拒绝显示问题。2026-12-02 10:33:24 +08:00 独立 Reviewer 确认满足负责人授权条件，实际进入 6C。 [6B 补验](acceptance/stage-06/6b/execution-binding-review.md)
+
+6C 最终业务实施提交为 `5474e86bf342868ad7695e98d1bba7426c781e08`。设备同基线干预分支为 T3/v6，C 恢复运行，未干预分支为 T3/v4，C 停止。浏览器、同 SQLite 双 JVM 恢复和历史银行兼容通过。后端 212 项、前端 91 项、归档累计 110 项、可信门禁 101 项均通过，生产构建、格式及架构检查通过。正式绑定保持 PARTIAL，等待负责人批准集中关闭遗留项。 [6C 实施报告](acceptance/stage-06/6c/implementation.md) · [独立业务验证](acceptance/stage-06/6c/independent-business-review.md) · [验收前遗留](acceptance/stage-06/pending-acceptance-bindings.md)

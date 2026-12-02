@@ -1,0 +1,187 @@
+{
+    "schemaVersion":  1,
+    "businessImplementationCommit":  "5474e86bf342868ad7695e98d1bba7426c781e08",
+    "trustedInfrastructure":  "6e35ba3cbbf98395efb6d10c3029e453784a04fd",
+    "businessBaseline":  "5f516fb155353dcd02ff1ec3d6d8c4fca97e3f11",
+    "firstFreezeCommit":  "78c45813ef1f356bf915c3d1df851342fb5952f0",
+    "contractSha256":  "0005ce0841a1203755946da300cc2b2e3a014c09b54c2ed39dc8c0eee51dfcc4",
+    "independentReview":  {
+                              "identity":  "/root/closeout_reviewer",
+                              "browserFinishedAt":  "2026-12-02T10:54:40.6670380+08:00",
+                              "reviewedAt":  "2026-12-02T10:55:08+08:00",
+                              "supplementalReviewedAt":  "2026-12-02T11:00:36.5884681+08:00",
+                              "supplementalObservedDeviceSha256":  "10b0f0486ed4e00f0d34d706a571ac9920d74926fbb0c379c7d1f019f65e74dd",
+                              "bindingStatus":  "PARTIAL",
+                              "formalApprovedPaths":  [
+
+                                                      ]
+                          },
+    "localRuntimeJarSha256":  "fe6b8ff7a8b0ef448cf6826d9c01b9bd251ce64797ebae483dfc225637f8d66e",
+    "validations":  [
+                        {
+                            "name":  "backend",
+                            "command":  "mvn -B -o -f backend/pom.xml verify",
+                            "exitCode":  0,
+                            "log":  "backend/target/6c-final-verify.log",
+                            "sha256":  "5f1dceabf39c8a215f02969d81a969691d1428cc9103e3b10c864c42e493ba09",
+                            "passed":  212
+                        },
+                        {
+                            "name":  "frontend",
+                            "command":  "pnpm test",
+                            "exitCode":  0,
+                            "log":  "docs/development/acceptance/stage-06/target/6c-final-frontend.log",
+                            "sha256":  "a51397f5c8f44f95a7ecf9e2037f040bc58f76034fd42cfaaea6b271f19af75b",
+                            "passed":  91
+                        },
+                        {
+                            "name":  "production",
+                            "command":  "pnpm build --outDir \u003cisolated output\u003e",
+                            "exitCode":  0,
+                            "log":  "docs/development/acceptance/stage-06/target/6c-final-build.log",
+                            "sha256":  "772e88cde75eeacf1c93344928579391a6015ef92d7a3d479fc9b4d35d4b380d"
+                        },
+                        {
+                            "name":  "architecture",
+                            "command":  "python -B docs/development/acceptance/stage-06/resolution-evidence/architecture.py",
+                            "exitCode":  0,
+                            "log":  "docs/development/acceptance/stage-06/target/6c-final-architecture.log",
+                            "sha256":  "a948e51e87ac2d588e41d32f0a73c39b2668a45f8f10c3e8e3423d065e2a1b5e",
+                            "passed":  1
+                        },
+                        {
+                            "name":  "trusted gate unit tests",
+                            "command":  "python -B -m unittest discover -s scripts/acceptance -p test_stage*.py",
+                            "exitCode":  0,
+                            "log":  "docs/development/acceptance/stage-06/target/6c-final-gate.log",
+                            "sha256":  "e989006857c596939ec56bcec7ae0af34f558a83e6452516f10ee275cb5fd3e2",
+                            "passed":  101
+                        },
+                        {
+                            "name":  "device and real browser",
+                            "command":  "python -B review-fixtures/stage-06/device-closed-loop.py --extended --browser \u003cchromium\u003e --dist \u003cproduction\u003e --java \u003cjdk21\u003e --jar \u003cjar\u003e --output \u003cisolated\u003e",
+                            "exitCode":  0,
+                            "log":  "docs/development/acceptance/stage-06/target/6c-device-final.log",
+                            "sha256":  "e7b8fc3b93558554c092233122efebb0779fb2bd72b32c5487b0f699ccff6728"
+                        },
+                        {
+                            "name":  "bank HTTP",
+                            "command":  "python -B review-fixtures/stage-06/bank-compatibility.py --java \u003cjdk21\u003e --jar \u003cjar\u003e --output \u003cisolated\u003e",
+                            "exitCode":  0,
+                            "log":  "docs/development/acceptance/stage-06/target/6c-bank-final.log",
+                            "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                        },
+                        {
+                            "name":  "JVM request boundaries",
+                            "command":  "python -B docs/development/acceptance/stage-06/6a/fixtures/jvm-request-recovery.py --java \u003cjdk21\u003e --jar \u003cjar\u003e --output \u003cisolated\u003e",
+                            "exitCode":  0,
+                            "log":  "docs/development/acceptance/stage-06/target/6c-jvm-boundaries.log",
+                            "sha256":  "d910e038857424f73eed61924950007d49c2a41f7dae0d168b3bc51a4cb8638b"
+                        },
+                        {
+                            "name":  "JVM approval boundaries",
+                            "command":  "python -B review-fixtures/stage-06/approval-recovery.py --java \u003cjdk21\u003e --jar \u003cjar\u003e --output \u003cisolated\u003e",
+                            "exitCode":  0,
+                            "log":  "docs/development/acceptance/stage-06/target/6c-approval-boundaries.log",
+                            "sha256":  "0c1f87b4c7374cbf0fdbd52d1417b503532f56811d17d792c0430f22281840ec"
+                        },
+                        {
+                            "name":  "cancelled lease",
+                            "command":  "python -B review-fixtures/stage-06/cancel-lease.py --java \u003cjdk21\u003e --jar \u003cjar\u003e --output \u003cisolated\u003e",
+                            "exitCode":  0,
+                            "log":  "docs/development/acceptance/stage-06/target/6c-cancel-lease.log",
+                            "sha256":  "646b7bf9229eb01a0ceed32e3f64789cfb26cc4551dafc7482ee0e040702002d"
+                        }
+                    ],
+    "redControls":  [
+                        {
+                            "boundary":  "6B unauthorized real versus absent candidate",
+                            "log":  "docs/development/acceptance/stage-06/target/6c-admission-pre-fix-run.log",
+                            "sha256":  "cc906458ce8cba0770bff82b13bdb777306b83d910b937c203367ab318a78a16"
+                        },
+                        {
+                            "boundary":  "6B real proof rejection fields were absent from UI",
+                            "log":  "docs/development/acceptance/stage-06/target/6c-admission-proof-red.log",
+                            "sha256":  "4e86ad5029016855e42a98544a2d550e41baaf6b2ebd90824d6758be9e1eea08"
+                        },
+                        {
+                            "boundary":  "6C declared observation without an Action was rejected",
+                            "log":  "docs/development/acceptance/stage-06/target/6c-device-red-valid.log",
+                            "sha256":  "9c7a55883ab283fcea976871a777b0e180574d1d9e6d09e3835988c1f978561c"
+                        },
+                        {
+                            "boundary":  "6C observation input counted as pending Action in evaluation",
+                            "log":  "docs/development/acceptance/stage-06/target/6c-device-metrics-red.log",
+                            "sha256":  "7f9e7f0ab4ce145a82fd00f776f99f634a84c823360ae2c7080c256df576102e"
+                        }
+                    ],
+    "fixtures":  [
+                     {
+                         "path":  "review-fixtures/stage-06/device-closed-loop.py",
+                         "sha256":  "0a162556195357ba607e69e2160ecb91fd32a818daff42070a1b77472b6b36e3"
+                     },
+                     {
+                         "path":  "review-fixtures/stage-06/workbench-browser.py",
+                         "sha256":  "ebc7245034bb90e240e52cccfa3b6ff38e3ca146daec9cfa8d0992e27133ca4c"
+                     },
+                     {
+                         "path":  "review-fixtures/stage-06/workbench-browser.mjs",
+                         "sha256":  "87de34a4cce61ef340452700140be301a583b214ad9667cbce582b01eb4f78d6"
+                     },
+                     {
+                         "path":  "review-fixtures/stage-06/bank-compatibility.py",
+                         "sha256":  "5eece4c9f3eecf9dfb4bbb4b956b0a0bacbe2f403f8f1704382bce8b5cabd260"
+                     },
+                     {
+                         "path":  "docs/development/acceptance/stage-06/business-contract-precheck/device-scenario.json",
+                         "sha256":  "a018bc18a92433b3ee65627f6d053d584684fc24945660748ed65385a066da96"
+                     }
+                 ],
+    "captures":  [
+                     {
+                         "file":  "approval-recovery.json",
+                         "size":  207535,
+                         "sha256":  "3cb99c725df4b751d67519b11dbef435d56a897eb5f3729433fd05177f0a00db"
+                     },
+                     {
+                         "file":  "archived-regression.json",
+                         "size":  24436,
+                         "sha256":  "b0d476e087a720a351b5924e63829badcfa79249ecb08af7ccb3d39b20a6cd56"
+                     },
+                     {
+                         "file":  "bank.json",
+                         "size":  34311,
+                         "sha256":  "deec283faab79b0fe3d2eccf29f956370aa0dcc189ceb8d281234b2ffc41c9de"
+                     },
+                     {
+                         "file":  "cancel-lease.json",
+                         "size":  23692,
+                         "sha256":  "be6889ef93758328677d847088fc612253959f1e9fff0bb05d86dc8b1b796eee"
+                     },
+                     {
+                         "file":  "delivery-verdict.png",
+                         "size":  29491,
+                         "sha256":  "44089e1e765cfad3607c0f466047d072b5d534860abd7d41d7346818c1ad4ad4"
+                     },
+                     {
+                         "file":  "device-delivery.json",
+                         "size":  968788,
+                         "sha256":  "cd81a90e874a02bd32ba798bda7ee105f0631007d973c487281d34615bf89d5d"
+                     },
+                     {
+                         "file":  "device-independent.json",
+                         "size":  823003,
+                         "sha256":  "1eccc008bfccc53874809d72eca5a3a21b9b4391796573c8f39a645d810f00bf"
+                     },
+                     {
+                         "file":  "independent-verdict.png",
+                         "size":  29397,
+                         "sha256":  "f367bcbed4a21dbeddd22583e1fa6971a9f855a1cbbd6050b668e8d9f5312bb5"
+                     },
+                     {
+                         "file":  "request-recovery.json",
+                         "size":  232507,
+                         "sha256":  "6211d791accbd4c926be9b908b4bd5ecd8845191cfbb2029c5f74d3171996d45"
+                     }
+                 ]
+}
