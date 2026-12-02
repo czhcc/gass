@@ -40,6 +40,41 @@ def digest(data):
 
 
 class InfrastructurePinTest(unittest.TestCase):
+    def test_migration_uses_two_pins_without_moving_original_business_baseline(self):
+        with tempfile.TemporaryDirectory() as directory:
+            repo = Path(directory)
+            initialize(repo)
+            tools = repo / "scripts/acceptance"
+            tools.mkdir(parents=True)
+            for name in gate.PROTECTED_FILES:
+                (tools / name).write_bytes(name.encode())
+            original = commit(repo)
+            (repo / "original-business").write_text("before development")
+            baseline = commit(repo)
+            (repo / "first-freeze").write_text("frozen before development")
+            frozen = commit(repo)
+            (repo / "business-implementation").write_text("after freeze")
+            commit(repo)
+            (tools / "stage6_binding.py").write_bytes(b"limited migration")
+            migrated = commit(repo)
+            pin = {"schemaVersion": 1, "commit": migrated, "files": {
+                f"scripts/acceptance/{name}": digest((tools / name).read_bytes()) for name in gate.PROTECTED_FILES}}
+            approval = {"baselineCommit": baseline, "previousTrustedCommit": original,
+                        "contractCommit": frozen, "infrastructure": pin,
+                        "approvedAt": "2099-01-01T00:00:00+00:00"}
+            (repo / "later-evidence").write_text("proof")
+            candidate = commit(repo)
+            gate.verify_infrastructure(repo, baseline, candidate, pin, migrated, tools, approval)
+            with self.assertRaises(GateError):
+                gate.verify_infrastructure(repo, baseline, candidate, pin, migrated, tools)
+            with self.assertRaises(GateError):
+                gate.verify_infrastructure(repo, migrated, candidate, pin, migrated, tools, approval)
+            with self.assertRaises(GateError):
+                gate.verify_infrastructure(repo, baseline, candidate, pin, candidate, tools, approval)
+            with self.assertRaisesRegex(GateError, "approval predates"):
+                gate.verify_infrastructure(repo, baseline, candidate, pin, migrated, tools,
+                                           {**approval, "approvedAt": "2000-01-01T00:00:00+00:00"})
+
     def test_trusted_commit_pins_tools_and_both_candidate_revisions(self):
         with tempfile.TemporaryDirectory() as directory:
             repo = Path(directory)

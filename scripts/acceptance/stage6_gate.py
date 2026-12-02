@@ -45,21 +45,44 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def verify_infrastructure(repo, baseline, candidate, pin, trusted_sha, tools):
+def verify_infrastructure(repo, baseline, candidate, pin, trusted_sha, tools, finalization=None):
     gate.require(isinstance(trusted_sha, str) and gate.HEX_40.fullmatch(trusted_sha)
                  and pin["commit"] == trusted_sha, "an independently trusted infrastructure SHA is required")
     gate.require(type(pin["schemaVersion"]) is int and pin["schemaVersion"] == 1,
                  "unsupported infrastructure version")
     expected = {f"scripts/acceptance/{name}" for name in PROTECTED_FILES}
     gate.require(pin["files"].keys() == expected, "infrastructure protected file set differs")
-    gate.require(gate.git_ancestor(repo, trusted_sha, baseline) and gate.git_ancestor(repo, baseline, candidate),
+    previous = trusted_sha
+    if finalization is not None:
+        gate.require(isinstance(finalization, dict), "invalid independent finalization approval")
+        previous = finalization.get("previousTrustedCommit", "")
+        first_freeze = finalization.get("contractCommit", "")
+        gate.require(finalization.get("infrastructure") == pin and finalization.get("baselineCommit") == baseline
+                     and isinstance(previous, str) and gate.HEX_40.fullmatch(previous)
+                     and isinstance(first_freeze, str) and gate.HEX_40.fullmatch(first_freeze)
+                     and len({previous, baseline, first_freeze, trusted_sha}) == 4
+                     and gate.git_ancestor(repo, baseline, first_freeze)
+                     and gate.git_ancestor(repo, first_freeze, trusted_sha)
+                     and gate.git_ancestor(repo, trusted_sha, candidate),
+                     "independently approved infrastructure migration is outside candidate history")
+        migration_time = gate.timestamp(gate.git(repo, "show", "-s", "--format=%cI", trusted_sha).stdout.strip())
+        gate.require(isinstance(finalization.get("approvedAt"), str)
+                     and migration_time <= gate.timestamp(finalization["approvedAt"]),
+                     "migration approval predates the reviewed protected-tools commit")
+        parents = gate.git(repo, "show", "-s", "--format=%P", trusted_sha).stdout.split()
+        changed = gate.git(repo, "diff-tree", "--no-commit-id", "--name-only", "-r", trusted_sha).stdout.splitlines()
+        gate.require(len(parents) == 1 and changed and set(changed) <= expected,
+                     "migration anchor must be a dedicated protected-tools commit")
+    gate.require(gate.git_ancestor(repo, previous, baseline) and gate.git_ancestor(repo, baseline, candidate),
                  "infrastructure commit is not in candidate history")
     for path, checksum in pin["files"].items():
         gate.require(digest(git_blob(repo, trusted_sha, path)) == checksum, f"approved infrastructure hash mismatch: {path}")
         gate.require(gate.sha256(tools / Path(path).name) == checksum, f"executing infrastructure differs: {path}")
-        for label, revision in (("baseline", baseline), ("candidate", candidate)):
-            gate.require(digest(git_blob(repo, revision, path)) == checksum,
-                         f"{label} infrastructure differs: {path}")
+        baseline_checksum = digest(git_blob(repo, previous, path)) if finalization is not None else checksum
+        gate.require(digest(git_blob(repo, baseline, path)) == baseline_checksum,
+                     f"baseline infrastructure differs: {path}")
+        gate.require(digest(git_blob(repo, candidate, path)) == checksum,
+                     f"candidate infrastructure differs: {path}")
 
 
 def historical_coverage(repo, trusted_sha, spec):
@@ -304,7 +327,9 @@ def validate_frozen(repo, manifest, checks, verification, trusted_sha, tools, *,
     approval = manifest["approval"]
     frozen_at = gate.timestamp(manifest["frozenAt"])
     infrastructure = manifest["execution"]["infrastructure"]
-    verify_infrastructure(repo, manifest["baselineCommit"], manifest["candidateCommit"], infrastructure, trusted_sha, tools)
+    finalization = binding.load_finalization_approval(repo)
+    verify_infrastructure(repo, manifest["baselineCommit"], manifest["candidateCommit"], infrastructure, trusted_sha,
+                          tools, finalization)
     gate.require(spec["schemaVersion"] == infrastructure["schemaVersion"] and manifest["retrospective"] is False,
                  "Stage 6 requires a prospective freeze and current reviewed specification")
     is_sample = manifest["execution"].get("mode") == "infrastructure"
@@ -325,12 +350,12 @@ def validate_frozen(repo, manifest, checks, verification, trusted_sha, tools, *,
                          and not gate.git(repo, "diff", "--name-only", PRODUCT_BASELINE,
                                           manifest["candidateCommit"], "--", "backend", "frontend").stdout.strip(),
                          "real product fixture differs from the fixed GASS baseline")
-            binding.verify_frozen(repo, manifest, git_blob)
+            binding.verify_frozen(repo, manifest, git_blob, finalization)
         gate.require(checks.keys() == catalog.keys() and verification.keys() == set.union(*catalog.values()),
                      "incomplete infrastructure sample freeze")
     else:
         product_sample = False
-        binding.verify_frozen(repo, manifest, git_blob)
+        binding.verify_frozen(repo, manifest, git_blob, finalization)
         gate.require(len(checks) == 154 and sum(len(check["verificationIds"]) for check in checks.values()) == 358
                      and sum(len(check.get("scenarioVariants", [])) for check in checks.values()) == 65,
                      "committed Stage 6 business scope differs")
@@ -579,12 +604,13 @@ def verify_content(capture, reports, definition, logs):
             verify_browser_facts(contract, cycles[1], validated, facts)
         sources.update(reports["BROWSER_TRACE"] | reports["HTTP_SSE_TRACE"])
     if contract.get("recovery", {}).get("profile") == product.PROFILE:
+        recovery_facts = product.receipt_recovery_facts(contract["assertions"])
         product.verify_recovery(contract["recovery"], cycles)
         for number, cycle in cycles.items():
             gate.require(validated["STATE_TRACE"][number] == [cycle["observed"]["productRecovery"]],
                          "product recovery trace differs from independently observed execution")
-        for ident, rule in contract["assertions"].items():
-            facts[ident].add("recovery:" + rule["phase"])
+        for ident, observed in recovery_facts.items():
+            facts[ident].add(observed)
         sources.update(reports["STATE_TRACE"])
     elif "recovery" in contract:
         proof_cycles = []

@@ -104,3 +104,51 @@ class BindingTest(unittest.TestCase):
         self.reviews[0]["beforeSha256"] = digest(pinned)
         with self.assertRaisesRegex(gate.GateError, "existing execution minimum"):
             self.verify()
+
+    def test_only_independently_authorized_claim_amendment_and_trust_migration_can_change(self):
+        ids = (
+            "e2e-n-observed", "e2e-n-unaffected-E", "s6-35-device-A-B-C-D-E",
+            "s6-35-external-import-explicit-approval", "s6-35-observed",
+            "s6-36-different-coverage-fork", "s6-38-observed",
+        )
+        original = {"schemaVersion": 1, "commit": "1" * 40, "files": {"protected.py": "2" * 64}}
+        updated = {"schemaVersion": 1, "commit": "3" * 40, "files": {"protected.py": "4" * 64}}
+        state = {"kind": "device-state", "cases": {ident: {
+            "eventMatch": {"mode": "key-business-events", "required": [],
+                           "forbidden": [], "auxiliary": ["MODEL_REQUESTED"]},
+            "expected": {"before": {"version": 0}, "after": {"version": 1}},
+        } for ident in (*ids, "another-case")}}
+        for manifest, pin in ((self.base, original), (self.final, updated)):
+            manifest["execution"]["infrastructure"] = pin
+            manifest["verification"].append({
+                "id": "STAGE6-DEVICE-E2E", "capture": {"proof": {"state": copy.deepcopy(state)}},
+            })
+        final_cases = self.final["verification"][1]["capture"]["proof"]["state"]["cases"]
+        for ident in ids:
+            final_cases[ident]["eventMatch"]["auxiliary"].append("REASONING_REQUEST_CLAIMED")
+        self.approval.update(contractCommit="5" * 40, contractSha256="6" * 64)
+        authorization = {
+            "schemaVersion": 1, "stage": 6, "status": "APPROVED", "approverRole": self.approval["approverRole"],
+            "source": "isolated owner sample", "approvedAt": "2026-01-01T02:30:00+00:00",
+            "baselineCommit": self.base["baselineCommit"], "contractCommit": self.approval["contractCommit"],
+            "contractSha256": self.approval["contractSha256"], "previousTrustedCommit": original["commit"],
+            "infrastructure": updated, "amendment": "claim-audit-amendment-01",
+        }
+        time = datetime(2026, 1, 1, 1, 30, tzinfo=timezone.utc)
+        with self.assertRaises(gate.GateError):
+            self.verify()
+        binding.verify_transition(self.contract, self.approval, self.final, self.reviews, time, authorization)
+        for change in ("unrelated-case", "expected", "original-approval", "chronology"):
+            manifest = copy.deepcopy(self.final)
+            owner = copy.deepcopy(authorization)
+            cases = manifest["verification"][1]["capture"]["proof"]["state"]["cases"]
+            if change == "unrelated-case":
+                cases["another-case"]["eventMatch"]["auxiliary"].append("REASONING_REQUEST_CLAIMED")
+            elif change == "expected":
+                cases[ids[0]]["expected"]["after"]["version"] = 0
+            elif change == "original-approval":
+                owner["contractSha256"] = "7" * 64
+            else:
+                owner["approvedAt"] = "2025-12-31T00:00:00+00:00"
+            with self.subTest(change=change), self.assertRaises(gate.GateError):
+                binding.verify_transition(self.contract, self.approval, manifest, self.reviews, time, owner)

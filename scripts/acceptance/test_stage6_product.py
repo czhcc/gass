@@ -6,6 +6,19 @@ import stage6_evidence as evidence
 import stage6_product as product
 
 
+class ReceiptRecoveryIdentityTest(unittest.TestCase):
+    def test_one_managed_receipt_fault_cannot_be_shared_by_different_recovery_cases(self):
+        one = {"s6-19-fault": {"phase": "fault"}, "s6-19-recovered": {"phase": "recovered"}}
+        self.assertEqual(product.receipt_recovery_facts(one), {
+            "s6-19-fault": "recovery:fault", "s6-19-recovered": "recovery:recovered"})
+        with self.assertRaisesRegex(gate.GateError, "separately managed"):
+            product.receipt_recovery_facts({**one, "another-fault": {"phase": "fault"},
+                                            "another-recovered": {"phase": "recovered"}})
+        with self.assertRaisesRegex(gate.GateError, "separately managed"):
+            product.receipt_recovery_facts({"s6-19-fault": {"phase": "fault"},
+                                            "s6-38-recovered": {"phase": "recovered"}})
+
+
 class DeviceEventMatchTest(unittest.TestCase):
     def setUp(self):
         self.before = {"runId": "run", "version": 0, "simulationTime": 0}

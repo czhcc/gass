@@ -394,6 +394,8 @@ def execute(repo, request, output, tools):
             raise ValueError(f"old test report in the isolated checkout: {relative}")
     env = {**os.environ, "STAGE6_SOURCE_SHA": identity["sourceCommit"], "STAGE6_RUN_ID": identity["runId"],
            "STAGE6_CAPTURE_OUTPUT": str(output)}
+    env.pop("GASS_STAGE6_BUSINESS_APPROVAL", None)
+    env.pop("GASS_STAGE6_FINALIZATION_APPROVAL", None)
     if comparison:
         env["STAGE6_BASELINE_CHECKOUT"] = str(comparison)
     cwd = scoped(repo, definition["cwd"])

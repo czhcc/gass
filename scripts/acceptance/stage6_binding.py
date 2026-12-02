@@ -10,8 +10,16 @@ import stage_gate as gate
 
 
 OWNER_APPROVAL_ENV = "GASS_STAGE6_BUSINESS_APPROVAL"
+FINALIZATION_APPROVAL_ENV = "GASS_STAGE6_FINALIZATION_APPROVAL"
 STAGE_PATH = PurePosixPath("docs/development/acceptance/stage-06")
 BUSINESS_FILE = (STAGE_PATH / "business-contract.json").as_posix()
+CLAIM_EVENT = "REASONING_REQUEST_CLAIMED"
+CLAIM_AMENDMENT = "claim-audit-amendment-01"
+CLAIM_CASES = frozenset({
+    "e2e-n-observed", "e2e-n-unaffected-E", "s6-35-device-A-B-C-D-E",
+    "s6-35-external-import-explicit-approval", "s6-35-observed",
+    "s6-36-different-coverage-fork", "s6-38-observed",
+})
 MANIFEST_FIELDS = (
     "schemaVersion", "manifestVersion", "stage", "baselineCommit", "baselineRecord", "plans", "scope",
     "previousStages", "prerequisiteRecords", "retrospective", "checks", "conditions", "verification", "execution",
@@ -75,7 +83,50 @@ def parent(data, path):
         raise gate.GateError("binding must refer to an existing approved field") from error
 
 
-def verify_transition(contract, approval, manifest, reviews, contract_commit_time):
+def load_finalization_approval(repo):
+    value = os.environ.get(FINALIZATION_APPROVAL_ENV)
+    if value is None:
+        return None
+    path = Path(value).resolve(strict=True)
+    gate.require(path.is_file() and not path.is_relative_to(repo.resolve()),
+                 "finalization approval must come from outside the candidate")
+    return gate.load_json(path)
+
+
+def apply_finalization(original, final, owner, approval, earliest, latest):
+    """Apply the one owner-approved delta to a copy of the original contract."""
+    fields = {"schemaVersion", "stage", "status", "approverRole", "source", "approvedAt",
+              "baselineCommit", "contractCommit", "contractSha256", "previousTrustedCommit",
+              "infrastructure", "amendment"}
+    gate.require(isinstance(owner, dict) and owner.keys() == fields, "invalid independent finalization approval")
+    prior = original["execution"]["infrastructure"]
+    next_pin = final["execution"]["infrastructure"]
+    gate.require(type(owner["schemaVersion"]) is int and owner["schemaVersion"] == 1
+                 and owner["stage"] == 6 and owner["status"] == "APPROVED"
+                 and owner["approverRole"] == approval["approverRole"]
+                 and isinstance(owner["source"], str) and owner["source"].strip()
+                 and earliest <= gate.timestamp(owner["approvedAt"]) <= latest
+                 and owner["baselineCommit"] == original["baselineCommit"]
+                 and owner["contractCommit"] == approval["contractCommit"]
+                 and owner["contractSha256"] == approval["contractSha256"]
+                 and owner["previousTrustedCommit"] == prior["commit"] != next_pin["commit"]
+                 and owner["infrastructure"] == next_pin
+                 and owner["amendment"] == CLAIM_AMENDMENT,
+                 "independent finalization approval identity or chronology differs")
+    device = gate.index_by_id(original["verification"], "frozen verification").get("STAGE6-DEVICE-E2E", {})
+    state = device.get("capture", {}).get("proof", {}).get("state", {})
+    cases = state.get("cases", {})
+    gate.require(state.get("kind") == "device-state" and CLAIM_CASES <= cases.keys(),
+                 "approved claim cases are missing from the first freeze")
+    for ident in CLAIM_CASES:
+        match = cases[ident].get("eventMatch", {})
+        gate.require(match.get("mode") == "key-business-events" and isinstance(match.get("auxiliary"), list)
+                     and CLAIM_EVENT not in match["auxiliary"], "claim case identity or mode differs")
+        match["auxiliary"].append(CLAIM_EVENT)
+    original["execution"]["infrastructure"] = copy.deepcopy(next_pin)
+
+
+def verify_transition(contract, approval, manifest, reviews, contract_commit_time, finalization=None):
     gate.require(contract["schemaVersion"] == 1 and contract["stage"] == 6
                  and isinstance(reviews, list), "invalid business contract schema")
     first = gate.timestamp(contract["frozenAt"])
@@ -89,6 +140,8 @@ def verify_transition(contract, approval, manifest, reviews, contract_commit_tim
                  "invalid two-layer freeze chronology")
     original = copy.deepcopy(contract["manifest"])
     final = manifest_contract_view(manifest)
+    if finalization is not None:
+        apply_finalization(original, final, finalization, approval, contract_commit_time, final_approval)
     budgets = original["execution"]["budgets"]
     policy = original["execution"]["reviewPolicy"]
     gate.require(BUDGET_LIMITS <= budgets.keys() and all(type(budgets[key]) is int and budgets[key] > 0
@@ -133,7 +186,7 @@ def verify_transition(contract, approval, manifest, reviews, contract_commit_tim
                  "independent execution binding review is missing")
 
 
-def verify_frozen(repo, manifest, git_blob):
+def verify_frozen(repo, manifest, git_blob, finalization=None):
     approval_path = os.environ.get(OWNER_APPROVAL_ENV)
     gate.require(approval_path, "independently supplied Stage 6 business contract approval is required")
     path = Path(approval_path).resolve(strict=True)
@@ -163,4 +216,4 @@ def verify_frozen(repo, manifest, git_blob):
                  "execution binding reviews belong to a different contract")
     commit_time = gate.timestamp(gate.git(repo, "show", "-s", "--format=%cI", commit).stdout.strip())
     verify_transition(json.loads(raw, object_pairs_hook=gate.object_no_duplicates), owner, manifest,
-                      review_document["reviews"], commit_time)
+                      review_document["reviews"], commit_time, finalization)

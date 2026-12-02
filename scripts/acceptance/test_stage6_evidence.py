@@ -8,9 +8,83 @@ import unittest
 from urllib.request import Request
 
 from capture_stage6 import HTTP
+from stage6_observe import protocol_proxy
 import stage_gate as gate
 import stage6_evidence as evidence
-from stage6_observe import protocol_proxy
+
+
+class ScopedClaimEvidenceTest(unittest.TestCase):
+    def test_seven_cases_require_durable_actor_version_and_lease(self):
+        run = "a" * 36
+        request = "request:one"
+        events = [
+            {"eventType": "RUN_STARTED", "payload": {}, "agentId": None},
+            {"eventType": "REASONING_REQUEST_ENQUEUED", "agentId": "master",
+             "payload": {"requestId": request, "dueSimulationTime": 1}},
+            {"eventType": "REASONING_REQUEST_CLAIMED", "agentId": "master",
+             "payload": {"requestId": request, "round": 1, "inputVersion": 0, "coverageRevision": 0}},
+            {"eventType": "REASONING_REQUEST_COMPLETED", "agentId": "master", "payload": {"requestId": request}},
+        ]
+        for number, event in enumerate(events, 1):
+            event.update(runId=run, sequence=number, simulationTime=1)
+        witness = {"initialVersion": 0, "initialCoverageRevision": 0, "requests": [
+            {"id": request, "agentId": "master", "round": 1, "due": 1, "created": 2, "claimed": 3,
+             "lease": None, "attempts": 1, "version": 0, "coverage": 0, "inherited": False}]}
+        contract = {"mode": "key-business-events", "forbidden": [], "auxiliary": ["REASONING_REQUEST_CLAIMED"],
+                    "required": [{"id": kind, "count": 1, "match": {"eventType": kind, "simulationTime": 1}}
+                                 for kind in ("RUN_STARTED", "REASONING_REQUEST_ENQUEUED", "REASONING_REQUEST_COMPLETED")]}
+        def check(journal, actual=witness, ident="e2e-n-observed"):
+            evidence.check_device_events(contract, journal, run, len(journal), 1,
+                                         case_id=ident, claim_witness=actual)
+        check(events)
+        with self.assertRaises(gate.GateError):
+            check(events, ident="unapproved")
+        with self.assertRaises(gate.GateError):
+            check(events, None)
+        for field, value in (("requestId", "unknown"), ("round", 2), ("inputVersion", 1), ("coverageRevision", 2)):
+            modified = copy.deepcopy(events)
+            modified[2]["payload"][field] = value
+            with self.subTest(field=field), self.assertRaises(gate.GateError):
+                check(modified)
+        modified = copy.deepcopy(events)
+        modified[2]["agentId"] = "outsider"
+        with self.assertRaises(gate.GateError):
+            check(modified)
+        duplicate = [*events[:3], {**events[2], "sequence": 4}, {**events[3], "sequence": 5}]
+        with self.assertRaises(gate.GateError):
+            check(duplicate)
+        resumed = copy.deepcopy(witness)
+        resumed["requests"][0]["attempts"] = 2
+        with self.assertRaises(gate.GateError):
+            check(duplicate, resumed)
+        def journal(interruption):
+            retry = [*events[:3], *interruption, events[2], events[3]]
+            return [{**event, "runId": run, "sequence": sequence, "simulationTime": 1}
+                    for sequence, event in enumerate(retry, 1)]
+
+        start = {"eventType": "MASTER_TASK_STARTED", "agentId": "master",
+                 "payload": {"taskId": "master-task", "inputVersion": 0}}
+        cancel = {"eventType": "MASTER_TASK_COMPLETED", "agentId": "master",
+                  "payload": {"taskId": "master-task", "status": "CANCELLED"}}
+        evidence.verify_claims(journal([start, cancel]), resumed)
+        unrelated_cancel = {**cancel, "payload": {**cancel["payload"], "taskId": "other-task"}}
+        with self.assertRaisesRegex(gate.GateError, "interruption boundary"):
+            evidence.verify_claims(journal([start, unrelated_cancel]), resumed)
+        dispatch = {"eventType": "SUBTASK_DISPATCHED", "agentId": "worker",
+                    "payload": {"taskId": "subtask", "parentTaskId": "master-task"}}
+        approval = {"eventType": "KNOWLEDGE_APPROVAL_REQUESTED", "agentId": "worker",
+                    "payload": {"taskId": "subtask", "candidateId": "candidate"}}
+        wait = {"eventType": "REASONING_REQUEST_WAITING_INPUT", "agentId": "master",
+                "payload": {"requestId": request, "round": 1}}
+        resolve = {"eventType": "KNOWLEDGE_APPROVAL_RESOLVED", "agentId": None,
+                   "payload": {"candidateId": "candidate", "causeEventRef": {"runId": run, "sequence": 6}}}
+        evidence.verify_claims(journal([start, dispatch, approval, wait, resolve]), resumed)
+        for payload in ({"candidateId": "other"}, {"causeEventRef": {"runId": "another", "sequence": 6}}):
+            unrelated_resolution = {**resolve, "payload": {**resolve["payload"], **payload}}
+            with self.assertRaisesRegex(gate.GateError, "interruption boundary"):
+                evidence.verify_claims(journal([start, dispatch, approval, wait, unrelated_resolution]), resumed)
+        with self.assertRaises(gate.GateError):
+            check([*events, {**events[2], "sequence": 5}], resumed)
 
 
 class OverallReviewTest(unittest.TestCase):

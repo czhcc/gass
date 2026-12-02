@@ -134,6 +134,8 @@ def store_point(db, run, history=False, *, journal=False):
                     " FROM simulation_event WHERE run_id=? ORDER BY sequence_no LIMIT 2000", (run,))
             ]
             point["eventJournalSha256"] = journal_digest(events)
+            if conn.execute("SELECT 1 FROM sqlite_master WHERE name='simulation_agent_request'").fetchone():
+                point["claimWitness"] = request_claim_witness(conn, run)
         if history:
             point["runStatus"] = [status, step, active, termination]
 
@@ -159,6 +161,36 @@ def store_point(db, run, history=False, *, journal=False):
                 "externalQueries": len(point["external"]["queries"]),
             }
         return point
+
+
+def request_claim_witness(connection, run):
+    initial, scenario = connection.execute(
+        "SELECT (SELECT version FROM simulation_snapshot WHERE run_id=? ORDER BY version LIMIT 1),"
+        " scenario_json FROM simulation_run WHERE id=?", (run, run)).fetchone()
+    rows = connection.execute("""
+        WITH RECURSIVE lineage(id, through_sequence, depth) AS (
+            SELECT ?, NULL, 0
+            UNION ALL
+            SELECT b.parent_run_id,b.parent_sequence,l.depth+1
+            FROM simulation_branch b JOIN lineage l ON b.run_id=l.id WHERE l.depth<32
+        )
+        SELECT r.request_id,r.round,r.due_time,r.created_sequence,r.claimed_sequence,r.lease_sequence,
+               r.input_version,r.coverage_revision,r.attempts,r.request_json,
+               EXISTS (
+                   SELECT 1 FROM simulation_agent_request_source s
+                   JOIN lineage l ON l.id=s.source_run_id
+                   JOIN simulation_event e ON e.run_id=s.source_run_id AND e.sequence_no=s.source_sequence
+                   WHERE s.run_id=r.run_id AND s.request_id=r.request_id AND l.depth>0
+                     AND s.source_sequence<=l.through_sequence AND e.event_type='WORLD_STATE_CHANGED'
+               )
+        FROM simulation_agent_request r WHERE r.run_id=? ORDER BY r.request_id
+        """, (run, run)).fetchall()
+    return {"initialVersion": initial, "initialCoverageRevision": 0 if json.loads(scenario).get("expansionPolicy") else None,
+            "requests": [
+                {"id": ident, "round": round_id, "due": due, "created": created, "claimed": claimed,
+                 "lease": lease, "version": version, "coverage": coverage, "attempts": attempts,
+                 "agentId": json.loads(spec)["targetAgentId"], "inherited": bool(inherited)}
+                for ident, round_id, due, created, claimed, lease, version, coverage, attempts, spec, inherited in rows]}
 
 
 def verify_rest_point(body, before, after, end, events):
@@ -520,6 +552,15 @@ def verify_recovery(contract, cycles):
                  "product recovery did not restore exactly one durable effect")
 
 
+def receipt_recovery_facts(assertions):
+    """A single managed receipt fault can establish one fault and recovery pair."""
+    phases = {ident: rule.get("phase") for ident, rule in assertions.items()}
+    gate.require(phases in ({"persisted-rows-1": "fault", "persisted-rows-2": "recovered"},
+                            {"s6-19-fault": "fault", "s6-19-recovered": "recovered"}),
+                 "distinct recovery assertions require separately managed fault evidence", 2)
+    return {ident: "recovery:" + phase for ident, phase in phases.items()}
+
+
 def verify_window(window, scene, frontend, backend, previous_end, previous_nav, loaders, proxy,
                   expected_authority, *, validate_history=True):
     end = verify_boundary(window, scene["boundary"], previous_end, previous_nav)
@@ -642,7 +683,7 @@ def verify_device_before(window, backend, run):
                  "device before state is newer than its after state")
 
 
-def verify_device_state(spec, before, after, endpoint):
+def verify_device_state(spec, before, after, endpoint, case_id=None):
     gate.require(evidence.projection(before, spec["expected"]["before"])
                  and evidence.projection(after, spec["expected"]["after"])
                  and bool(after["events"]) and all(before.get(field) == after.get(field) and field in before
@@ -652,7 +693,7 @@ def verify_device_state(spec, before, after, endpoint):
         gate.require(endpoint.get("eventJournalSha256") == journal_digest(after["events"]),
                      "device event journal differs from the independent SQLite observation")
         evidence.check_device_events(spec["eventMatch"], after["events"], after["runId"], endpoint["sequence"],
-                                     after["simulationTime"])
+                                     after["simulationTime"], case_id=case_id, claim_witness=endpoint.get("claimWitness"))
 
 
 def verify_browser(contract, cycle, reports, facts, *, validate_history=True):
@@ -707,7 +748,7 @@ def verify_browser(contract, cycle, reports, facts, *, validate_history=True):
             witness = {"id": slot, "before": window["before"]["body"],
                        "after": {**witnesses["state"], "events": window["events"]["body"]}}
             gate.require(row == witness, "device trace lacks actual before/after evidence")
-            verify_device_state(contract["state"]["cases"][ident], row["before"], row["after"], window["endPoint"])
+            verify_device_state(contract["state"]["cases"][ident], row["before"], row["after"], window["endPoint"], ident)
             facts[ident].add(f"state:{slot}")
 
 
@@ -755,13 +796,14 @@ def write_reports(identity, definition, runtime, output, write_json, file_digest
         assertions = [{"id": ident, "status": "PASSED", "observationRefs": sorted(refs)} for ident, refs in facts.items()]
         write_json(output / definition["outputs"]["ASSERTIONS"][0], {**common, "assertions": assertions})
     elif contract.get("recovery", {}).get("profile") == PROFILE:
+        facts = receipt_recovery_facts(contract["assertions"])
         verify_recovery(contract["recovery"], cycles)
         for number, phase in enumerate(("fault", "recovered"), 1):
             cycle = cycles[number]
             doc = trace(number, [cycle["observed"]["productRecovery"]])
             doc["database"] = cycle["databaseAfter"]
             write_json(output / definition["outputs"]["STATE_TRACE"][number - 1], doc)
-            assertions = [{"id": ident, "status": "PASSED", "observationRefs": ["recovery:" + phase]}
+            assertions = [{"id": ident, "status": "PASSED", "observationRefs": [facts[ident]]}
                           for ident, rule in contract["assertions"].items() if rule["phase"] == phase]
             write_json(output / definition["outputs"]["ASSERTIONS"][number - 1], {**common, "assertions": assertions})
 

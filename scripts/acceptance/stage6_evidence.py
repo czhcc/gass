@@ -6,6 +6,7 @@ import re
 from urllib.parse import urlsplit
 
 import stage_gate as gate
+from stage6_binding import CLAIM_CASES, CLAIM_EVENT
 
 
 def verify_overall(result, review):
@@ -253,7 +254,7 @@ DEVICE_AUDIT_EVENTS = {
 }
 
 
-def validate_device_event_match(contract):
+def validate_device_event_match(contract, *, allow_claim=False):
     gate.require(isinstance(contract, dict) and contract.keys() == {"mode", "required", "forbidden", "auxiliary"}
                  and contract["mode"] == "key-business-events", "unknown device event match mode")
 
@@ -268,7 +269,8 @@ def validate_device_event_match(contract):
     gate.require(isinstance(rules, list) and rules and isinstance(contract["forbidden"], list)
                  and all(valid_match(match, timed=False) for match in contract["forbidden"])
                  and valid_ids(contract["auxiliary"], allow_empty=True)
-                 and set(contract["auxiliary"]) <= DEVICE_AUDIT_EVENTS, "invalid frozen device event rules")
+                 and set(contract["auxiliary"]) <= (DEVICE_AUDIT_EVENTS | ({CLAIM_EVENT} if allow_claim else set())),
+                 "invalid frozen device event rules")
     prior = {}
     for rule in rules:
         gate.require(required_fields(rule, {"id", "match", "count"}) and rule.keys() <= {"id", "match", "count", "causedBy"}
@@ -283,8 +285,97 @@ def validate_device_event_match(contract):
         prior[rule["id"]] = rule["count"]
 
 
-def check_device_events(contract, events, run, tail, final_time):
-    validate_device_event_match(contract)
+def interrupted_claim(events, previous, current, request, actor):
+    """Verify that the preceding claim's own task was interrupted or its approval resolved."""
+    between = events[previous["sequence"]:current["sequence"] - 1]
+    masters = {event["payload"].get("taskId") for event in between
+               if event["eventType"] == "MASTER_TASK_STARTED" and event["agentId"] == actor
+               and event["payload"].get("inputVersion") == previous["payload"]["inputVersion"]}
+    masters.discard(None)
+    if len(masters) != 1:
+        return False
+    master, = masters
+    if any(event["eventType"] == "MASTER_TASK_COMPLETED" and event["agentId"] == actor
+           and event["payload"].get("taskId") == master
+           and event["payload"].get("status") == "CANCELLED" for event in between):
+        return True
+    children = {event["payload"].get("taskId") for event in between
+                if event["eventType"] == "SUBTASK_DISPATCHED" and event["payload"].get("parentTaskId") == master}
+    waiting = [event["sequence"] for event in between
+               if event["eventType"] == "REASONING_REQUEST_WAITING_INPUT" and event["agentId"] == actor
+               and event["payload"].get("requestId") == request
+               and event["payload"].get("round") == previous["payload"]["round"]]
+    if len(waiting) != 1:
+        return False
+    approvals = {event["sequence"]: event["payload"]["candidateId"] for event in between
+                 if event["eventType"] == "KNOWLEDGE_APPROVAL_REQUESTED" and event["sequence"] < waiting[0]
+                 and event["payload"].get("taskId") in children and event["payload"].get("candidateId")}
+    return any(event["eventType"] == "KNOWLEDGE_APPROVAL_RESOLVED" and event["sequence"] > waiting[0]
+               and any(projection(event["payload"], {"candidateId": candidate, "causeEventRef": {
+                   "runId": current["runId"], "sequence": sequence}}) for sequence, candidate in approvals.items())
+               for event in between)
+
+
+def verify_claims(events, witness):
+    """Reconcile claimed leases with the protected SQLite observation of the same journal."""
+    gate.require(required_fields(witness, {"initialVersion", "initialCoverageRevision", "requests"})
+                 and type(witness["initialVersion"]) is int and witness["initialVersion"] >= 0
+                 and witness["initialCoverageRevision"] in (0, None),
+                 "missing durable claim evidence")
+    rows = gate.index_by_id(witness["requests"], "SQLite reasoning request")
+    version, coverage = witness["initialVersion"], witness["initialCoverageRevision"]
+    positions, completed, stopped = {}, set(), False
+    for event in events:
+        kind, payload, sequence = event["eventType"], event["payload"], event["sequence"]
+        if kind in {"WORLD_STATE_CHANGED", "WORLD_EXPANDED"}:
+            version = payload.get("version")
+        if coverage is not None and kind in {"WORLD_EXPANDED", "EXTERNAL_GRANT_REVOKED"}:
+            coverage = sequence
+        request = payload.get("requestId")
+        if kind in {"REASONING_REQUEST_COMPLETED", "REASONING_REQUEST_CANCELLED"}:
+            completed.add(request)
+        stopped = stopped or kind in {"RUN_STOPPED", "RUN_COMPLETED", "RUN_FAILED", "RUN_BUDGET_EXHAUSTED"}
+        if kind != CLAIM_EVENT:
+            continue
+        gate.require(isinstance(request, str) and request in rows and request not in completed and not stopped,
+                     "claim does not belong to an active durable request")
+        row = rows[request]
+        fields = {"requestId", "round", "inputVersion"} | ({"coverageRevision"} if coverage is not None else set())
+        gate.require(payload.keys() == fields and type(payload["round"]) is int and payload["round"] > 0
+                     and type(payload["inputVersion"]) is int and payload["inputVersion"] == version
+                     and payload.get("coverageRevision") == coverage
+                     and (coverage is None or type(payload["coverageRevision"]) is int)
+                     and event["agentId"] == row["agentId"] and bool(event["agentId"])
+                     and event["simulationTime"] >= row["due"] and payload["round"] == row["round"]
+                     and 0 <= row["created"] < sequence, "claim actor, lease, round or input version differs")
+        if row["created"]:
+            source = events[row["created"] - 1]
+            gate.require(projection(source, {"eventType": "REASONING_REQUEST_ENQUEUED",
+                                             "agentId": row["agentId"], "payload": {"requestId": request, "dueSimulationTime": row["due"]}}),
+                         "claim does not match the enqueued request")
+        else:
+            gate.require(events[0]["eventType"] == "BRANCH_CREATED" and row["inherited"] is True,
+                         "claim lacks a verified inherited request")
+        observed = positions.setdefault(request, [])
+        if observed:
+            gate.require(interrupted_claim(events, observed[-1], event, request, row["agentId"]),
+                         "claim was repeated without a durable interruption boundary for its task")
+        observed.append(event)
+    for request, observed in positions.items():
+        row = rows[request]
+        last = observed[-1]
+        gate.require(len(observed) == row["attempts"]
+                     and row["claimed"] in {observed[0]["sequence"], 0 if row["inherited"] else observed[0]["sequence"]}
+                     and row["lease"] in (None, last["sequence"])
+                     and row["version"] == last["payload"]["inputVersion"]
+                     and row["coverage"] == last["payload"].get("coverageRevision"),
+                     "claim entries differ from durable attempts or the current lease")
+    gate.require(set(positions) == {request for request, row in rows.items() if row["attempts"] > 0},
+                 "durable claim is missing from the journal")
+
+
+def check_device_events(contract, events, run, tail, final_time, *, case_id=None, claim_witness=None):
+    validate_device_event_match(contract, allow_claim=case_id in CLAIM_CASES)
     gate.require(isinstance(events, list) and events and type(tail) is int and tail == len(events)
                  and type(final_time) is int and final_time >= 0,
                  "device event journal is incomplete at the observed database position")
@@ -311,13 +402,15 @@ def check_device_events(contract, events, run, tail, final_time):
             expected = {"payload": {"causeEventRef": {"runId": run, "sequence": causes[rule["causedBy"]]}}}
             gate.require(all(projection(event, expected) for event in entries), "device event causal reference differs")
         causes[rule["id"]] = entries[0]["sequence"]
+    if CLAIM_EVENT in contract["auxiliary"]:
+        verify_claims(events, claim_witness)
 
 
 def validate_state(contract, minimum, *, sample):
     gate.require(required_fields(contract, {"kind", "cases"})
                  and contract["kind"] in minimum["stateKinds"]["sample" if sample else "acceptance"]
                  and isinstance(contract["cases"], dict) and contract["cases"], "invalid approved state profile")
-    for case in contract["cases"].values():
+    for ident, case in contract["cases"].items():
         gate.require(required_fields(case, {"expected"}) and isinstance(case["expected"], dict) and case["expected"],
                      "state profile requires frozen expected state")
         if contract["kind"] != "device-state":
@@ -341,7 +434,7 @@ def validate_state(contract, minimum, *, sample):
             roles = {"events", "receipts", "query"}
             if "eventMatch" in case:
                 gate.require(not expected["after"].keys() & roles, "device event matching modes cannot be combined")
-                validate_device_event_match(case["eventMatch"])
+                validate_device_event_match(case["eventMatch"], allow_claim=ident in CLAIM_CASES)
             else:
                 gate.require(any(isinstance(expected["after"].get(role), list) and expected["after"][role]
                                  for role in roles), "device state measurement roles require before and after observations")
