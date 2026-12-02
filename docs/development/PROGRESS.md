@@ -371,3 +371,7 @@
 ### 6A 条件式检查点与 6B 开工
 
 2026-12-02 09:36:05 +08:00 独立 Reviewer 确认 12 项剩余断言已通过实际业务验证，6A 正式执行绑定保持 PARTIAL。后端 209 项、前端 86 项、生产构建及可信门禁 101 项均通过。依负责人授权进入 6B。第二层冻结前关闭设备审计兼容、故障专项及剩余自动执行绑定。 [独立审查](acceptance/stage-06/6a/execution-binding-review.md) · [遗留清单](acceptance/stage-06/pending-acceptance-bindings.md)
+
+### 6B 工作台实施检查点
+
+工作台实施提交 `2ed7ec707d581f192baec434f24b4042a1262ab9` 已在开发分支完成。后端 212 项、前端 90 项、生产构建、格式、架构和 101 项可信门禁测试通过。独立 Reviewer 于 2026-12-02 10:10:24 +08:00 核实真实浏览器复跑。正式浏览器与共享累计证明绑定保持 PARTIAL，后续综合场景仍属 6C。 [实施成果](acceptance/stage-06/6b/implementation.md) · [独立审查](acceptance/stage-06/6b/execution-binding-review.md) · [遗留清单](acceptance/stage-06/pending-acceptance-bindings.md)

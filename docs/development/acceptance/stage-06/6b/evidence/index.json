@@ -1,0 +1,87 @@
+{
+    "schemaVersion":  1,
+    "implementationCommit":  "2ed7ec707d581f192baec434f24b4042a1262ab9",
+    "trustedInfrastructure":  "6e35ba3cbbf98395efb6d10c3029e453784a04fd",
+    "businessContractSha256":  "0005ce0841a1203755946da300cc2b2e3a014c09b54c2ed39dc8c0eee51dfcc4",
+    "snapshotStatus":  "IMPLEMENTATION_CHECKPOINT",
+    "review":  {
+                   "identity":  "/root/closeout_reviewer",
+                   "completedAt":  "2026-12-02T10:10:24+08:00",
+                   "bindingStatus":  "PARTIAL",
+                   "formalApprovedPaths":  [
+
+                                           ]
+               },
+    "validations":  [
+                        {
+                            "command":  "mvn -B -o -f backend/pom.xml spotless:apply verify",
+                            "exitCode":  0,
+                            "log":  "backend/target/6b-backend-final.log",
+                            "sha256":  "43337d68dddc79cf6bbbafd21f6ce0fab020a6533a8d3c24dab5991fbdf0070c",
+                            "passed":  212
+                        },
+                        {
+                            "command":  "pnpm test",
+                            "exitCode":  0,
+                            "log":  "docs/development/acceptance/stage-06/target/6b-frontend-delivery.log",
+                            "sha256":  "920e7ebc2945cb6c4614bf5650dd0353690e74d08a4185141095ae66b10eba3d",
+                            "passed":  90
+                        },
+                        {
+                            "command":  "pnpm build --outDir \u003cisolated output\u003e",
+                            "exitCode":  0,
+                            "log":  "docs/development/acceptance/stage-06/target/6b-build-delivery.log",
+                            "sha256":  "d9fdae0d1b57a6f82e374dfd8d0ca01e8bbeb75ce20d59be478ec854dcb4a080"
+                        },
+                        {
+                            "command":  "python -B docs/development/acceptance/stage-06/resolution-evidence/architecture.py",
+                            "exitCode":  0,
+                            "log":  "docs/development/acceptance/stage-06/target/6b-architecture.log",
+                            "sha256":  "cc7c649bc5864f3f3b718ab8d53f9c5a29b75542db8ad8b8bc0729563494060c",
+                            "passed":  1
+                        },
+                        {
+                            "command":  "python -B -m unittest discover -s scripts/acceptance -p test_stage*.py",
+                            "exitCode":  0,
+                            "log":  "docs/development/acceptance/stage-06/target/6b-gate-tests.log",
+                            "sha256":  "f6035c85514e218cfeeeb41d2e36cd7c35e0a52310d21d0f71021e8f25cd23b5",
+                            "passed":  101
+                        }
+                    ],
+    "workbenchCases":  [
+                           "causalTraceUsesOnlyRealCoordinatesAndNeverTraversesBeyondAFork",
+                           "workbenchIsReadOnlyAndReportsTheRealRunCoordinates",
+                           "serverPreviewDetectsDeclaredScopeConflictAndOldRunsKeepTheFrozenContract"
+                       ],
+    "browser":  {
+                    "command":  "python -B review-fixtures/stage-06/workbench-browser.py --java \u003cjdk21\u003e --jar \u003cproductionJar\u003e --dist \u003cproductionBuild\u003e --browser \u003cchromium\u003e --output \u003cfreshIsolatedDir\u003e",
+                    "fixtures":  [
+                                     {
+                                         "path":  "review-fixtures/stage-06/workbench-browser.py",
+                                         "sha256":  "08069c776f8361e8a9a89a6d6a6bfe93176dce60c461f1771585b0f646a2c583"
+                                     },
+                                     {
+                                         "path":  "review-fixtures/stage-06/workbench-browser.mjs",
+                                         "sha256":  "982db75304a243fb3a9939054cfff980f58a8cc44745b9c593a0cbd062525f73"
+                                     },
+                                     {
+                                         "path":  "review-fixtures/stage-06/approval-recovery.py",
+                                         "sha256":  "8ffe2fc7f98165c26add5bcb50baf629cb1496a41c8d3efd02bb29b671aded44"
+                                     }
+                                 ],
+                    "captures":  [
+                                     {
+                                         "kind":  "INDEPENDENT_BROWSER",
+                                         "file":  "browser-review.json",
+                                         "sha256":  "eaff850080a4cfe1bb24a6d9a4743de8a04097e33c9d060e4690c19d3d3520c0",
+                                         "exitCode":  0
+                                     },
+                                     {
+                                         "kind":  "DELIVERY_BROWSER",
+                                         "file":  "browser-delivery.json",
+                                         "sha256":  "bdd3ef8ea1af20c8a8dd8d91817831dee08dcbac81112e3507c24c520fdfec7a",
+                                         "exitCode":  0
+                                     }
+                                 ]
+                }
+}
