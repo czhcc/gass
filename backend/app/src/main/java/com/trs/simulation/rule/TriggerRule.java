@@ -98,5 +98,24 @@ public record TriggerRule(
             String delayExpression) {}
 
     /** Caps reads and target selection independently from the rule expressions. @author czhcc-trsdsj\codexsandboxoffline */
-    public record Grant(List<String> visibleEntityIds, List<String> targetTypes, List<String> allowedActions) {}
+    public record Grant(
+            List<String> visibleEntityIds,
+            List<String> targetTypes,
+            List<String> allowedActions,
+
+            @com.fasterxml.jackson.annotation.JsonInclude(
+                    com.fasterxml.jackson.annotation.JsonInclude.Include.NON_EMPTY)
+            Map<String, List<String>> externalIds) {
+        /** Preserves existing rules without external observations. @author czhcc-trsdsj\codexsandboxoffline */
+        public Grant(List<String> visibleEntityIds, List<String> targetTypes, List<String> allowedActions) {
+            this(visibleEntityIds, targetTypes, allowedActions, Map.of());
+        }
+
+        /** Copies the explicit read-only source identities. @author czhcc-trsdsj\codexsandboxoffline */
+        public Grant {
+            var sources = new java.util.TreeMap<String, List<String>>();
+            if (externalIds != null) externalIds.forEach((code, ids) -> sources.put(code, List.copyOf(ids)));
+            externalIds = java.util.Collections.unmodifiableMap(sources);
+        }
+    }
 }

@@ -280,20 +280,7 @@ final class ReasoningRequests {
 
     Set<String> scope(String id, Request request) {
         var scope = new TreeSet<>(request.spec().scopeIds());
-        request.spec()
-                .externalIds()
-                .forEach((provider, ids) -> db.queryForList("""
-                SELECT identities_json FROM simulation_knowledge_import
-                WHERE run_id=? AND provider_code=? ORDER BY import_order DESC LIMIT 1
-                """, String.class, id, provider)
-                        .forEach(document -> {
-                            var identities =
-                                    Json.read(document, com.trs.simulation.knowledge.SubgraphImport.Identities.class);
-                            ids.stream()
-                                    .map(identities.entities()::get)
-                                    .filter(Objects::nonNull)
-                                    .forEach(scope::add);
-                        }));
+        scope.addAll(store.importedEntities(id, request.spec().externalIds()));
         return scope;
     }
 

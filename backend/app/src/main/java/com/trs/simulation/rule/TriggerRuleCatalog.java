@@ -120,6 +120,7 @@ public final class TriggerRuleCatalog {
                             !"SCENARIO".equals(rule.scope()) || scene.id().equals(rule.scopeId()),
                             "Rule is scoped to a different scenario");
                     validate(world, rule);
+                    validateExternalObservation(scene, rule);
                     if (rule.agentRequest() != null) {
                         validateHierarchy(scene, rule.agentRequest());
                     }
@@ -182,6 +183,14 @@ public final class TriggerRuleCatalog {
                                 .toList()
                                 .containsAll(grant.allowedActions()),
                 "Invalid rule authorization");
+        require(
+                grant.externalIds().size() <= 16
+                        && grant.externalIds().entrySet().stream()
+                                .allMatch(entry -> !entry.getKey().isBlank()
+                                        && nonempty(entry.getValue())
+                                        && entry.getValue().size() <= 50
+                                        && entry.getValue().stream().allMatch(value -> value.length() <= 300)),
+                "Invalid rule external observation scope");
         require(Json.write(rule).length() <= 30000, "Rule exceeds size limit");
         CelExpressions.validateRule(rule.conditionExpression(), true);
         if (request) {
@@ -296,6 +305,26 @@ public final class TriggerRuleCatalog {
                                                                 && q.selector().equals(externalId))),
                         "External reasoning scope exceeds the frozen worker query policy");
             }
+        });
+    }
+
+    private static void validateExternalObservation(Scenario scene, TriggerRule rule) {
+        var ids = rule.grant().externalIds();
+        if (ids.isEmpty()) return;
+        var policy = scene.expansionPolicy();
+        require(policy != null, "Rule external observation requires a frozen source policy");
+        ids.forEach((provider, entities) -> {
+            var source = policy.sources().get(provider);
+            require(
+                    source != null
+                            && entities.stream()
+                                    .allMatch(entity -> !source.initialIdentities()
+                                                    .entities()
+                                                    .containsKey(entity)
+                                            && !source.readersByExternalId()
+                                                    .getOrDefault(entity, Set.of())
+                                                    .isEmpty()),
+                    "Rule observation must reference an explicitly authorized imported identity");
         });
     }
 

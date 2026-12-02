@@ -259,3 +259,7 @@ V7 仅新增计时与原因字段，不清理数据、不改写历史事件。�
 | `GET /api/runs/{id}/knowledge/settings` | 返回该操作员可用的已注册来源、待审候选与查询上限。 |
 | `GET /api/runs/{id}/knowledge/candidates/{candidateId}/preview` | 返回服务端可复核的映射结果、冲突、字段变化、拟授权及版本约束。导入继续通过已有审批接口。 |
 | `GET /api/runs/{id}/knowledge/provenance?objectId=&sequence=` | 可选 `sequence` 限定当前运行切点，分支自动包含继承截点的来源。关系使用 `relation:{id}`。 |
+
+严格事件调度的场景可以在 `team.inputActions` 中用空数组声明一个仅供观察的输入类型。通过现有 `POST /api/runs/{id}/inject` 提交该类型时，调度器持久化输入并在指定逻辑时点完成投递。该输入没有对应的 Action 待办，也不会单独创建研判。场景的冻结目标评价可在同一逻辑时点照常执行。
+
+发布规则的 `grant.externalIds` 可按数据源填写需要观察的外部身份。场景绑定时检查冻结源策略及该身份的已声明授权。运行读取范围从已审批的导入收据与当前快照解析。动态对象仅用于触发条件与关系推导，实际 Action 仍受规则原有对象范围约束。

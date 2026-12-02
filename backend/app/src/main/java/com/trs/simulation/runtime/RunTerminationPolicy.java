@@ -281,11 +281,12 @@ final class RunTerminationPolicy {
     }
 
     private long unhandledInputs(String id, Scenario scene) {
-        var types = scene.team().inputActions().keySet();
+        var actions = scene.team().inputActions();
         var handled = TaskEvidence.handledInputs(store.events(id, 0));
         return store.events(id, 0).stream()
                 .filter(e -> e.eventType().equals("SIMULATION_EVENT_CREATED")
-                        && types.contains(e.payload().get("eventType"))
+                        && !actions.getOrDefault(e.payload().get("eventType"), java.util.List.of())
+                                .isEmpty()
                         && !handled.contains(String.valueOf(e.payload().get("scheduledEventId"))))
                 .count();
     }

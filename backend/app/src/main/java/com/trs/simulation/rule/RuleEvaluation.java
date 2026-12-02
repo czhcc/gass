@@ -35,21 +35,32 @@ public final class RuleEvaluation {
 
     /** Creates a system identity restricted to the rule's explicit grant. @author czhcc-trsdsj\codexsandboxoffline */
     public static AgentDefinition actor(TriggerRule rule) {
+        return actor(rule, java.util.Set.of());
+    }
+
+    private static AgentDefinition actor(TriggerRule rule, java.util.Set<String> imported) {
         var grant = rule.grant();
+        var visible = new TreeSet<>(grant.visibleEntityIds());
+        visible.addAll(imported);
         var actor = new AgentDefinition(
                 "rule:" + rule.id(),
                 rule.name(),
                 "Apply frozen trigger",
                 "",
                 grant.allowedActions(),
-                grant.visibleEntityIds(),
+                List.copyOf(visible),
                 1);
-        return VisibilityPolicy.restrict(actor, grant.visibleEntityIds());
+        return VisibilityPolicy.restrict(actor, visible);
     }
 
     /** Projects entities, edges and values through the same visibility policy as other runtime readers. @author czhcc-trsdsj\codexsandboxoffline */
     public static State project(TriggerRule rule, State state) {
-        return VisibilityPolicy.project(state, VisibilityPolicy.readableIds(actor(rule), state));
+        return project(rule, state, java.util.Set.of());
+    }
+
+    /** Projects approved imported identities for read-only rule evaluation. @author czhcc-trsdsj\codexsandboxoffline */
+    public static State project(TriggerRule rule, State state, java.util.Set<String> imported) {
+        return VisibilityPolicy.project(state, VisibilityPolicy.readableIds(actor(rule, imported), state));
     }
 
     /** Evaluates the scoped condition and selects targets in deterministic object order. @author czhcc-trsdsj\codexsandboxoffline */

@@ -316,7 +316,10 @@ final class EventClockScheduler {
         payload.put("priority", row.get("priority"));
         boolean awaiting = external
                 && scenario.team() != null
-                && scenario.team().inputActions().containsKey(payload.get("eventType"));
+                && !scenario.team()
+                        .inputActions()
+                        .getOrDefault(payload.get("eventType"), List.of())
+                        .isEmpty();
         store.append(id, external ? "SIMULATION_EVENT_CREATED" : "DOMAIN_EVENT_PROCESSED", time, null, payload);
         db.update("""
                 UPDATE simulation_scheduled_event SET delivered=1,work_status=?,completed_sequence=?

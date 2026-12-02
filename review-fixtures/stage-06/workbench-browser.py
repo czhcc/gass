@@ -35,6 +35,41 @@ def wait_http(url, process):
     raise RuntimeError("Local browser or production frontend did not start")
 
 
+def run_browser(product, fixtures, dist, browser, output, setup):
+    output.mkdir(exist_ok=True)
+    processes = []
+    no_window = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+    try:
+        port, debug = fixtures.free_port(), fixtures.free_port()
+        frontend, cdp = f"http://127.0.0.1:{port}", f"http://127.0.0.1:{debug}"
+        options = {"configFile": False, "build": {"outDir": str(dist.resolve(strict=True))},
+                   "preview": {"host": "127.0.0.1", "port": port, "strictPort": True, "proxy": {"/api": product.address}}}
+        processes.append(subprocess.Popen(
+            ["node", "--input-type=module", "-e", "import {preview} from 'vite'; await preview(" + json.dumps(options) + ")"],
+            cwd=ROOT / "frontend", stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=no_window))
+        wait_http(frontend, processes[-1])
+        with (output / "chromium.log").open("wb") as log:
+            processes.append(subprocess.Popen(
+                [browser, "--headless=new", "--disable-gpu", "--no-first-run", "--disable-background-networking", "--no-sandbox",
+                 f"--remote-debugging-port={debug}", f"--user-data-dir={output / 'chromium-profile'}", "about:blank"],
+                stdout=log, stderr=subprocess.STDOUT, creationflags=no_window))
+            wait_http(cdp + "/json/version", processes[-1])
+        jar = next(handler.cookiejar for handler in product.client.handlers if hasattr(handler, "cookiejar"))
+        session = next(cookie for cookie in jar if cookie.name == "JSESSIONID")
+        result = subprocess.run(["node", str(Path(__file__).with_name("workbench-browser.mjs"))], check=True,
+                                capture_output=True, encoding="utf-8", timeout=100, creationflags=no_window,
+                                env={**os.environ, "FIXTURE_BROWSER": cdp, "FIXTURE_FRONTEND": frontend,
+                                     "FIXTURE_BACKEND": product.address, "FIXTURE_SESSION": session.value, **setup})
+        return json.loads(result.stdout)
+    except subprocess.CalledProcessError as failure:
+        raise RuntimeError(failure.stderr.strip()) from None
+    finally:
+        for process in reversed(processes):
+            if process.poll() is None:
+                process.terminate()
+                process.wait(15)
+
+
 def closed_authority(product, run, control, candidate):
     """Check an authenticated non-operator and cross-run candidate scope against synthetic local data."""
     outsider = copy(product)
@@ -93,8 +128,6 @@ def exercise(args, output):
 
     protocol = RejectedProofProtocol() if args.closeout else approval.LocalProtocols()
     product = None
-    processes = []
-    no_window = getattr(subprocess, "CREATE_NO_WINDOW", 0)
     try:
         config = output / "provider.json"
         config.write_text(json.dumps(protocol.config()), encoding="utf-8")
@@ -125,31 +158,10 @@ def exercise(args, output):
             assert proof["payload"]["goalScope"] == "EXTERNAL_GRAPH"
             assert not any(item["eventType"] == "OBJECTIVE_COMPLETION_RECORDED" for item in before["events"])
         world = next(item["worldId"] for item in product.call("GET", "/scenarios") if item["id"] == scene)
-        port, debug = fixtures.free_port(), fixtures.free_port()
-        frontend = f"http://127.0.0.1:{port}"
-        cdp = f"http://127.0.0.1:{debug}"
-        options = {"configFile": False, "build": {"outDir": str(args.dist.resolve(strict=True))},
-                   "preview": {"host": "127.0.0.1", "port": port, "strictPort": True, "proxy": {"/api": product.address}}}
-        processes.append(subprocess.Popen(
-            ["node", "--input-type=module", "-e", "import {preview} from 'vite'; await preview(" + json.dumps(options) + ")"],
-            cwd=ROOT / "frontend", stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=no_window))
-        wait_http(frontend, processes[-1])
-        with (output / "chromium.log").open("wb") as log:
-            processes.append(subprocess.Popen(
-                [args.browser, "--headless=new", "--disable-gpu", "--no-first-run", "--disable-background-networking", "--no-sandbox",
-                 f"--remote-debugging-port={debug}", f"--user-data-dir={output / 'chromium-profile'}", "about:blank"],
-                stdout=log, stderr=subprocess.STDOUT, creationflags=no_window))
-            wait_http(cdp + "/json/version", processes[-1])
-        jar = next(handler.cookiejar for handler in product.client.handlers if hasattr(handler, "cookiejar"))
-        session = next(cookie for cookie in jar if cookie.name == "JSESSIONID")
-        result = subprocess.run(["node", str(Path(__file__).with_name("workbench-browser.mjs"))], check=True,
-                                capture_output=True, encoding="utf-8", timeout=100, creationflags=no_window,
-                                env={**os.environ, "FIXTURE_BROWSER": cdp, "FIXTURE_FRONTEND": frontend,
-                                     "FIXTURE_BACKEND": product.address, "FIXTURE_SESSION": session.value,
-                                     "FIXTURE_RUN": run, "FIXTURE_CONTROL": control, "FIXTURE_CANDIDATE": candidate,
-                                     "FIXTURE_WORLD": world, "FIXTURE_APPROVAL_SEQUENCE": str(approval_event["sequence"]),
-                                     "FIXTURE_CLOSEOUT_PROOF": json.dumps(proof)})
-        browser = json.loads(result.stdout)
+        browser = run_browser(product, fixtures, args.dist, args.browser, output,
+                              {"FIXTURE_RUN": run, "FIXTURE_CONTROL": control, "FIXTURE_CANDIDATE": candidate,
+                               "FIXTURE_WORLD": world, "FIXTURE_APPROVAL_SEQUENCE": str(approval_event["sequence"]),
+                               "FIXTURE_CLOSEOUT_PROOF": json.dumps(proof)})
         after = product.checkpoint(run)
         assert before["time"] == after["time"] == 1
         assert before["version"] + 1 == after["version"]
@@ -163,13 +175,7 @@ def exercise(args, output):
                      "businessActionReceipts": len(after["receipts"]), "modelRequests": protocol.phase}
         return {"browser": browser, "reconciliation": relations, **(
             {"authority": authority, "deferredProof": proof} if args.closeout else {})}
-    except subprocess.CalledProcessError as failure:
-        raise RuntimeError(failure.stderr.strip()) from None
     finally:
-        for process in reversed(processes):
-            if process.poll() is None:
-                process.terminate()
-                process.wait(15)
         if product:
             product.close()
         protocol.close()

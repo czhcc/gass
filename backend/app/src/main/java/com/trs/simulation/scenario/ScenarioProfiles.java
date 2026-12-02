@@ -162,7 +162,8 @@ public class ScenarioProfiles {
                                 .allMatch(e -> e.getKey() != null
                                         && e.getKey().matches("[A-Z][A-Z0-9_]{0,59}")
                                         && e.getValue() != null
-                                        && !e.getValue().isEmpty()
+                                        && (scenario.eventDriven()
+                                                || !e.getValue().isEmpty())
                                         && e.getValue().size() <= 20
                                         && e.getValue().stream()
                                                 .allMatch(action -> scenario.agents().stream()

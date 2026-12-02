@@ -231,6 +231,22 @@ final class RunStateRepository {
                 scene.expansionPolicy());
     }
 
+    Set<String> importedEntities(String runId, Map<String, List<String>> identities) {
+        var objects = new java.util.TreeSet<String>();
+        identities.forEach((source, externalIds) -> db.queryForList("""
+                SELECT identities_json FROM simulation_knowledge_import
+                WHERE run_id=? AND provider_code=? ORDER BY import_order DESC LIMIT 1
+                """, String.class, runId, source)
+                .forEach(document -> {
+                    var imported = Json.read(document, com.trs.simulation.knowledge.SubgraphImport.Identities.class);
+                    externalIds.stream()
+                            .map(imported.entities()::get)
+                            .filter(java.util.Objects::nonNull)
+                            .forEach(objects::add);
+                }));
+        return Set.copyOf(objects);
+    }
+
     static final long KNOWLEDGE_CANDIDATE_TTL_MILLIS =
             java.time.Duration.ofMinutes(5).toMillis();
 

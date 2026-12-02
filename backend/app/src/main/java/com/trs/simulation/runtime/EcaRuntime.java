@@ -83,13 +83,24 @@ final class EcaRuntime {
                 matches.add(new Match(rule, "ORIGIN_FILTERED", 0));
                 continue;
             }
-            var left = RuleEvaluation.project(rule, before);
-            var right = RuleEvaluation.project(rule, after);
-            var current = RuleEvaluation.project(rule, store.state(id));
+            var imported = store.importedEntities(id, rule.grant().externalIds());
+            var left = RuleEvaluation.project(rule, before, imported);
+            var right = RuleEvaluation.project(rule, after, imported);
+            var current = RuleEvaluation.project(rule, store.state(id), imported);
+            var writeScope =
+                    imported.isEmpty() ? null : VisibilityPolicy.readableIds(RuleEvaluation.actor(rule), current);
             var planned = new ArrayList<Pending>();
             try {
                 for (var change : matchingChanges(rule, source, left, right)) {
                     for (var response : RuleEvaluation.plan(rule, right, current, change)) {
+                        if (response.decision() != null
+                                && writeScope != null
+                                && (!writeScope.contains(response.decision().targetId())
+                                        || !VisibilityPolicy.referencesVisible(
+                                                response.decision().parameters(),
+                                                VisibilityPolicy.hiddenIds(current, writeScope)))) {
+                            throw new IllegalArgumentException("Rule Action cannot use a read-only imported identity");
+                        }
                         long due = Math.addExact(time, response.delay());
                         var cause = new RuleWork.Cause(ref, rule.id(), rule.revision(), depth, correlation);
                         var work = new RuleWork(cause, response.targetType(), response.decision());

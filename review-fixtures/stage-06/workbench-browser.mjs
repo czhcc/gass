@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { writeFileSync } from "node:fs";
 import { setTimeout as delay } from "node:timers/promises";
 
 const env = process.env;
@@ -29,7 +30,8 @@ socket.addEventListener("message", ({ data }) => {
   }
   if (incoming.method === "Network.eventSourceMessageReceived" && incoming.params.eventName === "simulation") {
     const event = JSON.parse(incoming.params.data);
-    streams.push({ runId: event.runId, sequence: event.sequence, eventType: event.eventType });
+    streams.push({ runId: event.runId, sequence: event.sequence, eventType: event.eventType,
+      ...(env.FIXTURE_DEVICE ? { eventId: incoming.params.eventId, data: incoming.params.data } : {}) });
   }
   const call = pending.get(incoming.id);
   if (call) {
@@ -78,6 +80,76 @@ function apiExpression(path) {
 function dom(selector) {
   return "document.querySelector(" + JSON.stringify(selector) + ")";
 }
+async function deviceBrowser(path) {
+  const timeline = dom('[aria-label="Event list"]');
+  const readState = () => page(apiExpression(path + "/state"));
+  const readEvents = () => page(apiExpression(path + "/events"));
+  const verify = (state, time, version) => {
+    assert.equal(state.simulationTime, time);
+    assert.equal(state.version, version);
+    assert.equal(state.entities.find(item => item.id === "E").properties.status, "UP");
+  };
+  const awaiting = await readState();
+  verify(awaiting, 1, 2);
+  await until("document.body.innerText.includes('Waiting for knowledge import approval.')", "device approval wait");
+  await click("Review candidate " + env.FIXTURE_CANDIDATE);
+  await until("document.body.innerText.includes('Candidate and mapping preview')", "device mapping");
+  await click("Approve import");
+  await until("document.body.innerText.includes('Import receipt')", "device approval result");
+  const imported = await readState();
+  verify(imported, 1, 3);
+  assert.equal(imported.entities.find(item => item.id === env.FIXTURE_DEVICE).properties.status, "STANDBY");
+  await click("Compute one step");
+  await until("document.querySelector('[data-testid=world-version]')?.innerText.endsWith('4')", "activation shown");
+  verify(await readState(), 1, 4);
+  const sendOffline = (offline) => send("Network.emulateNetworkConditions", {
+    offline, latency: 0, downloadThroughput: offline ? 0 : -1, uploadThroughput: offline ? 0 : -1,
+  });
+  await sendOffline(true);
+  const step = await fetch(env.FIXTURE_BACKEND + "/api" + path + "/step", {
+    method: "POST", headers: { Cookie: "JSESSIONID=" + env.FIXTURE_SESSION, "Idempotency-Key": "device-browser-offline-t2" },
+  });
+  assert.equal(step.status, 200);
+  verify(await step.json(), 2, 6);
+  await sendOffline(false);
+  await until("document.querySelector('[data-testid=world-version]')?.innerText.endsWith('6')", "SSE recovery through restoration");
+  assert.ok(await page(timeline + "?.innerText.includes('Graph state updated')"));
+  await click("Compute one step");
+  await until("document.body.innerText.includes('Text objective status') && document.body.innerText.includes('ANSWERED')",
+    "the engine's proven T3 verdict");
+  const finalState = await readState();
+  verify(finalState, 3, 6);
+  assert.equal(finalState.entities.find(item => item.id === "C").properties.status, "RUNNING");
+  const logged = await readEvents();
+  const proof = logged.find(event => event.eventType === "OBJECTIVE_COMPLETION_RECORDED");
+  const cited = logged.find(event => event.sequence === proof.payload.evidenceSequences[0]);
+  assert.equal(cited.payload.result.entities[0].id, "C");
+  assert.equal(cited.payload.result.entities[0].properties.status, "RUNNING");
+  const shots = await send("Page.captureScreenshot", { format: "png", fromSurface: true });
+  writeFileSync(env.FIXTURE_SCREENSHOT, Buffer.from(shots.data, "base64"));
+  const afterVerdict = (await readEvents()).map(event => event.sequence);
+  const captureFrom = requests.length;
+  await click("#1 ", "prefix");
+  await until("document.body.innerText.includes('Viewing recorded historical state.')", "device history T0");
+  verify(await page(apiExpression(path + "/replay?sequence=1")), 0, 0);
+  assert.deepEqual((await readEvents()).map(event => event.sequence), afterVerdict);
+  assert.ok(requests.slice(captureFrom).every(row => row.method === "GET"));
+  await click("Show live state");
+  await select('[aria-label="Compare run"]', env.FIXTURE_CONTROL);
+  await click("Compare results");
+  await until("document.body.innerText.includes('Branch comparison (simulated)')", "rendered branch comparison");
+  if (env.FIXTURE_OTHER_KNOWLEDGE) {
+    await select('[aria-label="Compare run"]', env.FIXTURE_OTHER_KNOWLEDGE);
+    await click("Compare results");
+    await until("document.body.innerText.includes('cannot establish the effect of an intervention')", "different knowledge basis warning");
+  }
+  assert.ok(streams.length > 0 && streams.every((row, index) => row.runId === env.FIXTURE_RUN
+    && (index === 0 || streams[index - 1].sequence < row.sequence)), "SSE events must stay ordered and within the active run");
+  return { browserVersion: info.Browser, run: env.FIXTURE_RUN, approved: imported,
+    finalState, proof, cited, offlineStepStatus: step.status, historical: { sequence: 1, simulationTime: 0, version: 0 },
+    comparisonRun: env.FIXTURE_CONTROL, differentKnowledgeWarning: Boolean(env.FIXTURE_OTHER_KNOWLEDGE),
+    requests, responses, streams };
+}
 const path = "/runs/" + env.FIXTURE_RUN;
 const deferred = JSON.parse(env.FIXTURE_CLOSEOUT_PROOF ?? "null");
 const timer = setTimeout(() => process.exit(2), 90000);
@@ -91,6 +163,9 @@ try {
   await click("English");
   const runSelect = '[aria-label="Run / branch"]';
   await select(runSelect, env.FIXTURE_RUN);
+  if (env.FIXTURE_DEVICE) {
+    console.log(JSON.stringify(await deviceBrowser(path)));
+  } else {
   await until("Boolean(" + button("Review candidate " + env.FIXTURE_CANDIDATE) + ")", "pending external candidate");
   const pendingRun = await page(apiExpression(path + "/workbench"));
   assert.equal(pendingRun.awaitingKnowledgeApproval, true);
@@ -184,6 +259,7 @@ try {
     preview, provenance, causal, conflict, approvedAtVersion: liveState.version,
     initialPending: pendingRun.pendingReasoning, resumedCoverageRevision: recovered.coverage.revision,
     reboundControlVersion: control.stateVersion, responses, streams, historical }));
+  }
 } finally {
   clearTimeout(timer);
   socket.close();
