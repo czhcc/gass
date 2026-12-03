@@ -46,6 +46,24 @@ async function setup(lang: "zh" | "en" = "en", deletion?: Promise<unknown>, worl
   return { fetcher, card, router, store: useWorkspaceStore(pinia) };
 }
 
+it.each([['READ_ONLY', false], ['PAUSED', true]])('opens a %s run with the appropriate initialization', async (status, seedsInput) => {
+  const world: World = { id: 'world', name: 'Inspection world', domainCode: 'information', version: 0, entityTypes: ['PERSON'], relationTypes: [], entities: [], relations: [] };
+  const { card, fetcher, router, store } = await setup('en', undefined, [world]);
+  store.scenarios = [{ id: 's1', name: 'First scenario', worldId: world.id }];
+  const original = fetcher.getMockImplementation()!;
+  fetcher.mockImplementation(async (url, options) => {
+    if (url === '/api/scenarios/s1/runs' && options?.method === 'POST') {
+      return { ok: true, json: async () => ({ id: 'inspection', status }) };
+    }
+    if (url === '/api/runs/inspection/initial-input') return { ok: true, status: 204 };
+    return original(url, options);
+  });
+  await fireEvent.click(within(card).getByRole('button', { name: 'Create paused run' }));
+  await waitFor(() => expect(router.currentRoute.value.query.run).toBe('inspection'));
+  expect(fetcher.mock.calls.some(([url, request]) =>
+    url === '/api/runs/inspection/initial-input' && request?.method === 'POST')).toBe(seedsInput);
+});
+
 it('explicitly grants selected custom world Actions to the primary default agent', async () => {
   const custom: World = { id: 'custom', name: 'Custom world', domainCode: 'bank', version: 1, entityTypes: ['BANK_ACCOUNT'], relationTypes: [], entities: [{ id: 'a', type: 'BANK_ACCOUNT', name: 'A', properties: {} }], relations: [], ontology: { version: 3, types: [{ targetKind: 'ENTITY', type: 'BANK_ACCOUNT', actions: [{ actionType: 'CUSTOM_SCORE', nameZh: '自定义评分', nameEn: 'Custom score', description: '', parametersSchema: {}, preconditions: [], effect: 'CUSTOM' }] }] } };
   const { fetcher, store } = await setup('en', undefined, [custom]);

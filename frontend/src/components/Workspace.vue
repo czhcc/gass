@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted, computed, nextTick, watch } from "vue";
 import { api } from "../api";
-import type { GoalCondition, Lang, RuleSummary, Scenario, ScenarioProfile, TeamConfig } from "../types";
+import type { GoalCondition, Lang, RuleSummary, Run, Scenario, ScenarioProfile, TeamConfig } from "../types";
 import Models from "./Models.vue";
 import Worlds from "./Worlds.vue";
 import Actions from "./Actions.vue";
@@ -277,14 +277,16 @@ async function deleteScenario(id: string) {
 async function run(id: string) {
   busy.value = true;
   try {
-    const result = await api<{ id: string }>(
+    const result = await api<Pick<Run, "id" | "status">>(
       "/scenarios/" + id + "/runs",
       "POST",
     );
     createdRun.value = result.id;
     const scenario = scenarios.value.find((s) => s.id === id);
     const world = worlds.value.find((w) => w.id === scenario?.worldId);
-    if (world) await api("/runs/" + result.id + "/initial-input", "POST");
+    if (world && result.status !== "READ_ONLY") {
+      await api("/runs/" + result.id + "/initial-input", "POST");
+    }
     await router.push("/studio?run=" + result.id);
   } catch (e) {
     error.value = String(e);
