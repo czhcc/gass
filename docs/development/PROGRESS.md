@@ -417,3 +417,7 @@
 #### 第六阶段修订验收正式冻结
 
 **READY_FOR_FORMAL_REVIEW**。负责人正式批准 A/B 双轨和第一次独立验收登记。修订第二层冻结提交 `63a575bb015af80134cb2979f6bd3532823adbe1`，正式契约 SHA-256 `a1e7bf08177fa11bebfa509f3093156706b54336130aeae468d326741edc8ba3`。正式候选 `42d4ac9218f1a16a832adc460f6266c5cb8c93b9` 与已通过准备验证的业务树一致。原自动门禁登记预检实际 BLOCKED、退出 2、`nextStageAllowed=false`。由独立 AI Session 执行全部 151 项适用检查，再由负责人作准入决定。[验收交接](acceptance/stage-06/development.md) · [候选登记](acceptance/stage-06/candidate.json)
+
+#### 第六阶段正式准入与结项
+
+第六阶段已完成，负责人正式准入 **APPROVED**。正式候选 `42d4ac9218f1a16a832adc460f6266c5cb8c93b9` 第一次独立验收的补充执行为 **PASSED**。151 项适用全部通过，A 类 123/123、B 类 28/28，3 项原批准不适用，36 项首轮阻塞全部关闭。原自动 Stage Gate 独立保留 **BLOCKED**、退出 2、`nextStageAllowed=false`。两轮报告及 1,926 份证据已核对并归档。第七阶段待另行批准开工。 [结项报告](review/stage-06/closeout/README.md) · [负责人批准](review/stage-06/closeout/owner-admission.json) · [补充验收](acceptance/stage-06/attempt-01/supplement-01/review.md)
