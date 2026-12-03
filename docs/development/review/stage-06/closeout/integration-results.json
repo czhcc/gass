@@ -1,0 +1,575 @@
+{
+  "schemaVersion": 1,
+  "stage": 6,
+  "candidateCommit": "42d4ac9218f1a16a832adc460f6266c5cb8c93b9",
+  "closeoutCommit": "151dd5e41995d2de94bae71ccfd180d05b09111b",
+  "preMergeLocalMain": "5f516fb155353dcd02ff1ec3d6d8c4fca97e3f11",
+  "previousRemoteMain": "7b113cf277e854fdbc2e142af984dfdd8efa60b8",
+  "mainCommitTested": "151dd5e41995d2de94bae71ccfd180d05b09111b",
+  "mergedFastForward": true,
+  "completedAt": "2026-12-03T12:00:56+08:00",
+  "candidateProductGitTrees": {
+    "backend": "0bfd7bb52ae48eefc7ff2d9a135e7917be29915e",
+    "frontend": "1b0cc67fad87937f6617c3d9c027f0c290e8146b",
+    "scripts": "7cd85fffc9a2ed62e0a0fa687af4ea5f7a04dd40",
+    "review-fixtures": "f93f1c82703713994113dd0beeb37bccf0fae504"
+  },
+  "guideAndInstructionSha256": {
+    "AGENTS.md": "8efcd77e033f3dfcf18d039227c8412050a987a833a7b54b203fb5f09f2cdc1f",
+    "docs/GASS_AI开发实施指南.md": "9c889bac605aad78cdbc7de3be68c957c55321d4366dedd4f9e94b072524dc15",
+    "docs/GASS_AI独立验收指南.md": "1dd28dfc9b5ab1d92eee667ddcac80c550c2dc2e46b697b528d42eefac19f888"
+  },
+  "testedOnIdenticalCandidateBusinessAndFixtureTrees": true,
+  "tests": {
+    "backend": {
+      "command": "mvn -B -o -s <local settings> -f <main extract>/backend/pom.xml verify",
+      "tests": 217,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "spotlessModules": [
+        "studio",
+        "common",
+        "app",
+        "bootstart"
+      ]
+    },
+    "backendWithApprovedFixture": {
+      "command": "mvn -B -o -s <local settings> -f <isolated overlay>/backend/pom.xml test",
+      "tests": 218,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "fixture": "review-fixtures/stage-06/ReviewerStage6LateProposalTest.java",
+      "fixtureSha256": "ec1c3aa55641174b8c0d4b274fba3eb7c76d690fc71b3a3d4ee0380c8d8d4799",
+      "added": [
+        {
+          "suite": "com.trs.studio.ReviewerStage6LateProposalTest",
+          "method": "oldSdkGatewayReceivesAndRejectsTheLateProposal"
+        }
+      ],
+      "removed": [],
+      "binding": "Reran the entire reactor with the frozen Git blob after detecting Windows checkout newline conversion."
+    },
+    "frontend": {
+      "command": "pnpm test --reporter=default --reporter=junit --outputFile.junit=<isolated report>",
+      "tests": 97,
+      "suites": 18,
+      "exitCode": 0,
+      "dependencyBasis": "existing locked workspace dependencies"
+    },
+    "productionBuild": {
+      "command": "pnpm build --outDir <isolated dist>",
+      "exitCode": 0,
+      "observations": "Vite emitted its chunk-size warning."
+    },
+    "architecture": {
+      "command": "python -B docs/development/acceptance/stage-06/resolution-evidence/architecture.py",
+      "compiledFromMainExtract": true,
+      "moduleDependencies": {
+        "common": [],
+        "app": [
+          "common"
+        ],
+        "bootstart": [
+          "app"
+        ]
+      },
+      "exitCode": 0
+    },
+    "gateRegression": {
+      "command": "python -B -m unittest discover -v -s scripts/acceptance -p test_stage*.py",
+      "tests": 111,
+      "exitCode": 0,
+      "purpose": "suite regression only"
+    },
+    "historical": {
+      "command": "python -B review-fixtures/stage-06/run-historical-proof.py --output <isolated historical output>",
+      "archiveJunitCases": 110,
+      "typedCases": 36,
+      "typedPassed": 36,
+      "exitCode": 0,
+      "browserEnvironment": "newly built main frontend and real Chrome; isolated JVM and databases",
+      "initialRun": {
+        "exitCode": 1,
+        "typedPassed": 33,
+        "resolvedBy": "Provided real Chrome executable and isolated dist to the unchanged fixture.",
+        "unboundBrowserCases": [
+          "e2e-o-browser-task-and-approval",
+          "e2e-o-sse-disconnect",
+          "s6-38-sse-reconnect"
+        ]
+      }
+    }
+  },
+  "originalAutomaticStageGate": {
+    "status": "BLOCKED",
+    "exitCode": 2,
+    "nextStageAllowed": false
+  },
+  "privateIntegrationArchive": {
+    "locationTemplate": "%LOCALAPPDATA%/GASS/acceptance-archive/stage-06/42d4ac9218f1a16a832adc460f6266c5cb8c93b9/stage-06-integration-evidence.zip",
+    "sha256": "9c2d7a5d6b70b318279a11974a02fb6a0294c6625a3ceb885abd63031ff91ff1",
+    "bytes": 953019,
+    "entries": [
+      {
+        "member": "regular-surefire/TEST-com.trs.simulation.agent.ScopedCompletionTest.xml",
+        "sha256": "f285160553a90b296cf806b17df4679a920d561a7a2289d59a7da1be229e5827",
+        "bytes": 46477
+      },
+      {
+        "member": "regular-surefire/TEST-com.trs.simulation.agent.WorkerToolsTest.xml",
+        "sha256": "266a71ddaad81bc38180921cb3478a0afe959fe8dd0f7500c01a27c3bc11e782",
+        "bytes": 43238
+      },
+      {
+        "member": "regular-surefire/TEST-com.trs.simulation.runtime.KnowledgeTaskGatewayTest.xml",
+        "sha256": "105298d17daf7f64ac2d5d4b1b86a3fea699ff33790c17a34b7e725cb8bc11bc",
+        "bytes": 59492
+      },
+      {
+        "member": "regular-surefire/TEST-com.trs.studio.ActionLibraryIntegrationTest.xml",
+        "sha256": "02a08d274515d03aca6c03e9a3442c5677f85afe4dc9dd04a94eb2acbd03840e",
+        "bytes": 61627
+      },
+      {
+        "member": "regular-surefire/TEST-com.trs.studio.AgentScopeContractTest.xml",
+        "sha256": "7afa200bc89b2775c2673c5fea899885b44cba346f05dcfa55af1e41bae8a607",
+        "bytes": 45742
+      },
+      {
+        "member": "regular-surefire/TEST-com.trs.studio.AuthIntegrationTest.xml",
+        "sha256": "77639a5d543c58edfb66fd2b96ff923ccb14f5092196537bf90b0975924a36e8",
+        "bytes": 61187
+      },
+      {
+        "member": "regular-surefire/TEST-com.trs.studio.ContinuationIntegrationTest.xml",
+        "sha256": "c271a034dc7d717669841c5db7de2430018115b73ed4381da97497410bde5ad7",
+        "bytes": 96821
+      },
+      {
+        "member": "regular-surefire/TEST-com.trs.studio.DeclarativeActionEngineTest.xml",
+        "sha256": "9ed7d85b7897bfc432f7389cf279f7a291fae9c956eb337b1b7d7ac881c9d84a",
+        "bytes": 45313
+      },
+      {
+        "member": "regular-surefire/TEST-com.trs.studio.EventClockIntegrationTest.xml",
+        "sha256": "3724a7ef9d629b1785e6e296e50d8511afd9d88ad62e5ca1e96051cc870b979f",
+        "bytes": 60709
+      },
+      {
+        "member": "regular-surefire/TEST-com.trs.studio.HierarchicalFrameworkIntegrationTest.xml",
+        "sha256": "d6c54b744a12509d5503ce86d3fecc5265a693214e7b2c818544c995ab3d780e",
+        "bytes": 172477
+      },
+      {
+        "member": "regular-surefire/TEST-com.trs.studio.HierarchyGatewayIntegrationTest.xml",
+        "sha256": "8fb88b1c6ce4f295b529f7650e21fd2f04f4a2bc97ae0db727681005d0720e34",
+        "bytes": 60797
+      },
+      {
+        "member": "regular-surefire/TEST-com.trs.studio.HierarchyModelContractTest.xml",
+        "sha256": "ceb763629d8b4c4576784bd09e1d68a61a8b04c94c78926a1d89c300c9e7d9d2",
+        "bytes": 122508
+      },
+      {
+        "member": "regular-surefire/TEST-com.trs.studio.InformationObjectActionsTest.xml",
+        "sha256": "8648c7476884ef55f690695b0a41a44e08f7f4596640590b6462ceb27a859d10",
+        "bytes": 44813
+      },
+      {
+        "member": "regular-surefire/TEST-com.trs.studio.KnowledgeExpansionTest.xml",
+        "sha256": "e572b4e042fb8c861bc5fb7d468a67b6bd969c98fc3cd21a91be01c550b77332",
+        "bytes": 44462
+      },
+      {
+        "member": "regular-surefire/TEST-com.trs.studio.KnowledgeMcpTest.xml",
+        "sha256": "ac9acc3a4cee3d6a4ac9c4a673c84e6701cac1637cb7b3a92765e61b67d2a481",
+        "bytes": 44125
+      },
+      {
+        "member": "regular-surefire/TEST-com.trs.studio.KnowledgeRuntimeTest.xml",
+        "sha256": "ceb56821ae1f91dd3a7e5532058d884943d1b4968ea441ebd76c3ee07f267e92",
+        "bytes": 60099
+      },
+      {
+        "member": "regular-surefire/TEST-com.trs.studio.ModelEditingIntegrationTest.xml",
+        "sha256": "ac54ec04d65dd229ef2cf39070c36655a9278408117e3d9ae4539f120dc96754",
+        "bytes": 61320
+      },
+      {
+        "member": "regular-surefire/TEST-com.trs.studio.ModelKeyPersistenceTest.xml",
+        "sha256": "f0458a010ce2483d8705443f9716cd0c7388c444d06b148a06c7611ec64a1563",
+        "bytes": 44014
+      },
+      {
+        "member": "regular-surefire/TEST-com.trs.studio.ObjectActionRuntimeIntegrationTest.xml",
+        "sha256": "815580b3bd770e969672f4d2b431482af483afd76005e3f1a34dd5aa54e6ee1d",
+        "bytes": 46431
+      },
+      {
+        "member": "regular-surefire/TEST-com.trs.studio.ObjectiveCoverageTest.xml",
+        "sha256": "ff8f177930395bd98e6939a06a6155073b7c451829dadc22636a58573b48e80d",
+        "bytes": 44458
+      },
+      {
+        "member": "regular-surefire/TEST-com.trs.studio.ObjectiveGraphQueryTest.xml",
+        "sha256": "9f7cff8237bf9b31ab501bafed6ebe0cd21691a24ddb7f11e332a0c53885f2f1",
+        "bytes": 44901
+      },
+      {
+        "member": "regular-surefire/TEST-com.trs.studio.ObjectOwnedRelationActionsTest.xml",
+        "sha256": "715c4fbcf6e7c18ead4c6924dcc2c3c546b0e91faf34ae78dee388a18de85188",
+        "bytes": 44836
+      },
+      {
+        "member": "regular-surefire/TEST-com.trs.studio.ReviewerStage6AuthorityTest.xml",
+        "sha256": "5a46bab29e0b17fd4179f9bfdea12f2c339c7ac339ba2ea95f06735108a40b62",
+        "bytes": 70548
+      },
+      {
+        "member": "regular-surefire/TEST-com.trs.studio.ReviewerStage6RequestTest.xml",
+        "sha256": "0ebe80b7d2ef5bbbad52d54a3ccd0768b81f4ff2be4a2d8a2a0a633cc2e50b83",
+        "bytes": 94395
+      },
+      {
+        "member": "regular-surefire/TEST-com.trs.studio.RulePropagationIntegrationTest.xml",
+        "sha256": "3dbb741d0e20ab723d541b64146ca77ba87dc273e8ad7be143f764bb85f55b78",
+        "bytes": 73511
+      },
+      {
+        "member": "regular-surefire/TEST-com.trs.studio.RunDeletionIntegrationTest.xml",
+        "sha256": "83761a0b0f70500ffdd1ca151a26b6edd3c704f1b0ea9d1bc7152f5568c66fd6",
+        "bytes": 58098
+      },
+      {
+        "member": "regular-surefire/TEST-com.trs.studio.RunTerminationIntegrationTest.xml",
+        "sha256": "4c16ff1294a54c73b7243199891670356250c3b79542c2f42c9abacad2481b1f",
+        "bytes": 61369
+      },
+      {
+        "member": "regular-surefire/TEST-com.trs.studio.ScenarioDeletionIntegrationTest.xml",
+        "sha256": "0d261537251ae5539f1e08d46626fd6a31d78a8a8bec0323519de1d1c335b51e",
+        "bytes": 77755
+      },
+      {
+        "member": "regular-surefire/TEST-com.trs.studio.SimulationIntegrationTest.xml",
+        "sha256": "c5c0ab258491b096663f5f7fdc207f39d4c9ca8944501b94dc776820492d5543",
+        "bytes": 46624
+      },
+      {
+        "member": "regular-surefire/TEST-com.trs.studio.Stage6BusinessBoundaryTest.xml",
+        "sha256": "0a95f31984519622ee220a78e9823f5768586e136734b157edf152d61a834aa6",
+        "bytes": 141187
+      },
+      {
+        "member": "regular-surefire/TEST-com.trs.studio.Stage6WorkbenchTest.xml",
+        "sha256": "783cd07722e7888a8a0b6df1e10f1f1feed86de888c4ad312b4ad11d99566bfe",
+        "bytes": 44592
+      },
+      {
+        "member": "regular-surefire/TEST-com.trs.studio.WorkbenchRuleLabelsTest.xml",
+        "sha256": "6b337f6a0e8cc502b8352670555af539122d51b66f37f3698a8c9abb5614ddb6",
+        "bytes": 44020
+      },
+      {
+        "member": "regular-surefire/TEST-com.trs.studio.WorldCatalogMigrationTest.xml",
+        "sha256": "d784a2c3de2586fc5dbaaf900f59610758df78fd6d099827cee410605524ab7d",
+        "bytes": 95103
+      },
+      {
+        "member": "regular-surefire/TEST-com.trs.studio.WorldMaintenanceIntegrationTest.xml",
+        "sha256": "28ac549209d91e317272b1be37f0f780faea8645ed8fe6dc78c1fbf8aeec7666",
+        "bytes": 52252
+      },
+      {
+        "member": "main-extract/backend/bootstart/target/surefire-reports/TEST-com.trs.simulation.agent.ScopedCompletionTest.xml",
+        "sha256": "32b43683594a89e6d65db6d7528ffa3c9e4c4815f2fda40fc4f656e78a5b870a",
+        "bytes": 46415
+      },
+      {
+        "member": "main-extract/backend/bootstart/target/surefire-reports/TEST-com.trs.simulation.agent.WorkerToolsTest.xml",
+        "sha256": "f65b84059e115802e83bb5c8a9089a9c1832b3f4d15fa88c2a3f968a389e0b7d",
+        "bytes": 43175
+      },
+      {
+        "member": "main-extract/backend/bootstart/target/surefire-reports/TEST-com.trs.simulation.runtime.KnowledgeTaskGatewayTest.xml",
+        "sha256": "2fe17073f53e7e58a850b38a4247d48f69713dde03be241edeaecd690fe7537f",
+        "bytes": 59430
+      },
+      {
+        "member": "main-extract/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.ActionLibraryIntegrationTest.xml",
+        "sha256": "cf619c5e20f57c6ddc75afea4b9d2d0ddfebf9c6784fc6fd11b2c020d92abf7b",
+        "bytes": 61561
+      },
+      {
+        "member": "main-extract/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.AgentScopeContractTest.xml",
+        "sha256": "c6e874a98a30309c8283c1f9d4ed771e532f94575aed6845bdcc163adff18578",
+        "bytes": 45679
+      },
+      {
+        "member": "main-extract/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.AuthIntegrationTest.xml",
+        "sha256": "fbeed9446c90ef764d204d3f17ec3f34dd393a3c60d21f84a438ed624a13982f",
+        "bytes": 61126
+      },
+      {
+        "member": "main-extract/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.ContinuationIntegrationTest.xml",
+        "sha256": "52241f8e626d739fc5b38344608a96fca8a7b57fed9014d8e3c3515027525b42",
+        "bytes": 96755
+      },
+      {
+        "member": "main-extract/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.DeclarativeActionEngineTest.xml",
+        "sha256": "e604daae76f2e6dfac9a08740826cd354e85d69f65b2076bb870e8e8ef11c8bf",
+        "bytes": 45250
+      },
+      {
+        "member": "main-extract/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.EventClockIntegrationTest.xml",
+        "sha256": "6c0c261fa0bd565e49b1f1dc0d2f1ca6b0616ef768bbee8e74894c8902d0cb13",
+        "bytes": 60645
+      },
+      {
+        "member": "main-extract/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.HierarchicalFrameworkIntegrationTest.xml",
+        "sha256": "9d4bd81ca774bc44db75ef99540613709cf35d3baa5a624333543096ffd8d440",
+        "bytes": 172414
+      },
+      {
+        "member": "main-extract/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.HierarchyGatewayIntegrationTest.xml",
+        "sha256": "4fd54db239cf57ba35f45377bf2622ada3ef135cd9e8882178d6d3f8ebb6882d",
+        "bytes": 60735
+      },
+      {
+        "member": "main-extract/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.HierarchyModelContractTest.xml",
+        "sha256": "d8765fc4154ab53da12d42f2969337d92c59c976bb0805676b983f1106fce224",
+        "bytes": 122389
+      },
+      {
+        "member": "main-extract/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.InformationObjectActionsTest.xml",
+        "sha256": "5f187b03eb945cba107e46294600cd4450d2dbb811353ca1f329e660967aa3ff",
+        "bytes": 44750
+      },
+      {
+        "member": "main-extract/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.KnowledgeExpansionTest.xml",
+        "sha256": "64f150b61f8f6458d8566e20c0d64f81847989c8ac332a72b7b2b46cabcd275e",
+        "bytes": 44395
+      },
+      {
+        "member": "main-extract/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.KnowledgeMcpTest.xml",
+        "sha256": "bcc6f03f3a2e0c34b199a0a1e8c424dba8c4ba7217af55dd40a1761a4880f0df",
+        "bytes": 44061
+      },
+      {
+        "member": "main-extract/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.KnowledgeRuntimeTest.xml",
+        "sha256": "eee6d5b7eaabc67461aff64ed9f8dd754075d8fe3c1ac87e568fcd70ea71b332",
+        "bytes": 60039
+      },
+      {
+        "member": "main-extract/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.ModelEditingIntegrationTest.xml",
+        "sha256": "93efcf46cca0a848733758d454dc2e9f113db86d8c9823d3bf4013a4261c2602",
+        "bytes": 61257
+      },
+      {
+        "member": "main-extract/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.ModelKeyPersistenceTest.xml",
+        "sha256": "7ed06f462de92ea4119c0435b5c531c4604d179245076004689ac60d8c0c4c43",
+        "bytes": 43950
+      },
+      {
+        "member": "main-extract/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.ObjectActionRuntimeIntegrationTest.xml",
+        "sha256": "30ebed866f359db3ad562025786661a66da22fe1c1758bb76f7ac72a3f49ad5d",
+        "bytes": 46366
+      },
+      {
+        "member": "main-extract/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.ObjectiveCoverageTest.xml",
+        "sha256": "b5bbc305694308fd4c14886ac0b272c4d9b528742f33070a0f7945db87687c19",
+        "bytes": 44397
+      },
+      {
+        "member": "main-extract/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.ObjectiveGraphQueryTest.xml",
+        "sha256": "6e433fa65ae78afd586b76c9da470c493e0a6c8471aa864e0eef98d030e75069",
+        "bytes": 44836
+      },
+      {
+        "member": "main-extract/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.ObjectOwnedRelationActionsTest.xml",
+        "sha256": "95b46cce6cc4188d63ecb6d651c420014c0d42b7d02bb530826c7a88c40e4a3c",
+        "bytes": 44777
+      },
+      {
+        "member": "main-extract/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.ReviewerStage6AuthorityTest.xml",
+        "sha256": "ec25f4e87bc4b11186521bf82babc3c4692949580c2a62899595ddebf1b7b5cd",
+        "bytes": 70485
+      },
+      {
+        "member": "main-extract/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.ReviewerStage6LateProposalTest.xml",
+        "sha256": "abd0e985d2e2d613af7eba0401f82beaf24add3da5b452ec27607ccbbf57ad20",
+        "bytes": 98990
+      },
+      {
+        "member": "main-extract/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.ReviewerStage6RequestTest.xml",
+        "sha256": "00ac0d133e2fe55511dc0ff411983327ee590f59c338a49711d3dcde70f2c812",
+        "bytes": 94330
+      },
+      {
+        "member": "main-extract/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.RulePropagationIntegrationTest.xml",
+        "sha256": "19d30523ae5102f8a5e6b2acc5aec554e26846666ecbd9efb76555d8a1afb288",
+        "bytes": 73449
+      },
+      {
+        "member": "main-extract/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.RunDeletionIntegrationTest.xml",
+        "sha256": "24413ca7818b2098c2d2d259786695020a5aec54194065ecb641eb4ad1796694",
+        "bytes": 58033
+      },
+      {
+        "member": "main-extract/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.RunTerminationIntegrationTest.xml",
+        "sha256": "b10240c261bca6706d5c545d2b5e372291d09b9107979311a2174f2cc531715e",
+        "bytes": 61307
+      },
+      {
+        "member": "main-extract/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.ScenarioDeletionIntegrationTest.xml",
+        "sha256": "f2253e2e9e2eef7f9993ab30a3069e9e12459428fc357e43e3ed5ddca6f3c25e",
+        "bytes": 77692
+      },
+      {
+        "member": "main-extract/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.SimulationIntegrationTest.xml",
+        "sha256": "88bfb00359c6ca6da1d47d0b5615c255f61613cd743f0d11f0e70cf9241e3872",
+        "bytes": 46559
+      },
+      {
+        "member": "main-extract/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.Stage6BusinessBoundaryTest.xml",
+        "sha256": "e3bbd432bf8ee29da0731fd4280ef36b7433a4fed986fb17c842d25d58e411c7",
+        "bytes": 140956
+      },
+      {
+        "member": "main-extract/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.Stage6WorkbenchTest.xml",
+        "sha256": "e2fdb3dd1c259e4e7a311ca358d742855b271e3ea2cd01ded18b14b749d12bb5",
+        "bytes": 44529
+      },
+      {
+        "member": "main-extract/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.WorkbenchRuleLabelsTest.xml",
+        "sha256": "5a810823477dcbacd4629fa33f0116467db32562cf4eef8c27c05235f5ac8c01",
+        "bytes": 43956
+      },
+      {
+        "member": "main-extract/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.WorldCatalogMigrationTest.xml",
+        "sha256": "0e2201be686c0d6d523b332cdcb3bb231eb2d50b531b3115c0c3342d8c99741d",
+        "bytes": 95032
+      },
+      {
+        "member": "main-extract/backend/bootstart/target/surefire-reports/TEST-com.trs.studio.WorldMaintenanceIntegrationTest.xml",
+        "sha256": "f1129efe98efc2a58de0f55d5f0858d5593e9c8adfce0cce175a917227e65038",
+        "bytes": 52191
+      },
+      {
+        "member": "frontend.xml",
+        "sha256": "f7c78650d162d36ba55c63efa4dced704b69e6a5246a8700ce5bfcfb3fe9b5f4",
+        "bytes": 20850
+      },
+      {
+        "member": "backend-verify.log",
+        "sha256": "7a5e710e4554f52774d3f1aecdc561cc1bb95b3e020b4d60bfb86d3851c4a7df",
+        "bytes": 707289
+      },
+      {
+        "member": "backend-overlay.log",
+        "sha256": "9d17c8d2ff9a8fff8c1b7cd3344968a7e19dd4b4e9ca0f8ccfc0c74906de909c",
+        "bytes": 756685
+      },
+      {
+        "member": "backend-overlay-crlf.log",
+        "sha256": "fc2c5d41740874e609550134265973030dcefae0c0f5b9f623cc7f34249314e6",
+        "bytes": 756691
+      },
+      {
+        "member": "frontend-test.log",
+        "sha256": "d586d5ade004c6fa442dbf9fa2bf1749ea8aeea8854dddd080688ba50efb9eb4",
+        "bytes": 1710
+      },
+      {
+        "member": "frontend-build.log",
+        "sha256": "54aa02710a8988ba63bce1ef865bf014bdafce605359cca7625ef61b19194ee6",
+        "bytes": 1495
+      },
+      {
+        "member": "gate.log",
+        "sha256": "501b9eab514c31497400493d1ccc6d7dff6520ba4c0237242a429048da1b16e1",
+        "bytes": 16809
+      },
+      {
+        "member": "architecture-clean.log",
+        "sha256": "af0787a1221e2509f97831f7ff2dba1fcb763a94f4dda75936038e7c5fbdbb2e",
+        "bytes": 160
+      },
+      {
+        "member": "historical.log",
+        "sha256": "175714ae3e9a4cafbef45e5b5c9b97897e241bbf07e0ad88a893a91c99ce45a8",
+        "bytes": 937835
+      },
+      {
+        "member": "historical-browser-bound.log",
+        "sha256": "1e024aaa04804985c5a589a3517b99473dc99c4c3e62049f68783b410904dc5f",
+        "bytes": 935406
+      },
+      {
+        "member": "historical/assertions.json",
+        "sha256": "de830995625c7b3a2a510e4d9a8e04a988afedcc0bbfd0b284d2d6e050d56dfb",
+        "bytes": 6104
+      },
+      {
+        "member": "historical/junit.xml",
+        "sha256": "031e7bdeb2bf29568e0d2510064c5985de942b7d87dc9d3d16fecf7b1c9e3800",
+        "bytes": 100745
+      },
+      {
+        "member": "historical/original-junit.log",
+        "sha256": "684b14c81860326d20cf404c796bccbbf5a3da216f7bbad805413203cb4c36ba",
+        "bytes": 780435
+      },
+      {
+        "member": "historical/typed-junit.log",
+        "sha256": "2aae01aeffb230d8eb302d7bf2c222f12b47a694758ebcce12c646273adf29cf",
+        "bytes": 59254
+      },
+      {
+        "member": "historical-browser-bound/assertions.json",
+        "sha256": "9f91e674cc67d55aaecf7817481037c9411039000576af0234ffa201c5f7741c",
+        "bytes": 6252
+      },
+      {
+        "member": "historical-browser-bound/junit.xml",
+        "sha256": "726783be6cc32218abbe1709e1a9f7607842f0b6ea879611b0401fd9cbfef82a",
+        "bytes": 99219
+      },
+      {
+        "member": "historical-browser-bound/original-junit.log",
+        "sha256": "abf4ab29af8d8aa578843d924b67e6a053ed0702d20bfc8605f9f70edc2b35a1",
+        "bytes": 780759
+      },
+      {
+        "member": "historical-browser-bound/typed-junit.log",
+        "sha256": "3d9477fc01b2a496c93961750adfa74be6f3b8f203544b58e6901b135cc6780c",
+        "bytes": 56249
+      },
+      {
+        "member": "historical-browser-bound/browser/observations.json",
+        "sha256": "df77b87473f708d7e1412889b639d1fc9509d359ce58ca927bb5f6b09427e95f",
+        "bytes": 40630
+      },
+      {
+        "member": "historical-browser-bound/measurements.json",
+        "sha256": "7a7288aec46273cb76d2d92a588d4370a4263e7eddf7bf87c60e7a3fe4ced949",
+        "bytes": 63464
+      },
+      {
+        "member": "historical-browser-bound/state.json",
+        "sha256": "d284c1b4d2172f3d2b0af7bb4a60fd27fb2cd0b05bb639abfeb441d1d9811043",
+        "bytes": 82541
+      }
+    ]
+  },
+  "publication": {
+    "remote": "origin",
+    "ref": "refs/heads/main",
+    "mode": "fast-forward",
+    "receipt": "publication-result.json in the private archive, emitted after remote ref verification"
+  }
+}

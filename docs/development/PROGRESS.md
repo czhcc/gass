@@ -421,3 +421,5 @@
 #### 第六阶段正式准入与结项
 
 第六阶段已完成，负责人正式准入 **APPROVED**。正式候选 `42d4ac9218f1a16a832adc460f6266c5cb8c93b9` 第一次独立验收的补充执行为 **PASSED**。151 项适用全部通过，A 类 123/123、B 类 28/28，3 项原批准不适用，36 项首轮阻塞全部关闭。原自动 Stage Gate 独立保留 **BLOCKED**、退出 2、`nextStageAllowed=false`。两轮报告及 1,926 份证据已核对并归档。第七阶段待另行批准开工。 [结项报告](review/stage-06/closeout/README.md) · [负责人批准](review/stage-06/closeout/owner-admission.json) · [补充验收](acceptance/stage-06/attempt-01/supplement-01/review.md)
+
+结项提交 `151dd5e41995d2de94bae71ccfd180d05b09111b` 已快进合并至 `main`。合并回归后端 217 项，加入冻结迟到 Action 夹具后 218 项。前端 97 项、生产构建、Spotless、架构、门禁 111 项、历史原样 110 项及历史类型化证明 36 项均通过。Git 树对账确认正式候选的业务代码、工程脚本及独立夹具未发生变化。 [集成回归](review/stage-06/closeout/integration-results.json)
