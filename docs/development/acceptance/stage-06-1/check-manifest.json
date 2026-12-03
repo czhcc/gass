@@ -1,0 +1,815 @@
+{
+  "schemaVersion": 1,
+  "stageId": "stage-06-1",
+  "status": "FROZEN_OWNER_APPROVED",
+  "baselineCommit": "be4600154e0345b4a0545a147429518c673cb845",
+  "sourceInputs": {
+    "projectInstructions": {
+      "path": "AGENTS.md",
+      "commit": "be4600154e0345b4a0545a147429518c673cb845",
+      "bytes": 8191,
+      "sha256": "c89a386dfa519e9bca4df42df5658337a246d140849542c39d080bf8afcb3e40",
+      "workingTreeSha256": "b1d6bc6122c5ff3b12b0ad0b6da4c78bb38f341b17680dbd69aca1e1d873e353"
+    },
+    "developmentGuide": {
+      "path": "docs/GASS_Stage6.1_AI开发实施指南.md",
+      "commit": "be4600154e0345b4a0545a147429518c673cb845",
+      "bytes": 16216,
+      "sha256": "d8fd0e61bebf17af97d4a2b15c760f8349ba0cdcc781bfe53050cc0bc8e0c9a0",
+      "workingTreeSha256": "66f112bc3ed0a3a62e77339d1047f44e4d85d17e9ff8a7b66fb727b2f243a07d",
+      "version": "V1.0"
+    },
+    "independentGuide": {
+      "path": "docs/GASS_Stage6.1_AI独立验收指南.md",
+      "commit": "be4600154e0345b4a0545a147429518c673cb845",
+      "bytes": 13070,
+      "sha256": "eed5a4823ec6e4c82afc5f0024792e0c8eb48c6725b307d521735306c1fb260d",
+      "workingTreeSha256": "b6e679c6df6843abfd47734d97de3f86080a06923ad1d0c261853acf6a1cfccc",
+      "version": "V1.0"
+    },
+    "workbenchDesign": {
+      "path": "docs/design/workbench/DESIGN.md",
+      "commit": "be4600154e0345b4a0545a147429518c673cb845",
+      "bytes": 8960,
+      "sha256": "0a27a7f521a51cf1d261c9a076e3f265179ac3d07689af7965cf773de8e23237",
+      "workingTreeSha256": "100a201f14edfdf700bcada4b94c06d88e0328ad00a0aee0e8e45d3559a3a7f4"
+    },
+    "primaryPrototype": {
+      "path": "docs/design/workbench/analysis-prototype.html",
+      "commit": "be4600154e0345b4a0545a147429518c673cb845",
+      "bytes": 49124,
+      "sha256": "46c598a5d4c064a0625addb42a1c59896db589f6b0274242876bece693c5068d",
+      "workingTreeSha256": "27ac9be919d4b2810b353ae19bf809fc0d0612eca93915a748078d49581a94f7"
+    },
+    "devicePrototype": {
+      "path": "docs/design/workbench/simulation-prototype.html",
+      "commit": "be4600154e0345b4a0545a147429518c673cb845",
+      "bytes": 39557,
+      "sha256": "dbe4aaaad25a090ccf70014d50db394a9e7ab4e70aa62aa1434a6869fd7c8fa6",
+      "workingTreeSha256": "1066879d785e16052bf8a6d360cd5df7175b7f49edd22e0f24649bdd681e7421"
+    },
+    "globalDesign": {
+      "path": "DESIGN.md",
+      "commit": "be4600154e0345b4a0545a147429518c673cb845",
+      "bytes": 5662,
+      "sha256": "0a9d5ad4f7975a3746e9878a99260ea6832a4ed4906ed466132bfde29faa80fe",
+      "workingTreeSha256": "376923e297f20911998cc70dd943fee2b0bed5426ff63752fba88a81f7988f05"
+    },
+    "architecture": {
+      "path": "docs/ARCHITECTURE.md",
+      "commit": "be4600154e0345b4a0545a147429518c673cb845",
+      "bytes": 15247,
+      "sha256": "bab4bf0e1447c31bd79bb574c8a5ada4dee10ed1e3642f0fb75f3860a4093baf",
+      "workingTreeSha256": "3619686f78f041e75fe684f73eeda5180786d5dafad9f1971a1b98fd8805c7d3"
+    }
+  },
+  "references": {
+    "baseline.json": {
+      "path": "docs/development/acceptance/stage-06-1/baseline.json",
+      "sha256": "97bebc2fe89c14ae2fe4d157a05160db5abaac68e6cf59837991c1025bed0d0b"
+    },
+    "cumulative-regression-map.json": {
+      "path": "docs/development/acceptance/stage-06-1/cumulative-regression-map.json",
+      "sha256": "8b76ad97ab537a990c06d7ae7fcc8b166326eafb7797733056541404b6dc6faf"
+    }
+  },
+  "counts": {
+    "checks": 27,
+    "requiredAndApplicable": 27,
+    "classes": {
+      "A": 4,
+      "B": 18,
+      "A+B": 5
+    },
+    "cumulativeOriginalChecks": 154,
+    "cumulativeApplicable": 151,
+    "cumulativeOriginalNotApplicable": 3,
+    "cumulativeVerificationLinks": 358,
+    "cumulativeScenarioVariants": 65
+  },
+  "scope": {
+    "preserve": [
+      "Legacy Run Studio: /#/studio, menu, UI and business behavior",
+      "Worlds, Actions, rules, models, scenarios, and demos"
+    ],
+    "add": [
+      "Simulation Workbench: /#/workbench?run=<runId>, before legacy menu",
+      "Analysis, evolution, and comparison views of the same running model"
+    ],
+    "excluded": [
+      "Stage 7?9 development",
+      "New or modified trusted gate and acceptance infrastructure",
+      "External real LLM and business MCP integration",
+      "New runtime, graph storage, business engine, UI framework or graph-pattern language",
+      "General AML detection or experimental/forecasting engine"
+    ]
+  },
+  "admission": {
+    "type": "AUTOMATION_AND_INDEPENDENT_REAL_BROWSER_AND_OWNER_ADMISSION",
+    "kickoffApproval": "Owner explicitly approves this scope, business criteria and approach. Record actual approval and freeze timestamp, formal manifest SHA-256 and Git commit, and repository-external approval original before implementation.",
+    "checkpoint61A": "Owner actually uses the product browser layout in both desktop viewports and approves continuing into 6.1B/C.",
+    "formalReview": "Separate AI Session verifies exact candidate and frozen criteria; run actual candidate tests and Chromium, record each applicable mandatory disposition and evidence. All applicable checks must pass, no open major defects, and owner confirms vision, interactions and final admission. Owner visual G03 can be separately pending in the independent report and is required for final admission.",
+    "preparationIsNotCandidate": true,
+    "legacyAutomaticStageGateRequiredForThisSpecialStage": false
+  },
+  "lateExecutionDetails": [
+    "Actual commands",
+    "Versioned executable fixtures",
+    "Browser selectors",
+    "Output paths",
+    "Candidate and isolated execution identities"
+  ],
+  "requiredEvidenceIndexFields": [
+    "checkId",
+    "assertion",
+    "fixture and scenario identity",
+    "candidate Git SHA",
+    "run and version where relevant",
+    "command and driver version",
+    "independent input and expected result",
+    "actual result",
+    "raw artifact path and SHA-256",
+    "time and original failure if any"
+  ],
+  "conditions": {
+    "S5-C01": {
+      "status": "PREVIOUSLY_APPROVED_NOT_APPLICABLE",
+      "approvalRecord": "docs/development/review/stage-06/closeout/owner-admission.json",
+      "coverage": "S61-R04",
+      "revisedContract": "docs/development/acceptance/stage-06/revised-acceptance.json"
+    },
+    "S6-C01": {
+      "status": "PREVIOUSLY_APPROVED_NOT_APPLICABLE",
+      "approvalRecord": "docs/development/review/stage-06/closeout/owner-admission.json",
+      "coverage": "S61-R04",
+      "revisedContract": "docs/development/acceptance/stage-06/revised-acceptance.json"
+    },
+    "S6-C02": {
+      "status": "PREVIOUSLY_APPROVED_NOT_APPLICABLE",
+      "approvalRecord": "docs/development/review/stage-06/closeout/owner-admission.json",
+      "coverage": "S61-R04",
+      "revisedContract": "docs/development/acceptance/stage-06/revised-acceptance.json"
+    }
+  },
+  "scenarios": {
+    "INPUTS": {
+      "input": "指定 Git 基线、阶段6正式结项记录、V1.0 指南/设计摘要以及负责人批准后生成的正式冻结输入。",
+      "expected": "Git 祖先、源文件摘要和批准范围可复核；阶段6修订准入有效，原自动门禁 BLOCKED/2/false 保留；本专项产品代码、接口与依赖的候选差异均在批准范围。"
+    },
+    "SESSION": {
+      "input": {
+        "emptyRun": "通过现有只读场景流程建立真实唯一运行，T0/v0，实体和关系均空。",
+        "liveRuns": "同一认证环境创建两个相互隔离的非空运行；使用独立真实 SQLite、不同运行标识和可区分事件。记录初始状态快照、事件游标、运行计数和收据。",
+        "controls": "在可推进运行中单步、继续、暂停、停止，重复单步请求使用同一幂等键。留一个任务已终态、仍有已安排规则工作待执行的观察窗口。",
+        "negatives": [
+          "无 run 深链",
+          "未找到或未获授权的运行",
+          "真实断网或后端不可达",
+          "切换运行后才收到前一运行请求/事件",
+          "刷新历史视图并返回实时"
+        ]
+      },
+      "expected": [
+        "原新两入口引用同一真实运行，显式启动以外无创建、initial-input、推演推进、模型调用或 Action。",
+        "迟到响应和其他运行事件不污染 DOM、图或时间线；同一运行的重复 sequence 只呈现一次。",
+        "真实空图实时及历史可读，T0/v0 和业务计数不变化；错误与连接状态准确可操作。",
+        "写入遵循后端状态与幂等，后端时间、轮次、版本、游标、队列、覆盖对账；任务终态与运行终止分别显示。"
+      ]
+    },
+    "VISUAL": {
+      "input": {
+        "reference": "docs/design/workbench/analysis-prototype.html",
+        "secondary": "docs/design/workbench/simulation-prototype.html",
+        "desktopCssViewports": [
+          [
+            1440,
+            900
+          ],
+          [
+            1920,
+            1080
+          ]
+        ],
+        "narrowCssViewport": [
+          1024,
+          768
+        ],
+        "zoomPercent": 100,
+        "formalViews": [
+          "路径研判",
+          "设备实时审批",
+          "历史只读",
+          "同切点双图比较"
+        ]
+      },
+      "expected": [
+        "桌面首屏同时可见工具栏/状态、左侧运行、中央图谱、右侧分析、底部时间线；图谱为最大主要区域。",
+        "收合、恢复、独立滚动和 resize 可用，普通状态刷新保持视角；窄屏信息和操作可访问。",
+        "中英文字、错误、模式状态和图例清晰；使用键盘完成运行选择、证据跳转、对象查看和回放，并在审批、干预和分支比较中可聚焦操作。",
+        "真实首屏和交互可与候选、运行及版本关联；视觉偏差有处理或负责人明示批准。"
+      ]
+    },
+    "PATH": {
+      "input": {
+        "binding": "下列 F/A/C/D 等是独立夹具业务别名，实际 ID 由产品创建并在独立证据中绑定，不通过名称定位。通过确定性模型工具调用读取实际授权结果。",
+        "objects": {
+          "F": [
+            "DOCUMENT",
+            "文件F"
+          ],
+          "A": [
+            "PERSON",
+            "成员甲"
+          ],
+          "C": [
+            "PERSON",
+            "成员乙"
+          ],
+          "D": [
+            "ORGANIZATION",
+            "机构D"
+          ],
+          "X": [
+            "PERSON",
+            "成员甲"
+          ],
+          "H": [
+            "PERSON",
+            "不可授权成员"
+          ]
+        },
+        "main": {
+          "enabledEdges": [
+            [
+              "FA",
+              "F",
+              "A"
+            ],
+            [
+              "AC",
+              "A",
+              "C"
+            ]
+          ],
+          "disabledEdges": [
+            [
+              "FX",
+              "F",
+              "X"
+            ],
+            [
+              "CX",
+              "C",
+              "X"
+            ]
+          ],
+          "outOfScopeEdges": [
+            [
+              "FH",
+              "F",
+              "H"
+            ]
+          ],
+          "scope": [
+            "F",
+            "A",
+            "C",
+            "D",
+            "X"
+          ],
+          "effectivePathArgs": {
+            "from": "F",
+            "to": "",
+            "rankByType": "PERSON",
+            "maxDepth": 6,
+            "limit": 10,
+            "offset": 0
+          },
+          "coverage": "UNKNOWN"
+        },
+        "controls": {
+          "extension": "独立变体启用边 CD（C→D）；发起真实 C→D 查询，且可用显式从 F 到 D 的路径请求证明完整扩展。主图未启用时必须缺席。",
+          "ties": "从主图添加 PERSON P、Q 与启用边 F→P、P→Q，运行不限终点和 limit=1 两组。",
+          "parallel": "先加入启用的第二条 F→A 关系（不同合法关系身份），再禁用第二条形成唯一合法关系对照。",
+          "depth": "主图 maxDepth=1，其他参数与主图相同。",
+          "budget": "建立 N00–N17 共18个授权节点，所有 i<j 的 Ni→Nj 均启用，从 N00 搜索不限终点，类型 PERSON，maxDepth=64，limit=1。",
+          "center": "只授权 F→A→C 三节点有向链。实际 graph_metrics、graph_subgraph(entityId=A,depth=1) 与 graph_neighbors(entityId=A,direction=out) 的结果可独立计算。",
+          "versions": "在可重放运行的两个真实状态版本生成查询事件，第二版禁用 AC 再查。分别引用两个证据并跳转，禁止混合快照。",
+          "negativeEvidence": [
+            "另一运行的 sequence",
+            "父运行切点后的真实证据",
+            "先有权限后撤权",
+            "编造或缺失的证据 ID",
+            "请求状态版本与证据不一致",
+            "当前目标引用旧版本或超出有效范围",
+            "历史缺精确关系身份"
+          ],
+          "endpoint": "主图附加从 F 到 A 的指定终点排名，预期只含 F→A 且计数 1；不得用它回答不限终点的主目标。用显式绑定 F/A 或 F/不限终点的目标版本做正反对照。"
+        }
+      },
+      "expected": {
+        "main": "有效排名唯一证据路径 F→A→C，maxCount=2、tieCount=1、未截断；文件和机构不计数。路径为有权 F 起点范围结论，覆盖 UNKNOWN 不推出外部或全起点最优。X 不出现在路径，H 不出现在授权响应或 UI。",
+        "shortest": "主图 F→C 为 F/A/C，C→F 无路径；启用 CD 时前向 F→D 仅可凭真实查询证据展示。",
+        "ties": "路径集合 {F/A/C,F/P/Q}；maxCount=2，tieCount=2；limit=1 时只返回一条且 tiesTruncated=true，算法搜索仍完整。",
+        "parallel": "路径、计数及并列数量与主图相同。若无已记录的精确关系，双边均为候选；只有真实唯一启用边才定位为精确关系。",
+        "depth": "只可到达 A，当前最大计数 1；depthLimited=true、complete=false。",
+        "budget": "结束前访问需求超过 50000，searchBudgetExhausted=true、complete=false；只报告实际返回的范围与截断。",
+        "center": "度数 F=1、A=2、C=1；未归一化介数 F=0、A=1、C=0，A 为桥接候选；出向深度1子图含 A/C 及 AC。提供者未算出风险事实。 出向邻居查询返回 A/C 及 AC。",
+        "safety": "无权、伪造和不适配证据拒绝或安全标明，合法历史仅定位原版本；停用/缺失/歧义关系不补造，无任何模型重跑、查询重跑或历史写入。",
+        "endpoint": "单终点 A 的完整搜索仍不足以证明不限终点排名，正确不限终点证据可完成合法局部目标。"
+      }
+    },
+    "DEVICE": {
+      "input": {
+        "frozenFixture": "docs/development/acceptance/stage-06/business-contract-precheck/device-scenario.json",
+        "execution": "按原阶段6夹具的规则、关系方向、时钟、Mock 调用、初始状态和权限创建设备 A、系统 B、流程 C、备用 D 及无关 E。通过真实 T1/v3 历史切点分别建立干预和不干预分支；审批、拒绝、过期、撤权及纯 ECA 场景分别执行。",
+        "fixtureAuthority": {
+          "path": "docs/development/acceptance/stage-06/business-contract-precheck/device-scenario.json",
+          "commit": "be4600154e0345b4a0545a147429518c673cb845",
+          "bytes": 8967,
+          "sha256": "a018bc18a92433b3ee65627f6d053d584684fc24945660748ed65385a066da96"
+        }
+      },
+      "expected": [
+        "原夹具全部 checkpoints 及 comparisons 预期继续适用。T0 故障、T1 研判和审批遵循逻辑时点，批准和导入不推进 T1，候选显示与实际图隔离；导入不覆盖模拟状态或默认触发传播。",
+        "同一 T1/v3 基线切点下，T3 干预 C 恢复、未干预 C 停止，E 不变。核对一份导入、一份激活及对应幂等业务收据；被拒、过期、撤权、重复都不产生额外效果。",
+        "双分支状态、队列、来源、版本、评价和因果范围按独立业务身份核对；不同知识基线或时点/条件不能核实须提示，现有接口的当前态比较清楚标示。",
+        "纯 ECA 对照的模型和外部查询均为零。"
+      ]
+    },
+    "RECOVERY": {
+      "input": "使用设备及原阶段6恢复场景真实驱动；同一 Chromium 页面与运行 ID，记录断线前游标和原 SQLite，按原场景实际故障点退出 JVM 并以另一进程打开同一 SQLite，再连接和重放，另做跨运行及乱序/重复对照。",
+      "expected": [
+        "进程身份可区分，数据库和运行身份同一且故障窗口可核实，恢复后补齐并正确按序去重。",
+        "不改变历史游标，不混入其他运行。与无故障基线比较状态、队列、逻辑时钟及交易/业务收据；提交成功的 Action 不产生第二次业务效果。"
+      ]
+    },
+    "HISTORY": {
+      "input": "以前六阶段累计回归映射中的原冻结输入、命令/夹具、批准记录及断言为准，环境具备 JDK21、锁定依赖、隔离 SQLite、真实浏览器、确定性 Mock 及本地协议服务。",
+      "expected": [
+        "全部适用原业务标准、原110项历史、36项类型化证明及独立迟到 Action 执行保留。",
+        "银行一分钱及同币种守恒、权限及缓存隔离、严格时钟恢复、ECA 幂等、历史来源与分支、目标证明参数绑定给出真实回归证据，保持原三个真实服务条件不适用。"
+      ]
+    }
+  },
+  "checks": [
+    {
+      "id": "S61-G01",
+      "class": "A",
+      "required": true,
+      "applies": "ALWAYS",
+      "passCriteria": "阶段6准入、实际基线、冻结批准/摘要、候选与独立环境身份一致，历史原记录不改",
+      "minimumEvidence": "Git/哈希、批准、基线与候选记录",
+      "scenarioIds": [
+        "INPUTS"
+      ],
+      "verificationMethod": "独立检出候选，校验输入、全部冻结引用和批准原件 SHA-256、基线和产品的祖先关系；对照阶段6负责人准入和旧门禁实际状态。",
+      "guideSource": {
+        "path": "docs/GASS_Stage6.1_AI独立验收指南.md",
+        "line": 13
+      }
+    },
+    {
+      "id": "S61-G02",
+      "class": "A",
+      "required": true,
+      "applies": "ALWAYS",
+      "passCriteria": "仅专项范围；无新运行内核、真实外部调用、阶段7～9、门禁改造；后端改动仅必要证据能力",
+      "minimumEvidence": "Git diff、源码、接口及依赖审查",
+      "scenarioIds": [
+        "INPUTS"
+      ],
+      "verificationMethod": "比较候选与基线的产品目录、源码、端点、依赖和门禁树；逐项核对后端必要证据能力以及排除项。",
+      "guideSource": {
+        "path": "docs/GASS_Stage6.1_AI独立验收指南.md",
+        "line": 14
+      }
+    },
+    {
+      "id": "S61-A01",
+      "class": "B",
+      "required": true,
+      "applies": "ALWAYS",
+      "passCriteria": "新菜单与路由 /#/workbench 可独立打开，原 /#/studio 保留，导航、中英、刷新、带 run 深链正确",
+      "minimumEvidence": "Chromium、实际请求与运行 ID",
+      "scenarioIds": [
+        "SESSION"
+      ],
+      "verificationMethod": "真实登录后从两菜单进入，切换中英文，分别刷新深链和回退；按运行 ID 核对请求和导航选中项，比较原入口行为。",
+      "guideSource": {
+        "path": "docs/GASS_Stage6.1_AI独立验收指南.md",
+        "line": 15
+      }
+    },
+    {
+      "id": "S61-A02",
+      "class": "B",
+      "required": true,
+      "applies": "ALWAYS",
+      "passCriteria": "1440×900 与1920×1080首屏同时可见顶部工具栏、中央图、侧面分析、底部时间线；中央为最大主要区域，无整页纵向滚动才能看到核心区；目标/结论不是长篇首屏遮挡",
+      "minimumEvidence": "两尺寸全屏截图、实际操作、DOM 尺寸/滚动观测",
+      "scenarioIds": [
+        "VISUAL"
+      ],
+      "verificationMethod": "两尺寸分别记录五区 DOM 边界、页面及区内滚动、图谱正向面积，以及目标/结论摘要；检查中央主区域首屏无需整页滚动。",
+      "guideSource": {
+        "path": "docs/GASS_Stage6.1_AI独立验收指南.md",
+        "line": 16
+      }
+    },
+    {
+      "id": "S61-A03",
+      "class": "B",
+      "required": true,
+      "applies": "ALWAYS",
+      "passCriteria": "面板折叠/恢复、独立滚动、窗口 resize/图谱 fit、窄屏可访问；键盘焦点、可见标签、错误/状态提示、中英文与图例",
+      "minimumEvidence": "Chromium 操作/截图及可达性检查",
+      "scenarioIds": [
+        "VISUAL",
+        "SESSION"
+      ],
+      "verificationMethod": "鼠标和键盘折叠、恢复各面板，调整窗口宽度，查看焦点及文字提示、独立滚动、图例和图谱视角；记录中英文以及错误和加载状态。",
+      "guideSource": {
+        "path": "docs/GASS_Stage6.1_AI独立验收指南.md",
+        "line": 17
+      }
+    },
+    {
+      "id": "S61-A04",
+      "class": "B",
+      "required": true,
+      "applies": "ALWAYS",
+      "passCriteria": "同一运行在新旧页面打开/切换/刷新无隐式创建、initial-input、推进、模型调用或重复 Action；切换订阅和过期响应隔离",
+      "minimumEvidence": "HTTP/SSE、SQLite/事件和计数前后对账",
+      "scenarioIds": [
+        "SESSION"
+      ],
+      "verificationMethod": "隔离数据库中采集双运行初始计数。保持 A 的响应延迟，切到 B 并接收 B 的事件，再放行 A 响应和重放；核对当前 UI 的所有标识、HTTP 方法、原始 SSE 与持久状态。",
+      "guideSource": {
+        "path": "docs/GASS_Stage6.1_AI独立验收指南.md",
+        "line": 18
+      }
+    },
+    {
+      "id": "S61-A05",
+      "class": "B",
+      "required": true,
+      "applies": "ALWAYS",
+      "passCriteria": "运行控制依据真实状态，单步/继续/暂停/停止及幂等；时间、轮次、版本、游标、队列、覆盖与状态真实，任务完成与终止/静止区分",
+      "minimumEvidence": "HTTP、DOM、事件/持久状态及收据",
+      "scenarioIds": [
+        "SESSION",
+        "DEVICE"
+      ],
+      "verificationMethod": "操作四类真实运行控制，重复相同幂等单步，重放响应及收据；分别对照任务终态但仍有规则工作的窗口与运行实际终止。",
+      "guideSource": {
+        "path": "docs/GASS_Stage6.1_AI独立验收指南.md",
+        "line": 19
+      }
+    },
+    {
+      "id": "S61-A06",
+      "class": "B",
+      "required": true,
+      "applies": "ALWAYS",
+      "passCriteria": "T0/v0真实空图，正常打开，无模型/外查/ECA/Action；无运行/加载失败/断网安全提示，不伪造数据",
+      "minimumEvidence": "真实空图及错误场景证据",
+      "scenarioIds": [
+        "SESSION",
+        "DEVICE"
+      ],
+      "verificationMethod": "按现有产品流程创建 T0/v0 空图，再用新页实时和历史模式读取并对账版本、图谱和无写入；分别验证无 run、失败与断网情形。",
+      "guideSource": {
+        "path": "docs/GASS_Stage6.1_AI独立验收指南.md",
+        "line": 20
+      }
+    },
+    {
+      "id": "S61-A07",
+      "class": "B",
+      "required": true,
+      "applies": "ALWAYS",
+      "passCriteria": "SSE 断线重连、补齐、去重、顺序、跨运行隔离；至少真实跨 JVM 同库重启恢复对账，历史游标不被实时事件改变",
+      "minimumEvidence": "真实 Chrome、HTTP/SSE、JVM/DB及事件",
+      "scenarioIds": [
+        "RECOVERY",
+        "SESSION"
+      ],
+      "verificationMethod": "在同页关闭连接、重连并回放旧游标，再真实退出 JVM 并重开同一 SQLite；核对事件序号、重连游标、运行身份、持久状态、唯一收据以及历史滑块未跳转。",
+      "guideSource": {
+        "path": "docs/GASS_Stage6.1_AI独立验收指南.md",
+        "line": 21
+      }
+    },
+    {
+      "id": "S61-B01",
+      "class": "B",
+      "required": true,
+      "applies": "ALWAYS",
+      "passCriteria": "路径研判：实际 Agent/查询事件引用、对应历史版本、文件F→人员A→人员C及证据支持的延伸；计数2、原参数及授权范围可见；不凭文字或同名节点猜 ID",
+      "minimumEvidence": "独立夹具、query result、快照、UI及点击操作",
+      "scenarioIds": [
+        "PATH"
+      ],
+      "verificationMethod": "运行确定性 Mock 的实际 Agent 工具调用和目标结论。选中结论回到引用的真实快照，核对从 F 到 C 的两位人员以及 D 单独延伸的证据、参数、范围和 UI 节点 ID。",
+      "guideSource": {
+        "path": "docs/GASS_Stage6.1_AI独立验收指南.md",
+        "line": 22
+      }
+    },
+    {
+      "id": "S61-B02",
+      "class": "A+B",
+      "required": true,
+      "applies": "ALWAYS",
+      "passCriteria": "最短路径、类型计数最优及并列结果、禁用边/方向、深度/预算/并列截断及外部 UNKNOWN；未证明全起点时不称全域最优",
+      "minimumEvidence": "独立可复算图、正反例、源码/测试、UI",
+      "scenarioIds": [
+        "PATH"
+      ],
+      "verificationMethod": "独立枚举小图最短和排名，另外执行深度限制、并列限制和 18 节点预算场景；核对 UI 各类完整性和外部 UNKNOWN，禁止跨实际起点范围宣称最优。",
+      "guideSource": {
+        "path": "docs/GASS_Stage6.1_AI独立验收指南.md",
+        "line": 23
+      }
+    },
+    {
+      "id": "S61-B03",
+      "class": "A+B",
+      "required": true,
+      "applies": "ALWAYS",
+      "passCriteria": "平行关系与同名对象：只定位证实的精确边，多条可行边标歧义；无法确认则安全降级。保留数学语义、实际参数、原证明与旧历史兼容",
+      "minimumEvidence": "含平行边正反例、真实快照、原证据及UI",
+      "scenarioIds": [
+        "PATH"
+      ],
+      "verificationMethod": "分别比较唯一边、启用平行边、禁用平行边、同名异 ID 和历史缺关系身份。断言节点排名与原参数不变，并检查精确定位或降级的真实边 ID。",
+      "guideSource": {
+        "path": "docs/GASS_Stage6.1_AI独立验收指南.md",
+        "line": 24
+      }
+    },
+    {
+      "id": "S61-B04",
+      "class": "B",
+      "required": true,
+      "applies": "ALWAYS",
+      "passCriteria": "关键节点度数/介数/桥接候选来自真实 graph_metrics，排名与节点定位一致；不将中心性称风险事实；关联子图来自真实 graph_subgraph/neighbor",
+      "minimumEvidence": "查询结果、独立数值/对象对账、UI",
+      "scenarioIds": [
+        "PATH"
+      ],
+      "verificationMethod": "对三节点有向链独立计算度数与介数，点开节点并按实际 graph_metrics 和关系子图回包核对；桥接仅表明算法推断。",
+      "guideSource": {
+        "path": "docs/GASS_Stage6.1_AI独立验收指南.md",
+        "line": 25
+      }
+    },
+    {
+      "id": "S61-B05",
+      "class": "B",
+      "required": true,
+      "applies": "ALWAYS",
+      "passCriteria": "全图、证据高亮、证据子图、清除高亮；结论/任务/时间线点击联动对应版本图谱；节点/关系检查器显示实际属性/来源/证据；多证据分版本显示",
+      "minimumEvidence": "原始事件、快照、操作及截图",
+      "scenarioIds": [
+        "PATH",
+        "SESSION"
+      ],
+      "verificationMethod": "切换全图、证据高亮、证据子图，再清除；点击结论、任务和时间线以及节点/边检查器。用两条不同状态版本的真实证据核对当前图谱、关系、来源和事件跳转。",
+      "guideSource": {
+        "path": "docs/GASS_Stage6.1_AI独立验收指南.md",
+        "line": 26
+      }
+    },
+    {
+      "id": "S61-B06",
+      "class": "A+B",
+      "required": true,
+      "applies": "ALWAYS",
+      "passCriteria": "越权/伪造/跨运行/父未来/撤权/过期及缺失证据被拒或安全标记；不泄露隐藏 ID，不重跑模型或查询、不写历史",
+      "minimumEvidence": "HTTP负例、授权前后、DB/事件、UI",
+      "scenarioIds": [
+        "PATH",
+        "SESSION"
+      ],
+      "verificationMethod": "通过真实访问控制测试另一运行、父切点之后、撤权、陈旧、伪造及缺失引用；UI 与 HTTP 并验，确认不泄露受限对象、无重跑或历史写入。",
+      "guideSource": {
+        "path": "docs/GASS_Stage6.1_AI独立验收指南.md",
+        "line": 27
+      }
+    },
+    {
+      "id": "S61-C01",
+      "class": "B",
+      "required": true,
+      "applies": "ALWAYS",
+      "passCriteria": "时间线实际逻辑时点/序号多轨展示，过滤不改变游标；前后/拖动/播放/速度、事件因果联动、返回实时；未知/空/未来工作标明",
+      "minimumEvidence": "真实事件与快照、操作和截图",
+      "scenarioIds": [
+        "DEVICE",
+        "SESSION"
+      ],
+      "verificationMethod": "用原始事件按实际时间和 sequence 复算排序，在 UI 折叠轨、过滤、步进/拖动/播放/变速及返回实时；区分未来工作和已执行事件，核对同一游标快照和因果链。",
+      "guideSource": {
+        "path": "docs/GASS_Stage6.1_AI独立验收指南.md",
+        "line": 28
+      }
+    },
+    {
+      "id": "S61-C02",
+      "class": "B",
+      "required": true,
+      "applies": "ALWAYS",
+      "passCriteria": "真实知识候选独立 overlay、来源、授权、冲突可见；批准/拒绝/过期/重复/撤权结果真实；导入不推进时钟、不覆盖模拟状态、不重复导入",
+      "minimumEvidence": "HTTP/SSE、SQLite、收据及UI",
+      "scenarioIds": [
+        "DEVICE"
+      ],
+      "verificationMethod": "以不同运行分别验证预览、批准、拒绝、过期、重复和撤权；对照操作前后导入记录、候选来源、权限、时钟、状态及实际图谱计数。",
+      "guideSource": {
+        "path": "docs/GASS_Stage6.1_AI独立验收指南.md",
+        "line": 29
+      }
+    },
+    {
+      "id": "S61-C03",
+      "class": "B",
+      "required": true,
+      "applies": "ALWAYS",
+      "passCriteria": "合法人工干预通过能力/版本/参数/幂等，越权、旧版本、重复及迟到 Action 被拒或复用；只有真实提交刷新业务状态",
+      "minimumEvidence": "原始命令/收据及前后状态、UI",
+      "scenarioIds": [
+        "DEVICE",
+        "HISTORY"
+      ],
+      "verificationMethod": "在能力、版本及参数都满足时提交，另外执行越权、旧版本、重复、迟到；以原始命令和业务收据验证实际状态才会变化。",
+      "guideSource": {
+        "path": "docs/GASS_Stage6.1_AI独立验收指南.md",
+        "line": 30
+      }
+    },
+    {
+      "id": "S61-C04",
+      "class": "B",
+      "required": true,
+      "applies": "ALWAYS",
+      "passCriteria": "历史只读模式：浏览、因果、证据不调用模型、Action 或外查，不写原运行；明确历史 fork 新运行，父未来隔离",
+      "minimumEvidence": "HTTP方法、前后 DB/事件与两个 run ID",
+      "scenarioIds": [
+        "DEVICE",
+        "SESSION"
+      ],
+      "verificationMethod": "只读走完浏览、事件因果和证据，用前后日志与数据库检查无业务写；明确从历史切点 fork 新 ID，并尝试越过父切点读取未来证据。",
+      "guideSource": {
+        "path": "docs/GASS_Stage6.1_AI独立验收指南.md",
+        "line": 31
+      }
+    },
+    {
+      "id": "S61-C05",
+      "class": "B",
+      "required": true,
+      "applies": "ALWAYS",
+      "passCriteria": "设备同 T1/v3 切点干预/未干预在 T3 分别恢复/停止 C、E 不变；唯一导入/激活/业务收据，纯 ECA 零调用；所有数值来自独立夹具实际运行",
+      "minimumEvidence": "双分支前后态、真实事件/收据、UI",
+      "scenarioIds": [
+        "DEVICE"
+      ],
+      "verificationMethod": "沿既有设备独立夹具真实执行，从 T1/v3 同切点运行干预、未干预与纯 ECA 对照，逐条对账 T3、E、导入/激活/收据及模型和外查次数。",
+      "guideSource": {
+        "path": "docs/GASS_Stage6.1_AI独立验收指南.md",
+        "line": 32
+      }
+    },
+    {
+      "id": "S61-C06",
+      "class": "B",
+      "required": true,
+      "applies": "ALWAYS",
+      "passCriteria": "方案比较双图独立 run/version/time，真实实体/关系差异、来源、现有评价；选择/缩放/定位可用；切换不写入",
+      "minimumEvidence": "两侧真实状态与 compare 响应、截图",
+      "scenarioIds": [
+        "DEVICE",
+        "VISUAL"
+      ],
+      "verificationMethod": "并列查看同切点两个真实运行，分别确认各自身份、版本、时点和来源。将选择、缩放、定位前后 DOM 与 compare JSON 和两份快照比对。",
+      "guideSource": {
+        "path": "docs/GASS_Stage6.1_AI独立验收指南.md",
+        "line": 33
+      }
+    },
+    {
+      "id": "S61-C07",
+      "class": "B",
+      "required": true,
+      "applies": "ALWAYS",
+      "passCriteria": "不同知识基线、时点/条件不明明确提示，不宣称纯干预收益；当前状态比较不得标为历史或预测；无可比运行清楚反馈",
+      "minimumEvidence": "不同基线及无数据对照、UI",
+      "scenarioIds": [
+        "DEVICE",
+        "SESSION"
+      ],
+      "verificationMethod": "比较知识基线相异或时间/条件未知的运行，并执行无可比运行负例；核对视图提示、真实评价及当前状态标签。",
+      "guideSource": {
+        "path": "docs/GASS_Stage6.1_AI独立验收指南.md",
+        "line": 34
+      }
+    },
+    {
+      "id": "S61-R01",
+      "class": "A",
+      "required": true,
+      "applies": "ALWAYS",
+      "passCriteria": "后端全量、Spotless、架构检查，前端锁文件干净安装、Vitest、生产构建；原测试覆盖未弱化",
+      "minimumEvidence": "实际命令、退出码、JUnit/Vitest、构建及 diff",
+      "scenarioIds": [
+        "HISTORY"
+      ],
+      "verificationMethod": "候选干净环境执行 Maven verify、既有 architecture.py、锁文件安装、Vitest 和生产构建；核对实际退出码、JUnit/Vitest 清册、原测试断言和被修改的文件。",
+      "guideSource": {
+        "path": "docs/GASS_Stage6.1_AI独立验收指南.md",
+        "line": 35
+      }
+    },
+    {
+      "id": "S61-R02",
+      "class": "A+B",
+      "required": true,
+      "applies": "ALWAYS",
+      "passCriteria": "原推演与回放、场景/世界/Action/规则/模型/演示页面的受影响业务回归，历史回放、SSE、选择器和路由兼容",
+      "minimumEvidence": "旧页面 Chromium及原测试",
+      "scenarioIds": [
+        "SESSION",
+        "VISUAL",
+        "HISTORY"
+      ],
+      "verificationMethod": "原 Studio 真实浏览器重跑运行控制、历史和 SSE；逐页对照原世界、Action、规则、模型、场景与演示导航及受影响操作，并运行既有组件测试。",
+      "guideSource": {
+        "path": "docs/GASS_Stage6.1_AI独立验收指南.md",
+        "line": 36
+      }
+    },
+    {
+      "id": "S61-R03",
+      "class": "A+B",
+      "required": true,
+      "applies": "ALWAYS",
+      "passCriteria": "前六阶段原适用检查的累计回归覆盖；原110项历史、36项类型化证明及迟到Action独立夹具等必要实跑；银行一分钱/资金守恒、范围权限、目标证明、规则、恢复、来源保留",
+      "minimumEvidence": "逐项映射、实际测试和原始证据",
+      "scenarioIds": [
+        "HISTORY",
+        "RECOVERY",
+        "DEVICE",
+        "PATH"
+      ],
+      "verificationMethod": "按累计映射逐项登记实际执行或明确允许的历史引用，运行原样110项、类型化36项、迟到 Action 及所有适用变体，核对关键缺陷回归和原始业务证据。",
+      "guideSource": {
+        "path": "docs/GASS_Stage6.1_AI独立验收指南.md",
+        "line": 37
+      }
+    },
+    {
+      "id": "S61-R04",
+      "class": "A",
+      "required": true,
+      "applies": "ALWAYS",
+      "passCriteria": "核对阶段6 S5-C01/S6-C01/S6-C02原 N/A，真实外部LLM/业务MCP不新增；Mock/SDK本地协议、本地MCP及安全回归保留，不伪装真实模型",
+      "minimumEvidence": "配置、调用/协议证据、原批准",
+      "scenarioIds": [
+        "HISTORY"
+      ],
+      "verificationMethod": "核对三个原不适用批准及未使用真实服务。实际执行确定性 Mock、AgentScope 本地协议、本地 MCP 和安全/异常回归，保存配置、协议与结果。",
+      "guideSource": {
+        "path": "docs/GASS_Stage6.1_AI独立验收指南.md",
+        "line": 38
+      }
+    },
+    {
+      "id": "S61-G03",
+      "class": "B",
+      "required": true,
+      "applies": "ALWAYS",
+      "passCriteria": "负责人实际查看/操作原型与正式候选四种主要状态并确认布局/交互（不是开发AI自评），视觉偏差已解决或明示批准",
+      "minimumEvidence": "负责人独立确认、候选截图/操作记录",
+      "scenarioIds": [
+        "VISUAL"
+      ],
+      "verificationMethod": "负责人于 A 检查点审阅布局，正式候选对四种业务状态实际进行鼠标及键盘操作。独立核对人员、候选、环境、截图和批准记录。",
+      "guideSource": {
+        "path": "docs/GASS_Stage6.1_AI独立验收指南.md",
+        "line": 39
+      }
+    }
+  ],
+  "freeze": {
+    "approvedAt": "2026-12-03T16:40:41.4828456+08:00",
+    "frozenAt": "2026-12-03T16:41:44.199214+08:00",
+    "approvedDraftSha256": "67c865e1be81d618828b687f4081dda69b5c07173245c08e57fc6b687b3b16ca",
+    "approvedPreparationCommit": "85ce81b359666b15c39a6ce1ccbe0114f42689e6",
+    "approvedCheckpoint": "6.1A",
+    "approvalRecord": "docs/development/acceptance/stage-06-1/owner-approval.json",
+    "independentApprovalRecordId": "stage-06-1/owner-approval.json",
+    "approvalReceiptProtocol": "Match the separately held owner record digest to the repository copy."
+  }
+}
