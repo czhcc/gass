@@ -6,10 +6,13 @@ import {
   onMounted,
   nextTick,
   ref,
+  watch,
 } from "vue";
 import { api, ApiError } from "../api";
 import { mergeEvents } from "../playback";
 import RunWorkbench from "./RunWorkbench.vue";
+import ObjectiveContractView from "./ObjectiveContractView.vue";
+import SimulationWorkbench from "./simulation-workbench/SimulationWorkbench.vue";
 import KnowledgeWorkbench from "./KnowledgeWorkbench.vue";
 import ObjectProvenance from "./ObjectProvenance.vue";
 import CausalTrace from "./CausalTrace.vue";
@@ -30,12 +33,22 @@ import type {
   Run,
   RunEvent,
   RunState,
+  Scenario,
   TaskRecord,
   Workbench, ReasoningRequest, EventCoordinate,
 } from "../types";
 const Graph = defineAsyncComponent(() => import("./Graph.vue"));
 const Comparison = defineAsyncComponent(() => import("./Comparison.vue"));
-const props = defineProps<{ lang: Lang; initialId?: string }>();
+const props = defineProps<{ lang: Lang; initialId?: string; workbenchMode?: boolean; scenarios?: Scenario[] }>();
+const emit = defineEmits<{ selectRun: [runId: string] }>();
+const labelFor = (zh: string, en: string) => props.lang === "zh" ? zh : en;
+const workbenchUi = ref<InstanceType<typeof SimulationWorkbench>>();
+const timelineStrip = ref<HTMLElement>();
+const loadingRun = ref(false);
+const loadingFrame = ref(false);
+const frameError = ref(false);
+const connectionStatus = ref<"idle" | "connecting" | "connected" | "reconnecting">("idle");
+const branchRows = ref<{ run_id: string; parent_run_id?: string; label: string }[]>([]);
 const actionCatalog = ref<ActionCatalog>();
 const tasks = ref<TaskRecord[]>([]);
 const eventDetailsTarget = ref<HTMLElement>();
@@ -76,7 +89,17 @@ let source: EventSource | undefined,
   revision = 0,
   liveRevision = 0,
   disposed = false;
-let refreshLive: (() => void) | undefined;
+let refreshLive: (() => Promise<void> | undefined) | undefined;
+let runReads: AbortController | undefined;
+let replayRead: AbortController | undefined;
+let streamRetry: ReturnType<typeof setTimeout> | undefined;
+
+function closeStream() {
+  clearTimeout(streamRetry);
+  streamRetry = undefined;
+  source?.close();
+  source = undefined;
+}
 const t = computed(() =>
   props.lang === "zh"
     ? {
@@ -183,6 +206,15 @@ const eventScope = ref('key');
 const eventContext = computed(() => ({ events: events.value, agents: agents.value, entities: state.value?.entities ?? [], relations: state.value?.relations ?? [], catalog: actionCatalog.value }));
 const eventDescriptions = computed(() => new Map(events.value.map(event => [event.sequence, describeEvent(event, eventContext.value, props.lang)])));
 const timelineEvents = computed(() => eventScope.value === 'all' ? events.value : events.value.filter(isKeyEvent));
+watch(cursor, () => {
+  const strip = timelineStrip.value;
+  const selectedEvent = strip?.querySelector<HTMLElement>('button[aria-pressed="true"]');
+  if (!strip || !selectedEvent) return;
+  const visible = strip.getBoundingClientRect();
+  const item = selectedEvent.getBoundingClientRect();
+  if (item.right > visible.right) strip.scrollLeft += item.right - visible.right + 8;
+  else if (item.left < visible.left) strip.scrollLeft += item.left - visible.left - 8;
+}, { flush: "post" });
 const highlight = computed(() => {
   const p = [...shownEvents.value]
     .reverse()
@@ -213,6 +245,24 @@ const graphWorld = computed(() =>
       }
     : undefined,
 );
+const scenario = computed(() => props.scenarios?.find(item => item.id === info.value?.scenarioId));
+const branchFamily = computed(() => {
+  const current = branchRows.value.find(item => item.run_id === selected.value);
+  return branchRows.value.filter(item => item.run_id === selected.value || item.parent_run_id === selected.value
+    || (!!current?.parent_run_id && item.parent_run_id === current.parent_run_id));
+});
+const workbenchConnection = computed(() => ({
+  idle: labelFor("未连接", "Disconnected"),
+  connecting: labelFor("连接中", "Connecting"),
+  connected: t.value.connected,
+  reconnecting: t.value.reconnecting,
+}[connectionStatus.value]));
+const shownRound = computed(() => {
+  if (live.value) return workbench.value?.round ?? info.value?.step;
+  return [...shownEvents.value].reverse().find(event => typeof event.payload.round === "number")?.payload.round;
+});
+const publicReview = computed(() => [...shownEvents.value].reverse().find(event => event.eventType === "OBJECTIVE_REVIEWED"));
+const taskCount = computed(() => tasks.value.filter(task => task.createdSequence <= cursor.value).length);
 const readOnly = computed(() => info.value?.status === 'READ_ONLY');
 const terminal = computed(
   () =>
@@ -249,8 +299,8 @@ const allowed = computed(
 const { playing, speed, stopPlayback, play } = usePlayback(cursor, maxSequence, seek, () => disposed);
 async function listRuns() {
   runs.value = await api<Run[]>("/runs");
-  const branches =
-    await api<Array<{ run_id: string; label: string }>>("/branches");
+  const branches = await api<typeof branchRows.value>("/branches");
+  branchRows.value = branches;
   branchLabels.value = Object.fromEntries(
     branches.map((b) => [b.run_id, b.label]),
   );
@@ -263,8 +313,16 @@ async function loadRun() {
   seekRevision++;
   causalRevision++;
   inheritedFrame.value = undefined;
-  source?.close();
+  closeStream();
+  runReads?.abort();
+  replayRead?.abort();
+  const reads = new AbortController();
+  runReads = reads;
+  const read = <T,>(tail = "") => api<T>(path + tail, "GET", undefined, {}, reads.signal);
   refreshLive = undefined;
+  loadingFrame.value = false;
+  frameError.value = false;
+  live.value = true;
   stopPlayback();
   comparison.value = undefined;
   error.value = "";
@@ -280,7 +338,9 @@ async function loadRun() {
   events.value = [];
   baselineIds.value = [];
   connection.value = "";
+  connectionStatus.value = runId ? "connecting" : "idle";
   cursor.value = 0;
+  loadingRun.value = !!runId;
   if (!runId) return;
 
   let grantRevision = 0;
@@ -288,9 +348,9 @@ async function loadRun() {
     const ticket = ++liveRevision;
     const grantAtRead = grantRevision;
     void Promise.all([
-      api<Workbench>(path + '/workbench'),
-      api<ReasoningRequest[]>(path + '/reasoning-requests'),
-      api<TaskRecord[]>(path + '/tasks'),
+      read<Workbench>('/workbench'),
+      read<ReasoningRequest[]>('/reasoning-requests'),
+      read<TaskRecord[]>('/tasks'),
     ]).then(([metadata, requestList, taskList]) => {
       if (!active() || liveRevision !== ticket || grantAtRead !== grantRevision) return;
       if (metadata?.runId === runId) workbench.value = metadata;
@@ -339,7 +399,7 @@ async function loadRun() {
     append(batch);
   }
   function backfill() {
-    if (reconcile || !active()) return;
+    if (reconcile || !active()) return reconcile;
     let consideredThrough = observedThrough;
     let catalogGrant = grantRevision;
     reconcile = (async () => {
@@ -347,7 +407,7 @@ async function loadRun() {
         do {
           const after = maxSequence.value;
           consideredThrough = observedThrough;
-          const batch = await api<RunEvent[]>(path + '/events?after=' + after);
+          const batch = await read<RunEvent[]>('/events?after=' + after);
           if (!active()) return;
           for (const event of batch) if (event.runId === runId && event.sequence > maxSequence.value) buffered.set(event.sequence, event);
           drain();
@@ -355,7 +415,7 @@ async function loadRun() {
         } while (maxSequence.value < observedThrough || maxSequence.value % 2000 === 0);
         catalogGrant = grantRevision;
         const [current, run, catalog] = await Promise.all([
-          api<RunState>(path + '/state'), api<Run>(path), api<ActionCatalog>(path + '/action-capabilities'),
+          read<RunState>('/state'), read<Run>(), read<ActionCatalog>('/action-capabilities'),
         ]);
         if (!active()) return;
         if (live.value && current.runId === runId && current.version >= (state.value?.version ?? 0)
@@ -366,22 +426,31 @@ async function loadRun() {
         }
         if (grantRevision === catalogGrant && catalog?.version >= (state.value?.version ?? 0)) actionCatalog.value = catalog;
         readLive();
-        if (!reconnecting) connection.value = t.value.connected;
+        if (!reconnecting) {
+          connection.value = t.value.connected;
+          connectionStatus.value = "connected";
+        }
       } catch {
-        if (active()) connection.value = t.value.reconnecting;
+        if (active()) {
+          connection.value = t.value.reconnecting;
+          connectionStatus.value = "reconnecting";
+        }
       } finally {
         reconcile = undefined;
         if (active() && (grantRevision !== catalogGrant || observedThrough > consideredThrough && maxSequence.value < observedThrough)) backfill();
       }
     })();
+    return reconcile;
   }
 
   try {
     const [r, a, e, s, baseline, catalog, taskList] = await Promise.all([
-      api<Run>(path), api<Agent[]>(path + '/agents'), api<RunEvent[]>(path + '/events'), api<RunState>(path + '/state'),
-      api<RunState>(path + '/replay?sequence=0'), api<ActionCatalog>(path + '/action-capabilities'), api<TaskRecord[]>(path + '/tasks'),
+      read<Run>(), read<Agent[]>('/agents'), read<RunEvent[]>('/events'), read<RunState>('/state'),
+      read<RunState>('/replay?sequence=0'), read<ActionCatalog>('/action-capabilities'), read<TaskRecord[]>('/tasks'),
     ]);
     if (!active()) return;
+    if (r.id !== runId || s.runId !== runId || baseline.runId !== runId)
+      throw new Error(labelFor("服务返回的运行身份不一致", "The service returned a mismatched run"));
     info.value = r;
     actionCatalog.value = catalog;
     agents.value = a;
@@ -397,10 +466,12 @@ async function loadRun() {
       intervention.value.actionType = previousAgent?.allowedActions[0] ?? "";
     readLive();
     refreshLive = backfill;
-    if (typeof EventSource !== 'undefined') {
-      source = new EventSource('/api' + path + '/stream?after=' + maxSequence.value);
-      source.addEventListener('simulation', message => {
-        if (!active()) return;
+    function connectStream() {
+      if (!active() || typeof EventSource === 'undefined') return;
+      const stream = new EventSource('/api' + path + '/stream?after=' + maxSequence.value);
+      source = stream;
+      stream.addEventListener('simulation', message => {
+        if (!active() || source !== stream) return;
         let event: RunEvent;
         try { event = JSON.parse((message as MessageEvent).data) as RunEvent; }
         catch { return; }
@@ -419,21 +490,39 @@ async function loadRun() {
           backfill();
         else if (/^(REASONING_REQUEST_|KNOWLEDGE_|MASTER_TASK_|SUBTASK_|RULE_)/.test(event.eventType)) readLive();
       });
-      source.onopen = () => {
-        if (!active()) return;
+      stream.onopen = () => {
+        if (!active() || source !== stream) return;
         const recovered = reconnecting;
         reconnecting = false;
         connection.value = t.value.connected;
+        connectionStatus.value = "connected";
         if (recovered || events.value.length === 2000) backfill();
       };
-      source.onerror = () => {
-        if (!active()) return;
+      stream.onerror = () => {
+        if (!active() || source !== stream) return;
         reconnecting = true;
         connection.value = t.value.reconnecting;
+        connectionStatus.value = "reconnecting";
+        if (props.workbenchMode && stream.readyState === EventSource.CLOSED && streamRetry === undefined) {
+          streamRetry = setTimeout(() => {
+            streamRetry = undefined;
+            if (active() && source === stream) {
+              stream.close();
+              connectStream();
+            }
+          }, 1500);
+        }
       };
     }
+    if (typeof EventSource !== "undefined") connectStream();
+    else connectionStatus.value = "idle";
   } catch (e) {
-    if (active()) error.value = String(e);
+    if (active()) {
+      error.value = String(e);
+      connectionStatus.value = "idle";
+    }
+  } finally {
+    if (active()) loadingRun.value = false;
   }
 }
 let seekRevision = 0;
@@ -443,22 +532,44 @@ async function seek(sequence: number, stop = true) {
   inheritedFrame.value = undefined;
   const ticket = ++seekRevision;
   const id = selected.value;
+  replayRead?.abort();
+  replayRead = new AbortController();
   live.value = false;
+  loadingFrame.value = true;
+  frameError.value = false;
+  error.value = "";
   cursor.value = Math.max(0, Math.min(maxSequence.value, sequence));
   try {
     const s = await api<RunState>(
-      "/runs/" + id + "/replay?sequence=" + cursor.value,
+      "/runs/" + encodeURIComponent(id) + "/replay?sequence=" + cursor.value,
+      "GET", undefined, {}, replayRead.signal,
     );
     if (ticket === seekRevision && id === selected.value && !disposed) {
+      if (s.runId !== id) throw new Error(labelFor("回放快照的运行身份不一致", "The replay snapshot belongs to another run"));
       state.value = s;
       selectedEntityId.value = "";
       selectedRelationId.value = "";
     }
   } catch (e) {
-    if (ticket === seekRevision && id === selected.value && !disposed) error.value = String(e);
+    if (ticket === seekRevision && id === selected.value && !disposed) {
+      error.value = String(e);
+      frameError.value = true;
+    }
+  } finally {
+    if (ticket === seekRevision && id === selected.value && !disposed) loadingFrame.value = false;
   }
 }
+function selectRun(id: string) {
+  selected.value = id;
+  emit("selectRun", id);
+  void loadRun();
+}
+function chooseTimelineEvent(sequence: number) {
+  workbenchUi.value?.inspectEvent();
+  void seek(sequence);
+}
 async function showObjectiveEvidence(sequence: number) {
+  workbenchUi.value?.inspectEvent();
   await seek(sequence);
   await nextTick();
   eventDetailsTarget.value?.scrollIntoView?.({ block: 'start' });
@@ -472,7 +583,8 @@ async function showCausalEvent(point: EventCoordinate) {
   const ticket = ++causalRevision;
   try {
     const query = new URLSearchParams({ origin: point.runId, sequence: String(point.sequence) });
-    const snapshot = await api<RunState>('/runs/' + encodeURIComponent(runId) + '/causal-snapshot?' + query);
+    const snapshot = await api<RunState>('/runs/' + encodeURIComponent(runId) + '/causal-snapshot?' + query,
+      'GET', undefined, {}, runReads?.signal);
     if (ticket === causalRevision && selected.value === runId && snapshot.runId === point.runId)
       inheritedFrame.value = { point, state: snapshot };
   } catch (cause) {
@@ -480,19 +592,23 @@ async function showCausalEvent(point: EventCoordinate) {
   }
 }
 async function command(action: string) {
+  if (busy.value) return;
+  const runId = selected.value;
   busy.value = true;
   error.value = "";
   try {
     await api(
-      "/runs/" + selected.value + "/" + action,
+      "/runs/" + encodeURIComponent(runId) + "/" + action,
       "POST",
       {},
       action === "step" ? { "Idempotency-Key": crypto.randomUUID() } : {},
     );
-    await loadRun();
+    if (disposed || selected.value !== runId) return;
+    if (props.workbenchMode && refreshLive) await refreshLive();
+    else await loadRun();
     await listRuns();
   } catch (e) {
-    error.value = String(e);
+    if (!disposed && selected.value === runId) error.value = String(e);
   } finally {
     busy.value = false;
   }
@@ -509,6 +625,7 @@ async function fork() {
     );
     await listRuns();
     selected.value = child.id;
+    emit("selectRun", child.id);
     label.value = "";
     await loadRun();
   } catch (e) {
@@ -571,10 +688,12 @@ async function executeObjectAction(input: ObjectActionInput) {
   finally { busy.value = false; }
 }
 function selectEntity(id: string) {
+  if (id) workbenchUi.value?.inspectObject();
   selectedEntityId.value = id;
   selectedRelationId.value = '';
 }
 function selectRelation(id: string) {
+  if (id) workbenchUi.value?.inspectObject();
   selectedRelationId.value = id;
   selectedEntityId.value = '';
 }
@@ -635,30 +754,239 @@ async function deleteRun() {
   }
 }
 onMounted(async () => {
+  const generation = revision;
   try {
     await listRuns();
-    if (!runs.value.some(run => run.id === selected.value)) selected.value = runs.value[0]?.id ?? "";
+    if (disposed || generation !== revision) return;
+    if (!props.workbenchMode && !runs.value.some(run => run.id === selected.value))
+      selected.value = runs.value[0]?.id ?? "";
     await loadRun();
   } catch (e) {
     error.value = String(e);
   }
 });
+watch(() => props.initialId, (next) => {
+  if (next === selected.value || (!next && !selected.value)) return;
+  selected.value = next ?? (props.workbenchMode ? "" : runs.value[0]?.id ?? "");
+  void loadRun();
+});
 onBeforeUnmount(() => {
   disposed = true;
   revision++;
   seekRevision++;
-  source?.close();
+  causalRevision++;
+  closeStream();
+  runReads?.abort();
+  replayRead?.abort();
   stopPlayback();
 });
 </script>
 <template>
-  <section :inert="deletionId !== null ? true : undefined" class="space-y-5">
+<SimulationWorkbench v-if="workbenchMode" ref="workbenchUi" :lang="lang" :run-id="info?.id"
+    :version="loadingFrame || frameError ? undefined : state?.version" :sequence="cursor" :live="live">
+    <template #controls>
+      <select :aria-label="t.run" :value="selected" :disabled="busy" @change="selectRun(($event.target as HTMLSelectElement).value)">
+        <option value="">{{ labelFor('选择运行 / 分支', 'Select run / branch') }}</option>
+        <option v-for="run in runs" :key="run.id" :value="run.id">
+          {{ branchLabels[run.id] ?? scenarios?.find(item => item.id === run.scenarioId)?.name ?? run.id.slice(0, 8) }}
+          · {{ run.id.slice(0, 8) }}
+        </option>
+        <option v-if="selected && !runs.some(run => run.id === selected)" :value="selected">{{ selected }}</option>
+      </select>
+      <button type="button" :disabled="!selected || busy || loadingRun" @click="loadRun">{{ t.refresh }}</button>
+      <button type="button" class="workbench-emphasis" :disabled="busy || !live || !info || info.status !== 'PAUSED'" @click="command('step')">{{ t.compute }}</button>
+      <button type="button" :disabled="busy || !live || !info || info.status !== 'PAUSED'" @click="command('resume')">{{ t.resume }}</button>
+      <button type="button" :disabled="busy || !live || info?.status !== 'RUNNING'" @click="command('pause')">{{ t.pause }}</button>
+      <button type="button" :disabled="busy || !live || !info || terminal || readOnly" @click="command('stop')">{{ t.stop }}</button>
+    </template>
+    <template #status>
+      <span v-if="info" class="wb-status wb-run">{{ info.status }}</span>
+      <span class="wb-status" :title="t.time">T{{ loadingFrame || frameError ? '—' : state?.simulationTime ?? '—' }}</span>
+      <span class="wb-status" :title="t.version">v{{ loadingFrame || frameError ? '—' : state?.version ?? '—' }}</span>
+      <span class="wb-status">{{ labelFor('轮次', 'Round') }} {{ shownRound ?? '—' }}</span>
+      <span class="wb-status">{{ labelFor('事件', 'Event') }} #{{ cursor }}</span>
+      <span v-if="live && workbench?.queueState" class="wb-status" :title="labelFor('待处理事件 / 规则 / 研判', 'Pending events / rules / reasoning')">
+        {{ workbench.queueState }} · {{ workbench.pendingEvents }}/{{ workbench.pendingRules }}/{{ workbench.pendingReasoning }}
+      </span>
+      <span v-if="live && workbench?.awaitingKnowledgeApproval" class="wb-status wb-attention">{{ labelFor('待知识审批', 'Approval pending') }}</span>
+      <span v-if="live && workbench?.awaitingKnowledgeApproval === false" class="wb-status">{{ labelFor('无待审批', 'No approval pending') }}</span>
+      <span v-if="live && workbench?.coverage" class="wb-status">{{ labelFor('覆盖修订', 'Coverage rev.') }} {{ workbench.coverage.revision }}</span>
+      <span class="wb-status" :class="{ 'wb-attention': connectionStatus === 'reconnecting' }" role="status">{{ workbenchConnection }}</span>
+    </template>
+    <template #errors>
+      <p v-if="error" class="wb-error" role="alert">{{ error }}</p>
+    </template>
+    <template #scenario>
+      <div v-if="info" class="wb-stack">
+        <div>
+          <p class="wb-eyebrow">{{ labelFor('当前场景', 'Current scenario') }}</p>
+          <p class="wb-strong">{{ scenario?.name ?? info.scenarioId }}</p>
+        </div>
+        <div v-if="info.objective">
+          <p class="wb-eyebrow">{{ labelFor('推演目标', 'Objective') }}</p>
+          <p class="wb-clamp">{{ info.objective }}</p>
+          <details class="wb-details">
+            <summary>{{ labelFor('目标全文与分析范围', 'Full objective and scope') }}</summary>
+            <p class="wb-full">{{ info.objective }}</p>
+            <ObjectiveContractView v-if="workbench?.evaluationPolicy?.objectiveContract"
+              :contract="workbench.evaluationPolicy.objectiveContract" :lang="lang" frozen />
+            <p v-else class="wb-muted">{{ labelFor('暂无可用的冻结目标契约', 'No frozen objective contract is available') }}</p>
+          </details>
+        </div>
+        <details class="wb-details">
+          <summary>{{ labelFor('运行与冻结规则', 'Run details and frozen rules') }}</summary>
+          <p class="wb-full">{{ info.id }}</p>
+          <p v-if="scenario?.scheduling">{{ scenario.scheduling.mode }} · {{ scenario.scheduling.timeUnit }}</p>
+          <ul v-if="workbench?.frozenRules?.length" class="wb-full">
+            <li v-for="rule in workbench.frozenRules" :key="rule.id">{{ rule.name ?? rule.id }} · v{{ rule.revision }}</li>
+          </ul>
+        </details>
+        <div>
+          <p class="wb-eyebrow">{{ t.branch }}</p>
+          <ul v-if="branchFamily.length" class="wb-branches">
+            <li v-for="branch in branchFamily" :key="branch.run_id">
+              <button type="button" :aria-pressed="branch.run_id === selected" :disabled="busy || branch.run_id === selected"
+                @click="selectRun(branch.run_id)">{{ branch.label || branch.run_id }}</button>
+            </li>
+          </ul>
+          <p v-else class="wb-muted">{{ labelFor('当前运行没有关联分支', 'No related branches for this run') }}</p>
+        </div>
+      </div>
+      <a v-else href="#/scenarios">{{ labelFor('打开场景配置', 'Open scenarios') }}</a>
+    </template>
+    <template #canvas>
+      <div class="wb-canvas-title">
+        <h3>{{ labelFor('运行图谱', 'Run graph') }}</h3>
+        <span class="wb-status" :class="{ 'wb-attention': !live }">
+          {{ live ? (readOnly ? labelFor('只读运行', 'Read-only run') : labelFor('实时状态', 'Live state')) : t.history }}
+        </span>
+        <span v-if="state && !loadingFrame && !frameError" class="wb-muted">
+          {{ state.entities.length }} {{ labelFor('对象', 'objects') }} · {{ state.relations.length }} {{ labelFor('关系', 'relations') }}
+        </span>
+        <button v-if="!live" class="wb-return-live" :disabled="loadingRun" @click="loadRun">{{ t.live }}</button>
+      </div>
+      <div v-if="loadingRun || loadingFrame" class="wb-placeholder" role="status">{{ labelFor('正在读取运行快照…', 'Loading the run snapshot…') }}</div>
+      <div v-else-if="frameError" class="wb-placeholder">{{ labelFor('无法读取该历史快照', 'This historical snapshot could not be loaded') }}</div>
+      <div v-else-if="state && !state.entities.length && !state.relations.length" class="wb-placeholder">
+        {{ labelFor('图谱中暂无对象或关系。', 'This graph has no objects or relationships.') }}
+      </div>
+      <Graph v-else-if="graphWorld" :key="selected" class="wb-graph-fill" workbench :world="graphWorld" :lang="lang"
+        :highlight-id="selectedEntityId || selectedRelationId || highlight" :baseline-ids="baselineIds"
+        @select="selectEntity" @relation="selectRelation" />
+      <div v-else class="wb-placeholder">{{ selected ? labelFor('运行状态暂不可用', 'Run state unavailable') : t.none }}</div>
+    </template>
+    <template #summary>
+      <div v-if="info" class="wb-stack">
+        <p class="wb-eyebrow">{{ labelFor('运行结果', 'Run outcome') }}</p>
+        <p v-if="live" class="wb-strong">{{ terminationSummary || runStatus(info) }}</p>
+        <p v-else class="wb-strong">{{ t.history }} · #{{ cursor }}</p>
+        <p v-if="publicReview?.payload.status" class="wb-muted">
+          {{ labelFor('公开研判状态', 'Public review status') }} · {{ publicReview.payload.status }}
+        </p>
+        <details v-if="info.objective && !loadingFrame && !frameError" class="wb-details">
+          <summary>{{ labelFor('评价与研判详情', 'Evaluation and review details') }}</summary>
+          <ObjectiveResult :objective="info.objective" :max-steps="info.maxSteps" :events="shownEvents"
+            :titles="eventDescriptions" :lang="lang" :context="eventContext" @evidence="showObjectiveEvidence" />
+        </details>
+        <button v-if="latest" type="button" class="wb-event-link" @click="workbenchUi?.inspectEvent()">
+          #{{ latest.sequence }} {{ eventDescriptions.get(latest.sequence)?.title }}
+        </button>
+      </div>
+      <p v-else class="wb-muted">{{ t.none }}</p>
+    </template>
+    <template #tasks>
+      <div v-if="state && !loadingFrame && !frameError" class="wb-stack">
+        <p class="wb-eyebrow">{{ labelFor('当前时点任务', 'Tasks at this position') }} · {{ taskCount }}</p>
+        <HierarchyTrace :tasks="tasks" :events="events" :agents="agents" :cursor="cursor" :lang="lang"
+          :entities="state.entities" :relations="state.relations" :catalog="live ? actionCatalog : undefined"
+          :hide-outcome="!!info?.objective" @evidence="showObjectiveEvidence" />
+        <details v-if="workbench" class="wb-details">
+          <summary>{{ labelFor('研判请求与运行元数据', 'Reasoning requests and run metadata') }}</summary>
+          <RunWorkbench :metadata="workbench" :requests="requests" :lang="lang" :live="live" :sequence="cursor" @event="showObjectiveEvidence" />
+        </details>
+      </div>
+    </template>
+    <template #objects>
+      <div v-if="state && !loadingFrame && !frameError" class="wb-stack">
+        <label class="wb-field">{{ labelFor('选择对象', 'Select object') }}
+          <select :value="selectedEntityId" @change="selectEntity(($event.target as HTMLSelectElement).value)">
+            <option value="">—</option>
+            <option v-for="entity in state.entities" :key="entity.id" :value="entity.id">{{ entity.name }} · {{ entity.id }}</option>
+          </select>
+        </label>
+        <label class="wb-field">{{ labelFor('选择关系', 'Select relation') }}
+          <select :value="selectedRelationId" @change="selectRelation(($event.target as HTMLSelectElement).value)">
+            <option value="">—</option>
+            <option v-for="edge in state.relations" :key="edge.id" :value="edge.id">{{ edge.relationType }} · {{ edge.id }}</option>
+          </select>
+        </label>
+        <template v-if="selectedEntity">
+          <EntityDetails :entity="selectedEntity" :lang="lang" :catalog="live ? actionCatalog : undefined" :live="live" />
+          <ObjectProvenance :run-id="selected" :object-id="selectedEntity.id" :lang="lang"
+            :sequence="live ? undefined : cursor" :refresh="live ? workbench?.eventSequence : undefined" />
+        </template>
+        <template v-else-if="selectedRelation">
+          <p>{{ selectedRelation.sourceId }} → {{ selectedRelation.targetId }}</p>
+          <p>{{ selectedRelation.relationType }} · {{ selectedRelation.enabled ? labelFor('已启用', 'Enabled') : labelFor('已禁用', 'Disabled') }}</p>
+          <ObjectProvenance :run-id="selected" :object-id="'relation:' + selectedRelation.id" :lang="lang"
+            :sequence="live ? undefined : cursor" :refresh="live ? workbench?.eventSequence : undefined" />
+        </template>
+      </div>
+    </template>
+    <template #evidence>
+      <div v-if="latest" ref="eventDetailsTarget" class="wb-stack">
+        <EventDetails :event="latest" :context="eventContext" :lang="lang"
+          :frozen-rules="workbench?.runId === latest.runId ? workbench?.frozenRules : undefined" />
+        <CausalTrace :run-id="selected" :sequence="latest.sequence" :lang="lang" @event="showCausalEvent" />
+        <details v-if="inheritedFrame" class="wb-details">
+          <summary>{{ labelFor('授权祖先快照', 'Authorized ancestor snapshot') }} #{{ inheritedFrame.point.sequence }}</summary>
+          <p>T{{ inheritedFrame.state.simulationTime }} · v{{ inheritedFrame.state.version }}</p>
+          <pre>{{ JSON.stringify({ entities: inheritedFrame.state.entities, relations: inheritedFrame.state.relations }, null, 2) }}</pre>
+        </details>
+      </div>
+      <p v-else class="wb-muted">{{ t.empty }}</p>
+    </template>
+    <template #knowledge>
+      <KnowledgeWorkbench v-if="workbench?.coverage && live && state && !readOnly" :key="selected" :run-id="selected"
+        :version="state.version" :lang="lang" :event-sequence="workbench.eventSequence"
+        :coverage-revision="workbench.coverage.revision" @updated="refreshLive?.()" />
+      <p v-else class="wb-muted">{{ !live || readOnly
+        ? labelFor('只读视图不可操作知识审批', 'Knowledge approval is unavailable in read-only views')
+        : labelFor('当前运行没有可用的知识审批信息', 'No knowledge approval information is available for this run') }}</p>
+    </template>
+    <template #timeline>
+      <div class="wb-timeline-tools">
+        <h3>{{ t.events }}</h3>
+        <button type="button" :disabled="cursor === 0" @click="seek(cursor - 1)">{{ t.prev }}</button>
+        <button type="button" :disabled="maxSequence === 0" @click="play">{{ playing ? t.pauseReplay : t.play }}</button>
+        <button type="button" :disabled="cursor >= maxSequence" @click="seek(cursor + 1)">{{ t.next }}</button>
+        <select :aria-label="t.speed" v-model.number="speed"><option :value="1">1x</option><option :value="2">2x</option><option :value="4">4x</option></select>
+        <label class="wb-slider">{{ t.position }} #{{ cursor }} / {{ maxSequence }}
+          <input type="range" min="0" :max="maxSequence" :value="cursor" :disabled="maxSequence === 0"
+            @input="seek(Number(($event.target as HTMLInputElement).value))" />
+        </label>
+        <select v-model="eventScope" :aria-label="labelFor('事件范围', 'Event scope')">
+          <option value="key">{{ labelFor('关键事件', 'Key events') }}</option>
+          <option value="all">{{ labelFor('全部事件', 'All events') }}</option>
+        </select>
+      </div>
+      <div ref="timelineStrip" class="wb-events" :aria-label="labelFor('事件列表', 'Event list')">
+        <button v-for="event in timelineEvents" :key="event.sequence" type="button" :aria-pressed="event.sequence === cursor"
+          @click="chooseTimelineEvent(event.sequence)">
+          <span class="wb-event-coordinate">T{{ event.simulationTime }} · #{{ event.sequence }}</span>
+          <span>{{ eventDescriptions.get(event.sequence)?.title }}</span>
+        </button>
+        <p v-if="!timelineEvents.length" class="wb-muted">{{ t.empty }}</p>
+      </div>
+    </template>
+  </SimulationWorkbench>
+  <section v-else :inert="deletionId !== null ? true : undefined" class="space-y-5">
     <div class="panel">
       <div class="flex flex-wrap items-end gap-4">
         <h2 class="mr-auto text-xl font-semibold">{{ t.title }}</h2>
         <label class="min-w-64"
           >{{ t.run
-          }}<select ref="runSelect" :disabled="busy" :aria-label="t.run" v-model="selected" @change="loadRun">
+          }}<select ref="runSelect" :disabled="busy" :aria-label="t.run" v-model="selected" @change="selectRun(selected)">
             <option v-for="run in runs" :key="run.id" :value="run.id">
               {{ branchLabels[run.id] ?? run.id.slice(0, 8) }} ·
               {{ runStatus(run) }}
@@ -982,3 +1310,33 @@ onBeforeUnmount(() => {
     </div>
   </Teleport>
 </template>
+
+<style scoped>
+.wb-status { display: inline-block; padding: 2px 6px; border-radius: 4px; background: #203148; color: #d3e2f5; white-space: nowrap; }
+.wb-run { color: #96e7c4; }
+.wb-attention { color: #ffd599; }
+.wb-error { border: 1px solid #855555; border-radius: 6px; background: #321f29; padding: 6px 10px; overflow-wrap: anywhere; }
+.wb-stack { display: grid; gap: 12px; }
+.wb-eyebrow { color: #9db0c9; font-size: 12px; margin-bottom: 4px; }
+.wb-strong { font-size: 15px; font-weight: 650; }
+.wb-muted { color: #a1b2c6; }
+.wb-clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.wb-full { margin-block: 6px; overflow-wrap: anywhere; white-space: pre-line; }
+.wb-details { padding: 7px 0; border-top: 1px solid #354b66; }
+.wb-details > summary { color: #b8d4fd; cursor: pointer; }
+.wb-branches { display: grid; gap: 5px; }
+.wb-branches button { text-align: left; overflow-wrap: anywhere; }
+.wb-canvas-title { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 8px 10px; background: #131d2b; border-bottom: 1px solid #2d4159; }
+.wb-canvas-title h3, .wb-timeline-tools h3 { font-weight: 650; margin-right: 4px; }
+.wb-placeholder { flex: 1; display: grid; place-items: center; text-align: center; padding: 12px; color: #a1b2c6; }
+.wb-return-live { margin-left: auto; }
+.wb-graph-fill { flex: 1; min-height: 0; }
+.wb-field { display: grid; gap: 3px; }
+.wb-event-link { text-align: left; }
+.wb-timeline-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+.wb-slider { display: flex; flex: 1; align-items: center; gap: 6px; white-space: nowrap; }
+.wb-slider input { min-width: 45px; margin: 0; padding: 0; border: 0; accent-color: #77b2ff; }
+.wb-events { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(116px, max-content); gap: 5px; flex: 1; align-content: start; overflow: auto; margin-top: 8px; padding: 4px; }
+.wb-events button { display: grid; text-align: left; gap: 4px; max-width: 180px; white-space: normal; }
+.wb-event-coordinate { color: #a7c9f9; font-size: 11px; font-variant-numeric: tabular-nums; }
+</style>

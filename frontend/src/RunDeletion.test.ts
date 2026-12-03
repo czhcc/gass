@@ -19,7 +19,7 @@ async function setup(lang: "zh" | "en" = "en", deletion?: Promise<unknown>, ids 
     const value = url === "/api/runs" ? remaining.map(run)
       : url === "/api/branches" || url.endsWith("/events") || url.endsWith("/agents") ? []
       : url.endsWith("/state") || url.includes("/replay?")
-        ? { runId: "run-one", entities: [], relations: [], version: 0, simulationTime: 0 }
+        ? { runId: decodeURIComponent(url.split("/")[3]), entities: [], relations: [], version: 0, simulationTime: 0 }
         : run(url.split("/").at(-1)!);
     return { ok: true, json: async () => value };
   });

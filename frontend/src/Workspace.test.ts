@@ -225,10 +225,11 @@ it.each(['zh', 'en'] as const)('validates integer round limits in both creation 
   await waitFor(() => expect(fetcher).toHaveBeenCalledWith('/api/examples/information/demo', expect.objectContaining({ body: JSON.stringify({ worldId: 'w', maxSteps: 1 }) })));
 });
 
-it('keeps six sidebar destinations and limits demo operations to their own page', async () => {
+it('keeps all legacy destinations, adds the workbench before the studio, and confines demo controls', async () => {
   const { router } = await setup();
   const navigation = screen.getByRole('navigation', { name: 'Workspace navigation' });
-  expect(within(navigation).getAllByRole('link')).toHaveLength(7);
+  expect(within(navigation).getAllByRole('link').map(link => link.getAttribute('href')))
+    .toEqual(['/worlds', '/actions', '/rules', '/models', '/scenarios', '/workbench', '/studio', '/demos']);
   expect(within(navigation).getByRole('link', { name: 'Rules' }).getAttribute('href')).toBe('/rules');
   expect(within(navigation).getByRole('link', { name: 'Scenarios' }).getAttribute('aria-current')).toBe('page');
   expect(screen.queryByLabelText('Demo world')).toBeNull();
@@ -240,6 +241,11 @@ it('keeps six sidebar destinations and limits demo operations to their own page'
   await fireEvent.click(within(navigation).getByRole('link', { name: 'Simulation & replay' }));
   await screen.findByText('Run viewer');
   expect(screen.queryByLabelText('Demo world')).toBeNull();
+  await router.push('/studio?run=shared-run');
+  await waitFor(() => expect(within(navigation).getByRole('link', { name: 'Simulation Workbench' }).getAttribute('href')).toBe('/workbench?run=shared-run'));
+  await fireEvent.click(within(navigation).getByRole('link', { name: 'Simulation Workbench' }));
+  await waitFor(() => expect(router.currentRoute.value.fullPath).toBe('/workbench?run=shared-run'));
+  expect(within(navigation).getByRole('link', { name: 'Simulation & replay' }).getAttribute('href')).toBe('/studio?run=shared-run');
 });
 
 describe("scenario deletion", () => {

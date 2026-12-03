@@ -18,6 +18,14 @@ const workspace = useWorkspaceStore();
 const { worlds, models, scenarios } = storeToRefs(workspace);
 const props = defineProps<{ lang: Lang }>();
 const tab = computed(() => String(route.params.tab || "worlds"));
+const runId = computed(() => typeof route.query.run === "string" ? route.query.run : undefined);
+const navigationCollapsed = ref(false);
+const isRunTab = (item: string) => item === "studio" || item === "workbench";
+function runNavigation(run: string) {
+  if (!isRunTab(tab.value) || run === runId.value) return;
+  const query = { ...route.query, run: run || undefined };
+  void router.replace({ path: "/" + tab.value, query });
+}
 const error = ref(""),
   busy = ref(false);
 const scenarioForm = ref({ name: "", worldId: "", modelId: "", maxSteps: 5 });
@@ -71,6 +79,7 @@ let deletionTrigger: HTMLElement | null = null;
 const t = computed(() =>
   props.lang === "zh"
     ? {
+        workbench: "推演工作台",
         studio: "推演与回放",
         bankDemo: "创建银行演示",
         leakDemo: "创建泄密演示",
@@ -105,6 +114,7 @@ const t = computed(() =>
           "主 Agent 负责研判和委派；查询分析、对象操作等子 Agent 按需执行。角色、工具权限和效果条件来自场景模板。",
       }
     : {
+        workbench: "Simulation Workbench",
         studio: "Simulation & replay",
         bankDemo: "Create bank demo",
         leakDemo: "Create leak demo",
@@ -314,13 +324,15 @@ async function demo(domain: string) {
 }
 </script>
 <template>
-  <div class="workspace-layout" :inert="confirmingDeletion !== null ? true : undefined">
+  <div class="workspace-layout" :class="{ 'is-workbench': tab === 'workbench', 'navigation-collapsed': navigationCollapsed }" :inert="confirmingDeletion !== null ? true : undefined">
     <aside class="workspace-sidebar">
-    <nav class="grid gap-2" :aria-label="lang === 'zh' ? '工作台导航' : 'Workspace navigation'">
+    <button v-if="tab === 'workbench'" class="workbench-nav-toggle" :aria-expanded="!navigationCollapsed" aria-controls="workspace-navigation"
+      :aria-label="lang === 'zh' ? '全局导航' : 'Global navigation'" @click="navigationCollapsed = !navigationCollapsed">☰</button>
+    <nav id="workspace-navigation" v-show="tab !== 'workbench' || !navigationCollapsed" class="grid gap-2" :aria-label="lang === 'zh' ? '工作台导航' : 'Workspace navigation'">
       <RouterLink
-        v-for="item in ['worlds', 'actions', 'rules', 'models', 'scenarios', 'studio', 'demos'] as const"
+        v-for="item in ['worlds', 'actions', 'rules', 'models', 'scenarios', 'workbench', 'studio', 'demos'] as const"
         :key="item"
-        :to="'/' + item"
+        :to="{ path: '/' + item, query: isRunTab(item) && isRunTab(tab) && runId ? { run: runId } : {} }"
         :aria-current="tab === item ? 'page' : undefined"
         class="workspace-menu-item"
         :class="{ 'workspace-menu-active': tab === item }"
@@ -331,7 +343,7 @@ async function demo(domain: string) {
     </nav>
     </aside>
     <div class="workspace-content">
-    <p class="mb-5 text-sm text-slate-500">{{ t.note }}</p>
+    <p v-if="tab !== 'workbench'" class="mb-5 text-sm text-slate-500">{{ t.note }}</p>
     <section v-if="tab === 'demos'" class="panel mb-5 space-y-3">
       <h2 class="text-xl font-semibold">{{ t.demoWorld }}</h2>
       <label>
@@ -357,10 +369,13 @@ async function demo(domain: string) {
     </section>
     <p v-if="error" role="alert">{{ error }}</p>
     <RunStudio
-      v-if="tab === 'studio'"
-      :key="String(route.query.run ?? 'studio')"
+      v-if="isRunTab(tab)"
+      :key="tab"
       :lang="lang"
-      :initial-id="route.query.run ? String(route.query.run) : undefined"
+      :initial-id="runId"
+      :workbench-mode="tab === 'workbench'"
+      :scenarios="scenarios"
+      @select-run="runNavigation"
     /><Models v-else-if="tab === 'models'" :lang="lang" />
     <Actions v-else-if="tab === 'actions'" :lang="lang" />
     <Rules v-else-if="tab === 'rules'" :lang="lang" :worlds="worlds" />
