@@ -409,3 +409,7 @@
 #### 第六阶段验收机制收敛
 
 第六阶段仍为 **BLOCKED**。执行映射已逐项独立核对 123 项 A、28 项 B 和 3 项原批准不适用。工作台四项单会话对账、设备两项同基线分支、E2E-O 与 S6-38 四项同 Chrome 跨 JVM 恢复及迟到 Action 实际证据均已复验。两个冻结空图窗口仍缺真实合格运行。后端 216 项、前端 94 项、已登记门禁 111 项及隔离生产构建通过。原工具恢复提交 `e9a3680654a4a1047df1c53a128087da859ef68d`，独立原门禁退出 2，`nextStageAllowed=false`。[准备结论](acceptance/stage-06/finalization/revised-acceptance-readiness.md) · [修订草案与摘要](acceptance/stage-06/finalization/revised-acceptance.bundle.sha256)
+
+#### 第六阶段空图补充与修订验收准备
+
+**READY_FOR_REVISED_ACCEPTANCE_FREEZE**。两项原冻结空图窗口均经真实 Chromium、HTTP、SSE、DOM 和 SQLite 独立复验。业务准备提交 `a09f5284e6a1021864ac866e9accf38329d1557f`，修订草案 SHA-256 `fc990338676312558ecd74edfd2256f830f33fa09ac1601f37ce52951dea8d73`。后端 218 项、前端 97 项、历史 110 项、可信门禁 111 项和生产构建通过。保留原门禁 BLOCKED、退出 2 和 `nextStageAllowed=false`。进入负责人冻结审批前的准备节点。 [修订执行计划](acceptance/stage-06/finalization/revised-acceptance.draft.json) · [独立准备结论](acceptance/stage-06/finalization/revised-acceptance-readiness.md)

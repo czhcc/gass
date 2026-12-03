@@ -175,3 +175,7 @@ S6-18、S6-19、S6-20、S6-21 的 8 条原断言已在 `765aab0c495d0f27be3e922d
 ## 验收机制收敛后的准备状态
 
 **BLOCKED**。修订覆盖映射包含 123 项 A、28 项 B 和 3 项原批准不适用。按同一冻结逻辑复验工作台四个单会话差异、设备两个同源分支、四条跨两 JVM 同 Chrome 恢复和真实迟到 Action，保留全部原始证据及旧门禁拒绝。仅 `s6-11-observed`、`s6-34-i18n-keyboard-and-errors` 未找到满足原空图输入的真实历史运行，阶段准备仍缺两条强制证据。已登记原工具 18 项摘要与准备提交一致，后继工具保持独立辅助身份。原门禁独立执行报告为 BLOCKED/2、`nextStageAllowed=false`。[修订准备结论](revised-acceptance-readiness.md) · [执行映射](revised-acceptance.draft.json) · [契约摘要](revised-acceptance.bundle.sha256)
+
+## 空图能力补充及最终准备
+
+两项原冻结空图窗口在最终业务准备提交 `a09f5284e6a1021864ac866e9accf38329d1557f` 上经真实 Chrome 和独立 Reviewer 复验闭合。后端 218 项、前端 97 项、原样累计回归 110 项、可信工具 111 项及生产构建通过。辅助 118 项的差异另有独立核对。现为 **READY_FOR_REVISED_ACCEPTANCE_FREEZE**，原自动门禁实际状态仍为 BLOCKED。 [准备结论](revised-acceptance-readiness.md) · [原始证据](evidence/empty-graph-preparation/index.json)

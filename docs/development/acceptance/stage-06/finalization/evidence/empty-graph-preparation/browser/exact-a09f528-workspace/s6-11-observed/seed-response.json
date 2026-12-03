@@ -1,0 +1,662 @@
+{
+  "world": {
+    "id": "b7b20f6f-9332-498c-9e2f-7d104e369ab0",
+    "name": "Frozen empty workbench input s6-11-observed",
+    "domainCode": "information",
+    "entityTypes": [
+      "PERSON"
+    ],
+    "relationTypes": [],
+    "entities": [],
+    "relations": [],
+    "version": 1,
+    "ontology": {
+      "version": 3,
+      "types": [
+        {
+          "targetKind": "ENTITY",
+          "type": "DOCUMENT",
+          "actions": [
+            {
+              "actionType": "MARK_REVIEWED",
+              "nameZh": "标记审查",
+              "nameEn": "Mark reviewed",
+              "description": "记录模拟审查，执行引擎将当前对象标记为已审查；结论填写在行动理由中。",
+              "parametersSchema": {
+                "additionalProperties": false,
+                "properties": {},
+                "type": "object",
+                "required": []
+              },
+              "preconditions": [
+                "NOT_REVIEWED"
+              ],
+              "effect": "SET_REVIEWED",
+              "program": {
+                "version": 1,
+                "conditions": [
+                  {
+                    "expression": "!has(target.properties.reviewed) || target.properties.reviewed != true",
+                    "messageZh": "此对象已审查",
+                    "messageEn": "Object is already reviewed"
+                  }
+                ],
+                "operations": [
+                  {
+                    "op": "SET_PROPERTY",
+                    "arguments": {
+                      "object": "target.id",
+                      "property": "'reviewed'",
+                      "value": "true"
+                    }
+                  },
+                  {
+                    "op": "SET_PROPERTY",
+                    "arguments": {
+                      "object": "target.id",
+                      "property": "'reviewEvidence'",
+                      "value": "'SIMULATED'"
+                    }
+                  }
+                ],
+                "parameterOptions": {}
+              }
+            },
+            {
+              "actionType": "ANALYZE_RELATIONS",
+              "nameZh": "分析关系",
+              "nameEn": "Analyze relations",
+              "description": "只读分析当前对象的关系，不修改图谱；路径可达不代表已经发生泄密。",
+              "parametersSchema": {
+                "additionalProperties": false,
+                "properties": {},
+                "type": "object",
+                "required": []
+              },
+              "preconditions": [],
+              "effect": "READ_ONLY",
+              "program": {
+                "version": 1,
+                "conditions": [],
+                "operations": [],
+                "parameterOptions": {}
+              }
+            },
+            {
+              "actionType": "SIMULATE_PROPAGATION",
+              "nameZh": "模拟接收传播",
+              "nameEn": "Simulate exposure",
+              "description": "沿启用的直接关系，模拟当前对象从选定来源接收信息；结果不代表真实泄密。",
+              "parametersSchema": {
+                "additionalProperties": false,
+                "properties": {
+                  "sourceId": {
+                    "type": "string",
+                    "description": "传播来源对象 ID：当前对象通过启用的直接关系从该对象模拟接收信息。",
+                    "format": "entity-id"
+                  }
+                },
+                "type": "object",
+                "required": [
+                  "sourceId"
+                ]
+              },
+              "preconditions": [
+                "NOT_EXPOSED",
+                "ENABLED_DIRECT_SOURCE"
+              ],
+              "effect": "EXPOSE_ENTITY",
+              "program": {
+                "version": 1,
+                "conditions": [
+                  {
+                    "expression": "!has(target.properties.exposed) || target.properties.exposed != true",
+                    "messageZh": "此对象已模拟暴露",
+                    "messageEn": "Object is already simulated exposed"
+                  }
+                ],
+                "operations": [
+                  {
+                    "op": "SET_PROPERTY",
+                    "arguments": {
+                      "object": "target.id",
+                      "property": "'exposed'",
+                      "value": "true"
+                    }
+                  },
+                  {
+                    "op": "SET_PROPERTY",
+                    "arguments": {
+                      "object": "target.id",
+                      "property": "'exposureEvidence'",
+                      "value": "'SIMULATED'"
+                    }
+                  },
+                  {
+                    "op": "SET_PROPERTY",
+                    "arguments": {
+                      "object": "target.id",
+                      "property": "'exposureSource'",
+                      "value": "params.sourceId"
+                    }
+                  }
+                ],
+                "parameterOptions": {
+                  "sourceId": "entities.filter(e, (e.type == 'DOCUMENT' || (has(e.properties.exposed) && e.properties.exposed == true)) && relations.exists(r, r.enabled && r.sourceId == e.id && r.targetId == target.id)).map(e, e.id)"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "targetKind": "ENTITY",
+          "type": "PERSON",
+          "actions": [
+            {
+              "actionType": "MARK_REVIEWED",
+              "nameZh": "标记审查",
+              "nameEn": "Mark reviewed",
+              "description": "记录模拟审查，执行引擎将当前对象标记为已审查；结论填写在行动理由中。",
+              "parametersSchema": {
+                "additionalProperties": false,
+                "properties": {},
+                "type": "object",
+                "required": []
+              },
+              "preconditions": [
+                "NOT_REVIEWED"
+              ],
+              "effect": "SET_REVIEWED",
+              "program": {
+                "version": 1,
+                "conditions": [
+                  {
+                    "expression": "!has(target.properties.reviewed) || target.properties.reviewed != true",
+                    "messageZh": "此对象已审查",
+                    "messageEn": "Object is already reviewed"
+                  }
+                ],
+                "operations": [
+                  {
+                    "op": "SET_PROPERTY",
+                    "arguments": {
+                      "object": "target.id",
+                      "property": "'reviewed'",
+                      "value": "true"
+                    }
+                  },
+                  {
+                    "op": "SET_PROPERTY",
+                    "arguments": {
+                      "object": "target.id",
+                      "property": "'reviewEvidence'",
+                      "value": "'SIMULATED'"
+                    }
+                  }
+                ],
+                "parameterOptions": {}
+              }
+            },
+            {
+              "actionType": "ANALYZE_RELATIONS",
+              "nameZh": "分析关系",
+              "nameEn": "Analyze relations",
+              "description": "只读分析当前对象的关系，不修改图谱；路径可达不代表已经发生泄密。",
+              "parametersSchema": {
+                "additionalProperties": false,
+                "properties": {},
+                "type": "object",
+                "required": []
+              },
+              "preconditions": [],
+              "effect": "READ_ONLY",
+              "program": {
+                "version": 1,
+                "conditions": [],
+                "operations": [],
+                "parameterOptions": {}
+              }
+            },
+            {
+              "actionType": "SIMULATE_PROPAGATION",
+              "nameZh": "模拟接收传播",
+              "nameEn": "Simulate exposure",
+              "description": "沿启用的直接关系，模拟当前对象从选定来源接收信息；结果不代表真实泄密。",
+              "parametersSchema": {
+                "additionalProperties": false,
+                "properties": {
+                  "sourceId": {
+                    "type": "string",
+                    "description": "传播来源对象 ID：当前对象通过启用的直接关系从该对象模拟接收信息。",
+                    "format": "entity-id"
+                  }
+                },
+                "type": "object",
+                "required": [
+                  "sourceId"
+                ]
+              },
+              "preconditions": [
+                "NOT_EXPOSED",
+                "ENABLED_DIRECT_SOURCE"
+              ],
+              "effect": "EXPOSE_ENTITY",
+              "program": {
+                "version": 1,
+                "conditions": [
+                  {
+                    "expression": "!has(target.properties.exposed) || target.properties.exposed != true",
+                    "messageZh": "此对象已模拟暴露",
+                    "messageEn": "Object is already simulated exposed"
+                  }
+                ],
+                "operations": [
+                  {
+                    "op": "SET_PROPERTY",
+                    "arguments": {
+                      "object": "target.id",
+                      "property": "'exposed'",
+                      "value": "true"
+                    }
+                  },
+                  {
+                    "op": "SET_PROPERTY",
+                    "arguments": {
+                      "object": "target.id",
+                      "property": "'exposureEvidence'",
+                      "value": "'SIMULATED'"
+                    }
+                  },
+                  {
+                    "op": "SET_PROPERTY",
+                    "arguments": {
+                      "object": "target.id",
+                      "property": "'exposureSource'",
+                      "value": "params.sourceId"
+                    }
+                  }
+                ],
+                "parameterOptions": {
+                  "sourceId": "entities.filter(e, (e.type == 'DOCUMENT' || (has(e.properties.exposed) && e.properties.exposed == true)) && relations.exists(r, r.enabled && r.sourceId == e.id && r.targetId == target.id)).map(e, e.id)"
+                }
+              }
+            },
+            {
+              "actionType": "REVOKE_SHARING",
+              "nameZh": "撤销共享",
+              "nameEn": "Revoke sharing",
+              "description": "由当前人员撤销向选定接收对象的共享，执行引擎禁用对应出向共享关系。",
+              "parametersSchema": {
+                "additionalProperties": false,
+                "properties": {
+                  "recipientId": {
+                    "type": "string",
+                    "description": "共享接收对象 ID：由当前人员撤销向该对象的共享。",
+                    "format": "entity-id"
+                  }
+                },
+                "type": "object",
+                "required": [
+                  "recipientId"
+                ]
+              },
+              "preconditions": [
+                "ENABLED_SHARING_RECIPIENT"
+              ],
+              "effect": "REVOKE_SHARING_WITH",
+              "program": {
+                "version": 1,
+                "conditions": [],
+                "operations": [
+                  {
+                    "op": "DISABLE_RELATIONS",
+                    "arguments": {
+                      "source": "target.id",
+                      "target": "params.recipientId",
+                      "relationType": "'SHARED_WITH'"
+                    }
+                  }
+                ],
+                "parameterOptions": {
+                  "recipientId": "relations.filter(r, r.enabled && r.sourceId == target.id && r.relationType == 'SHARED_WITH').map(r, r.targetId)"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "targetKind": "ENTITY",
+          "type": "SYSTEM",
+          "actions": [
+            {
+              "actionType": "MARK_REVIEWED",
+              "nameZh": "标记审查",
+              "nameEn": "Mark reviewed",
+              "description": "记录模拟审查，执行引擎将当前对象标记为已审查；结论填写在行动理由中。",
+              "parametersSchema": {
+                "additionalProperties": false,
+                "properties": {},
+                "type": "object",
+                "required": []
+              },
+              "preconditions": [
+                "NOT_REVIEWED"
+              ],
+              "effect": "SET_REVIEWED",
+              "program": {
+                "version": 1,
+                "conditions": [
+                  {
+                    "expression": "!has(target.properties.reviewed) || target.properties.reviewed != true",
+                    "messageZh": "此对象已审查",
+                    "messageEn": "Object is already reviewed"
+                  }
+                ],
+                "operations": [
+                  {
+                    "op": "SET_PROPERTY",
+                    "arguments": {
+                      "object": "target.id",
+                      "property": "'reviewed'",
+                      "value": "true"
+                    }
+                  },
+                  {
+                    "op": "SET_PROPERTY",
+                    "arguments": {
+                      "object": "target.id",
+                      "property": "'reviewEvidence'",
+                      "value": "'SIMULATED'"
+                    }
+                  }
+                ],
+                "parameterOptions": {}
+              }
+            },
+            {
+              "actionType": "ANALYZE_RELATIONS",
+              "nameZh": "分析关系",
+              "nameEn": "Analyze relations",
+              "description": "只读分析当前对象的关系，不修改图谱；路径可达不代表已经发生泄密。",
+              "parametersSchema": {
+                "additionalProperties": false,
+                "properties": {},
+                "type": "object",
+                "required": []
+              },
+              "preconditions": [],
+              "effect": "READ_ONLY",
+              "program": {
+                "version": 1,
+                "conditions": [],
+                "operations": [],
+                "parameterOptions": {}
+              }
+            },
+            {
+              "actionType": "SIMULATE_PROPAGATION",
+              "nameZh": "模拟接收传播",
+              "nameEn": "Simulate exposure",
+              "description": "沿启用的直接关系，模拟当前对象从选定来源接收信息；结果不代表真实泄密。",
+              "parametersSchema": {
+                "additionalProperties": false,
+                "properties": {
+                  "sourceId": {
+                    "type": "string",
+                    "description": "传播来源对象 ID：当前对象通过启用的直接关系从该对象模拟接收信息。",
+                    "format": "entity-id"
+                  }
+                },
+                "type": "object",
+                "required": [
+                  "sourceId"
+                ]
+              },
+              "preconditions": [
+                "NOT_EXPOSED",
+                "ENABLED_DIRECT_SOURCE"
+              ],
+              "effect": "EXPOSE_ENTITY",
+              "program": {
+                "version": 1,
+                "conditions": [
+                  {
+                    "expression": "!has(target.properties.exposed) || target.properties.exposed != true",
+                    "messageZh": "此对象已模拟暴露",
+                    "messageEn": "Object is already simulated exposed"
+                  }
+                ],
+                "operations": [
+                  {
+                    "op": "SET_PROPERTY",
+                    "arguments": {
+                      "object": "target.id",
+                      "property": "'exposed'",
+                      "value": "true"
+                    }
+                  },
+                  {
+                    "op": "SET_PROPERTY",
+                    "arguments": {
+                      "object": "target.id",
+                      "property": "'exposureEvidence'",
+                      "value": "'SIMULATED'"
+                    }
+                  },
+                  {
+                    "op": "SET_PROPERTY",
+                    "arguments": {
+                      "object": "target.id",
+                      "property": "'exposureSource'",
+                      "value": "params.sourceId"
+                    }
+                  }
+                ],
+                "parameterOptions": {
+                  "sourceId": "entities.filter(e, (e.type == 'DOCUMENT' || (has(e.properties.exposed) && e.properties.exposed == true)) && relations.exists(r, r.enabled && r.sourceId == e.id && r.targetId == target.id)).map(e, e.id)"
+                }
+              }
+            },
+            {
+              "actionType": "DISABLE_SYNC",
+              "nameZh": "禁用同步",
+              "nameEn": "Disable sync",
+              "description": "由当前系统停止向选定对象的同步，执行引擎禁用对应出向同步关系。",
+              "parametersSchema": {
+                "additionalProperties": false,
+                "properties": {
+                  "destinationId": {
+                    "type": "string",
+                    "description": "同步目标对象 ID：由当前系统停止向该对象的同步。",
+                    "format": "entity-id"
+                  }
+                },
+                "type": "object",
+                "required": [
+                  "destinationId"
+                ]
+              },
+              "preconditions": [
+                "ENABLED_SYNC_DESTINATION"
+              ],
+              "effect": "DISABLE_SYNC_TO",
+              "program": {
+                "version": 1,
+                "conditions": [],
+                "operations": [
+                  {
+                    "op": "DISABLE_RELATIONS",
+                    "arguments": {
+                      "source": "target.id",
+                      "target": "params.destinationId",
+                      "relationType": "'SYNCS_TO'"
+                    }
+                  }
+                ],
+                "parameterOptions": {
+                  "destinationId": "relations.filter(r, r.enabled && r.sourceId == target.id && r.relationType == 'SYNCS_TO').map(r, r.targetId)"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "targetKind": "ENTITY",
+          "type": "ORGANIZATION",
+          "actions": [
+            {
+              "actionType": "MARK_REVIEWED",
+              "nameZh": "标记审查",
+              "nameEn": "Mark reviewed",
+              "description": "记录模拟审查，执行引擎将当前对象标记为已审查；结论填写在行动理由中。",
+              "parametersSchema": {
+                "additionalProperties": false,
+                "properties": {},
+                "type": "object",
+                "required": []
+              },
+              "preconditions": [
+                "NOT_REVIEWED"
+              ],
+              "effect": "SET_REVIEWED",
+              "program": {
+                "version": 1,
+                "conditions": [
+                  {
+                    "expression": "!has(target.properties.reviewed) || target.properties.reviewed != true",
+                    "messageZh": "此对象已审查",
+                    "messageEn": "Object is already reviewed"
+                  }
+                ],
+                "operations": [
+                  {
+                    "op": "SET_PROPERTY",
+                    "arguments": {
+                      "object": "target.id",
+                      "property": "'reviewed'",
+                      "value": "true"
+                    }
+                  },
+                  {
+                    "op": "SET_PROPERTY",
+                    "arguments": {
+                      "object": "target.id",
+                      "property": "'reviewEvidence'",
+                      "value": "'SIMULATED'"
+                    }
+                  }
+                ],
+                "parameterOptions": {}
+              }
+            },
+            {
+              "actionType": "ANALYZE_RELATIONS",
+              "nameZh": "分析关系",
+              "nameEn": "Analyze relations",
+              "description": "只读分析当前对象的关系，不修改图谱；路径可达不代表已经发生泄密。",
+              "parametersSchema": {
+                "additionalProperties": false,
+                "properties": {},
+                "type": "object",
+                "required": []
+              },
+              "preconditions": [],
+              "effect": "READ_ONLY",
+              "program": {
+                "version": 1,
+                "conditions": [],
+                "operations": [],
+                "parameterOptions": {}
+              }
+            },
+            {
+              "actionType": "SIMULATE_PROPAGATION",
+              "nameZh": "模拟接收传播",
+              "nameEn": "Simulate exposure",
+              "description": "沿启用的直接关系，模拟当前对象从选定来源接收信息；结果不代表真实泄密。",
+              "parametersSchema": {
+                "additionalProperties": false,
+                "properties": {
+                  "sourceId": {
+                    "type": "string",
+                    "description": "传播来源对象 ID：当前对象通过启用的直接关系从该对象模拟接收信息。",
+                    "format": "entity-id"
+                  }
+                },
+                "type": "object",
+                "required": [
+                  "sourceId"
+                ]
+              },
+              "preconditions": [
+                "NOT_EXPOSED",
+                "ENABLED_DIRECT_SOURCE"
+              ],
+              "effect": "EXPOSE_ENTITY",
+              "program": {
+                "version": 1,
+                "conditions": [
+                  {
+                    "expression": "!has(target.properties.exposed) || target.properties.exposed != true",
+                    "messageZh": "此对象已模拟暴露",
+                    "messageEn": "Object is already simulated exposed"
+                  }
+                ],
+                "operations": [
+                  {
+                    "op": "SET_PROPERTY",
+                    "arguments": {
+                      "object": "target.id",
+                      "property": "'exposed'",
+                      "value": "true"
+                    }
+                  },
+                  {
+                    "op": "SET_PROPERTY",
+                    "arguments": {
+                      "object": "target.id",
+                      "property": "'exposureEvidence'",
+                      "value": "'SIMULATED'"
+                    }
+                  },
+                  {
+                    "op": "SET_PROPERTY",
+                    "arguments": {
+                      "object": "target.id",
+                      "property": "'exposureSource'",
+                      "value": "params.sourceId"
+                    }
+                  }
+                ],
+                "parameterOptions": {
+                  "sourceId": "entities.filter(e, (e.type == 'DOCUMENT' || (has(e.properties.exposed) && e.properties.exposed == true)) && relations.exists(r, r.enabled && r.sourceId == e.id && r.targetId == target.id)).map(e, e.id)"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "scenario": {
+    "id": "8cc2938d-f502-4913-950c-e3a41ddf71d4",
+    "name": "Legacy empty s6-11-observed",
+    "worldId": "b7b20f6f-9332-498c-9e2f-7d104e369ab0",
+    "agents": [],
+    "maxSteps": 3,
+    "maxEvents": 30,
+    "team": null,
+    "objective": null
+  },
+  "run": {
+    "id": "bb2078ec-6952-4b70-9a82-19a7234dc979",
+    "scenarioId": "8cc2938d-f502-4913-950c-e3a41ddf71d4",
+    "status": "READ_ONLY",
+    "step": 0,
+    "maxSteps": 3,
+    "version": 0,
+    "activeRuntimeMs": 0,
+    "terminationReason": null,
+    "objective": null
+  }
+}

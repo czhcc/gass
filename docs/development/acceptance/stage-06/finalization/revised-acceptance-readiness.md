@@ -1,23 +1,28 @@
 # 第六阶段修订验收准备结论
 
-**BLOCKED。** 两个冻结空图窗口缺少合法运行输入及真实浏览器证据。修订执行契约和覆盖映射已形成，正式冻结及正式验收尚未开始。
+**READY_FOR_REVISED_ACCEPTANCE_FREEZE**。独立 Reviewer 已核对全部 151 项适用检查的执行映射和本轮补齐的两项实际证据。正式冻结、正式候选登记和阶段准入仍待负责人决定。
 
-| 实际缺口 | 独立准备复验结论 |
+## 空图产品与实测
+
+通过原有空世界、场景和运行接口创建运行。只有世界实体和关系均为空、没有 Agent 或推演设置的场景可进入 `READ_ONLY`。系统沿用原事务写入唯一运行标识、T0/v0 初始快照和初始化事件。原工作台、历史读取及 SSE 可正常访问。只读运行禁止推进、干预和派生可执行分支。场景列表使用服务端状态选择导航路径，普通暂停运行继续按原流程初始化。
+
+| 冻结断言 | 独立实测 |
 | --- | --- |
-| 工作台四个单会话对账窗口 | 同一个真实 Chromium 会话重跑 4/4。银行历史收据 v0 观察后回到实时 v1。E2E-O 以实际运行终态游标为准等待原生续流，本次游标 3 至 140，137 帧与 DOM 及 SQLite 一致。S6-38 和 S6-27 unauthorized 也取得同窗对账。现有业务代码无需改动。 |
-| 两个同基线设备分支 | 按有限裁决完成独立实证复核。每窗 80 条原始事件完整对 SQLite，29 条冻结关键事件各一次，14 条原自动匹配拒绝的附加事件各有归属。两个成对实跑补采隔离的活 lease 分配、清除，和无干预对照。保留父切点、来源、因果、权限及唯一业务效果。原自动拒绝保留。 |
-| E2E-O、S6-38 四条恢复断言 | 4/4 取得独立证据。分别用不同的隔离执行，同一场景内部保持同一个真实浏览器和运行，跨两个实际 JVM 共用同一个 SQLite，原生 SSE 分别恢复 62、46 帧，原 Action 收据保持唯一，与各自无故障对照的 T3/v6 一致。 |
-| S6-19 迟到 Action | 按原夹具实际重跑，构建日志与 Surefire XML 各出现唯一且相同标记。实际旧 lease 13 请求收到 `CancellationException`，同请求从 RUNNING 到 CANCELLED，状态仍为 v1，唯一原收据无变更。 |
-| 两个空图窗口 | `s6-11-observed`、`s6-34-i18n-keyboard-and-errors` 保持强制、未验证。真实 API 可建空世界，但正式基线与当前实现均拒绝空可见域场景，也拒绝零 Agent 和清空被场景引用的世界。独立检索过合成 JSON 和已知隔离 SQLite，未找到带有效运行身份、真空图、T0/v0、无模型调用及无待办的历史资产。原独立输入没有明确要求现建实时运行，合法历史空运行可以满足输入，但仍须执行原浏览器断言。 |
+| S6-11 / `s6-11-observed` | 真实 Chrome 验证中英可访问标签、Tab、Shift+Tab、Enter、空图、未知事件回退及真实 HTTP 404 和键盘恢复。HTTP、原生 SSE、DOM、AX 及 SQLite 对同一个持久运行一致。 |
+| S6-34 / `s6-34-i18n-keyboard-and-errors` | 使用另一独立运行和浏览器文档复验。正常 SSE 只有同运行初始化事件，受控注入的跨运行帧不进入真实日志和状态，页面没有显示其他运行的私有标记。中英、键盘和真实请求错误各有独立原始证据。 |
 
-只有在取得可信历史空运行，或负责人另行确认需要实现真实空图运行并在隔离环境验证后，才能重新判断准备是否充分。工作台已有 44/46 个原窗口的分组证据，本次四窗补验解决了此前单会话差异。其余工作台、设备原窗口、历史累计回归及所有 A/B 义务仍在正式候选验收时实际执行。这里的通过数指准备阶段针对具体缺口的复验。
+两窗运行前后均为 T0/v0、零实体、零关系，无模型、外部知识、ECA 传播或 Action 副作用。正常场景页创建只读运行后跳转同一个工作台，实际没有发初始化写请求。早先 44 个窗口、设备、恢复、权限和历史证明保留原有准备证据。初始化事件的 mode 保留原有默认字段值，无显式调度配置的只读运行按现有 scheduling 接口返回 TASK_DRIVEN。独立 Reviewer 以真实状态、队列、原生 SSE 和 SQLite 校验零执行。
 
-三组独立 Reviewer 分别完成工作台/空图、两项跨重启恢复、设备分支和映射复核。覆盖复核确认 123 项 A、28 项 B、3 项原批准不适用，保留 358 条关联、65 个变体、448 条执行路径及全部原业务标准。可复算映射已完成。缺失空图两条证据阻止给出 `READY_FOR_REVISED_ACCEPTANCE_FREEZE`。
+## 回归与可信版本
 
-## 工程验证与真实门禁
+- 后端工程全量 217 项通过。隔离补入上轮已批准的迟到 Action 原夹具后，完整回归为 218 项通过，原 Maven 日志与 Surefire XML 证据标记相同。Spotless 和架构测试通过。
+- 前端 97 项通过，生产构建通过。空图只读工作台测试与场景列表启动对照覆盖只读及普通暂停路径。
+- 历史 110 项原样累计回归通过。
+- 已登记 `765aab0c495d0f27be3e922d81f5ab8e9d3af625` 的 18 个保护摘要一致，独立测试 111 项通过。辅助 `f8ac9272541f02c22723c261842bef182a02de40` 独立测试 118 项通过。其测试名集合是在可信版本 111 项基础上增加 7 项，删除 0 项。辅助版本继续通过独立导出使用。
+- 原 Stage Gate 本轮实际退出 2，状态 `BLOCKED`，`nextStageAllowed=false`。原报告记录缺少正式冻结的 `check-manifest.json`。
 
-使用准备业务代码 `e1d27b573bca2433759ffc185fa40a6e33bfda62` 的原始 Git 源码和原夹具，后端完整 Maven package 216 项通过，其中包括独立迟到 Action。前端 94 项通过。生产构建第一次因本地已有 dist 目录权限失败，改用独立空输出目录后通过。已登记可信门禁测试 111 项通过。
+## 提交审批
 
-`e9a3680654a4a1047df1c53a128087da859ef68d` 恢复了分支上已登记可信版本 `765aab0c495d0f27be3e922d81f5ab8e9d3af625` 的精确受保护原字节。同仓外实际批准核对 18/18，业务源码及原夹具与上述准备业务提交一致。未登记的 `f8ac9272541f02c22723c261842bef182a02de40` 保留原 Git 历史和摘要，按独立副本用于辅助采集。实际独立导出的原 Stage Gate 为 `BLOCKED`，退出码 `2`，`nextStageAllowed=false`，原因为缺少未冻结的正式 `check-manifest.json`。拟采用的 A/B 准入是另行明确批准并冻结的本阶段执行方式，原报告原样保留。
+本轮最终业务准备提交 `a09f5284e6a1021864ac866e9accf38329d1557f`。修订草案保留 154 项检查、151 项适用、3 项已批准不适用、123 项 A 类、28 项 B 类、358 条原验证关联、65 个场景变体和 448 条执行路径。原第一层及历史批准按原字节校验。独立复跑结论适用于验收准备，正式候选仍须在负责人批准冻结后执行全部适用检查。
 
-[执行映射](revised-acceptance.draft.json) · [协议及审批摘要](revised-acceptance.bundle.sha256) · [原始证据索引](evidence/revised-execution/index.json) · [工作台独立审查](evidence/revised-execution/workbench/review.md) · [设备及覆盖独立审查](evidence/revised-execution/device/review.md) · [恢复独立审查](evidence/revised-execution/recovery/review.md) · [原 Stage Gate 报告](evidence/revised-execution/gate/original-after-registered-tools-restoration.json)
+[执行映射](revised-acceptance.draft.json) · [契约摘要](revised-acceptance.bundle.sha256) · [本轮独立证据索引](evidence/empty-graph-preparation/index.json) · [Reviewer 结论](evidence/empty-graph-preparation/independent/empty-run-readiness.md) · [上一轮独立准备证据](evidence/revised-execution/index.json)

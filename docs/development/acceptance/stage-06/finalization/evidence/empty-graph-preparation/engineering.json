@@ -1,0 +1,116 @@
+{
+  "mode": "preparation",
+  "environment": {
+    "jdk": "21.0.8",
+    "maven": "3.9.16",
+    "node": "24.22.1",
+    "os": "Windows",
+    "dependencies": "offline cached Maven and repository-pinned frontend dependencies"
+  },
+  "backendGit": "8c892a0405b53dd9ed706b6cb6198a3e3247bca4",
+  "finalBusinessGit": "a09f5284e6a1021864ac866e9accf38329d1557f",
+  "backendIdenticalAfterWorkspaceOnlyChange": true,
+  "records": [
+    {
+      "key": "red-backend",
+      "command": "Maven -B test, Stage6WorkbenchTest#emptyGraphIsPersistedForReadOnlyInspectionWithoutChangingOtherRuns",
+      "exitCode": 1,
+      "originalLogSha256": "6ad4446d9b81a669e569c0047918f328399c6be7aab389134732a08009c7f1e0",
+      "actualLogLines": [
+        "[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 14.56 s <<< FAILURE! -- in com.trs.studio.Stage6WorkbenchTest",
+        "java.lang.IllegalArgumentException: Requires 1 to 20 agents",
+        "[ERROR]   Stage6WorkbenchTest.emptyGraphIsPersistedForReadOnlyInspectionWithoutChangingOtherRuns:34 ? IllegalArgument Requires 1 to 20 agents",
+        "[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0"
+      ]
+    },
+    {
+      "key": "red-frontend",
+      "command": "Vitest RunStudio empty read-only test",
+      "exitCode": 1,
+      "originalLogSha256": "a08ec85d69cb9be3ddfda71df9e389737f1922d40fc5cddddeb913bdffa64a0e",
+      "actualLogLines": [
+        "     → Unable to find an element with the text: Read-only inspection. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.",
+        "TestingLibraryElementError: Unable to find an element with the text: Read-only inspection. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible."
+      ]
+    },
+    {
+      "key": "red-workspace",
+      "command": "Vitest Workspace appropriate initialization contrasts",
+      "exitCode": 1,
+      "originalLogSha256": "d1dbc4e4f4d43b63dce6891e2735cefb0613c75eab2f67493e4114d12753d9f4",
+      "actualLogLines": [
+        "     → expected true to be false // Object.is equality",
+        "AssertionError: expected true to be false // Object.is equality"
+      ]
+    },
+    {
+      "key": "backend",
+      "command": "Maven -B -o verify (working product tree)",
+      "exitCode": 0,
+      "originalLogSha256": "9af610b970cc49d8c5b35bc297aab3e5eaf954cb720f5929cbac7acfceea2931",
+      "actualLogLines": [
+        "[INFO] BUILD SUCCESS",
+        "[INFO] --- spotless:3.11.0:check (spotless-check) @ studio ---",
+        "[INFO] --- spotless:3.11.0:check (spotless-check) @ common ---",
+        "[INFO] --- spotless:3.11.0:check (spotless-check) @ app ---",
+        "[INFO] Tests run: 217, Failures: 0, Errors: 0, Skipped: 0",
+        "[INFO] --- spotless:3.11.0:check (spotless-check) @ bootstart ---",
+        "[INFO] BUILD SUCCESS"
+      ]
+    },
+    {
+      "key": "backend-exact",
+      "command": "Maven -B -o verify (Git 8c892a0 backend + pinned late-action fixture)",
+      "exitCode": 0,
+      "originalLogSha256": "d73d920f21c982c04f45366edc8ca52ae34dd95f9c5b3afe249f9e7384fcef57",
+      "actualLogLines": [
+        "[INFO] --- spotless:3.11.0:check (spotless-check) @ studio ---",
+        "[INFO] --- spotless:3.11.0:check (spotless-check) @ common ---",
+        "[INFO] --- spotless:3.11.0:check (spotless-check) @ app ---",
+        "[INFO] Running com.trs.studio.ReviewerStage6LateProposalTest",
+        "\tat com.trs.studio.ReviewerStage6LateProposalTest.oldSdkGatewayReceivesAndRejectsTheLateProposal(ReviewerStage6LateProposalTest.java:128) ~[test-classes/:na]",
+        "\tat com.trs.studio.ReviewerStage6LateProposalTest.oldSdkGatewayReceivesAndRejectsTheLateProposal(ReviewerStage6LateProposalTest.java:128) ~[test-classes/:na]",
+        "[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.083 s -- in com.trs.studio.ReviewerStage6LateProposalTest",
+        "[INFO] Tests run: 218, Failures: 0, Errors: 0, Skipped: 0",
+        "[INFO] --- spotless:3.11.0:check (spotless-check) @ bootstart ---",
+        "[INFO] BUILD SUCCESS"
+      ]
+    },
+    {
+      "key": "frontend",
+      "command": "node node_modules/vitest/vitest.mjs run",
+      "exitCode": 0,
+      "originalLogSha256": "adb1d31ba267042dabd0740041be85a7b20fb556db1a79df174ab9bb98bdd669",
+      "actualLogLines": [
+        " Test Files  18 passed (18)",
+        "      Tests  97 passed (97)"
+      ]
+    },
+    {
+      "key": "build",
+      "command": "Vue TypeScript noEmit and Vite production build",
+      "exitCode": 0,
+      "originalLogSha256": "220c9afcb5802e44b8607a3ceed5381a5b016db51c5e538542cd3e4ed850401f",
+      "actualLogLines": [
+        "✓ 668 modules transformed.",
+        "✓ built in 4.17s"
+      ]
+    },
+    {
+      "key": "original-regression",
+      "command": "python -B review-fixtures/stage-06/run-historical-proof.py --original-only",
+      "exitCode": 0,
+      "originalLogSha256": "9b0bca93933e6f59159ae4c6e52da4ac060d3a56b840fdfc21dc6201bea06975",
+      "actualLogLines": [
+        "[INFO] Tests run: 110, Failures: 0, Errors: 0, Skipped: 0",
+        "[INFO] BUILD SUCCESS"
+      ]
+    }
+  ],
+  "lateAction": {
+    "stdoutAndJunitMatchingMarkers": 1,
+    "markerSha256": "6420542bbac786be61e8425c094a212f87428890dea347b495edbef417e62d1c",
+    "fixtureSha256": "ec1c3aa55641174b8c0d4b274fba3eb7c76d690fc71b3a3d4ee0380c8d8d4799"
+  },
+  "frozenBusinessContractSha256": "0005ce0841a1203755946da300cc2b2e3a014c09b54c2ed39dc8c0eee51dfcc4"
+}

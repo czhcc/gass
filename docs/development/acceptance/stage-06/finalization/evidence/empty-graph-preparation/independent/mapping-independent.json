@@ -1,0 +1,105 @@
+{
+  "reviewer": "/root/closeout_reviewer",
+  "reviewedAt": "2026-12-03T09:09:53.373015+08:00",
+  "draftSha256": "6f04d3eef2c32fd95ea5a9bdca5437a2c61fb0ce73b6ccf48bf9763f8802f670",
+  "scope": "Static independent reconciliation; execution and owner approval pending",
+  "originalContractSha256": "0005ce0841a1203755946da300cc2b2e3a014c09b54c2ed39dc8c0eee51dfcc4",
+  "priorDraftSha256": "693e2d41eaf61faa171d3bcfa3addd677b02ffd66af10799d9f9931e07a2f2c8",
+  "counts": {
+    "checks": 154,
+    "applicable": 151,
+    "notApplicable": 3,
+    "A": 123,
+    "B": 28,
+    "verificationLinks": 358,
+    "scenarioVariants": 65,
+    "firstLayerExecutionPaths": 448
+  },
+  "verificationDefinitionCount": 47,
+  "linkClasses": {
+    "A": 322,
+    "B": 33,
+    "NA": 3
+  },
+  "mixedAutomaticObligations": [
+    [
+      "E2E-O",
+      "STAGE6-REGRESSION-PROOF",
+      [
+        "e2e-o-browser-task-and-approval",
+        "e2e-o-sse-disconnect",
+        "e2e-o-real-jvm-restart"
+      ]
+    ],
+    [
+      "G-13",
+      "EVIDENCE-REVIEW",
+      []
+    ],
+    [
+      "G-13",
+      "INPUT",
+      []
+    ],
+    [
+      "G-13",
+      "STAGE5-EVIDENCE",
+      []
+    ],
+    [
+      "G-13",
+      "STATIC",
+      []
+    ],
+    [
+      "S6-19",
+      "STAGE6-JVM-RECOVERY",
+      [
+        "s6-19-fault",
+        "s6-19-recovered"
+      ]
+    ],
+    [
+      "S6-19",
+      "STAGE6-REQUEST",
+      [
+        "s6-19-observed"
+      ]
+    ],
+    [
+      "S6-37",
+      "STAGE6-REGRESSION-PROOF",
+      [
+        "s6-37-leak-ranking-proof",
+        "s6-37-bank-one-cent-idempotency",
+        "s6-37-reimport-preserves-state"
+      ]
+    ],
+    [
+      "S6-38",
+      "STAGE6-REGRESSION-PROOF",
+      [
+        "s6-38-actual-restart-and-no-fault-control",
+        "s6-38-sse-reconnect",
+        "s6-38-stale-unauthorized-and-budget",
+        "s6-38-historical-regression"
+      ]
+    ]
+  ],
+  "BPolicyCounts": {
+    "WORKBENCH_REAL_BROWSER": 24,
+    "DEVICE_REAL_BROWSER_AND_STATE": 5,
+    "RECOVERY_SAME_BROWSER": 2,
+    "OWNER_DECISION_AND_TRACEABILITY": 1,
+    "LATE_ACTION_RAW_WITNESS": 1
+  },
+  "independentAssertionCounts": {
+    "STAGE6-BROWSER": 46,
+    "STAGE6-DEVICE-E2E": 14,
+    "STAGE6-JVM-RECOVERY": 4,
+    "STAGE6-REGRESSION-PROOF": 1
+  },
+  "ambiguousBareOracleRefs": [],
+  "checksFinding": "All original checks, 358 links, original per-link IDs and I/O, variants, 3 owner N/A, fixture pointers and required A obligations reconciled.",
+  "admissionFinding": "G-13 keeps traceability verification plus original CLI metadata separately. Revised 151 result never overwrites old exit, nextStageAllowed, or authority."
+}
