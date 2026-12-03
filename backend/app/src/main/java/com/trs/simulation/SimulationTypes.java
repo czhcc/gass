@@ -681,6 +681,9 @@ public final class SimulationTypes {
             long activeRuntimeMs,
             String terminationReason,
             String objective) {
+        /** Lifecycle state for a persisted inspection-only empty graph. */
+        public static final String READ_ONLY = "READ_ONLY";
+
         /** Keeps run listings and callers that predate configured objectives. @author czhcc-trsdsj\codexsandboxoffline */
         public Run(
                 String id,

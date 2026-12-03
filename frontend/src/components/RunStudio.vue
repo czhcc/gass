@@ -213,12 +213,14 @@ const graphWorld = computed(() =>
       }
     : undefined,
 );
+const readOnly = computed(() => info.value?.status === 'READ_ONLY');
 const terminal = computed(
   () =>
     info.value &&
     ["COMPLETED", "BUDGET_EXHAUSTED", "STOPPED", "FAILED"].includes(info.value.status),
 );
 function runStatus(run: Run) {
+  if (run.status === 'READ_ONLY') return props.lang === 'zh' ? '只读查看' : 'Read-only inspection';
   if (run.terminationReason === 'OBJECTIVE_NOT_VERIFIABLE') return props.lang === 'zh' ? '无可判定条件' : 'No engine conditions';
   if (run.terminationReason === 'OBJECTIVE_REVIEW_COMPLETED') return props.lang === 'zh' ? '目标研判完成' : 'Objective review completed';
   if (run.terminationReason === 'OBJECTIVE_MET') return props.lang === 'zh' ? '效果已达成' : 'Effects achieved';
@@ -694,7 +696,7 @@ onBeforeUnmount(() => {
           {{ t.pause }}</button
         ><button
           class="secondary"
-          :disabled="busy || !live || terminal"
+          :disabled="busy || !live || terminal || readOnly"
           @click="command('stop')"
         >
           {{ t.stop }}</button
@@ -727,8 +729,11 @@ onBeforeUnmount(() => {
             ><span v-if="live">{{ lang === 'zh' ? '实时状态' : 'Live state' }}</span>
             <button v-else class="text-blue-700" @click="loadRun">{{ t.live }}</button>
           </div>
+          <p v-if="readOnly && !state.entities.length && !state.relations.length" class="my-5 text-sm text-slate-500">
+            {{ lang === 'zh' ? '图谱中暂无对象或关系。' : 'This graph has no objects or relationships.' }}
+          </p>
           <Graph
-            v-if="graphWorld"
+            v-else-if="graphWorld"
             :world="graphWorld"
             :lang="lang"
             :highlight-id="highlight"
@@ -890,7 +895,7 @@ onBeforeUnmount(() => {
         </aside>
       </div>
       <div class="grid gap-5 lg:grid-cols-2">
-        <form class="panel grid gap-4" @submit.prevent="fork">
+        <form v-if="!readOnly" class="panel grid gap-4" @submit.prevent="fork">
           <h3 class="font-semibold">{{ t.branch }}</h3>
           <label
             >{{ t.label

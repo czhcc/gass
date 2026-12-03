@@ -113,6 +113,9 @@ public class HistoryService {
                 || label.isBlank()
                 || label.length() > 100) throw new IllegalArgumentException("Fork requires label and idempotency key");
         synchronized (runs) {
+            if (Run.READ_ONLY.equals(runs.get(parent).status())) {
+                throw new IllegalStateException("Read-only inspection runs cannot be forked");
+            }
             var existing = db.queryForList(
                     "SELECT run_id FROM simulation_branch WHERE parent_run_id=? AND command_key=?",
                     String.class,

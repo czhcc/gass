@@ -5,10 +5,14 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.trs.simulation.SimulationTypes.Decision;
 import com.trs.simulation.SimulationTypes.EvaluationPolicy;
 import com.trs.simulation.SimulationTypes.Scenario;
+import com.trs.simulation.SimulationTypes.ScheduledInput;
 import com.trs.simulation.SimulationTypes.SchedulingPolicy;
+import com.trs.simulation.SimulationTypes.State;
 import com.trs.simulation.SimulationTypes.TeamConfig;
+import com.trs.simulation.SimulationTypes.World;
 import com.trs.simulation.common.Json;
 import com.trs.simulation.contract.ObjectiveContract;
 import com.trs.simulation.evaluation.ObjectiveDraftService;
@@ -21,6 +25,91 @@ import org.springframework.beans.factory.annotation.Autowired;
 class Stage6WorkbenchTest extends ReviewerStage6Scenario {
     @Autowired
     ObjectiveDraftService drafts;
+
+    @Test
+    void emptyGraphIsPersistedForReadOnlyInspectionWithoutChangingOtherRuns() {
+        var other = run(world(), List.of(), false);
+        var otherState = runs.state(other.id());
+        var otherEvents = runs.events(other.id(), 0);
+        var scenario = worlds.scenario(
+                new Scenario(null, "Empty inspection", emptyWorld().id(), List.of(), 3, 30, null));
+
+        var run = runs.create(scenario.id());
+        var second = runs.create(scenario.id());
+        assertFalse(run.id().equals(second.id()));
+        assertEquals("READ_ONLY", runs.get(run.id()).status());
+        assertEquals(
+                "READ_ONLY",
+                runs.list().stream()
+                        .filter(row -> row.id().equals(run.id()))
+                        .findFirst()
+                        .orElseThrow()
+                        .status());
+        var expected = new State(run.id(), 0, 0, List.of(), List.of());
+        assertEquals(expected, runs.state(run.id()));
+        assertEquals(expected, runs.replay(run.id(), 0));
+        assertEquals(expected, history.stateAt(run.id(), 0));
+        var initial = runs.events(run.id(), 0);
+        assertEquals(1, initial.size());
+        assertEquals("RUN_STARTED", initial.getFirst().eventType());
+        assertEquals(expected, history.stateAt(run.id(), initial.getFirst().sequence()));
+        assertEquals(0L, ((Number) runs.workbench(run.id()).get("pendingReasoning")).longValue());
+        assertTrue(runs.tasks(run.id()).isEmpty());
+        assertTrue(runs.frozenRules(run.id()).isEmpty());
+
+        assertThrows(IllegalStateException.class, () -> runs.step(run.id(), "step"));
+        assertThrows(IllegalStateException.class, () -> runs.resume(run.id()));
+        assertThrows(IllegalStateException.class, () -> runs.pause(run.id()));
+        assertThrows(IllegalStateException.class, () -> runs.stop(run.id()));
+        assertThrows(
+                IllegalStateException.class,
+                () -> runs.inject(run.id(), "inject", new ScheduledInput("USER_NOTE", "missing", 0, Map.of())));
+        assertThrows(
+                IllegalStateException.class,
+                () -> runs.intervene(
+                        run.id(), "action", "missing", new Decision("FINISH", "missing", Map.of(), "test"), 0));
+        assertThrows(IllegalStateException.class, () -> history.fork(run.id(), 0, "no branch", "fork"));
+        assertEquals(expected, runs.state(run.id()));
+        assertEquals(initial, runs.events(run.id(), 0));
+        for (String table : List.of(
+                "simulation_command",
+                "simulation_scheduled_event",
+                "simulation_action_receipt",
+                "simulation_knowledge_candidate",
+                "simulation_agent_request")) {
+            assertEquals(
+                    0, db.queryForObject("SELECT COUNT(*) FROM " + table + " WHERE run_id=?", Integer.class, run.id()));
+        }
+        assertEquals(otherState, runs.state(other.id()));
+        assertEquals(otherEvents, runs.events(other.id(), 0));
+    }
+
+    @Test
+    void agentlessScenariosRequireAnActuallyEmptyAndInactiveWorld() {
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> worlds.scenario(new Scenario(null, "Missing agents", world().id(), List.of(), 3, 30, null)));
+        var empty = emptyWorld();
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> worlds.scenario(new Scenario(
+                        null,
+                        "Scheduled empty graph",
+                        empty.id(),
+                        List.of(),
+                        3,
+                        30,
+                        null,
+                        null,
+                        new SchedulingPolicy(1, "EVENT_DRIVEN", "TICK", 35),
+                        null,
+                        List.of())));
+    }
+
+    private World emptyWorld() {
+        return worlds.create(
+                new World(null, "Empty graph", "information", List.of("PERSON"), List.of(), List.of(), List.of(), 0));
+    }
 
     @Test
     void causalTraceUsesOnlyRealCoordinatesAndNeverTraversesBeyondAFork() {

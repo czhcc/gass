@@ -84,6 +84,31 @@ it('shows the engine verdict and the master’s cited evidence only at their rec
   expect(within(panel).queryByRole('heading', { name: 'Action history' })).toBeNull();
 });
 
+it('keeps an empty read-only run accessible for replay without offering simulation controls', async () => {
+  const run = { id: 'empty', scenarioId: 's', status: 'READ_ONLY', step: 0, maxSteps: 3, version: 0 };
+  const state = { runId: run.id, simulationTime: 0, version: 0, entities: [], relations: [] };
+  const start = { runId: run.id, sequence: 1, simulationTime: 0, eventType: 'RUN_STARTED', payload: {} };
+  const fetcher = vi.fn(async (url: string, _init?: RequestInit) => ({ ok: true, json: async () =>
+    url === '/api/runs' ? [run] : url.endsWith('/events') ? [start]
+      : /\/(branches|agents|tasks|reasoning-requests)$/.test(url) ? []
+      : url.endsWith('/state') || url.includes('/replay?') ? state
+      : url.endsWith('/action-capabilities') ? { agents: [] } : run }));
+  vi.stubGlobal('fetch', fetcher);
+  vi.stubGlobal('EventSource', class { addEventListener() {} close() {} });
+  render(RunStudio, { props: { lang: 'en', initialId: run.id } });
+
+  expect(await screen.findByText('Read-only inspection')).toBeTruthy();
+  expect(screen.getByText('This graph has no objects or relationships.')).toBeTruthy();
+  for (const name of ['Compute one step', 'Resume computation', 'Pause computation', 'Stop run']) {
+    expect((screen.getByRole('button', { name }) as HTMLButtonElement).disabled).toBe(true);
+  }
+  expect(screen.queryByRole('button', { name: /Fork at this event/ })).toBeNull();
+  await fireEvent.click(screen.getByRole('button', { name: 'Previous event' }));
+  await waitFor(() => expect(screen.getByRole('button', { name: 'Show live state' })).toBeTruthy());
+  expect(screen.getByTestId('world-version').textContent).toContain('0');
+  expect(fetcher.mock.calls.every(([, init]) => init?.method === 'GET')).toBe(true);
+});
+
 describe("historical playback", () => {
   it.each([
     ['BUDGET_EXHAUSTED', 'MAX_RUNTIME', '预算耗尽', '实际推演耗时达到上限'],

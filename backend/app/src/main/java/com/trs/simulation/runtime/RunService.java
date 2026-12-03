@@ -197,12 +197,18 @@ public class RunService {
     }
 
     /**
-     * Creates an isolated run from frozen scenario/world inputs without contacting a model. @author
-     * agent
+     * Creates an isolated run from frozen scenario/world inputs without contacting a model.
+     * Agentless empty graphs are persisted for read-only inspection.
+     * @author czhcc-trsdsj\codexsandboxoffline
      */
     public synchronized Run create(String scenarioId) {
         var configured = worlds.scenario(scenarioId);
         var world = worlds.get(configured.worldId());
+        boolean inspection = configured.agents().isEmpty();
+        if (inspection && (!world.entities().isEmpty() || !world.relations().isEmpty())) {
+            throw new IllegalArgumentException("The inspection scenario no longer references an empty graph");
+        }
+        String status = inspection ? Run.READ_ONLY : "PAUSED";
         var scenario = ObjectiveContractResolver.freeze(configured, world.entities());
         String id = UUID.randomUUID().toString();
         var state = new State(id, 0, 0, world.entities(), world.relations());
@@ -210,9 +216,10 @@ public class RunService {
             var frozen = rules.freeze(world, scenario);
             db.update(
                     "INSERT INTO simulation_run (id,scenario_json,status,step,state_json,created_at,world_json,trigger_rules_json)"
-                            + " VALUES (?,?, 'PAUSED',0,?,?,?,?)",
+                            + " VALUES (?,?,?,0,?,?,?,?)",
                     id,
                     Json.write(scenario),
+                    status,
                     Json.write(state),
                     System.currentTimeMillis(),
                     Json.write(world),
@@ -236,7 +243,7 @@ public class RunService {
                                     ? "EVENT_DRIVEN"
                                     : scenario.scheduling().mode(),
                             "status",
-                            "PAUSED",
+                            status,
                             "actionOrigin",
                             "INITIALIZATION",
                             "outputVersion",
@@ -1133,7 +1140,7 @@ public class RunService {
     public synchronized Run stop(String id) {
         var r = get(id);
         if (r.status().equals("STOPPED")) return r;
-        if (List.of("FAILED", "COMPLETED", "BUDGET_EXHAUSTED").contains(r.status()))
+        if (List.of("FAILED", "COMPLETED", "BUDGET_EXHAUSTED", Run.READ_ONLY).contains(r.status()))
             throw new IllegalStateException("Run is terminal");
         active.remove(id);
         var lease = invocations.get(id);

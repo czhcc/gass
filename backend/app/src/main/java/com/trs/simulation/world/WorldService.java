@@ -312,7 +312,19 @@ public class WorldService {
     public synchronized Scenario scenario(Scenario s) {
         var w = get(s.worldId());
         require(s.name() != null && !s.name().isBlank(), "Scenario name required");
-        require(s.agents() != null && !s.agents().isEmpty() && s.agents().size() <= 20, "Requires 1 to 20 agents");
+        require(s.agents() != null && s.agents().size() <= 20, "Requires 1 to 20 agents");
+        if (s.agents().isEmpty()) {
+            require(
+                    w.entities().isEmpty()
+                            && w.relations().isEmpty()
+                            && s.team() == null
+                            && s.objective() == null
+                            && s.scheduling() == null
+                            && s.evaluationPolicy() == null
+                            && s.expansionPolicy() == null
+                            && (s.ruleIds() == null || s.ruleIds().isEmpty()),
+                    "An agentless scenario requires an empty graph and no simulation settings");
+        }
         require(
                 s.maxSteps() > 0 && s.maxSteps() <= 20 && s.maxEvents() >= 20 && s.maxEvents() <= 2000,
                 "Invalid runtime budgets");
