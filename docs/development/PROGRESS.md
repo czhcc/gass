@@ -413,3 +413,7 @@
 #### 第六阶段空图补充与修订验收准备
 
 **READY_FOR_REVISED_ACCEPTANCE_FREEZE**。两项原冻结空图窗口均经真实 Chromium、HTTP、SSE、DOM 和 SQLite 独立复验。业务准备提交 `a09f5284e6a1021864ac866e9accf38329d1557f`，修订草案 SHA-256 `fc990338676312558ecd74edfd2256f830f33fa09ac1601f37ce52951dea8d73`。后端 218 项、前端 97 项、历史 110 项、可信门禁 111 项和生产构建通过。保留原门禁 BLOCKED、退出 2 和 `nextStageAllowed=false`。进入负责人冻结审批前的准备节点。 [修订执行计划](acceptance/stage-06/finalization/revised-acceptance.draft.json) · [独立准备结论](acceptance/stage-06/finalization/revised-acceptance-readiness.md)
+
+#### 第六阶段修订验收正式冻结
+
+**READY_FOR_FORMAL_REVIEW**。负责人正式批准 A/B 双轨和第一次独立验收登记。修订第二层冻结提交 `63a575bb015af80134cb2979f6bd3532823adbe1`，正式契约 SHA-256 `a1e7bf08177fa11bebfa509f3093156706b54336130aeae468d326741edc8ba3`。正式候选 `42d4ac9218f1a16a832adc460f6266c5cb8c93b9` 与已通过准备验证的业务树一致。原自动门禁登记预检实际 BLOCKED、退出 2、`nextStageAllowed=false`。由独立 AI Session 执行全部 151 项适用检查，再由负责人作准入决定。[验收交接](acceptance/stage-06/development.md) · [候选登记](acceptance/stage-06/candidate.json)
