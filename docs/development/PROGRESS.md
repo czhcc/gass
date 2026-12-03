@@ -1,11 +1,5 @@
 # 第一阶段开发记录
 
-## Stage 6.1 推演工作台
-
-- 6.1A 获批启动，开工前已冻结 [业务验收清单](acceptance/stage-06-1/check-manifest.json)。批准登记 2026-12-03T16:40:41.4828456+08:00，冻结 2026-12-03T16:41:44.199214+08:00。
-- 开发基线 be4600154e0345b4a0545a147429518c673cb845，冻结清单 SHA-256 986d61673928e8072f85e8501c7bb35d0330999226a7a39f41fa718bc34c7c97。保留 27 项专项必验及前六阶段累计回归。
-- 分支 feat/stage-06-1-simulation-workbench。6.1A 完成后由负责人实际操作确认，再决定继续 B/C。
-
 ## 基线
 
 2026-11-25 从 `main` 创建 `refactor/simulation-structure`。基线为 `95ce067282a350c8332699d90f16a9bd51a8c01d`，包含评审提交 `1e11b598` 之后的后端 Spotless 配置和开发、验收指南。初始工作区只有未跟踪的 `.idea/`，保留原状。Flyway 最高版本为 V9。
@@ -429,3 +423,12 @@
 第六阶段已完成，负责人正式准入 **APPROVED**。正式候选 `42d4ac9218f1a16a832adc460f6266c5cb8c93b9` 第一次独立验收的补充执行为 **PASSED**。151 项适用全部通过，A 类 123/123、B 类 28/28，3 项原批准不适用，36 项首轮阻塞全部关闭。原自动 Stage Gate 独立保留 **BLOCKED**、退出 2、`nextStageAllowed=false`。两轮报告及 1,926 份证据已核对并归档。第七阶段待另行批准开工。 [结项报告](review/stage-06/closeout/README.md) · [负责人批准](review/stage-06/closeout/owner-admission.json) · [补充验收](acceptance/stage-06/attempt-01/supplement-01/review.md)
 
 结项提交 `151dd5e41995d2de94bae71ccfd180d05b09111b` 已快进合并至 `main`。合并回归后端 217 项，加入冻结迟到 Action 夹具后 218 项。前端 97 项、生产构建、Spotless、架构、门禁 111 项、历史原样 110 项及历史类型化证明 36 项均通过。Git 树对账确认正式候选的业务代码、工程脚本及独立夹具未发生变化。 [集成回归](review/stage-06/closeout/integration-results.json)
+
+## Stage 6.1 推演工作台
+
+- 6.1A 获批启动，开工前已冻结 [业务验收清单](acceptance/stage-06-1/check-manifest.json)。批准登记 2026-12-03T16:40:41.4828456+08:00，冻结 2026-12-03T16:41:44.199214+08:00。
+- 开发基线 be4600154e0345b4a0545a147429518c673cb845，冻结清单 SHA-256 986d61673928e8072f85e8501c7bb35d0330999226a7a39f41fa718bc34c7c97。保留 27 项专项必验及前六阶段累计回归。
+- 分支 feat/stage-06-1-simulation-workbench。6.1A 完成后由负责人实际操作确认，再决定继续 B/C。
+- 6.1A 实施提交 15a35471b31dbe6b8a67f494c727c778bdc93b9c，检查点状态 READY_FOR_OWNER_UI_REVIEW。
+- 后端 217 项、前端 103 项、格式、架构及生产构建通过。实际 Chromium 两种桌面尺寸、历史回放及同库跨 JVM 重连已验证。
+- [6.1A 实施及视觉确认材料](acceptance/stage-06-1/6.1a/implementation.md)。等待负责人实际操作及确认后进入 B/C。

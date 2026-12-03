@@ -1,0 +1,170 @@
+{
+  "browser": "Chrome/158.0.8127.107",
+  "checkedAt": "2026-12-03T09:07:48.077Z",
+  "input": {
+    "eventType": "FIXTURE_EVALUATION_TICK",
+    "targetId": "C",
+    "simulationTime": 3,
+    "parameters": {}
+  },
+  "before": {
+    "id": "51c417a3-593a-4df1-bb80-507df995fc79",
+    "status": "PAUSED",
+    "version": 0,
+    "time": 0,
+    "entities": [
+      [
+        "A",
+        "DEVICE",
+        "UP"
+      ],
+      [
+        "B",
+        "SYSTEM",
+        "UP"
+      ],
+      [
+        "C",
+        "PROCESS",
+        "RUNNING"
+      ],
+      [
+        "E",
+        "DEVICE",
+        "UP"
+      ]
+    ],
+    "relations": [
+      [
+        "A-B",
+        "A",
+        "B",
+        true
+      ],
+      [
+        "B-C",
+        "B",
+        "C",
+        true
+      ]
+    ],
+    "queue": "PENDING",
+    "awaitingApproval": false,
+    "sequence": 2,
+    "events": [
+      [
+        1,
+        "RUN_STARTED",
+        0
+      ],
+      [
+        2,
+        "SIMULATION_EVENT_SCHEDULED",
+        0
+      ]
+    ],
+    "receipts": []
+  },
+  "after": {
+    "id": "51c417a3-593a-4df1-bb80-507df995fc79",
+    "status": "COMPLETED",
+    "version": 0,
+    "time": 3,
+    "entities": [
+      [
+        "A",
+        "DEVICE",
+        "UP"
+      ],
+      [
+        "B",
+        "SYSTEM",
+        "UP"
+      ],
+      [
+        "C",
+        "PROCESS",
+        "RUNNING"
+      ],
+      [
+        "E",
+        "DEVICE",
+        "UP"
+      ]
+    ],
+    "relations": [
+      [
+        "A-B",
+        "A",
+        "B",
+        true
+      ],
+      [
+        "B-C",
+        "B",
+        "C",
+        true
+      ]
+    ],
+    "queue": "QUIESCENT",
+    "awaitingApproval": false,
+    "sequence": 6,
+    "events": [
+      [
+        1,
+        "RUN_STARTED",
+        0
+      ],
+      [
+        2,
+        "SIMULATION_EVENT_SCHEDULED",
+        0
+      ],
+      [
+        3,
+        "SIMULATION_CLOCK_ADVANCED",
+        3
+      ],
+      [
+        4,
+        "SIMULATION_EVENT_CREATED",
+        3
+      ],
+      [
+        5,
+        "SCENARIO_EVALUATED",
+        3
+      ],
+      [
+        6,
+        "RUN_COMPLETED",
+        3
+      ]
+    ],
+    "receipts": []
+  },
+  "persistedBefore": {
+    "stateSha256": "7646501331b8f183ce1549f13b964d978e01ef41f092d892d8294b1d37b1c68b",
+    "eventsSha256": "e4492a3802b598326c9fc85b8da46836d62b8413bcabeb0e6be0552567500772",
+    "events": 2,
+    "receipts": 0
+  },
+  "persistedAfter": {
+    "stateSha256": "a27568d752f208e6d14334d24b92606ce932ae35afef55e10b1d5355e7b86538",
+    "eventsSha256": "b073b62076d9ba48f07650223b35d63cba0f601b1d55379e99862eeaca938ee2",
+    "events": 6,
+    "receipts": 0
+  },
+  "posts": [
+    {
+      "requestId": "21280.426",
+      "method": "POST",
+      "uri": "/api/runs/51c417a3-593a-4df1-bb80-507df995fc79/step"
+    }
+  ],
+  "response": {
+    "requestId": "21280.426",
+    "status": 200,
+    "mime": "application/json"
+  }
+}
