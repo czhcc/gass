@@ -1,0 +1,4746 @@
+{
+  "stageId": "stage-06-1",
+  "status": "DRAFT_PENDING_OWNER_APPROVAL",
+  "counts": {
+    "originalDistinctChecks": 154,
+    "applicable": 151,
+    "historicalNotApplicable": 3,
+    "originalVerificationLinks": 358,
+    "originalScenarioVariants": 65,
+    "individualStage1to5CatalogCounts": {
+      "stage-01": 31,
+      "stage-02": 46,
+      "stage-03": 60,
+      "stage-04": 79,
+      "stage-05": 101
+    }
+  },
+  "sources": {
+    "stage1to5Manifests": {
+      "stage-01": {
+        "path": "docs/development/acceptance/stage-01/check-manifest.json",
+        "commit": "be4600154e0345b4a0545a147429518c673cb845",
+        "bytes": 21495,
+        "sha256": "30abec244e90fbbd4fc8f4a6b473ab8b796a306da27839e1dac31baf5eb9e4ad"
+      },
+      "stage-02": {
+        "path": "docs/development/acceptance/stage-02/check-manifest.json",
+        "commit": "be4600154e0345b4a0545a147429518c673cb845",
+        "bytes": 37089,
+        "sha256": "ad0697d6c94a929d51c1a09317d9517993e4307383c469c6129c371bd111121b"
+      },
+      "stage-03": {
+        "path": "docs/development/acceptance/stage-03/check-manifest.json",
+        "commit": "be4600154e0345b4a0545a147429518c673cb845",
+        "bytes": 74692,
+        "sha256": "3ce65d029034063d1761976e4d6d7dfa7528f3b4efc9750192a03decb7647c3b"
+      },
+      "stage-04": {
+        "path": "docs/development/acceptance/stage-04/check-manifest.json",
+        "commit": "be4600154e0345b4a0545a147429518c673cb845",
+        "bytes": 94934,
+        "sha256": "7daf69e50b80012ea9876a28605a57b9240cc092678456ad01b84805383e50a0"
+      },
+      "stage-05": {
+        "path": "docs/development/acceptance/stage-05/check-manifest.json",
+        "commit": "be4600154e0345b4a0545a147429518c673cb845",
+        "bytes": 87050,
+        "sha256": "4a9da357bc353a32c41635f86b7dad51f767106b2380d39905728bcb4e71fbad"
+      }
+    },
+    "originalStage6Manifest": {
+      "path": "docs/development/acceptance/stage-06/check-manifest.json",
+      "commit": "be4600154e0345b4a0545a147429518c673cb845",
+      "bytes": 913766,
+      "sha256": "ff886ea3c7188c0a139722d8f5fb3d7f903e03cf98738e348cce16003955fa21"
+    },
+    "originalStage6BusinessContract": {
+      "path": "docs/development/acceptance/stage-06/business-contract.json",
+      "commit": "78c45813ef1f356bf915c3d1df851342fb5952f0",
+      "bytes": 995732,
+      "sha256": "0005ce0841a1203755946da300cc2b2e3a014c09b54c2ed39dc8c0eee51dfcc4"
+    },
+    "revisedStage6Contract": {
+      "path": "docs/development/acceptance/stage-06/revised-acceptance.json",
+      "commit": "be4600154e0345b4a0545a147429518c673cb845",
+      "bytes": 227886,
+      "sha256": "a1e7bf08177fa11bebfa509f3093156706b54336130aeae468d326741edc8ba3"
+    },
+    "originalIndependentResult": {
+      "path": "docs/development/acceptance/stage-06/attempt-01/supplement-01/result.json",
+      "commit": "be4600154e0345b4a0545a147429518c673cb845",
+      "bytes": 753846,
+      "sha256": "172f3ee117b0711521d4bd307bf45fb5024d2f91b883c884ab3238730868a0b0"
+    },
+    "originalOwnerAdmission": {
+      "path": "docs/development/review/stage-06/closeout/owner-admission.json",
+      "commit": "be4600154e0345b4a0545a147429518c673cb845",
+      "bytes": 2502,
+      "sha256": "94921cd0d29608dc346d1c6f9b701a812645d9c792461be60f6c4dbd0f9b3d80"
+    }
+  },
+  "policy": {
+    "EXECUTE_ON_STAGE_6_1_CANDIDATE": "Run the original applicable business and engineering assertions on the locked Stage 6.1 candidate, using the referenced Stage 6 revised method and reviewed archived source; preserve independent data, assertions, variant and evidence minimums. One actual execution may cover multiple links with distinct traceable proof. Historical fixtures may be prepared in isolation; technical paths/commands follow the repository and must be recorded before formal handoff. INPUT, STATIC, ENV and evidence review are executed on the new inputs, preserving the original acceptance intent.",
+    "REFERENCE_HISTORICAL_GATE_RESULT_ONLY": "Verify hashes, baseline, and the original diagnostic result and approved dual-track admission; keep BLOCKED/2/false. The legacy Stage Gate result itself is historical evidence. Reexecute separate gate-tool unit regressions and the product assertions backed by the revised contract. This is not a Stage 6.1 admission engine.",
+    "APPROVED_NOT_APPLICABLE": "Retain the Stage 6 approved disposition and evidence for the original real-LLM or real-business-MCP obligations. Deterministic Mock, the AgentScope SDK local protocol, local MCP, error cases and safety are mandatory.",
+    "minimumActualReruns": {
+      "archivedOriginalTests": 110,
+      "historicalTypedProofMethods": 36,
+      "lateActionIndependentJUnit": 1,
+      "trustedToolHistoryTests": 111,
+      "sameBrowserCrossJvmRecovery": true
+    },
+    "lateAction": "Use the approved independent ReviewerStage6LateProposalTest#oldSdkGatewayReceivesAndRejectsTheLateProposal and effect witness. Publish JUnit and independent before/after state/receipt evidence.",
+    "otherHistoricalReferences": "Prior acceptance records and their original evidence are authority for expectations and provenance. Fresh proofs or explicit applicable dispositions are mandatory; an old result is never a new candidate execution."
+  },
+  "verificationCatalog": {
+    "BROWSER": {
+      "revisedDefinition": "/verificationDefinitions/0",
+      "fixtureDefinition": {
+        "path": "docs/development/acceptance/stage-06/finalization/check-manifest.draft.json",
+        "pointer": "/verification/0/capture/fixtures"
+      },
+      "originalCwd": "review-fixtures/stage-06/legacy",
+      "originalArgv": [
+        "node",
+        "browser-fixture-verified.mjs"
+      ],
+      "minimumEvidence": [
+        "SCREENSHOT",
+        "COMMAND_METADATA",
+        "COMMAND_LOG"
+      ]
+    },
+    "CONCURRENCY": {
+      "revisedDefinition": "/verificationDefinitions/1",
+      "fixtureDefinition": {
+        "path": "docs/development/acceptance/stage-06/finalization/check-manifest.draft.json",
+        "pointer": "/verification/1/capture/fixtures"
+      },
+      "originalCwd": "review-fixtures/stage-06/legacy",
+      "originalArgv": [
+        "python",
+        "concurrency_fixture.py"
+      ],
+      "minimumEvidence": [
+        "COMMAND_METADATA",
+        "COMMAND_LOG"
+      ]
+    },
+    "DB-REOPEN": {
+      "revisedDefinition": "/verificationDefinitions/2",
+      "fixtureDefinition": {
+        "path": "docs/development/acceptance/stage-06/finalization/check-manifest.draft.json",
+        "pointer": "/verification/2/capture/fixtures"
+      },
+      "originalCwd": "review-fixtures/stage-06/legacy",
+      "originalArgv": [
+        "python",
+        "http_fixture.py",
+        "reopen"
+      ],
+      "minimumEvidence": [
+        "COMPARISON",
+        "COMMAND_METADATA",
+        "COMMAND_LOG"
+      ]
+    },
+    "ENV": {
+      "revisedDefinition": "/verificationDefinitions/3",
+      "fixtureDefinition": {
+        "path": "docs/development/acceptance/stage-06/finalization/check-manifest.draft.json",
+        "pointer": "/verification/3/capture/fixtures"
+      },
+      "originalCwd": ".",
+      "originalArgv": [
+        "python",
+        "review-fixtures/stage-06/legacy/tool_versions.py"
+      ],
+      "minimumEvidence": [
+        "COMMAND_METADATA",
+        "COMMAND_LOG"
+      ]
+    },
+    "EVIDENCE": {
+      "revisedDefinition": "/verificationDefinitions/4",
+      "fixtureDefinition": {
+        "path": "docs/development/acceptance/stage-06/finalization/check-manifest.draft.json",
+        "pointer": "/verification/4/capture/fixtures"
+      },
+      "originalCwd": "review-fixtures/stage-06/legacy",
+      "originalArgv": [
+        "java",
+        "@evidence-fixture-arguments.txt"
+      ],
+      "minimumEvidence": [
+        "COMMAND_METADATA",
+        "COMMAND_LOG"
+      ]
+    },
+    "EVIDENCE-REVIEW": {
+      "revisedDefinition": "/verificationDefinitions/5",
+      "fixtureDefinition": {
+        "path": "docs/development/acceptance/stage-06/finalization/check-manifest.draft.json",
+        "pointer": "/verification/5/capture/fixtures"
+      },
+      "originalCwd": ".",
+      "originalArgv": [
+        "python",
+        "review-fixtures/stage-06/legacy/review_evidence.py",
+        "SHA-256"
+      ],
+      "minimumEvidence": [
+        "COMMAND_METADATA",
+        "COMMAND_LOG"
+      ]
+    },
+    "FORMAT": {
+      "revisedDefinition": "/verificationDefinitions/6",
+      "fixtureDefinition": {
+        "path": "docs/development/acceptance/stage-06/finalization/check-manifest.draft.json",
+        "pointer": "/verification/6/capture/fixtures"
+      },
+      "originalCwd": "backend",
+      "originalArgv": [
+        "mvn",
+        "-B",
+        "spotless:check"
+      ],
+      "minimumEvidence": [
+        "COMMAND_METADATA",
+        "COMMAND_LOG"
+      ]
+    },
+    "FRONT-BUILD": {
+      "revisedDefinition": "/verificationDefinitions/7",
+      "fixtureDefinition": {
+        "path": "docs/development/acceptance/stage-06/finalization/check-manifest.draft.json",
+        "pointer": "/verification/7/capture/fixtures"
+      },
+      "originalCwd": "frontend",
+      "originalArgv": [
+        "pnpm",
+        "build"
+      ],
+      "minimumEvidence": [
+        "COMMAND_METADATA",
+        "COMMAND_LOG"
+      ]
+    },
+    "FRONT-INSTALL": {
+      "revisedDefinition": "/verificationDefinitions/8",
+      "fixtureDefinition": {
+        "path": "docs/development/acceptance/stage-06/finalization/check-manifest.draft.json",
+        "pointer": "/verification/8/capture/fixtures"
+      },
+      "originalCwd": "frontend",
+      "originalArgv": [
+        "pnpm",
+        "install",
+        "--frozen-lockfile"
+      ],
+      "minimumEvidence": [
+        "COMMAND_METADATA",
+        "COMMAND_LOG"
+      ]
+    },
+    "FRONT-TEST": {
+      "revisedDefinition": "/verificationDefinitions/9",
+      "fixtureDefinition": {
+        "path": "docs/development/acceptance/stage-06/finalization/check-manifest.draft.json",
+        "pointer": "/verification/9/capture/fixtures"
+      },
+      "originalCwd": "frontend",
+      "originalArgv": [
+        "pnpm",
+        "test",
+        "--reporter=default",
+        "--reporter=junit",
+        "--outputFile.junit={output}/vitest.xml"
+      ],
+      "minimumEvidence": [
+        "TEST_REPORT",
+        "COMMAND_METADATA",
+        "COMMAND_LOG"
+      ]
+    },
+    "GATE-TEST": {
+      "revisedDefinition": "/verificationDefinitions/10",
+      "fixtureDefinition": {
+        "path": "docs/development/acceptance/stage-06/finalization/check-manifest.draft.json",
+        "pointer": "/verification/10/capture/fixtures"
+      },
+      "originalCwd": ".",
+      "originalArgv": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/acceptance",
+        "-p",
+        "test_stage_gate.py"
+      ],
+      "minimumEvidence": [
+        "COMMAND_METADATA",
+        "COMMAND_LOG"
+      ]
+    },
+    "GRAPH": {
+      "revisedDefinition": "/verificationDefinitions/11",
+      "fixtureDefinition": {
+        "path": "docs/development/acceptance/stage-06/finalization/check-manifest.draft.json",
+        "pointer": "/verification/11/capture/fixtures"
+      },
+      "originalCwd": "review-fixtures/stage-06/legacy",
+      "originalArgv": [
+        "java",
+        "@graph-fixture-arguments.txt"
+      ],
+      "minimumEvidence": [
+        "COMMAND_METADATA",
+        "COMMAND_LOG"
+      ]
+    },
+    "HTTP-COMPARE": {
+      "revisedDefinition": "/verificationDefinitions/12",
+      "fixtureDefinition": {
+        "path": "docs/development/acceptance/stage-06/finalization/check-manifest.draft.json",
+        "pointer": "/verification/12/capture/fixtures"
+      },
+      "originalCwd": "review-fixtures/stage-06/legacy",
+      "originalArgv": [
+        "python",
+        "http_fixture.py",
+        "compare"
+      ],
+      "minimumEvidence": [
+        "COMPARISON",
+        "COMMAND_METADATA",
+        "COMMAND_LOG"
+      ]
+    },
+    "HTTP-SMOKE": {
+      "revisedDefinition": "/verificationDefinitions/13",
+      "fixtureDefinition": {
+        "path": "docs/development/acceptance/stage-06/finalization/check-manifest.draft.json",
+        "pointer": "/verification/13/capture/fixtures"
+      },
+      "originalCwd": ".",
+      "originalArgv": [
+        "python",
+        "scripts/smoke_mock.py",
+        "--base-url",
+        "http://127.0.0.1:18080"
+      ],
+      "minimumEvidence": [
+        "COMMAND_METADATA",
+        "COMMAND_LOG"
+      ]
+    },
+    "INPUT": {
+      "revisedDefinition": "/verificationDefinitions/14",
+      "fixtureDefinition": {
+        "path": "docs/development/acceptance/stage-06/finalization/check-manifest.draft.json",
+        "pointer": "/verification/14/capture/fixtures"
+      },
+      "originalCwd": ".",
+      "originalArgv": [
+        "git",
+        "rev-parse",
+        "HEAD",
+        "e5f717dd6725715609748ae30c9f5a715531c103"
+      ],
+      "minimumEvidence": [
+        "COMMAND_METADATA",
+        "COMMAND_LOG"
+      ]
+    },
+    "MAVEN": {
+      "revisedDefinition": "/verificationDefinitions/15",
+      "fixtureDefinition": {
+        "path": "docs/development/acceptance/stage-06/finalization/check-manifest.draft.json",
+        "pointer": "/verification/15/capture/fixtures"
+      },
+      "originalCwd": "backend",
+      "originalArgv": [
+        "mvn",
+        "-B",
+        "test"
+      ],
+      "minimumEvidence": [
+        "TEST_REPORT",
+        "COMMAND_METADATA",
+        "COMMAND_LOG"
+      ]
+    },
+    "OBJECTIVE-ALERT": {
+      "revisedDefinition": "/verificationDefinitions/16",
+      "fixtureDefinition": {
+        "path": "docs/development/acceptance/stage-06/finalization/check-manifest.draft.json",
+        "pointer": "/verification/16/capture/fixtures"
+      },
+      "originalCwd": "backend",
+      "originalArgv": [
+        "mvn",
+        "-B",
+        "-Dtest=ReviewerQueryObjectiveTest#routesAUserObjectiveAndReusesOnlyCurrentGraphEvidenceAcrossRounds",
+        "-Dsurefire.failIfNoSpecifiedTests=false",
+        "test"
+      ],
+      "minimumEvidence": [
+        "TEST_REPORT",
+        "COMMAND_METADATA",
+        "COMMAND_LOG"
+      ]
+    },
+    "STAGE-GATE": {
+      "revisedDefinition": "/verificationDefinitions/17",
+      "fixtureDefinition": null,
+      "originalCwd": null,
+      "originalArgv": null,
+      "minimumEvidence": [
+        "REVIEW",
+        "RESULT",
+        "EVIDENCE_INDEX",
+        "GATE_REPORT"
+      ]
+    },
+    "STAGE2-COMMIT": {
+      "revisedDefinition": "/verificationDefinitions/18",
+      "fixtureDefinition": {
+        "path": "docs/development/acceptance/stage-06/finalization/check-manifest.draft.json",
+        "pointer": "/verification/18/capture/fixtures"
+      },
+      "originalCwd": "backend",
+      "originalArgv": [
+        "mvn",
+        "-B",
+        "-Dtest=ReviewerStage2CommitTest",
+        "-Dsurefire.failIfNoSpecifiedTests=false",
+        "test"
+      ],
+      "minimumEvidence": [
+        "TEST_REPORT",
+        "COMMAND_METADATA",
+        "COMMAND_LOG"
+      ]
+    },
+    "STAGE2-EVIDENCE": {
+      "revisedDefinition": "/verificationDefinitions/19",
+      "fixtureDefinition": {
+        "path": "docs/development/acceptance/stage-06/finalization/check-manifest.draft.json",
+        "pointer": "/verification/19/capture/fixtures"
+      },
+      "originalCwd": "backend",
+      "originalArgv": [
+        "mvn",
+        "-B",
+        "-Dtest=ReviewerStage2EvidenceTest",
+        "-Dsurefire.failIfNoSpecifiedTests=false",
+        "test"
+      ],
+      "minimumEvidence": [
+        "TEST_REPORT",
+        "COMMAND_METADATA",
+        "COMMAND_LOG"
+      ]
+    },
+    "STAGE2-ONTOLOGY": {
+      "revisedDefinition": "/verificationDefinitions/20",
+      "fixtureDefinition": {
+        "path": "docs/development/acceptance/stage-06/finalization/check-manifest.draft.json",
+        "pointer": "/verification/20/capture/fixtures"
+      },
+      "originalCwd": "backend",
+      "originalArgv": [
+        "mvn",
+        "-B",
+        "-Dtest=ReviewerStage2OntologyTest",
+        "-Dsurefire.failIfNoSpecifiedTests=false",
+        "test"
+      ],
+      "minimumEvidence": [
+        "TEST_REPORT",
+        "COMMAND_METADATA",
+        "COMMAND_LOG"
+      ]
+    },
+    "STAGE2-VISIBILITY": {
+      "revisedDefinition": "/verificationDefinitions/21",
+      "fixtureDefinition": {
+        "path": "docs/development/acceptance/stage-06/finalization/check-manifest.draft.json",
+        "pointer": "/verification/21/capture/fixtures"
+      },
+      "originalCwd": "backend",
+      "originalArgv": [
+        "mvn",
+        "-B",
+        "-Dtest=ReviewerStage2VisibilityTest",
+        "-Dsurefire.failIfNoSpecifiedTests=false",
+        "test"
+      ],
+      "minimumEvidence": [
+        "TEST_REPORT",
+        "COMMAND_METADATA",
+        "COMMAND_LOG"
+      ]
+    },
+    "STAGE3-EVALUATION": {
+      "revisedDefinition": "/verificationDefinitions/22",
+      "fixtureDefinition": {
+        "path": "docs/development/acceptance/stage-06/finalization/check-manifest.draft.json",
+        "pointer": "/verification/22/capture/fixtures"
+      },
+      "originalCwd": "backend",
+      "originalArgv": [
+        "mvn",
+        "-B",
+        "-Dtest=ReviewerStage3EvaluationTest",
+        "-Dsurefire.failIfNoSpecifiedTests=false",
+        "test"
+      ],
+      "minimumEvidence": [
+        "TEST_REPORT",
+        "COMMAND_METADATA",
+        "COMMAND_LOG"
+      ]
+    },
+    "STAGE3-RECOVERY": {
+      "revisedDefinition": "/verificationDefinitions/23",
+      "fixtureDefinition": {
+        "path": "docs/development/acceptance/stage-06/finalization/check-manifest.draft.json",
+        "pointer": "/verification/23/capture/fixtures"
+      },
+      "originalCwd": "backend",
+      "originalArgv": [
+        "mvn",
+        "-B",
+        "-Dtest=ReviewerStage3RecoveryTest",
+        "-Dsurefire.failIfNoSpecifiedTests=false",
+        "test"
+      ],
+      "minimumEvidence": [
+        "TEST_REPORT",
+        "COMMAND_METADATA",
+        "COMMAND_LOG"
+      ]
+    },
+    "STAGE3-SCHEDULER": {
+      "revisedDefinition": "/verificationDefinitions/24",
+      "fixtureDefinition": {
+        "path": "docs/development/acceptance/stage-06/finalization/check-manifest.draft.json",
+        "pointer": "/verification/24/capture/fixtures"
+      },
+      "originalCwd": "backend",
+      "originalArgv": [
+        "mvn",
+        "-B",
+        "-Dtest=ReviewerStage3SchedulerTest",
+        "-Dsurefire.failIfNoSpecifiedTests=false",
+        "test"
+      ],
+      "minimumEvidence": [
+        "TEST_REPORT",
+        "COMMAND_METADATA",
+        "COMMAND_LOG"
+      ]
+    },
+    "STAGE3-TERMINATION-E2E": {
+      "revisedDefinition": "/verificationDefinitions/25",
+      "fixtureDefinition": {
+        "path": "docs/development/acceptance/stage-06/finalization/check-manifest.draft.json",
+        "pointer": "/verification/25/capture/fixtures"
+      },
+      "originalCwd": "backend",
+      "originalArgv": [
+        "mvn",
+        "-B",
+        "-Dtest=ReviewerStage3TerminationFlowTest",
+        "-Dsurefire.failIfNoSpecifiedTests=false",
+        "test"
+      ],
+      "minimumEvidence": [
+        "TEST_REPORT",
+        "COMMAND_METADATA",
+        "COMMAND_LOG"
+      ]
+    },
+    "STAGE4-MANAGEMENT": {
+      "revisedDefinition": "/verificationDefinitions/26",
+      "fixtureDefinition": {
+        "path": "docs/development/acceptance/stage-06/finalization/check-manifest.draft.json",
+        "pointer": "/verification/26/capture/fixtures"
+      },
+      "originalCwd": "backend",
+      "originalArgv": [
+        "mvn",
+        "-B",
+        "-Dtest=ReviewerStage4ManagementTest",
+        "-Dsurefire.failIfNoSpecifiedTests=false",
+        "test"
+      ],
+      "minimumEvidence": [
+        "TEST_REPORT",
+        "COMMAND_METADATA",
+        "COMMAND_LOG"
+      ]
+    },
+    "STAGE4-PROPAGATION": {
+      "revisedDefinition": "/verificationDefinitions/27",
+      "fixtureDefinition": {
+        "path": "docs/development/acceptance/stage-06/finalization/check-manifest.draft.json",
+        "pointer": "/verification/27/capture/fixtures"
+      },
+      "originalCwd": "backend",
+      "originalArgv": [
+        "mvn",
+        "-B",
+        "-Dtest=ReviewerStage4PropagationTest",
+        "-Dsurefire.failIfNoSpecifiedTests=false",
+        "test"
+      ],
+      "minimumEvidence": [
+        "TEST_REPORT",
+        "COMMAND_METADATA",
+        "COMMAND_LOG"
+      ]
+    },
+    "STAGE4-RECOVERY": {
+      "revisedDefinition": "/verificationDefinitions/28",
+      "fixtureDefinition": {
+        "path": "docs/development/acceptance/stage-06/finalization/check-manifest.draft.json",
+        "pointer": "/verification/28/capture/fixtures"
+      },
+      "originalCwd": "backend",
+      "originalArgv": [
+        "mvn",
+        "-B",
+        "-Dtest=ReviewerStage4RecoveryTest",
+        "-Dsurefire.failIfNoSpecifiedTests=false",
+        "test"
+      ],
+      "minimumEvidence": [
+        "TEST_REPORT",
+        "COMMAND_METADATA",
+        "COMMAND_LOG"
+      ]
+    },
+    "STAGE4-RULE-SAFETY": {
+      "revisedDefinition": "/verificationDefinitions/29",
+      "fixtureDefinition": {
+        "path": "docs/development/acceptance/stage-06/finalization/check-manifest.draft.json",
+        "pointer": "/verification/29/capture/fixtures"
+      },
+      "originalCwd": "backend",
+      "originalArgv": [
+        "mvn",
+        "-B",
+        "-Dtest=ReviewerStage4RuleSafetyTest",
+        "-Dsurefire.failIfNoSpecifiedTests=false",
+        "test"
+      ],
+      "minimumEvidence": [
+        "TEST_REPORT",
+        "COMMAND_METADATA",
+        "COMMAND_LOG"
+      ]
+    },
+    "STAGE5-AUTHORITY": {
+      "revisedDefinition": "/verificationDefinitions/30",
+      "fixtureDefinition": {
+        "path": "docs/development/acceptance/stage-06/finalization/check-manifest.draft.json",
+        "pointer": "/verification/30/capture/fixtures"
+      },
+      "originalCwd": "backend",
+      "originalArgv": [
+        "mvn",
+        "-B",
+        "-Dtest=ReviewerStage5AuthorityTest",
+        "-Dsurefire.failIfNoSpecifiedTests=false",
+        "test"
+      ],
+      "minimumEvidence": [
+        "TEST_REPORT",
+        "COMMAND_METADATA",
+        "COMMAND_LOG"
+      ]
+    },
+    "STAGE5-EVIDENCE": {
+      "revisedDefinition": "/verificationDefinitions/31",
+      "fixtureDefinition": {
+        "path": "docs/development/acceptance/stage-06/finalization/check-manifest.draft.json",
+        "pointer": "/verification/31/capture/fixtures"
+      },
+      "originalCwd": "backend",
+      "originalArgv": [
+        "mvn",
+        "-B",
+        "-Dtest=ReviewerStage5EvidenceTest",
+        "-Dsurefire.failIfNoSpecifiedTests=false",
+        "test"
+      ],
+      "minimumEvidence": [
+        "TEST_REPORT",
+        "COMMAND_METADATA",
+        "COMMAND_LOG"
+      ]
+    },
+    "STAGE5-IMPORT": {
+      "revisedDefinition": "/verificationDefinitions/32",
+      "fixtureDefinition": {
+        "path": "docs/development/acceptance/stage-06/finalization/check-manifest.draft.json",
+        "pointer": "/verification/32/capture/fixtures"
+      },
+      "originalCwd": "backend",
+      "originalArgv": [
+        "mvn",
+        "-B",
+        "-Dtest=ReviewerStage5ImportTest",
+        "-Dsurefire.failIfNoSpecifiedTests=false",
+        "test"
+      ],
+      "minimumEvidence": [
+        "TEST_REPORT",
+        "COMMAND_METADATA",
+        "COMMAND_LOG"
+      ]
+    },
+    "STAGE5-MCP-CONTRACT": {
+      "revisedDefinition": "/verificationDefinitions/33",
+      "fixtureDefinition": {
+        "path": "docs/development/acceptance/stage-06/finalization/check-manifest.draft.json",
+        "pointer": "/verification/33/capture/fixtures"
+      },
+      "originalCwd": "backend",
+      "originalArgv": [
+        "mvn",
+        "-B",
+        "-Dtest=ReviewerStage5McpContractTest",
+        "-Dsurefire.failIfNoSpecifiedTests=false",
+        "test"
+      ],
+      "minimumEvidence": [
+        "TEST_REPORT",
+        "COMMAND_METADATA",
+        "COMMAND_LOG"
+      ]
+    },
+    "STAGE5-PROVIDER": {
+      "revisedDefinition": "/verificationDefinitions/34",
+      "fixtureDefinition": {
+        "path": "docs/development/acceptance/stage-06/finalization/check-manifest.draft.json",
+        "pointer": "/verification/34/capture/fixtures"
+      },
+      "originalCwd": "backend",
+      "originalArgv": [
+        "mvn",
+        "-B",
+        "-Dtest=ReviewerStage5ProviderTest",
+        "-Dsurefire.failIfNoSpecifiedTests=false",
+        "test"
+      ],
+      "minimumEvidence": [
+        "TEST_REPORT",
+        "COMMAND_METADATA",
+        "COMMAND_LOG"
+      ]
+    },
+    "STAGE5-REPLAY": {
+      "revisedDefinition": "/verificationDefinitions/35",
+      "fixtureDefinition": {
+        "path": "docs/development/acceptance/stage-06/finalization/check-manifest.draft.json",
+        "pointer": "/verification/35/capture/fixtures"
+      },
+      "originalCwd": "backend",
+      "originalArgv": [
+        "mvn",
+        "-B",
+        "-Dtest=ReviewerStage5ReplayTest",
+        "-Dsurefire.failIfNoSpecifiedTests=false",
+        "test"
+      ],
+      "minimumEvidence": [
+        "TEST_REPORT",
+        "COMMAND_METADATA",
+        "COMMAND_LOG"
+      ]
+    },
+    "STAGE6-ARCHITECTURE": {
+      "revisedDefinition": "/verificationDefinitions/36",
+      "fixtureDefinition": {
+        "path": "docs/development/acceptance/stage-06/finalization/check-manifest.draft.json",
+        "pointer": "/verification/36/capture/fixtures"
+      },
+      "originalCwd": ".",
+      "originalArgv": [
+        "python",
+        "docs/development/acceptance/stage-06/resolution-evidence/architecture.py"
+      ],
+      "minimumEvidence": [
+        "ASSERTIONS",
+        "COMMAND_METADATA",
+        "COMMAND_LOG"
+      ]
+    },
+    "STAGE6-AUTHORITY": {
+      "revisedDefinition": "/verificationDefinitions/37",
+      "fixtureDefinition": {
+        "path": "docs/development/acceptance/stage-06/finalization/check-manifest.draft.json",
+        "pointer": "/verification/37/capture/fixtures"
+      },
+      "originalCwd": ".",
+      "originalArgv": [
+        "python",
+        "review-fixtures/stage-06/run-reviewer-request.py",
+        "authority"
+      ],
+      "minimumEvidence": [
+        "TEST_REPORT",
+        "ASSERTIONS",
+        "COMMAND_METADATA",
+        "COMMAND_LOG"
+      ]
+    },
+    "STAGE6-BROWSER": {
+      "revisedDefinition": "/verificationDefinitions/38",
+      "fixtureDefinition": {
+        "path": "docs/development/acceptance/stage-06/finalization/check-manifest.draft.json",
+        "pointer": "/verification/38/capture/fixtures"
+      },
+      "originalCwd": ".",
+      "originalArgv": [
+        "node",
+        "review-fixtures/stage-06/browser.mjs",
+        "workbench"
+      ],
+      "minimumEvidence": [
+        "ASSERTIONS",
+        "SCREENSHOT",
+        "HTTP_SSE_TRACE",
+        "BROWSER_TRACE",
+        "COMMAND_METADATA",
+        "COMMAND_LOG",
+        "PROCESS_LOG"
+      ]
+    },
+    "STAGE6-DEVICE-E2E": {
+      "revisedDefinition": "/verificationDefinitions/39",
+      "fixtureDefinition": {
+        "path": "docs/development/acceptance/stage-06/finalization/check-manifest.draft.json",
+        "pointer": "/verification/39/capture/fixtures"
+      },
+      "originalCwd": ".",
+      "originalArgv": [
+        "node",
+        "review-fixtures/stage-06/device-e2e.mjs"
+      ],
+      "minimumEvidence": [
+        "ASSERTIONS",
+        "SCREENSHOT",
+        "HTTP_SSE_TRACE",
+        "STATE_TRACE",
+        "BROWSER_TRACE",
+        "COMMAND_METADATA",
+        "COMMAND_LOG",
+        "PROCESS_LOG"
+      ]
+    },
+    "STAGE6-GATE-TEST": {
+      "revisedDefinition": "/verificationDefinitions/40",
+      "fixtureDefinition": {
+        "path": "docs/development/acceptance/stage-06/finalization/check-manifest.draft.json",
+        "pointer": "/verification/40/capture/fixtures"
+      },
+      "originalCwd": ".",
+      "originalArgv": [
+        "python",
+        "review-fixtures/stage-06/gate-regression.py"
+      ],
+      "minimumEvidence": [
+        "ASSERTIONS",
+        "COMMAND_METADATA",
+        "COMMAND_LOG"
+      ]
+    },
+    "STAGE6-JVM-RECOVERY": {
+      "revisedDefinition": "/verificationDefinitions/41",
+      "fixtureDefinition": {
+        "path": "docs/development/acceptance/stage-06/finalization/check-manifest.draft.json",
+        "pointer": "/verification/41/capture/fixtures"
+      },
+      "originalCwd": ".",
+      "originalArgv": [
+        "python",
+        "review-fixtures/stage-06/jvm-recovery.py"
+      ],
+      "minimumEvidence": [
+        "ASSERTIONS",
+        "STATE_TRACE",
+        "COMMAND_METADATA",
+        "COMMAND_LOG",
+        "PROCESS_LOG"
+      ]
+    },
+    "STAGE6-LIVE-LLM": {
+      "revisedDefinition": "/verificationDefinitions/42",
+      "fixtureDefinition": {
+        "path": "docs/development/acceptance/stage-06/finalization/check-manifest.draft.json",
+        "pointer": "/verification/42/capture/fixtures"
+      },
+      "originalCwd": ".",
+      "originalArgv": [
+        "python",
+        "review-fixtures/stage-06/live-protocol.py",
+        "llm"
+      ],
+      "minimumEvidence": [
+        "ASSERTIONS",
+        "PROTOCOL_TRACE",
+        "COMMAND_METADATA",
+        "COMMAND_LOG",
+        "PROCESS_LOG"
+      ]
+    },
+    "STAGE6-LIVE-MCP": {
+      "revisedDefinition": "/verificationDefinitions/43",
+      "fixtureDefinition": {
+        "path": "docs/development/acceptance/stage-06/finalization/check-manifest.draft.json",
+        "pointer": "/verification/43/capture/fixtures"
+      },
+      "originalCwd": ".",
+      "originalArgv": [
+        "python",
+        "review-fixtures/stage-06/live-protocol.py",
+        "mcp"
+      ],
+      "minimumEvidence": [
+        "ASSERTIONS",
+        "PROTOCOL_TRACE",
+        "COMMAND_METADATA",
+        "COMMAND_LOG",
+        "PROCESS_LOG"
+      ]
+    },
+    "STAGE6-REGRESSION-PROOF": {
+      "revisedDefinition": "/verificationDefinitions/44",
+      "fixtureDefinition": {
+        "path": "docs/development/acceptance/stage-06/finalization/check-manifest.draft.json",
+        "pointer": "/verification/44/capture/fixtures"
+      },
+      "originalCwd": ".",
+      "originalArgv": [
+        "python",
+        "review-fixtures/stage-06/run-historical-proof.py"
+      ],
+      "minimumEvidence": [
+        "TEST_REPORT",
+        "ASSERTIONS",
+        "STATE_TRACE",
+        "COMMAND_METADATA",
+        "COMMAND_LOG"
+      ]
+    },
+    "STAGE6-REQUEST": {
+      "revisedDefinition": "/verificationDefinitions/45",
+      "fixtureDefinition": {
+        "path": "docs/development/acceptance/stage-06/finalization/check-manifest.draft.json",
+        "pointer": "/verification/45/capture/fixtures"
+      },
+      "originalCwd": ".",
+      "originalArgv": [
+        "python",
+        "review-fixtures/stage-06/run-reviewer-request.py"
+      ],
+      "minimumEvidence": [
+        "TEST_REPORT",
+        "ASSERTIONS",
+        "COMMAND_METADATA",
+        "COMMAND_LOG"
+      ]
+    },
+    "STATIC": {
+      "revisedDefinition": "/verificationDefinitions/46",
+      "fixtureDefinition": {
+        "path": "docs/development/acceptance/stage-06/finalization/check-manifest.draft.json",
+        "pointer": "/verification/46/capture/fixtures"
+      },
+      "originalCwd": ".",
+      "originalArgv": [
+        "git",
+        "diff",
+        "e5f717dd6725715609748ae30c9f5a715531c103",
+        "HEAD",
+        "--",
+        "backend",
+        "frontend",
+        "docs",
+        "scripts"
+      ],
+      "minimumEvidence": [
+        "COMMAND_METADATA",
+        "COMMAND_LOG"
+      ]
+    }
+  },
+  "checks": [
+    {
+      "originalCheckId": "E2E-A",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-01": "/checks/29",
+        "stage-02": "/checks/29",
+        "stage-03": "/checks/29",
+        "stage-04": "/checks/29",
+        "stage-05": "/checks/29"
+      },
+      "originalStage6Check": "/checks/0",
+      "revisedExecutionCheck": "/checks/0",
+      "originalIndependentCheck": "/checks/0",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "DB-REOPEN": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "HTTP-COMPARE": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "HTTP-SMOKE": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "E2E-B",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-04": "/checks/74",
+        "stage-05": "/checks/74"
+      },
+      "originalStage6Check": "/checks/1",
+      "revisedExecutionCheck": "/checks/1",
+      "originalIndependentCheck": "/checks/1",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE4-PROPAGATION": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "E2E-C",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-04": "/checks/75",
+        "stage-05": "/checks/75"
+      },
+      "originalStage6Check": "/checks/2",
+      "revisedExecutionCheck": "/checks/2",
+      "originalIndependentCheck": "/checks/2",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE4-PROPAGATION": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE4-RECOVERY": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-A07",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "E2E-D",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-05": "/checks/97"
+      },
+      "originalStage6Check": "/checks/3",
+      "revisedExecutionCheck": "/checks/3",
+      "originalIndependentCheck": "/checks/3",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE5-AUTHORITY": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE5-EVIDENCE": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE5-IMPORT": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-B02",
+        "S61-B03",
+        "S61-B06",
+        "S61-C02",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "E2E-E",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-05": "/checks/98"
+      },
+      "originalStage6Check": "/checks/4",
+      "revisedExecutionCheck": "/checks/4",
+      "originalIndependentCheck": "/checks/4",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE5-IMPORT": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE5-REPLAY": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-C02",
+        "S61-C04",
+        "S61-C05",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "E2E-F",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-04": "/checks/76",
+        "stage-05": "/checks/76"
+      },
+      "originalStage6Check": "/checks/5",
+      "revisedExecutionCheck": "/checks/5",
+      "originalIndependentCheck": "/checks/5",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE3-SCHEDULER": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE4-RECOVERY": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-A07",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "E2E-G",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-04": "/checks/77",
+        "stage-05": "/checks/77"
+      },
+      "originalStage6Check": "/checks/6",
+      "revisedExecutionCheck": "/checks/6",
+      "originalIndependentCheck": "/checks/6",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "DB-REOPEN": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE4-RECOVERY": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE5-REPLAY": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-A07",
+        "S61-C04",
+        "S61-C05",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "E2E-H",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-04": "/checks/78",
+        "stage-05": "/checks/78"
+      },
+      "originalStage6Check": "/checks/7",
+      "revisedExecutionCheck": "/checks/7",
+      "originalIndependentCheck": "/checks/7",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE2-VISIBILITY": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE4-RULE-SAFETY": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE5-AUTHORITY": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-B06",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "E2E-I",
+      "applies": true,
+      "originalStage6Class": "B",
+      "originalStage1to5Criteria": {},
+      "originalStage6Check": "/checks/8",
+      "revisedExecutionCheck": "/checks/8",
+      "originalIndependentCheck": "/checks/8",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE6-BROWSER": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-A01",
+        "S61-A04",
+        "S61-A06",
+        "S61-B05",
+        "S61-C04",
+        "S61-R02",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "E2E-J",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-05": "/checks/99"
+      },
+      "originalStage6Check": "/checks/9",
+      "revisedExecutionCheck": "/checks/9",
+      "originalIndependentCheck": "/checks/9",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE5-EVIDENCE": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE5-PROVIDER": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-B02",
+        "S61-B03",
+        "S61-B06",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "E2E-K",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-01": "/checks/30",
+        "stage-02": "/checks/30",
+        "stage-03": "/checks/30",
+        "stage-04": "/checks/30",
+        "stage-05": "/checks/30"
+      },
+      "originalStage6Check": "/checks/10",
+      "revisedExecutionCheck": "/checks/10",
+      "originalIndependentCheck": "/checks/10",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "BROWSER": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "EVIDENCE": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "GRAPH": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "MAVEN": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "OBJECTIVE-ALERT": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE5-EVIDENCE": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE6-REGRESSION-PROOF": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {
+        "historical-verbatim-natural-language-14": "/checks/10/variantAssertions/0",
+        "historical-verbatim-endpoint-domains-6": "/checks/10/variantAssertions/1",
+        "historical-verbatim-executed-proof-19": "/checks/10/variantAssertions/2",
+        "external-point-lookup-and-original-global-scope": "/checks/10/variantAssertions/3"
+      },
+      "stage61Coverage": [
+        "S61-B02",
+        "S61-B03",
+        "S61-B06",
+        "S61-R01",
+        "S61-R02",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "E2E-L",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-03": "/checks/59",
+        "stage-04": "/checks/59",
+        "stage-05": "/checks/59"
+      },
+      "originalStage6Check": "/checks/11",
+      "revisedExecutionCheck": "/checks/11",
+      "originalIndependentCheck": "/checks/11",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE3-TERMINATION-E2E": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE4-PROPAGATION": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE5-REPLAY": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-C04",
+        "S61-C05",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "E2E-M",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-02": "/checks/45",
+        "stage-03": "/checks/45",
+        "stage-04": "/checks/45",
+        "stage-05": "/checks/45"
+      },
+      "originalStage6Check": "/checks/12",
+      "revisedExecutionCheck": "/checks/12",
+      "originalIndependentCheck": "/checks/12",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "DB-REOPEN": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "HTTP-COMPARE": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE2-EVIDENCE": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE4-PROPAGATION": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE4-RECOVERY": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE5-EVIDENCE": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE5-REPLAY": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-A07",
+        "S61-B02",
+        "S61-B03",
+        "S61-B06",
+        "S61-C04",
+        "S61-C05",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "E2E-N",
+      "applies": true,
+      "originalStage6Class": "B",
+      "originalStage1to5Criteria": {},
+      "originalStage6Check": "/checks/13",
+      "revisedExecutionCheck": "/checks/13",
+      "originalIndependentCheck": "/checks/13",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE6-DEVICE-E2E": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {
+        "device-drive-and-fork": "/checks/13/variantAssertions/0",
+        "deterministic-control": "/checks/13/variantAssertions/1",
+        "unaffected-E": "/checks/13/variantAssertions/2"
+      },
+      "stage61Coverage": [
+        "S61-C01",
+        "S61-C02",
+        "S61-C03",
+        "S61-C05",
+        "S61-C06",
+        "S61-C07",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "E2E-O",
+      "applies": true,
+      "originalStage6Class": "B",
+      "originalStage1to5Criteria": {},
+      "originalStage6Check": "/checks/14",
+      "revisedExecutionCheck": "/checks/14",
+      "originalIndependentCheck": "/checks/14",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE6-BROWSER": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE6-JVM-RECOVERY": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE6-REGRESSION-PROOF": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {
+        "browser-task-and-approval": "/checks/14/variantAssertions/0",
+        "sse-disconnect": "/checks/14/variantAssertions/1",
+        "real-jvm-restart": "/checks/14/variantAssertions/2"
+      },
+      "stage61Coverage": [
+        "S61-A01",
+        "S61-A04",
+        "S61-A06",
+        "S61-A07",
+        "S61-B02",
+        "S61-B03",
+        "S61-B05",
+        "S61-B06",
+        "S61-C03",
+        "S61-C04",
+        "S61-R02",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "G-01",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-01": "/checks/0",
+        "stage-02": "/checks/0",
+        "stage-03": "/checks/0",
+        "stage-04": "/checks/0",
+        "stage-05": "/checks/0"
+      },
+      "originalStage6Check": "/checks/15",
+      "revisedExecutionCheck": "/checks/15",
+      "originalIndependentCheck": "/checks/15",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "GATE-TEST": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "INPUT": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STATIC": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "G-02",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-01": "/checks/1",
+        "stage-02": "/checks/1",
+        "stage-03": "/checks/1",
+        "stage-04": "/checks/1",
+        "stage-05": "/checks/1"
+      },
+      "originalStage6Check": "/checks/16",
+      "revisedExecutionCheck": "/checks/16",
+      "originalIndependentCheck": "/checks/16",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STATIC": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "G-03",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-01": "/checks/2",
+        "stage-02": "/checks/2",
+        "stage-03": "/checks/2",
+        "stage-04": "/checks/2",
+        "stage-05": "/checks/2"
+      },
+      "originalStage6Check": "/checks/17",
+      "revisedExecutionCheck": "/checks/17",
+      "originalIndependentCheck": "/checks/17",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "ENV": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE6-ARCHITECTURE": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STATIC": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-R01",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "G-04",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-01": "/checks/3",
+        "stage-02": "/checks/3",
+        "stage-03": "/checks/3",
+        "stage-04": "/checks/3",
+        "stage-05": "/checks/3"
+      },
+      "originalStage6Check": "/checks/18",
+      "revisedExecutionCheck": "/checks/18",
+      "originalIndependentCheck": "/checks/18",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "FRONT-TEST": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "MAVEN": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE6-GATE-TEST": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STATIC": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-R01",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "G-05",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-01": "/checks/4",
+        "stage-02": "/checks/4",
+        "stage-03": "/checks/4",
+        "stage-04": "/checks/4",
+        "stage-05": "/checks/4"
+      },
+      "originalStage6Check": "/checks/19",
+      "revisedExecutionCheck": "/checks/19",
+      "originalIndependentCheck": "/checks/19",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "MAVEN": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-R01",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "G-06",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-01": "/checks/5",
+        "stage-02": "/checks/5",
+        "stage-03": "/checks/5",
+        "stage-04": "/checks/5",
+        "stage-05": "/checks/5"
+      },
+      "originalStage6Check": "/checks/20",
+      "revisedExecutionCheck": "/checks/20",
+      "originalIndependentCheck": "/checks/20",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "BROWSER": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "FRONT-BUILD": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "FRONT-INSTALL": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "FRONT-TEST": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-R01",
+        "S61-R02",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "G-07",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-01": "/checks/6",
+        "stage-02": "/checks/6",
+        "stage-03": "/checks/6",
+        "stage-04": "/checks/6",
+        "stage-05": "/checks/6"
+      },
+      "originalStage6Check": "/checks/21",
+      "revisedExecutionCheck": "/checks/21",
+      "originalIndependentCheck": "/checks/21",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "DB-REOPEN": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "MAVEN": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE3-RECOVERY": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE4-RECOVERY": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE5-IMPORT": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE5-REPLAY": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STATIC": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-A07",
+        "S61-C02",
+        "S61-C04",
+        "S61-C05",
+        "S61-R01",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "G-08",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-01": "/checks/7",
+        "stage-02": "/checks/7",
+        "stage-03": "/checks/7",
+        "stage-04": "/checks/7",
+        "stage-05": "/checks/7"
+      },
+      "originalStage6Check": "/checks/22",
+      "revisedExecutionCheck": "/checks/22",
+      "originalIndependentCheck": "/checks/22",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "DB-REOPEN": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "HTTP-COMPARE": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "HTTP-SMOKE": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "MAVEN": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE4-MANAGEMENT": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STATIC": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-R01",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "G-09",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-01": "/checks/8",
+        "stage-02": "/checks/8",
+        "stage-03": "/checks/8",
+        "stage-04": "/checks/8",
+        "stage-05": "/checks/8"
+      },
+      "originalStage6Check": "/checks/23",
+      "revisedExecutionCheck": "/checks/23",
+      "originalIndependentCheck": "/checks/23",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "EVIDENCE": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "GRAPH": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "MAVEN": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "OBJECTIVE-ALERT": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE4-RULE-SAFETY": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE5-AUTHORITY": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE5-MCP-CONTRACT": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE6-AUTHORITY": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STATIC": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-B06",
+        "S61-C02",
+        "S61-C03",
+        "S61-R01",
+        "S61-R03",
+        "S61-R04"
+      ]
+    },
+    {
+      "originalCheckId": "G-10",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-01": "/checks/9",
+        "stage-02": "/checks/9",
+        "stage-03": "/checks/9",
+        "stage-04": "/checks/9",
+        "stage-05": "/checks/9"
+      },
+      "originalStage6Check": "/checks/24",
+      "revisedExecutionCheck": "/checks/24",
+      "originalIndependentCheck": "/checks/24",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "CONCURRENCY": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "DB-REOPEN": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "HTTP-COMPARE": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "MAVEN": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE3-RECOVERY": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE4-RECOVERY": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE5-IMPORT": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE5-REPLAY": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE6-REQUEST": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-A05",
+        "S61-A07",
+        "S61-C02",
+        "S61-C04",
+        "S61-C05",
+        "S61-R01",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "G-11",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-01": "/checks/10",
+        "stage-02": "/checks/10",
+        "stage-03": "/checks/10",
+        "stage-04": "/checks/10",
+        "stage-05": "/checks/10"
+      },
+      "originalStage6Check": "/checks/25",
+      "revisedExecutionCheck": "/checks/25",
+      "originalIndependentCheck": "/checks/25",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "HTTP-COMPARE": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "HTTP-SMOKE": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "MAVEN": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE6-REGRESSION-PROOF": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-B02",
+        "S61-B03",
+        "S61-B06",
+        "S61-R01",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "G-12",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-01": "/checks/11",
+        "stage-02": "/checks/11",
+        "stage-03": "/checks/11",
+        "stage-04": "/checks/11",
+        "stage-05": "/checks/11"
+      },
+      "originalStage6Check": "/checks/26",
+      "revisedExecutionCheck": "/checks/26",
+      "originalIndependentCheck": "/checks/26",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "BROWSER": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "FORMAT": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "FRONT-TEST": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STATIC": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-R01",
+        "S61-R02",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "G-13",
+      "applies": true,
+      "originalStage6Class": "B",
+      "originalStage1to5Criteria": {
+        "stage-01": "/checks/12",
+        "stage-02": "/checks/12",
+        "stage-03": "/checks/12",
+        "stage-04": "/checks/12",
+        "stage-05": "/checks/12"
+      },
+      "originalStage6Check": "/checks/27",
+      "revisedExecutionCheck": "/checks/27",
+      "originalIndependentCheck": "/checks/27",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "EVIDENCE-REVIEW": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "INPUT": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE-GATE": "REFERENCE_HISTORICAL_GATE_RESULT_ONLY",
+        "STAGE5-EVIDENCE": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STATIC": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-B02",
+        "S61-B03",
+        "S61-B06",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S1-01",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-01": "/checks/13",
+        "stage-02": "/checks/13",
+        "stage-03": "/checks/13",
+        "stage-04": "/checks/13",
+        "stage-05": "/checks/13"
+      },
+      "originalStage6Check": "/checks/28",
+      "revisedExecutionCheck": "/checks/28",
+      "originalIndependentCheck": "/checks/28",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STATIC": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S1-02",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-01": "/checks/14",
+        "stage-02": "/checks/14",
+        "stage-03": "/checks/14",
+        "stage-04": "/checks/14",
+        "stage-05": "/checks/14"
+      },
+      "originalStage6Check": "/checks/29",
+      "revisedExecutionCheck": "/checks/29",
+      "originalIndependentCheck": "/checks/29",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "MAVEN": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STATIC": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-R01",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S1-03",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-01": "/checks/15",
+        "stage-02": "/checks/15",
+        "stage-03": "/checks/15",
+        "stage-04": "/checks/15",
+        "stage-05": "/checks/15"
+      },
+      "originalStage6Check": "/checks/30",
+      "revisedExecutionCheck": "/checks/30",
+      "originalIndependentCheck": "/checks/30",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "EVIDENCE": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "MAVEN": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "OBJECTIVE-ALERT": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STATIC": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-R01",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S1-04",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-01": "/checks/16",
+        "stage-02": "/checks/16",
+        "stage-03": "/checks/16",
+        "stage-04": "/checks/16",
+        "stage-05": "/checks/16"
+      },
+      "originalStage6Check": "/checks/31",
+      "revisedExecutionCheck": "/checks/31",
+      "originalIndependentCheck": "/checks/31",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "HTTP-SMOKE": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "MAVEN": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-R01",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S1-05",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-01": "/checks/17",
+        "stage-02": "/checks/17",
+        "stage-03": "/checks/17",
+        "stage-04": "/checks/17",
+        "stage-05": "/checks/17"
+      },
+      "originalStage6Check": "/checks/32",
+      "revisedExecutionCheck": "/checks/32",
+      "originalIndependentCheck": "/checks/32",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "DB-REOPEN": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "HTTP-COMPARE": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "MAVEN": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STATIC": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-R01",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S1-06",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-01": "/checks/18",
+        "stage-02": "/checks/18",
+        "stage-03": "/checks/18",
+        "stage-04": "/checks/18",
+        "stage-05": "/checks/18"
+      },
+      "originalStage6Check": "/checks/33",
+      "revisedExecutionCheck": "/checks/33",
+      "originalIndependentCheck": "/checks/33",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "CONCURRENCY": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "MAVEN": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STATIC": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-R01",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S1-07",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-01": "/checks/19",
+        "stage-02": "/checks/19",
+        "stage-03": "/checks/19",
+        "stage-04": "/checks/19",
+        "stage-05": "/checks/19"
+      },
+      "originalStage6Check": "/checks/34",
+      "revisedExecutionCheck": "/checks/34",
+      "originalIndependentCheck": "/checks/34",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "HTTP-COMPARE": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "HTTP-SMOKE": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "MAVEN": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-R01",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S1-08",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-01": "/checks/20",
+        "stage-02": "/checks/20",
+        "stage-03": "/checks/20",
+        "stage-04": "/checks/20",
+        "stage-05": "/checks/20"
+      },
+      "originalStage6Check": "/checks/35",
+      "revisedExecutionCheck": "/checks/35",
+      "originalIndependentCheck": "/checks/35",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "DB-REOPEN": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "HTTP-COMPARE": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "MAVEN": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-R01",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S1-09",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-01": "/checks/21",
+        "stage-02": "/checks/21",
+        "stage-03": "/checks/21",
+        "stage-04": "/checks/21",
+        "stage-05": "/checks/21"
+      },
+      "originalStage6Check": "/checks/36",
+      "revisedExecutionCheck": "/checks/36",
+      "originalIndependentCheck": "/checks/36",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "MAVEN": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "OBJECTIVE-ALERT": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-R01",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S1-10",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-01": "/checks/22",
+        "stage-02": "/checks/22",
+        "stage-03": "/checks/22",
+        "stage-04": "/checks/22",
+        "stage-05": "/checks/22"
+      },
+      "originalStage6Check": "/checks/37",
+      "revisedExecutionCheck": "/checks/37",
+      "originalIndependentCheck": "/checks/37",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "GRAPH": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "MAVEN": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-R01",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S1-11",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-01": "/checks/23",
+        "stage-02": "/checks/23",
+        "stage-03": "/checks/23",
+        "stage-04": "/checks/23",
+        "stage-05": "/checks/23"
+      },
+      "originalStage6Check": "/checks/38",
+      "revisedExecutionCheck": "/checks/38",
+      "originalIndependentCheck": "/checks/38",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "GRAPH": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "MAVEN": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "OBJECTIVE-ALERT": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-R01",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S1-12",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-01": "/checks/24",
+        "stage-02": "/checks/24",
+        "stage-03": "/checks/24",
+        "stage-04": "/checks/24",
+        "stage-05": "/checks/24"
+      },
+      "originalStage6Check": "/checks/39",
+      "revisedExecutionCheck": "/checks/39",
+      "originalIndependentCheck": "/checks/39",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "EVIDENCE": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "MAVEN": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "OBJECTIVE-ALERT": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-R01",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S1-13",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-01": "/checks/25",
+        "stage-02": "/checks/25",
+        "stage-03": "/checks/25",
+        "stage-04": "/checks/25",
+        "stage-05": "/checks/25"
+      },
+      "originalStage6Check": "/checks/40",
+      "revisedExecutionCheck": "/checks/40",
+      "originalIndependentCheck": "/checks/40",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "EVIDENCE": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "MAVEN": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-R01",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S1-14",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-01": "/checks/26",
+        "stage-02": "/checks/26",
+        "stage-03": "/checks/26",
+        "stage-04": "/checks/26",
+        "stage-05": "/checks/26"
+      },
+      "originalStage6Check": "/checks/41",
+      "revisedExecutionCheck": "/checks/41",
+      "originalIndependentCheck": "/checks/41",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "EVIDENCE": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "HTTP-COMPARE": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "MAVEN": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-R01",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S1-15",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-01": "/checks/27",
+        "stage-02": "/checks/27",
+        "stage-03": "/checks/27",
+        "stage-04": "/checks/27",
+        "stage-05": "/checks/27"
+      },
+      "originalStage6Check": "/checks/42",
+      "revisedExecutionCheck": "/checks/42",
+      "originalIndependentCheck": "/checks/42",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "BROWSER": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "FRONT-TEST": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "HTTP-SMOKE": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-R01",
+        "S61-R02",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S1-16",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-01": "/checks/28",
+        "stage-02": "/checks/28",
+        "stage-03": "/checks/28",
+        "stage-04": "/checks/28",
+        "stage-05": "/checks/28"
+      },
+      "originalStage6Check": "/checks/43",
+      "revisedExecutionCheck": "/checks/43",
+      "originalIndependentCheck": "/checks/43",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "EVIDENCE-REVIEW": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "INPUT": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STATIC": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S2-01",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-02": "/checks/31",
+        "stage-03": "/checks/31",
+        "stage-04": "/checks/31",
+        "stage-05": "/checks/31"
+      },
+      "originalStage6Check": "/checks/44",
+      "revisedExecutionCheck": "/checks/44",
+      "originalIndependentCheck": "/checks/44",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "DB-REOPEN": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "MAVEN": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE2-ONTOLOGY": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-C03",
+        "S61-R01",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S2-02",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-02": "/checks/32",
+        "stage-03": "/checks/32",
+        "stage-04": "/checks/32",
+        "stage-05": "/checks/32"
+      },
+      "originalStage6Check": "/checks/45",
+      "revisedExecutionCheck": "/checks/45",
+      "originalIndependentCheck": "/checks/45",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "MAVEN": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE2-ONTOLOGY": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-C03",
+        "S61-R01",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S2-03",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-02": "/checks/33",
+        "stage-03": "/checks/33",
+        "stage-04": "/checks/33",
+        "stage-05": "/checks/33"
+      },
+      "originalStage6Check": "/checks/46",
+      "revisedExecutionCheck": "/checks/46",
+      "originalIndependentCheck": "/checks/46",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "MAVEN": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE2-ONTOLOGY": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE5-IMPORT": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-C02",
+        "S61-C03",
+        "S61-R01",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S2-04",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-02": "/checks/34",
+        "stage-03": "/checks/34",
+        "stage-04": "/checks/34",
+        "stage-05": "/checks/34"
+      },
+      "originalStage6Check": "/checks/47",
+      "revisedExecutionCheck": "/checks/47",
+      "originalIndependentCheck": "/checks/47",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "MAVEN": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE2-ONTOLOGY": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-C03",
+        "S61-R01",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S2-05",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-02": "/checks/35",
+        "stage-03": "/checks/35",
+        "stage-04": "/checks/35",
+        "stage-05": "/checks/35"
+      },
+      "originalStage6Check": "/checks/48",
+      "revisedExecutionCheck": "/checks/48",
+      "originalIndependentCheck": "/checks/48",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "MAVEN": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE2-COMMIT": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-C03",
+        "S61-R01",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S2-06",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-02": "/checks/36",
+        "stage-03": "/checks/36",
+        "stage-04": "/checks/36",
+        "stage-05": "/checks/36"
+      },
+      "originalStage6Check": "/checks/49",
+      "revisedExecutionCheck": "/checks/49",
+      "originalIndependentCheck": "/checks/49",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "MAVEN": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE2-COMMIT": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-C03",
+        "S61-R01",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S2-07",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-02": "/checks/37",
+        "stage-03": "/checks/37",
+        "stage-04": "/checks/37",
+        "stage-05": "/checks/37"
+      },
+      "originalStage6Check": "/checks/50",
+      "revisedExecutionCheck": "/checks/50",
+      "originalIndependentCheck": "/checks/50",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "CONCURRENCY": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "MAVEN": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE2-COMMIT": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-C03",
+        "S61-R01",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S2-08",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-02": "/checks/38",
+        "stage-03": "/checks/38",
+        "stage-04": "/checks/38",
+        "stage-05": "/checks/38"
+      },
+      "originalStage6Check": "/checks/51",
+      "revisedExecutionCheck": "/checks/51",
+      "originalIndependentCheck": "/checks/51",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "MAVEN": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE2-COMMIT": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-C03",
+        "S61-R01",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S2-09",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-02": "/checks/39",
+        "stage-03": "/checks/39",
+        "stage-04": "/checks/39",
+        "stage-05": "/checks/39"
+      },
+      "originalStage6Check": "/checks/52",
+      "revisedExecutionCheck": "/checks/52",
+      "originalIndependentCheck": "/checks/52",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "MAVEN": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE2-VISIBILITY": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE5-AUTHORITY": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-B06",
+        "S61-R01",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S2-10",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-02": "/checks/40",
+        "stage-03": "/checks/40",
+        "stage-04": "/checks/40",
+        "stage-05": "/checks/40"
+      },
+      "originalStage6Check": "/checks/53",
+      "revisedExecutionCheck": "/checks/53",
+      "originalIndependentCheck": "/checks/53",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "GRAPH": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "MAVEN": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE2-VISIBILITY": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE5-AUTHORITY": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE5-EVIDENCE": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-B02",
+        "S61-B03",
+        "S61-B06",
+        "S61-R01",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S2-11",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-02": "/checks/41",
+        "stage-03": "/checks/41",
+        "stage-04": "/checks/41",
+        "stage-05": "/checks/41"
+      },
+      "originalStage6Check": "/checks/54",
+      "revisedExecutionCheck": "/checks/54",
+      "originalIndependentCheck": "/checks/54",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "EVIDENCE": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "MAVEN": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE2-VISIBILITY": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE5-AUTHORITY": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-B06",
+        "S61-R01",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S2-12",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-02": "/checks/42",
+        "stage-03": "/checks/42",
+        "stage-04": "/checks/42",
+        "stage-05": "/checks/42"
+      },
+      "originalStage6Check": "/checks/55",
+      "revisedExecutionCheck": "/checks/55",
+      "originalIndependentCheck": "/checks/55",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "DB-REOPEN": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "MAVEN": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE2-EVIDENCE": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-B06",
+        "S61-R01",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S2-13",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-02": "/checks/43",
+        "stage-03": "/checks/43",
+        "stage-04": "/checks/43",
+        "stage-05": "/checks/43"
+      },
+      "originalStage6Check": "/checks/56",
+      "revisedExecutionCheck": "/checks/56",
+      "originalIndependentCheck": "/checks/56",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "MAVEN": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE2-COMMIT": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE2-EVIDENCE": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-B06",
+        "S61-C03",
+        "S61-R01",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S2-14",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-02": "/checks/44",
+        "stage-03": "/checks/44",
+        "stage-04": "/checks/44",
+        "stage-05": "/checks/44"
+      },
+      "originalStage6Check": "/checks/57",
+      "revisedExecutionCheck": "/checks/57",
+      "originalIndependentCheck": "/checks/57",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "EVIDENCE": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "GRAPH": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "MAVEN": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE2-EVIDENCE": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-B06",
+        "S61-R01",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S3-01",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-03": "/checks/46",
+        "stage-04": "/checks/46",
+        "stage-05": "/checks/46"
+      },
+      "originalStage6Check": "/checks/58",
+      "revisedExecutionCheck": "/checks/58",
+      "originalIndependentCheck": "/checks/58",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE3-SCHEDULER": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S3-02",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-03": "/checks/47",
+        "stage-04": "/checks/47",
+        "stage-05": "/checks/47"
+      },
+      "originalStage6Check": "/checks/59",
+      "revisedExecutionCheck": "/checks/59",
+      "originalIndependentCheck": "/checks/59",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE3-SCHEDULER": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S3-03",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-03": "/checks/48",
+        "stage-04": "/checks/48",
+        "stage-05": "/checks/48"
+      },
+      "originalStage6Check": "/checks/60",
+      "revisedExecutionCheck": "/checks/60",
+      "originalIndependentCheck": "/checks/60",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE3-SCHEDULER": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STATIC": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S3-04",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-03": "/checks/49",
+        "stage-04": "/checks/49",
+        "stage-05": "/checks/49"
+      },
+      "originalStage6Check": "/checks/61",
+      "revisedExecutionCheck": "/checks/61",
+      "originalIndependentCheck": "/checks/61",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "CONCURRENCY": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE3-RECOVERY": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE5-REPLAY": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-A07",
+        "S61-C04",
+        "S61-C05",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S3-05",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-03": "/checks/50",
+        "stage-04": "/checks/50",
+        "stage-05": "/checks/50"
+      },
+      "originalStage6Check": "/checks/62",
+      "revisedExecutionCheck": "/checks/62",
+      "originalIndependentCheck": "/checks/62",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "MAVEN": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE3-RECOVERY": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE5-REPLAY": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-A07",
+        "S61-C04",
+        "S61-C05",
+        "S61-R01",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S3-06",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-03": "/checks/51",
+        "stage-04": "/checks/51",
+        "stage-05": "/checks/51"
+      },
+      "originalStage6Check": "/checks/63",
+      "revisedExecutionCheck": "/checks/63",
+      "originalIndependentCheck": "/checks/63",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "DB-REOPEN": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE3-RECOVERY": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-A07",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S3-07",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-03": "/checks/52",
+        "stage-04": "/checks/52",
+        "stage-05": "/checks/52"
+      },
+      "originalStage6Check": "/checks/64",
+      "revisedExecutionCheck": "/checks/64",
+      "originalIndependentCheck": "/checks/64",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "DB-REOPEN": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "HTTP-COMPARE": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE3-SCHEDULER": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S3-08",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-03": "/checks/53",
+        "stage-04": "/checks/53",
+        "stage-05": "/checks/53"
+      },
+      "originalStage6Check": "/checks/65",
+      "revisedExecutionCheck": "/checks/65",
+      "originalIndependentCheck": "/checks/65",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "OBJECTIVE-ALERT": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE3-EVALUATION": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S3-09",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-03": "/checks/54",
+        "stage-04": "/checks/54",
+        "stage-05": "/checks/54"
+      },
+      "originalStage6Check": "/checks/66",
+      "revisedExecutionCheck": "/checks/66",
+      "originalIndependentCheck": "/checks/66",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE3-EVALUATION": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE3-TERMINATION-E2E": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STATIC": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S3-10",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-03": "/checks/55",
+        "stage-04": "/checks/55",
+        "stage-05": "/checks/55"
+      },
+      "originalStage6Check": "/checks/67",
+      "revisedExecutionCheck": "/checks/67",
+      "originalIndependentCheck": "/checks/67",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE3-EVALUATION": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE3-RECOVERY": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE3-TERMINATION-E2E": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE4-PROPAGATION": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-A07",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S3-11",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-03": "/checks/56",
+        "stage-04": "/checks/56",
+        "stage-05": "/checks/56"
+      },
+      "originalStage6Check": "/checks/68",
+      "revisedExecutionCheck": "/checks/68",
+      "originalIndependentCheck": "/checks/68",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE3-EVALUATION": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE3-SCHEDULER": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S3-12",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-03": "/checks/57",
+        "stage-04": "/checks/57",
+        "stage-05": "/checks/57"
+      },
+      "originalStage6Check": "/checks/69",
+      "revisedExecutionCheck": "/checks/69",
+      "originalIndependentCheck": "/checks/69",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "EVIDENCE": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE3-EVALUATION": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE3-TERMINATION-E2E": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S3-13",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-03": "/checks/58",
+        "stage-04": "/checks/58",
+        "stage-05": "/checks/58"
+      },
+      "originalStage6Check": "/checks/70",
+      "revisedExecutionCheck": "/checks/70",
+      "originalIndependentCheck": "/checks/70",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "MAVEN": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE3-EVALUATION": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-R01",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S4-01",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-04": "/checks/60",
+        "stage-05": "/checks/60"
+      },
+      "originalStage6Check": "/checks/71",
+      "revisedExecutionCheck": "/checks/71",
+      "originalIndependentCheck": "/checks/71",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE4-PROPAGATION": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S4-02",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-04": "/checks/61",
+        "stage-05": "/checks/61"
+      },
+      "originalStage6Check": "/checks/72",
+      "revisedExecutionCheck": "/checks/72",
+      "originalIndependentCheck": "/checks/72",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE4-PROPAGATION": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S4-03",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-04": "/checks/62",
+        "stage-05": "/checks/62"
+      },
+      "originalStage6Check": "/checks/73",
+      "revisedExecutionCheck": "/checks/73",
+      "originalIndependentCheck": "/checks/73",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE4-RULE-SAFETY": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S4-04",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-04": "/checks/63",
+        "stage-05": "/checks/63"
+      },
+      "originalStage6Check": "/checks/74",
+      "revisedExecutionCheck": "/checks/74",
+      "originalIndependentCheck": "/checks/74",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE4-MANAGEMENT": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE4-RULE-SAFETY": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S4-05",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-04": "/checks/64",
+        "stage-05": "/checks/64"
+      },
+      "originalStage6Check": "/checks/75",
+      "revisedExecutionCheck": "/checks/75",
+      "originalIndependentCheck": "/checks/75",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE4-RULE-SAFETY": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STATIC": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S4-06",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-04": "/checks/65",
+        "stage-05": "/checks/65"
+      },
+      "originalStage6Check": "/checks/76",
+      "revisedExecutionCheck": "/checks/76",
+      "originalIndependentCheck": "/checks/76",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE4-RECOVERY": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE4-RULE-SAFETY": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-A07",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S4-07",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-04": "/checks/66",
+        "stage-05": "/checks/66"
+      },
+      "originalStage6Check": "/checks/77",
+      "revisedExecutionCheck": "/checks/77",
+      "originalIndependentCheck": "/checks/77",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE4-RECOVERY": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-A07",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S4-08",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-04": "/checks/67",
+        "stage-05": "/checks/67"
+      },
+      "originalStage6Check": "/checks/78",
+      "revisedExecutionCheck": "/checks/78",
+      "originalIndependentCheck": "/checks/78",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE4-RECOVERY": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-A07",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S4-09",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-04": "/checks/68",
+        "stage-05": "/checks/68"
+      },
+      "originalStage6Check": "/checks/79",
+      "revisedExecutionCheck": "/checks/79",
+      "originalIndependentCheck": "/checks/79",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE4-RECOVERY": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE5-REPLAY": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-A07",
+        "S61-C04",
+        "S61-C05",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S4-10",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-04": "/checks/69",
+        "stage-05": "/checks/69"
+      },
+      "originalStage6Check": "/checks/80",
+      "revisedExecutionCheck": "/checks/80",
+      "originalIndependentCheck": "/checks/80",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE4-RECOVERY": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE4-RULE-SAFETY": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE5-IMPORT": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE5-REPLAY": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-A07",
+        "S61-C02",
+        "S61-C04",
+        "S61-C05",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S4-11",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-04": "/checks/70",
+        "stage-05": "/checks/70"
+      },
+      "originalStage6Check": "/checks/81",
+      "revisedExecutionCheck": "/checks/81",
+      "originalIndependentCheck": "/checks/81",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "DB-REOPEN": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE4-MANAGEMENT": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE4-RECOVERY": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE5-REPLAY": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-A07",
+        "S61-C04",
+        "S61-C05",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S4-12",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-04": "/checks/71",
+        "stage-05": "/checks/71"
+      },
+      "originalStage6Check": "/checks/82",
+      "revisedExecutionCheck": "/checks/82",
+      "originalIndependentCheck": "/checks/82",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE4-PROPAGATION": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE4-RECOVERY": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-A07",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S4-13",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-04": "/checks/72",
+        "stage-05": "/checks/72"
+      },
+      "originalStage6Check": "/checks/83",
+      "revisedExecutionCheck": "/checks/83",
+      "originalIndependentCheck": "/checks/83",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE4-PROPAGATION": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE4-RECOVERY": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-A07",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S4-14",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-04": "/checks/73",
+        "stage-05": "/checks/73"
+      },
+      "originalStage6Check": "/checks/84",
+      "revisedExecutionCheck": "/checks/84",
+      "originalIndependentCheck": "/checks/84",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "BROWSER": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "FRONT-TEST": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE4-MANAGEMENT": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-R01",
+        "S61-R02",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S5-01",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-05": "/checks/79"
+      },
+      "originalStage6Check": "/checks/85",
+      "revisedExecutionCheck": "/checks/85",
+      "originalIndependentCheck": "/checks/85",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE5-PROVIDER": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S5-02",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-05": "/checks/80"
+      },
+      "originalStage6Check": "/checks/86",
+      "revisedExecutionCheck": "/checks/86",
+      "originalIndependentCheck": "/checks/86",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE5-IMPORT": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE5-REPLAY": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-C02",
+        "S61-C04",
+        "S61-C05",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S5-03",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-05": "/checks/81"
+      },
+      "originalStage6Check": "/checks/87",
+      "revisedExecutionCheck": "/checks/87",
+      "originalIndependentCheck": "/checks/87",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE5-IMPORT": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-C02",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S5-04",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-05": "/checks/82"
+      },
+      "originalStage6Check": "/checks/88",
+      "revisedExecutionCheck": "/checks/88",
+      "originalIndependentCheck": "/checks/88",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE5-IMPORT": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-C02",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S5-05",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-05": "/checks/83"
+      },
+      "originalStage6Check": "/checks/89",
+      "revisedExecutionCheck": "/checks/89",
+      "originalIndependentCheck": "/checks/89",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE5-IMPORT": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-C02",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S5-06",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-05": "/checks/84"
+      },
+      "originalStage6Check": "/checks/90",
+      "revisedExecutionCheck": "/checks/90",
+      "originalIndependentCheck": "/checks/90",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE5-IMPORT": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE5-MCP-CONTRACT": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-C02",
+        "S61-R03",
+        "S61-R04"
+      ]
+    },
+    {
+      "originalCheckId": "S5-07",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-05": "/checks/85"
+      },
+      "originalStage6Check": "/checks/91",
+      "revisedExecutionCheck": "/checks/91",
+      "originalIndependentCheck": "/checks/91",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE5-AUTHORITY": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE5-PROVIDER": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-B06",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S5-08",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-05": "/checks/86"
+      },
+      "originalStage6Check": "/checks/92",
+      "revisedExecutionCheck": "/checks/92",
+      "originalIndependentCheck": "/checks/92",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE5-MCP-CONTRACT": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE5-PROVIDER": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-R03",
+        "S61-R04"
+      ]
+    },
+    {
+      "originalCheckId": "S5-09",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-05": "/checks/87"
+      },
+      "originalStage6Check": "/checks/93",
+      "revisedExecutionCheck": "/checks/93",
+      "originalIndependentCheck": "/checks/93",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE5-IMPORT": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE5-PROVIDER": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-C02",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S5-10",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-05": "/checks/88"
+      },
+      "originalStage6Check": "/checks/94",
+      "revisedExecutionCheck": "/checks/94",
+      "originalIndependentCheck": "/checks/94",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE5-AUTHORITY": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE5-IMPORT": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE5-PROVIDER": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-B06",
+        "S61-C02",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S5-11",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-05": "/checks/89"
+      },
+      "originalStage6Check": "/checks/95",
+      "revisedExecutionCheck": "/checks/95",
+      "originalIndependentCheck": "/checks/95",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE5-AUTHORITY": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE5-EVIDENCE": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-B02",
+        "S61-B03",
+        "S61-B06",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S5-12",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-05": "/checks/90"
+      },
+      "originalStage6Check": "/checks/96",
+      "revisedExecutionCheck": "/checks/96",
+      "originalIndependentCheck": "/checks/96",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE5-EVIDENCE": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE5-IMPORT": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE5-REPLAY": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-B02",
+        "S61-B03",
+        "S61-B06",
+        "S61-C02",
+        "S61-C04",
+        "S61-C05",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S5-13",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-05": "/checks/91"
+      },
+      "originalStage6Check": "/checks/97",
+      "revisedExecutionCheck": "/checks/97",
+      "originalIndependentCheck": "/checks/97",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE5-EVIDENCE": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE5-REPLAY": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-B02",
+        "S61-B03",
+        "S61-B06",
+        "S61-C04",
+        "S61-C05",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S5-14",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-05": "/checks/92"
+      },
+      "originalStage6Check": "/checks/98",
+      "revisedExecutionCheck": "/checks/98",
+      "originalIndependentCheck": "/checks/98",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE5-AUTHORITY": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE5-EVIDENCE": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-B02",
+        "S61-B03",
+        "S61-B06",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S5-15",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-05": "/checks/93"
+      },
+      "originalStage6Check": "/checks/99",
+      "revisedExecutionCheck": "/checks/99",
+      "originalIndependentCheck": "/checks/99",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE5-EVIDENCE": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE5-PROVIDER": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-B02",
+        "S61-B03",
+        "S61-B06",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S5-16",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-05": "/checks/94"
+      },
+      "originalStage6Check": "/checks/100",
+      "revisedExecutionCheck": "/checks/100",
+      "originalIndependentCheck": "/checks/100",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE5-EVIDENCE": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE5-IMPORT": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-B02",
+        "S61-B03",
+        "S61-B06",
+        "S61-C02",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S5-17",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-05": "/checks/95"
+      },
+      "originalStage6Check": "/checks/101",
+      "revisedExecutionCheck": "/checks/101",
+      "originalIndependentCheck": "/checks/101",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE5-AUTHORITY": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE5-EVIDENCE": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-B02",
+        "S61-B03",
+        "S61-B06",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S5-18",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {
+        "stage-05": "/checks/96"
+      },
+      "originalStage6Check": "/checks/102",
+      "revisedExecutionCheck": "/checks/102",
+      "originalIndependentCheck": "/checks/102",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE5-MCP-CONTRACT": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE5-PROVIDER": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-R03",
+        "S61-R04"
+      ]
+    },
+    {
+      "originalCheckId": "S5-C01",
+      "applies": false,
+      "originalStage6Class": "NA",
+      "originalStage1to5Criteria": {
+        "stage-05": "/checks/100"
+      },
+      "originalStage6Check": "/checks/103",
+      "revisedExecutionCheck": "/checks/103",
+      "originalIndependentCheck": "/checks/103",
+      "originalIndependentStatus": "NOT_APPLICABLE",
+      "verificationActions": {
+        "STAGE6-LIVE-MCP": "APPROVED_NOT_APPLICABLE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-R03",
+        "S61-R04"
+      ]
+    },
+    {
+      "originalCheckId": "S6-01",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {},
+      "originalStage6Check": "/checks/104",
+      "revisedExecutionCheck": "/checks/104",
+      "originalIndependentCheck": "/checks/104",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE6-REQUEST": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-A05",
+        "S61-A07",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S6-02",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {},
+      "originalStage6Check": "/checks/105",
+      "revisedExecutionCheck": "/checks/105",
+      "originalIndependentCheck": "/checks/105",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE6-REQUEST": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-A05",
+        "S61-A07",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S6-03",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {},
+      "originalStage6Check": "/checks/106",
+      "revisedExecutionCheck": "/checks/106",
+      "originalIndependentCheck": "/checks/106",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE6-AUTHORITY": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE6-REQUEST": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-A05",
+        "S61-A07",
+        "S61-B06",
+        "S61-C02",
+        "S61-C03",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S6-04",
+      "applies": true,
+      "originalStage6Class": "B",
+      "originalStage1to5Criteria": {},
+      "originalStage6Check": "/checks/107",
+      "revisedExecutionCheck": "/checks/107",
+      "originalIndependentCheck": "/checks/107",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE6-BROWSER": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-A01",
+        "S61-A04",
+        "S61-A06",
+        "S61-B05",
+        "S61-C04",
+        "S61-R02",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S6-05",
+      "applies": true,
+      "originalStage6Class": "B",
+      "originalStage1to5Criteria": {},
+      "originalStage6Check": "/checks/108",
+      "revisedExecutionCheck": "/checks/108",
+      "originalIndependentCheck": "/checks/108",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE6-BROWSER": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-A01",
+        "S61-A04",
+        "S61-A06",
+        "S61-B05",
+        "S61-C04",
+        "S61-R02",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S6-06",
+      "applies": true,
+      "originalStage6Class": "B",
+      "originalStage1to5Criteria": {},
+      "originalStage6Check": "/checks/109",
+      "revisedExecutionCheck": "/checks/109",
+      "originalIndependentCheck": "/checks/109",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE6-BROWSER": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-A01",
+        "S61-A04",
+        "S61-A06",
+        "S61-B05",
+        "S61-C04",
+        "S61-R02",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S6-07",
+      "applies": true,
+      "originalStage6Class": "B",
+      "originalStage1to5Criteria": {},
+      "originalStage6Check": "/checks/110",
+      "revisedExecutionCheck": "/checks/110",
+      "originalIndependentCheck": "/checks/110",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE6-BROWSER": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-A01",
+        "S61-A04",
+        "S61-A06",
+        "S61-B05",
+        "S61-C04",
+        "S61-R02",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S6-08",
+      "applies": true,
+      "originalStage6Class": "B",
+      "originalStage1to5Criteria": {},
+      "originalStage6Check": "/checks/111",
+      "revisedExecutionCheck": "/checks/111",
+      "originalIndependentCheck": "/checks/111",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE6-BROWSER": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-A01",
+        "S61-A04",
+        "S61-A06",
+        "S61-B05",
+        "S61-C04",
+        "S61-R02",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S6-09",
+      "applies": true,
+      "originalStage6Class": "B",
+      "originalStage1to5Criteria": {},
+      "originalStage6Check": "/checks/112",
+      "revisedExecutionCheck": "/checks/112",
+      "originalIndependentCheck": "/checks/112",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE6-BROWSER": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-A01",
+        "S61-A04",
+        "S61-A06",
+        "S61-B05",
+        "S61-C04",
+        "S61-R02",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S6-10",
+      "applies": true,
+      "originalStage6Class": "B",
+      "originalStage1to5Criteria": {},
+      "originalStage6Check": "/checks/113",
+      "revisedExecutionCheck": "/checks/113",
+      "originalIndependentCheck": "/checks/113",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE6-BROWSER": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-A01",
+        "S61-A04",
+        "S61-A06",
+        "S61-B05",
+        "S61-C04",
+        "S61-R02",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S6-11",
+      "applies": true,
+      "originalStage6Class": "B",
+      "originalStage1to5Criteria": {},
+      "originalStage6Check": "/checks/114",
+      "revisedExecutionCheck": "/checks/114",
+      "originalIndependentCheck": "/checks/114",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE6-BROWSER": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-A01",
+        "S61-A04",
+        "S61-A06",
+        "S61-B05",
+        "S61-C04",
+        "S61-R02",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S6-12",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {},
+      "originalStage6Check": "/checks/115",
+      "revisedExecutionCheck": "/checks/115",
+      "originalIndependentCheck": "/checks/115",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE6-REQUEST": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-A05",
+        "S61-A07",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S6-13",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {},
+      "originalStage6Check": "/checks/116",
+      "revisedExecutionCheck": "/checks/116",
+      "originalIndependentCheck": "/checks/116",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE6-REQUEST": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-A05",
+        "S61-A07",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S6-14",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {},
+      "originalStage6Check": "/checks/117",
+      "revisedExecutionCheck": "/checks/117",
+      "originalIndependentCheck": "/checks/117",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE6-REQUEST": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-A05",
+        "S61-A07",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S6-15",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {},
+      "originalStage6Check": "/checks/118",
+      "revisedExecutionCheck": "/checks/118",
+      "originalIndependentCheck": "/checks/118",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE6-REQUEST": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-A05",
+        "S61-A07",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S6-16",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {},
+      "originalStage6Check": "/checks/119",
+      "revisedExecutionCheck": "/checks/119",
+      "originalIndependentCheck": "/checks/119",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE6-REQUEST": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-A05",
+        "S61-A07",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S6-17",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {},
+      "originalStage6Check": "/checks/120",
+      "revisedExecutionCheck": "/checks/120",
+      "originalIndependentCheck": "/checks/120",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE6-AUTHORITY": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE6-REQUEST": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-A05",
+        "S61-A07",
+        "S61-B06",
+        "S61-C02",
+        "S61-C03",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S6-18",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {},
+      "originalStage6Check": "/checks/121",
+      "revisedExecutionCheck": "/checks/121",
+      "originalIndependentCheck": "/checks/121",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE6-JVM-RECOVERY": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE6-REGRESSION-PROOF": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE6-REQUEST": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {
+        "before-enqueue": "/checks/121/variantAssertions/0",
+        "after-enqueue-before-claim": "/checks/121/variantAssertions/1",
+        "after-claim-before-start": "/checks/121/variantAssertions/2",
+        "no-fault-control": "/checks/121/variantAssertions/3"
+      },
+      "stage61Coverage": [
+        "S61-A05",
+        "S61-A07",
+        "S61-B02",
+        "S61-B03",
+        "S61-B06",
+        "S61-C03",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S6-19",
+      "applies": true,
+      "originalStage6Class": "B",
+      "originalStage1to5Criteria": {},
+      "originalStage6Check": "/checks/122",
+      "revisedExecutionCheck": "/checks/122",
+      "originalIndependentCheck": "/checks/122",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE6-JVM-RECOVERY": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE6-REGRESSION-PROOF": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE6-REQUEST": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {
+        "pause-while-reasoning": "/checks/122/variantAssertions/0",
+        "restart-after-action-before-completion": "/checks/122/variantAssertions/1",
+        "expired-lease-after-cancel": "/checks/122/variantAssertions/2"
+      },
+      "stage61Coverage": [
+        "S61-A05",
+        "S61-A07",
+        "S61-B02",
+        "S61-B03",
+        "S61-B06",
+        "S61-C03",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S6-20",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {},
+      "originalStage6Check": "/checks/123",
+      "revisedExecutionCheck": "/checks/123",
+      "originalIndependentCheck": "/checks/123",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE6-JVM-RECOVERY": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE6-REGRESSION-PROOF": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE6-REQUEST": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {
+        "approval-after-restart": "/checks/123/variantAssertions/0",
+        "reject-after-restart": "/checks/123/variantAssertions/1",
+        "expire-after-restart": "/checks/123/variantAssertions/2"
+      },
+      "stage61Coverage": [
+        "S61-A05",
+        "S61-A07",
+        "S61-B02",
+        "S61-B03",
+        "S61-B06",
+        "S61-C03",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S6-21",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {},
+      "originalStage6Check": "/checks/124",
+      "revisedExecutionCheck": "/checks/124",
+      "originalIndependentCheck": "/checks/124",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE6-JVM-RECOVERY": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE6-REGRESSION-PROOF": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE6-REQUEST": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {
+        "fork-before-request": "/checks/124/variantAssertions/0",
+        "fork-after-request": "/checks/124/variantAssertions/1",
+        "fork-before-import": "/checks/124/variantAssertions/2",
+        "fork-after-import": "/checks/124/variantAssertions/3"
+      },
+      "stage61Coverage": [
+        "S61-A05",
+        "S61-A07",
+        "S61-B02",
+        "S61-B03",
+        "S61-B06",
+        "S61-C03",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S6-22",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {},
+      "originalStage6Check": "/checks/125",
+      "revisedExecutionCheck": "/checks/125",
+      "originalIndependentCheck": "/checks/125",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE6-AUTHORITY": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE6-REQUEST": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-A05",
+        "S61-A07",
+        "S61-B06",
+        "S61-C02",
+        "S61-C03",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S6-23",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {},
+      "originalStage6Check": "/checks/126",
+      "revisedExecutionCheck": "/checks/126",
+      "originalIndependentCheck": "/checks/126",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE6-REQUEST": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-A05",
+        "S61-A07",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S6-24",
+      "applies": true,
+      "originalStage6Class": "B",
+      "originalStage1to5Criteria": {},
+      "originalStage6Check": "/checks/127",
+      "revisedExecutionCheck": "/checks/127",
+      "originalIndependentCheck": "/checks/127",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE6-BROWSER": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {
+        "legacy-and-new-scenario": "/checks/127/variantAssertions/0",
+        "roles-and-budget-negative": "/checks/127/variantAssertions/1"
+      },
+      "stage61Coverage": [
+        "S61-A01",
+        "S61-A04",
+        "S61-A06",
+        "S61-B05",
+        "S61-C04",
+        "S61-R02",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S6-25",
+      "applies": true,
+      "originalStage6Class": "B",
+      "originalStage1to5Criteria": {},
+      "originalStage6Check": "/checks/128",
+      "revisedExecutionCheck": "/checks/128",
+      "originalIndependentCheck": "/checks/128",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE6-BROWSER": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-A01",
+        "S61-A04",
+        "S61-A06",
+        "S61-B05",
+        "S61-C04",
+        "S61-R02",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S6-26",
+      "applies": true,
+      "originalStage6Class": "B",
+      "originalStage1to5Criteria": {},
+      "originalStage6Check": "/checks/129",
+      "revisedExecutionCheck": "/checks/129",
+      "originalIndependentCheck": "/checks/129",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE6-BROWSER": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-A01",
+        "S61-A04",
+        "S61-A06",
+        "S61-B05",
+        "S61-C04",
+        "S61-R02",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S6-27",
+      "applies": true,
+      "originalStage6Class": "B",
+      "originalStage1to5Criteria": {},
+      "originalStage6Check": "/checks/130",
+      "revisedExecutionCheck": "/checks/130",
+      "originalIndependentCheck": "/checks/130",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE6-BROWSER": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {
+        "preview-and-explicit-approval": "/checks/130/variantAssertions/0",
+        "unauthorized": "/checks/130/variantAssertions/1",
+        "provider-timeout": "/checks/130/variantAssertions/2"
+      },
+      "stage61Coverage": [
+        "S61-A01",
+        "S61-A04",
+        "S61-A06",
+        "S61-B05",
+        "S61-C04",
+        "S61-R02",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S6-28",
+      "applies": true,
+      "originalStage6Class": "B",
+      "originalStage1to5Criteria": {},
+      "originalStage6Check": "/checks/131",
+      "revisedExecutionCheck": "/checks/131",
+      "originalIndependentCheck": "/checks/131",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE6-BROWSER": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {
+        "approve": "/checks/131/variantAssertions/0",
+        "reject": "/checks/131/variantAssertions/1",
+        "expire": "/checks/131/variantAssertions/2",
+        "duplicate": "/checks/131/variantAssertions/3",
+        "version-conflict": "/checks/131/variantAssertions/4"
+      },
+      "stage61Coverage": [
+        "S61-A01",
+        "S61-A04",
+        "S61-A06",
+        "S61-B05",
+        "S61-C04",
+        "S61-R02",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S6-29",
+      "applies": true,
+      "originalStage6Class": "B",
+      "originalStage1to5Criteria": {},
+      "originalStage6Check": "/checks/132",
+      "revisedExecutionCheck": "/checks/132",
+      "originalIndependentCheck": "/checks/132",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE6-BROWSER": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {
+        "grant": "/checks/132/variantAssertions/0",
+        "revoke": "/checks/132/variantAssertions/1",
+        "unauthorized-identity": "/checks/132/variantAssertions/2"
+      },
+      "stage61Coverage": [
+        "S61-A01",
+        "S61-A04",
+        "S61-A06",
+        "S61-B05",
+        "S61-C04",
+        "S61-R02",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S6-30",
+      "applies": true,
+      "originalStage6Class": "B",
+      "originalStage1to5Criteria": {},
+      "originalStage6Check": "/checks/133",
+      "revisedExecutionCheck": "/checks/133",
+      "originalIndependentCheck": "/checks/133",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE6-BROWSER": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-A01",
+        "S61-A04",
+        "S61-A06",
+        "S61-B05",
+        "S61-C04",
+        "S61-R02",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S6-31",
+      "applies": true,
+      "originalStage6Class": "B",
+      "originalStage1to5Criteria": {},
+      "originalStage6Check": "/checks/134",
+      "revisedExecutionCheck": "/checks/134",
+      "originalIndependentCheck": "/checks/134",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE6-BROWSER": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {
+        "causal-navigation": "/checks/134/variantAssertions/0",
+        "inaccessible-run": "/checks/134/variantAssertions/1",
+        "future-parent-event": "/checks/134/variantAssertions/2",
+        "depth-and-page": "/checks/134/variantAssertions/3"
+      },
+      "stage61Coverage": [
+        "S61-A01",
+        "S61-A04",
+        "S61-A06",
+        "S61-B05",
+        "S61-C04",
+        "S61-R02",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S6-32",
+      "applies": true,
+      "originalStage6Class": "B",
+      "originalStage1to5Criteria": {},
+      "originalStage6Check": "/checks/135",
+      "revisedExecutionCheck": "/checks/135",
+      "originalIndependentCheck": "/checks/135",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE6-BROWSER": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-A01",
+        "S61-A04",
+        "S61-A06",
+        "S61-B05",
+        "S61-C04",
+        "S61-R02",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S6-33",
+      "applies": true,
+      "originalStage6Class": "B",
+      "originalStage1to5Criteria": {},
+      "originalStage6Check": "/checks/136",
+      "revisedExecutionCheck": "/checks/136",
+      "originalIndependentCheck": "/checks/136",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE6-BROWSER": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-A01",
+        "S61-A04",
+        "S61-A06",
+        "S61-B05",
+        "S61-C04",
+        "S61-R02",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S6-34",
+      "applies": true,
+      "originalStage6Class": "B",
+      "originalStage1to5Criteria": {},
+      "originalStage6Check": "/checks/137",
+      "revisedExecutionCheck": "/checks/137",
+      "originalIndependentCheck": "/checks/137",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE6-BROWSER": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {
+        "sse-reconnect": "/checks/137/variantAssertions/0",
+        "run-switch-and-permission-change": "/checks/137/variantAssertions/1",
+        "history-no-write": "/checks/137/variantAssertions/2",
+        "i18n-keyboard-and-errors": "/checks/137/variantAssertions/3"
+      },
+      "stage61Coverage": [
+        "S61-A01",
+        "S61-A04",
+        "S61-A06",
+        "S61-B05",
+        "S61-C04",
+        "S61-R02",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S6-35",
+      "applies": true,
+      "originalStage6Class": "B",
+      "originalStage1to5Criteria": {},
+      "originalStage6Check": "/checks/138",
+      "revisedExecutionCheck": "/checks/138",
+      "originalIndependentCheck": "/checks/138",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE6-DEVICE-E2E": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {
+        "device-A-B-C-D-E": "/checks/138/variantAssertions/0",
+        "deterministic-rule-without-model": "/checks/138/variantAssertions/1",
+        "external-import-explicit-approval": "/checks/138/variantAssertions/2"
+      },
+      "stage61Coverage": [
+        "S61-C01",
+        "S61-C02",
+        "S61-C03",
+        "S61-C05",
+        "S61-C06",
+        "S61-C07",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S6-36",
+      "applies": true,
+      "originalStage6Class": "B",
+      "originalStage1to5Criteria": {},
+      "originalStage6Check": "/checks/139",
+      "revisedExecutionCheck": "/checks/139",
+      "originalIndependentCheck": "/checks/139",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE6-BROWSER": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE6-DEVICE-E2E": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {
+        "same-baseline-fork": "/checks/139/variantAssertions/0",
+        "different-coverage-fork": "/checks/139/variantAssertions/1",
+        "read-only-replay": "/checks/139/variantAssertions/2"
+      },
+      "stage61Coverage": [
+        "S61-A01",
+        "S61-A04",
+        "S61-A06",
+        "S61-B05",
+        "S61-C01",
+        "S61-C02",
+        "S61-C03",
+        "S61-C04",
+        "S61-C05",
+        "S61-C06",
+        "S61-C07",
+        "S61-R02",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S6-37",
+      "applies": true,
+      "originalStage6Class": "B",
+      "originalStage1to5Criteria": {},
+      "originalStage6Check": "/checks/140",
+      "revisedExecutionCheck": "/checks/140",
+      "originalIndependentCheck": "/checks/140",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE6-BROWSER": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE6-DEVICE-E2E": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE6-REGRESSION-PROOF": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {
+        "leak-ranking-proof": "/checks/140/variantAssertions/0",
+        "bank-one-cent-idempotency": "/checks/140/variantAssertions/1",
+        "reimport-preserves-state": "/checks/140/variantAssertions/2"
+      },
+      "stage61Coverage": [
+        "S61-A01",
+        "S61-A04",
+        "S61-A06",
+        "S61-B02",
+        "S61-B03",
+        "S61-B05",
+        "S61-B06",
+        "S61-C01",
+        "S61-C02",
+        "S61-C03",
+        "S61-C04",
+        "S61-C05",
+        "S61-C06",
+        "S61-C07",
+        "S61-R02",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S6-38",
+      "applies": true,
+      "originalStage6Class": "B",
+      "originalStage1to5Criteria": {},
+      "originalStage6Check": "/checks/141",
+      "revisedExecutionCheck": "/checks/141",
+      "originalIndependentCheck": "/checks/141",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE6-BROWSER": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE6-DEVICE-E2E": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE6-JVM-RECOVERY": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE6-REGRESSION-PROOF": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {
+        "actual-restart-and-no-fault-control": "/checks/141/variantAssertions/0",
+        "sse-reconnect": "/checks/141/variantAssertions/1",
+        "stale-unauthorized-and-budget": "/checks/141/variantAssertions/2",
+        "historical-regression": "/checks/141/variantAssertions/3"
+      },
+      "stage61Coverage": [
+        "S61-A01",
+        "S61-A04",
+        "S61-A06",
+        "S61-A07",
+        "S61-B02",
+        "S61-B03",
+        "S61-B05",
+        "S61-B06",
+        "S61-C01",
+        "S61-C02",
+        "S61-C03",
+        "S61-C04",
+        "S61-C05",
+        "S61-C06",
+        "S61-C07",
+        "S61-R02",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S6-C01",
+      "applies": false,
+      "originalStage6Class": "NA",
+      "originalStage1to5Criteria": {},
+      "originalStage6Check": "/checks/142",
+      "revisedExecutionCheck": "/checks/142",
+      "originalIndependentCheck": "/checks/142",
+      "originalIndependentStatus": "NOT_APPLICABLE",
+      "verificationActions": {
+        "STAGE6-LIVE-LLM": "APPROVED_NOT_APPLICABLE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-R03",
+        "S61-R04"
+      ]
+    },
+    {
+      "originalCheckId": "S6-C02",
+      "applies": false,
+      "originalStage6Class": "NA",
+      "originalStage1to5Criteria": {},
+      "originalStage6Check": "/checks/143",
+      "revisedExecutionCheck": "/checks/143",
+      "originalIndependentCheck": "/checks/143",
+      "originalIndependentStatus": "NOT_APPLICABLE",
+      "verificationActions": {
+        "STAGE6-LIVE-MCP": "APPROVED_NOT_APPLICABLE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-R03",
+        "S61-R04"
+      ]
+    },
+    {
+      "originalCheckId": "S6-GATE-INFRA-001",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {},
+      "originalStage6Check": "/checks/144",
+      "revisedExecutionCheck": "/checks/144",
+      "originalIndependentCheck": "/checks/144",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE6-GATE-TEST": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S6-GATE-INFRA-002",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {},
+      "originalStage6Check": "/checks/145",
+      "revisedExecutionCheck": "/checks/145",
+      "originalIndependentCheck": "/checks/145",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE6-GATE-TEST": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "S6-GATE-INFRA-003",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {},
+      "originalStage6Check": "/checks/146",
+      "revisedExecutionCheck": "/checks/146",
+      "originalIndependentCheck": "/checks/146",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE6-GATE-TEST": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "STAGE01-001",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {},
+      "originalStage6Check": "/checks/147",
+      "revisedExecutionCheck": "/checks/147",
+      "originalIndependentCheck": "/checks/147",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "INPUT": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STATIC": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "STAGE02-001",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {},
+      "originalStage6Check": "/checks/148",
+      "revisedExecutionCheck": "/checks/148",
+      "originalIndependentCheck": "/checks/148",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "MAVEN": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE2-ONTOLOGY": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-C03",
+        "S61-R01",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "STAGE02-002",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {},
+      "originalStage6Check": "/checks/149",
+      "revisedExecutionCheck": "/checks/149",
+      "originalIndependentCheck": "/checks/149",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "MAVEN": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE2-VISIBILITY": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-B06",
+        "S61-R01",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "STAGE03-001",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {},
+      "originalStage6Check": "/checks/150",
+      "revisedExecutionCheck": "/checks/150",
+      "originalIndependentCheck": "/checks/150",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "MAVEN": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE3-RECOVERY": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-A07",
+        "S61-R01",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "STAGE05-001",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {},
+      "originalStage6Check": "/checks/151",
+      "revisedExecutionCheck": "/checks/151",
+      "originalIndependentCheck": "/checks/151",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "ENV": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE6-ARCHITECTURE": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STATIC": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {},
+      "stage61Coverage": [
+        "S61-R01",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "STAGE05-002",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {},
+      "originalStage6Check": "/checks/152",
+      "revisedExecutionCheck": "/checks/152",
+      "originalIndependentCheck": "/checks/152",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE5-EVIDENCE": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE5-REPLAY": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE6-REGRESSION-PROOF": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {
+        "non-head-simulated-origin": "/checks/152/variantAssertions/0",
+        "pending-import-recovery": "/checks/152/variantAssertions/1",
+        "historical-read-only": "/checks/152/variantAssertions/2"
+      },
+      "stage61Coverage": [
+        "S61-B02",
+        "S61-B03",
+        "S61-B06",
+        "S61-C04",
+        "S61-C05",
+        "S61-R03"
+      ]
+    },
+    {
+      "originalCheckId": "STAGE05-003",
+      "applies": true,
+      "originalStage6Class": "A",
+      "originalStage1to5Criteria": {},
+      "originalStage6Check": "/checks/153",
+      "revisedExecutionCheck": "/checks/153",
+      "originalIndependentCheck": "/checks/153",
+      "originalIndependentStatus": "PASSED",
+      "verificationActions": {
+        "STAGE5-EVIDENCE": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE5-PROVIDER": "EXECUTE_ON_STAGE_6_1_CANDIDATE",
+        "STAGE6-REGRESSION-PROOF": "EXECUTE_ON_STAGE_6_1_CANDIDATE"
+      },
+      "scenarioVariants": {
+        "natural-language-14": "/checks/153/variantAssertions/0",
+        "endpoint-domain-6": "/checks/153/variantAssertions/1",
+        "executed-proof-19": "/checks/153/variantAssertions/2",
+        "external-lookup-and-global-scope": "/checks/153/variantAssertions/3"
+      },
+      "stage61Coverage": [
+        "S61-B02",
+        "S61-B03",
+        "S61-B06",
+        "S61-R03"
+      ]
+    }
+  ]
+}
