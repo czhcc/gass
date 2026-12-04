@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onMounted, onBeforeUnmount, ref, watch } from "vue";
 import cytoscape from "cytoscape";
+import type { GraphOverlay } from "../graphEvidence";
 import type { Entity, Lang, World } from "../types";
 const props = withDefaults(
   defineProps<{
@@ -9,6 +10,7 @@ const props = withDefaults(
     highlightId?: string;
     baselineIds?: string[];
     workbench?: boolean;
+    evidence?: GraphOverlay;
   }>(),
   { lang: "zh", highlightId: "" },
 );
@@ -119,25 +121,52 @@ function update() {
           { selector: "node[kind = 'DOCUMENT']", style: { "background-color": "#7baaff", shape: "round-rectangle" as const } },
           { selector: "node[kind = 'ORGANIZATION']", style: { "background-color": "#f4bc69" } },
           { selector: "node.exposed", style: { "background-color": "#f17c80" } },
+          { selector: ".evidence-muted", style: { opacity: 0.2 } },
+          { selector: "node.evidence-marked", style: { "border-width": 2, "border-color": "#92bcff" } },
+          { selector: "edge.evidence-marked", style: { width: 4, "line-color": "#6cb6ff", "target-arrow-color": "#6cb6ff", opacity: 1 } },
+          { selector: "edge.evidence-candidate", style: { "line-style": "dashed" as const, width: 2, "line-color": "#d9a968", "target-arrow-color": "#d9a968", opacity: 0.85 } },
+          { selector: "node.evidence-counted", style: { "border-width": 4, "border-color": "#77e1b5" } },
+          { selector: "node.evidence-changed", style: { "border-width": 4, "border-color": "#f4bc69" } },
+          { selector: "node[score]", style: { width: "mapData(score, 0, 1, 25, 52)", height: "mapData(score, 0, 1, 25, 52)",
+            "background-color": "mapData(score, 0, 1, #48627c, #79d5f3)" } },
         ] : []),
       ],
     });
     graph.on("tap", "node", (e) => emit("select", e.target.id()));
     graph.on("tap", "edge", (e) => emit("relation", e.target.id()));
   }
+  const evidence = props.evidence;
+  const maximum = Math.max(0, ...(evidence?.metrics.values() ?? []));
+  const vertices = props.world.entities.filter(entity => !evidence?.subgraph || evidence.nodes.has(entity.id));
+  const vertexIds = new Set(vertices.map(entity => entity.id));
+  const relations = props.world.relations.filter(edge => vertexIds.has(edge.sourceId) && vertexIds.has(edge.targetId)
+    && (!evidence?.subgraph || evidence.edges.has(edge.id) || evidence.candidates.has(edge.id)));
   const next = [
-    ...props.world.entities.map((e) => ({
-      data: { id: e.id, label: label(e), kind: e.type },
-      classes: [
-        e.properties.reviewed ? "reviewed" : "",
-        e.properties.exposed ? "exposed" : "",
-        props.baselineIds && !props.baselineIds.includes(e.id) ? "added" : "",
-        props.highlightId === e.id ? "focused" : "",
-      ]
-        .filter(Boolean)
-        .join(" "),
-    })),
-    ...props.world.relations.map((e) => ({
+    ...vertices.map((e) => {
+      const order = evidence?.orders.get(e.id);
+      const score = evidence?.metrics.get(e.id);
+      const counted = evidence?.counted.has(e.id);
+      return {
+        data: {
+          id: e.id, kind: e.type,
+          label: (order ? order.join("/") + " · " : "") + label(e) +
+            (counted ? (props.lang === "zh" ? " [计数]" : " [counted]") : ""),
+          ...(score != null ? { score: maximum > 0 ? score / maximum : 0 } : {}),
+        },
+        classes: [
+          evidence?.nodes.has(e.id) ? "evidence-marked" : evidence?.nodes.size ? "evidence-muted" : "",
+          counted ? "evidence-counted" : "",
+          evidence?.changed && evidence.nodes.has(e.id) ? "evidence-changed" : "",
+          e.properties.reviewed ? "reviewed" : "",
+          e.properties.exposed ? "exposed" : "",
+          props.baselineIds && !props.baselineIds.includes(e.id) ? "added" : "",
+          props.highlightId === e.id ? "focused" : "",
+        ]
+          .filter(Boolean)
+          .join(" "),
+      };
+    }),
+    ...relations.map((e) => ({
       data: {
         id: e.id,
         source: e.sourceId,
@@ -152,6 +181,8 @@ function update() {
       },
       classes: [
         e.enabled ? "" : "disabled",
+        evidence?.edges.has(e.id) ? "evidence-marked" : evidence?.candidates.has(e.id) ? "evidence-candidate"
+          : evidence?.nodes.size ? "evidence-muted" : "",
         e.evidence === "HYPOTHESIS" ? "hypothesis" : "",
         props.highlightId === e.id ? "focused" : "",
       ]
@@ -170,6 +201,7 @@ function update() {
     for (const item of next) {
       const existing = graph!.getElementById(item.data.id);
       if (existing.length) {
+        if (!("score" in item.data)) existing.removeData("score");
         existing.data(item.data);
         existing.classes(item.classes);
       } else {
@@ -206,9 +238,12 @@ onMounted(() => {
     resize.observe(element.value!);
   }
 });
-watch(() => [props.world, props.lang, props.highlightId], update, {
-  deep: true,
-});
+watch(() => [props.world, props.lang, props.highlightId, props.evidence], update, { deep: true });
+watch(() => props.evidence, evidence => {
+  if (!graph || !evidence?.nodes.size) return;
+  const matches = graph.elements(".evidence-marked, .evidence-candidate");
+  if (matches.length) graph.fit(matches, 70);
+}, { flush: "post" });
 onBeforeUnmount(() => {
   resize?.disconnect();
   graph?.destroy();
@@ -222,6 +257,9 @@ onBeforeUnmount(() => {
       :role="workbench ? 'group' : 'img'"
       :tabindex="workbench ? 0 : undefined"
       :aria-label="world.name"
+      :data-evidence-nodes="evidence?.nodes.size"
+      :data-evidence-edges="evidence?.edges.size"
+      :data-evidence-candidates="evidence?.candidates.size"
       @keydown="workbench && keyboardPan($event)"
     />
     <div v-if="workbench" class="workbench-graph-tools">
@@ -229,7 +267,11 @@ onBeforeUnmount(() => {
       <button type="button" :aria-label="lang === 'zh' ? '缩小图谱' : 'Zoom out'" @click="zoomGraph(0.8)">−</button>
       <button type="button" @click="fitGraph">{{ lang === 'zh' ? '适应画布' : 'Fit graph' }}</button>
     </div>
-    <p v-if="workbench" class="workbench-graph-legend">{{ lang === 'zh'
+    <p v-if="workbench && evidence" class="workbench-graph-legend">
+      {{ lang === 'zh' ? '实线高亮：精确关系 · 琥珀虚线：候选关系 · 节点数字：路径步序'
+        : 'Solid highlight: verified relation · Amber dashes: candidates · Node numbers: path order' }}
+    </p>
+    <p v-else-if="workbench" class="workbench-graph-legend">{{ lang === 'zh'
       ? '蓝色矩形：文件 · 绿色：人员 · 琥珀：机构 · 虚线/半透明：假设或关闭关系'
       : 'Blue rectangle: document · Green: person · Amber: organization · Dashed/faded: hypothesis or disabled relation' }}</p>
     <p v-else class="mt-3 text-xs text-slate-600">

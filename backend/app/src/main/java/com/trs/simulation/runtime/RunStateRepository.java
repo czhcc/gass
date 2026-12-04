@@ -281,6 +281,15 @@ final class RunStateRepository {
                 """, Long.class, id));
     }
 
+    KnowledgeCoverage knowledgeCoverageAt(String id, long sequence) {
+        if (storedScenario(id).expansionPolicy() == null) return null;
+        var revision = db.queryForObject("""
+                SELECT COALESCE(MAX(sequence_no),0) FROM simulation_event
+                WHERE run_id=? AND sequence_no<=? AND event_type IN ('WORLD_EXPANDED','EXTERNAL_GRANT_REVOKED')
+                """, Long.class, id, sequence);
+        return new KnowledgeCoverage(id, revision);
+    }
+
     void saveGraph(State current, State next) {
         if (current.version() == next.version()) {
             return;

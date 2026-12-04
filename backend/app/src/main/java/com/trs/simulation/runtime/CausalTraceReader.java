@@ -9,6 +9,7 @@ import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.NoSuchElementException;
 import java.util.Set;
 import org.springframework.jdbc.core.JdbcTemplate;
 
@@ -27,6 +28,10 @@ final class CausalTraceReader {
     private record Hop(RunService.EventCoordinate event, RunService.EventCoordinate via, String edge, int depth) {}
 
     RunService.CausalTrace read(String runId, long sequence, int depth, int limit) {
+        return read(runId, runId, sequence, depth, limit);
+    }
+
+    RunService.CausalTrace read(String runId, String origin, long sequence, int depth, int limit) {
         if (sequence < 1 || depth < 0 || depth > 5 || limit < 1 || limit > 50) {
             throw new IllegalArgumentException("Causal trace requires a valid sequence, depth 0–5 and limit 1–50");
         }
@@ -35,7 +40,7 @@ final class CausalTraceReader {
         var visited = new HashSet<RunService.EventCoordinate>();
         var nodes = new ArrayList<RunService.CausalNode>();
         var queue = new ArrayDeque<Hop>();
-        queue.add(new Hop(new RunService.EventCoordinate(runId, sequence), null, "ROOT", 0));
+        queue.add(new Hop(new RunService.EventCoordinate(origin, sequence), null, "ROOT", 0));
         boolean restricted = false;
         boolean truncated = false;
         int inspected = 0;
@@ -90,7 +95,15 @@ final class CausalTraceReader {
         return VisibilityPolicy.project(store.stateAtEvent(event), scope);
     }
 
-    private Set<String> authorizedScope(String runId) {
+    Event authorizedEvent(String runId, String origin, long sequence, Set<String> scope) {
+        var event = resolve(new RunService.EventCoordinate(origin, sequence), lineage(runId));
+        if (event == null || scope == null || !visible(event, scope)) {
+            throw new NoSuchElementException("Graph evidence unavailable");
+        }
+        return event;
+    }
+
+    Set<String> authorizedScope(String runId) {
         var scene = store.scopedScenario(runId);
         var role = scene.team() == null
                 ? null

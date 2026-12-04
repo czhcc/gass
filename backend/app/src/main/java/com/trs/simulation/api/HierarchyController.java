@@ -5,10 +5,13 @@ import com.trs.simulation.SimulationTypes.ObjectiveDraft;
 import com.trs.simulation.SimulationTypes.State;
 import com.trs.simulation.SimulationTypes.TaskRecord;
 import com.trs.simulation.evaluation.ObjectiveDraftService;
+import com.trs.simulation.graph.GraphEvidenceView;
 import com.trs.simulation.runtime.RunService;
 import com.trs.simulation.scenario.ScenarioProfiles;
 import java.util.List;
 import java.util.Map;
+import org.springframework.http.CacheControl;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -64,6 +67,18 @@ public class HierarchyController {
     @GetMapping("/runs/{id}/causal-snapshot")
     public State causalSnapshot(@PathVariable String id, @RequestParam String origin, @RequestParam long sequence) {
         return runs.causalSnapshot(id, origin, sequence);
+    }
+
+    /** Reads an authorized evidence frame without running the model or query. @author czhcc-trsdsj\czhcc */
+    @GetMapping("/runs/{id}/graph-evidence")
+    public ResponseEntity<GraphEvidenceView> graphEvidence(
+            @PathVariable String id,
+            @RequestParam(required = false) String origin,
+            @RequestParam long sequence,
+            @RequestParam(required = false) Long version) {
+        return ResponseEntity.ok()
+                .cacheControl(CacheControl.noStore())
+                .body(runs.graphEvidence(id, origin == null ? id : origin, sequence, version));
     }
 
     /** Generates a draft without saving it or invoking simulation actions. @author czhcc-trsdsj\codexsandboxoffline */

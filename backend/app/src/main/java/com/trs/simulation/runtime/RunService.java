@@ -471,6 +471,12 @@ public class RunService {
         return new CausalTraceReader(db, store).snapshot(id, ancestor, sequence);
     }
 
+    /** Resolves one authorized persisted evidence coordinate without evaluating the run. @author czhcc-trsdsj\czhcc */
+    public synchronized com.trs.simulation.graph.GraphEvidenceView graphEvidence(
+            String id, String origin, long sequence, Long expectedVersion) {
+        return tx.execute(status -> new GraphEvidenceReader(db, store).read(id, origin, sequence, expectedVersion));
+    }
+
     /** Reads persisted state, work counts and the frozen objective without executing business logic. @author czhcc-trsdsj\codexsandboxoffline */
     public synchronized Map<String, Object> workbench(String id) {
         var run = get(id);

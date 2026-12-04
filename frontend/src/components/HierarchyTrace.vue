@@ -3,7 +3,7 @@ import {computed} from 'vue';
 import type {Agent,BusinessOutcome,Lang,RunEvent,TaskRecord} from '../types';
 import {agentDisplayName} from '../agentPresentation';
 import {actionLabels,executionSummary,publicNarrative,type NarrativeContext} from '../taskNarrative';
-const props=defineProps<NarrativeContext & {tasks:TaskRecord[];events:RunEvent[];agents:Agent[];cursor:number;lang:Lang;hideOutcome?:boolean}>();
+const props=defineProps<NarrativeContext & {tasks:TaskRecord[];events:RunEvent[];agents:Agent[];cursor:number;lang:Lang;hideOutcome?:boolean;locateTasks?:boolean}>();
 const emit=defineEmits<{evidence:[sequence:number]}>();
 const zh=computed(()=>props.lang==='zh');
 const visible=computed(()=>props.tasks.filter(t=>t.createdSequence<=props.cursor));
@@ -15,6 +15,7 @@ const receipts=(t:TaskRecord)=>(result(t).receipts??[]) as {accepted:boolean;act
 const queries=(t:TaskRecord)=>(result(t).queryResults??[]) as {version:number;totalObjects:number;totalRelations:number;truncated:boolean;eventSequence?:number}[];
 const cited=(sequence:number|undefined):sequence is number =>
   typeof sequence==='number' && sequence<=props.cursor && props.events.some(event=>event.sequence===sequence);
+const taskEvidence=(task:TaskRecord)=>queries(task).find(query=>cited(query.eventSequence))?.eventSequence??task.createdSequence;
 const name=(id:string)=>agentDisplayName(props.agents.find(a=>a.id===id)??{id},props.lang);
 const objectName=(id:string)=>props.entities?.find(e=>e.id===id)?.name??id;
 const actionName=(id:string)=>{const definition=props.catalog?.agents.flatMap(a=>a.capabilities).find(c=>c.action.actionType===id)?.action;return definition?(zh.value?definition.nameZh:definition.nameEn):actionLabels[id]?.[zh.value?0:1]??id;};
@@ -39,6 +40,9 @@ const taskGoal=(task:TaskRecord)=>narrative(task.request.goal)||(props.agents.fi
     <div class="mt-4 max-h-[520px] space-y-3 overflow-auto">
       <article v-for="root in roots" :key="root.taskId" class="min-w-0 rounded border border-slate-200 p-3">
         <h4 class="text-sm font-semibold">{{zh?'第':'Round'}} {{root.round}} {{zh?'轮 · ': ' · '}}{{name(root.agentId)}} · {{status(root)}}</h4>
+        <button v-if="locateTasks && cited(taskEvidence(root))" type="button" class="secondary" @click="emit('evidence',taskEvidence(root))">
+          {{zh?'定位主任务':'Locate master task'}} #{{taskEvidence(root)}}
+        </button>
         <p v-if="completed(root)" class="mt-2 whitespace-pre-line text-sm">{{summary(root)}}</p>
         <p v-if="engineSummary(root)" class="mt-1 text-xs text-slate-500">{{zh?'主 Agent 的结构化报告缺失或无效，以上为系统执行摘要。':'The master report was missing or invalid. The system summarized the execution records.'}}</p>
         <p v-else-if="completed(root)&&report(root)?.summary&&!narrative(report(root)?.summary)" class="mt-1 text-xs text-slate-500">{{zh?'以上为执行记录摘要，原始研判可展开查看。':'The summary above uses execution records; expand the original review below.'}}</p>
@@ -48,6 +52,9 @@ const taskGoal=(task:TaskRecord)=>narrative(task.request.goal)||(props.agents.fi
         <div class="mt-3 space-y-2 border-l-2 border-blue-200 pl-3">
           <details v-for="task in visible.filter(t=>t.parentTaskId===root.taskId)" :key="task.taskId" class="rounded bg-slate-50 p-2 text-sm">
             <summary class="cursor-pointer whitespace-normal">{{name(task.agentId)}} · {{status(task)}} · {{taskGoal(task)}}</summary>
+            <button v-if="locateTasks && cited(taskEvidence(task))" type="button" class="secondary" @click="emit('evidence',taskEvidence(task))">
+              {{zh?'定位子任务':'Locate subtask'}} #{{taskEvidence(task)}}
+            </button>
             <p class="mt-2 text-xs">{{zh?'状态版本':'State version'}} {{task.inputVersion}} → {{completed(task)?task.outputVersion:'…'}}</p>
             <p v-if="completed(task)" class="mt-2 whitespace-pre-line text-xs">{{narrative(result(task).summary)||executionSummary([result(task)],lang)}}</p>
             <p v-for="(query,i) in queries(task)" :key="'q'+i" class="mt-2 text-xs">{{zh?'查询证据':'Query evidence'}} · v{{query.version}} · {{query.totalObjects}} {{zh?'个对象':'objects'}} / {{query.totalRelations}} {{zh?'条关系':'relationships'}}{{query.truncated?(zh?'（已分页，非完整图谱）':' (paged projection)'):''}}
