@@ -1,0 +1,258 @@
+{
+  "stageId": "stage-06-1",
+  "checkpoint": "6.1B",
+  "purpose": "DEVELOPMENT_SELF_TEST",
+  "sourceCommit": "54c6db535e27b6a80e712b469339c5b64ae453ab",
+  "baselineCommit": "be4600154e0345b4a0545a147429518c673cb845",
+  "frozenManifestSha256": "986d61673928e8072f85e8501c7bb35d0330999226a7a39f41fa718bc34c7c97",
+  "authNegativeStatus": 401,
+  "preview": "http://127.0.0.1:5179",
+  "runIds": {
+    "paths": "093ac652-4e66-40a4-9c34-3eaec771db35",
+    "nodes": "a5c1eb2d-5840-489e-a709-220bba703d7d",
+    "subgraph": "aecaa4a0-abb5-469b-adfa-9155cbfd1070"
+  },
+  "backendJarSha256": "c7fc8894687190daf72b124bfb492b67f2c8101ff2aa1173fedcb6031488a388",
+  "observedFrontendAssets": [
+    "Graph-DogubrLQ.css",
+    "Graph-DpGhn0oO.js",
+    "RunStudio-C5sosGed.css",
+    "RunStudio-Vt4glMG5.js",
+    "_plugin-vue_export-helper-DlAUqK2U.js",
+    "index-Clo1EJ1q.css",
+    "index-s6SEMwI8.js"
+  ],
+  "browserEnvironment": {
+    "driver": "Chrome DevTools CLI",
+    "viewport": [
+      1440,
+      900
+    ],
+    "scale": 1
+  },
+  "browserRequests": 82,
+  "syntheticDbReadback": [
+    {
+      "case": "paths",
+      "runId": "093ac652-4e66-40a4-9c34-3eaec771db35",
+      "events": 19,
+      "finalSequence": 19,
+      "businessEffectEvents": 0
+    },
+    {
+      "case": "nodes",
+      "runId": "a5c1eb2d-5840-489e-a709-220bba703d7d",
+      "events": 17,
+      "finalSequence": 17,
+      "businessEffectEvents": 0
+    },
+    {
+      "case": "subgraph",
+      "runId": "aecaa4a0-abb5-469b-adfa-9155cbfd1070",
+      "events": 17,
+      "finalSequence": 17,
+      "businessEffectEvents": 0
+    }
+  ],
+  "localDrivers": {
+    "run-review.py": "f7e5610e365fc71bb562aafad3724f1676d75fd3137d8874ebb560782680dba3",
+    "browser-review.ps1": "539014b0f40f24ccdee1abc3c98dd9611add0e1eabc94461957c302780f4a0b8"
+  },
+  "tests": {
+    "backend": 219,
+    "frontend": 106,
+    "focusedBackend": 2
+  },
+  "engineering": [
+    {
+      "id": "backend-final",
+      "argv": "mvn -B -o -s <local-cache-settings> verify",
+      "exitCode": 0,
+      "localLog": "backend/target/stage61-6b/backend-final.log",
+      "sha256": "909a8cb421c43ab8059ebc65347fa7ec32f9227a3b2cd4e7dd9915405f62f105"
+    },
+    {
+      "id": "backend-final-focused",
+      "argv": "mvn -B -o -s <local-cache-settings> -Dtest=Stage61GraphEvidenceTest -Dsurefire.failIfNoSpecifiedTests=false test",
+      "exitCode": 0,
+      "localLog": "backend/target/stage61-6b/backend-final-focused.log",
+      "sha256": "d284af0325f15f0f06907cd4e7320f7ff1471adbaa5dab684d6b1ce80feb7d5f"
+    },
+    {
+      "id": "architecture",
+      "argv": "python -B docs/development/acceptance/stage-06/resolution-evidence/architecture.py",
+      "exitCode": 0,
+      "localLog": "backend/target/stage61-6b/architecture.log",
+      "sha256": "af0787a1221e2509f97831f7ff2dba1fcb763a94f4dda75936038e7c5fbdbb2e"
+    },
+    {
+      "id": "front-test-final",
+      "argv": "pnpm test --reporter=default --reporter=junit --outputFile.junit=<output>/vitest-final.xml",
+      "exitCode": 0,
+      "localLog": "backend/target/stage61-6b/front-test-final.log",
+      "sha256": "1c073ceaa2bec840269aca59676ceb9c1befa9d1dd5590a0fe5744ab079dc163"
+    },
+    {
+      "id": "front-build-final",
+      "argv": "pnpm build",
+      "exitCode": 0,
+      "localLog": "backend/target/stage61-6b/front-build-final.log",
+      "sha256": "194e5a9291de914a39916fd633aeb17998c08db5dde7f62b7b0eec59d7912f09"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/development/acceptance/stage-06-1/6.1b/evidence/01-path-automatic.png",
+      "kind": "CHROMIUM_SCREENSHOT",
+      "bytes": 165342,
+      "sha256": "8373c4832229ec6549863ebdcab88fe520fc4b7d4008faba88c1c5c37094be13"
+    },
+    {
+      "path": "docs/development/acceptance/stage-06-1/6.1b/evidence/01-path-automatic.json",
+      "kind": "CHROMIUM_DOM",
+      "bytes": 1325,
+      "sha256": "f22dc378e633dfd86f51eae39d33d2d0938d1d5c68da3b3257e85d04bf67ac83",
+      "captureSha256": "2d1f04e1b120f352f733d4aecbf68b46e1c9599109bf6143df1d021f6bdd9458",
+      "captureBytes": 1328
+    },
+    {
+      "path": "docs/development/acceptance/stage-06-1/6.1b/evidence/02-path-all-ties.png",
+      "kind": "CHROMIUM_SCREENSHOT",
+      "bytes": 164583,
+      "sha256": "71b961fb234d3489a09899e479a1071c176faa65d899602dbdee0aded20d52cd"
+    },
+    {
+      "path": "docs/development/acceptance/stage-06-1/6.1b/evidence/02-path-all-ties.json",
+      "kind": "CHROMIUM_DOM",
+      "bytes": 1325,
+      "sha256": "f69082584effab1a144bb3ebb34fdfc8a10ea34581b8ee337e9f7d65fcc57dbd",
+      "captureSha256": "36c783505380670a50c290a4e604454d2038c8866e7b7b44ae840c2b229e140d",
+      "captureBytes": 1328
+    },
+    {
+      "path": "docs/development/acceptance/stage-06-1/6.1b/evidence/03-cleared-full-graph.png",
+      "kind": "CHROMIUM_SCREENSHOT",
+      "bytes": 154482,
+      "sha256": "618de9915b6cadc06ececf6a65cc3f73d9012295157de61769c82dc6e0151db5"
+    },
+    {
+      "path": "docs/development/acceptance/stage-06-1/6.1b/evidence/03-cleared-full-graph.json",
+      "kind": "CHROMIUM_DOM",
+      "bytes": 1875,
+      "sha256": "38f7d92e4ec0df47a2f57c4393fa870940caf69872a389b40c70de657869f2f7",
+      "captureSha256": "1f93722f96acb78016b056b6b92e2a45ad13dee2f4609ea4b2c635b0d076dada",
+      "captureBytes": 1878
+    },
+    {
+      "path": "docs/development/acceptance/stage-06-1/6.1b/evidence/04-manual-shortest.png",
+      "kind": "CHROMIUM_SCREENSHOT",
+      "bytes": 161747,
+      "sha256": "5dec32c340fc8c868ee2ac2aa589d9f4801790d395984a78dea66c6f05d1c085"
+    },
+    {
+      "path": "docs/development/acceptance/stage-06-1/6.1b/evidence/04-manual-shortest.json",
+      "kind": "CHROMIUM_DOM",
+      "bytes": 1034,
+      "sha256": "73704fd8691206564b1b890976c193377350da84f910e1e1efc2da10e5fc6583",
+      "captureSha256": "1eba89076d3e061448950c9f8f8656511e0d6f9a908c5f9416efc840d6b64618",
+      "captureBytes": 1037
+    },
+    {
+      "path": "docs/development/acceptance/stage-06-1/6.1b/evidence/05-node-ranking.png",
+      "kind": "CHROMIUM_SCREENSHOT",
+      "bytes": 157451,
+      "sha256": "0558b155b8e70e9549280ac5dbaba8a152387276ec203f8c2da435b1a782dc4e"
+    },
+    {
+      "path": "docs/development/acceptance/stage-06-1/6.1b/evidence/05-node-ranking.json",
+      "kind": "CHROMIUM_DOM",
+      "bytes": 1379,
+      "sha256": "4c4652f076f2a5c1841766f7be24c2d23add9d20d120c7c139e5587aecd454ae",
+      "captureSha256": "f2298db1872a55c9411caa3d280a3cf30092cb6e93c2c0b8a9d435f8041abc34",
+      "captureBytes": 1383
+    },
+    {
+      "path": "docs/development/acceptance/stage-06-1/6.1b/evidence/06-related-subgraph.png",
+      "kind": "CHROMIUM_SCREENSHOT",
+      "bytes": 153239,
+      "sha256": "c2b4c821eed364f0f0e3be6c50135eb8d68f98b89cc433b52ad73bf9b2144b21"
+    },
+    {
+      "path": "docs/development/acceptance/stage-06-1/6.1b/evidence/06-related-subgraph.json",
+      "kind": "CHROMIUM_DOM",
+      "bytes": 1186,
+      "sha256": "4fd223cd44d046ee6506cccff5adbb7fef49e18b79a53a7f015bdb5ecb9e7ba4",
+      "captureSha256": "b1dd57aba69e840e37eadb016d454cd49c4e49e2ca711e4afef101efdae01ce7",
+      "captureBytes": 1190
+    },
+    {
+      "path": "docs/development/acceptance/stage-06-1/6.1b/evidence/07-timeline-evidence.png",
+      "kind": "CHROMIUM_SCREENSHOT",
+      "bytes": 171420,
+      "sha256": "60b8243fdd764600c30205429ea18423fc6c177885db63b26ca5910dc299c131"
+    },
+    {
+      "path": "docs/development/acceptance/stage-06-1/6.1b/evidence/07-timeline-evidence.json",
+      "kind": "CHROMIUM_DOM",
+      "bytes": 1088,
+      "sha256": "a162317923f9f82b77a4fd49b1a3b1b1592c6255afddd254f45d4eb9f4c60cd8",
+      "captureSha256": "ebe3e05bf76d5308134b5e5ab58820175c28d0aace854a5045802cfd121419ef",
+      "captureBytes": 1091
+    },
+    {
+      "path": "docs/development/acceptance/stage-06-1/6.1b/evidence/08-conclusion-evidence.png",
+      "kind": "CHROMIUM_SCREENSHOT",
+      "bytes": 171420,
+      "sha256": "60b8243fdd764600c30205429ea18423fc6c177885db63b26ca5910dc299c131"
+    },
+    {
+      "path": "docs/development/acceptance/stage-06-1/6.1b/evidence/08-conclusion-evidence.json",
+      "kind": "CHROMIUM_DOM",
+      "bytes": 1088,
+      "sha256": "a162317923f9f82b77a4fd49b1a3b1b1592c6255afddd254f45d4eb9f4c60cd8",
+      "captureSha256": "ebe3e05bf76d5308134b5e5ab58820175c28d0aace854a5045802cfd121419ef",
+      "captureBytes": 1091
+    },
+    {
+      "path": "docs/development/acceptance/stage-06-1/6.1b/evidence/requests.json",
+      "kind": "CHROMIUM_NETWORK",
+      "bytes": 12965,
+      "sha256": "027c5df1989488f6189a29bd4a5eaab191b9ca61d1e87451544fa97ef20c81a4",
+      "captureSha256": "9f59f4df0c4288e73d2680108d52d41fbcd46b80d57cbf6e38052b3b27911dd0",
+      "captureBytes": 12966
+    },
+    {
+      "path": "docs/development/acceptance/stage-06-1/6.1b/evidence/console-errors.json",
+      "kind": "CHROMIUM_CONSOLE",
+      "bytes": 95,
+      "sha256": "ae591a559b234772dfb77e4f3aebbc9ddb747335288d4b7ae883a99d9c457515",
+      "captureSha256": "f76cdee90cad40774e0f9f953bf93f8949d97041dddbfaefafe1787d844ba77b",
+      "captureBytes": 96
+    },
+    {
+      "path": "docs/development/acceptance/stage-06-1/6.1b/evidence/run-evidence.json",
+      "kind": "PERSISTED_AGENT_AND_API_EVIDENCE",
+      "bytes": 56778,
+      "sha256": "c079af91b992cf249e2c06897d067c74f6db66e6738b0f5b2513c7998fec30af",
+      "captureSha256": "558aa0244964059c99c5ea867306beced726be0a685c3cdb43566034ff7f9ef4",
+      "captureBytes": 58704
+    }
+  ],
+  "testFirstObservations": [
+    {
+      "id": "backend-red",
+      "exitCode": 1,
+      "reason": "The prior RunService did not yet have the graph evidence projection.",
+      "localLog": "backend/target/stage61-6b/backend-red.log",
+      "sha256": "7e37fbbd9b8d5d545d3064c2e05e47341175fe743c9db7e2f793e2b491b26dec"
+    },
+    {
+      "id": "frontend-red",
+      "exitCode": 1,
+      "reason": "The prior workbench did not yet have the evidence selector and overlay module.",
+      "localLog": "backend/target/stage61-6b/frontend-red.log",
+      "sha256": "439c089c22bb5a367da8819006caf29a7f776400f60595db1cb3473ba865b8bf"
+    }
+  ],
+  "hashPolicy": "sha256 identifies committed evidence bytes. captureSha256 preserves the original Windows text capture before line-ending normalization."
+}

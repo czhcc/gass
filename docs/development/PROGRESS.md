@@ -432,3 +432,9 @@
 - 6.1A 实施提交 15a35471b31dbe6b8a67f494c727c778bdc93b9c，检查点状态 READY_FOR_OWNER_UI_REVIEW。
 - 后端 217 项、前端 103 项、格式、架构及生产构建通过。实际 Chromium 两种桌面尺寸、历史回放及同库跨 JVM 重连已验证。
 - [6.1A 实施及视觉确认材料](acceptance/stage-06-1/6.1a/implementation.md)。等待负责人实际操作及确认后进入 B/C。
+
+### 6.1B 研判证据可视化
+
+- 负责人确认 6.1A 界面并授权 6.1B，见 [补充批准](acceptance/stage-06-1/6.1b/owner-supplement.json)。
+- 实施提交 54c6db535e27b6a80e712b469339c5b64ae453ab。后端 219 项、前端 106 项及格式、架构、构建通过。
+- 三个实际研判场景及 Chromium 操作证据见 [6.1B 实施报告](acceptance/stage-06-1/6.1b/implementation.md)。等待负责人确认检查点及 6.1C 开工。

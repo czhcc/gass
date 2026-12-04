@@ -1,0 +1,1926 @@
+{
+  "frontend": "http://127.0.0.1:5179",
+  "cases": {
+    "paths": {
+      "run": "093ac652-4e66-40a4-9c34-3eaec771db35",
+      "sequence": 8,
+      "query": {
+        "runId": "093ac652-4e66-40a4-9c34-3eaec771db35",
+        "sequence": 8,
+        "eventType": "GRAPH_QUERY_RESULT",
+        "simulationTime": 1,
+        "agentId": "reader",
+        "payload": {
+          "scopeSize": 7,
+          "taskId": "5b965303-3cbc-4f32-8545-5c11a39c513c:device-1",
+          "parentTaskId": "5b965303-3cbc-4f32-8545-5c11a39c513c",
+          "result": {
+            "version": 0,
+            "scope": "AUTHORIZED_RUNTIME",
+            "evidence": "INFERRED",
+            "pathRanking": {
+              "tieCount": 2,
+              "maxDepth": 6,
+              "tiesTruncated": false,
+              "metric": "DISTINCT_OBJECT_COUNT",
+              "maxCount": 2,
+              "depthLimited": false,
+              "candidatePaths": 6,
+              "from": "document_f",
+              "to": "",
+              "rankByType": "PERSON",
+              "paths": [
+                [
+                  "document_f",
+                  "person_a",
+                  "person_c"
+                ],
+                [
+                  "document_f",
+                  "person_a",
+                  "person_c",
+                  "organization_d"
+                ]
+              ],
+              "searchBudgetExhausted": false,
+              "complete": true
+            },
+            "totalObjects": 0,
+            "totalRelations": 0,
+            "entities": [],
+            "relations": [],
+            "truncated": false,
+            "offset": 0,
+            "limit": 10
+          },
+          "tool": "graph_path",
+          "arguments": {
+            "from": "document_f",
+            "rankByType": "PERSON",
+            "maxDepth": 6,
+            "limit": 10
+          },
+          "effectiveArguments": {
+            "limit": 10,
+            "maxDepth": 6,
+            "offset": 0,
+            "rankByType": "PERSON",
+            "from": "document_f",
+            "to": ""
+          },
+          "scopeIds": [
+            "document_f",
+            "organization_d",
+            "person_a",
+            "person_b",
+            "person_c",
+            "system_s",
+            "system_t"
+          ],
+          "reused": false
+        }
+      },
+      "finalReview": {
+        "runId": "093ac652-4e66-40a4-9c34-3eaec771db35",
+        "sequence": 19,
+        "eventType": "OBJECTIVE_REVIEWED",
+        "simulationTime": 1,
+        "agentId": "master",
+        "payload": {
+          "status": "AVAILABLE",
+          "review": {
+            "conclusion": "在当前授权运行图谱中，从 document_f 出发，按 PERSON 类型，路径排名的最高计数为 2，路径示例 [[\"document_f\",\"person_a\",\"person_c\"],[\"document_f\",\"person_a\",\"person_c\",\"organization_d\"]]。外部全量数据未验证。",
+            "evidenceSequences": [
+              8,
+              10
+            ],
+            "limitations": "结论仅适用于当前授权运行范围。外部全量数据未验证。",
+            "history": null,
+            "finalState": null
+          },
+          "mode": "LLM",
+          "round": 1,
+          "version": 0
+        }
+      },
+      "view": {
+        "type": "PATH_RANKING",
+        "runId": "093ac652-4e66-40a4-9c34-3eaec771db35",
+        "originRunId": "093ac652-4e66-40a4-9c34-3eaec771db35",
+        "eventSequence": 8,
+        "simulationTime": 1,
+        "stateVersion": 0,
+        "historical": false,
+        "scope": "AUTHORIZED_RUN_GRAPH",
+        "scopeIds": [
+          "system_s",
+          "person_b",
+          "person_c",
+          "system_t",
+          "person_a",
+          "organization_d",
+          "document_f"
+        ],
+        "snapshot": {
+          "runId": "093ac652-4e66-40a4-9c34-3eaec771db35",
+          "simulationTime": 1,
+          "version": 0,
+          "entities": [
+            {
+              "id": "document_f",
+              "type": "DOCUMENT",
+              "name": "文件 F",
+              "properties": {
+                "reviewed": false
+              }
+            },
+            {
+              "id": "person_a",
+              "type": "PERSON",
+              "name": "人员 A",
+              "properties": {
+                "reviewed": false
+              }
+            },
+            {
+              "id": "person_b",
+              "type": "PERSON",
+              "name": "人员 B",
+              "properties": {
+                "reviewed": false
+              }
+            },
+            {
+              "id": "person_c",
+              "type": "PERSON",
+              "name": "人员 C",
+              "properties": {
+                "reviewed": false
+              }
+            },
+            {
+              "id": "system_s",
+              "type": "SYSTEM",
+              "name": "系统 S",
+              "properties": {
+                "reviewed": false
+              }
+            },
+            {
+              "id": "system_t",
+              "type": "SYSTEM",
+              "name": "系统 T",
+              "properties": {
+                "reviewed": false
+              }
+            },
+            {
+              "id": "organization_d",
+              "type": "ORGANIZATION",
+              "name": "机构 D",
+              "properties": {
+                "reviewed": false
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "access_a",
+              "sourceId": "document_f",
+              "targetId": "person_a",
+              "relationType": "ACCESSED_BY",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            },
+            {
+              "id": "access_b",
+              "sourceId": "document_f",
+              "targetId": "person_b",
+              "relationType": "ACCESSED_BY",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            },
+            {
+              "id": "stored_s",
+              "sourceId": "document_f",
+              "targetId": "system_s",
+              "relationType": "STORED_IN",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            },
+            {
+              "id": "share_ac",
+              "sourceId": "person_a",
+              "targetId": "person_c",
+              "relationType": "SHARED_WITH",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            },
+            {
+              "id": "sync_st",
+              "sourceId": "system_s",
+              "targetId": "system_t",
+              "relationType": "SYNCS_TO",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            },
+            {
+              "id": "contact_cd",
+              "sourceId": "person_c",
+              "targetId": "organization_d",
+              "relationType": "CONTACTS",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            },
+            {
+              "id": "parallel_file_access",
+              "sourceId": "document_f",
+              "targetId": "person_a",
+              "relationType": "ACCESSED_BY",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            }
+          ]
+        },
+        "entityIds": [
+          "document_f",
+          "person_a",
+          "person_c",
+          "organization_d"
+        ],
+        "relationIds": [
+          "share_ac",
+          "contact_cd"
+        ],
+        "paths": [
+          {
+            "nodeIds": [
+              "document_f",
+              "person_a",
+              "person_c"
+            ],
+            "steps": [
+              {
+                "from": "document_f",
+                "to": "person_a",
+                "relationIds": [
+                  "access_a",
+                  "parallel_file_access"
+                ],
+                "resolution": "AMBIGUOUS"
+              },
+              {
+                "from": "person_a",
+                "to": "person_c",
+                "relationIds": [
+                  "share_ac"
+                ],
+                "resolution": "EXACT"
+              }
+            ],
+            "countedNodeIds": [
+              "person_a",
+              "person_c"
+            ]
+          },
+          {
+            "nodeIds": [
+              "document_f",
+              "person_a",
+              "person_c",
+              "organization_d"
+            ],
+            "steps": [
+              {
+                "from": "document_f",
+                "to": "person_a",
+                "relationIds": [
+                  "access_a",
+                  "parallel_file_access"
+                ],
+                "resolution": "AMBIGUOUS"
+              },
+              {
+                "from": "person_a",
+                "to": "person_c",
+                "relationIds": [
+                  "share_ac"
+                ],
+                "resolution": "EXACT"
+              },
+              {
+                "from": "person_c",
+                "to": "organization_d",
+                "relationIds": [
+                  "contact_cd"
+                ],
+                "resolution": "EXACT"
+              }
+            ],
+            "countedNodeIds": [
+              "person_a",
+              "person_c"
+            ]
+          }
+        ],
+        "metrics": [],
+        "causalLinks": [],
+        "limits": [
+          "AMBIGUOUS_RELATION",
+          "EXTERNAL_COVERAGE_UNPROVEN"
+        ],
+        "arguments": {
+          "limit": 10,
+          "maxDepth": 6,
+          "offset": 0,
+          "rankByType": "PERSON",
+          "from": "document_f",
+          "to": ""
+        },
+        "result": {
+          "version": 0,
+          "scope": "AUTHORIZED_RUNTIME",
+          "evidence": "INFERRED",
+          "pathRanking": {
+            "tieCount": 2,
+            "maxDepth": 6,
+            "tiesTruncated": false,
+            "metric": "DISTINCT_OBJECT_COUNT",
+            "maxCount": 2,
+            "depthLimited": false,
+            "candidatePaths": 6,
+            "from": "document_f",
+            "to": "",
+            "rankByType": "PERSON",
+            "paths": [
+              [
+                "document_f",
+                "person_a",
+                "person_c"
+              ],
+              [
+                "document_f",
+                "person_a",
+                "person_c",
+                "organization_d"
+              ]
+            ],
+            "searchBudgetExhausted": false,
+            "complete": true
+          },
+          "totalObjects": 0,
+          "totalRelations": 0,
+          "entities": [],
+          "relations": [],
+          "truncated": false,
+          "offset": 0,
+          "limit": 10
+        }
+      },
+      "shortest": {
+        "type": "PATH",
+        "runId": "093ac652-4e66-40a4-9c34-3eaec771db35",
+        "originRunId": "093ac652-4e66-40a4-9c34-3eaec771db35",
+        "eventSequence": 10,
+        "simulationTime": 1,
+        "stateVersion": 0,
+        "historical": false,
+        "scope": "AUTHORIZED_RUN_GRAPH",
+        "scopeIds": [
+          "system_s",
+          "person_b",
+          "person_c",
+          "system_t",
+          "person_a",
+          "organization_d",
+          "document_f"
+        ],
+        "snapshot": {
+          "runId": "093ac652-4e66-40a4-9c34-3eaec771db35",
+          "simulationTime": 1,
+          "version": 0,
+          "entities": [
+            {
+              "id": "document_f",
+              "type": "DOCUMENT",
+              "name": "文件 F",
+              "properties": {
+                "reviewed": false
+              }
+            },
+            {
+              "id": "person_a",
+              "type": "PERSON",
+              "name": "人员 A",
+              "properties": {
+                "reviewed": false
+              }
+            },
+            {
+              "id": "person_b",
+              "type": "PERSON",
+              "name": "人员 B",
+              "properties": {
+                "reviewed": false
+              }
+            },
+            {
+              "id": "person_c",
+              "type": "PERSON",
+              "name": "人员 C",
+              "properties": {
+                "reviewed": false
+              }
+            },
+            {
+              "id": "system_s",
+              "type": "SYSTEM",
+              "name": "系统 S",
+              "properties": {
+                "reviewed": false
+              }
+            },
+            {
+              "id": "system_t",
+              "type": "SYSTEM",
+              "name": "系统 T",
+              "properties": {
+                "reviewed": false
+              }
+            },
+            {
+              "id": "organization_d",
+              "type": "ORGANIZATION",
+              "name": "机构 D",
+              "properties": {
+                "reviewed": false
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "access_a",
+              "sourceId": "document_f",
+              "targetId": "person_a",
+              "relationType": "ACCESSED_BY",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            },
+            {
+              "id": "access_b",
+              "sourceId": "document_f",
+              "targetId": "person_b",
+              "relationType": "ACCESSED_BY",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            },
+            {
+              "id": "stored_s",
+              "sourceId": "document_f",
+              "targetId": "system_s",
+              "relationType": "STORED_IN",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            },
+            {
+              "id": "share_ac",
+              "sourceId": "person_a",
+              "targetId": "person_c",
+              "relationType": "SHARED_WITH",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            },
+            {
+              "id": "sync_st",
+              "sourceId": "system_s",
+              "targetId": "system_t",
+              "relationType": "SYNCS_TO",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            },
+            {
+              "id": "contact_cd",
+              "sourceId": "person_c",
+              "targetId": "organization_d",
+              "relationType": "CONTACTS",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            },
+            {
+              "id": "parallel_file_access",
+              "sourceId": "document_f",
+              "targetId": "person_a",
+              "relationType": "ACCESSED_BY",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            }
+          ]
+        },
+        "entityIds": [
+          "document_f",
+          "person_a",
+          "person_c"
+        ],
+        "relationIds": [
+          "share_ac"
+        ],
+        "paths": [
+          {
+            "nodeIds": [
+              "document_f",
+              "person_a",
+              "person_c"
+            ],
+            "steps": [
+              {
+                "from": "document_f",
+                "to": "person_a",
+                "relationIds": [
+                  "access_a",
+                  "parallel_file_access"
+                ],
+                "resolution": "AMBIGUOUS"
+              },
+              {
+                "from": "person_a",
+                "to": "person_c",
+                "relationIds": [
+                  "share_ac"
+                ],
+                "resolution": "EXACT"
+              }
+            ],
+            "countedNodeIds": []
+          }
+        ],
+        "metrics": [],
+        "causalLinks": [],
+        "limits": [
+          "AMBIGUOUS_RELATION",
+          "EXTERNAL_COVERAGE_UNPROVEN"
+        ],
+        "arguments": {
+          "offset": 0,
+          "limit": 50,
+          "rankByType": "",
+          "from": "document_f",
+          "to": "person_c"
+        },
+        "result": {
+          "version": 0,
+          "scope": "AUTHORIZED_RUNTIME",
+          "evidence": "INFERRED",
+          "path": [
+            "document_f",
+            "person_a",
+            "person_c"
+          ],
+          "totalObjects": 7,
+          "totalRelations": 7,
+          "entities": [
+            {
+              "id": "document_f",
+              "type": "DOCUMENT",
+              "name": "文件 F",
+              "properties": {
+                "reviewed": false
+              }
+            },
+            {
+              "id": "person_a",
+              "type": "PERSON",
+              "name": "人员 A",
+              "properties": {
+                "reviewed": false
+              }
+            },
+            {
+              "id": "person_b",
+              "type": "PERSON",
+              "name": "人员 B",
+              "properties": {
+                "reviewed": false
+              }
+            },
+            {
+              "id": "person_c",
+              "type": "PERSON",
+              "name": "人员 C",
+              "properties": {
+                "reviewed": false
+              }
+            },
+            {
+              "id": "system_s",
+              "type": "SYSTEM",
+              "name": "系统 S",
+              "properties": {
+                "reviewed": false
+              }
+            },
+            {
+              "id": "system_t",
+              "type": "SYSTEM",
+              "name": "系统 T",
+              "properties": {
+                "reviewed": false
+              }
+            },
+            {
+              "id": "organization_d",
+              "type": "ORGANIZATION",
+              "name": "机构 D",
+              "properties": {
+                "reviewed": false
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "access_a",
+              "sourceId": "document_f",
+              "targetId": "person_a",
+              "relationType": "ACCESSED_BY",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            },
+            {
+              "id": "access_b",
+              "sourceId": "document_f",
+              "targetId": "person_b",
+              "relationType": "ACCESSED_BY",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            },
+            {
+              "id": "stored_s",
+              "sourceId": "document_f",
+              "targetId": "system_s",
+              "relationType": "STORED_IN",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            },
+            {
+              "id": "share_ac",
+              "sourceId": "person_a",
+              "targetId": "person_c",
+              "relationType": "SHARED_WITH",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            },
+            {
+              "id": "sync_st",
+              "sourceId": "system_s",
+              "targetId": "system_t",
+              "relationType": "SYNCS_TO",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            },
+            {
+              "id": "contact_cd",
+              "sourceId": "person_c",
+              "targetId": "organization_d",
+              "relationType": "CONTACTS",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            },
+            {
+              "id": "parallel_file_access",
+              "sourceId": "document_f",
+              "targetId": "person_a",
+              "relationType": "ACCESSED_BY",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            }
+          ],
+          "truncated": false,
+          "offset": 0,
+          "limit": 50
+        }
+      }
+    },
+    "nodes": {
+      "run": "a5c1eb2d-5840-489e-a709-220bba703d7d",
+      "sequence": 8,
+      "query": {
+        "runId": "a5c1eb2d-5840-489e-a709-220bba703d7d",
+        "sequence": 8,
+        "eventType": "GRAPH_QUERY_RESULT",
+        "simulationTime": 1,
+        "agentId": "reader",
+        "payload": {
+          "scopeSize": 7,
+          "taskId": "a1fae79f-3107-463b-bc8a-88417bbf573e:device-7",
+          "parentTaskId": "a1fae79f-3107-463b-bc8a-88417bbf573e",
+          "result": {
+            "version": 0,
+            "scope": "AUTHORIZED_RUNTIME",
+            "evidence": "INFERRED",
+            "metrics": {
+              "bridgeCandidates": [
+                "person_a",
+                "person_c",
+                "system_s"
+              ],
+              "degree": {
+                "document_f": 3,
+                "organization_d": 1,
+                "person_a": 2,
+                "person_b": 1,
+                "person_c": 2,
+                "system_s": 2,
+                "system_t": 1
+              },
+              "evidence": "INFERRED",
+              "betweenness": {
+                "document_f": 0.0,
+                "organization_d": 0.0,
+                "person_a": 2.0,
+                "person_b": 0.0,
+                "person_c": 2.0,
+                "system_s": 1.0,
+                "system_t": 0.0
+              }
+            },
+            "totalObjects": 7,
+            "totalRelations": 7,
+            "entities": [
+              {
+                "id": "document_f",
+                "type": "DOCUMENT",
+                "name": "文件 F",
+                "properties": {
+                  "reviewed": false
+                }
+              },
+              {
+                "id": "person_a",
+                "type": "PERSON",
+                "name": "人员 A",
+                "properties": {
+                  "reviewed": false
+                }
+              },
+              {
+                "id": "person_b",
+                "type": "PERSON",
+                "name": "人员 B",
+                "properties": {
+                  "reviewed": false
+                }
+              },
+              {
+                "id": "person_c",
+                "type": "PERSON",
+                "name": "人员 C",
+                "properties": {
+                  "reviewed": false
+                }
+              },
+              {
+                "id": "system_s",
+                "type": "SYSTEM",
+                "name": "系统 S",
+                "properties": {
+                  "reviewed": false
+                }
+              },
+              {
+                "id": "system_t",
+                "type": "SYSTEM",
+                "name": "系统 T",
+                "properties": {
+                  "reviewed": false
+                }
+              },
+              {
+                "id": "organization_d",
+                "type": "ORGANIZATION",
+                "name": "机构 D",
+                "properties": {
+                  "reviewed": false
+                }
+              }
+            ],
+            "relations": [
+              {
+                "id": "access_a",
+                "sourceId": "document_f",
+                "targetId": "person_a",
+                "relationType": "ACCESSED_BY",
+                "properties": {},
+                "enabled": true,
+                "evidence": "FACT",
+                "source": "example input; connectivity is not propagation evidence"
+              },
+              {
+                "id": "access_b",
+                "sourceId": "document_f",
+                "targetId": "person_b",
+                "relationType": "ACCESSED_BY",
+                "properties": {},
+                "enabled": true,
+                "evidence": "FACT",
+                "source": "example input; connectivity is not propagation evidence"
+              },
+              {
+                "id": "stored_s",
+                "sourceId": "document_f",
+                "targetId": "system_s",
+                "relationType": "STORED_IN",
+                "properties": {},
+                "enabled": true,
+                "evidence": "FACT",
+                "source": "example input; connectivity is not propagation evidence"
+              },
+              {
+                "id": "share_ac",
+                "sourceId": "person_a",
+                "targetId": "person_c",
+                "relationType": "SHARED_WITH",
+                "properties": {},
+                "enabled": true,
+                "evidence": "FACT",
+                "source": "example input; connectivity is not propagation evidence"
+              },
+              {
+                "id": "sync_st",
+                "sourceId": "system_s",
+                "targetId": "system_t",
+                "relationType": "SYNCS_TO",
+                "properties": {},
+                "enabled": true,
+                "evidence": "FACT",
+                "source": "example input; connectivity is not propagation evidence"
+              },
+              {
+                "id": "contact_cd",
+                "sourceId": "person_c",
+                "targetId": "organization_d",
+                "relationType": "CONTACTS",
+                "properties": {},
+                "enabled": true,
+                "evidence": "FACT",
+                "source": "example input; connectivity is not propagation evidence"
+              },
+              {
+                "id": "parallel_file_access",
+                "sourceId": "document_f",
+                "targetId": "person_a",
+                "relationType": "ACCESSED_BY",
+                "properties": {},
+                "enabled": true,
+                "evidence": "FACT",
+                "source": "example input; connectivity is not propagation evidence"
+              }
+            ],
+            "truncated": false,
+            "offset": 0,
+            "limit": 50
+          },
+          "tool": "graph_metrics",
+          "arguments": {},
+          "effectiveArguments": {
+            "offset": 0,
+            "limit": 50
+          },
+          "scopeIds": [
+            "document_f",
+            "organization_d",
+            "person_a",
+            "person_b",
+            "person_c",
+            "system_s",
+            "system_t"
+          ],
+          "reused": false
+        }
+      },
+      "finalReview": {
+        "runId": "a5c1eb2d-5840-489e-a709-220bba703d7d",
+        "sequence": 17,
+        "eventType": "OBJECTIVE_REVIEWED",
+        "simulationTime": 1,
+        "agentId": "master",
+        "payload": {
+          "status": "AVAILABLE",
+          "review": {
+            "conclusion": "The persisted, authorized graph query supports this analysis.",
+            "evidenceSequences": [
+              8
+            ],
+            "limitations": "Only the current authorized simulation graph.",
+            "history": "Read the persisted graph query.",
+            "finalState": "No simulated state was changed."
+          },
+          "mode": "LLM",
+          "round": 1,
+          "version": 0
+        }
+      },
+      "view": {
+        "type": "NODE_RANKING",
+        "runId": "a5c1eb2d-5840-489e-a709-220bba703d7d",
+        "originRunId": "a5c1eb2d-5840-489e-a709-220bba703d7d",
+        "eventSequence": 8,
+        "simulationTime": 1,
+        "stateVersion": 0,
+        "historical": false,
+        "scope": "AUTHORIZED_RUN_GRAPH",
+        "scopeIds": [
+          "system_s",
+          "person_b",
+          "person_c",
+          "system_t",
+          "person_a",
+          "organization_d",
+          "document_f"
+        ],
+        "snapshot": {
+          "runId": "a5c1eb2d-5840-489e-a709-220bba703d7d",
+          "simulationTime": 1,
+          "version": 0,
+          "entities": [
+            {
+              "id": "document_f",
+              "type": "DOCUMENT",
+              "name": "文件 F",
+              "properties": {
+                "reviewed": false
+              }
+            },
+            {
+              "id": "person_a",
+              "type": "PERSON",
+              "name": "人员 A",
+              "properties": {
+                "reviewed": false
+              }
+            },
+            {
+              "id": "person_b",
+              "type": "PERSON",
+              "name": "人员 B",
+              "properties": {
+                "reviewed": false
+              }
+            },
+            {
+              "id": "person_c",
+              "type": "PERSON",
+              "name": "人员 C",
+              "properties": {
+                "reviewed": false
+              }
+            },
+            {
+              "id": "system_s",
+              "type": "SYSTEM",
+              "name": "系统 S",
+              "properties": {
+                "reviewed": false
+              }
+            },
+            {
+              "id": "system_t",
+              "type": "SYSTEM",
+              "name": "系统 T",
+              "properties": {
+                "reviewed": false
+              }
+            },
+            {
+              "id": "organization_d",
+              "type": "ORGANIZATION",
+              "name": "机构 D",
+              "properties": {
+                "reviewed": false
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "access_a",
+              "sourceId": "document_f",
+              "targetId": "person_a",
+              "relationType": "ACCESSED_BY",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            },
+            {
+              "id": "access_b",
+              "sourceId": "document_f",
+              "targetId": "person_b",
+              "relationType": "ACCESSED_BY",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            },
+            {
+              "id": "stored_s",
+              "sourceId": "document_f",
+              "targetId": "system_s",
+              "relationType": "STORED_IN",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            },
+            {
+              "id": "share_ac",
+              "sourceId": "person_a",
+              "targetId": "person_c",
+              "relationType": "SHARED_WITH",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            },
+            {
+              "id": "sync_st",
+              "sourceId": "system_s",
+              "targetId": "system_t",
+              "relationType": "SYNCS_TO",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            },
+            {
+              "id": "contact_cd",
+              "sourceId": "person_c",
+              "targetId": "organization_d",
+              "relationType": "CONTACTS",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            },
+            {
+              "id": "parallel_file_access",
+              "sourceId": "document_f",
+              "targetId": "person_a",
+              "relationType": "ACCESSED_BY",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            }
+          ]
+        },
+        "entityIds": [
+          "document_f",
+          "organization_d",
+          "person_a",
+          "person_b",
+          "person_c",
+          "system_s",
+          "system_t"
+        ],
+        "relationIds": [],
+        "paths": [],
+        "metrics": [
+          {
+            "nodeId": "document_f",
+            "degree": 3.0,
+            "betweenness": 0.0,
+            "bridge": false
+          },
+          {
+            "nodeId": "organization_d",
+            "degree": 1.0,
+            "betweenness": 0.0,
+            "bridge": false
+          },
+          {
+            "nodeId": "person_a",
+            "degree": 2.0,
+            "betweenness": 2.0,
+            "bridge": true
+          },
+          {
+            "nodeId": "person_b",
+            "degree": 1.0,
+            "betweenness": 0.0,
+            "bridge": false
+          },
+          {
+            "nodeId": "person_c",
+            "degree": 2.0,
+            "betweenness": 2.0,
+            "bridge": true
+          },
+          {
+            "nodeId": "system_s",
+            "degree": 2.0,
+            "betweenness": 1.0,
+            "bridge": true
+          },
+          {
+            "nodeId": "system_t",
+            "degree": 1.0,
+            "betweenness": 0.0,
+            "bridge": false
+          }
+        ],
+        "causalLinks": [],
+        "limits": [
+          "INFERRED_METRICS",
+          "EXTERNAL_COVERAGE_UNPROVEN"
+        ],
+        "arguments": {
+          "offset": 0,
+          "limit": 50
+        },
+        "result": {
+          "version": 0,
+          "scope": "AUTHORIZED_RUNTIME",
+          "evidence": "INFERRED",
+          "metrics": {
+            "bridgeCandidates": [
+              "person_a",
+              "person_c",
+              "system_s"
+            ],
+            "degree": {
+              "document_f": 3,
+              "organization_d": 1,
+              "person_a": 2,
+              "person_b": 1,
+              "person_c": 2,
+              "system_s": 2,
+              "system_t": 1
+            },
+            "evidence": "INFERRED",
+            "betweenness": {
+              "document_f": 0.0,
+              "organization_d": 0.0,
+              "person_a": 2.0,
+              "person_b": 0.0,
+              "person_c": 2.0,
+              "system_s": 1.0,
+              "system_t": 0.0
+            }
+          },
+          "totalObjects": 7,
+          "totalRelations": 7,
+          "entities": [
+            {
+              "id": "document_f",
+              "type": "DOCUMENT",
+              "name": "文件 F",
+              "properties": {
+                "reviewed": false
+              }
+            },
+            {
+              "id": "person_a",
+              "type": "PERSON",
+              "name": "人员 A",
+              "properties": {
+                "reviewed": false
+              }
+            },
+            {
+              "id": "person_b",
+              "type": "PERSON",
+              "name": "人员 B",
+              "properties": {
+                "reviewed": false
+              }
+            },
+            {
+              "id": "person_c",
+              "type": "PERSON",
+              "name": "人员 C",
+              "properties": {
+                "reviewed": false
+              }
+            },
+            {
+              "id": "system_s",
+              "type": "SYSTEM",
+              "name": "系统 S",
+              "properties": {
+                "reviewed": false
+              }
+            },
+            {
+              "id": "system_t",
+              "type": "SYSTEM",
+              "name": "系统 T",
+              "properties": {
+                "reviewed": false
+              }
+            },
+            {
+              "id": "organization_d",
+              "type": "ORGANIZATION",
+              "name": "机构 D",
+              "properties": {
+                "reviewed": false
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "access_a",
+              "sourceId": "document_f",
+              "targetId": "person_a",
+              "relationType": "ACCESSED_BY",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            },
+            {
+              "id": "access_b",
+              "sourceId": "document_f",
+              "targetId": "person_b",
+              "relationType": "ACCESSED_BY",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            },
+            {
+              "id": "stored_s",
+              "sourceId": "document_f",
+              "targetId": "system_s",
+              "relationType": "STORED_IN",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            },
+            {
+              "id": "share_ac",
+              "sourceId": "person_a",
+              "targetId": "person_c",
+              "relationType": "SHARED_WITH",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            },
+            {
+              "id": "sync_st",
+              "sourceId": "system_s",
+              "targetId": "system_t",
+              "relationType": "SYNCS_TO",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            },
+            {
+              "id": "contact_cd",
+              "sourceId": "person_c",
+              "targetId": "organization_d",
+              "relationType": "CONTACTS",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            },
+            {
+              "id": "parallel_file_access",
+              "sourceId": "document_f",
+              "targetId": "person_a",
+              "relationType": "ACCESSED_BY",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            }
+          ],
+          "truncated": false,
+          "offset": 0,
+          "limit": 50
+        }
+      }
+    },
+    "subgraph": {
+      "run": "aecaa4a0-abb5-469b-adfa-9155cbfd1070",
+      "sequence": 8,
+      "query": {
+        "runId": "aecaa4a0-abb5-469b-adfa-9155cbfd1070",
+        "sequence": 8,
+        "eventType": "GRAPH_QUERY_RESULT",
+        "simulationTime": 1,
+        "agentId": "reader",
+        "payload": {
+          "scopeSize": 7,
+          "taskId": "b654489f-a026-459c-9d3c-ac8eb55960dd:device-12",
+          "parentTaskId": "b654489f-a026-459c-9d3c-ac8eb55960dd",
+          "result": {
+            "version": 0,
+            "scope": "AUTHORIZED_RUNTIME",
+            "evidence": "INFERRED",
+            "totalObjects": 6,
+            "totalRelations": 6,
+            "entities": [
+              {
+                "id": "document_f",
+                "type": "DOCUMENT",
+                "name": "文件 F",
+                "properties": {
+                  "reviewed": false
+                }
+              },
+              {
+                "id": "person_a",
+                "type": "PERSON",
+                "name": "人员 A",
+                "properties": {
+                  "reviewed": false
+                }
+              },
+              {
+                "id": "person_b",
+                "type": "PERSON",
+                "name": "人员 B",
+                "properties": {
+                  "reviewed": false
+                }
+              }
+            ],
+            "relations": [
+              {
+                "id": "access_a",
+                "sourceId": "document_f",
+                "targetId": "person_a",
+                "relationType": "ACCESSED_BY",
+                "properties": {},
+                "enabled": true,
+                "evidence": "FACT",
+                "source": "example input; connectivity is not propagation evidence"
+              },
+              {
+                "id": "access_b",
+                "sourceId": "document_f",
+                "targetId": "person_b",
+                "relationType": "ACCESSED_BY",
+                "properties": {},
+                "enabled": true,
+                "evidence": "FACT",
+                "source": "example input; connectivity is not propagation evidence"
+              },
+              {
+                "id": "stored_s",
+                "sourceId": "document_f",
+                "targetId": "system_s",
+                "relationType": "STORED_IN",
+                "properties": {},
+                "enabled": true,
+                "evidence": "FACT",
+                "source": "example input; connectivity is not propagation evidence"
+              }
+            ],
+            "truncated": true,
+            "offset": 0,
+            "limit": 3
+          },
+          "tool": "graph_subgraph",
+          "arguments": {
+            "entityId": "document_f",
+            "depth": 2,
+            "limit": 3
+          },
+          "effectiveArguments": {
+            "offset": 0,
+            "limit": 3,
+            "depth": 2,
+            "entityId": "document_f"
+          },
+          "scopeIds": [
+            "document_f",
+            "organization_d",
+            "person_a",
+            "person_b",
+            "person_c",
+            "system_s",
+            "system_t"
+          ],
+          "reused": false
+        }
+      },
+      "finalReview": {
+        "runId": "aecaa4a0-abb5-469b-adfa-9155cbfd1070",
+        "sequence": 17,
+        "eventType": "OBJECTIVE_REVIEWED",
+        "simulationTime": 1,
+        "agentId": "master",
+        "payload": {
+          "status": "AVAILABLE",
+          "review": {
+            "conclusion": "The persisted, authorized graph query supports this analysis.",
+            "evidenceSequences": [
+              8
+            ],
+            "limitations": "Only the current authorized simulation graph.",
+            "history": "Read the persisted graph query.",
+            "finalState": "No simulated state was changed."
+          },
+          "mode": "LLM",
+          "round": 1,
+          "version": 0
+        }
+      },
+      "view": {
+        "type": "SUBGRAPH",
+        "runId": "aecaa4a0-abb5-469b-adfa-9155cbfd1070",
+        "originRunId": "aecaa4a0-abb5-469b-adfa-9155cbfd1070",
+        "eventSequence": 8,
+        "simulationTime": 1,
+        "stateVersion": 0,
+        "historical": false,
+        "scope": "AUTHORIZED_RUN_GRAPH",
+        "scopeIds": [
+          "system_s",
+          "person_b",
+          "person_c",
+          "system_t",
+          "person_a",
+          "organization_d",
+          "document_f"
+        ],
+        "snapshot": {
+          "runId": "aecaa4a0-abb5-469b-adfa-9155cbfd1070",
+          "simulationTime": 1,
+          "version": 0,
+          "entities": [
+            {
+              "id": "document_f",
+              "type": "DOCUMENT",
+              "name": "文件 F",
+              "properties": {
+                "reviewed": false
+              }
+            },
+            {
+              "id": "person_a",
+              "type": "PERSON",
+              "name": "人员 A",
+              "properties": {
+                "reviewed": false
+              }
+            },
+            {
+              "id": "person_b",
+              "type": "PERSON",
+              "name": "人员 B",
+              "properties": {
+                "reviewed": false
+              }
+            },
+            {
+              "id": "person_c",
+              "type": "PERSON",
+              "name": "人员 C",
+              "properties": {
+                "reviewed": false
+              }
+            },
+            {
+              "id": "system_s",
+              "type": "SYSTEM",
+              "name": "系统 S",
+              "properties": {
+                "reviewed": false
+              }
+            },
+            {
+              "id": "system_t",
+              "type": "SYSTEM",
+              "name": "系统 T",
+              "properties": {
+                "reviewed": false
+              }
+            },
+            {
+              "id": "organization_d",
+              "type": "ORGANIZATION",
+              "name": "机构 D",
+              "properties": {
+                "reviewed": false
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "access_a",
+              "sourceId": "document_f",
+              "targetId": "person_a",
+              "relationType": "ACCESSED_BY",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            },
+            {
+              "id": "access_b",
+              "sourceId": "document_f",
+              "targetId": "person_b",
+              "relationType": "ACCESSED_BY",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            },
+            {
+              "id": "stored_s",
+              "sourceId": "document_f",
+              "targetId": "system_s",
+              "relationType": "STORED_IN",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            },
+            {
+              "id": "share_ac",
+              "sourceId": "person_a",
+              "targetId": "person_c",
+              "relationType": "SHARED_WITH",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            },
+            {
+              "id": "sync_st",
+              "sourceId": "system_s",
+              "targetId": "system_t",
+              "relationType": "SYNCS_TO",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            },
+            {
+              "id": "contact_cd",
+              "sourceId": "person_c",
+              "targetId": "organization_d",
+              "relationType": "CONTACTS",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            },
+            {
+              "id": "parallel_file_access",
+              "sourceId": "document_f",
+              "targetId": "person_a",
+              "relationType": "ACCESSED_BY",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            }
+          ]
+        },
+        "entityIds": [
+          "document_f",
+          "person_a",
+          "person_b"
+        ],
+        "relationIds": [
+          "access_a",
+          "access_b"
+        ],
+        "paths": [],
+        "metrics": [],
+        "causalLinks": [],
+        "limits": [
+          "RESULT_TRUNCATED",
+          "EXTERNAL_COVERAGE_UNPROVEN",
+          "PAGED_RELATION_ENDPOINT"
+        ],
+        "arguments": {
+          "offset": 0,
+          "limit": 3,
+          "depth": 2,
+          "entityId": "document_f"
+        },
+        "result": {
+          "version": 0,
+          "scope": "AUTHORIZED_RUNTIME",
+          "evidence": "INFERRED",
+          "totalObjects": 6,
+          "totalRelations": 6,
+          "entities": [
+            {
+              "id": "document_f",
+              "type": "DOCUMENT",
+              "name": "文件 F",
+              "properties": {
+                "reviewed": false
+              }
+            },
+            {
+              "id": "person_a",
+              "type": "PERSON",
+              "name": "人员 A",
+              "properties": {
+                "reviewed": false
+              }
+            },
+            {
+              "id": "person_b",
+              "type": "PERSON",
+              "name": "人员 B",
+              "properties": {
+                "reviewed": false
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "access_a",
+              "sourceId": "document_f",
+              "targetId": "person_a",
+              "relationType": "ACCESSED_BY",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            },
+            {
+              "id": "access_b",
+              "sourceId": "document_f",
+              "targetId": "person_b",
+              "relationType": "ACCESSED_BY",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            },
+            {
+              "id": "stored_s",
+              "sourceId": "document_f",
+              "targetId": "system_s",
+              "relationType": "STORED_IN",
+              "properties": {},
+              "enabled": true,
+              "evidence": "FACT",
+              "source": "example input; connectivity is not propagation evidence"
+            }
+          ],
+          "truncated": true,
+          "offset": 0,
+          "limit": 3
+        }
+      }
+    }
+  },
+  "mockCalls": [
+    {
+      "run": "093ac652-4e66-40a4-9c34-3eaec771db35",
+      "phase": "paths",
+      "name": "reader",
+      "arguments": {
+        "goal": "Rank paths from document_f by count of PERSON within the current authorized run graph."
+      }
+    },
+    {
+      "run": "093ac652-4e66-40a4-9c34-3eaec771db35",
+      "phase": "paths",
+      "name": "graph_query",
+      "arguments": {
+        "tool": "graph_path",
+        "arguments": {
+          "from": "document_f",
+          "rankByType": "PERSON",
+          "maxDepth": 6,
+          "limit": 10
+        }
+      }
+    },
+    {
+      "run": "093ac652-4e66-40a4-9c34-3eaec771db35",
+      "phase": "paths",
+      "name": "graph_query",
+      "arguments": {
+        "tool": "graph_path",
+        "arguments": {
+          "from": "document_f",
+          "to": "person_c"
+        }
+      }
+    },
+    {
+      "run": "093ac652-4e66-40a4-9c34-3eaec771db35",
+      "phase": "paths",
+      "name": null,
+      "arguments": null
+    },
+    {
+      "run": "093ac652-4e66-40a4-9c34-3eaec771db35",
+      "phase": "paths",
+      "name": "generate_response",
+      "arguments": {
+        "response": {
+          "summary": "Recorded the authorized query.",
+          "findings": [],
+          "nextTasks": []
+        }
+      }
+    },
+    {
+      "run": "093ac652-4e66-40a4-9c34-3eaec771db35",
+      "phase": "paths",
+      "name": "generate_response",
+      "arguments": {
+        "response": {
+          "conclusion": "The persisted, authorized graph query supports this analysis.",
+          "history": "Read the persisted graph query.",
+          "finalState": "No simulated state was changed.",
+          "evidenceSequences": [
+            8,
+            10
+          ],
+          "limitations": "Only the current authorized simulation graph."
+        }
+      }
+    },
+    {
+      "run": "a5c1eb2d-5840-489e-a709-220bba703d7d",
+      "phase": "nodes",
+      "name": "reader",
+      "arguments": {
+        "goal": "Analyze key nodes in the current authorized run graph."
+      }
+    },
+    {
+      "run": "a5c1eb2d-5840-489e-a709-220bba703d7d",
+      "phase": "nodes",
+      "name": "graph_query",
+      "arguments": {
+        "tool": "graph_metrics",
+        "arguments": {}
+      }
+    },
+    {
+      "run": "a5c1eb2d-5840-489e-a709-220bba703d7d",
+      "phase": "nodes",
+      "name": null,
+      "arguments": null
+    },
+    {
+      "run": "a5c1eb2d-5840-489e-a709-220bba703d7d",
+      "phase": "nodes",
+      "name": "generate_response",
+      "arguments": {
+        "response": {
+          "summary": "Recorded the authorized query.",
+          "findings": [],
+          "nextTasks": []
+        }
+      }
+    },
+    {
+      "run": "a5c1eb2d-5840-489e-a709-220bba703d7d",
+      "phase": "nodes",
+      "name": "generate_response",
+      "arguments": {
+        "response": {
+          "conclusion": "The persisted, authorized graph query supports this analysis.",
+          "history": "Read the persisted graph query.",
+          "finalState": "No simulated state was changed.",
+          "evidenceSequences": [
+            8
+          ],
+          "limitations": "Only the current authorized simulation graph."
+        }
+      }
+    },
+    {
+      "run": "aecaa4a0-abb5-469b-adfa-9155cbfd1070",
+      "phase": "subgraph",
+      "name": "reader",
+      "arguments": {
+        "goal": "Analyze the two-hop relationships of document_f in the current authorized run graph."
+      }
+    },
+    {
+      "run": "aecaa4a0-abb5-469b-adfa-9155cbfd1070",
+      "phase": "subgraph",
+      "name": "graph_query",
+      "arguments": {
+        "tool": "graph_subgraph",
+        "arguments": {
+          "entityId": "document_f",
+          "depth": 2,
+          "limit": 3
+        }
+      }
+    },
+    {
+      "run": "aecaa4a0-abb5-469b-adfa-9155cbfd1070",
+      "phase": "subgraph",
+      "name": null,
+      "arguments": null
+    },
+    {
+      "run": "aecaa4a0-abb5-469b-adfa-9155cbfd1070",
+      "phase": "subgraph",
+      "name": "generate_response",
+      "arguments": {
+        "response": {
+          "summary": "Recorded the authorized query.",
+          "findings": [],
+          "nextTasks": []
+        }
+      }
+    },
+    {
+      "run": "aecaa4a0-abb5-469b-adfa-9155cbfd1070",
+      "phase": "subgraph",
+      "name": "generate_response",
+      "arguments": {
+        "response": {
+          "conclusion": "The persisted, authorized graph query supports this analysis.",
+          "history": "Read the persisted graph query.",
+          "finalState": "No simulated state was changed.",
+          "evidenceSequences": [
+            8
+          ],
+          "limitations": "Only the current authorized simulation graph."
+        }
+      }
+    }
+  ],
+  "finalResponseCitations": [
+    {
+      "run": "093ac652-4e66-40a4-9c34-3eaec771db35",
+      "citations": [
+        8,
+        10
+      ]
+    },
+    {
+      "run": "a5c1eb2d-5840-489e-a709-220bba703d7d",
+      "citations": [
+        8
+      ]
+    },
+    {
+      "run": "aecaa4a0-abb5-469b-adfa-9155cbfd1070",
+      "citations": [
+        8
+      ]
+    }
+  ],
+  "statusControls": {
+    "foreignRun": 404,
+    "mismatchedVersion": 404
+  },
+  "database": "review.db",
+  "backendJarSha256": "c7fc8894687190daf72b124bfb492b67f2c8101ff2aa1173fedcb6031488a388"
+}
