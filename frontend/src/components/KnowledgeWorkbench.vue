@@ -2,14 +2,15 @@
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { api, ApiError } from '../api';
 import type { Lang } from '../types';
+import type { CandidateBatch } from '../workbenchEvolution';
 
 const props = defineProps<{ runId: string; version: number; lang: Lang; eventSequence?: number; coverageRevision?: number }>();
-const emit = defineEmits<{ updated: [] }>();
+const emit = defineEmits<{ updated: []; preview: [batch?: CandidateBatch] }>();
 interface Settings { sources: string[]; pending: string[]; maxDepth: number; maxEntities: number }
 interface Preview {
   inputVersion: number; coverageRevision?: number; mappingRevision: number; conflicts: string[];
-  batch: { sourceVersion?: string; coverage: { completeness: string; queryScope?: string; hasMore?: boolean; truncated?: boolean };
-    entities: { externalId: string; name?: string }[]; relations: unknown[] };
+  providerCode?: string; committedEndpoints?: Record<string, string>;
+  batch: CandidateBatch & { coverage: { completeness: string; queryScope?: string; hasMore?: boolean; truncated?: boolean } };
   changedFields?: Record<string, string[]>; readers?: Record<string, string[]>; actionRoles?: Record<string, string[]>;
 }
 const text = (zh: string, en: string) => props.lang === 'zh' ? zh : en;
@@ -19,6 +20,10 @@ const candidate = ref('');
 const preview = ref<Preview>();
 const stale = computed(() => preview.value?.inputVersion !== props.version
   || props.coverageRevision != null && preview.value?.coverageRevision !== props.coverageRevision);
+watch([preview, stale], ([value, expired]) => emit('preview', !value || expired ? undefined : {
+  ...value.batch, providerCode: value.providerCode, committedEndpoints: value.committedEndpoints,
+}));
+onBeforeUnmount(() => emit('preview', undefined));
 const source = ref('');
 const operation = ref('SEARCH');
 const selector = ref('');
@@ -133,7 +138,7 @@ async function operate(kind: 'query' | 'review' | 'approve' | 'reject' | 'revoke
     </ul>
     <article v-if="preview" class="space-y-2 rounded border p-3 text-sm">
       <h4 class="font-semibold">{{ text('候选及映射预览', 'Candidate and mapping preview') }}</h4>
-      <p>{{ text('源版本', 'Source version') }} {{ preview.batch.sourceVersion ?? 'UNKNOWN' }} · {{ text('映射修订', 'Mapping revision') }} {{ preview.mappingRevision }}</p>
+      <p><template v-if="preview.providerCode">{{ preview.providerCode }} · </template>{{ text('源版本', 'Source version') }} {{ preview.batch.sourceVersion ?? 'UNKNOWN' }} · {{ text('映射修订', 'Mapping revision') }} {{ preview.mappingRevision }}</p>
       <p>{{ text('覆盖范围', 'Coverage scope') }} {{ preview.batch.coverage.queryScope }} · {{ preview.batch.coverage.completeness }}
         <span v-if="preview.batch.coverage.truncated || preview.batch.coverage.hasMore"> · {{ text('结果不完整', 'Incomplete results') }}</span></p>
       <ul v-if="preview.batch.entities.length" :aria-label="text('候选对象', 'Candidate objects')" class="list-disc pl-5">

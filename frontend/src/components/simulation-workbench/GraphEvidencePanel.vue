@@ -13,6 +13,7 @@ const props = defineProps<{
   verdict?: unknown;
   choices: { sequence: number; label: string }[];
   view?: GraphEvidenceView;
+  selectedNode?: string;
   mode: "HIGHLIGHT" | "SUBGRAPH";
   path: number | null;
   metric: MetricName;
@@ -121,7 +122,7 @@ const verdictFields = computed(() => props.verdict as { result?: string; version
         </label>
         <ol class="evidence-list">
           <li v-for="item in nodes" :key="item.nodeId">
-            <button type="button" :title="item.nodeId" @click="emit('node',item.nodeId)">
+            <button type="button" :aria-pressed="selectedNode === item.nodeId" :title="item.nodeId" @click="emit('node',item.nodeId)">
               <strong>{{ name(item.nodeId) }}</strong>
               <span>{{ text('度数', 'Degree') }} {{ item.degree }} · {{ text('介数', 'Betweenness') }} {{ item.betweenness.toLocaleString() }}</span>
               <small v-if="item.bridge">{{ text('桥接候选', 'Bridge candidate') }}</small>
@@ -139,7 +140,7 @@ const verdictFields = computed(() => props.verdict as { result?: string; version
           <span v-if="view.result.actionOrigin"> · {{ view.result.actionOrigin }}</span>
         </p>
         <div class="evidence-controls">
-          <button v-for="id in view.entityIds" :key="id" type="button" :title="id" @click="emit('node',id)">{{ name(id) }}</button>
+          <button v-for="id in view.entityIds" :key="id" type="button" :aria-pressed="selectedNode === id" :title="id" @click="emit('node',id)">{{ name(id) }}</button>
         </div>
       </template>
       <div v-if="view.type === 'CAUSAL_CHAIN'" class="evidence-list">
@@ -178,6 +179,7 @@ const verdictFields = computed(() => props.verdict as { result?: string; version
 .evidence-heading h3 { font-weight: 680; font-size: 15px; }
 .evidence-field, .evidence-list { display: grid; gap: 5px; min-width: 0; }
 .evidence-field select { max-width: 100%; }
+.evidence-list button[aria-pressed="true"] { border-left: 4px solid #a8caff; }
 .evidence-list { max-height: 205px; overflow: auto; padding: 2px; }
 .evidence-list button { width: 100%; display: grid; gap: 2px; text-align: start; }
 .evidence-list small { color: #c3e6d5; }

@@ -3,7 +3,7 @@ import { computed, ref, watch } from "vue";
 import type { ActionCapability, ActionCatalog, Agent, Lang, ObjectActionInput } from "../types";
 import { agentDisplayName } from '../agentPresentation';
 
-const props = defineProps<{ catalog: ActionCatalog; agents: Agent[]; lang: Lang; busy: boolean; targetId?: string }>();
+const props = defineProps<{ catalog: ActionCatalog; agents: Agent[]; lang: Lang; busy: boolean; targetId?: string; targetKind?: "ENTITY" | "RELATION"; scoped?: boolean }>();
 const emit = defineEmits<{ submit: [input: ObjectActionInput] }>();
 const agentId = ref(""), target = ref(""), actionId = ref("");
 const parameterValues = ref<Record<string, string>>({});
@@ -18,7 +18,7 @@ const t = computed(() => props.lang === "zh" ? {
   empty: "This agent has no visible object actions.", schema: "Parameter schema", unavailable: "Currently unavailable", end: "End this agent's task",
   entity: "Entity", relation: "Relation", noParameters: "No parameters required. The engine applies state changes.",
 });
-const capabilities = computed(() => (props.catalog.agents.find(a => a.agentId === agentId.value)?.capabilities ?? []).filter(c => c.targetKind === "ENTITY"));
+const capabilities = computed(() => (props.catalog.agents.find(a => a.agentId === agentId.value)?.capabilities ?? []).filter(c => props.scoped ? c.targetKind === props.targetKind && c.targetId === props.targetId : c.targetKind === "ENTITY"));
 const key = (c: ActionCapability) => c.targetKind + ":" + c.targetId;
 const targets = computed(() => [...new Map(capabilities.value.map(c => [key(c), c])).values()]);
 const actions = computed(() => capabilities.value.filter(c => key(c) === target.value));
@@ -38,7 +38,7 @@ const canSubmit = computed(() => chosen.value?.available && parameterNames.value
 function parameterLabel(name: string) {
   return name === "recipientId" ? t.value.recipient : name === "destinationId" ? t.value.destination : name === "sourceId" ? (props.catalog.domainCode === 'bank' ? (props.lang === 'zh' ? '转出账户' : 'Source account') : t.value.source) : fields.value[name]?.description || name;
 }
-const canEnd = computed(() => !props.catalog.agents.find(a => a.agentId === agentId.value)?.ended
+const canEnd = computed(() => !props.scoped && !props.catalog.agents.find(a => a.agentId === agentId.value)?.ended
   && props.agents.find(a => a.id === agentId.value)?.allowedActions.includes("END"));
 const description = computed(() => props.lang === "en" ? chosen.value?.action.description : ({
   MARK_REVIEWED: "记录模拟审查，由执行引擎设置已审查状态。",
@@ -78,15 +78,15 @@ watch(chosen, () => {
     return [name, parameterOptions.value[name] ? (options.includes(previous) ? previous : options[0] ?? '') : previous];
   }));
 }, { immediate: true });
-watch(() => props.targetId, id => {
-  const match = targets.value.find(c => c.targetKind === "ENTITY" && c.targetId === id);
+watch(() => [props.targetId, props.targetKind], ([id, kind]) => {
+  const match = targets.value.find(c => c.targetKind === (kind ?? "ENTITY") && c.targetId === id);
   if (match) target.value = key(match);
 });
 function submit(end = false) {
   if (props.busy || (!end && !canSubmit.value) || (end && !canEnd.value)) return;
   emit("submit", { agentId: agentId.value, expectedVersion: props.catalog.version, decision: {
     actionType: end ? "END" : chosen.value!.action.actionType,
-    targetKind: end ? "AGENT" : "ENTITY",
+    targetKind: end ? "AGENT" : chosen.value!.targetKind,
     targetId: end ? "" : chosen.value!.targetId,
     parameters: end ? {} : Object.fromEntries(parameterNames.value.filter(name => parameterValues.value[name] !== '').map(name => {
       const value = parameterValues.value[name];
@@ -101,7 +101,7 @@ function submit(end = false) {
   <form class="panel grid gap-4" @submit.prevent="submit()">
     <h3 class="font-semibold">{{ t.title }}</h3>
     <p class="text-sm text-slate-500">{{ t.help }}</p>
-    <fieldset :disabled="busy" class="grid gap-4 md:grid-cols-3">
+    <fieldset :disabled="busy" class="grid gap-4" :class="{ 'md:grid-cols-3': !scoped }">
       <label>{{ t.agent }}<select v-model="agentId" :aria-label="t.agent"><option v-for="agent in agents" :key="agent.id" :value="agent.id">{{ agentDisplayName(agent, lang) }}</option></select></label>
       <label>{{ t.target }}<select v-model="target" :aria-label="t.target"><option v-for="item in targets" :key="key(item)" :value="key(item)">{{ item.targetName }} · {{ item.type }}</option></select></label>
       <label>{{ t.action }}<select v-model="actionId" :aria-label="t.action"><option v-for="item in actions" :key="item.action.actionType" :value="item.action.actionType">{{ lang === 'zh' ? item.action.nameZh : item.action.nameEn }} · {{ item.action.actionType }}</option></select></label>

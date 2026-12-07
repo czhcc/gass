@@ -14,6 +14,9 @@ import RunWorkbench from "./RunWorkbench.vue";
 import ObjectiveContractView from "./ObjectiveContractView.vue";
 import SimulationWorkbench from "./simulation-workbench/SimulationWorkbench.vue";
 import GraphEvidencePanel from "./simulation-workbench/GraphEvidencePanel.vue";
+import EvolutionTimeline from "./simulation-workbench/EvolutionTimeline.vue";
+import BranchComparison from "./simulation-workbench/BranchComparison.vue";
+import { candidateLayer, type CandidateBatch, type ScheduledWork } from "../workbenchEvolution";
 import { objectiveEvidenceSequences, useGraphEvidence } from "../graphEvidence";
 import KnowledgeWorkbench from "./KnowledgeWorkbench.vue";
 import ObjectProvenance from "./ObjectProvenance.vue";
@@ -45,12 +48,16 @@ const props = defineProps<{ lang: Lang; initialId?: string; workbenchMode?: bool
 const emit = defineEmits<{ selectRun: [runId: string] }>();
 const labelFor = (zh: string, en: string) => props.lang === "zh" ? zh : en;
 const workbenchUi = ref<InstanceType<typeof SimulationWorkbench>>();
-const timelineStrip = ref<HTMLElement>();
+const viewMode = ref<"analysis" | "evolution" | "compare">("analysis");
+const queuedWork = ref<ScheduledWork[]>([]);
+const previewBatch = ref<CandidateBatch>();
+const latestState = ref<RunState>();
+const actionKeys = new Map<string, string>();
 const loadingRun = ref(false);
 const loadingFrame = ref(false);
 const frameError = ref(false);
 const connectionStatus = ref<"idle" | "connecting" | "connected" | "reconnecting">("idle");
-const branchRows = ref<{ run_id: string; parent_run_id?: string; label: string }[]>([]);
+const branchRows = ref<{ run_id: string; parent_run_id?: string; parent_sequence?: number; label: string }[]>([]);
 const actionCatalog = ref<ActionCatalog>();
 const tasks = ref<TaskRecord[]>([]);
 const eventDetailsTarget = ref<HTMLElement>();
@@ -75,6 +82,11 @@ const graphEvidence = useGraphEvidence(selected);
 const { view: evidenceView, overlay, status: evidenceStatus, path: evidencePath, mode: evidenceMode, metric: evidenceMetric } = graphEvidence;
 const displayState = computed(() => props.workbenchMode ? evidenceView.value?.snapshot ?? state.value : state.value);
 const displayingHistory = computed(() => !live.value || !!evidenceView.value);
+const previewLayer = computed(() => {
+  const graph = displayState.value;
+  if (!previewBatch.value || displayingHistory.value || !graph || viewMode.value === "compare") return;
+  return candidateLayer(previewBatch.value, new Set([...graph.entities, ...graph.relations].map(object => object.id)));
+});
 const inspectorSequence = computed(() => evidenceView.value?.eventSequence ?? (live.value ? undefined : cursor.value));
 const intervention = ref({
   agentId: "",
@@ -209,19 +221,15 @@ const shownEvents = computed(() =>
   events.value.filter((e) => e.sequence <= cursor.value),
 );
 const latest = computed(() => shownEvents.value.at(-1));
+const inspectedEvent = computed(() => {
+  const origin = evidenceView.value?.originRunId;
+  const position = evidenceView.value?.eventSequence ?? (!live.value ? cursor.value : undefined);
+  return !origin || origin === selected.value ? events.value.find(event => event.sequence === position) : undefined;
+});
 const eventScope = ref('key');
 const eventContext = computed(() => ({ events: events.value, agents: agents.value, entities: state.value?.entities ?? [], relations: state.value?.relations ?? [], catalog: actionCatalog.value }));
 const eventDescriptions = computed(() => new Map(events.value.map(event => [event.sequence, describeEvent(event, eventContext.value, props.lang)])));
 const timelineEvents = computed(() => eventScope.value === 'all' ? events.value : events.value.filter(isKeyEvent));
-watch(cursor, () => {
-  const strip = timelineStrip.value;
-  const selectedEvent = strip?.querySelector<HTMLElement>('button[aria-pressed="true"]');
-  if (!strip || !selectedEvent) return;
-  const visible = strip.getBoundingClientRect();
-  const item = selectedEvent.getBoundingClientRect();
-  if (item.right > visible.right) strip.scrollLeft += item.right - visible.right + 8;
-  else if (item.left < visible.left) strip.scrollLeft += item.left - visible.left - 8;
-}, { flush: "post" });
 const highlight = computed(() => {
   const p = [...shownEvents.value]
     .reverse()
@@ -370,6 +378,9 @@ async function loadRun() {
   actionCatalog.value = undefined;
   info.value = undefined;
   state.value = undefined;
+  latestState.value = undefined;
+  queuedWork.value = [];
+  previewBatch.value = undefined;
   agents.value = [];
   tasks.value = [];
   requests.value = [];
@@ -386,6 +397,9 @@ async function loadRun() {
   function readLive() {
     const ticket = ++liveRevision;
     const grantAtRead = grantRevision;
+    if (props.workbenchMode) void read<{ work?: ScheduledWork[] }>("/scheduling").then(data => {
+      if (active() && liveRevision === ticket) queuedWork.value = Array.isArray(data.work) ? data.work : [];
+    }).catch(() => { if (active() && liveRevision === ticket) queuedWork.value = []; });
     void Promise.all([
       read<Workbench>('/workbench'),
       read<ReasoningRequest[]>('/reasoning-requests'),
@@ -414,17 +428,17 @@ async function loadRun() {
       actionCatalog.value = undefined;
     }
     events.value = mergeEvents(events.value, additions);
+    for (const event of additions) {
+      const current = latestState.value;
+      if (!current) continue;
+      const snapshot = event.payload.after as RunState | undefined;
+      const next = ['WORLD_STATE_CHANGED', 'WORLD_EXPANDED'].includes(event.eventType)
+        && snapshot?.runId === runId && snapshot.version >= current.version ? snapshot : current;
+      latestState.value = { ...next, simulationTime: Math.max(current.simulationTime, next.simulationTime, event.simulationTime) };
+    }
     if (live.value) {
       cursor.value = maxSequence.value;
-      for (const event of additions) {
-        const snapshot = event.payload.after as RunState | undefined;
-        if (!state.value) continue;
-        if (['WORLD_STATE_CHANGED', 'WORLD_EXPANDED'].includes(event.eventType)
-            && snapshot?.runId === runId && snapshot.version >= state.value.version) {
-          state.value = { ...snapshot, simulationTime: Math.max(state.value.simulationTime, snapshot.simulationTime) };
-        }
-        else state.value = { ...state.value, simulationTime: Math.max(state.value.simulationTime, event.simulationTime) };
-      }
+      if (latestState.value) state.value = latestState.value;
     }
   }
   let reconnecting = false;
@@ -460,8 +474,11 @@ async function loadRun() {
           read<RunState>('/state'), read<Run>(), read<ActionCatalog>('/action-capabilities'),
         ]);
         if (!active()) return;
-        if (live.value && current.runId === runId && current.version >= (state.value?.version ?? 0)
-            && current.simulationTime >= (state.value?.simulationTime ?? 0)) state.value = current;
+        if (current.runId === runId && current.version >= (latestState.value?.version ?? 0)
+            && current.simulationTime >= (latestState.value?.simulationTime ?? 0)) {
+          latestState.value = current;
+          if (live.value) state.value = current;
+        }
         if (run.id === runId && run.version >= (info.value?.version ?? 0) && run.step >= (info.value?.step ?? 0)) {
           info.value = run;
           runs.value = runs.value.map(item => item.id === run.id ? run : item);
@@ -499,6 +516,7 @@ async function loadRun() {
     tasks.value = Array.isArray(taskList) ? taskList : [];
     events.value = mergeEvents([], e.filter(event => event.runId === runId));
     state.value = s;
+    latestState.value = s;
     baselineIds.value = baseline.entities.map(entity => entity.id);
     cursor.value = maxSequence.value;
     live.value = true;
@@ -530,7 +548,7 @@ async function loadRun() {
         if (maxSequence.value > reference) backfill();
         if (event.eventType.startsWith('RUN_') || ['ACTION_ACCEPTED', 'WORLD_EXPANDED', 'WORLD_STATE_CHANGED', 'EXTERNAL_GRANT_REVOKED'].includes(event.eventType))
           backfill();
-        else if (/^(REASONING_REQUEST_|KNOWLEDGE_|MASTER_TASK_|SUBTASK_|RULE_)/.test(event.eventType)) readLive();
+        else if (/^(REASONING_REQUEST_|KNOWLEDGE_|MASTER_TASK_|SUBTASK_|RULE_|DOMAIN_EVENT_|SIMULATION_)/.test(event.eventType)) readLive();
       });
       stream.onopen = () => {
         if (!active() || source !== stream) return;
@@ -607,8 +625,13 @@ function selectRun(id: string) {
   emit("selectRun", id);
   void loadRun();
 }
-function chooseTimelineEvent(sequence: number) {
-  void showObjectiveEvidence(sequence);
+async function chooseTimelineEvent(sequence: number) {
+  const id = selected.value;
+  const ticket = seekRevision + 1;
+  await seek(sequence);
+  if (disposed || selected.value !== id || seekRevision !== ticket || frameError.value || live.value) return;
+  workbenchUi.value?.inspectEvent();
+  await showLocalEvidence(sequence);
 }
 async function showGraphEvidence(point: EventCoordinate) {
   stopPlayback();
@@ -678,15 +701,18 @@ async function command(action: string) {
   }
 }
 async function fork() {
+  if (busy.value || (props.workbenchMode && (viewMode.value === "compare" || live.value || loadingFrame.value || frameError.value || readOnly.value))) return;
+  const parent = selected.value;
   busy.value = true;
   error.value = "";
   try {
     const child = await api<Run>(
-      "/runs/" + selected.value + "/fork",
+      "/runs/" + encodeURIComponent(parent) + "/fork",
       "POST",
       { sequence: cursor.value, label: label.value },
       { "Idempotency-Key": crypto.randomUUID() },
     );
+    if (disposed || parent !== selected.value) return;
     await listRuns();
     selected.value = child.id;
     emit("selectRun", child.id);
@@ -741,15 +767,25 @@ async function intervene() {
   }
 }
 async function executeObjectAction(input: ObjectActionInput) {
-  if (busy.value) return;
+  if (busy.value || (props.workbenchMode && (displayingHistory.value || viewMode.value === "compare"
+      || info.value?.status !== "PAUSED" || state.value?.version !== input.expectedVersion))) return;
+  const runId = selected.value;
+  const identity = JSON.stringify([runId, input]);
+  const key = actionKeys.get(identity) ?? crypto.randomUUID();
+  actionKeys.set(identity, key);
   busy.value = true;
   error.value = "";
   try {
-    await api("/runs/" + selected.value + "/actions", "POST", input, { "Idempotency-Key": crypto.randomUUID() });
-    await loadRun();
+    await api("/runs/" + encodeURIComponent(runId) + "/actions", "POST", input, { "Idempotency-Key": key });
+    actionKeys.delete(identity);
+    if (disposed || runId !== selected.value) return;
+    if (props.workbenchMode && refreshLive) await refreshLive();
+    else await loadRun();
     await listRuns();
-  } catch (e) { error.value = String(e); }
-  finally { busy.value = false; }
+  } catch (e) {
+    if (e instanceof ApiError && e.status < 500) actionKeys.delete(identity);
+    if (!disposed && runId === selected.value) error.value = String(e);
+  } finally { busy.value = false; }
 }
 function selectEntity(id: string) {
   if (id) workbenchUi.value?.inspectObject();
@@ -846,7 +882,7 @@ onBeforeUnmount(() => {
 });
 </script>
 <template>
-<SimulationWorkbench v-if="workbenchMode" ref="workbenchUi" :lang="lang" :run-id="info?.id"
+<SimulationWorkbench v-if="workbenchMode" ref="workbenchUi" v-model:view="viewMode" :lang="lang" :run-id="info?.id"
     :version="loadingFrame || frameError ? undefined : displayState?.version"
     :sequence="evidenceView?.eventSequence ?? cursor" :live="!displayingHistory">
     <template #controls>
@@ -859,17 +895,28 @@ onBeforeUnmount(() => {
         <option v-if="selected && !runs.some(run => run.id === selected)" :value="selected">{{ selected }}</option>
       </select>
       <button type="button" :disabled="!selected || busy || loadingRun" @click="loadRun">{{ t.refresh }}</button>
-      <button type="button" class="workbench-emphasis" :disabled="busy || displayingHistory || !info || info.status !== 'PAUSED'" @click="command('step')">{{ t.compute }}</button>
-      <button type="button" :disabled="busy || displayingHistory || !info || info.status !== 'PAUSED'" @click="command('resume')">{{ t.resume }}</button>
-      <button type="button" :disabled="busy || displayingHistory || info?.status !== 'RUNNING'" @click="command('pause')">{{ t.pause }}</button>
-      <button type="button" :disabled="busy || displayingHistory || !info || terminal || readOnly" @click="command('stop')">{{ t.stop }}</button>
+      <button type="button" class="workbench-emphasis" :disabled="busy || viewMode === 'compare' || displayingHistory || !info || info.status !== 'PAUSED'" @click="command('step')">{{ t.compute }}</button>
+      <button type="button" :disabled="busy || viewMode === 'compare' || displayingHistory || !info || info.status !== 'PAUSED'" @click="command('resume')">{{ t.resume }}</button>
+      <button type="button" :disabled="busy || viewMode === 'compare' || displayingHistory || info?.status !== 'RUNNING'" @click="command('pause')">{{ t.pause }}</button>
+      <button type="button" :disabled="busy || viewMode === 'compare' || displayingHistory || !info || terminal || readOnly" @click="command('stop')">{{ t.stop }}</button>
     </template>
     <template #status>
       <span v-if="info" class="wb-status wb-run">{{ info.status }}</span>
-      <span class="wb-status" :title="t.time">T{{ loadingFrame || frameError ? '—' : displayState?.simulationTime ?? '—' }}</span>
-      <span class="wb-status" :title="t.version">v{{ loadingFrame || frameError ? '—' : displayState?.version ?? '—' }}</span>
+      <span v-if="latestState && displayingHistory" class="wb-status" data-testid="live-position">
+        {{ labelFor('实时位置', 'Live position') }} T{{ latestState.simulationTime }} · v{{ latestState.version }} · #{{ maxSequence }}
+      </span>
+      <span v-if="!live" class="wb-status wb-attention" data-testid="playback-position">
+        {{ labelFor('回放位置', 'Replay position') }} T{{ loadingFrame || frameError ? '—' : state?.simulationTime ?? '—' }}
+        · v{{ loadingFrame || frameError ? '—' : state?.version ?? '—' }} · #{{ cursor }}
+      </span>
+      <span v-if="evidenceView" class="wb-status" data-testid="evidence-position">
+        {{ labelFor('证据快照', 'Evidence snapshot') }} T{{ evidenceView.simulationTime }} · v{{ evidenceView.stateVersion }}
+        · #{{ evidenceView.eventSequence }}<template v-if="evidenceView.originRunId !== selected"> · {{ evidenceView.originRunId }}</template>
+      </span>
+      <span v-if="!displayingHistory" class="wb-status" :title="t.time">T{{ loadingFrame || frameError ? '—' : displayState?.simulationTime ?? '—' }}</span>
+      <span v-if="!displayingHistory" class="wb-status" :title="t.version">v{{ loadingFrame || frameError ? '—' : displayState?.version ?? '—' }}</span>
       <span class="wb-status">{{ labelFor('轮次', 'Round') }} {{ shownRound ?? '—' }}</span>
-      <span class="wb-status">{{ labelFor('事件', 'Event') }} #{{ evidenceView?.eventSequence ?? cursor }}</span>
+      <span v-if="!displayingHistory" class="wb-status">{{ labelFor('事件', 'Event') }} #{{ evidenceView?.eventSequence ?? cursor }}</span>
       <span v-if="!displayingHistory && workbench?.queueState" class="wb-status" :title="labelFor('待处理事件 / 规则 / 研判', 'Pending events / rules / reasoning')">
         {{ workbench.queueState }} · {{ workbench.pendingEvents }}/{{ workbench.pendingRules }}/{{ workbench.pendingReasoning }}
       </span>
@@ -912,18 +959,27 @@ onBeforeUnmount(() => {
             <li v-for="branch in branchFamily" :key="branch.run_id">
               <button type="button" :aria-pressed="branch.run_id === selected" :disabled="busy || branch.run_id === selected"
                 @click="selectRun(branch.run_id)">{{ branch.label || branch.run_id }}</button>
+              <p class="wb-muted wb-full">{{ branch.run_id }} · {{ runs.find(run => run.id === branch.run_id)?.status }}</p>
+              <p v-if="branch.parent_run_id" class="wb-muted wb-full">{{ labelFor('父运行', 'Parent') }} {{ branch.parent_run_id }} · #{{ branch.parent_sequence }}</p>
             </li>
           </ul>
           <p v-else class="wb-muted">{{ labelFor('当前运行没有关联分支', 'No related branches for this run') }}</p>
+          <form v-if="viewMode !== 'compare' && !live && !readOnly && !loadingFrame && !frameError && state" class="wb-field wb-fork" @submit.prevent="fork">
+            <label>{{ labelFor('分支名称', 'Branch name') }} <input v-model.trim="label" maxlength="100" required /></label>
+            <button type="submit" :disabled="busy || !label">{{ t.fork }} #{{ cursor }} · T{{ state.simulationTime }} · v{{ state.version }}</button>
+          </form>
         </div>
       </div>
       <a v-else href="#/scenarios">{{ labelFor('打开场景配置', 'Open scenarios') }}</a>
+    </template>
+    <template #comparison>
+      <BranchComparison :lang="lang" :run-id="selected" :runs="runs" :labels="branchLabels" />
     </template>
     <template #canvas>
       <div class="wb-canvas-title">
         <h3>{{ labelFor('运行图谱', 'Run graph') }}</h3>
         <span v-if="evidenceView" class="wb-status wb-attention">
-          {{ labelFor('证据快照', 'Evidence snapshot') }} #{{ evidenceView.eventSequence }} · v{{ evidenceView.stateVersion }}
+          {{ labelFor('证据快照', 'Evidence snapshot') }} #{{ evidenceView.eventSequence }} · T{{ evidenceView.simulationTime }} · v{{ evidenceView.stateVersion }}
         </span>
         <span v-else class="wb-status" :class="{ 'wb-attention': !live }">
           {{ live ? (readOnly ? labelFor('只读运行', 'Read-only run') : labelFor('实时状态', 'Live state')) : t.history }}
@@ -932,14 +988,14 @@ onBeforeUnmount(() => {
           {{ displayState.entities.length }} {{ labelFor('对象', 'objects') }} · {{ displayState.relations.length }} {{ labelFor('关系', 'relations') }}
         </span>
         <button v-if="evidenceView" class="wb-return-live" @click="clearEvidence">{{ labelFor('恢复原始全图', 'Restore full graph') }}</button>
-        <button v-else-if="!live" class="wb-return-live" :disabled="loadingRun" @click="loadRun">{{ t.live }}</button>
+        <button v-if="!live" class="wb-return-live" :disabled="loadingRun" @click="loadRun">{{ t.live }}</button>
       </div>
       <div v-if="loadingRun || loadingFrame" class="wb-placeholder" role="status">{{ labelFor('正在读取运行快照…', 'Loading the run snapshot…') }}</div>
       <div v-else-if="frameError" class="wb-placeholder">{{ labelFor('无法读取该历史快照', 'This historical snapshot could not be loaded') }}</div>
-      <div v-else-if="displayState && !displayState.entities.length && !displayState.relations.length" class="wb-placeholder">
+      <div v-else-if="displayState && !displayState.entities.length && !displayState.relations.length && !previewLayer" class="wb-placeholder">
         {{ labelFor('图谱中暂无对象或关系。', 'This graph has no objects or relationships.') }}
       </div>
-      <Graph v-else-if="graphWorld" :key="selected" class="wb-graph-fill" workbench :world="graphWorld" :evidence="overlay" :lang="lang"
+      <Graph v-else-if="graphWorld" :key="selected" class="wb-graph-fill" workbench :world="graphWorld" :evidence="overlay" :candidate="previewLayer" :lang="lang"
         :highlight-id="selectedEntityId || selectedRelationId" :baseline-ids="baselineIds"
         @select="selectEntity" @relation="selectRelation" />
       <div v-else class="wb-placeholder">{{ selected ? labelFor('运行状态暂不可用', 'Run state unavailable') : t.none }}</div>
@@ -947,7 +1003,7 @@ onBeforeUnmount(() => {
     <template #summary>
       <GraphEvidencePanel :lang="lang" :objective="info?.objective" :run-status="info?.status"
         :choices="evidenceChoices" :conclusion-reference="conclusionReference" :review="publicReview?.payload.review" :review-status="publicReview?.payload.status" :verdict="reviewOutcome"
-        :view="evidenceView" :status="evidenceStatus" :path="evidencePath" :mode="evidenceMode" :metric="evidenceMetric"
+        :view="evidenceView" :selected-node="selectedEntityId" :status="evidenceStatus" :path="evidencePath" :mode="evidenceMode" :metric="evidenceMetric"
         @update:path="graphEvidence.keepSelection(); evidencePath = $event"
         @update:mode="graphEvidence.keepSelection(); evidenceMode = $event"
         @update:metric="graphEvidence.keepSelection(); evidenceMetric = $event"
@@ -959,7 +1015,7 @@ onBeforeUnmount(() => {
         <p class="wb-eyebrow">{{ labelFor('当前时点任务', 'Tasks at this position') }} · {{ taskCount }}</p>
         <p v-if="evidenceTaskCursor < 0" class="wb-muted">{{ labelFor('当前快照来自祖先运行', 'This snapshot belongs to an ancestor run') }}</p>
         <HierarchyTrace v-else :tasks="tasks" :events="events" :agents="agents" :cursor="evidenceTaskCursor" :lang="lang"
-          locate-tasks :entities="state.entities" :relations="state.relations" :catalog="live ? actionCatalog : undefined"
+          locate-tasks :entities="displayState?.entities ?? []" :relations="displayState?.relations ?? []" :catalog="!displayingHistory ? actionCatalog : undefined"
           :hide-outcome="!!info?.objective" @evidence="showObjectiveEvidence" />
         <details v-if="workbench" class="wb-details">
           <summary>{{ labelFor('研判请求与运行元数据', 'Reasoning requests and run metadata') }}</summary>
@@ -995,22 +1051,33 @@ onBeforeUnmount(() => {
           <ObjectProvenance v-if="!evidenceView || evidenceView.originRunId === selected" :run-id="selected" :object-id="'relation:' + selectedRelation.id" :lang="lang"
             :sequence="inspectorSequence" :refresh="!displayingHistory ? workbench?.eventSequence : undefined" />
         </template>
+        <ObjectActions v-if="viewMode !== 'compare' && !displayingHistory && info?.status === 'PAUSED' && actionCatalog?.agents && actionCatalog.version === displayState.version && (selectedEntity || selectedRelation)"
+          :key="selectedEntityId || selectedRelationId" scoped :catalog="actionCatalog" :agents="agents" :lang="lang" :busy="busy"
+          :target-id="selectedEntityId || selectedRelationId" :target-kind="selectedEntity ? 'ENTITY' : 'RELATION'" @submit="executeObjectAction" />
       </div>
     </template>
     <template #evidence>
       <GraphEvidencePanel :lang="lang" :objective="info?.objective" :run-status="info?.status"
         :choices="evidenceChoices" :conclusion-reference="conclusionReference" :review="publicReview?.payload.review" :review-status="publicReview?.payload.status" :verdict="reviewOutcome"
-        :view="evidenceView" :status="evidenceStatus" :path="evidencePath" :mode="evidenceMode" :metric="evidenceMetric"
+        :view="evidenceView" :selected-node="selectedEntityId" :status="evidenceStatus" :path="evidencePath" :mode="evidenceMode" :metric="evidenceMetric"
         @update:path="graphEvidence.keepSelection(); evidencePath = $event"
         @update:mode="graphEvidence.keepSelection(); evidenceMode = $event"
         @update:metric="graphEvidence.keepSelection(); evidenceMetric = $event"
         @locate="showLocalEvidence" @coordinate="showCausalEvent"
         @node="selectEntity" @clear="clearEvidence" />
+      <details v-if="inspectedEvent" :key="inspectedEvent.runId + ':' + inspectedEvent.sequence" class="wb-details wb-record">
+        <summary>{{ labelFor('实际事件与因果', 'Recorded event and causality') }} #{{ inspectedEvent.sequence }}</summary>
+        <EventDetails :event="inspectedEvent" :context="eventContext" :lang="lang" :frozen-rules="workbench?.frozenRules" />
+        <CausalTrace :run-id="selected" :sequence="inspectedEvent.sequence" :lang="lang" @event="showCausalEvent" />
+      </details>
     </template>
     <template #knowledge>
-      <KnowledgeWorkbench v-if="workbench?.coverage && !displayingHistory && state && !readOnly" :key="selected" :run-id="selected"
+      <KnowledgeWorkbench v-if="viewMode !== 'compare' && workbench?.coverage && !displayingHistory && state && !readOnly" :key="selected" :run-id="selected"
         :version="state.version" :lang="lang" :event-sequence="workbench.eventSequence"
-        :coverage-revision="workbench.coverage.revision" @updated="refreshLive?.()" />
+        :coverage-revision="workbench.coverage.revision" @updated="refreshLive?.()" @preview="previewBatch = $event" />
+      <p v-if="previewLayer?.omittedRelations" class="wb-muted">{{ previewLayer.omittedRelations }}
+        {{ labelFor('条候选关系缺少可核验端点，详见原始候选。', 'candidate relationships lack verifiable endpoints. See the raw candidate.') }}
+      </p>
       <p v-else class="wb-muted">{{ displayingHistory || readOnly
         ? labelFor('只读视图不可操作知识审批', 'Knowledge approval is unavailable in read-only views')
         : labelFor('当前运行没有可用的知识审批信息', 'No knowledge approval information is available for this run') }}</p>
@@ -1026,19 +1093,11 @@ onBeforeUnmount(() => {
           <input type="range" min="0" :max="maxSequence" :value="cursor" :disabled="maxSequence === 0"
             @input="seek(Number(($event.target as HTMLInputElement).value))" />
         </label>
-        <select v-model="eventScope" :aria-label="labelFor('事件范围', 'Event scope')">
-          <option value="key">{{ labelFor('关键事件', 'Key events') }}</option>
-          <option value="all">{{ labelFor('全部事件', 'All events') }}</option>
-        </select>
+        <button v-if="!live || evidenceView" type="button" :disabled="loadingRun" @click="loadRun">{{ t.live }}</button>
+        <span v-if="viewMode === 'compare'" class="wb-muted">{{ labelFor('主工作台时间线', 'Main workspace timeline') }} · {{ selected }}</span>
       </div>
-      <div ref="timelineStrip" class="wb-events" :aria-label="labelFor('事件列表', 'Event list')">
-        <button v-for="event in timelineEvents" :key="event.sequence" type="button" :aria-pressed="event.sequence === cursor"
-          @click="chooseTimelineEvent(event.sequence)">
-          <span class="wb-event-coordinate">T{{ event.simulationTime }} · #{{ event.sequence }}</span>
-          <span>{{ eventDescriptions.get(event.sequence)?.title }}</span>
-        </button>
-        <p v-if="!timelineEvents.length" class="wb-muted">{{ t.empty }}</p>
-      </div>
+      <EvolutionTimeline :lang="lang" :run-id="selected" :events="events" :cursor="cursor"
+        :titles="eventDescriptions" :pending="!displayingHistory ? queuedWork : undefined" @select="chooseTimelineEvent" />
     </template>
   </SimulationWorkbench>
   <section v-else :inert="deletionId !== null ? true : undefined" class="space-y-5">
@@ -1373,6 +1432,9 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+.wb-fork { margin-top: 8px; }
+.wb-record :deep(dl) { grid-template-columns: minmax(0, 1fr); }
+.wb-fork input { display: block; width: 100%; padding: 4px; color: #e5edf7; background: #19293d; border: 1px solid #506785; }
 .wb-status { display: inline-block; padding: 2px 6px; border-radius: 4px; background: #203148; color: #d3e2f5; white-space: nowrap; }
 .wb-run { color: #96e7c4; }
 .wb-attention { color: #ffd599; }
@@ -1397,7 +1459,5 @@ onBeforeUnmount(() => {
 .wb-timeline-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
 .wb-slider { display: flex; flex: 1; align-items: center; gap: 6px; white-space: nowrap; }
 .wb-slider input { min-width: 45px; margin: 0; padding: 0; border: 0; accent-color: #77b2ff; }
-.wb-events { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(116px, max-content); gap: 5px; flex: 1; align-content: start; overflow: auto; margin-top: 8px; padding: 4px; }
-.wb-events button { display: grid; text-align: left; gap: 4px; max-width: 180px; white-space: normal; }
 .wb-event-coordinate { color: #a7c9f9; font-size: 11px; font-variant-numeric: tabular-nums; }
 </style>

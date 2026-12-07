@@ -2,6 +2,7 @@
 import { onMounted, onBeforeUnmount, ref, watch } from "vue";
 import cytoscape from "cytoscape";
 import type { GraphOverlay } from "../graphEvidence";
+import type { BranchOverlay, CandidateLayer, GraphViewport } from "../workbenchEvolution";
 import type { Entity, Lang, World } from "../types";
 const props = withDefaults(
   defineProps<{
@@ -11,14 +12,28 @@ const props = withDefaults(
     baselineIds?: string[];
     workbench?: boolean;
     evidence?: GraphOverlay;
+    candidate?: CandidateLayer;
+    branchDiff?: BranchOverlay;
+    positions?: ReadonlyMap<string, cytoscape.Position>;
+    viewport?: GraphViewport;
+    syncViewport?: boolean;
   }>(),
   { lang: "zh", highlightId: "" },
 );
-const emit = defineEmits<{ select: [id: string]; relation: [id: string] }>();
+const emit = defineEmits<{ select: [id: string]; relation: [id: string]; viewport: [view: GraphViewport] }>();
 const element = ref<HTMLDivElement>();
 let graph: cytoscape.Core | undefined;
 let resize: ResizeObserver | undefined;
 let initialFit = false;
+let appliedPositions = props.positions;
+let applyingViewport = false;
+const savedPositions = new Map<string, cytoscape.Position>();
+
+function readViewport(): GraphViewport | undefined {
+  if (!graph) return;
+  const pan = graph.pan(), zoom = graph.zoom();
+  return { x: (graph.width() / 2 - pan.x) / zoom, y: (graph.height() / 2 - pan.y) / zoom, zoom };
+}
 
 function fitGraph() {
   if (graph && graph.nodes().length) graph.fit(undefined, 52);
@@ -121,19 +136,33 @@ function update() {
           { selector: "node[kind = 'DOCUMENT']", style: { "background-color": "#7baaff", shape: "round-rectangle" as const } },
           { selector: "node[kind = 'ORGANIZATION']", style: { "background-color": "#f4bc69" } },
           { selector: "node.exposed", style: { "background-color": "#f17c80" } },
-          { selector: ".evidence-muted", style: { opacity: 0.2 } },
+          { selector: ".evidence-muted", style: { opacity: 0.48 } },
           { selector: "node.evidence-marked", style: { "border-width": 2, "border-color": "#92bcff" } },
           { selector: "edge.evidence-marked", style: { width: 4, "line-color": "#6cb6ff", "target-arrow-color": "#6cb6ff", opacity: 1 } },
           { selector: "edge.evidence-candidate", style: { "line-style": "dashed" as const, width: 2, "line-color": "#d9a968", "target-arrow-color": "#d9a968", opacity: 0.85 } },
           { selector: "node.evidence-counted", style: { "border-width": 4, "border-color": "#77e1b5" } },
           { selector: "node.evidence-changed", style: { "border-width": 4, "border-color": "#f4bc69" } },
+          { selector: "node.preview", style: { "background-color": "#322b53", "border-width": 3, "border-style": "dashed" as const, "border-color": "#d1a7ff" } },
+          { selector: "edge.preview", style: { "line-color": "#d1a7ff", "target-arrow-color": "#d1a7ff", "line-style": "dashed" as const, width: 2 } },
+          { selector: "node.diff-added", style: { "border-width": 4, "border-color": "#69e3b4" } },
+          { selector: "node.diff-removed", style: { "border-width": 4, "border-color": "#ff8899" } },
+          { selector: "node.diff-changed", style: { "border-width": 4, "border-color": "#ffd287" } },
+          { selector: "edge.diff-added", style: { width: 3, "line-color": "#69e3b4", "target-arrow-color": "#69e3b4" } },
+          { selector: "edge.diff-removed", style: { width: 3, "line-color": "#ff8899", "target-arrow-color": "#ff8899" } },
+          { selector: "edge.diff-changed", style: { width: 3, "line-color": "#ffd287", "target-arrow-color": "#ffd287", opacity: 0.85 } },
+          { selector: ".focused", style: { "underlay-color": "#82c9ff", "underlay-opacity": 0.6, "underlay-padding": 5 } },
           { selector: "node[score]", style: { width: "mapData(score, 0, 1, 25, 52)", height: "mapData(score, 0, 1, 25, 52)",
             "background-color": "mapData(score, 0, 1, #48627c, #79d5f3)" } },
         ] : []),
       ],
     });
-    graph.on("tap", "node", (e) => emit("select", e.target.id()));
-    graph.on("tap", "edge", (e) => emit("relation", e.target.id()));
+    graph.on("tap", "node", (e) => { if (!e.target.hasClass("preview")) emit("select", e.target.id()); });
+    graph.on("tap", "edge", (e) => { if (!e.target.hasClass("preview")) emit("relation", e.target.id()); });
+    graph.on("viewport", () => {
+      if (!props.syncViewport || applyingViewport || !initialFit) return;
+      const view = readViewport();
+      if (view) emit("viewport", view);
+    });
   }
   const evidence = props.evidence;
   const maximum = Math.max(0, ...(evidence?.metrics.values() ?? []));
@@ -141,7 +170,7 @@ function update() {
   const vertexIds = new Set(vertices.map(entity => entity.id));
   const relations = props.world.relations.filter(edge => vertexIds.has(edge.sourceId) && vertexIds.has(edge.targetId)
     && (!evidence?.subgraph || evidence.edges.has(edge.id) || evidence.candidates.has(edge.id)));
-  const next = [
+  const next: cytoscape.ElementDefinition[] = [
     ...vertices.map((e) => {
       const order = evidence?.orders.get(e.id);
       const score = evidence?.metrics.get(e.id);
@@ -161,6 +190,7 @@ function update() {
           e.properties.exposed ? "exposed" : "",
           props.baselineIds && !props.baselineIds.includes(e.id) ? "added" : "",
           props.highlightId === e.id ? "focused" : "",
+          props.branchDiff?.nodes.has(e.id) ? "diff-" + props.branchDiff.nodes.get(e.id) : "",
         ]
           .filter(Boolean)
           .join(" "),
@@ -185,11 +215,16 @@ function update() {
           : evidence?.nodes.size ? "evidence-muted" : "",
         e.evidence === "HYPOTHESIS" ? "hypothesis" : "",
         props.highlightId === e.id ? "focused" : "",
+        props.branchDiff?.edges.has(e.id) ? "diff-" + props.branchDiff.edges.get(e.id) : "",
       ]
         .filter(Boolean)
         .join(" "),
     })),
   ];
+  next.push(
+    ...(props.candidate?.nodes.map(node => ({ data: { id: node.id, label: node.label }, classes: "preview", selectable: false })) ?? []),
+    ...(props.candidate?.edges.map(edge => ({ data: edge, classes: "preview", selectable: false })) ?? []),
+  );
   const ids = new Set(next.map((e) => e.data.id));
   const addedNodes: string[] = [];
   let added = false;
@@ -197,20 +232,34 @@ function update() {
     graph!
       .elements()
       .filter((e) => !ids.has(e.id()))
-      .remove();
+      .forEach(e => {
+        if (e.isNode() && !e.hasClass("preview")) savedPositions.set(e.id(), { ...e.position() });
+        e.remove();
+      });
     for (const item of next) {
-      const existing = graph!.getElementById(item.data.id);
+      const existing = graph!.getElementById(item.data.id!);
       if (existing.length) {
         if (!("score" in item.data)) existing.removeData("score");
         existing.data(item.data);
-        existing.classes(item.classes);
+        existing.classes(item.classes ?? "");
       } else {
         const element = graph!.add(item);
-        if (element.isNode()) addedNodes.push(item.data.id);
+        if (element.isNode()) addedNodes.push(element.id());
         added = true;
       }
     }
   });
+  if (props.positions && graph.nodes().length) {
+    applyingViewport = true;
+    if (!initialFit || appliedPositions !== props.positions) {
+      graph.nodes().positions(node => props.positions?.get(node.id()) ?? node.position());
+      appliedPositions = props.positions;
+    }
+    if (!initialFit) fitGraph();
+    initialFit = true;
+    applyingViewport = false;
+    return;
+  }
   if (!props.workbench && added) graph.layout({ name: "circle", padding: 55 }).run();
   if (props.workbench && !initialFit && graph.nodes().length) {
     initialFit = true;
@@ -218,7 +267,7 @@ function update() {
   } else if (props.workbench && addedNodes.length) {
     const area = graph.extent();
     addedNodes.forEach((id, index) => {
-      graph!.getElementById(id).position({
+      graph!.getElementById(id).position(savedPositions.get(id) ?? {
         x: area.x2 - area.w * 0.22,
         y: area.y1 + area.h * (index + 1) / (addedNodes.length + 1),
       });
@@ -238,7 +287,16 @@ onMounted(() => {
     resize.observe(element.value!);
   }
 });
-watch(() => [props.world, props.lang, props.highlightId, props.evidence], update, { deep: true });
+watch(() => [props.world, props.lang, props.highlightId, props.evidence, props.candidate, props.branchDiff, props.positions], update, { deep: true });
+watch(() => props.viewport, view => {
+  if (!view || !graph || !props.syncViewport) return;
+  applyingViewport = true;
+  graph.viewport({ zoom: view.zoom, pan: {
+    x: graph.width() / 2 - view.x * view.zoom,
+    y: graph.height() / 2 - view.y * view.zoom,
+  } });
+  applyingViewport = false;
+});
 watch(() => props.evidence, evidence => {
   if (!graph || !evidence?.nodes.size) return;
   const matches = graph.elements(".evidence-marked, .evidence-candidate");
@@ -257,6 +315,10 @@ onBeforeUnmount(() => {
       :role="workbench ? 'group' : 'img'"
       :tabindex="workbench ? 0 : undefined"
       :aria-label="world.name"
+      :data-preview-nodes="candidate?.nodes.length"
+      :data-preview-edges="candidate?.edges.length"
+      :data-diff-nodes="branchDiff?.nodes.size"
+      :data-diff-edges="branchDiff?.edges.size"
       :data-evidence-nodes="evidence?.nodes.size"
       :data-evidence-edges="evidence?.edges.size"
       :data-evidence-candidates="evidence?.candidates.size"
@@ -267,7 +329,9 @@ onBeforeUnmount(() => {
       <button type="button" :aria-label="lang === 'zh' ? '缩小图谱' : 'Zoom out'" @click="zoomGraph(0.8)">−</button>
       <button type="button" @click="fitGraph">{{ lang === 'zh' ? '适应画布' : 'Fit graph' }}</button>
     </div>
-    <p v-if="workbench && evidence" class="workbench-graph-legend">
+    <p v-if="workbench && branchDiff" class="workbench-graph-legend">{{ lang === "zh" ? "绿：右侧新增 · 红：右侧删除 · 琥珀：变化" : "Green: added on right · Red: removed on right · Amber: changed" }}</p>
+    <p v-else-if="workbench && candidate" class="workbench-graph-legend">{{ lang === "zh" ? "紫色虚线：外部候选，尚未导入" : "Purple dashes: external candidate pending import" }}</p>
+    <p v-else-if="workbench && evidence" class="workbench-graph-legend">
       {{ lang === 'zh' ? '实线高亮：精确关系 · 琥珀虚线：候选关系 · 节点数字：路径步序'
         : 'Solid highlight: verified relation · Amber dashes: candidates · Node numbers: path order' }}
     </p>

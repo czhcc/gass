@@ -11,18 +11,18 @@ const props = defineProps<{
 }>();
 const text = computed(() => props.lang === "zh" ? {
   title: "推演工作台", views: "工作台视图", analysis: "研判分析", evolution: "演化推演", compare: "方案比较",
-  future: "方案比较将在 6.1C 提供", panels: "工作区面板", scenario: "场景与分支",
+  panels: "工作区面板", scenario: "场景与分支",
   insights: "分析面板", graph: "图谱画布", timeline: "历史回放时间线",
   summary: "研判结果", tasks: "任务", objects: "对象", evidence: "证据", knowledge: "审批",
 } : {
   title: "Simulation Workbench", views: "Workbench views", analysis: "Analysis", evolution: "Evolution", compare: "Compare plans",
-  future: "Plan comparison is scheduled for 6.1C", panels: "Workspace panels", scenario: "Scenario & branches",
+  panels: "Workspace panels", scenario: "Scenario & branches",
   insights: "Analysis panel", graph: "Graph canvas", timeline: "Replay timeline",
   summary: "Results", tasks: "Tasks", objects: "Objects", evidence: "Evidence", knowledge: "Approvals",
 });
 
 const panel = ref<"summary" | "tasks" | "objects" | "evidence" | "knowledge">("summary");
-const view = ref<"analysis" | "evolution">("analysis");
+const view = defineModel<"analysis" | "evolution" | "compare">("view", { default: "analysis" });
 const left = ref(true);
 const right = ref(true);
 const timeline = ref(true);
@@ -46,7 +46,7 @@ defineExpose({ inspectObject, inspectEvent });
       <div class="workbench-views" role="group" :aria-label="text.views">
         <button :aria-pressed="view === 'analysis'" @click="view = 'analysis'; panel = 'summary'">{{ text.analysis }}</button>
         <button :aria-pressed="view === 'evolution'" @click="view = 'evolution'; panel = 'tasks'">{{ text.evolution }}</button>
-        <button disabled :title="text.future">{{ text.compare }}</button>
+        <button :aria-pressed="view === 'compare'" @click="view = 'compare'">{{ text.compare }}</button>
       </div>
       <div class="workbench-controls"><slot name="controls" /></div>
     </header>
@@ -65,7 +65,8 @@ defineExpose({ inspectObject, inspectEvent });
         <div class="workbench-scroll"><slot name="scenario" /></div>
       </aside>
       <section class="workbench-graph" :aria-label="text.graph">
-        <slot name="canvas" />
+        <slot v-if="view === 'compare'" name="comparison" />
+        <slot v-else name="canvas" />
       </section>
       <aside v-show="right" id="workbench-insights" class="workbench-side workbench-insights" :aria-label="text.insights">
         <div class="workbench-panels" role="group" :aria-label="text.insights">
@@ -145,7 +146,7 @@ defineExpose({ inspectObject, inspectEvent });
 .workbench-timeline {
   display: flex;
   flex-direction: column;
-  flex: 0 1 clamp(132px, 20vh, 211px);
+  flex: 0 1 clamp(154px, 23vh, 218px);
   overflow: hidden;
   min-height: 0;
   padding: 9px 10px;
@@ -177,6 +178,11 @@ defineExpose({ inspectObject, inspectEvent });
 .workbench-scroll :deep([class*="text-slate-"]), .workbench-scroll :deep([class*="text-blue-"]) { color: var(--work-muted); }
 .workbench-scroll :deep([class*="text-red-"]), .simulation-workbench :deep([role="alert"]) { color: #ffacae; }
 .workbench-scroll :deep([class*="text-amber-"]), .workbench-scroll :deep([class*="text-orange-"]) { color: #ffd798; }
+.workbench-scroll :deep(input:not([type="checkbox"]):not([type="range"])), .workbench-scroll :deep(textarea) {
+  background: #19293d;
+  color: var(--work-text);
+  border-color: var(--work-border);
+}
 .workbench-scroll :deep(pre) { white-space: pre-wrap; overflow-wrap: anywhere; }
 @media (max-width: 1050px), (max-height: 700px) {
   .simulation-workbench { height: auto; }

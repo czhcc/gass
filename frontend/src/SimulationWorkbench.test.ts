@@ -48,6 +48,7 @@ function fixture(hangFirstReplay = false) {
   let finishReplay: (() => void) | undefined;
   const fetcher = vi.fn(async (url: string, _options?: RequestInit) => {
     if (url === "/api/runs") return response(runs);
+    if (url === "/api/runs/compare?left=first&right=second") return response({ leftId: "first", rightId: "second", entityDifferences: [], relationDifferences: [], leftMetrics: {}, rightMetrics: {}, comparableDataBaseline: false });
     if (url === "/api/branches") return response([{ run_id: "second", parent_run_id: "first", label: "Second branch" }]);
     const [, id, resource] = url.match(/^\/api\/runs\/([^/]+)(?:\/(.*))?$/) ?? [];
     const run = runs.find((item) => item.id === id);
@@ -58,9 +59,9 @@ function fixture(hangFirstReplay = false) {
         return new Promise(resolve => { finishReplay = () => resolve(response(state(id, 0))); });
       return response(state(id, 0));
     }
-    if (resource === "events") return response([entry(id, 1), entry(id, 2)]);
+    if (resource === "events") return response([{ ...entry(id, 1), simulationTime: 0, eventType: "RULE_MATCH_RECORDED" }, entry(id, 2)]);
     if (resource?.startsWith("events?")) return response([]);
-    if (resource === "workbench") return response({ runId: id, eventSequence: 2, frozenRules: [] });
+    if (resource === "workbench") return response({ runId: id, eventSequence: 2, stateVersion: run.version, simulationTime: run.version, frozenRules: [] });
     if (resource === "action-capabilities") return response({ agents: [] });
     if (resource) return response([]);
     return response(run);
@@ -95,7 +96,17 @@ it("opens the five workbench regions read-only on entry and restores collapsible
   await fireEvent.click(collapse);
   expect(collapse.getAttribute("aria-expanded")).toBe("true");
   expect(screen.getByRole("region", { name: "Replay timeline" })).toBeTruthy();
-  expect(screen.getByRole("button", { name: "Compare plans" }).hasAttribute("disabled")).toBe(true);
+  const compare = screen.getByRole("button", { name: "Compare plans" });
+  expect(compare.getAttribute("aria-pressed")).toBe("false");
+  await fireEvent.click(compare);
+  expect(await screen.findByRole("region", { name: "Plan comparison" })).toBeTruthy();
+  expect(compare.getAttribute("aria-pressed")).toBe("true");
+  await fireEvent.click(screen.getByRole("button", { name: "Compare current states" }));
+  await screen.findByText("External knowledge baselines differ. Intervention effects are not directly comparable.");
+  const left = document.querySelector("[data-side='left']");
+  const right = document.querySelector("[data-side='right']");
+  expect(left?.getAttribute("data-run-id")).toBe("first");
+  expect(right?.getAttribute("data-run-id")).toBe("second");
   await waitFor(() => expect(Stream.opened).toHaveLength(1));
   expect(fetcher.mock.calls.every(([, options]) => options?.method === "GET")).toBe(true);
 });
@@ -133,6 +144,22 @@ it("preserves a historical cursor while the same stream receives live events", a
   expect(host.getAttribute("data-sequence")).toBe("1");
   expect(host.getAttribute("data-mode")).toBe("history");
   expect(within(host).getByRole("button", { name: "Compute one step" }).hasAttribute("disabled")).toBe(true);
+});
+
+it("loads the chosen track event at its exact sequence without letting filters move the cursor", async () => {
+  const { fetcher } = fixture();
+  render(RunStudio, { props: { lang: "en", initialId: "first", workbenchMode: true } });
+  const host = await screen.findByTestId("simulation-workbench");
+  await waitFor(() => expect(document.querySelector("[data-sequence='1'][data-track='eca']")).toBeTruthy());
+  await fireEvent.click(document.querySelector("[data-sequence='1'][data-track='eca']")!);
+  await waitFor(() => expect(host.getAttribute("data-mode")).toBe("history"));
+  await waitFor(() => expect(fetcher.mock.calls.some(([url]) => url === "/api/runs/first/replay?sequence=1")).toBe(true));
+  await fireEvent.update(within(host).getByLabelText("Track"), "knowledge");
+  expect(document.querySelector("[data-sequence='1'][data-track='eca']")).toBeNull();
+  expect(host.getAttribute("data-sequence")).toBe("1");
+  expect(screen.getByTestId("live-position").textContent).toContain("#2");
+  expect(screen.getByTestId("playback-position").textContent).toContain("#1");
+  expect(fetcher.mock.calls.every(([, options]) => options?.method === "GET")).toBe(true);
 });
 
 it("opens a real zero-version empty snapshot, and surfaces a missing explicit run", async () => {

@@ -1,5 +1,6 @@
 package com.trs.simulation.runtime;
 
+import com.trs.simulation.SimulationTypes.Entity;
 import com.trs.simulation.common.Json;
 import com.trs.simulation.knowledge.ExpansionPolicy;
 import com.trs.simulation.knowledge.ExternalSubgraph;
@@ -13,6 +14,7 @@ import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.time.Duration;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.HexFormat;
 import java.util.LinkedHashMap;
@@ -59,7 +61,9 @@ public class KnowledgeExpansionService {
             List<String> conflicts,
             Map<String, Set<String>> changedFields,
             Map<String, Set<String>> readers,
-            Map<String, Set<String>> actionRoles) {}
+            Map<String, Set<String>> actionRoles,
+            String providerCode,
+            Map<String, String> committedEndpoints) {}
 
     /** Lists currently registered sources and decisions visible to this operator. @author czhcc-trsdsj\codexsandboxoffline */
     public WorkbenchSettings settings(String runId, String operator) {
@@ -98,15 +102,19 @@ public class KnowledgeExpansionService {
             var candidate = inspect(runId, operator, id);
             var source =
                     allowed(runId, operator, candidate.providerCode()).sources().get(candidate.providerCode());
+            var before = store.state(runId);
             var mapped = SubgraphImport.preview(
-                    store.frozenWorld(runId),
-                    store.state(runId),
-                    source.mapping(),
-                    identities(runId, source),
-                    candidate.batch());
+                    store.frozenWorld(runId), before, source.mapping(), identities(runId, source), candidate.batch());
             var externalIds = candidate.batch().entities().stream()
                     .map(ExternalSubgraph.ExternalEntity::externalId)
                     .collect(Collectors.toSet());
+            var committed = before.entities().stream().map(Entity::id).collect(Collectors.toSet());
+            var endpoints = new HashMap<String, String>();
+            for (var relation : candidate.batch().relations())
+                for (String externalId : List.of(relation.sourceId(), relation.targetId())) {
+                    String internalId = mapped.identities().entities().get(externalId);
+                    if (internalId != null && committed.contains(internalId)) endpoints.put(externalId, internalId);
+                }
             return new CandidatePreview(
                     candidate.inputVersion(),
                     store.knowledgeCoverage(runId).revision(),
@@ -119,7 +127,9 @@ public class KnowledgeExpansionService {
                             .collect(Collectors.toUnmodifiableMap(Map.Entry::getKey, Map.Entry::getValue)),
                     source.actionRolesByExternalId().entrySet().stream()
                             .filter(entry -> externalIds.contains(entry.getKey()))
-                            .collect(Collectors.toUnmodifiableMap(Map.Entry::getKey, Map.Entry::getValue)));
+                            .collect(Collectors.toUnmodifiableMap(Map.Entry::getKey, Map.Entry::getValue)),
+                    candidate.providerCode(),
+                    Map.copyOf(endpoints));
         }
     }
 

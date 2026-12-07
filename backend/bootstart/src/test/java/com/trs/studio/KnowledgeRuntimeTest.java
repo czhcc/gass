@@ -15,11 +15,13 @@ import com.trs.simulation.knowledge.ExpansionPolicy;
 import com.trs.simulation.knowledge.ExternalSubgraph;
 import com.trs.simulation.knowledge.ExternalSubgraph.Coverage;
 import com.trs.simulation.knowledge.ExternalSubgraph.ExternalEntity;
+import com.trs.simulation.knowledge.ExternalSubgraph.ExternalRelation;
 import com.trs.simulation.knowledge.KnowledgeGraphProvider;
 import com.trs.simulation.knowledge.KnowledgeGraphProvider.Operation;
 import com.trs.simulation.knowledge.KnowledgeGraphProvider.Query;
 import com.trs.simulation.knowledge.MockKnowledgeGraphProvider;
 import com.trs.simulation.knowledge.OntologyMapping;
+import com.trs.simulation.knowledge.OntologyMapping.EdgeType;
 import com.trs.simulation.knowledge.OntologyMapping.EntityType;
 import com.trs.simulation.knowledge.OntologyMapping.Field;
 import com.trs.simulation.knowledge.OntologyMapping.Unit;
@@ -51,6 +53,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 @Import(KnowledgeRuntimeTest.ProviderConfig.class)
 class KnowledgeRuntimeTest {
     private static final Query QUERY = new Query(Operation.SEARCH, "test account", 0, 5);
+    private static final Query LINK = new Query(Operation.SEARCH, "linked account", 0, 5);
     private static final Query MIXED = new Query(Operation.SEARCH, "mixed currencies", 0, 5);
     private static final String PROVIDER = "bank-fixture";
     private static final String OPERATOR = "fixture-owner";
@@ -69,6 +72,20 @@ class KnowledgeRuntimeTest {
 
     @Autowired
     KnowledgeExpansionService imports;
+
+    @Test
+    void candidatePreviewOnlyExposesIdentitiesForReferencedCommittedEndpoints() {
+        var run = createRun();
+        var candidate = imports.query(run, OPERATOR, PROVIDER, LINK);
+        var before = runs.state(run);
+        var events = runs.events(run, 0);
+        var preview = imports.preview(run, OPERATOR, candidate.id());
+        assertEquals(PROVIDER, preview.providerCode());
+        assertEquals(Map.of("local", "account_a"), preview.committedEndpoints());
+        assertEquals(before, runs.state(run));
+        assertEquals(events, runs.events(run, 0));
+        assertThrows(IllegalArgumentException.class, () -> imports.preview(run, "another-user", candidate.id()));
+    }
 
     @Test
     void searchesWithoutChangingTheGraphAndPersistsAnIsolatedImport() {
@@ -391,14 +408,14 @@ class KnowledgeRuntimeTest {
                                         new Field("balanceMinor", Unit.INTEGER),
                                         "ccy",
                                         new Field("currency", Unit.VALUE)))),
-                Map.of());
+                Map.of("transfer", new EdgeType("TRANSFER_TO", false, Map.of())));
         var policy = new ExpansionPolicy(
                 Set.of(OPERATOR),
                 Map.of(
                         PROVIDER,
                         new ExpansionPolicy.Source(
                                 mapping,
-                                Identities.empty(),
+                                new Identities(Map.of("local", "account_a", "unrelated", "account_b"), Map.of()),
                                 Map.of("C", Set.of("reader", "writer")),
                                 Map.of("C", Set.of("writer")))),
                 5,
@@ -455,6 +472,14 @@ class KnowledgeRuntimeTest {
             return new MockKnowledgeGraphProvider(
                     PROVIDER,
                     Map.of(
+                            LINK,
+                            new ExternalSubgraph(
+                                    "linked-v1",
+                                    "2026-01-01T00:00:00Z",
+                                    new Coverage("accounts", "PARTIAL", false, false),
+                                    List.of(new ExternalEntity(
+                                            "C", "account", "External C", Map.of("amount", 5000L, "ccy", "CNY"))),
+                                    List.of(new ExternalRelation("last-hop", "transfer", "local", "C", Map.of()))),
                             QUERY,
                             new ExternalSubgraph(
                                     null,
