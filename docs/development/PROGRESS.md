@@ -446,3 +446,9 @@
 - 设备通过实际 Chromium 同切点验证，干预分支 T3/v6 恢复 C，对照分支 T3/v4 的 C 仍停止，E 保持 UP。同一 Chromium 页面跨两个 JVM 重开原 SQLite，并继续保持历史游标，激活 Action 只提交一次。
 - 后端 220 项、前端 111 项、历史原样累计 110 项和类型化证明 36 项通过，生产构建、Spotless 及架构检查通过。
 - 检查点 **READY_FOR_OWNER_UI_REVIEW**。等待负责人实际操作确认完整工作台，随后统一准备正式独立验收。 [实施报告](acceptance/stage-06-1/6.1c/implementation.md) · [证据索引](acceptance/stage-06-1/6.1c/evidence/index.json)
+
+### Stage 6.1 负责人最终界面复核
+
+- 实施提交 `7e2fc30eb2325386e1cb413dcf784abb417ab098`。完成对象状态外圈、双图实际属性摘要、审批和干预面板收拢、时间线高度调整，以及与深色工作区协调的标题。原冻结清单 SHA-256 沿用。
+- Chromium 复测设备 T0/v1 和 T1/v2、候选和已导入对象、一次性授权 Action 从 T1/v3 到 T1/v4、T3 分支比较、三类 6.1B 研判及原页面兼容。
+- 前端 116 项、后端 220 项、生产构建、Spotless 和架构检查通过。保留负责人可直接操作的演示，等待最终确认。[实施报告](acceptance/stage-06-1/ui-polish/implementation.md)
