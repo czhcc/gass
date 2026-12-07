@@ -438,3 +438,11 @@
 - 负责人确认 6.1A 界面并授权 6.1B，见 [补充批准](acceptance/stage-06-1/6.1b/owner-supplement.json)。
 - 实施提交 54c6db535e27b6a80e712b469339c5b64ae453ab。后端 219 项、前端 106 项及格式、架构、构建通过。
 - 三个实际研判场景及 Chromium 操作证据见 [6.1B 实施报告](acceptance/stage-06-1/6.1b/implementation.md)。等待负责人确认检查点及 6.1C 开工。
+
+### 6.1C 演化推演与方案比较
+
+- 负责人确认 6.1B 并授权 6.1C，见 [补充批准](acceptance/stage-06-1/6.1c/owner-supplement.json)。原 27 项业务验收标准及前六阶段累计回归映射沿用原冻结版本。
+- 实施提交 e1df2a9125bbd75c86450ee56ac1b41a78ba7cb9。完成多轨时间线、真实因果与历史快照、知识候选和审批、授权人工 Action、历史切点分支及当前态双图比较。
+- 设备通过实际 Chromium 同切点验证，干预分支 T3/v6 恢复 C，对照分支 T3/v4 的 C 仍停止，E 保持 UP。同一 Chromium 页面跨两个 JVM 重开原 SQLite，并继续保持历史游标，激活 Action 只提交一次。
+- 后端 220 项、前端 111 项、历史原样累计 110 项和类型化证明 36 项通过，生产构建、Spotless 及架构检查通过。
+- 检查点 **READY_FOR_OWNER_UI_REVIEW**。等待负责人实际操作确认完整工作台，随后统一准备正式独立验收。 [实施报告](acceptance/stage-06-1/6.1c/implementation.md) · [证据索引](acceptance/stage-06-1/6.1c/evidence/index.json)
