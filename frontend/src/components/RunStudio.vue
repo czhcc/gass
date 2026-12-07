@@ -947,8 +947,8 @@ onBeforeUnmount(() => {
       <span v-if="!displayingHistory && workbench?.queueState" class="wb-status" :title="labelFor('待处理事件 / 规则 / 研判', 'Pending events / rules / reasoning')">
         {{ workbench.queueState }} · {{ workbench.pendingEvents }}/{{ workbench.pendingRules }}/{{ workbench.pendingReasoning }}
       </span>
-      <span v-if="!displayingHistory && workbench?.awaitingKnowledgeApproval" class="wb-status wb-attention">{{ labelFor('待知识审批', 'Approval pending') }}</span>
-      <span v-if="!displayingHistory && workbench?.awaitingKnowledgeApproval === false" class="wb-status">{{ labelFor('无待审批', 'No approval pending') }}</span>
+      <span v-if="!displayingHistory && workbench?.awaitingKnowledgeApproval" class="wb-status wb-attention">{{ labelFor('研判待知识审批', 'Reasoning approval pending') }}</span>
+      <span v-if="!displayingHistory && workbench?.awaitingKnowledgeApproval === false" class="wb-status">{{ labelFor('研判无待审批', 'No reasoning approval pending') }}</span>
       <span v-if="!displayingHistory && workbench?.coverage" class="wb-status">{{ labelFor('覆盖修订', 'Coverage rev.') }} {{ workbench.coverage.revision }}</span>
       <span class="wb-status" :class="{ 'wb-attention': connectionStatus === 'reconnecting' }" role="status">{{ workbenchConnection }}</span>
     </template>

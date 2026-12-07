@@ -136,7 +136,7 @@ async function operate(kind: 'query' | 'review' | 'approve' | 'reject' | 'revoke
     </form>
     </component>
     <p v-else class="text-sm">{{ text('当前没有可用的已注册数据源。', 'No registered source is available.') }}</p>
-    <p v-if="compact && settings.pending.length" class="knowledge-pending">{{ text('等待审批', 'Awaiting approval') }} · {{ settings.pending.length }}</p>
+    <p v-if="compact && settings.pending.length" class="knowledge-pending">{{ text('候选列表', 'Candidates') }} · {{ settings.pending.length }}</p>
     <ul v-if="settings.pending.length" class="knowledge-choices flex flex-wrap gap-2">
       <li v-for="id in settings.pending" :key="id">
         <button type="button" class="secondary break-all" :disabled="busy" @click="operate('review', id)">{{ text('审查候选', 'Review candidate') }} {{ compact ? (settings.pending.length > 1 ? '#' + id.slice(0, 8) : '') : id }}</button>
