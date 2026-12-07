@@ -26,6 +26,7 @@ let graph: cytoscape.Core | undefined;
 let resize: ResizeObserver | undefined;
 let initialFit = false;
 let appliedPositions = props.positions;
+let fullGraphViewport: { zoom: number; pan: cytoscape.Position } | undefined;
 let applyingViewport = false;
 const savedPositions = new Map<string, cytoscape.Position>();
 
@@ -297,10 +298,15 @@ watch(() => props.viewport, view => {
   } });
   applyingViewport = false;
 });
-watch(() => props.evidence, evidence => {
-  if (!graph || !evidence?.nodes.size) return;
-  const matches = graph.elements(".evidence-marked, .evidence-candidate");
-  if (matches.length) graph.fit(matches, 70);
+watch(() => props.evidence, (evidence, previous) => {
+  if (!graph) return;
+  if (evidence?.subgraph) {
+    if (!previous?.subgraph) fullGraphViewport = { zoom: graph.zoom(), pan: { ...graph.pan() } };
+    if (graph.nodes().length) fitGraph();
+  } else if (previous?.subgraph && fullGraphViewport) {
+    graph.viewport(fullGraphViewport);
+    fullGraphViewport = undefined;
+  }
 }, { flush: "post" });
 onBeforeUnmount(() => {
   resize?.disconnect();
