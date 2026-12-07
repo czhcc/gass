@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "candidate": "e8cc2eda2b0dcd930bee1f616e47a8a34075951f",
+  "frozenManifestSha256": "986d61673928e8072f85e8501c7bb35d0330999226a7a39f41fa718bc34c7c97",
+  "sourceIntegrity": "../target/first-round-integrity.json",
+  "specialChecks": [
+    {
+      "checkId": "S61-A03",
+      "firstStatus": "BLOCKED",
+      "status": "PASSED",
+      "actualResult": "真实 Chromium 原生按键触发面板折叠与恢复，打开对象选择、实际改变所选对象，历史定位及播放推进到下一序号。真实 404 与恢复均已核对；首轮保留的中英文、1024×768、图例和五区测量覆盖其余布局条款。",
+      "evidence": [
+        "../target/browser-keyboard-verified.json",
+        "../target/browser-keyboard-verified/keyboard-collapse.json",
+        "../target/browser-keyboard-verified/keyboard-restore.json",
+        "../target/browser-keyboard-verified/keyboard-object-inspector.json",
+        "../target/browser-keyboard-verified/keyboard-playback.json",
+        "../target/browser-keyboard-verified/keyboard-error-recovery.json",
+        "../target/browser-keyboard-verified/network-sse.json",
+        "../target/original-empty/result.json"
+      ]
+    },
+    {
+      "checkId": "S61-A04",
+      "firstStatus": "BLOCKED",
+      "status": "PASSED",
+      "actualResult": "旧、新两入口及同一运行零额外写入沿用已复核首轮证据。冻结旧浏览器场景在另一运行撤权后保留真实 HTTP 200 响应，进入真实 T1/v2 目标运行并建立 SSE 后再释放。前一运行的 D、晚到状态和授权没有污染当前图谱，当前前后持久化状态相等。",
+      "evidence": [
+        "../target/historical-switch-review.json",
+        "../target/historical-switch/cycle-1/actual-held-transport.json",
+        "../target/historical-switch/cycle-1/browser-business.json",
+        "../target/runtime-revocation-controls/security-done.json"
+      ]
+    },
+    {
+      "checkId": "S61-A05",
+      "firstStatus": "BLOCKED",
+      "status": "PASSED",
+      "actualResult": "用无模型、具有待办的隔离运行通过键盘实际执行单步，并以该 HTTP 请求的同一幂等键复发，事件、状态和效果未增加。另一独立挂起本地模型场景在同一 Chromium 内完成继续、暂停和停止。实际返回 RUNNING、PAUSED、STOPPED；用原生 SSE 再次取回终止 #20，与 REST 和 SQLite 一致。",
+      "evidence": [
+        "../target/browser-controls-verified/control-step.json",
+        "../target/browser-controls-verified/control-step-idempotency.json",
+        "../target/browser-controls-verified/control-resume.json",
+        "../target/browser-controls-verified/control-pause.json",
+        "../target/browser-controls-verified/control-stop.json",
+        "../target/browser-controls-verified/network-sse.json",
+        "../target/runtime-revocation-controls/model-entered.json",
+        "../target/runtime-revocation-controls/controls-done.json",
+        "../target/control-poststate/control-sse-replay.json",
+        "../target/control-poststate/network-sse.json"
+      ]
+    },
+    {
+      "checkId": "S61-B03",
+      "firstStatus": "BLOCKED",
+      "status": "PASSED",
+      "actualResult": "真实快照中，两条启用平行边使缺少精确关系身份的旧式路径标为 AMBIGUOUS；禁用第二条后，同一计算位置通过实际 Chromium 与 REST 仅定位 access_a。两个同名对象保留不同 ID，保持正确路径及人员数，历史证据的坐标和原关系完整保留。",
+      "evidence": [
+        "../target/unique-parallel-browser.json",
+        "../target/unique-parallel-browser/unique-edge-and-same-name.json",
+        "../target/unique-parallel-browser/unique-edge-and-same-name.png",
+        "../target/unique-fixture/runs.json",
+        "../target/comparison-actual/runs.json"
+      ]
+    },
+    {
+      "checkId": "S61-B05",
+      "firstStatus": "BLOCKED",
+      "status": "PASSED",
+      "actualResult": "实际运行历史 T0/v1 的状态变化和 T1/v3 的研判查询分开定位。同一浏览器切换证据、高亮和子图，清除并恢复实时；展示窗口前后原事件逐项相等。另显式继续运行，真实 SSE 推进到新版本，已固定的历史证据仍停留在其原序号与 v1。对象检查器、证据选择、差异定位及关系身份同时以同一候选的基础浏览器结果对账。",
+      "evidence": [
+        "../target/browser-versions/version-old-evidence.json",
+        "../target/browser-versions/version-query-evidence.json",
+        "../target/browser-versions/version-full-and-return.json",
+        "../target/browser-versions/version-observe-while-live-event.json",
+        "../target/browser-versions/network-sse.json",
+        "../target/browser-keyboard-verified/keyboard-object-inspector.json",
+        "../target/owner-views-verified/wide-analysis-1920.json",
+        "../target/unique-parallel-browser/unique-edge-and-same-name.json"
+      ]
+    },
+    {
+      "checkId": "S61-B06",
+      "firstStatus": "BLOCKED",
+      "status": "PASSED",
+      "actualResult": "真实受权图谱证据 HTTP 200 包含 D、关联及原属性。用同一浏览器暂缓交付该真实响应，提交撤权并见到实际 SSE 和服务端落库，之后新读返回 404。释放原响应后没有复现无效高亮或详情，同角色只保留 C，另一合法分支前后状态一致。采用首轮针对跨运行、父未来、伪造及版本不符的已复核断言。",
+      "evidence": [
+        "../target/browser-revocation-isolated.json",
+        "../target/browser-revocation-isolated/revoke-visible-before.json",
+        "../target/browser-revocation-isolated/revoke-before-old-delivery.json",
+        "../target/browser-revocation-isolated/revoke-after-old-delivery.json",
+        "../target/browser-revocation-isolated/network-sse.json",
+        "../target/runtime-revocation-controls/security-done.json"
+      ]
+    },
+    {
+      "checkId": "S61-R03",
+      "firstStatus": "BLOCKED",
+      "status": "PASSED",
+      "actualResult": "首轮既有工程与历史通过证据完成摘要核对。S6-11 和 S6-34 两个原冻结空图窗口通过；S6-34 旧界面跨运行撤权原断言退出 0，并补齐独立 REST/SSE/SQLite 对账。补齐全部剩余关联和变体。",
+      "evidence": [
+        "../target/original-empty-workspace-retry.json",
+        "../target/original-empty/result.json",
+        "../target/historical-switch-review.json",
+        "../target/historical-switch/runtime.json",
+        "../target/reconcile-original-switch.json",
+        "../target/first-round-integrity.json"
+      ]
+    },
+    {
+      "checkId": "S61-G03",
+      "firstStatus": "BLOCKED",
+      "status": "PASSED",
+      "actualResult": "项目负责人确认已查看指定正式候选四态界面和双视口截图，并完成实际操作。负责人确认整体布局与交互通过，现有少量视觉细节列为后续优化。",
+      "evidence": [
+        "owner-confirmation.json",
+        "../target/owner-views-verified/identity.json",
+        "../target/owner-fresh-screens/identity.json",
+        "../target/owner-fresh-screens/approval-1440.json",
+        "../target/owner-fresh-screens/wide-approval-1920.json",
+        "../target/comparison-actual/device-result.json"
+      ]
+    }
+  ],
+  "historicalChecks": [
+    {
+      "checkId": "S6-11",
+      "firstStatus": "BLOCKED",
+      "status": "PASSED",
+      "verifiedAssertions": [
+        "s6-11-observed"
+      ]
+    },
+    {
+      "checkId": "S6-34",
+      "firstStatus": "BLOCKED",
+      "status": "PASSED",
+      "verifiedAssertions": [
+        "s6-34-run-switch-and-permission-change",
+        "s6-34-i18n-keyboard-and-errors"
+      ]
+    }
+  ],
+  "finalUiLongAction": {
+    "firstStatus": "BLOCKED",
+    "status": "PASSED",
+    "evidence": [
+      "../target/long-action-valid-browser/long-action-layout.json",
+      "../target/long-action-valid-browser/long-action-receipt.json",
+      "../target/long-action-valid-browser/network-sse.json",
+      "../target/long-action-valid-browser/long-action-layout.png"
+    ]
+  },
+  "finalDecision": "PASSED",
+  "technicalSource": "../blocker-closure.json"
+}

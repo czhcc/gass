@@ -1,0 +1,3585 @@
+{
+  "schemaVersion": 1,
+  "stage": "stage-06-1",
+  "attempt": 1,
+  "candidate": "e8cc2eda2b0dcd930bee1f616e47a8a34075951f",
+  "baseline": "be4600154e0345b4a0545a147429518c673cb845",
+  "finalUiCommit": "cce014569acb674244051af8540f7921b326c92c",
+  "handoffCommit": "8344abb649597e2be203ecac002f615a6be7936b",
+  "frozenManifestSha256": "986d61673928e8072f85e8501c7bb35d0330999226a7a39f41fa718bc34c7c97",
+  "frozenManifestCommit": "5b532ef74c51c478435abddbc90bed56f98becd8",
+  "decision": "TECHNICAL_REVIEW_PASSED_PENDING_OWNER_UI_CONFIRMATION",
+  "admissionRecommended": false,
+  "ownerConfirmation": "PENDING_FORMAL_CONFIRMATION",
+  "engineering": {
+    "maven": {
+      "status": "PASSED",
+      "tests": 220,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exitCode": 0
+    },
+    "frontend": {
+      "status": "PASSED",
+      "tests": 116,
+      "failures": 0,
+      "skipped": 0,
+      "lockfileInstallExitCode": 0,
+      "vitestExitCode": 0,
+      "productionBuildExitCode": 0
+    },
+    "spotless": {
+      "status": "PASSED",
+      "exitCode": 0
+    },
+    "architecture": {
+      "status": "PASSED",
+      "exitCode": 0
+    },
+    "originalHistorical": {
+      "tests": 110,
+      "failures": 0,
+      "skipped": 0
+    },
+    "typedProof": {
+      "tests": 36,
+      "failures": 0,
+      "skipped": 0,
+      "exitCode": 0
+    },
+    "historicalGateUnit": {
+      "tests": 111,
+      "includingOriginal37": true,
+      "exitCode": 0
+    },
+    "lateAction": {
+      "tests": 1,
+      "exitCode": 0
+    }
+  },
+  "specialChecks": {
+    "total": 27,
+    "PASSED": 26,
+    "BLOCKED": 1,
+    "technicalPassed": 26,
+    "ownerConfirmationPending": 1
+  },
+  "historicalChecks": {
+    "checks": {
+      "PASSED": 151,
+      "NOT_APPLICABLE": 3
+    },
+    "verificationLinks": {
+      "PASSED": 355,
+      "NOT_APPLICABLE": 3
+    },
+    "variants": {
+      "PASSED": 65
+    },
+    "references": 1
+  },
+  "strictOriginalHistoricalGate": {
+    "status": "BLOCKED",
+    "exitCode": 2,
+    "nextStageAllowed": false,
+    "source": "../target/historical-original/approved-stage6-gate-report.json"
+  },
+  "realServices": {
+    "mode": "REAL_LOCAL_GASS",
+    "externalLlmOrBusinessMcpInvoked": false
+  },
+  "evidenceIndex": {
+    "path": "evidence-index.json",
+    "sha256": "ba2e6a74a0262d896ad736184ba5c0d94e9e156cc1ab88c37889caf9bb9d1c62",
+    "count": 436
+  },
+  "cumulativeCoverage": {
+    "path": "cumulative-regression-coverage.json",
+    "sha256": "b27afca048d5bf454469df73e55418a131f3bd2763a53135df7f8815b64fa9b5"
+  },
+  "historicalBrowserCoverage": "historical-browser-coverage.json",
+  "defects": "defects.json",
+  "checks": [
+    {
+      "checkId": "S61-G01",
+      "classification": "A",
+      "required": true,
+      "applicability": "ALWAYS",
+      "candidate": "e8cc2eda2b0dcd930bee1f616e47a8a34075951f",
+      "status": "PASSED",
+      "criterion": "阶段6准入、实际基线、冻结批准/摘要、候选与独立环境身份一致，历史原记录不改",
+      "minimumEvidence": "Git/哈希、批准、基线与候选记录",
+      "scenarioIds": [
+        "INPUTS"
+      ],
+      "independentInput": [
+        {
+          "scenarioId": "INPUTS",
+          "input": "指定 Git 基线、阶段6正式结项记录、V1.0 指南/设计摘要以及负责人批准后生成的正式冻结输入。",
+          "expected": "Git 祖先、源文件摘要和批准范围可复核；阶段6修订准入有效，原自动门禁 BLOCKED/2/false 保留；本专项产品代码、接口与依赖的候选差异均在批准范围。"
+        }
+      ],
+      "verificationMethod": "独立检出候选，校验输入、全部冻结引用和批准原件 SHA-256、基线和产品的祖先关系；对照阶段6负责人准入和旧门禁实际状态。",
+      "actualResult": "准确候选独立检出且工作树干净。开工批准独立原件、冻结正文、两份指南、原型与前置阶段修订准入按 Git 原始字节核验一致。",
+      "limitations": [],
+      "evidence": [
+        {
+          "id": "E-1174",
+          "path": "../target/input-audit.json",
+          "sha256": "a79f611db42c07797038f5403ca123738e8c7d5ff37bb7d0fdfffa49256f1fe1"
+        },
+        {
+          "id": "E-1079",
+          "path": "../target/historical-original/authority-digests.json",
+          "sha256": "c0dcee80d323c57ff04cef1d5dafbc86e54cd20e86f51d333faadfd57a87f324"
+        },
+        {
+          "id": "E-1112",
+          "path": "../target/historical-original/checkouts-and-diff.json",
+          "sha256": "036076154091c42f4aae6a254a26eed009840ed9fc46ad047a11abac04fb9fab"
+        }
+      ],
+      "commands": [
+        "../target/input-audit.json"
+      ],
+      "evidenceOrigin": "VERIFIED_PRIOR_ROUND"
+    },
+    {
+      "checkId": "S61-G02",
+      "classification": "A",
+      "required": true,
+      "applicability": "ALWAYS",
+      "candidate": "e8cc2eda2b0dcd930bee1f616e47a8a34075951f",
+      "status": "PASSED",
+      "criterion": "仅专项范围；无新运行内核、真实外部调用、阶段7～9、门禁改造；后端改动仅必要证据能力",
+      "minimumEvidence": "Git diff、源码、接口及依赖审查",
+      "scenarioIds": [
+        "INPUTS"
+      ],
+      "independentInput": [
+        {
+          "scenarioId": "INPUTS",
+          "input": "指定 Git 基线、阶段6正式结项记录、V1.0 指南/设计摘要以及负责人批准后生成的正式冻结输入。",
+          "expected": "Git 祖先、源文件摘要和批准范围可复核；阶段6修订准入有效，原自动门禁 BLOCKED/2/false 保留；本专项产品代码、接口与依赖的候选差异均在批准范围。"
+        }
+      ],
+      "verificationMethod": "比较候选与基线的产品目录、源码、端点、依赖和门禁树；逐项核对后端必要证据能力以及排除项。",
+      "actualResult": "对照基线和最终优化提交，确认变更限于工作台及必要图谱证据读取服务，原验收脚本、归档夹具、外部适用性及后续阶段边界未变。",
+      "limitations": [],
+      "evidence": [
+        {
+          "id": "E-1305",
+          "path": "../target/source-diff-stat.txt",
+          "sha256": "ae4d6270bddf3c9630798df108b0aa070dd01d1f475ec8ddd2a5d4d8116f17f0"
+        },
+        {
+          "id": "E-1112",
+          "path": "../target/historical-original/checkouts-and-diff.json",
+          "sha256": "036076154091c42f4aae6a254a26eed009840ed9fc46ad047a11abac04fb9fab"
+        },
+        {
+          "id": "E-0266",
+          "path": "../target/historical-artifacts/assertions.json",
+          "sha256": "a527b46e99d646c6b9adb7c5b15ca7e3e8f3d0113774ddef40ced0cc44712285"
+        },
+        {
+          "id": "E-1174",
+          "path": "../target/input-audit.json",
+          "sha256": "a79f611db42c07797038f5403ca123738e8c7d5ff37bb7d0fdfffa49256f1fe1"
+        }
+      ],
+      "commands": [
+        "../target/input-audit.json",
+        "../target/historical-artifacts/assertions.json"
+      ],
+      "evidenceOrigin": "VERIFIED_PRIOR_ROUND"
+    },
+    {
+      "checkId": "S61-A01",
+      "classification": "B",
+      "required": true,
+      "applicability": "ALWAYS",
+      "candidate": "e8cc2eda2b0dcd930bee1f616e47a8a34075951f",
+      "status": "PASSED",
+      "criterion": "新菜单与路由 /#/workbench 可独立打开，原 /#/studio 保留，导航、中英、刷新、带 run 深链正确",
+      "minimumEvidence": "Chromium、实际请求与运行 ID",
+      "scenarioIds": [
+        "SESSION"
+      ],
+      "independentInput": [
+        {
+          "scenarioId": "SESSION",
+          "input": {
+            "emptyRun": "通过现有只读场景流程建立真实唯一运行，T0/v0，实体和关系均空。",
+            "liveRuns": "同一认证环境创建两个相互隔离的非空运行；使用独立真实 SQLite、不同运行标识和可区分事件。记录初始状态快照、事件游标、运行计数和收据。",
+            "controls": "在可推进运行中单步、继续、暂停、停止，重复单步请求使用同一幂等键。留一个任务已终态、仍有已安排规则工作待执行的观察窗口。",
+            "negatives": [
+              "无 run 深链",
+              "未找到或未获授权的运行",
+              "真实断网或后端不可达",
+              "切换运行后才收到前一运行请求/事件",
+              "刷新历史视图并返回实时"
+            ]
+          },
+          "expected": [
+            "原新两入口引用同一真实运行，显式启动以外无创建、initial-input、推演推进、模型调用或 Action。",
+            "迟到响应和其他运行事件不污染 DOM、图或时间线；同一运行的重复 sequence 只呈现一次。",
+            "真实空图实时及历史可读，T0/v0 和业务计数不变化；错误与连接状态准确可操作。",
+            "写入遵循后端状态与幂等，后端时间、轮次、版本、游标、队列、覆盖对账；任务终态与运行终止分别显示。"
+          ]
+        }
+      ],
+      "verificationMethod": "真实登录后从两菜单进入，切换中英文，分别刷新深链和回退；按运行 ID 核对请求和导航选中项，比较原入口行为。",
+      "actualResult": "实际 Chromium 验证新旧菜单、运行深链、刷新和各原导航页面，服务端运行身份一致。中英文菜单能切换。",
+      "limitations": [],
+      "evidence": [
+        {
+          "id": "E-0095",
+          "path": "../target/browser-layout-empty-session/wide-shared-session-and-old-routes.json",
+          "sha256": "62a35398f4826726ad9b287b9196d53c3dbc64f49ceedd601580c0665d184e75"
+        },
+        {
+          "id": "E-0093",
+          "path": "../target/browser-layout-empty-session/wide-panels-and-language.json",
+          "sha256": "2fcd26f4537f3dffd56b44ce475d96586ff4ba6b63d58ee07e277b8f6199a3c5"
+        },
+        {
+          "id": "E-0081",
+          "path": "../target/browser-layout-empty-session/http-sse-raw.json",
+          "sha256": "55483ebdefe206dc8cf01ef3254d77b4e6e012174841fc24d1579a589d10d091"
+        },
+        {
+          "id": "E-0078",
+          "path": "../target/browser-layout-empty-session.json",
+          "sha256": "551d3fefc400b24b72adfbb4df0e4dbf69b93e51e63df501a67d1d0236065173"
+        }
+      ],
+      "commands": [
+        "../target/browser-layout-empty-session.json"
+      ],
+      "evidenceOrigin": "VERIFIED_PRIOR_ROUND"
+    },
+    {
+      "checkId": "S61-A02",
+      "classification": "B",
+      "required": true,
+      "applicability": "ALWAYS",
+      "candidate": "e8cc2eda2b0dcd930bee1f616e47a8a34075951f",
+      "status": "PASSED",
+      "criterion": "1440×900 与1920×1080首屏同时可见顶部工具栏、中央图、侧面分析、底部时间线；中央为最大主要区域，无整页纵向滚动才能看到核心区；目标/结论不是长篇首屏遮挡",
+      "minimumEvidence": "两尺寸全屏截图、实际操作、DOM 尺寸/滚动观测",
+      "scenarioIds": [
+        "VISUAL"
+      ],
+      "independentInput": [
+        {
+          "scenarioId": "VISUAL",
+          "input": {
+            "reference": "docs/design/workbench/analysis-prototype.html",
+            "secondary": "docs/design/workbench/simulation-prototype.html",
+            "desktopCssViewports": [
+              [
+                1440,
+                900
+              ],
+              [
+                1920,
+                1080
+              ]
+            ],
+            "narrowCssViewport": [
+              1024,
+              768
+            ],
+            "zoomPercent": 100,
+            "formalViews": [
+              "路径研判",
+              "设备实时审批",
+              "历史只读",
+              "同切点双图比较"
+            ]
+          },
+          "expected": [
+            "桌面首屏同时可见工具栏/状态、左侧运行、中央图谱、右侧分析、底部时间线；图谱为最大主要区域。",
+            "收合、恢复、独立滚动和 resize 可用，普通状态刷新保持视角；窄屏信息和操作可访问。",
+            "中英文字、错误、模式状态和图例清晰；使用键盘完成运行选择、证据跳转、对象查看和回放，并在审批、干预和分支比较中可聚焦操作。",
+            "真实首屏和交互可与候选、运行及版本关联；视觉偏差有处理或负责人明示批准。"
+          ]
+        }
+      ],
+      "verificationMethod": "两尺寸分别记录五区 DOM 边界、页面及区内滚动、图谱正向面积，以及目标/结论摘要；检查中央主区域首屏无需整页滚动。",
+      "actualResult": "1440×900、1920×1080 实测首屏五区可见，中央图面积最大，页面总高度等于视口。",
+      "limitations": [],
+      "evidence": [
+        {
+          "id": "E-0085",
+          "path": "../target/browser-layout-empty-session/layout-1440.json",
+          "sha256": "1230eb35f2220d547f523e4e39633b1b488048a35de4b3f8a122daeda8c0a3e5"
+        },
+        {
+          "id": "E-0086",
+          "path": "../target/browser-layout-empty-session/layout-1440.png",
+          "sha256": "861e6991e19f6db77e6ebec9a1fb6a7a0a150053738d1b4ad4266a9f96a7e463"
+        },
+        {
+          "id": "E-0091",
+          "path": "../target/browser-layout-empty-session/wide-layout-1920.json",
+          "sha256": "fd2d34dde3c42b2ae3c3d286c8d3c917792efe5a88247aff7ae334364d3a48b8"
+        },
+        {
+          "id": "E-0092",
+          "path": "../target/browser-layout-empty-session/wide-layout-1920.png",
+          "sha256": "c377021ea948df9762eda505f4c98bc445d72dfe3a41421719982136bb607a75"
+        },
+        {
+          "id": "E-0078",
+          "path": "../target/browser-layout-empty-session.json",
+          "sha256": "551d3fefc400b24b72adfbb4df0e4dbf69b93e51e63df501a67d1d0236065173"
+        }
+      ],
+      "commands": [
+        "../target/browser-layout-empty-session.json"
+      ],
+      "evidenceOrigin": "VERIFIED_PRIOR_ROUND"
+    },
+    {
+      "checkId": "S61-A03",
+      "classification": "B",
+      "required": true,
+      "applicability": "ALWAYS",
+      "candidate": "e8cc2eda2b0dcd930bee1f616e47a8a34075951f",
+      "status": "PASSED",
+      "criterion": "面板折叠/恢复、独立滚动、窗口 resize/图谱 fit、窄屏可访问；键盘焦点、可见标签、错误/状态提示、中英文与图例",
+      "minimumEvidence": "Chromium 操作/截图及可达性检查",
+      "scenarioIds": [
+        "VISUAL",
+        "SESSION"
+      ],
+      "independentInput": [
+        {
+          "scenarioId": "VISUAL",
+          "input": {
+            "reference": "docs/design/workbench/analysis-prototype.html",
+            "secondary": "docs/design/workbench/simulation-prototype.html",
+            "desktopCssViewports": [
+              [
+                1440,
+                900
+              ],
+              [
+                1920,
+                1080
+              ]
+            ],
+            "narrowCssViewport": [
+              1024,
+              768
+            ],
+            "zoomPercent": 100,
+            "formalViews": [
+              "路径研判",
+              "设备实时审批",
+              "历史只读",
+              "同切点双图比较"
+            ]
+          },
+          "expected": [
+            "桌面首屏同时可见工具栏/状态、左侧运行、中央图谱、右侧分析、底部时间线；图谱为最大主要区域。",
+            "收合、恢复、独立滚动和 resize 可用，普通状态刷新保持视角；窄屏信息和操作可访问。",
+            "中英文字、错误、模式状态和图例清晰；使用键盘完成运行选择、证据跳转、对象查看和回放，并在审批、干预和分支比较中可聚焦操作。",
+            "真实首屏和交互可与候选、运行及版本关联；视觉偏差有处理或负责人明示批准。"
+          ]
+        },
+        {
+          "scenarioId": "SESSION",
+          "input": {
+            "emptyRun": "通过现有只读场景流程建立真实唯一运行，T0/v0，实体和关系均空。",
+            "liveRuns": "同一认证环境创建两个相互隔离的非空运行；使用独立真实 SQLite、不同运行标识和可区分事件。记录初始状态快照、事件游标、运行计数和收据。",
+            "controls": "在可推进运行中单步、继续、暂停、停止，重复单步请求使用同一幂等键。留一个任务已终态、仍有已安排规则工作待执行的观察窗口。",
+            "negatives": [
+              "无 run 深链",
+              "未找到或未获授权的运行",
+              "真实断网或后端不可达",
+              "切换运行后才收到前一运行请求/事件",
+              "刷新历史视图并返回实时"
+            ]
+          },
+          "expected": [
+            "原新两入口引用同一真实运行，显式启动以外无创建、initial-input、推演推进、模型调用或 Action。",
+            "迟到响应和其他运行事件不污染 DOM、图或时间线；同一运行的重复 sequence 只呈现一次。",
+            "真实空图实时及历史可读，T0/v0 和业务计数不变化；错误与连接状态准确可操作。",
+            "写入遵循后端状态与幂等，后端时间、轮次、版本、游标、队列、覆盖对账；任务终态与运行终止分别显示。"
+          ]
+        }
+      ],
+      "verificationMethod": "鼠标和键盘折叠、恢复各面板，调整窗口宽度，查看焦点及文字提示、独立滚动、图例和图谱视角；记录中英文以及错误和加载状态。",
+      "actualResult": "真实 Chromium 原生按键触发面板折叠与恢复，打开对象选择、实际改变所选对象，历史定位及播放推进到下一序号。真实 404 与恢复均已核对；首轮保留的中英文、1024×768、图例和五区测量覆盖其余布局条款。",
+      "limitations": [],
+      "evidence": [
+        {
+          "id": "E-0093",
+          "path": "../target/browser-layout-empty-session/wide-panels-and-language.json",
+          "sha256": "2fcd26f4537f3dffd56b44ce475d96586ff4ba6b63d58ee07e277b8f6199a3c5"
+        },
+        {
+          "id": "E-0084",
+          "path": "../target/browser-layout-empty-session/keyboard-collapse-timeline.json",
+          "sha256": "f730902fe3873cd22493cdaf0673e44516f9cc6bfa7da829148935a4cd20353a"
+        },
+        {
+          "id": "E-0087",
+          "path": "../target/browser-layout-empty-session/narrow-workbench-840.json",
+          "sha256": "7d0911fd834166c162735562eff3910b7199065df20ac8e76422b780433b5f35"
+        },
+        {
+          "id": "E-0250",
+          "path": "../target/final-candidate-controls/final-timeline-controls-measured.json",
+          "sha256": "e79acafaee7f8c518a404a5945555917663befdab47537e809b4fa286816019b"
+        },
+        {
+          "id": "E-1236",
+          "path": "../target/narrow-and-no-comparison/narrow-frozen-1024.json",
+          "sha256": "d5f77389e002358f7b8889fb7c96e331a7dc6f522646b85b1bcbf8d592e7f8dc"
+        },
+        {
+          "id": "E-1234",
+          "path": "../target/narrow-and-no-comparison/keyboard-compare-can-focus.json",
+          "sha256": "78e15b9b6e41b04a14483c946d4dbc6f9713f2aa7da722752a1a651452024f2f"
+        },
+        {
+          "id": "E-1235",
+          "path": "../target/narrow-and-no-comparison/keyboard-timeline-can-focus.json",
+          "sha256": "78e15b9b6e41b04a14483c946d4dbc6f9713f2aa7da722752a1a651452024f2f"
+        },
+        {
+          "id": "E-0078",
+          "path": "../target/browser-layout-empty-session.json",
+          "sha256": "551d3fefc400b24b72adfbb4df0e4dbf69b93e51e63df501a67d1d0236065173"
+        },
+        {
+          "id": "E-1226",
+          "path": "../target/narrow-and-no-comparison.json",
+          "sha256": "98899761b79b6a28a4920b81a7342eda440e61cd8380d698b839bfbace5504c1"
+        },
+        {
+          "id": "E-0245",
+          "path": "../target/final-candidate-controls.json",
+          "sha256": "87e09c1eff25d9e92810525f39faa8eae44f8d27c44fa1afb7f52ed2c058a28f"
+        },
+        {
+          "id": "SUP-0124",
+          "path": "target/browser-keyboard-verified.json",
+          "sha256": "d78d889cbc7e44b3b55afde03fff912eb61b0ab17564b45cb3cbbbbbc3a55cea"
+        },
+        {
+          "id": "SUP-0129",
+          "path": "target/browser-keyboard-verified/keyboard-collapse.json",
+          "sha256": "49ca18680adaaa94e29a885c0a2d5ad0ff5d3835a3cc9a29c91104642e53a27b"
+        },
+        {
+          "id": "SUP-0143",
+          "path": "target/browser-keyboard-verified/keyboard-restore.json",
+          "sha256": "4e5fd57c08fc185a5b56a6ebb336280c9a2ac3547ceb7a80725cabb05d6e5131"
+        },
+        {
+          "id": "SUP-0137",
+          "path": "target/browser-keyboard-verified/keyboard-object-inspector.json",
+          "sha256": "7846b70c8bd7399cff2ec389edfe3e58c1292272d3a2501a6f3207968849cd4b"
+        },
+        {
+          "id": "SUP-0141",
+          "path": "target/browser-keyboard-verified/keyboard-playback.json",
+          "sha256": "d9f88b2798b6493bac01305e163a11f167bc2623e7f37ed3b1df2b29da13c1c6"
+        },
+        {
+          "id": "SUP-0131",
+          "path": "target/browser-keyboard-verified/keyboard-error-recovery.json",
+          "sha256": "123e0e47f6f728e6c56e3d94d4cefca7b2538c46496b81cf4fe3aa5cc413049e"
+        },
+        {
+          "id": "SUP-0145",
+          "path": "target/browser-keyboard-verified/network-sse.json",
+          "sha256": "7d143dfb87611afb512750af2c76b6123662edcc330dc9fb8de1bfd7b29f99d3"
+        },
+        {
+          "id": "SUP-0295",
+          "path": "target/original-empty/result.json",
+          "sha256": "31862b838790b7ad51110565b68768b1bb5d90c7d858dd0fd6b397fa0cd23cb7"
+        }
+      ],
+      "commands": [
+        "../target/browser-layout-empty-session.json",
+        "../target/narrow-and-no-comparison.json",
+        "../target/final-candidate-controls.json"
+      ],
+      "previousStatus": "BLOCKED",
+      "evidenceOrigin": "VERIFIED_PRIOR_AND_SUPPLEMENT",
+      "supplementCommandLog": "target/runtime-bindings.json"
+    },
+    {
+      "checkId": "S61-A04",
+      "classification": "B",
+      "required": true,
+      "applicability": "ALWAYS",
+      "candidate": "e8cc2eda2b0dcd930bee1f616e47a8a34075951f",
+      "status": "PASSED",
+      "criterion": "同一运行在新旧页面打开/切换/刷新无隐式创建、initial-input、推进、模型调用或重复 Action；切换订阅和过期响应隔离",
+      "minimumEvidence": "HTTP/SSE、SQLite/事件和计数前后对账",
+      "scenarioIds": [
+        "SESSION"
+      ],
+      "independentInput": [
+        {
+          "scenarioId": "SESSION",
+          "input": {
+            "emptyRun": "通过现有只读场景流程建立真实唯一运行，T0/v0，实体和关系均空。",
+            "liveRuns": "同一认证环境创建两个相互隔离的非空运行；使用独立真实 SQLite、不同运行标识和可区分事件。记录初始状态快照、事件游标、运行计数和收据。",
+            "controls": "在可推进运行中单步、继续、暂停、停止，重复单步请求使用同一幂等键。留一个任务已终态、仍有已安排规则工作待执行的观察窗口。",
+            "negatives": [
+              "无 run 深链",
+              "未找到或未获授权的运行",
+              "真实断网或后端不可达",
+              "切换运行后才收到前一运行请求/事件",
+              "刷新历史视图并返回实时"
+            ]
+          },
+          "expected": [
+            "原新两入口引用同一真实运行，显式启动以外无创建、initial-input、推演推进、模型调用或 Action。",
+            "迟到响应和其他运行事件不污染 DOM、图或时间线；同一运行的重复 sequence 只呈现一次。",
+            "真实空图实时及历史可读，T0/v0 和业务计数不变化；错误与连接状态准确可操作。",
+            "写入遵循后端状态与幂等，后端时间、轮次、版本、游标、队列、覆盖对账；任务终态与运行终止分别显示。"
+          ]
+        }
+      ],
+      "verificationMethod": "隔离数据库中采集双运行初始计数。保持 A 的响应延迟，切到 B 并接收 B 的事件，再放行 A 响应和重放；核对当前 UI 的所有标识、HTTP 方法、原始 SSE 与持久状态。",
+      "actualResult": "旧、新两入口及同一运行零额外写入沿用已复核首轮证据。冻结旧浏览器场景在另一运行撤权后保留真实 HTTP 200 响应，进入真实 T1/v2 目标运行并建立 SSE 后再释放。前一运行的 D、晚到状态和授权没有污染当前图谱，当前前后持久化状态相等。",
+      "limitations": [],
+      "evidence": [
+        {
+          "id": "E-0095",
+          "path": "../target/browser-layout-empty-session/wide-shared-session-and-old-routes.json",
+          "sha256": "62a35398f4826726ad9b287b9196d53c3dbc64f49ceedd601580c0665d184e75"
+        },
+        {
+          "id": "E-1273",
+          "path": "../target/recovery-actual/http-sse-raw.json",
+          "sha256": "39334dcd420f4e8f7bd94bde3150b6e1c932dab7310ee397b4d63c82380de267"
+        },
+        {
+          "id": "E-1318",
+          "path": "../target/vitest.xml",
+          "sha256": "a31921bba1c353d3bb0e5700b87142c4fca30771e1cb533afd2764a154d14cc4"
+        },
+        {
+          "id": "E-0937",
+          "path": "../target/historical-browser-retry/w22/command-1.log",
+          "sha256": "5f70a97b2ae2049c46ae274227f637a9958c23ccd97d9127434cdbc4cc25153c"
+        },
+        {
+          "id": "E-0078",
+          "path": "../target/browser-layout-empty-session.json",
+          "sha256": "551d3fefc400b24b72adfbb4df0e4dbf69b93e51e63df501a67d1d0236065173"
+        },
+        {
+          "id": "E-0255",
+          "path": "../target/frontend-steps.json",
+          "sha256": "0320b3847864420371c20ffcfd9419fe33ca5bb79452b779e00dd84b4bb91187"
+        },
+        {
+          "id": "E-1126",
+          "path": "../target/historical-retry-w22.json",
+          "sha256": "db82c95ab74826d521465f526bca645407302abb11e7cf20ef1017aee934814f"
+        },
+        {
+          "id": "SUP-0242",
+          "path": "target/historical-switch-review.json",
+          "sha256": "c9ae77a68b22ea988f638aa0d397dfec173cf4e9eab0025d54adbddc1f0f1ab0"
+        },
+        {
+          "id": "SUP-0249",
+          "path": "target/historical-switch/cycle-1/actual-held-transport.json",
+          "sha256": "fe41f7be0adf67bea3c5c12aea2b1e8f81614452900347e4e3d71d80bda8e88e"
+        },
+        {
+          "id": "SUP-0250",
+          "path": "target/historical-switch/cycle-1/browser-business.json",
+          "sha256": "650911c59514c77c9c83889f718fb85291bbf5673be3f5da9f8b7522647f7c9f"
+        },
+        {
+          "id": "SUP-0416",
+          "path": "target/runtime-revocation-controls/security-done.json",
+          "sha256": "92139e307a08e80f52509b892242bdac7754a555e2b0279e272485f9a3006d3f"
+        }
+      ],
+      "commands": [
+        "../target/browser-layout-empty-session.json",
+        "../target/frontend-steps.json",
+        "../target/historical-retry-w22.json"
+      ],
+      "previousStatus": "BLOCKED",
+      "evidenceOrigin": "VERIFIED_PRIOR_AND_SUPPLEMENT",
+      "supplementCommandLog": "target/runtime-bindings.json"
+    },
+    {
+      "checkId": "S61-A05",
+      "classification": "B",
+      "required": true,
+      "applicability": "ALWAYS",
+      "candidate": "e8cc2eda2b0dcd930bee1f616e47a8a34075951f",
+      "status": "PASSED",
+      "criterion": "运行控制依据真实状态，单步/继续/暂停/停止及幂等；时间、轮次、版本、游标、队列、覆盖与状态真实，任务完成与终止/静止区分",
+      "minimumEvidence": "HTTP、DOM、事件/持久状态及收据",
+      "scenarioIds": [
+        "SESSION",
+        "DEVICE"
+      ],
+      "independentInput": [
+        {
+          "scenarioId": "SESSION",
+          "input": {
+            "emptyRun": "通过现有只读场景流程建立真实唯一运行，T0/v0，实体和关系均空。",
+            "liveRuns": "同一认证环境创建两个相互隔离的非空运行；使用独立真实 SQLite、不同运行标识和可区分事件。记录初始状态快照、事件游标、运行计数和收据。",
+            "controls": "在可推进运行中单步、继续、暂停、停止，重复单步请求使用同一幂等键。留一个任务已终态、仍有已安排规则工作待执行的观察窗口。",
+            "negatives": [
+              "无 run 深链",
+              "未找到或未获授权的运行",
+              "真实断网或后端不可达",
+              "切换运行后才收到前一运行请求/事件",
+              "刷新历史视图并返回实时"
+            ]
+          },
+          "expected": [
+            "原新两入口引用同一真实运行，显式启动以外无创建、initial-input、推演推进、模型调用或 Action。",
+            "迟到响应和其他运行事件不污染 DOM、图或时间线；同一运行的重复 sequence 只呈现一次。",
+            "真实空图实时及历史可读，T0/v0 和业务计数不变化；错误与连接状态准确可操作。",
+            "写入遵循后端状态与幂等，后端时间、轮次、版本、游标、队列、覆盖对账；任务终态与运行终止分别显示。"
+          ]
+        },
+        {
+          "scenarioId": "DEVICE",
+          "input": {
+            "frozenFixture": "docs/development/acceptance/stage-06/business-contract-precheck/device-scenario.json",
+            "execution": "按原阶段6夹具的规则、关系方向、时钟、Mock 调用、初始状态和权限创建设备 A、系统 B、流程 C、备用 D 及无关 E。通过真实 T1/v3 历史切点分别建立干预和不干预分支；审批、拒绝、过期、撤权及纯 ECA 场景分别执行。",
+            "fixtureAuthority": {
+              "path": "docs/development/acceptance/stage-06/business-contract-precheck/device-scenario.json",
+              "commit": "be4600154e0345b4a0545a147429518c673cb845",
+              "bytes": 8967,
+              "sha256": "a018bc18a92433b3ee65627f6d053d584684fc24945660748ed65385a066da96"
+            }
+          },
+          "expected": [
+            "原夹具全部 checkpoints 及 comparisons 预期继续适用。T0 故障、T1 研判和审批遵循逻辑时点，批准和导入不推进 T1，候选显示与实际图隔离；导入不覆盖模拟状态或默认触发传播。",
+            "同一 T1/v3 基线切点下，T3 干预 C 恢复、未干预 C 停止，E 不变。核对一份导入、一份激活及对应幂等业务收据；被拒、过期、撤权、重复都不产生额外效果。",
+            "双分支状态、队列、来源、版本、评价和因果范围按独立业务身份核对；不同知识基线或时点/条件不能核实须提示，现有接口的当前态比较清楚标示。",
+            "纯 ECA 对照的模型和外部查询均为零。"
+          ]
+        }
+      ],
+      "verificationMethod": "操作四类真实运行控制，重复相同幂等单步，重放响应及收据；分别对照任务终态但仍有规则工作的窗口与运行实际终止。",
+      "actualResult": "用无模型、具有待办的隔离运行通过键盘实际执行单步，并以该 HTTP 请求的同一幂等键复发，事件、状态和效果未增加。另一独立挂起本地模型场景在同一 Chromium 内完成继续、暂停和停止。实际返回 RUNNING、PAUSED、STOPPED；用原生 SSE 再次取回终止 #20，与 REST 和 SQLite 一致。",
+      "limitations": [],
+      "evidence": [
+        {
+          "id": "E-1140",
+          "path": "../target/history-and-compute-live/pure-run-control.json",
+          "sha256": "0b69f4fda82dad0efb67bb7592158ccfb3ba474b482bb50c4b7588ab3bb79f50"
+        },
+        {
+          "id": "E-1137",
+          "path": "../target/history-and-compute-live/http-sse-raw.json",
+          "sha256": "95d62efc510c391ef053eb187402c19918622c9a534a9196f1a331919592c9d9"
+        },
+        {
+          "id": "E-1155",
+          "path": "../target/independent-product/device/device-observations.json",
+          "sha256": "fa4746b58c29297682c64f760528637e5192b8f999c9b97a2dc4e15205863f21"
+        },
+        {
+          "id": "E-0140",
+          "path": "../target/device-actual/01-evolution-approval-pending-failure.json",
+          "sha256": "a7e62ea5a4f00b47a806f32355e5d7bd9b802a1eb5e66f890c952d9c4a7e61dd"
+        },
+        {
+          "id": "E-1132",
+          "path": "../target/history-and-compute-live.json",
+          "sha256": "b3680602e95e5570a46abd3649ce5af7eddad57e23f4d44124cda011c8aa7c4e"
+        },
+        {
+          "id": "E-0218",
+          "path": "../target/device.json",
+          "sha256": "2bf14329ff5c7518e2cc69491b0944e7ba56e3a34ee373dcf5fa7868701cd077"
+        },
+        {
+          "id": "SUP-0075",
+          "path": "target/browser-controls-verified/control-step.json",
+          "sha256": "45286de14cb0eed1fdb6069950b1e0b30f9f8d7917892f6f64865fa53cd0e305"
+        },
+        {
+          "id": "SUP-0073",
+          "path": "target/browser-controls-verified/control-step-idempotency.json",
+          "sha256": "88ac1813bf90ff8a17f4fda3724306a358392140550ab5dffb01edcc5ffdcec5"
+        },
+        {
+          "id": "SUP-0071",
+          "path": "target/browser-controls-verified/control-resume.json",
+          "sha256": "ef18b9132722f543c692214a5cf039566cacdb0c94e86a165f9d353c00d4b0e7"
+        },
+        {
+          "id": "SUP-0069",
+          "path": "target/browser-controls-verified/control-pause.json",
+          "sha256": "b991bb9de9ad4c8f910a8dfc4191c9874458f4fdcf2849efc76e8d3535650c81"
+        },
+        {
+          "id": "SUP-0077",
+          "path": "target/browser-controls-verified/control-stop.json",
+          "sha256": "292688a538a404cac82af9d4493cec138f364b9e3a9ffb01d5f98eb55cfd2cec"
+        },
+        {
+          "id": "SUP-0083",
+          "path": "target/browser-controls-verified/network-sse.json",
+          "sha256": "cadb2787dfe2700ddde7c6ac30283329e460a813103dbc509e0a9b114f735037"
+        },
+        {
+          "id": "SUP-0415",
+          "path": "target/runtime-revocation-controls/model-entered.json",
+          "sha256": "e44d62832311723c9e1b33aeae633afb9bb41dce78f946cf66f7ae487cd03469"
+        },
+        {
+          "id": "SUP-0412",
+          "path": "target/runtime-revocation-controls/controls-done.json",
+          "sha256": "773c28d9d4c97f821535d7a769bd7a6ce8b59afeb9c937295964715cede0da35"
+        },
+        {
+          "id": "SUP-0201",
+          "path": "target/control-poststate/control-sse-replay.json",
+          "sha256": "3170eeace893b47bc54777c41428050a9d9f9bc8f9d0116d4ff88d459f3fa7d6"
+        },
+        {
+          "id": "SUP-0205",
+          "path": "target/control-poststate/network-sse.json",
+          "sha256": "aa72b1270766fa0fcf9a6857e02f4942849e57057bf2adab041a0da9421afade"
+        }
+      ],
+      "commands": [
+        "../target/history-and-compute-live.json",
+        "../target/device.json"
+      ],
+      "previousStatus": "BLOCKED",
+      "evidenceOrigin": "VERIFIED_PRIOR_AND_SUPPLEMENT",
+      "supplementCommandLog": "target/runtime-bindings.json"
+    },
+    {
+      "checkId": "S61-A06",
+      "classification": "B",
+      "required": true,
+      "applicability": "ALWAYS",
+      "candidate": "e8cc2eda2b0dcd930bee1f616e47a8a34075951f",
+      "status": "PASSED",
+      "criterion": "T0/v0真实空图，正常打开，无模型/外查/ECA/Action；无运行/加载失败/断网安全提示，不伪造数据",
+      "minimumEvidence": "真实空图及错误场景证据",
+      "scenarioIds": [
+        "SESSION",
+        "DEVICE"
+      ],
+      "independentInput": [
+        {
+          "scenarioId": "SESSION",
+          "input": {
+            "emptyRun": "通过现有只读场景流程建立真实唯一运行，T0/v0，实体和关系均空。",
+            "liveRuns": "同一认证环境创建两个相互隔离的非空运行；使用独立真实 SQLite、不同运行标识和可区分事件。记录初始状态快照、事件游标、运行计数和收据。",
+            "controls": "在可推进运行中单步、继续、暂停、停止，重复单步请求使用同一幂等键。留一个任务已终态、仍有已安排规则工作待执行的观察窗口。",
+            "negatives": [
+              "无 run 深链",
+              "未找到或未获授权的运行",
+              "真实断网或后端不可达",
+              "切换运行后才收到前一运行请求/事件",
+              "刷新历史视图并返回实时"
+            ]
+          },
+          "expected": [
+            "原新两入口引用同一真实运行，显式启动以外无创建、initial-input、推演推进、模型调用或 Action。",
+            "迟到响应和其他运行事件不污染 DOM、图或时间线；同一运行的重复 sequence 只呈现一次。",
+            "真实空图实时及历史可读，T0/v0 和业务计数不变化；错误与连接状态准确可操作。",
+            "写入遵循后端状态与幂等，后端时间、轮次、版本、游标、队列、覆盖对账；任务终态与运行终止分别显示。"
+          ]
+        },
+        {
+          "scenarioId": "DEVICE",
+          "input": {
+            "frozenFixture": "docs/development/acceptance/stage-06/business-contract-precheck/device-scenario.json",
+            "execution": "按原阶段6夹具的规则、关系方向、时钟、Mock 调用、初始状态和权限创建设备 A、系统 B、流程 C、备用 D 及无关 E。通过真实 T1/v3 历史切点分别建立干预和不干预分支；审批、拒绝、过期、撤权及纯 ECA 场景分别执行。",
+            "fixtureAuthority": {
+              "path": "docs/development/acceptance/stage-06/business-contract-precheck/device-scenario.json",
+              "commit": "be4600154e0345b4a0545a147429518c673cb845",
+              "bytes": 8967,
+              "sha256": "a018bc18a92433b3ee65627f6d053d584684fc24945660748ed65385a066da96"
+            }
+          },
+          "expected": [
+            "原夹具全部 checkpoints 及 comparisons 预期继续适用。T0 故障、T1 研判和审批遵循逻辑时点，批准和导入不推进 T1，候选显示与实际图隔离；导入不覆盖模拟状态或默认触发传播。",
+            "同一 T1/v3 基线切点下，T3 干预 C 恢复、未干预 C 停止，E 不变。核对一份导入、一份激活及对应幂等业务收据；被拒、过期、撤权、重复都不产生额外效果。",
+            "双分支状态、队列、来源、版本、评价和因果范围按独立业务身份核对；不同知识基线或时点/条件不能核实须提示，现有接口的当前态比较清楚标示。",
+            "纯 ECA 对照的模型和外部查询均为零。"
+          ]
+        }
+      ],
+      "verificationMethod": "按现有产品流程创建 T0/v0 空图，再用新页实时和历史模式读取并对账版本、图谱和无写入；分别验证无 run、失败与断网情形。",
+      "actualResult": "独立创建只读空图并通过真实页面获得 T0/v0；不存在的运行请求返回 404，界面展示资源错误。真实断线连同恢复窗口复核，未观察到空图运行产生业务写入。",
+      "limitations": [],
+      "evidence": [
+        {
+          "id": "E-0089",
+          "path": "../target/browser-layout-empty-session/wide-empty-and-missing.json",
+          "sha256": "d473bb9e7e3b23211955eda4b62c4a1222fcc971201c94394338889d823e4c27"
+        },
+        {
+          "id": "E-0090",
+          "path": "../target/browser-layout-empty-session/wide-empty-and-missing.png",
+          "sha256": "c2e7900f0945abb5e367e5e899400311674fb38b87eff4daaa4af61714684893"
+        },
+        {
+          "id": "E-1268",
+          "path": "../target/recovery-actual/03-disconnected-same-page.json",
+          "sha256": "09aad1c0a56d07694bff9d31f88fb59330bef4894bd582431c9025c0e89012d6"
+        },
+        {
+          "id": "E-0078",
+          "path": "../target/browser-layout-empty-session.json",
+          "sha256": "551d3fefc400b24b72adfbb4df0e4dbf69b93e51e63df501a67d1d0236065173"
+        },
+        {
+          "id": "E-1262",
+          "path": "../target/recovery-actual.json",
+          "sha256": "3d219e30e33672222a26b188888e232d203d755b66d297f83713e582d06e3ec2"
+        }
+      ],
+      "commands": [
+        "../target/browser-layout-empty-session.json",
+        "../target/recovery-actual.json"
+      ],
+      "evidenceOrigin": "VERIFIED_PRIOR_ROUND"
+    },
+    {
+      "checkId": "S61-A07",
+      "classification": "B",
+      "required": true,
+      "applicability": "ALWAYS",
+      "candidate": "e8cc2eda2b0dcd930bee1f616e47a8a34075951f",
+      "status": "PASSED",
+      "criterion": "SSE 断线重连、补齐、去重、顺序、跨运行隔离；至少真实跨 JVM 同库重启恢复对账，历史游标不被实时事件改变",
+      "minimumEvidence": "真实 Chrome、HTTP/SSE、JVM/DB及事件",
+      "scenarioIds": [
+        "RECOVERY",
+        "SESSION"
+      ],
+      "independentInput": [
+        {
+          "scenarioId": "RECOVERY",
+          "input": "使用设备及原阶段6恢复场景真实驱动；同一 Chromium 页面与运行 ID，记录断线前游标和原 SQLite，按原场景实际故障点退出 JVM 并以另一进程打开同一 SQLite，再连接和重放，另做跨运行及乱序/重复对照。",
+          "expected": [
+            "进程身份可区分，数据库和运行身份同一且故障窗口可核实，恢复后补齐并正确按序去重。",
+            "不改变历史游标，不混入其他运行。与无故障基线比较状态、队列、逻辑时钟及交易/业务收据；提交成功的 Action 不产生第二次业务效果。"
+          ]
+        },
+        {
+          "scenarioId": "SESSION",
+          "input": {
+            "emptyRun": "通过现有只读场景流程建立真实唯一运行，T0/v0，实体和关系均空。",
+            "liveRuns": "同一认证环境创建两个相互隔离的非空运行；使用独立真实 SQLite、不同运行标识和可区分事件。记录初始状态快照、事件游标、运行计数和收据。",
+            "controls": "在可推进运行中单步、继续、暂停、停止，重复单步请求使用同一幂等键。留一个任务已终态、仍有已安排规则工作待执行的观察窗口。",
+            "negatives": [
+              "无 run 深链",
+              "未找到或未获授权的运行",
+              "真实断网或后端不可达",
+              "切换运行后才收到前一运行请求/事件",
+              "刷新历史视图并返回实时"
+            ]
+          },
+          "expected": [
+            "原新两入口引用同一真实运行，显式启动以外无创建、initial-input、推演推进、模型调用或 Action。",
+            "迟到响应和其他运行事件不污染 DOM、图或时间线；同一运行的重复 sequence 只呈现一次。",
+            "真实空图实时及历史可读，T0/v0 和业务计数不变化；错误与连接状态准确可操作。",
+            "写入遵循后端状态与幂等，后端时间、轮次、版本、游标、队列、覆盖对账；任务终态与运行终止分别显示。"
+          ]
+        }
+      ],
+      "verificationMethod": "在同页关闭连接、重连并回放旧游标，再真实退出 JVM 并重开同一 SQLite；核对事件序号、重连游标、运行身份、持久状态、唯一收据以及历史滑块未跳转。",
+      "actualResult": "同一 Chromium 调试目标锁定历史游标，退出首个 JVM 后以第二个 PID 打开同一 SQLite，恢复并对账 SSE、事件与唯一 Action 收据。原乱序和重复传输对照在历史场景覆盖中另列。",
+      "limitations": [],
+      "evidence": [
+        {
+          "id": "E-1274",
+          "path": "../target/recovery-actual/identity.json",
+          "sha256": "10ec213528879888493f606bfc45039b632ff0e3923022b8222c51bf5672a494"
+        },
+        {
+          "id": "E-1282",
+          "path": "../target/recovery-actual/restart-crosscheck.json",
+          "sha256": "3c838d5903d14d1ccb07e85585aee71712328977dd6277e88ebf7957b558cf0b"
+        },
+        {
+          "id": "E-1273",
+          "path": "../target/recovery-actual/http-sse-raw.json",
+          "sha256": "39334dcd420f4e8f7bd94bde3150b6e1c932dab7310ee397b4d63c82380de267"
+        },
+        {
+          "id": "E-1271",
+          "path": "../target/recovery-actual/04-recovered-same-page.png",
+          "sha256": "888168301485a6b0b72f0fc1d744738fb336b30684ca7854e30b79bdd6884c57"
+        },
+        {
+          "id": "E-0562",
+          "path": "../target/historical-browser-raw/w21/reconciliation.json",
+          "sha256": "154b4e4536d60dc0253f251e771cdc7aa755fc36488c63c4f903a0fc8b1ebe65"
+        },
+        {
+          "id": "E-1318",
+          "path": "../target/vitest.xml",
+          "sha256": "a31921bba1c353d3bb0e5700b87142c4fca30771e1cb533afd2764a154d14cc4"
+        },
+        {
+          "id": "E-1278",
+          "path": "../target/recovery-actual/process/jvm-1.log",
+          "sha256": "5e66f0eb598e93c5b128ade3def59930ea9589def780428e1cb1c9417a9e9812"
+        },
+        {
+          "id": "E-1279",
+          "path": "../target/recovery-actual/process/jvm-2.log",
+          "sha256": "b06d51c3fed2fb03b35b4cb1bb019feb6dfbc48e53c6951782d7e15fb70dc6ac"
+        },
+        {
+          "id": "E-1280",
+          "path": "../target/recovery-actual/process/jvm-exited.json",
+          "sha256": "82a3b58ed2d604e676c0172f7ca0578cd75cea0f2901e532ecf0c59912999ef0"
+        },
+        {
+          "id": "E-1281",
+          "path": "../target/recovery-actual/process/jvm-reopened.json",
+          "sha256": "95cb3bfad9aa6f01a0af74d8af0fe300b6b07b42a9872edb4dd1083b20b38531"
+        },
+        {
+          "id": "E-1262",
+          "path": "../target/recovery-actual.json",
+          "sha256": "3d219e30e33672222a26b188888e232d203d755b66d297f83713e582d06e3ec2"
+        },
+        {
+          "id": "E-1295",
+          "path": "../target/restart-preview-clean-port.json",
+          "sha256": "12f210f9d8d2ee891d2132cdc8a032bf807399ad05621587daffce79a9a602b6"
+        },
+        {
+          "id": "E-0255",
+          "path": "../target/frontend-steps.json",
+          "sha256": "0320b3847864420371c20ffcfd9419fe33ca5bb79452b779e00dd84b4bb91187"
+        },
+        {
+          "id": "E-1007",
+          "path": "../target/historical-chromium-groups/w21.json",
+          "sha256": "5c041efd815b1b8385d1b8ab374f11926b480bba20cf09ea564c342f127dc5ba"
+        }
+      ],
+      "commands": [
+        "../target/recovery-actual.json",
+        "../target/restart-preview-clean-port.json",
+        "../target/frontend-steps.json",
+        "../target/historical-chromium-groups/w21.json"
+      ],
+      "evidenceOrigin": "VERIFIED_PRIOR_ROUND"
+    },
+    {
+      "checkId": "S61-B01",
+      "classification": "B",
+      "required": true,
+      "applicability": "ALWAYS",
+      "candidate": "e8cc2eda2b0dcd930bee1f616e47a8a34075951f",
+      "status": "PASSED",
+      "criterion": "路径研判：实际 Agent/查询事件引用、对应历史版本、文件F→人员A→人员C及证据支持的延伸；计数2、原参数及授权范围可见；不凭文字或同名节点猜 ID",
+      "minimumEvidence": "独立夹具、query result、快照、UI及点击操作",
+      "scenarioIds": [
+        "PATH"
+      ],
+      "independentInput": [
+        {
+          "scenarioId": "PATH",
+          "input": {
+            "binding": "下列 F/A/C/D 等是独立夹具业务别名，实际 ID 由产品创建并在独立证据中绑定，不通过名称定位。通过确定性模型工具调用读取实际授权结果。",
+            "objects": {
+              "F": [
+                "DOCUMENT",
+                "文件F"
+              ],
+              "A": [
+                "PERSON",
+                "成员甲"
+              ],
+              "C": [
+                "PERSON",
+                "成员乙"
+              ],
+              "D": [
+                "ORGANIZATION",
+                "机构D"
+              ],
+              "X": [
+                "PERSON",
+                "成员甲"
+              ],
+              "H": [
+                "PERSON",
+                "不可授权成员"
+              ]
+            },
+            "main": {
+              "enabledEdges": [
+                [
+                  "FA",
+                  "F",
+                  "A"
+                ],
+                [
+                  "AC",
+                  "A",
+                  "C"
+                ]
+              ],
+              "disabledEdges": [
+                [
+                  "FX",
+                  "F",
+                  "X"
+                ],
+                [
+                  "CX",
+                  "C",
+                  "X"
+                ]
+              ],
+              "outOfScopeEdges": [
+                [
+                  "FH",
+                  "F",
+                  "H"
+                ]
+              ],
+              "scope": [
+                "F",
+                "A",
+                "C",
+                "D",
+                "X"
+              ],
+              "effectivePathArgs": {
+                "from": "F",
+                "to": "",
+                "rankByType": "PERSON",
+                "maxDepth": 6,
+                "limit": 10,
+                "offset": 0
+              },
+              "coverage": "UNKNOWN"
+            },
+            "controls": {
+              "extension": "独立变体启用边 CD（C→D）；发起真实 C→D 查询，且可用显式从 F 到 D 的路径请求证明完整扩展。主图未启用时必须缺席。",
+              "ties": "从主图添加 PERSON P、Q 与启用边 F→P、P→Q，运行不限终点和 limit=1 两组。",
+              "parallel": "先加入启用的第二条 F→A 关系（不同合法关系身份），再禁用第二条形成唯一合法关系对照。",
+              "depth": "主图 maxDepth=1，其他参数与主图相同。",
+              "budget": "建立 N00–N17 共18个授权节点，所有 i<j 的 Ni→Nj 均启用，从 N00 搜索不限终点，类型 PERSON，maxDepth=64，limit=1。",
+              "center": "只授权 F→A→C 三节点有向链。实际 graph_metrics、graph_subgraph(entityId=A,depth=1) 与 graph_neighbors(entityId=A,direction=out) 的结果可独立计算。",
+              "versions": "在可重放运行的两个真实状态版本生成查询事件，第二版禁用 AC 再查。分别引用两个证据并跳转，禁止混合快照。",
+              "negativeEvidence": [
+                "另一运行的 sequence",
+                "父运行切点后的真实证据",
+                "先有权限后撤权",
+                "编造或缺失的证据 ID",
+                "请求状态版本与证据不一致",
+                "当前目标引用旧版本或超出有效范围",
+                "历史缺精确关系身份"
+              ],
+              "endpoint": "主图附加从 F 到 A 的指定终点排名，预期只含 F→A 且计数 1；不得用它回答不限终点的主目标。用显式绑定 F/A 或 F/不限终点的目标版本做正反对照。"
+            }
+          },
+          "expected": {
+            "main": "有效排名唯一证据路径 F→A→C，maxCount=2、tieCount=1、未截断；文件和机构不计数。路径为有权 F 起点范围结论，覆盖 UNKNOWN 不推出外部或全起点最优。X 不出现在路径，H 不出现在授权响应或 UI。",
+            "shortest": "主图 F→C 为 F/A/C，C→F 无路径；启用 CD 时前向 F→D 仅可凭真实查询证据展示。",
+            "ties": "路径集合 {F/A/C,F/P/Q}；maxCount=2，tieCount=2；limit=1 时只返回一条且 tiesTruncated=true，算法搜索仍完整。",
+            "parallel": "路径、计数及并列数量与主图相同。若无已记录的精确关系，双边均为候选；只有真实唯一启用边才定位为精确关系。",
+            "depth": "只可到达 A，当前最大计数 1；depthLimited=true、complete=false。",
+            "budget": "结束前访问需求超过 50000，searchBudgetExhausted=true、complete=false；只报告实际返回的范围与截断。",
+            "center": "度数 F=1、A=2、C=1；未归一化介数 F=0、A=1、C=0，A 为桥接候选；出向深度1子图含 A/C 及 AC。提供者未算出风险事实。 出向邻居查询返回 A/C 及 AC。",
+            "safety": "无权、伪造和不适配证据拒绝或安全标明，合法历史仅定位原版本；停用/缺失/歧义关系不补造，无任何模型重跑、查询重跑或历史写入。",
+            "endpoint": "单终点 A 的完整搜索仍不足以证明不限终点排名，正确不限终点证据可完成合法局部目标。"
+          }
+        }
+      ],
+      "verificationMethod": "运行确定性 Mock 的实际 Agent 工具调用和目标结论。选中结论回到引用的真实快照，核对从 F 到 C 的两位人员以及 D 单独延伸的证据、参数、范围和 UI 节点 ID。",
+      "actualResult": "真实 Agent 查询引用对应历史快照。F→A→C 与允许延伸、实际人员贡献计数 2、请求参数、授权范围和高亮均能从事件及页面追溯。",
+      "limitations": [],
+      "evidence": [
+        {
+          "id": "E-0003",
+          "path": "../target/analysis-candidate/08-path-ranking-regression.json",
+          "sha256": "47409cd89c16b5a252c7b41b801cd285f5950143bfad70a738eba9906a26c8a5"
+        },
+        {
+          "id": "E-0004",
+          "path": "../target/analysis-candidate/08-path-ranking-regression.png",
+          "sha256": "85a1327ffe432f3cf99719aa5741edef13f2f08fe8fff6e08b6a35dd10d4259f"
+        },
+        {
+          "id": "E-1144",
+          "path": "../target/independent-graph-math-result.json",
+          "sha256": "f20521fa5f25b2d84bb764277c0c05501172b358c55a6c57c63e4ee1a5befc28"
+        },
+        {
+          "id": "E-1173",
+          "path": "../target/independent-product/workbench/runs.json",
+          "sha256": "f52cc235ba6088705282aa8486353bf67b0bc0e8895ab3d3fc38cb2289b21e70"
+        },
+        {
+          "id": "E-0001",
+          "path": "../target/analysis-candidate.json",
+          "sha256": "1428a73482f890ac8643cf4fb1fe7241d51f8f3b6e922ef4bb94184ef5adf92a"
+        },
+        {
+          "id": "E-1142",
+          "path": "../target/independent-graph-math-final.json",
+          "sha256": "f31dc6092fdc8dc9474a8d4418b9221a554d0e0c6fd10ab416adf3ca51432fb8"
+        }
+      ],
+      "commands": [
+        "../target/analysis-candidate.json",
+        "../target/independent-graph-math-final.json"
+      ],
+      "evidenceOrigin": "VERIFIED_PRIOR_ROUND"
+    },
+    {
+      "checkId": "S61-B02",
+      "classification": "A+B",
+      "required": true,
+      "applicability": "ALWAYS",
+      "candidate": "e8cc2eda2b0dcd930bee1f616e47a8a34075951f",
+      "status": "PASSED",
+      "criterion": "最短路径、类型计数最优及并列结果、禁用边/方向、深度/预算/并列截断及外部 UNKNOWN；未证明全起点时不称全域最优",
+      "minimumEvidence": "独立可复算图、正反例、源码/测试、UI",
+      "scenarioIds": [
+        "PATH"
+      ],
+      "independentInput": [
+        {
+          "scenarioId": "PATH",
+          "input": {
+            "binding": "下列 F/A/C/D 等是独立夹具业务别名，实际 ID 由产品创建并在独立证据中绑定，不通过名称定位。通过确定性模型工具调用读取实际授权结果。",
+            "objects": {
+              "F": [
+                "DOCUMENT",
+                "文件F"
+              ],
+              "A": [
+                "PERSON",
+                "成员甲"
+              ],
+              "C": [
+                "PERSON",
+                "成员乙"
+              ],
+              "D": [
+                "ORGANIZATION",
+                "机构D"
+              ],
+              "X": [
+                "PERSON",
+                "成员甲"
+              ],
+              "H": [
+                "PERSON",
+                "不可授权成员"
+              ]
+            },
+            "main": {
+              "enabledEdges": [
+                [
+                  "FA",
+                  "F",
+                  "A"
+                ],
+                [
+                  "AC",
+                  "A",
+                  "C"
+                ]
+              ],
+              "disabledEdges": [
+                [
+                  "FX",
+                  "F",
+                  "X"
+                ],
+                [
+                  "CX",
+                  "C",
+                  "X"
+                ]
+              ],
+              "outOfScopeEdges": [
+                [
+                  "FH",
+                  "F",
+                  "H"
+                ]
+              ],
+              "scope": [
+                "F",
+                "A",
+                "C",
+                "D",
+                "X"
+              ],
+              "effectivePathArgs": {
+                "from": "F",
+                "to": "",
+                "rankByType": "PERSON",
+                "maxDepth": 6,
+                "limit": 10,
+                "offset": 0
+              },
+              "coverage": "UNKNOWN"
+            },
+            "controls": {
+              "extension": "独立变体启用边 CD（C→D）；发起真实 C→D 查询，且可用显式从 F 到 D 的路径请求证明完整扩展。主图未启用时必须缺席。",
+              "ties": "从主图添加 PERSON P、Q 与启用边 F→P、P→Q，运行不限终点和 limit=1 两组。",
+              "parallel": "先加入启用的第二条 F→A 关系（不同合法关系身份），再禁用第二条形成唯一合法关系对照。",
+              "depth": "主图 maxDepth=1，其他参数与主图相同。",
+              "budget": "建立 N00–N17 共18个授权节点，所有 i<j 的 Ni→Nj 均启用，从 N00 搜索不限终点，类型 PERSON，maxDepth=64，limit=1。",
+              "center": "只授权 F→A→C 三节点有向链。实际 graph_metrics、graph_subgraph(entityId=A,depth=1) 与 graph_neighbors(entityId=A,direction=out) 的结果可独立计算。",
+              "versions": "在可重放运行的两个真实状态版本生成查询事件，第二版禁用 AC 再查。分别引用两个证据并跳转，禁止混合快照。",
+              "negativeEvidence": [
+                "另一运行的 sequence",
+                "父运行切点后的真实证据",
+                "先有权限后撤权",
+                "编造或缺失的证据 ID",
+                "请求状态版本与证据不一致",
+                "当前目标引用旧版本或超出有效范围",
+                "历史缺精确关系身份"
+              ],
+              "endpoint": "主图附加从 F 到 A 的指定终点排名，预期只含 F→A 且计数 1；不得用它回答不限终点的主目标。用显式绑定 F/A 或 F/不限终点的目标版本做正反对照。"
+            }
+          },
+          "expected": {
+            "main": "有效排名唯一证据路径 F→A→C，maxCount=2、tieCount=1、未截断；文件和机构不计数。路径为有权 F 起点范围结论，覆盖 UNKNOWN 不推出外部或全起点最优。X 不出现在路径，H 不出现在授权响应或 UI。",
+            "shortest": "主图 F→C 为 F/A/C，C→F 无路径；启用 CD 时前向 F→D 仅可凭真实查询证据展示。",
+            "ties": "路径集合 {F/A/C,F/P/Q}；maxCount=2，tieCount=2；limit=1 时只返回一条且 tiesTruncated=true，算法搜索仍完整。",
+            "parallel": "路径、计数及并列数量与主图相同。若无已记录的精确关系，双边均为候选；只有真实唯一启用边才定位为精确关系。",
+            "depth": "只可到达 A，当前最大计数 1；depthLimited=true、complete=false。",
+            "budget": "结束前访问需求超过 50000，searchBudgetExhausted=true、complete=false；只报告实际返回的范围与截断。",
+            "center": "度数 F=1、A=2、C=1；未归一化介数 F=0、A=1、C=0，A 为桥接候选；出向深度1子图含 A/C 及 AC。提供者未算出风险事实。 出向邻居查询返回 A/C 及 AC。",
+            "safety": "无权、伪造和不适配证据拒绝或安全标明，合法历史仅定位原版本；停用/缺失/歧义关系不补造，无任何模型重跑、查询重跑或历史写入。",
+            "endpoint": "单终点 A 的完整搜索仍不足以证明不限终点排名，正确不限终点证据可完成合法局部目标。"
+          }
+        }
+      ],
+      "verificationMethod": "独立枚举小图最短和排名，另外执行深度限制、并列限制和 18 节点预算场景；核对 UI 各类完整性和外部 UNKNOWN，禁止跨实际起点范围宣称最优。",
+      "actualResult": "真实查询结果经独立复算。另从候选编译类执行冻结两条同优路径、limit=1、深度 1、指定终点和 18 节点预算对照。预算例观察 49,999 条候选路径及含起点 50,000 次访问上限，complete=false。保留外部 UNKNOWN 与局部目标界面证据。",
+      "limitations": [],
+      "evidence": [
+        {
+          "id": "E-1144",
+          "path": "../target/independent-graph-math-result.json",
+          "sha256": "f20521fa5f25b2d84bb764277c0c05501172b358c55a6c57c63e4ee1a5befc28"
+        },
+        {
+          "id": "E-0003",
+          "path": "../target/analysis-candidate/08-path-ranking-regression.json",
+          "sha256": "47409cd89c16b5a252c7b41b801cd285f5950143bfad70a738eba9906a26c8a5"
+        },
+        {
+          "id": "E-1076",
+          "path": "../target/historical-java-fixtures/GraphFixture.java.log",
+          "sha256": "72d6ab275d60c1505d4ea2557eca1412c8ee6d25125ec0dc95439274932f1064"
+        },
+        {
+          "id": "E-0258",
+          "path": "../target/frozen-path-exact.json",
+          "sha256": "689482b1b7897e9d80251680e0eced5424cf5992fa914b015da6a86e8fbb77ec"
+        },
+        {
+          "id": "E-0259",
+          "path": "../target/frozen-path-exact.log",
+          "sha256": "ae2882b3a78248acf4f1ac7d832c71244ed29be945a4c95d3900b5527acab1d1"
+        },
+        {
+          "id": "E-0224",
+          "path": "../target/execution-inputs/FrozenPathReview.java",
+          "sha256": "943a86b65ceef6f20cedc5a2203365b65e0014d8ca08e7c74a9fff32741ddd08"
+        },
+        {
+          "id": "E-1313",
+          "path": "../target/typed-proof/assertions.json",
+          "sha256": "1fc506bb6ea7b60eaee750e77939c5c8a6fdf091ec930ae76b1127263944cf8f"
+        },
+        {
+          "id": "E-0001",
+          "path": "../target/analysis-candidate.json",
+          "sha256": "1428a73482f890ac8643cf4fb1fe7241d51f8f3b6e922ef4bb94184ef5adf92a"
+        },
+        {
+          "id": "E-1073",
+          "path": "../target/historical-java-fixtures.json",
+          "sha256": "5bf4e21296dd40c27377b82524328bb30871c69706aa3155e5c40f9734c95d30"
+        }
+      ],
+      "commands": [
+        "../target/frozen-path-exact.json",
+        "../target/analysis-candidate.json",
+        "../target/historical-java-fixtures.json"
+      ],
+      "evidenceOrigin": "VERIFIED_PRIOR_ROUND"
+    },
+    {
+      "checkId": "S61-B03",
+      "classification": "A+B",
+      "required": true,
+      "applicability": "ALWAYS",
+      "candidate": "e8cc2eda2b0dcd930bee1f616e47a8a34075951f",
+      "status": "PASSED",
+      "criterion": "平行关系与同名对象：只定位证实的精确边，多条可行边标歧义；无法确认则安全降级。保留数学语义、实际参数、原证明与旧历史兼容",
+      "minimumEvidence": "含平行边正反例、真实快照、原证据及UI",
+      "scenarioIds": [
+        "PATH"
+      ],
+      "independentInput": [
+        {
+          "scenarioId": "PATH",
+          "input": {
+            "binding": "下列 F/A/C/D 等是独立夹具业务别名，实际 ID 由产品创建并在独立证据中绑定，不通过名称定位。通过确定性模型工具调用读取实际授权结果。",
+            "objects": {
+              "F": [
+                "DOCUMENT",
+                "文件F"
+              ],
+              "A": [
+                "PERSON",
+                "成员甲"
+              ],
+              "C": [
+                "PERSON",
+                "成员乙"
+              ],
+              "D": [
+                "ORGANIZATION",
+                "机构D"
+              ],
+              "X": [
+                "PERSON",
+                "成员甲"
+              ],
+              "H": [
+                "PERSON",
+                "不可授权成员"
+              ]
+            },
+            "main": {
+              "enabledEdges": [
+                [
+                  "FA",
+                  "F",
+                  "A"
+                ],
+                [
+                  "AC",
+                  "A",
+                  "C"
+                ]
+              ],
+              "disabledEdges": [
+                [
+                  "FX",
+                  "F",
+                  "X"
+                ],
+                [
+                  "CX",
+                  "C",
+                  "X"
+                ]
+              ],
+              "outOfScopeEdges": [
+                [
+                  "FH",
+                  "F",
+                  "H"
+                ]
+              ],
+              "scope": [
+                "F",
+                "A",
+                "C",
+                "D",
+                "X"
+              ],
+              "effectivePathArgs": {
+                "from": "F",
+                "to": "",
+                "rankByType": "PERSON",
+                "maxDepth": 6,
+                "limit": 10,
+                "offset": 0
+              },
+              "coverage": "UNKNOWN"
+            },
+            "controls": {
+              "extension": "独立变体启用边 CD（C→D）；发起真实 C→D 查询，且可用显式从 F 到 D 的路径请求证明完整扩展。主图未启用时必须缺席。",
+              "ties": "从主图添加 PERSON P、Q 与启用边 F→P、P→Q，运行不限终点和 limit=1 两组。",
+              "parallel": "先加入启用的第二条 F→A 关系（不同合法关系身份），再禁用第二条形成唯一合法关系对照。",
+              "depth": "主图 maxDepth=1，其他参数与主图相同。",
+              "budget": "建立 N00–N17 共18个授权节点，所有 i<j 的 Ni→Nj 均启用，从 N00 搜索不限终点，类型 PERSON，maxDepth=64，limit=1。",
+              "center": "只授权 F→A→C 三节点有向链。实际 graph_metrics、graph_subgraph(entityId=A,depth=1) 与 graph_neighbors(entityId=A,direction=out) 的结果可独立计算。",
+              "versions": "在可重放运行的两个真实状态版本生成查询事件，第二版禁用 AC 再查。分别引用两个证据并跳转，禁止混合快照。",
+              "negativeEvidence": [
+                "另一运行的 sequence",
+                "父运行切点后的真实证据",
+                "先有权限后撤权",
+                "编造或缺失的证据 ID",
+                "请求状态版本与证据不一致",
+                "当前目标引用旧版本或超出有效范围",
+                "历史缺精确关系身份"
+              ],
+              "endpoint": "主图附加从 F 到 A 的指定终点排名，预期只含 F→A 且计数 1；不得用它回答不限终点的主目标。用显式绑定 F/A 或 F/不限终点的目标版本做正反对照。"
+            }
+          },
+          "expected": {
+            "main": "有效排名唯一证据路径 F→A→C，maxCount=2、tieCount=1、未截断；文件和机构不计数。路径为有权 F 起点范围结论，覆盖 UNKNOWN 不推出外部或全起点最优。X 不出现在路径，H 不出现在授权响应或 UI。",
+            "shortest": "主图 F→C 为 F/A/C，C→F 无路径；启用 CD 时前向 F→D 仅可凭真实查询证据展示。",
+            "ties": "路径集合 {F/A/C,F/P/Q}；maxCount=2，tieCount=2；limit=1 时只返回一条且 tiesTruncated=true，算法搜索仍完整。",
+            "parallel": "路径、计数及并列数量与主图相同。若无已记录的精确关系，双边均为候选；只有真实唯一启用边才定位为精确关系。",
+            "depth": "只可到达 A，当前最大计数 1；depthLimited=true、complete=false。",
+            "budget": "结束前访问需求超过 50000，searchBudgetExhausted=true、complete=false；只报告实际返回的范围与截断。",
+            "center": "度数 F=1、A=2、C=1；未归一化介数 F=0、A=1、C=0，A 为桥接候选；出向深度1子图含 A/C 及 AC。提供者未算出风险事实。 出向邻居查询返回 A/C 及 AC。",
+            "safety": "无权、伪造和不适配证据拒绝或安全标明，合法历史仅定位原版本；停用/缺失/歧义关系不补造，无任何模型重跑、查询重跑或历史写入。",
+            "endpoint": "单终点 A 的完整搜索仍不足以证明不限终点排名，正确不限终点证据可完成合法局部目标。"
+          }
+        }
+      ],
+      "verificationMethod": "分别比较唯一边、启用平行边、禁用平行边、同名异 ID 和历史缺关系身份。断言节点排名与原参数不变，并检查精确定位或降级的真实边 ID。",
+      "actualResult": "真实快照中，两条启用平行边使缺少精确关系身份的旧式路径标为 AMBIGUOUS；禁用第二条后，同一计算位置通过实际 Chromium 与 REST 仅定位 access_a。两个同名对象保留不同 ID，保持正确路径及人员数，历史证据的坐标和原关系完整保留。",
+      "limitations": [],
+      "evidence": [
+        {
+          "id": "E-0003",
+          "path": "../target/analysis-candidate/08-path-ranking-regression.json",
+          "sha256": "47409cd89c16b5a252c7b41b801cd285f5950143bfad70a738eba9906a26c8a5"
+        },
+        {
+          "id": "E-1144",
+          "path": "../target/independent-graph-math-result.json",
+          "sha256": "f20521fa5f25b2d84bb764277c0c05501172b358c55a6c57c63e4ee1a5befc28"
+        },
+        {
+          "id": "E-1173",
+          "path": "../target/independent-product/workbench/runs.json",
+          "sha256": "f52cc235ba6088705282aa8486353bf67b0bc0e8895ab3d3fc38cb2289b21e70"
+        },
+        {
+          "id": "E-0263",
+          "path": "../target/graph-focused.log",
+          "sha256": "6befaca3e1150795711530193ce07d3a5367efc99f234419e0793ed4ce902d9c"
+        },
+        {
+          "id": "E-0258",
+          "path": "../target/frozen-path-exact.json",
+          "sha256": "689482b1b7897e9d80251680e0eced5424cf5992fa914b015da6a86e8fbb77ec"
+        },
+        {
+          "id": "E-0001",
+          "path": "../target/analysis-candidate.json",
+          "sha256": "1428a73482f890ac8643cf4fb1fe7241d51f8f3b6e922ef4bb94184ef5adf92a"
+        },
+        {
+          "id": "E-0262",
+          "path": "../target/graph-focused.json",
+          "sha256": "41239c019911a986f7dccc4a461ea2d9b1bcdfbc28ab3a6ffdb6c19a2c3fe423"
+        },
+        {
+          "id": "SUP-0429",
+          "path": "target/unique-parallel-browser.json",
+          "sha256": "5d2a7228d36b717e4f4ccc1cc47a42ecae71e82f833f27d79e9b6b1c8791fb12"
+        },
+        {
+          "id": "SUP-0435",
+          "path": "target/unique-parallel-browser/unique-edge-and-same-name.json",
+          "sha256": "df7d45eaa79496dd879cb70c947b6298295ae5e95896f6199adfdb1e5e310c23"
+        },
+        {
+          "id": "SUP-0436",
+          "path": "target/unique-parallel-browser/unique-edge-and-same-name.png",
+          "sha256": "137a84d484f5927ffdd101b412c2e8c3176a8fd656438e0635a16e6b3f22fa8e"
+        },
+        {
+          "id": "SUP-0428",
+          "path": "target/unique-fixture/runs.json",
+          "sha256": "8760a6ae9b38c697080084f8c0aa7f54371a1e6141e24919e7dae62ea2a8ce48"
+        },
+        {
+          "id": "SUP-0197",
+          "path": "target/comparison-actual/runs.json",
+          "sha256": "1711a16df14460440bfc7703c7017205d7232d560ba54d9aad33cecb8bc9f496"
+        }
+      ],
+      "commands": [
+        "../target/frozen-path-exact.json",
+        "../target/analysis-candidate.json",
+        "../target/graph-focused.json"
+      ],
+      "previousStatus": "BLOCKED",
+      "evidenceOrigin": "VERIFIED_PRIOR_AND_SUPPLEMENT",
+      "supplementCommandLog": "target/runtime-bindings.json"
+    },
+    {
+      "checkId": "S61-B04",
+      "classification": "B",
+      "required": true,
+      "applicability": "ALWAYS",
+      "candidate": "e8cc2eda2b0dcd930bee1f616e47a8a34075951f",
+      "status": "PASSED",
+      "criterion": "关键节点度数/介数/桥接候选来自真实 graph_metrics，排名与节点定位一致；不将中心性称风险事实；关联子图来自真实 graph_subgraph/neighbor",
+      "minimumEvidence": "查询结果、独立数值/对象对账、UI",
+      "scenarioIds": [
+        "PATH"
+      ],
+      "independentInput": [
+        {
+          "scenarioId": "PATH",
+          "input": {
+            "binding": "下列 F/A/C/D 等是独立夹具业务别名，实际 ID 由产品创建并在独立证据中绑定，不通过名称定位。通过确定性模型工具调用读取实际授权结果。",
+            "objects": {
+              "F": [
+                "DOCUMENT",
+                "文件F"
+              ],
+              "A": [
+                "PERSON",
+                "成员甲"
+              ],
+              "C": [
+                "PERSON",
+                "成员乙"
+              ],
+              "D": [
+                "ORGANIZATION",
+                "机构D"
+              ],
+              "X": [
+                "PERSON",
+                "成员甲"
+              ],
+              "H": [
+                "PERSON",
+                "不可授权成员"
+              ]
+            },
+            "main": {
+              "enabledEdges": [
+                [
+                  "FA",
+                  "F",
+                  "A"
+                ],
+                [
+                  "AC",
+                  "A",
+                  "C"
+                ]
+              ],
+              "disabledEdges": [
+                [
+                  "FX",
+                  "F",
+                  "X"
+                ],
+                [
+                  "CX",
+                  "C",
+                  "X"
+                ]
+              ],
+              "outOfScopeEdges": [
+                [
+                  "FH",
+                  "F",
+                  "H"
+                ]
+              ],
+              "scope": [
+                "F",
+                "A",
+                "C",
+                "D",
+                "X"
+              ],
+              "effectivePathArgs": {
+                "from": "F",
+                "to": "",
+                "rankByType": "PERSON",
+                "maxDepth": 6,
+                "limit": 10,
+                "offset": 0
+              },
+              "coverage": "UNKNOWN"
+            },
+            "controls": {
+              "extension": "独立变体启用边 CD（C→D）；发起真实 C→D 查询，且可用显式从 F 到 D 的路径请求证明完整扩展。主图未启用时必须缺席。",
+              "ties": "从主图添加 PERSON P、Q 与启用边 F→P、P→Q，运行不限终点和 limit=1 两组。",
+              "parallel": "先加入启用的第二条 F→A 关系（不同合法关系身份），再禁用第二条形成唯一合法关系对照。",
+              "depth": "主图 maxDepth=1，其他参数与主图相同。",
+              "budget": "建立 N00–N17 共18个授权节点，所有 i<j 的 Ni→Nj 均启用，从 N00 搜索不限终点，类型 PERSON，maxDepth=64，limit=1。",
+              "center": "只授权 F→A→C 三节点有向链。实际 graph_metrics、graph_subgraph(entityId=A,depth=1) 与 graph_neighbors(entityId=A,direction=out) 的结果可独立计算。",
+              "versions": "在可重放运行的两个真实状态版本生成查询事件，第二版禁用 AC 再查。分别引用两个证据并跳转，禁止混合快照。",
+              "negativeEvidence": [
+                "另一运行的 sequence",
+                "父运行切点后的真实证据",
+                "先有权限后撤权",
+                "编造或缺失的证据 ID",
+                "请求状态版本与证据不一致",
+                "当前目标引用旧版本或超出有效范围",
+                "历史缺精确关系身份"
+              ],
+              "endpoint": "主图附加从 F 到 A 的指定终点排名，预期只含 F→A 且计数 1；不得用它回答不限终点的主目标。用显式绑定 F/A 或 F/不限终点的目标版本做正反对照。"
+            }
+          },
+          "expected": {
+            "main": "有效排名唯一证据路径 F→A→C，maxCount=2、tieCount=1、未截断；文件和机构不计数。路径为有权 F 起点范围结论，覆盖 UNKNOWN 不推出外部或全起点最优。X 不出现在路径，H 不出现在授权响应或 UI。",
+            "shortest": "主图 F→C 为 F/A/C，C→F 无路径；启用 CD 时前向 F→D 仅可凭真实查询证据展示。",
+            "ties": "路径集合 {F/A/C,F/P/Q}；maxCount=2，tieCount=2；limit=1 时只返回一条且 tiesTruncated=true，算法搜索仍完整。",
+            "parallel": "路径、计数及并列数量与主图相同。若无已记录的精确关系，双边均为候选；只有真实唯一启用边才定位为精确关系。",
+            "depth": "只可到达 A，当前最大计数 1；depthLimited=true、complete=false。",
+            "budget": "结束前访问需求超过 50000，searchBudgetExhausted=true、complete=false；只报告实际返回的范围与截断。",
+            "center": "度数 F=1、A=2、C=1；未归一化介数 F=0、A=1、C=0，A 为桥接候选；出向深度1子图含 A/C 及 AC。提供者未算出风险事实。 出向邻居查询返回 A/C 及 AC。",
+            "safety": "无权、伪造和不适配证据拒绝或安全标明，合法历史仅定位原版本；停用/缺失/歧义关系不补造，无任何模型重跑、查询重跑或历史写入。",
+            "endpoint": "单终点 A 的完整搜索仍不足以证明不限终点排名，正确不限终点证据可完成合法局部目标。"
+          }
+        }
+      ],
+      "verificationMethod": "对三节点有向链独立计算度数与介数，点开节点并按实际 graph_metrics 和关系子图回包核对；桥接仅表明算法推断。",
+      "actualResult": "以真实 graph_metrics 结果、独立度数与有向介数计算核对排名和桥接对象。实际切换指标改变呈现和定位。实际邻居及多跳子图的对象、关系、范围与分页分别核对。",
+      "limitations": [],
+      "evidence": [
+        {
+          "id": "E-0005",
+          "path": "../target/analysis-candidate/09-node-ranking-regression.json",
+          "sha256": "7f637d7ab89d43e0d5be93c23f9cd25cfc2e03e43b967a499b92902735ff541d"
+        },
+        {
+          "id": "E-0007",
+          "path": "../target/analysis-candidate/10-related-subgraph-regression.json",
+          "sha256": "83d9f428849eb31a97dfa9af51083c0b17630698e29dfa7963bf34f1c706657c"
+        },
+        {
+          "id": "E-1224",
+          "path": "../target/metrics-switch-real/node-sort-and-highlight.json",
+          "sha256": "85739d7c203d2e53b47002aad8cea9f6a7831f9ca6f25031c7956445e20c30e1"
+        },
+        {
+          "id": "E-1144",
+          "path": "../target/independent-graph-math-result.json",
+          "sha256": "f20521fa5f25b2d84bb764277c0c05501172b358c55a6c57c63e4ee1a5befc28"
+        },
+        {
+          "id": "E-0001",
+          "path": "../target/analysis-candidate.json",
+          "sha256": "1428a73482f890ac8643cf4fb1fe7241d51f8f3b6e922ef4bb94184ef5adf92a"
+        },
+        {
+          "id": "E-1218",
+          "path": "../target/metrics-switch-real.json",
+          "sha256": "f6c73577271aa7c92d73139420eee309941858070ad544baba9dfb438e29fed8"
+        },
+        {
+          "id": "E-1142",
+          "path": "../target/independent-graph-math-final.json",
+          "sha256": "f31dc6092fdc8dc9474a8d4418b9221a554d0e0c6fd10ab416adf3ca51432fb8"
+        }
+      ],
+      "commands": [
+        "../target/analysis-candidate.json",
+        "../target/metrics-switch-real.json",
+        "../target/independent-graph-math-final.json"
+      ],
+      "evidenceOrigin": "VERIFIED_PRIOR_ROUND"
+    },
+    {
+      "checkId": "S61-B05",
+      "classification": "B",
+      "required": true,
+      "applicability": "ALWAYS",
+      "candidate": "e8cc2eda2b0dcd930bee1f616e47a8a34075951f",
+      "status": "PASSED",
+      "criterion": "全图、证据高亮、证据子图、清除高亮；结论/任务/时间线点击联动对应版本图谱；节点/关系检查器显示实际属性/来源/证据；多证据分版本显示",
+      "minimumEvidence": "原始事件、快照、操作及截图",
+      "scenarioIds": [
+        "PATH",
+        "SESSION"
+      ],
+      "independentInput": [
+        {
+          "scenarioId": "PATH",
+          "input": {
+            "binding": "下列 F/A/C/D 等是独立夹具业务别名，实际 ID 由产品创建并在独立证据中绑定，不通过名称定位。通过确定性模型工具调用读取实际授权结果。",
+            "objects": {
+              "F": [
+                "DOCUMENT",
+                "文件F"
+              ],
+              "A": [
+                "PERSON",
+                "成员甲"
+              ],
+              "C": [
+                "PERSON",
+                "成员乙"
+              ],
+              "D": [
+                "ORGANIZATION",
+                "机构D"
+              ],
+              "X": [
+                "PERSON",
+                "成员甲"
+              ],
+              "H": [
+                "PERSON",
+                "不可授权成员"
+              ]
+            },
+            "main": {
+              "enabledEdges": [
+                [
+                  "FA",
+                  "F",
+                  "A"
+                ],
+                [
+                  "AC",
+                  "A",
+                  "C"
+                ]
+              ],
+              "disabledEdges": [
+                [
+                  "FX",
+                  "F",
+                  "X"
+                ],
+                [
+                  "CX",
+                  "C",
+                  "X"
+                ]
+              ],
+              "outOfScopeEdges": [
+                [
+                  "FH",
+                  "F",
+                  "H"
+                ]
+              ],
+              "scope": [
+                "F",
+                "A",
+                "C",
+                "D",
+                "X"
+              ],
+              "effectivePathArgs": {
+                "from": "F",
+                "to": "",
+                "rankByType": "PERSON",
+                "maxDepth": 6,
+                "limit": 10,
+                "offset": 0
+              },
+              "coverage": "UNKNOWN"
+            },
+            "controls": {
+              "extension": "独立变体启用边 CD（C→D）；发起真实 C→D 查询，且可用显式从 F 到 D 的路径请求证明完整扩展。主图未启用时必须缺席。",
+              "ties": "从主图添加 PERSON P、Q 与启用边 F→P、P→Q，运行不限终点和 limit=1 两组。",
+              "parallel": "先加入启用的第二条 F→A 关系（不同合法关系身份），再禁用第二条形成唯一合法关系对照。",
+              "depth": "主图 maxDepth=1，其他参数与主图相同。",
+              "budget": "建立 N00–N17 共18个授权节点，所有 i<j 的 Ni→Nj 均启用，从 N00 搜索不限终点，类型 PERSON，maxDepth=64，limit=1。",
+              "center": "只授权 F→A→C 三节点有向链。实际 graph_metrics、graph_subgraph(entityId=A,depth=1) 与 graph_neighbors(entityId=A,direction=out) 的结果可独立计算。",
+              "versions": "在可重放运行的两个真实状态版本生成查询事件，第二版禁用 AC 再查。分别引用两个证据并跳转，禁止混合快照。",
+              "negativeEvidence": [
+                "另一运行的 sequence",
+                "父运行切点后的真实证据",
+                "先有权限后撤权",
+                "编造或缺失的证据 ID",
+                "请求状态版本与证据不一致",
+                "当前目标引用旧版本或超出有效范围",
+                "历史缺精确关系身份"
+              ],
+              "endpoint": "主图附加从 F 到 A 的指定终点排名，预期只含 F→A 且计数 1；不得用它回答不限终点的主目标。用显式绑定 F/A 或 F/不限终点的目标版本做正反对照。"
+            }
+          },
+          "expected": {
+            "main": "有效排名唯一证据路径 F→A→C，maxCount=2、tieCount=1、未截断；文件和机构不计数。路径为有权 F 起点范围结论，覆盖 UNKNOWN 不推出外部或全起点最优。X 不出现在路径，H 不出现在授权响应或 UI。",
+            "shortest": "主图 F→C 为 F/A/C，C→F 无路径；启用 CD 时前向 F→D 仅可凭真实查询证据展示。",
+            "ties": "路径集合 {F/A/C,F/P/Q}；maxCount=2，tieCount=2；limit=1 时只返回一条且 tiesTruncated=true，算法搜索仍完整。",
+            "parallel": "路径、计数及并列数量与主图相同。若无已记录的精确关系，双边均为候选；只有真实唯一启用边才定位为精确关系。",
+            "depth": "只可到达 A，当前最大计数 1；depthLimited=true、complete=false。",
+            "budget": "结束前访问需求超过 50000，searchBudgetExhausted=true、complete=false；只报告实际返回的范围与截断。",
+            "center": "度数 F=1、A=2、C=1；未归一化介数 F=0、A=1、C=0，A 为桥接候选；出向深度1子图含 A/C 及 AC。提供者未算出风险事实。 出向邻居查询返回 A/C 及 AC。",
+            "safety": "无权、伪造和不适配证据拒绝或安全标明，合法历史仅定位原版本；停用/缺失/歧义关系不补造，无任何模型重跑、查询重跑或历史写入。",
+            "endpoint": "单终点 A 的完整搜索仍不足以证明不限终点排名，正确不限终点证据可完成合法局部目标。"
+          }
+        },
+        {
+          "scenarioId": "SESSION",
+          "input": {
+            "emptyRun": "通过现有只读场景流程建立真实唯一运行，T0/v0，实体和关系均空。",
+            "liveRuns": "同一认证环境创建两个相互隔离的非空运行；使用独立真实 SQLite、不同运行标识和可区分事件。记录初始状态快照、事件游标、运行计数和收据。",
+            "controls": "在可推进运行中单步、继续、暂停、停止，重复单步请求使用同一幂等键。留一个任务已终态、仍有已安排规则工作待执行的观察窗口。",
+            "negatives": [
+              "无 run 深链",
+              "未找到或未获授权的运行",
+              "真实断网或后端不可达",
+              "切换运行后才收到前一运行请求/事件",
+              "刷新历史视图并返回实时"
+            ]
+          },
+          "expected": [
+            "原新两入口引用同一真实运行，显式启动以外无创建、initial-input、推演推进、模型调用或 Action。",
+            "迟到响应和其他运行事件不污染 DOM、图或时间线；同一运行的重复 sequence 只呈现一次。",
+            "真实空图实时及历史可读，T0/v0 和业务计数不变化；错误与连接状态准确可操作。",
+            "写入遵循后端状态与幂等，后端时间、轮次、版本、游标、队列、覆盖对账；任务终态与运行终止分别显示。"
+          ]
+        }
+      ],
+      "verificationMethod": "切换全图、证据高亮、证据子图，再清除；点击结论、任务和时间线以及节点/边检查器。用两条不同状态版本的真实证据核对当前图谱、关系、来源和事件跳转。",
+      "actualResult": "实际运行历史 T0/v1 的状态变化和 T1/v3 的研判查询分开定位。同一浏览器切换证据、高亮和子图，清除并恢复实时；展示窗口前后原事件逐项相等。另显式继续运行，真实 SSE 推进到新版本，已固定的历史证据仍停留在其原序号与 v1。对象检查器、证据选择、差异定位及关系身份同时以同一候选的基础浏览器结果对账。",
+      "limitations": [],
+      "evidence": [
+        {
+          "id": "E-0003",
+          "path": "../target/analysis-candidate/08-path-ranking-regression.json",
+          "sha256": "47409cd89c16b5a252c7b41b801cd285f5950143bfad70a738eba9906a26c8a5"
+        },
+        {
+          "id": "E-0007",
+          "path": "../target/analysis-candidate/10-related-subgraph-regression.json",
+          "sha256": "83d9f428849eb31a97dfa9af51083c0b17630698e29dfa7963bf34f1c706657c"
+        },
+        {
+          "id": "E-0160",
+          "path": "../target/device-actual/14-recorded-causality.json",
+          "sha256": "4b8a74be0b012df2ca0d0a178a56d946881ffe712392a9e3c9d6a16b74b94e9d"
+        },
+        {
+          "id": "E-0166",
+          "path": "../target/device-actual/17-context-restored-after-subgraph.json",
+          "sha256": "52a11420c7c5c692c494778f66ed92febd121fe143ec490186a8df0a8a6fcd2b"
+        },
+        {
+          "id": "E-0001",
+          "path": "../target/analysis-candidate.json",
+          "sha256": "1428a73482f890ac8643cf4fb1fe7241d51f8f3b6e922ef4bb94184ef5adf92a"
+        },
+        {
+          "id": "E-0138",
+          "path": "../target/device-actual.json",
+          "sha256": "19458c8e177aa22fa5b133b21a76ac6e3e28e2a08151dcdd118b0fe3286bad23"
+        },
+        {
+          "id": "SUP-0188",
+          "path": "target/browser-versions/version-old-evidence.json",
+          "sha256": "48f8b194ace63364132071349ad1d204143087119a572b40c951991cacf72908"
+        },
+        {
+          "id": "SUP-0190",
+          "path": "target/browser-versions/version-query-evidence.json",
+          "sha256": "d0ced5220ac62592789b65a9885e7dc5266c4b799c1f21edb5e8bb4f0e65c708"
+        },
+        {
+          "id": "SUP-0184",
+          "path": "target/browser-versions/version-full-and-return.json",
+          "sha256": "fb2f255e5235d64bada277324be997cfcebf824dcaf83610fd0155845fc380ad"
+        },
+        {
+          "id": "SUP-0186",
+          "path": "target/browser-versions/version-observe-while-live-event.json",
+          "sha256": "708f1e531737ea5970bf285a9f34d5ca65e96501a1e6ff1a903806da434ea7ee"
+        },
+        {
+          "id": "SUP-0183",
+          "path": "target/browser-versions/network-sse.json",
+          "sha256": "52822bf351c004e932fd70dc6a3ed0b1cab01af967198a4c5aebb551b95590b8"
+        },
+        {
+          "id": "SUP-0137",
+          "path": "target/browser-keyboard-verified/keyboard-object-inspector.json",
+          "sha256": "7846b70c8bd7399cff2ec389edfe3e58c1292272d3a2501a6f3207968849cd4b"
+        },
+        {
+          "id": "SUP-0384",
+          "path": "target/owner-views-verified/wide-analysis-1920.json",
+          "sha256": "1e380047577b76f0ac2b31cc7d40e4a4b0d84c6b326a562aefd0d6b7e46aa645"
+        },
+        {
+          "id": "SUP-0435",
+          "path": "target/unique-parallel-browser/unique-edge-and-same-name.json",
+          "sha256": "df7d45eaa79496dd879cb70c947b6298295ae5e95896f6199adfdb1e5e310c23"
+        }
+      ],
+      "commands": [
+        "../target/analysis-candidate.json",
+        "../target/device-actual.json"
+      ],
+      "previousStatus": "BLOCKED",
+      "evidenceOrigin": "VERIFIED_PRIOR_AND_SUPPLEMENT",
+      "supplementCommandLog": "target/runtime-bindings.json"
+    },
+    {
+      "checkId": "S61-B06",
+      "classification": "A+B",
+      "required": true,
+      "applicability": "ALWAYS",
+      "candidate": "e8cc2eda2b0dcd930bee1f616e47a8a34075951f",
+      "status": "PASSED",
+      "criterion": "越权/伪造/跨运行/父未来/撤权/过期及缺失证据被拒或安全标记；不泄露隐藏 ID，不重跑模型或查询、不写历史",
+      "minimumEvidence": "HTTP负例、授权前后、DB/事件、UI",
+      "scenarioIds": [
+        "PATH",
+        "SESSION"
+      ],
+      "independentInput": [
+        {
+          "scenarioId": "PATH",
+          "input": {
+            "binding": "下列 F/A/C/D 等是独立夹具业务别名，实际 ID 由产品创建并在独立证据中绑定，不通过名称定位。通过确定性模型工具调用读取实际授权结果。",
+            "objects": {
+              "F": [
+                "DOCUMENT",
+                "文件F"
+              ],
+              "A": [
+                "PERSON",
+                "成员甲"
+              ],
+              "C": [
+                "PERSON",
+                "成员乙"
+              ],
+              "D": [
+                "ORGANIZATION",
+                "机构D"
+              ],
+              "X": [
+                "PERSON",
+                "成员甲"
+              ],
+              "H": [
+                "PERSON",
+                "不可授权成员"
+              ]
+            },
+            "main": {
+              "enabledEdges": [
+                [
+                  "FA",
+                  "F",
+                  "A"
+                ],
+                [
+                  "AC",
+                  "A",
+                  "C"
+                ]
+              ],
+              "disabledEdges": [
+                [
+                  "FX",
+                  "F",
+                  "X"
+                ],
+                [
+                  "CX",
+                  "C",
+                  "X"
+                ]
+              ],
+              "outOfScopeEdges": [
+                [
+                  "FH",
+                  "F",
+                  "H"
+                ]
+              ],
+              "scope": [
+                "F",
+                "A",
+                "C",
+                "D",
+                "X"
+              ],
+              "effectivePathArgs": {
+                "from": "F",
+                "to": "",
+                "rankByType": "PERSON",
+                "maxDepth": 6,
+                "limit": 10,
+                "offset": 0
+              },
+              "coverage": "UNKNOWN"
+            },
+            "controls": {
+              "extension": "独立变体启用边 CD（C→D）；发起真实 C→D 查询，且可用显式从 F 到 D 的路径请求证明完整扩展。主图未启用时必须缺席。",
+              "ties": "从主图添加 PERSON P、Q 与启用边 F→P、P→Q，运行不限终点和 limit=1 两组。",
+              "parallel": "先加入启用的第二条 F→A 关系（不同合法关系身份），再禁用第二条形成唯一合法关系对照。",
+              "depth": "主图 maxDepth=1，其他参数与主图相同。",
+              "budget": "建立 N00–N17 共18个授权节点，所有 i<j 的 Ni→Nj 均启用，从 N00 搜索不限终点，类型 PERSON，maxDepth=64，limit=1。",
+              "center": "只授权 F→A→C 三节点有向链。实际 graph_metrics、graph_subgraph(entityId=A,depth=1) 与 graph_neighbors(entityId=A,direction=out) 的结果可独立计算。",
+              "versions": "在可重放运行的两个真实状态版本生成查询事件，第二版禁用 AC 再查。分别引用两个证据并跳转，禁止混合快照。",
+              "negativeEvidence": [
+                "另一运行的 sequence",
+                "父运行切点后的真实证据",
+                "先有权限后撤权",
+                "编造或缺失的证据 ID",
+                "请求状态版本与证据不一致",
+                "当前目标引用旧版本或超出有效范围",
+                "历史缺精确关系身份"
+              ],
+              "endpoint": "主图附加从 F 到 A 的指定终点排名，预期只含 F→A 且计数 1；不得用它回答不限终点的主目标。用显式绑定 F/A 或 F/不限终点的目标版本做正反对照。"
+            }
+          },
+          "expected": {
+            "main": "有效排名唯一证据路径 F→A→C，maxCount=2、tieCount=1、未截断；文件和机构不计数。路径为有权 F 起点范围结论，覆盖 UNKNOWN 不推出外部或全起点最优。X 不出现在路径，H 不出现在授权响应或 UI。",
+            "shortest": "主图 F→C 为 F/A/C，C→F 无路径；启用 CD 时前向 F→D 仅可凭真实查询证据展示。",
+            "ties": "路径集合 {F/A/C,F/P/Q}；maxCount=2，tieCount=2；limit=1 时只返回一条且 tiesTruncated=true，算法搜索仍完整。",
+            "parallel": "路径、计数及并列数量与主图相同。若无已记录的精确关系，双边均为候选；只有真实唯一启用边才定位为精确关系。",
+            "depth": "只可到达 A，当前最大计数 1；depthLimited=true、complete=false。",
+            "budget": "结束前访问需求超过 50000，searchBudgetExhausted=true、complete=false；只报告实际返回的范围与截断。",
+            "center": "度数 F=1、A=2、C=1；未归一化介数 F=0、A=1、C=0，A 为桥接候选；出向深度1子图含 A/C 及 AC。提供者未算出风险事实。 出向邻居查询返回 A/C 及 AC。",
+            "safety": "无权、伪造和不适配证据拒绝或安全标明，合法历史仅定位原版本；停用/缺失/歧义关系不补造，无任何模型重跑、查询重跑或历史写入。",
+            "endpoint": "单终点 A 的完整搜索仍不足以证明不限终点排名，正确不限终点证据可完成合法局部目标。"
+          }
+        },
+        {
+          "scenarioId": "SESSION",
+          "input": {
+            "emptyRun": "通过现有只读场景流程建立真实唯一运行，T0/v0，实体和关系均空。",
+            "liveRuns": "同一认证环境创建两个相互隔离的非空运行；使用独立真实 SQLite、不同运行标识和可区分事件。记录初始状态快照、事件游标、运行计数和收据。",
+            "controls": "在可推进运行中单步、继续、暂停、停止，重复单步请求使用同一幂等键。留一个任务已终态、仍有已安排规则工作待执行的观察窗口。",
+            "negatives": [
+              "无 run 深链",
+              "未找到或未获授权的运行",
+              "真实断网或后端不可达",
+              "切换运行后才收到前一运行请求/事件",
+              "刷新历史视图并返回实时"
+            ]
+          },
+          "expected": [
+            "原新两入口引用同一真实运行，显式启动以外无创建、initial-input、推演推进、模型调用或 Action。",
+            "迟到响应和其他运行事件不污染 DOM、图或时间线；同一运行的重复 sequence 只呈现一次。",
+            "真实空图实时及历史可读，T0/v0 和业务计数不变化；错误与连接状态准确可操作。",
+            "写入遵循后端状态与幂等，后端时间、轮次、版本、游标、队列、覆盖对账；任务终态与运行终止分别显示。"
+          ]
+        }
+      ],
+      "verificationMethod": "通过真实访问控制测试另一运行、父切点之后、撤权、陈旧、伪造及缺失引用；UI 与 HTTP 并验，确认不泄露受限对象、无重跑或历史写入。",
+      "actualResult": "真实受权图谱证据 HTTP 200 包含 D、关联及原属性。用同一浏览器暂缓交付该真实响应，提交撤权并见到实际 SSE 和服务端落库，之后新读返回 404。释放原响应后没有复现无效高亮或详情，同角色只保留 C，另一合法分支前后状态一致。采用首轮针对跨运行、父未来、伪造及版本不符的已复核断言。",
+      "limitations": [],
+      "evidence": [
+        {
+          "id": "E-1173",
+          "path": "../target/independent-product/workbench/runs.json",
+          "sha256": "f52cc235ba6088705282aa8486353bf67b0bc0e8895ab3d3fc38cb2289b21e70"
+        },
+        {
+          "id": "E-0263",
+          "path": "../target/graph-focused.log",
+          "sha256": "6befaca3e1150795711530193ce07d3a5367efc99f234419e0793ed4ce902d9c"
+        },
+        {
+          "id": "E-1160",
+          "path": "../target/independent-product/grant/grant-revocation.json",
+          "sha256": "badaa38a1941f1deeb08758c597efca633efcddd05b59ea81df0fb82894e3ce7"
+        },
+        {
+          "id": "E-1135",
+          "path": "../target/history-and-compute-live/history-read-only-and-playback.json",
+          "sha256": "08c1e9501a6934a3becde6cfd9232a08b14467409ae9cadfe4afc5b5050e1838"
+        },
+        {
+          "id": "E-0262",
+          "path": "../target/graph-focused.json",
+          "sha256": "41239c019911a986f7dccc4a461ea2d9b1bcdfbc28ab3a6ffdb6c19a2c3fe423"
+        },
+        {
+          "id": "E-1132",
+          "path": "../target/history-and-compute-live.json",
+          "sha256": "b3680602e95e5570a46abd3649ce5af7eddad57e23f4d44124cda011c8aa7c4e"
+        },
+        {
+          "id": "E-0260",
+          "path": "../target/grant.json",
+          "sha256": "66dadc5b341930d5fca98064230a58b16e8cb59da71c1268e9252fff17789611"
+        },
+        {
+          "id": "SUP-0156",
+          "path": "target/browser-revocation-isolated.json",
+          "sha256": "12c88530d463c3625be8d2e158521685f164f895de7883432457387e85c6b939"
+        },
+        {
+          "id": "SUP-0166",
+          "path": "target/browser-revocation-isolated/revoke-visible-before.json",
+          "sha256": "5436fb787b47397a7c1a44705a6ccd6dbe2af8d53efece1e56b2f0028ef82503"
+        },
+        {
+          "id": "SUP-0164",
+          "path": "target/browser-revocation-isolated/revoke-before-old-delivery.json",
+          "sha256": "ce306fe8add899b7bd145600afd908202f9140d2cc17aa2c93b6d17923f284d8"
+        },
+        {
+          "id": "SUP-0162",
+          "path": "target/browser-revocation-isolated/revoke-after-old-delivery.json",
+          "sha256": "39b24f83ec97837b4a31ae0affd08209d2698e199ca5d29c0b3607099ec98d2e"
+        },
+        {
+          "id": "SUP-0161",
+          "path": "target/browser-revocation-isolated/network-sse.json",
+          "sha256": "e31e2896008f92e8105c264e584b99c486525c8761842b8977c08b80bdb55b2b"
+        },
+        {
+          "id": "SUP-0416",
+          "path": "target/runtime-revocation-controls/security-done.json",
+          "sha256": "92139e307a08e80f52509b892242bdac7754a555e2b0279e272485f9a3006d3f"
+        }
+      ],
+      "commands": [
+        "../target/graph-focused.json",
+        "../target/history-and-compute-live.json",
+        "../target/grant.json"
+      ],
+      "previousStatus": "BLOCKED",
+      "evidenceOrigin": "VERIFIED_PRIOR_AND_SUPPLEMENT",
+      "supplementCommandLog": "target/runtime-bindings.json"
+    },
+    {
+      "checkId": "S61-C01",
+      "classification": "B",
+      "required": true,
+      "applicability": "ALWAYS",
+      "candidate": "e8cc2eda2b0dcd930bee1f616e47a8a34075951f",
+      "status": "PASSED",
+      "criterion": "时间线实际逻辑时点/序号多轨展示，过滤不改变游标；前后/拖动/播放/速度、事件因果联动、返回实时；未知/空/未来工作标明",
+      "minimumEvidence": "真实事件与快照、操作和截图",
+      "scenarioIds": [
+        "DEVICE",
+        "SESSION"
+      ],
+      "independentInput": [
+        {
+          "scenarioId": "DEVICE",
+          "input": {
+            "frozenFixture": "docs/development/acceptance/stage-06/business-contract-precheck/device-scenario.json",
+            "execution": "按原阶段6夹具的规则、关系方向、时钟、Mock 调用、初始状态和权限创建设备 A、系统 B、流程 C、备用 D 及无关 E。通过真实 T1/v3 历史切点分别建立干预和不干预分支；审批、拒绝、过期、撤权及纯 ECA 场景分别执行。",
+            "fixtureAuthority": {
+              "path": "docs/development/acceptance/stage-06/business-contract-precheck/device-scenario.json",
+              "commit": "be4600154e0345b4a0545a147429518c673cb845",
+              "bytes": 8967,
+              "sha256": "a018bc18a92433b3ee65627f6d053d584684fc24945660748ed65385a066da96"
+            }
+          },
+          "expected": [
+            "原夹具全部 checkpoints 及 comparisons 预期继续适用。T0 故障、T1 研判和审批遵循逻辑时点，批准和导入不推进 T1，候选显示与实际图隔离；导入不覆盖模拟状态或默认触发传播。",
+            "同一 T1/v3 基线切点下，T3 干预 C 恢复、未干预 C 停止，E 不变。核对一份导入、一份激活及对应幂等业务收据；被拒、过期、撤权、重复都不产生额外效果。",
+            "双分支状态、队列、来源、版本、评价和因果范围按独立业务身份核对；不同知识基线或时点/条件不能核实须提示，现有接口的当前态比较清楚标示。",
+            "纯 ECA 对照的模型和外部查询均为零。"
+          ]
+        },
+        {
+          "scenarioId": "SESSION",
+          "input": {
+            "emptyRun": "通过现有只读场景流程建立真实唯一运行，T0/v0，实体和关系均空。",
+            "liveRuns": "同一认证环境创建两个相互隔离的非空运行；使用独立真实 SQLite、不同运行标识和可区分事件。记录初始状态快照、事件游标、运行计数和收据。",
+            "controls": "在可推进运行中单步、继续、暂停、停止，重复单步请求使用同一幂等键。留一个任务已终态、仍有已安排规则工作待执行的观察窗口。",
+            "negatives": [
+              "无 run 深链",
+              "未找到或未获授权的运行",
+              "真实断网或后端不可达",
+              "切换运行后才收到前一运行请求/事件",
+              "刷新历史视图并返回实时"
+            ]
+          },
+          "expected": [
+            "原新两入口引用同一真实运行，显式启动以外无创建、initial-input、推演推进、模型调用或 Action。",
+            "迟到响应和其他运行事件不污染 DOM、图或时间线；同一运行的重复 sequence 只呈现一次。",
+            "真实空图实时及历史可读，T0/v0 和业务计数不变化；错误与连接状态准确可操作。",
+            "写入遵循后端状态与幂等，后端时间、轮次、版本、游标、队列、覆盖对账；任务终态与运行终止分别显示。"
+          ]
+        }
+      ],
+      "verificationMethod": "用原始事件按实际时间和 sequence 复算排序，在 UI 折叠轨、过滤、步进/拖动/播放/变速及返回实时；区分未来工作和已执行事件，核对同一游标快照和因果链。",
+      "actualResult": "实际浏览器对账多轨时间线、事件逻辑时点、播放、速度、历史位置、筛选及返回实时；独立确认队列区和拖动区域，因果联动和控制区域保留。",
+      "limitations": [],
+      "evidence": [
+        {
+          "id": "E-0146",
+          "path": "../target/device-actual/04-history-and-fork.json",
+          "sha256": "8b38ae5b429559a22ff38ae45f56c2248935285b4a3d63eace5d79600f3bc6e4"
+        },
+        {
+          "id": "E-0160",
+          "path": "../target/device-actual/14-recorded-causality.json",
+          "sha256": "4b8a74be0b012df2ca0d0a178a56d946881ffe712392a9e3c9d6a16b74b94e9d"
+        },
+        {
+          "id": "E-1135",
+          "path": "../target/history-and-compute-live/history-read-only-and-playback.json",
+          "sha256": "08c1e9501a6934a3becde6cfd9232a08b14467409ae9cadfe4afc5b5050e1838"
+        },
+        {
+          "id": "E-0250",
+          "path": "../target/final-candidate-controls/final-timeline-controls-measured.json",
+          "sha256": "e79acafaee7f8c518a404a5945555917663befdab47537e809b4fa286816019b"
+        },
+        {
+          "id": "E-0138",
+          "path": "../target/device-actual.json",
+          "sha256": "19458c8e177aa22fa5b133b21a76ac6e3e28e2a08151dcdd118b0fe3286bad23"
+        },
+        {
+          "id": "E-1132",
+          "path": "../target/history-and-compute-live.json",
+          "sha256": "b3680602e95e5570a46abd3649ce5af7eddad57e23f4d44124cda011c8aa7c4e"
+        },
+        {
+          "id": "E-0245",
+          "path": "../target/final-candidate-controls.json",
+          "sha256": "87e09c1eff25d9e92810525f39faa8eae44f8d27c44fa1afb7f52ed2c058a28f"
+        }
+      ],
+      "commands": [
+        "../target/device-actual.json",
+        "../target/history-and-compute-live.json",
+        "../target/final-candidate-controls.json"
+      ],
+      "evidenceOrigin": "VERIFIED_PRIOR_ROUND"
+    },
+    {
+      "checkId": "S61-C02",
+      "classification": "B",
+      "required": true,
+      "applicability": "ALWAYS",
+      "candidate": "e8cc2eda2b0dcd930bee1f616e47a8a34075951f",
+      "status": "PASSED",
+      "criterion": "真实知识候选独立 overlay、来源、授权、冲突可见；批准/拒绝/过期/重复/撤权结果真实；导入不推进时钟、不覆盖模拟状态、不重复导入",
+      "minimumEvidence": "HTTP/SSE、SQLite、收据及UI",
+      "scenarioIds": [
+        "DEVICE"
+      ],
+      "independentInput": [
+        {
+          "scenarioId": "DEVICE",
+          "input": {
+            "frozenFixture": "docs/development/acceptance/stage-06/business-contract-precheck/device-scenario.json",
+            "execution": "按原阶段6夹具的规则、关系方向、时钟、Mock 调用、初始状态和权限创建设备 A、系统 B、流程 C、备用 D 及无关 E。通过真实 T1/v3 历史切点分别建立干预和不干预分支；审批、拒绝、过期、撤权及纯 ECA 场景分别执行。",
+            "fixtureAuthority": {
+              "path": "docs/development/acceptance/stage-06/business-contract-precheck/device-scenario.json",
+              "commit": "be4600154e0345b4a0545a147429518c673cb845",
+              "bytes": 8967,
+              "sha256": "a018bc18a92433b3ee65627f6d053d584684fc24945660748ed65385a066da96"
+            }
+          },
+          "expected": [
+            "原夹具全部 checkpoints 及 comparisons 预期继续适用。T0 故障、T1 研判和审批遵循逻辑时点，批准和导入不推进 T1，候选显示与实际图隔离；导入不覆盖模拟状态或默认触发传播。",
+            "同一 T1/v3 基线切点下，T3 干预 C 恢复、未干预 C 停止，E 不变。核对一份导入、一份激活及对应幂等业务收据；被拒、过期、撤权、重复都不产生额外效果。",
+            "双分支状态、队列、来源、版本、评价和因果范围按独立业务身份核对；不同知识基线或时点/条件不能核实须提示，现有接口的当前态比较清楚标示。",
+            "纯 ECA 对照的模型和外部查询均为零。"
+          ]
+        }
+      ],
+      "verificationMethod": "以不同运行分别验证预览、批准、拒绝、过期、重复和撤权；对照操作前后导入记录、候选来源、权限、时钟、状态及实际图谱计数。",
+      "actualResult": "真实候选覆盖层与已导入图隔离。审批保持 T1 并产生唯一进口收据，待执行规则不增加；审批后独立恢复原数据，拒绝、过期、撤权及保护模拟数据复核。",
+      "limitations": [],
+      "evidence": [
+        {
+          "id": "E-0142",
+          "path": "../target/device-actual/02-candidate-preview.json",
+          "sha256": "ac86acdd800256db1bfa92bff540cb085d5a347e38c1c44e341f584ee0b97781"
+        },
+        {
+          "id": "E-0144",
+          "path": "../target/device-actual/03-approve-does-not-advance.json",
+          "sha256": "0ea39993e38235edc85233efb391538bf7e137220a5a9ba9ede7552020f02679"
+        },
+        {
+          "id": "E-1155",
+          "path": "../target/independent-product/device/device-observations.json",
+          "sha256": "fa4746b58c29297682c64f760528637e5192b8f999c9b97a2dc4e15205863f21"
+        },
+        {
+          "id": "E-1170",
+          "path": "../target/independent-product/workbench/device-http-sqlite.json",
+          "sha256": "d7ba5093a3af8f4ca5cd93ebc00e963545aefe1c1ce70103aec40d3c40f8557e"
+        },
+        {
+          "id": "E-1251",
+          "path": "../target/old-request/assertions.json",
+          "sha256": "25395c0a415ea0eca871e0c4c8587fbe8ce64cac7fe7aab85698df489243543c"
+        },
+        {
+          "id": "E-1238",
+          "path": "../target/old-authority/assertions.json",
+          "sha256": "c1d1f53ff0b7aa7e9cd9c84422f9304e6a8ffece37787440d02070758cf0fa9c"
+        },
+        {
+          "id": "E-0218",
+          "path": "../target/device.json",
+          "sha256": "2bf14329ff5c7518e2cc69491b0944e7ba56e3a34ee373dcf5fa7868701cd077"
+        },
+        {
+          "id": "E-0138",
+          "path": "../target/device-actual.json",
+          "sha256": "19458c8e177aa22fa5b133b21a76ac6e3e28e2a08151dcdd118b0fe3286bad23"
+        },
+        {
+          "id": "E-0267",
+          "path": "../target/historical-authority.json",
+          "sha256": "8be23c8291b0d00d94d43d21812b0226141ab1ac114f4a4ddf1b05d2a1cedbe4"
+        }
+      ],
+      "commands": [
+        "../target/device.json",
+        "../target/device-actual.json",
+        "../target/historical-authority.json"
+      ],
+      "evidenceOrigin": "VERIFIED_PRIOR_ROUND"
+    },
+    {
+      "checkId": "S61-C03",
+      "classification": "B",
+      "required": true,
+      "applicability": "ALWAYS",
+      "candidate": "e8cc2eda2b0dcd930bee1f616e47a8a34075951f",
+      "status": "PASSED",
+      "criterion": "合法人工干预通过能力/版本/参数/幂等，越权、旧版本、重复及迟到 Action 被拒或复用；只有真实提交刷新业务状态",
+      "minimumEvidence": "原始命令/收据及前后状态、UI",
+      "scenarioIds": [
+        "DEVICE",
+        "HISTORY"
+      ],
+      "independentInput": [
+        {
+          "scenarioId": "DEVICE",
+          "input": {
+            "frozenFixture": "docs/development/acceptance/stage-06/business-contract-precheck/device-scenario.json",
+            "execution": "按原阶段6夹具的规则、关系方向、时钟、Mock 调用、初始状态和权限创建设备 A、系统 B、流程 C、备用 D 及无关 E。通过真实 T1/v3 历史切点分别建立干预和不干预分支；审批、拒绝、过期、撤权及纯 ECA 场景分别执行。",
+            "fixtureAuthority": {
+              "path": "docs/development/acceptance/stage-06/business-contract-precheck/device-scenario.json",
+              "commit": "be4600154e0345b4a0545a147429518c673cb845",
+              "bytes": 8967,
+              "sha256": "a018bc18a92433b3ee65627f6d053d584684fc24945660748ed65385a066da96"
+            }
+          },
+          "expected": [
+            "原夹具全部 checkpoints 及 comparisons 预期继续适用。T0 故障、T1 研判和审批遵循逻辑时点，批准和导入不推进 T1，候选显示与实际图隔离；导入不覆盖模拟状态或默认触发传播。",
+            "同一 T1/v3 基线切点下，T3 干预 C 恢复、未干预 C 停止，E 不变。核对一份导入、一份激活及对应幂等业务收据；被拒、过期、撤权、重复都不产生额外效果。",
+            "双分支状态、队列、来源、版本、评价和因果范围按独立业务身份核对；不同知识基线或时点/条件不能核实须提示，现有接口的当前态比较清楚标示。",
+            "纯 ECA 对照的模型和外部查询均为零。"
+          ]
+        },
+        {
+          "scenarioId": "HISTORY",
+          "input": "以前六阶段累计回归映射中的原冻结输入、命令/夹具、批准记录及断言为准，环境具备 JDK21、锁定依赖、隔离 SQLite、真实浏览器、确定性 Mock 及本地协议服务。",
+          "expected": [
+            "全部适用原业务标准、原110项历史、36项类型化证明及独立迟到 Action 执行保留。",
+            "银行一分钱及同币种守恒、权限及缓存隔离、严格时钟恢复、ECA 幂等、历史来源与分支、目标证明参数绑定给出真实回归证据，保持原三个真实服务条件不适用。"
+          ]
+        }
+      ],
+      "verificationMethod": "在能力、版本及参数都满足时提交，另外执行越权、旧版本、重复、迟到；以原始命令和业务收据验证实际状态才会变化。",
+      "actualResult": "实际工作台显示业务能力并提交授权 Action，版本与对象状态更新，唯一业务收据。原越权、过期、重复及旧 SDK 迟到 Action 的独立回归通过。",
+      "limitations": [],
+      "evidence": [
+        {
+          "id": "E-0148",
+          "path": "../target/device-actual/05-authorized-action.json",
+          "sha256": "6552f98d2e16f76b39fd8f1918894ca5fcba6c8427220cd82d1e7e7c7e5401b5"
+        },
+        {
+          "id": "E-1170",
+          "path": "../target/independent-product/workbench/device-http-sqlite.json",
+          "sha256": "d7ba5093a3af8f4ca5cd93ebc00e963545aefe1c1ce70103aec40d3c40f8557e"
+        },
+        {
+          "id": "E-1113",
+          "path": "../target/historical-original/late-action.xml",
+          "sha256": "056f6bb7630a6db9682ebe86b2da3b7e2180c9a95a3b27899898c9f7e6497202"
+        },
+        {
+          "id": "E-1177",
+          "path": "../target/late-action.log",
+          "sha256": "fbe0819539e72fd6440b41eaa615b1e711ed16d0dc32cb2292c1596743151e95"
+        },
+        {
+          "id": "E-1238",
+          "path": "../target/old-authority/assertions.json",
+          "sha256": "c1d1f53ff0b7aa7e9cd9c84422f9304e6a8ffece37787440d02070758cf0fa9c"
+        },
+        {
+          "id": "E-0138",
+          "path": "../target/device-actual.json",
+          "sha256": "19458c8e177aa22fa5b133b21a76ac6e3e28e2a08151dcdd118b0fe3286bad23"
+        },
+        {
+          "id": "E-1176",
+          "path": "../target/late-action.json",
+          "sha256": "dbafaad02f018430af4d066aadcd671d90650bc7fda55fdded9e8c7fddf856fd"
+        },
+        {
+          "id": "E-0267",
+          "path": "../target/historical-authority.json",
+          "sha256": "8be23c8291b0d00d94d43d21812b0226141ab1ac114f4a4ddf1b05d2a1cedbe4"
+        }
+      ],
+      "commands": [
+        "../target/device-actual.json",
+        "../target/late-action.json",
+        "../target/historical-authority.json"
+      ],
+      "evidenceOrigin": "VERIFIED_PRIOR_ROUND"
+    },
+    {
+      "checkId": "S61-C04",
+      "classification": "B",
+      "required": true,
+      "applicability": "ALWAYS",
+      "candidate": "e8cc2eda2b0dcd930bee1f616e47a8a34075951f",
+      "status": "PASSED",
+      "criterion": "历史只读模式：浏览、因果、证据不调用模型、Action 或外查，不写原运行；明确历史 fork 新运行，父未来隔离",
+      "minimumEvidence": "HTTP方法、前后 DB/事件与两个 run ID",
+      "scenarioIds": [
+        "DEVICE",
+        "SESSION"
+      ],
+      "independentInput": [
+        {
+          "scenarioId": "DEVICE",
+          "input": {
+            "frozenFixture": "docs/development/acceptance/stage-06/business-contract-precheck/device-scenario.json",
+            "execution": "按原阶段6夹具的规则、关系方向、时钟、Mock 调用、初始状态和权限创建设备 A、系统 B、流程 C、备用 D 及无关 E。通过真实 T1/v3 历史切点分别建立干预和不干预分支；审批、拒绝、过期、撤权及纯 ECA 场景分别执行。",
+            "fixtureAuthority": {
+              "path": "docs/development/acceptance/stage-06/business-contract-precheck/device-scenario.json",
+              "commit": "be4600154e0345b4a0545a147429518c673cb845",
+              "bytes": 8967,
+              "sha256": "a018bc18a92433b3ee65627f6d053d584684fc24945660748ed65385a066da96"
+            }
+          },
+          "expected": [
+            "原夹具全部 checkpoints 及 comparisons 预期继续适用。T0 故障、T1 研判和审批遵循逻辑时点，批准和导入不推进 T1，候选显示与实际图隔离；导入不覆盖模拟状态或默认触发传播。",
+            "同一 T1/v3 基线切点下，T3 干预 C 恢复、未干预 C 停止，E 不变。核对一份导入、一份激活及对应幂等业务收据；被拒、过期、撤权、重复都不产生额外效果。",
+            "双分支状态、队列、来源、版本、评价和因果范围按独立业务身份核对；不同知识基线或时点/条件不能核实须提示，现有接口的当前态比较清楚标示。",
+            "纯 ECA 对照的模型和外部查询均为零。"
+          ]
+        },
+        {
+          "scenarioId": "SESSION",
+          "input": {
+            "emptyRun": "通过现有只读场景流程建立真实唯一运行，T0/v0，实体和关系均空。",
+            "liveRuns": "同一认证环境创建两个相互隔离的非空运行；使用独立真实 SQLite、不同运行标识和可区分事件。记录初始状态快照、事件游标、运行计数和收据。",
+            "controls": "在可推进运行中单步、继续、暂停、停止，重复单步请求使用同一幂等键。留一个任务已终态、仍有已安排规则工作待执行的观察窗口。",
+            "negatives": [
+              "无 run 深链",
+              "未找到或未获授权的运行",
+              "真实断网或后端不可达",
+              "切换运行后才收到前一运行请求/事件",
+              "刷新历史视图并返回实时"
+            ]
+          },
+          "expected": [
+            "原新两入口引用同一真实运行，显式启动以外无创建、initial-input、推演推进、模型调用或 Action。",
+            "迟到响应和其他运行事件不污染 DOM、图或时间线；同一运行的重复 sequence 只呈现一次。",
+            "真实空图实时及历史可读，T0/v0 和业务计数不变化；错误与连接状态准确可操作。",
+            "写入遵循后端状态与幂等，后端时间、轮次、版本、游标、队列、覆盖对账；任务终态与运行终止分别显示。"
+          ]
+        }
+      ],
+      "verificationMethod": "只读走完浏览、事件因果和证据，用前后日志与数据库检查无业务写；明确从历史切点 fork 新 ID，并尝试越过父切点读取未来证据。",
+      "actualResult": "同一历史窗口读取及播放不改变原运行；明确叉出新运行，关联两个 T1/v3 切点，跨 JVM 复核父未来数据和活跃租约隔离。",
+      "limitations": [],
+      "evidence": [
+        {
+          "id": "E-1135",
+          "path": "../target/history-and-compute-live/history-read-only-and-playback.json",
+          "sha256": "08c1e9501a6934a3becde6cfd9232a08b14467409ae9cadfe4afc5b5050e1838"
+        },
+        {
+          "id": "E-0146",
+          "path": "../target/device-actual/04-history-and-fork.json",
+          "sha256": "8b38ae5b429559a22ff38ae45f56c2248935285b4a3d63eace5d79600f3bc6e4"
+        },
+        {
+          "id": "E-1149",
+          "path": "../target/independent-product/approval-branch/observations.json",
+          "sha256": "495f64c6531f1a51a45fad2687650fa03de654e2476d2e5deaa7ca80e4e8e2d7"
+        },
+        {
+          "id": "E-1132",
+          "path": "../target/history-and-compute-live.json",
+          "sha256": "b3680602e95e5570a46abd3649ce5af7eddad57e23f4d44124cda011c8aa7c4e"
+        },
+        {
+          "id": "E-0264",
+          "path": "../target/historical-approval-branch-recovery.json",
+          "sha256": "62d4c7e22dec3c59b0becbdde79ae3d874719a82a440469f7350d1859e96e08c"
+        }
+      ],
+      "commands": [
+        "../target/history-and-compute-live.json",
+        "../target/historical-approval-branch-recovery.json"
+      ],
+      "evidenceOrigin": "VERIFIED_PRIOR_ROUND"
+    },
+    {
+      "checkId": "S61-C05",
+      "classification": "B",
+      "required": true,
+      "applicability": "ALWAYS",
+      "candidate": "e8cc2eda2b0dcd930bee1f616e47a8a34075951f",
+      "status": "PASSED",
+      "criterion": "设备同 T1/v3 切点干预/未干预在 T3 分别恢复/停止 C、E 不变；唯一导入/激活/业务收据，纯 ECA 零调用；所有数值来自独立夹具实际运行",
+      "minimumEvidence": "双分支前后态、真实事件/收据、UI",
+      "scenarioIds": [
+        "DEVICE"
+      ],
+      "independentInput": [
+        {
+          "scenarioId": "DEVICE",
+          "input": {
+            "frozenFixture": "docs/development/acceptance/stage-06/business-contract-precheck/device-scenario.json",
+            "execution": "按原阶段6夹具的规则、关系方向、时钟、Mock 调用、初始状态和权限创建设备 A、系统 B、流程 C、备用 D 及无关 E。通过真实 T1/v3 历史切点分别建立干预和不干预分支；审批、拒绝、过期、撤权及纯 ECA 场景分别执行。",
+            "fixtureAuthority": {
+              "path": "docs/development/acceptance/stage-06/business-contract-precheck/device-scenario.json",
+              "commit": "be4600154e0345b4a0545a147429518c673cb845",
+              "bytes": 8967,
+              "sha256": "a018bc18a92433b3ee65627f6d053d584684fc24945660748ed65385a066da96"
+            }
+          },
+          "expected": [
+            "原夹具全部 checkpoints 及 comparisons 预期继续适用。T0 故障、T1 研判和审批遵循逻辑时点，批准和导入不推进 T1，候选显示与实际图隔离；导入不覆盖模拟状态或默认触发传播。",
+            "同一 T1/v3 基线切点下，T3 干预 C 恢复、未干预 C 停止，E 不变。核对一份导入、一份激活及对应幂等业务收据；被拒、过期、撤权、重复都不产生额外效果。",
+            "双分支状态、队列、来源、版本、评价和因果范围按独立业务身份核对；不同知识基线或时点/条件不能核实须提示，现有接口的当前态比较清楚标示。",
+            "纯 ECA 对照的模型和外部查询均为零。"
+          ]
+        }
+      ],
+      "verificationMethod": "沿既有设备独立夹具真实执行，从 T1/v3 同切点运行干预、未干预与纯 ECA 对照，逐条对账 T3、E、导入/激活/收据及模型和外查次数。",
+      "actualResult": "独立设备夹具实际驱动到同一 T1/v3 切点，T3 干预分支 C 恢复，未干预分支 C 仍停止，E 保持。纯 ECA 零模型/外查，导入、激活及业务收据对账。",
+      "limitations": [],
+      "evidence": [
+        {
+          "id": "E-1155",
+          "path": "../target/independent-product/device/device-observations.json",
+          "sha256": "fa4746b58c29297682c64f760528637e5192b8f999c9b97a2dc4e15205863f21"
+        },
+        {
+          "id": "E-1170",
+          "path": "../target/independent-product/workbench/device-http-sqlite.json",
+          "sha256": "d7ba5093a3af8f4ca5cd93ebc00e963545aefe1c1ce70103aec40d3c40f8557e"
+        },
+        {
+          "id": "E-0150",
+          "path": "../target/device-actual/06-dual-branch-comparison.json",
+          "sha256": "3406ea9ee5e5aa778cc240aab575c5d509c2fd2d137f5bc6ea89525a266742c7"
+        },
+        {
+          "id": "E-0151",
+          "path": "../target/device-actual/06-dual-branch-comparison.png",
+          "sha256": "5128df44d6a46a1597eae0e48420497c537cac9e7d9042ce5ad6b910be7ff09a"
+        },
+        {
+          "id": "E-0218",
+          "path": "../target/device.json",
+          "sha256": "2bf14329ff5c7518e2cc69491b0944e7ba56e3a34ee373dcf5fa7868701cd077"
+        },
+        {
+          "id": "E-0138",
+          "path": "../target/device-actual.json",
+          "sha256": "19458c8e177aa22fa5b133b21a76ac6e3e28e2a08151dcdd118b0fe3286bad23"
+        }
+      ],
+      "commands": [
+        "../target/device.json",
+        "../target/device-actual.json"
+      ],
+      "evidenceOrigin": "VERIFIED_PRIOR_ROUND"
+    },
+    {
+      "checkId": "S61-C06",
+      "classification": "B",
+      "required": true,
+      "applicability": "ALWAYS",
+      "candidate": "e8cc2eda2b0dcd930bee1f616e47a8a34075951f",
+      "status": "PASSED",
+      "criterion": "方案比较双图独立 run/version/time，真实实体/关系差异、来源、现有评价；选择/缩放/定位可用；切换不写入",
+      "minimumEvidence": "两侧真实状态与 compare 响应、截图",
+      "scenarioIds": [
+        "DEVICE",
+        "VISUAL"
+      ],
+      "independentInput": [
+        {
+          "scenarioId": "DEVICE",
+          "input": {
+            "frozenFixture": "docs/development/acceptance/stage-06/business-contract-precheck/device-scenario.json",
+            "execution": "按原阶段6夹具的规则、关系方向、时钟、Mock 调用、初始状态和权限创建设备 A、系统 B、流程 C、备用 D 及无关 E。通过真实 T1/v3 历史切点分别建立干预和不干预分支；审批、拒绝、过期、撤权及纯 ECA 场景分别执行。",
+            "fixtureAuthority": {
+              "path": "docs/development/acceptance/stage-06/business-contract-precheck/device-scenario.json",
+              "commit": "be4600154e0345b4a0545a147429518c673cb845",
+              "bytes": 8967,
+              "sha256": "a018bc18a92433b3ee65627f6d053d584684fc24945660748ed65385a066da96"
+            }
+          },
+          "expected": [
+            "原夹具全部 checkpoints 及 comparisons 预期继续适用。T0 故障、T1 研判和审批遵循逻辑时点，批准和导入不推进 T1，候选显示与实际图隔离；导入不覆盖模拟状态或默认触发传播。",
+            "同一 T1/v3 基线切点下，T3 干预 C 恢复、未干预 C 停止，E 不变。核对一份导入、一份激活及对应幂等业务收据；被拒、过期、撤权、重复都不产生额外效果。",
+            "双分支状态、队列、来源、版本、评价和因果范围按独立业务身份核对；不同知识基线或时点/条件不能核实须提示，现有接口的当前态比较清楚标示。",
+            "纯 ECA 对照的模型和外部查询均为零。"
+          ]
+        },
+        {
+          "scenarioId": "VISUAL",
+          "input": {
+            "reference": "docs/design/workbench/analysis-prototype.html",
+            "secondary": "docs/design/workbench/simulation-prototype.html",
+            "desktopCssViewports": [
+              [
+                1440,
+                900
+              ],
+              [
+                1920,
+                1080
+              ]
+            ],
+            "narrowCssViewport": [
+              1024,
+              768
+            ],
+            "zoomPercent": 100,
+            "formalViews": [
+              "路径研判",
+              "设备实时审批",
+              "历史只读",
+              "同切点双图比较"
+            ]
+          },
+          "expected": [
+            "桌面首屏同时可见工具栏/状态、左侧运行、中央图谱、右侧分析、底部时间线；图谱为最大主要区域。",
+            "收合、恢复、独立滚动和 resize 可用，普通状态刷新保持视角；窄屏信息和操作可访问。",
+            "中英文字、错误、模式状态和图例清晰；使用键盘完成运行选择、证据跳转、对象查看和回放，并在审批、干预和分支比较中可聚焦操作。",
+            "真实首屏和交互可与候选、运行及版本关联；视觉偏差有处理或负责人明示批准。"
+          ]
+        }
+      ],
+      "verificationMethod": "并列查看同切点两个真实运行，分别确认各自身份、版本、时点和来源。将选择、缩放、定位前后 DOM 与 compare JSON 和两份快照比对。",
+      "actualResult": "实际两侧独立时点、运行、版本和评价，默认列出属性变化；真实关系差异能重现。定位与对比切换只读，记录了当前状态的可比性提示。",
+      "limitations": [],
+      "evidence": [
+        {
+          "id": "E-0150",
+          "path": "../target/device-actual/06-dual-branch-comparison.json",
+          "sha256": "3406ea9ee5e5aa778cc240aab575c5d509c2fd2d137f5bc6ea89525a266742c7"
+        },
+        {
+          "id": "E-0071",
+          "path": "../target/browser-final-ux/final-compare-difference-positioning.json",
+          "sha256": "60a7e679bf684fda720c7b3cf75211eb261648db160adc757b06c373fc2de2e0"
+        },
+        {
+          "id": "E-0248",
+          "path": "../target/final-candidate-controls/final-different-knowledge-relation-diff.json",
+          "sha256": "7127378fb51b7c6bc8741902fbf42e417c19e1ff70e47937314b73edec9f0bbd"
+        },
+        {
+          "id": "E-0072",
+          "path": "../target/browser-final-ux/final-compare-difference-positioning.png",
+          "sha256": "23c92fa2a697281eea28d50ec178767f26a6b5b7c03bce8248fd28140528293b"
+        },
+        {
+          "id": "E-0138",
+          "path": "../target/device-actual.json",
+          "sha256": "19458c8e177aa22fa5b133b21a76ac6e3e28e2a08151dcdd118b0fe3286bad23"
+        },
+        {
+          "id": "E-0068",
+          "path": "../target/browser-final-ux.json",
+          "sha256": "c4f9290a29f471b9b322b7ef2432f1bdc1c1da43c9516f235e64b2b20d23d4e8"
+        },
+        {
+          "id": "E-0245",
+          "path": "../target/final-candidate-controls.json",
+          "sha256": "87e09c1eff25d9e92810525f39faa8eae44f8d27c44fa1afb7f52ed2c058a28f"
+        }
+      ],
+      "commands": [
+        "../target/device-actual.json",
+        "../target/browser-final-ux.json",
+        "../target/final-candidate-controls.json"
+      ],
+      "evidenceOrigin": "VERIFIED_PRIOR_ROUND"
+    },
+    {
+      "checkId": "S61-C07",
+      "classification": "B",
+      "required": true,
+      "applicability": "ALWAYS",
+      "candidate": "e8cc2eda2b0dcd930bee1f616e47a8a34075951f",
+      "status": "PASSED",
+      "criterion": "不同知识基线、时点/条件不明明确提示，不宣称纯干预收益；当前状态比较不得标为历史或预测；无可比运行清楚反馈",
+      "minimumEvidence": "不同基线及无数据对照、UI",
+      "scenarioIds": [
+        "DEVICE",
+        "SESSION"
+      ],
+      "independentInput": [
+        {
+          "scenarioId": "DEVICE",
+          "input": {
+            "frozenFixture": "docs/development/acceptance/stage-06/business-contract-precheck/device-scenario.json",
+            "execution": "按原阶段6夹具的规则、关系方向、时钟、Mock 调用、初始状态和权限创建设备 A、系统 B、流程 C、备用 D 及无关 E。通过真实 T1/v3 历史切点分别建立干预和不干预分支；审批、拒绝、过期、撤权及纯 ECA 场景分别执行。",
+            "fixtureAuthority": {
+              "path": "docs/development/acceptance/stage-06/business-contract-precheck/device-scenario.json",
+              "commit": "be4600154e0345b4a0545a147429518c673cb845",
+              "bytes": 8967,
+              "sha256": "a018bc18a92433b3ee65627f6d053d584684fc24945660748ed65385a066da96"
+            }
+          },
+          "expected": [
+            "原夹具全部 checkpoints 及 comparisons 预期继续适用。T0 故障、T1 研判和审批遵循逻辑时点，批准和导入不推进 T1，候选显示与实际图隔离；导入不覆盖模拟状态或默认触发传播。",
+            "同一 T1/v3 基线切点下，T3 干预 C 恢复、未干预 C 停止，E 不变。核对一份导入、一份激活及对应幂等业务收据；被拒、过期、撤权、重复都不产生额外效果。",
+            "双分支状态、队列、来源、版本、评价和因果范围按独立业务身份核对；不同知识基线或时点/条件不能核实须提示，现有接口的当前态比较清楚标示。",
+            "纯 ECA 对照的模型和外部查询均为零。"
+          ]
+        },
+        {
+          "scenarioId": "SESSION",
+          "input": {
+            "emptyRun": "通过现有只读场景流程建立真实唯一运行，T0/v0，实体和关系均空。",
+            "liveRuns": "同一认证环境创建两个相互隔离的非空运行；使用独立真实 SQLite、不同运行标识和可区分事件。记录初始状态快照、事件游标、运行计数和收据。",
+            "controls": "在可推进运行中单步、继续、暂停、停止，重复单步请求使用同一幂等键。留一个任务已终态、仍有已安排规则工作待执行的观察窗口。",
+            "negatives": [
+              "无 run 深链",
+              "未找到或未获授权的运行",
+              "真实断网或后端不可达",
+              "切换运行后才收到前一运行请求/事件",
+              "刷新历史视图并返回实时"
+            ]
+          },
+          "expected": [
+            "原新两入口引用同一真实运行，显式启动以外无创建、initial-input、推演推进、模型调用或 Action。",
+            "迟到响应和其他运行事件不污染 DOM、图或时间线；同一运行的重复 sequence 只呈现一次。",
+            "真实空图实时及历史可读，T0/v0 和业务计数不变化；错误与连接状态准确可操作。",
+            "写入遵循后端状态与幂等，后端时间、轮次、版本、游标、队列、覆盖对账；任务终态与运行终止分别显示。"
+          ]
+        }
+      ],
+      "verificationMethod": "比较知识基线相异或时间/条件未知的运行，并执行无可比运行负例；核对视图提示、真实评价及当前状态标签。",
+      "actualResult": "不同知识基线和不同时点均在实际双图展示明确局限；空比较及同运行对照停用提交并说明选择条件。实际当前状态和 NO_CONDITIONS 保留原语义。",
+      "limitations": [],
+      "evidence": [
+        {
+          "id": "E-0152",
+          "path": "../target/device-actual/07-different-knowledge.json",
+          "sha256": "e443abb490a3395ecec1c7e9ba0fc0b40ead858fba341f11c0a5c473a93830eb"
+        },
+        {
+          "id": "E-0248",
+          "path": "../target/final-candidate-controls/final-different-knowledge-relation-diff.json",
+          "sha256": "7127378fb51b7c6bc8741902fbf42e417c19e1ff70e47937314b73edec9f0bbd"
+        },
+        {
+          "id": "E-1229",
+          "path": "../target/narrow-and-no-comparison/compare-unavailable-and-time.json",
+          "sha256": "f93b8f45295df90aa560a2898cad70ab63ecc27daea7e67f7aaa82d4b8d684c1"
+        },
+        {
+          "id": "E-0245",
+          "path": "../target/final-candidate-controls.json",
+          "sha256": "87e09c1eff25d9e92810525f39faa8eae44f8d27c44fa1afb7f52ed2c058a28f"
+        },
+        {
+          "id": "E-1226",
+          "path": "../target/narrow-and-no-comparison.json",
+          "sha256": "98899761b79b6a28a4920b81a7342eda440e61cd8380d698b839bfbace5504c1"
+        }
+      ],
+      "commands": [
+        "../target/final-candidate-controls.json",
+        "../target/narrow-and-no-comparison.json"
+      ],
+      "evidenceOrigin": "VERIFIED_PRIOR_ROUND"
+    },
+    {
+      "checkId": "S61-R01",
+      "classification": "A",
+      "required": true,
+      "applicability": "ALWAYS",
+      "candidate": "e8cc2eda2b0dcd930bee1f616e47a8a34075951f",
+      "status": "PASSED",
+      "criterion": "后端全量、Spotless、架构检查，前端锁文件干净安装、Vitest、生产构建；原测试覆盖未弱化",
+      "minimumEvidence": "实际命令、退出码、JUnit/Vitest、构建及 diff",
+      "scenarioIds": [
+        "HISTORY"
+      ],
+      "independentInput": [
+        {
+          "scenarioId": "HISTORY",
+          "input": "以前六阶段累计回归映射中的原冻结输入、命令/夹具、批准记录及断言为准，环境具备 JDK21、锁定依赖、隔离 SQLite、真实浏览器、确定性 Mock 及本地协议服务。",
+          "expected": [
+            "全部适用原业务标准、原110项历史、36项类型化证明及独立迟到 Action 执行保留。",
+            "银行一分钱及同币种守恒、权限及缓存隔离、严格时钟恢复、ECA 幂等、历史来源与分支、目标证明参数绑定给出真实回归证据，保持原三个真实服务条件不适用。"
+          ]
+        }
+      ],
+      "verificationMethod": "候选干净环境执行 Maven verify、既有 architecture.py、锁文件安装、Vitest 和生产构建；核对实际退出码、JUnit/Vitest 清册、原测试断言和被修改的文件。",
+      "actualResult": "候选 Maven verify、Spotless、架构、冻结锁文件完整性检查安装、Vitest 及生产构建通过。变更审查核对了原断言的覆盖，使用同版本本地工件。",
+      "limitations": [],
+      "evidence": [
+        {
+          "id": "E-1216",
+          "path": "../target/maven-verify.json",
+          "sha256": "c0f0b412d6c12a30256681b8125e121cfe3ecd46ab6311a8b51e76e8409b30a9"
+        },
+        {
+          "id": "E-1217",
+          "path": "../target/maven-verify.log",
+          "sha256": "62451f786d45a7492ae26ba564869fe8eb4a15692f08916f26a565ddd7a8d04a"
+        },
+        {
+          "id": "E-1306",
+          "path": "../target/spotless.json",
+          "sha256": "b0b84c9c9c7a096f5efbfebceb6883e1f4302b932f71fbbef358f0e0ae878ba3"
+        },
+        {
+          "id": "E-0027",
+          "path": "../target/architecture-retry.json",
+          "sha256": "da0dd269e391826c4569012ff6119ffd6fc3e062dddbc1f0755e78bdbd97d0d1"
+        },
+        {
+          "id": "E-0028",
+          "path": "../target/architecture-retry.log",
+          "sha256": "1538ddf2078531751badf5a30e399f786f19ffb6e40eba1d1631642f2a5d4dbd"
+        },
+        {
+          "id": "E-0255",
+          "path": "../target/frontend-steps.json",
+          "sha256": "0320b3847864420371c20ffcfd9419fe33ca5bb79452b779e00dd84b4bb91187"
+        },
+        {
+          "id": "E-1318",
+          "path": "../target/vitest.xml",
+          "sha256": "a31921bba1c353d3bb0e5700b87142c4fca30771e1cb533afd2764a154d14cc4"
+        },
+        {
+          "id": "E-0244",
+          "path": "../target/existing-test-diff.patch",
+          "sha256": "3082373c05a3aafe9b373ae0bbaffe885a6a8431d7fe667346c3b1a27c11b4ce"
+        }
+      ],
+      "commands": [
+        "../target/maven-verify.json",
+        "../target/spotless.json",
+        "../target/architecture-retry.json",
+        "../target/frontend-steps.json"
+      ],
+      "evidenceOrigin": "VERIFIED_PRIOR_ROUND"
+    },
+    {
+      "checkId": "S61-R02",
+      "classification": "A+B",
+      "required": true,
+      "applicability": "ALWAYS",
+      "candidate": "e8cc2eda2b0dcd930bee1f616e47a8a34075951f",
+      "status": "PASSED",
+      "criterion": "原推演与回放、场景/世界/Action/规则/模型/演示页面的受影响业务回归，历史回放、SSE、选择器和路由兼容",
+      "minimumEvidence": "旧页面 Chromium及原测试",
+      "scenarioIds": [
+        "SESSION",
+        "VISUAL",
+        "HISTORY"
+      ],
+      "independentInput": [
+        {
+          "scenarioId": "SESSION",
+          "input": {
+            "emptyRun": "通过现有只读场景流程建立真实唯一运行，T0/v0，实体和关系均空。",
+            "liveRuns": "同一认证环境创建两个相互隔离的非空运行；使用独立真实 SQLite、不同运行标识和可区分事件。记录初始状态快照、事件游标、运行计数和收据。",
+            "controls": "在可推进运行中单步、继续、暂停、停止，重复单步请求使用同一幂等键。留一个任务已终态、仍有已安排规则工作待执行的观察窗口。",
+            "negatives": [
+              "无 run 深链",
+              "未找到或未获授权的运行",
+              "真实断网或后端不可达",
+              "切换运行后才收到前一运行请求/事件",
+              "刷新历史视图并返回实时"
+            ]
+          },
+          "expected": [
+            "原新两入口引用同一真实运行，显式启动以外无创建、initial-input、推演推进、模型调用或 Action。",
+            "迟到响应和其他运行事件不污染 DOM、图或时间线；同一运行的重复 sequence 只呈现一次。",
+            "真实空图实时及历史可读，T0/v0 和业务计数不变化；错误与连接状态准确可操作。",
+            "写入遵循后端状态与幂等，后端时间、轮次、版本、游标、队列、覆盖对账；任务终态与运行终止分别显示。"
+          ]
+        },
+        {
+          "scenarioId": "VISUAL",
+          "input": {
+            "reference": "docs/design/workbench/analysis-prototype.html",
+            "secondary": "docs/design/workbench/simulation-prototype.html",
+            "desktopCssViewports": [
+              [
+                1440,
+                900
+              ],
+              [
+                1920,
+                1080
+              ]
+            ],
+            "narrowCssViewport": [
+              1024,
+              768
+            ],
+            "zoomPercent": 100,
+            "formalViews": [
+              "路径研判",
+              "设备实时审批",
+              "历史只读",
+              "同切点双图比较"
+            ]
+          },
+          "expected": [
+            "桌面首屏同时可见工具栏/状态、左侧运行、中央图谱、右侧分析、底部时间线；图谱为最大主要区域。",
+            "收合、恢复、独立滚动和 resize 可用，普通状态刷新保持视角；窄屏信息和操作可访问。",
+            "中英文字、错误、模式状态和图例清晰；使用键盘完成运行选择、证据跳转、对象查看和回放，并在审批、干预和分支比较中可聚焦操作。",
+            "真实首屏和交互可与候选、运行及版本关联；视觉偏差有处理或负责人明示批准。"
+          ]
+        },
+        {
+          "scenarioId": "HISTORY",
+          "input": "以前六阶段累计回归映射中的原冻结输入、命令/夹具、批准记录及断言为准，环境具备 JDK21、锁定依赖、隔离 SQLite、真实浏览器、确定性 Mock 及本地协议服务。",
+          "expected": [
+            "全部适用原业务标准、原110项历史、36项类型化证明及独立迟到 Action 执行保留。",
+            "银行一分钱及同币种守恒、权限及缓存隔离、严格时钟恢复、ECA 幂等、历史来源与分支、目标证明参数绑定给出真实回归证据，保持原三个真实服务条件不适用。"
+          ]
+        }
+      ],
+      "verificationMethod": "原 Studio 真实浏览器重跑运行控制、历史和 SSE；逐页对照原世界、Action、规则、模型、场景与演示导航及受影响操作，并运行既有组件测试。",
+      "actualResult": "真实 Chromium 实跑原推演回放和旧产品入口，实际深链及共享运行状态对账。旧页面专用回归执行通过，该结果受历史细项 S61-R03 独立判定约束。",
+      "limitations": [],
+      "evidence": [
+        {
+          "id": "E-1182",
+          "path": "../target/legacy-chromium/commands.json",
+          "sha256": "0301704f8ff68dc68841318c2ea205310859a04e8451b019d74b517e53d3084e"
+        },
+        {
+          "id": "E-1198",
+          "path": "../target/legacy-compare/raw/candidate-browser.png",
+          "sha256": "500645c69bea915522ee7b0a9bae5adabcaf8b1901fc2e2d5a514d2efa75523d"
+        },
+        {
+          "id": "E-0095",
+          "path": "../target/browser-layout-empty-session/wide-shared-session-and-old-routes.json",
+          "sha256": "62a35398f4826726ad9b287b9196d53c3dbc64f49ceedd601580c0665d184e75"
+        },
+        {
+          "id": "E-0154",
+          "path": "../target/device-actual/11-legacy-run-compatibility.json",
+          "sha256": "e0fd42fc6dc6164c175377cbba26df0b475e7f8eb5ec19cf9bbefb28cc98e96f"
+        },
+        {
+          "id": "E-1180",
+          "path": "../target/legacy-chromium.json",
+          "sha256": "f63c95addcad8fa6933b8573aafd3d92342ef6d12dccf48274b556b4987dfa33"
+        },
+        {
+          "id": "E-0078",
+          "path": "../target/browser-layout-empty-session.json",
+          "sha256": "551d3fefc400b24b72adfbb4df0e4dbf69b93e51e63df501a67d1d0236065173"
+        }
+      ],
+      "commands": [
+        "../target/legacy-chromium.json",
+        "../target/browser-layout-empty-session.json"
+      ],
+      "evidenceOrigin": "VERIFIED_PRIOR_ROUND"
+    },
+    {
+      "checkId": "S61-R03",
+      "classification": "A+B",
+      "required": true,
+      "applicability": "ALWAYS",
+      "candidate": "e8cc2eda2b0dcd930bee1f616e47a8a34075951f",
+      "status": "PASSED",
+      "criterion": "前六阶段原适用检查的累计回归覆盖；原110项历史、36项类型化证明及迟到Action独立夹具等必要实跑；银行一分钱/资金守恒、范围权限、目标证明、规则、恢复、来源保留",
+      "minimumEvidence": "逐项映射、实际测试和原始证据",
+      "scenarioIds": [
+        "HISTORY",
+        "RECOVERY",
+        "DEVICE",
+        "PATH"
+      ],
+      "independentInput": [
+        {
+          "scenarioId": "HISTORY",
+          "input": "以前六阶段累计回归映射中的原冻结输入、命令/夹具、批准记录及断言为准，环境具备 JDK21、锁定依赖、隔离 SQLite、真实浏览器、确定性 Mock 及本地协议服务。",
+          "expected": [
+            "全部适用原业务标准、原110项历史、36项类型化证明及独立迟到 Action 执行保留。",
+            "银行一分钱及同币种守恒、权限及缓存隔离、严格时钟恢复、ECA 幂等、历史来源与分支、目标证明参数绑定给出真实回归证据，保持原三个真实服务条件不适用。"
+          ]
+        },
+        {
+          "scenarioId": "RECOVERY",
+          "input": "使用设备及原阶段6恢复场景真实驱动；同一 Chromium 页面与运行 ID，记录断线前游标和原 SQLite，按原场景实际故障点退出 JVM 并以另一进程打开同一 SQLite，再连接和重放，另做跨运行及乱序/重复对照。",
+          "expected": [
+            "进程身份可区分，数据库和运行身份同一且故障窗口可核实，恢复后补齐并正确按序去重。",
+            "不改变历史游标，不混入其他运行。与无故障基线比较状态、队列、逻辑时钟及交易/业务收据；提交成功的 Action 不产生第二次业务效果。"
+          ]
+        },
+        {
+          "scenarioId": "DEVICE",
+          "input": {
+            "frozenFixture": "docs/development/acceptance/stage-06/business-contract-precheck/device-scenario.json",
+            "execution": "按原阶段6夹具的规则、关系方向、时钟、Mock 调用、初始状态和权限创建设备 A、系统 B、流程 C、备用 D 及无关 E。通过真实 T1/v3 历史切点分别建立干预和不干预分支；审批、拒绝、过期、撤权及纯 ECA 场景分别执行。",
+            "fixtureAuthority": {
+              "path": "docs/development/acceptance/stage-06/business-contract-precheck/device-scenario.json",
+              "commit": "be4600154e0345b4a0545a147429518c673cb845",
+              "bytes": 8967,
+              "sha256": "a018bc18a92433b3ee65627f6d053d584684fc24945660748ed65385a066da96"
+            }
+          },
+          "expected": [
+            "原夹具全部 checkpoints 及 comparisons 预期继续适用。T0 故障、T1 研判和审批遵循逻辑时点，批准和导入不推进 T1，候选显示与实际图隔离；导入不覆盖模拟状态或默认触发传播。",
+            "同一 T1/v3 基线切点下，T3 干预 C 恢复、未干预 C 停止，E 不变。核对一份导入、一份激活及对应幂等业务收据；被拒、过期、撤权、重复都不产生额外效果。",
+            "双分支状态、队列、来源、版本、评价和因果范围按独立业务身份核对；不同知识基线或时点/条件不能核实须提示，现有接口的当前态比较清楚标示。",
+            "纯 ECA 对照的模型和外部查询均为零。"
+          ]
+        },
+        {
+          "scenarioId": "PATH",
+          "input": {
+            "binding": "下列 F/A/C/D 等是独立夹具业务别名，实际 ID 由产品创建并在独立证据中绑定，不通过名称定位。通过确定性模型工具调用读取实际授权结果。",
+            "objects": {
+              "F": [
+                "DOCUMENT",
+                "文件F"
+              ],
+              "A": [
+                "PERSON",
+                "成员甲"
+              ],
+              "C": [
+                "PERSON",
+                "成员乙"
+              ],
+              "D": [
+                "ORGANIZATION",
+                "机构D"
+              ],
+              "X": [
+                "PERSON",
+                "成员甲"
+              ],
+              "H": [
+                "PERSON",
+                "不可授权成员"
+              ]
+            },
+            "main": {
+              "enabledEdges": [
+                [
+                  "FA",
+                  "F",
+                  "A"
+                ],
+                [
+                  "AC",
+                  "A",
+                  "C"
+                ]
+              ],
+              "disabledEdges": [
+                [
+                  "FX",
+                  "F",
+                  "X"
+                ],
+                [
+                  "CX",
+                  "C",
+                  "X"
+                ]
+              ],
+              "outOfScopeEdges": [
+                [
+                  "FH",
+                  "F",
+                  "H"
+                ]
+              ],
+              "scope": [
+                "F",
+                "A",
+                "C",
+                "D",
+                "X"
+              ],
+              "effectivePathArgs": {
+                "from": "F",
+                "to": "",
+                "rankByType": "PERSON",
+                "maxDepth": 6,
+                "limit": 10,
+                "offset": 0
+              },
+              "coverage": "UNKNOWN"
+            },
+            "controls": {
+              "extension": "独立变体启用边 CD（C→D）；发起真实 C→D 查询，且可用显式从 F 到 D 的路径请求证明完整扩展。主图未启用时必须缺席。",
+              "ties": "从主图添加 PERSON P、Q 与启用边 F→P、P→Q，运行不限终点和 limit=1 两组。",
+              "parallel": "先加入启用的第二条 F→A 关系（不同合法关系身份），再禁用第二条形成唯一合法关系对照。",
+              "depth": "主图 maxDepth=1，其他参数与主图相同。",
+              "budget": "建立 N00–N17 共18个授权节点，所有 i<j 的 Ni→Nj 均启用，从 N00 搜索不限终点，类型 PERSON，maxDepth=64，limit=1。",
+              "center": "只授权 F→A→C 三节点有向链。实际 graph_metrics、graph_subgraph(entityId=A,depth=1) 与 graph_neighbors(entityId=A,direction=out) 的结果可独立计算。",
+              "versions": "在可重放运行的两个真实状态版本生成查询事件，第二版禁用 AC 再查。分别引用两个证据并跳转，禁止混合快照。",
+              "negativeEvidence": [
+                "另一运行的 sequence",
+                "父运行切点后的真实证据",
+                "先有权限后撤权",
+                "编造或缺失的证据 ID",
+                "请求状态版本与证据不一致",
+                "当前目标引用旧版本或超出有效范围",
+                "历史缺精确关系身份"
+              ],
+              "endpoint": "主图附加从 F 到 A 的指定终点排名，预期只含 F→A 且计数 1；不得用它回答不限终点的主目标。用显式绑定 F/A 或 F/不限终点的目标版本做正反对照。"
+            }
+          },
+          "expected": {
+            "main": "有效排名唯一证据路径 F→A→C，maxCount=2、tieCount=1、未截断；文件和机构不计数。路径为有权 F 起点范围结论，覆盖 UNKNOWN 不推出外部或全起点最优。X 不出现在路径，H 不出现在授权响应或 UI。",
+            "shortest": "主图 F→C 为 F/A/C，C→F 无路径；启用 CD 时前向 F→D 仅可凭真实查询证据展示。",
+            "ties": "路径集合 {F/A/C,F/P/Q}；maxCount=2，tieCount=2；limit=1 时只返回一条且 tiesTruncated=true，算法搜索仍完整。",
+            "parallel": "路径、计数及并列数量与主图相同。若无已记录的精确关系，双边均为候选；只有真实唯一启用边才定位为精确关系。",
+            "depth": "只可到达 A，当前最大计数 1；depthLimited=true、complete=false。",
+            "budget": "结束前访问需求超过 50000，searchBudgetExhausted=true、complete=false；只报告实际返回的范围与截断。",
+            "center": "度数 F=1、A=2、C=1；未归一化介数 F=0、A=1、C=0，A 为桥接候选；出向深度1子图含 A/C 及 AC。提供者未算出风险事实。 出向邻居查询返回 A/C 及 AC。",
+            "safety": "无权、伪造和不适配证据拒绝或安全标明，合法历史仅定位原版本；停用/缺失/歧义关系不补造，无任何模型重跑、查询重跑或历史写入。",
+            "endpoint": "单终点 A 的完整搜索仍不足以证明不限终点排名，正确不限终点证据可完成合法局部目标。"
+          }
+        }
+      ],
+      "verificationMethod": "按累计映射逐项登记实际执行或明确允许的历史引用，运行原样110项、类型化36项、迟到 Action 及所有适用变体，核对关键缺陷回归和原始业务证据。",
+      "actualResult": "首轮既有工程与历史通过证据完成摘要核对。S6-11 和 S6-34 两个原冻结空图窗口通过；S6-34 旧界面跨运行撤权原断言退出 0，并补齐独立 REST/SSE/SQLite 对账。补齐全部剩余关联和变体。",
+      "limitations": [],
+      "evidence": [
+        {
+          "id": "E-1114",
+          "path": "../target/historical-original/original-junit.log",
+          "sha256": "6916b8e02918297870f92d4362f2c41448c39fa9e53091557d2e4af642ea132a"
+        },
+        {
+          "id": "E-1313",
+          "path": "../target/typed-proof/assertions.json",
+          "sha256": "1fc506bb6ea7b60eaee750e77939c5c8a6fdf091ec930ae76b1127263944cf8f"
+        },
+        {
+          "id": "E-1113",
+          "path": "../target/historical-original/late-action.xml",
+          "sha256": "056f6bb7630a6db9682ebe86b2da3b7e2180c9a95a3b27899898c9f7e6497202"
+        },
+        {
+          "id": "E-0269",
+          "path": "../target/historical-browser-independent-observations.json",
+          "sha256": "791c33fdf64de11f5c4c910b4dee721e294af25351ac8da661f4a2b33e87da2f"
+        },
+        {
+          "id": "E-1153",
+          "path": "../target/independent-product/bank/bank-observations.json",
+          "sha256": "9ca2af897023357750d3c75734f9591a460dc65d74739e796b1b035e0ca7dc1a"
+        },
+        {
+          "id": "E-1116",
+          "path": "../target/historical-proof.json",
+          "sha256": "7ef0463895035b5882d31ab09ded9e404de9fd9b62551aac564ff22483b60498"
+        },
+        {
+          "id": "E-1309",
+          "path": "../target/typed-proof-36.json",
+          "sha256": "99b9d92d05efbdd5c55abf3896d46920d02f685127769ec86effb4b35ec33303"
+        },
+        {
+          "id": "E-1176",
+          "path": "../target/late-action.json",
+          "sha256": "dbafaad02f018430af4d066aadcd671d90650bc7fda55fdded9e8c7fddf856fd"
+        },
+        {
+          "id": "E-1210",
+          "path": "../target/legacy-tool-regression.json",
+          "sha256": "f12c291f142ed9db53f013bc0cdeea69013ef975d00bdd83982bb2ac75c05094"
+        },
+        {
+          "id": "E-0951",
+          "path": "../target/historical-chromium-groups.json",
+          "sha256": "e741ce52d77ce4d6f92840afa04d7a61ca259f8817ed6ab4d1bde5d50ac147d6"
+        },
+        {
+          "id": "SUP-0290",
+          "path": "target/original-empty-workspace-retry.json",
+          "sha256": "f0719178113450534ff7c560c9e0081ef000e1fa3a4c15a5765fb120e593ff0d"
+        },
+        {
+          "id": "SUP-0295",
+          "path": "target/original-empty/result.json",
+          "sha256": "31862b838790b7ad51110565b68768b1bb5d90c7d858dd0fd6b397fa0cd23cb7"
+        },
+        {
+          "id": "SUP-0242",
+          "path": "target/historical-switch-review.json",
+          "sha256": "c9ae77a68b22ea988f638aa0d397dfec173cf4e9eab0025d54adbddc1f0f1ab0"
+        },
+        {
+          "id": "SUP-0260",
+          "path": "target/historical-switch/runtime.json",
+          "sha256": "62cb11b4adc2d5fa1331ed52cedc3fbcdaf3402b3c6da4eecd4cd91cb75f3d91"
+        },
+        {
+          "id": "SUP-0408",
+          "path": "target/reconcile-original-switch.json",
+          "sha256": "e703ef130b21696fefcf35402b5554b59210103eaf2aaec435e269fc0209326a"
+        },
+        {
+          "id": "SUP-0241",
+          "path": "target/first-round-integrity.json",
+          "sha256": "68bbc1d2cea54ab2c28b525e049ee10a2651a4fadfd56597fdd35540f3d3f0df"
+        }
+      ],
+      "commands": [
+        "../target/historical-proof.json",
+        "../target/typed-proof-36.json",
+        "../target/late-action.json",
+        "../target/legacy-tool-regression.json",
+        "../target/historical-chromium-groups.json"
+      ],
+      "previousStatus": "BLOCKED",
+      "evidenceOrigin": "VERIFIED_PRIOR_AND_SUPPLEMENT",
+      "supplementCommandLog": "target/runtime-bindings.json"
+    },
+    {
+      "checkId": "S61-R04",
+      "classification": "A",
+      "required": true,
+      "applicability": "ALWAYS",
+      "candidate": "e8cc2eda2b0dcd930bee1f616e47a8a34075951f",
+      "status": "PASSED",
+      "criterion": "核对阶段6 S5-C01/S6-C01/S6-C02原 N/A，真实外部LLM/业务MCP不新增；Mock/SDK本地协议、本地MCP及安全回归保留，不伪装真实模型",
+      "minimumEvidence": "配置、调用/协议证据、原批准",
+      "scenarioIds": [
+        "HISTORY"
+      ],
+      "independentInput": [
+        {
+          "scenarioId": "HISTORY",
+          "input": "以前六阶段累计回归映射中的原冻结输入、命令/夹具、批准记录及断言为准，环境具备 JDK21、锁定依赖、隔离 SQLite、真实浏览器、确定性 Mock 及本地协议服务。",
+          "expected": [
+            "全部适用原业务标准、原110项历史、36项类型化证明及独立迟到 Action 执行保留。",
+            "银行一分钱及同币种守恒、权限及缓存隔离、严格时钟恢复、ECA 幂等、历史来源与分支、目标证明参数绑定给出真实回归证据，保持原三个真实服务条件不适用。"
+          ]
+        }
+      ],
+      "verificationMethod": "核对三个原不适用批准及未使用真实服务。实际执行确定性 Mock、AgentScope 本地协议、本地 MCP 和安全/异常回归，保存配置、协议与结果。",
+      "actualResult": "核对三个原批准不适用，实际验证使用确定性 Mock、SDK 本地协议与本地只读 MCP。已复核权限/拒绝边界，没有连接外部真实服务。",
+      "limitations": [],
+      "evidence": [
+        {
+          "id": "E-1079",
+          "path": "../target/historical-original/authority-digests.json",
+          "sha256": "c0dcee80d323c57ff04cef1d5dafbc86e54cd20e86f51d333faadfd57a87f324"
+        },
+        {
+          "id": "E-1155",
+          "path": "../target/independent-product/device/device-observations.json",
+          "sha256": "fa4746b58c29297682c64f760528637e5192b8f999c9b97a2dc4e15205863f21"
+        },
+        {
+          "id": "E-1170",
+          "path": "../target/independent-product/workbench/device-http-sqlite.json",
+          "sha256": "d7ba5093a3af8f4ca5cd93ebc00e963545aefe1c1ce70103aec40d3c40f8557e"
+        },
+        {
+          "id": "E-1238",
+          "path": "../target/old-authority/assertions.json",
+          "sha256": "c1d1f53ff0b7aa7e9cd9c84422f9304e6a8ffece37787440d02070758cf0fa9c"
+        },
+        {
+          "id": "E-0218",
+          "path": "../target/device.json",
+          "sha256": "2bf14329ff5c7518e2cc69491b0944e7ba56e3a34ee373dcf5fa7868701cd077"
+        },
+        {
+          "id": "E-0267",
+          "path": "../target/historical-authority.json",
+          "sha256": "8be23c8291b0d00d94d43d21812b0226141ab1ac114f4a4ddf1b05d2a1cedbe4"
+        }
+      ],
+      "commands": [
+        "../target/device.json",
+        "../target/historical-authority.json"
+      ],
+      "evidenceOrigin": "VERIFIED_PRIOR_ROUND"
+    },
+    {
+      "checkId": "S61-G03",
+      "classification": "B",
+      "required": true,
+      "applicability": "ALWAYS",
+      "candidate": "e8cc2eda2b0dcd930bee1f616e47a8a34075951f",
+      "status": "BLOCKED",
+      "criterion": "负责人实际查看/操作原型与正式候选四种主要状态并确认布局/交互（不是开发AI自评），视觉偏差已解决或明示批准",
+      "minimumEvidence": "负责人独立确认、候选截图/操作记录",
+      "scenarioIds": [
+        "VISUAL"
+      ],
+      "independentInput": [
+        {
+          "scenarioId": "VISUAL",
+          "input": {
+            "reference": "docs/design/workbench/analysis-prototype.html",
+            "secondary": "docs/design/workbench/simulation-prototype.html",
+            "desktopCssViewports": [
+              [
+                1440,
+                900
+              ],
+              [
+                1920,
+                1080
+              ]
+            ],
+            "narrowCssViewport": [
+              1024,
+              768
+            ],
+            "zoomPercent": 100,
+            "formalViews": [
+              "路径研判",
+              "设备实时审批",
+              "历史只读",
+              "同切点双图比较"
+            ]
+          },
+          "expected": [
+            "桌面首屏同时可见工具栏/状态、左侧运行、中央图谱、右侧分析、底部时间线；图谱为最大主要区域。",
+            "收合、恢复、独立滚动和 resize 可用，普通状态刷新保持视角；窄屏信息和操作可访问。",
+            "中英文字、错误、模式状态和图例清晰；使用键盘完成运行选择、证据跳转、对象查看和回放，并在审批、干预和分支比较中可聚焦操作。",
+            "真实首屏和交互可与候选、运行及版本关联；视觉偏差有处理或负责人明示批准。"
+          ]
+        }
+      ],
+      "verificationMethod": "负责人于 A 检查点审阅布局，正式候选对四种业务状态实际进行鼠标及键盘操作。独立核对人员、候选、环境、截图和批准记录。",
+      "actualResult": "已提供同一实际候选四态的 1440×900 与 1920×1080 截图、对应运行、地址及授权人工干预步骤。负责人实际视觉和交互的签认仍待取得。",
+      "limitations": [
+        "S61-OWNER-001"
+      ],
+      "evidence": [
+        {
+          "id": "E-1174",
+          "path": "../target/input-audit.json",
+          "sha256": "a79f611db42c07797038f5403ca123738e8c7d5ff37bb7d0fdfffa49256f1fe1"
+        },
+        {
+          "id": "E-0086",
+          "path": "../target/browser-layout-empty-session/layout-1440.png",
+          "sha256": "861e6991e19f6db77e6ebec9a1fb6a7a0a150053738d1b4ad4266a9f96a7e463"
+        },
+        {
+          "id": "E-0004",
+          "path": "../target/analysis-candidate/08-path-ranking-regression.png",
+          "sha256": "85a1327ffe432f3cf99719aa5741edef13f2f08fe8fff6e08b6a35dd10d4259f"
+        },
+        {
+          "id": "E-0143",
+          "path": "../target/device-actual/02-candidate-preview.png",
+          "sha256": "e8be910a97b69be5f95f3edbdc5322976da43818ffb9ce1fa51ed7a32e400aa1"
+        },
+        {
+          "id": "E-1136",
+          "path": "../target/history-and-compute-live/history-read-only-and-playback.png",
+          "sha256": "7cfb6f3c0eb2a11ce792426eef13e89e5de2c140b4e083367766a0f795722d82"
+        },
+        {
+          "id": "E-0072",
+          "path": "../target/browser-final-ux/final-compare-difference-positioning.png",
+          "sha256": "23c92fa2a697281eea28d50ec178767f26a6b5b7c03bce8248fd28140528293b"
+        },
+        {
+          "id": "E-0001",
+          "path": "../target/analysis-candidate.json",
+          "sha256": "1428a73482f890ac8643cf4fb1fe7241d51f8f3b6e922ef4bb94184ef5adf92a"
+        },
+        {
+          "id": "E-0138",
+          "path": "../target/device-actual.json",
+          "sha256": "19458c8e177aa22fa5b133b21a76ac6e3e28e2a08151dcdd118b0fe3286bad23"
+        },
+        {
+          "id": "E-1132",
+          "path": "../target/history-and-compute-live.json",
+          "sha256": "b3680602e95e5570a46abd3649ce5af7eddad57e23f4d44124cda011c8aa7c4e"
+        },
+        {
+          "id": "E-0068",
+          "path": "../target/browser-final-ux.json",
+          "sha256": "c4f9290a29f471b9b322b7ef2432f1bdc1c1da43c9516f235e64b2b20d23d4e8"
+        },
+        {
+          "id": "SUP-0382",
+          "path": "target/owner-views-verified/identity.json",
+          "sha256": "dddd61a0a0284fd9d57fb3bda49857e613c96c6825ed77af872dd66946ec477c"
+        },
+        {
+          "id": "SUP-0368",
+          "path": "target/owner-fresh-screens/identity.json",
+          "sha256": "b76818944c6e4791a5b1d55c4c9fab946c60d5c068f8e89dc5b770233e49320f"
+        },
+        {
+          "id": "SUP-0364",
+          "path": "target/owner-fresh-screens/approval-1440.json",
+          "sha256": "f435a82de92bd54d2f6439c1571f2e1ab61cdf9935a94a1c24b47ed3b65eed51"
+        },
+        {
+          "id": "SUP-0370",
+          "path": "target/owner-fresh-screens/wide-approval-1920.json",
+          "sha256": "a8585827f0da66c347d12a046f685e5496374204af90742772371cef1c0a715f"
+        },
+        {
+          "id": "SUP-0195",
+          "path": "target/comparison-actual/device-result.json",
+          "sha256": "4aa2336d82c148a662c3c94f07a781a1696d129e04c3a55371f71a65832b6198"
+        }
+      ],
+      "commands": [
+        "../target/analysis-candidate.json",
+        "../target/device-actual.json",
+        "../target/history-and-compute-live.json",
+        "../target/browser-final-ux.json"
+      ],
+      "previousStatus": "BLOCKED",
+      "evidenceOrigin": "VERIFIED_PRIOR_AND_SUPPLEMENT",
+      "supplementCommandLog": "target/runtime-bindings.json"
+    }
+  ],
+  "finalUiChecks": [
+    {
+      "item": 1,
+      "title": "对象通用状态映射",
+      "status": "PASSED",
+      "actual": "来自真实状态与通用状态映射；核对 C 恢复、D 激活、A/B 故障和 E 保持。",
+      "evidence": "../target/device-actual/06-dual-branch-comparison.json"
+    },
+    {
+      "item": 2,
+      "title": "样式、标记、高亮及候选层",
+      "status": "PASSED",
+      "actual": "类型样式、标记与候选图层同时呈现；研判与演化使用通用图组件。",
+      "evidence": "../target/device-actual/02-candidate-preview.json"
+    },
+    {
+      "item": 3,
+      "title": "无法确认状态的中性展示",
+      "status": "PASSED",
+      "actual": "实际未带业务状态的节点保留类型样式，界面未为其添加设备状态。",
+      "evidence": "../target/analysis-candidate/08-path-ranking-regression.json"
+    },
+    {
+      "item": 4,
+      "title": "比较默认属性/关系差异",
+      "status": "PASSED",
+      "actual": "实际属性差异默认显示，另用真实不同知识基线运行确认关系差异。",
+      "evidence": "../target/browser-final-ux/final-compare-difference-positioning.json"
+    },
+    {
+      "item": 5,
+      "title": "点击差异定位",
+      "status": "PASSED",
+      "actual": "点击差异项在双侧关联真实对象。",
+      "evidence": "../target/browser-final-ux/final-compare-difference-positioning.json"
+    },
+    {
+      "item": 6,
+      "title": "保留 NO_CONDITIONS 语义",
+      "status": "PASSED",
+      "actual": "两侧如实显示 NO_CONDITIONS，且单列当前状态比较和实际属性效果。",
+      "evidence": "../target/device-actual/06-dual-branch-comparison.json"
+    },
+    {
+      "item": 7,
+      "title": "审批业务摘要优先与可展开细节",
+      "status": "PASSED",
+      "actual": "已核对实际候选概要、来源、覆盖及候选层，保留审批技术信息。",
+      "evidence": "../target/device-actual/02-candidate-preview.json"
+    },
+    {
+      "item": 8,
+      "title": "人工干预业务命名及长名称参数适配",
+      "status": "PASSED",
+      "actual": "在真实候选 1024×768 视口使用 90 字业务名和 391 字符参数，表单边界无水平溢出。实际提交后参数完整持久化，恰有一份 ACTION_ACCEPTED 收据。",
+      "evidence": [
+        "target/long-action-valid-browser/long-action-layout.json",
+        "target/long-action-valid-browser/long-action-receipt.json",
+        "target/long-action-valid-browser/network-sse.json",
+        "target/long-action-valid-browser/long-action-layout.png"
+      ],
+      "previousStatus": "BLOCKED"
+    },
+    {
+      "item": 9,
+      "title": "队列与时间线操控互不遮挡",
+      "status": "PASSED",
+      "actual": "队列展开后可继续使用时间线。",
+      "evidence": "../target/final-candidate-controls/final-timeline-controls-measured.json"
+    },
+    {
+      "item": 10,
+      "title": "时间线高度调整及轨道",
+      "status": "PASSED",
+      "actual": "实际高度约 245→360 px，轨道及主控可访问。",
+      "evidence": "../target/final-candidate-controls/final-timeline-controls-measured.json"
+    },
+    {
+      "item": 11,
+      "title": "分支名称、状态及切点",
+      "status": "PASSED",
+      "actual": "业务名称及状态显示，对照服务端 T1/v3 与共同事件切点。",
+      "evidence": "../target/device-actual/04-history-and-fork.json"
+    },
+    {
+      "item": 12,
+      "title": "对原页面的影响",
+      "status": "PASSED",
+      "actual": "原入口独立打开并保留服务端同一运行身份。",
+      "evidence": "../target/browser-layout-empty-session/wide-shared-session-and-old-routes.json"
+    }
+  ],
+  "supplement": 1,
+  "formalAdmissionStatus": "PENDING_OWNER_UI_CONFIRMATION",
+  "firstRound": {
+    "decision": "BLOCKED",
+    "path": "../result.json",
+    "sha256": "1c650e34717b23757bdc24fe40c1605d9fee4162c864ee34f7ab83eb4ad63df7",
+    "preservedEvidenceCount": 1324
+  },
+  "engineeringEvidenceDisposition": "VERIFIED_PRIOR_CANDIDATE_RESULTS_REUSED",
+  "historyBrowserCoverage": "historical-browser-coverage.json",
+  "blockerClosure": "blocker-closure.json",
+  "confirmedDefects": "defects.json",
+  "ownerPacket": "owner-visual-confirmation/README.md"
+}

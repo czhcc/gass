@@ -458,3 +458,9 @@
 **READY_FOR_FORMAL_REVIEW**。负责人明确确认最终优化版 `cce014569acb674244051af8540f7921b326c92c`。候选 `e8cc2eda2b0dcd930bee1f616e47a8a34075951f` 相对该交付仅增加交接输入文档，业务代码及正式执行范围完全一致。冻结 SHA-256 仍为 `986d61673928e8072f85e8501c7bb35d0330999226a7a39f41fa718bc34c7c97`，27 项及全部累计回归映射保留。
 
 候选干净检出后实跑后端 220 项、前端 116 项、历史原样 110 项、历史类型化 36 项，锁定安装、生产构建、Spotless 和架构检查通过。交由独立 AI Session 执行第一次正式验收。[正式交接](acceptance/stage-06-1/review-handoff.md) · [候选登记](acceptance/stage-06-1/candidate.json)
+
+### Stage 6.1 正式准入与结项
+
+Stage 6.1 正式独立验收 **PASSED**，负责人准入 **APPROVED**。正式候选 `e8cc2eda2b0dcd930bee1f616e47a8a34075951f`，开发基线 `be4600154e0345b4a0545a147429518c673cb845`。专项 27/27、累计适用 151/151、3 项原批准不适用、358 条验证关联及 65 项冻结变体均核对，无开放重大缺陷。负责人于 2026-12-07 17:08:43（UTC+08:00）完成 S61-G03 四态双视口视觉及交互确认。正式准入批准于本机 2026-12-07 17:18:03.8942022（UTC+08:00）登记。
+
+首轮 BLOCKED 和补充报告原样保留。私有归档完成 1,760 份原始证据和 2 份确认记录的逐项 SHA-256 核对。采用专项独立验收和负责人准入机制。第六阶段原自动 Stage Gate 为 BLOCKED、退出 2、`nextStageAllowed=false`。第七阶段开工待另行批准。 [结项报告](review/stage-06-1/closeout/README.md) · [负责人准入](review/stage-06-1/closeout/owner-admission.json) · [最终验收](acceptance/stage-06-1/attempt-01/supplement-01/final-confirmation/review.md) · [归档索引](review/stage-06-1/closeout/archive-index.json)

@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "candidate": "e8cc2eda2b0dcd930bee1f616e47a8a34075951f",
+  "conclusion": "BLOCKED",
+  "confirmedBusinessDefects": [],
+  "verificationBlockers": [
+    {
+      "id": "S61-EVIDENCE-001",
+      "classification": "EVIDENCE_INCOMPLETE",
+      "impact": "BLOCKS_ADMISSION",
+      "status": "OPEN",
+      "checks": [
+        "S61-A03",
+        "S61-A04",
+        "S61-A05"
+      ],
+      "reason": "缺少冻结键盘完整路径、可推进运行控制链及撤权后迟到响应的实际浏览器对账。",
+      "next": "以批准 SESSION/VISUAL 输入补齐同会话运行控制、重复幂等、跨运行授权变化及键盘操作，记录原始请求、DOM、SSE 和状态。",
+      "evidence": [
+        "target/browser-layout-empty-session/wide-panels-and-language.json",
+        "target/browser-layout-empty-session/keyboard-collapse-timeline.json",
+        "target/browser-layout-empty-session/narrow-workbench-840.json",
+        "target/final-candidate-controls/final-timeline-controls-measured.json",
+        "target/narrow-and-no-comparison/narrow-frozen-1024.json",
+        "target/narrow-and-no-comparison/keyboard-compare-can-focus.json",
+        "target/narrow-and-no-comparison/keyboard-timeline-can-focus.json",
+        "target/browser-layout-empty-session.json",
+        "target/narrow-and-no-comparison.json",
+        "target/final-candidate-controls.json",
+        "target/browser-layout-empty-session/wide-shared-session-and-old-routes.json",
+        "target/recovery-actual/http-sse-raw.json",
+        "target/vitest.xml",
+        "target/historical-browser-retry/w22/command-1.log",
+        "target/frontend-steps.json",
+        "target/historical-retry-w22.json",
+        "target/history-and-compute-live/pure-run-control.json",
+        "target/history-and-compute-live/http-sse-raw.json",
+        "target/independent-product/device/device-observations.json",
+        "target/device-actual/01-evolution-approval-pending-failure.json",
+        "target/history-and-compute-live.json",
+        "target/device.json"
+      ]
+    },
+    {
+      "id": "S61-EVIDENCE-002",
+      "classification": "EVIDENCE_INCOMPLETE",
+      "impact": "BLOCKS_ADMISSION",
+      "status": "OPEN",
+      "checks": [
+        "S61-B03",
+        "S61-B05",
+        "S61-B06"
+      ],
+      "reason": "缺少唯一关系与历史降级、两版本证据联动及完整授权负例的连续观测。",
+      "next": "使用冻结 PATH 对照在实际快照及相同浏览器上下文复跑，逐条保存原始快照、运行标识、证明拒绝原因及零写入对账。",
+      "evidence": [
+        "target/analysis-candidate/08-path-ranking-regression.json",
+        "target/independent-graph-math-result.json",
+        "target/independent-product/workbench/runs.json",
+        "target/graph-focused.log",
+        "target/frozen-path-exact.json",
+        "target/analysis-candidate.json",
+        "target/graph-focused.json",
+        "target/analysis-candidate/10-related-subgraph-regression.json",
+        "target/device-actual/14-recorded-causality.json",
+        "target/device-actual/17-context-restored-after-subgraph.json",
+        "target/device-actual.json",
+        "target/independent-product/grant/grant-revocation.json",
+        "target/history-and-compute-live/history-read-only-and-playback.json",
+        "target/history-and-compute-live.json",
+        "target/grant.json"
+      ]
+    },
+    {
+      "id": "S61-EVIDENCE-003",
+      "classification": "EVIDENCE_INCOMPLETE",
+      "impact": "BLOCKS_ADMISSION",
+      "status": "OPEN",
+      "checks": [
+        "S61-R03"
+      ],
+      "reason": "历史 S6-11、S6-34 仍缺完整浏览器证据。旧浏览器未登记两个执行窗口，跨运行授权变化捕获曾返回 Invalid InterceptionId，另一次重试原始材料未满足冻结对账。",
+      "next": "依据原批准场景分别完成旧产品空图及错误、双语与键盘窗口，以及两运行会话撤权后迟到响应的完整实测。",
+      "evidence": [
+        "target/historical-original/original-junit.log",
+        "target/typed-proof/assertions.json",
+        "target/historical-original/late-action.xml",
+        "target/historical-browser-independent-observations.json",
+        "target/independent-product/bank/bank-observations.json",
+        "target/historical-proof.json",
+        "target/typed-proof-36.json",
+        "target/late-action.json",
+        "target/legacy-tool-regression.json",
+        "target/historical-chromium-groups.json"
+      ]
+    },
+    {
+      "id": "S61-OWNER-001",
+      "classification": "OWNER_CONFIRMATION",
+      "impact": "BLOCKS_ADMISSION",
+      "status": "OPEN",
+      "checks": [
+        "S61-G03"
+      ],
+      "reason": "已确认最终优化版本和交接授权，缺少负责人四态正式视觉与交互确认记录。",
+      "next": "负责人依据四个正式视觉状态与实际交互结果完成专项确认。",
+      "evidence": [
+        "target/input-audit.json",
+        "target/browser-layout-empty-session/layout-1440.png",
+        "target/analysis-candidate/08-path-ranking-regression.png",
+        "target/device-actual/02-candidate-preview.png",
+        "target/history-and-compute-live/history-read-only-and-playback.png",
+        "target/browser-final-ux/final-compare-difference-positioning.png",
+        "target/analysis-candidate.json",
+        "target/device-actual.json",
+        "target/history-and-compute-live.json",
+        "target/browser-final-ux.json"
+      ]
+    },
+    {
+      "id": "S61-EVIDENCE-004",
+      "classification": "EVIDENCE_INCOMPLETE",
+      "impact": "BLOCKS_ADMISSION",
+      "status": "OPEN",
+      "checks": [
+        "最终优化第8项"
+      ],
+      "reason": "真实能力标签及实际 Action 已核对，长名称和长参数的窄屏配对证据尚未取得。",
+      "next": "使用真实候选服务已注册的长业务名称与参数实例，复测窄屏换行、滚动以及提交后的唯一收据。",
+      "evidence": [
+        "target/device-actual/05-authorized-action.json",
+        "target/narrow-and-no-comparison/narrow-frozen-1024.json"
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Graph Agent Simulation Studio
 
-通用 AI 智能体事件推演工作台。根据 [V1.1 需求](docs/REQUIREMENTS_V1.1.md) 实现世界图、Agent 推演、动态展示、回放、分支比较和银行扩展。按用户要求，当前使用明确标识的模拟模型完成后续功能验证；**模拟通过不等于真实 LLM P3 验收**。能力与限制见 [验收记录](docs/ACCEPTANCE.md)。
+通用 AI 智能体事件推演工作台。根据 [V1.1 需求](docs/REQUIREMENTS_V1.1.md) 实现世界图、Agent 推演、动态展示、回放、分支比较和银行扩展。Stage 6.1 专项使用真实 GASS 服务端和 Chromium，结合确定性模型、AgentScope 本地协议及本地只读 MCP 验证。真实外部 LLM 和业务 MCP 联调另行批准。 [Stage 6.1 结项](docs/development/review/stage-06-1/closeout/README.md)
 
 ## 已提供的功能
 
@@ -16,6 +16,14 @@
 - 通用主 Agent + 子 Agent 调度，泄密与转账共用 AgentScope 子任务、只读查图/算法、对象 Action、任务树及指定轮数后的 CEL 效果判定；角色、提示词与权限由模板配置。详见 [主从推演框架](docs/HIERARCHICAL_RUNTIME.md)。
 
 已提供 SSE 动态图谱、Agent 活动、对象状态、事件时间线、只读历史播放（暂停/前后/拖动/1x/2x/4x）、检查点 Fork、模拟干预、结构化结果比较与 ECharts 指标、银行资金守恒示例。
+
+## 推演工作台
+
+- 登录后从独立的“推演工作台”菜单进入 `/#/workbench`，可用 `/#/workbench?run=<运行ID>` 打开现有运行。原“推演与回放”菜单和 `/#/studio` 保留，两个入口可查看同一运行。
+- **研判分析**展示路径与并列排名、节点排名、关联子图及真实证据版本。可从结论、任务和时间线定位图谱。证据缺失或存在关系歧义时显示具体限制。
+- **演化推演**展示动态状态、事件因果、多轨时间线、知识候选与审批，并支持按服务端权限提交人工 Action。回放读取对应历史快照，分支操作从明确切点创建新运行。
+- **方案比较**使用两个真实运行的当前图谱和实际属性、关系差异。知识基线、评价时点或规则条件不同时展示比较限制。推演产物描述冻结场景及授权数据下的模拟结果。
+
 
 ## 本地开发
 
@@ -94,4 +102,4 @@ Dockerfile 将前后端构建进同一个镜像，Spring Boot 提供静态页面
 
 `backend/{bootstart,app,common}` 保留原三模块。规范见 [AGENTS.md](AGENTS.md)、[代码规范](docs/CODING_STANDARDS.md)、[架构](docs/ARCHITECTURE.md)、[API](docs/API.md)。不得在 main 生成代码；推送时先合并 main。
 
-自动化验证：后端 17 项（认证、SQLite/图、状态/隔离/幂等/反馈、事件注入、SDK、分支回放、银行约束与单连接回归），前端 9 项（认证、语言、模型配置、模拟模式、回放隔离与事件去重）。本地协议桩和 Mock Agent 的通过不等于真实 LLM 验收。
+Stage 6.1 正式候选通过后端 220 项、前端 116 项、原样历史回归 110 项及类型化历史证明 36 项，并验证生产构建、Spotless、架构和真实 Chromium。 [独立验收最终报告](docs/development/acceptance/stage-06-1/attempt-01/supplement-01/final-confirmation/review.md)
