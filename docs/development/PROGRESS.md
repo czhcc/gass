@@ -452,3 +452,9 @@
 - 实施提交 `7e2fc30eb2325386e1cb413dcf784abb417ab098`。完成对象状态外圈、双图实际属性摘要、审批和干预面板收拢、时间线高度调整，以及与深色工作区协调的标题。原冻结清单 SHA-256 沿用。
 - Chromium 复测设备 T0/v1 和 T1/v2、候选和已导入对象、一次性授权 Action 从 T1/v3 到 T1/v4、T3 分支比较、三类 6.1B 研判及原页面兼容。
 - 前端 116 项、后端 220 项、生产构建、Spotless 和架构检查通过。保留负责人可直接操作的演示，等待最终确认。[实施报告](acceptance/stage-06-1/ui-polish/implementation.md)
+
+### Stage 6.1 第一次正式独立验收交接
+
+**READY_FOR_FORMAL_REVIEW**。负责人明确确认最终优化版 `cce014569acb674244051af8540f7921b326c92c`。候选 `e8cc2eda2b0dcd930bee1f616e47a8a34075951f` 相对该交付仅增加交接输入文档，业务代码及正式执行范围完全一致。冻结 SHA-256 仍为 `986d61673928e8072f85e8501c7bb35d0330999226a7a39f41fa718bc34c7c97`，27 项及全部累计回归映射保留。
+
+候选干净检出后实跑后端 220 项、前端 116 项、历史原样 110 项、历史类型化 36 项，锁定安装、生产构建、Spotless 和架构检查通过。交由独立 AI Session 执行第一次正式验收。[正式交接](acceptance/stage-06-1/review-handoff.md) · [候选登记](acceptance/stage-06-1/candidate.json)

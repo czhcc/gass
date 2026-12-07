@@ -1,0 +1,314 @@
+{
+  "stageId": "stage-06-1",
+  "candidateCommit": "e8cc2eda2b0dcd930bee1f616e47a8a34075951f",
+  "recordedAt": "2026-12-07T14:55:53.833282+08:00",
+  "purpose": "Developer preflight on a clean detached checkout",
+  "backend": {
+    "command": "mvn -B -o -s <verified-offline-settings> -f backend/pom.xml verify",
+    "exitCode": 0,
+    "tests": 220,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "logSha256": "76830aafeafc70a4a3c44d1e345309d3a3499a5a32333cf3bb108a8820ccad5b"
+  },
+  "frontend": {
+    "install": "pnpm install --offline --frozen-lockfile",
+    "pnpmVersion": "11.25.0",
+    "test": "pnpm test --reporter=junit --outputFile <report>",
+    "build": "pnpm build",
+    "installExitCode": 0,
+    "testExitCode": 0,
+    "buildExitCode": 0,
+    "tests": 116,
+    "failures": 0,
+    "errors": 0,
+    "installLogSha256": "d48cfea700ae0d6f2fc3cb3c6de4c7ee0b4c18725c9589011c003b55748dbc56",
+    "junitSha256": "7b0554f15b73df698ce30a36186a43c0530da9c8db2c69ff2c059e9bee1a5c54",
+    "buildLogSha256": "2c15f2aff03c1587587d5c6bf901a60e5a819030ac7e5c3b96bd57dd38a83f7e",
+    "buildHint": "The existing comparison chunk remains over Vite's default warning threshold."
+  },
+  "architecture": {
+    "exitCode": 0,
+    "deps": {
+      "common": [],
+      "app": [
+        "common"
+      ],
+      "bootstart": [
+        "app"
+      ]
+    },
+    "logSha256": "a459dd43fb8105d6eef0d1fac2dc5c3d496051444bb67592deded9a88177bf74"
+  },
+  "historical": {
+    "command": "python -B review-fixtures/stage-06/run-historical-proof.py --output <isolated-dir>",
+    "exitCode": 0,
+    "originalTests": 110,
+    "typedTests": 36,
+    "failed": 0,
+    "blocked": 0,
+    "originalLogSha256": "84e60187e9b5575f357f5b24d9789746052c12237c6020de545924ec77fa938f",
+    "typedJUnitSha256": "67225b207ad6c665b181c7a27e2373c35e19b5882776a332bff33b3f3dce62bf",
+    "assertionsSha256": "290ed09da0642d3fe243b0af6e698d227f6a4066044dfe21c7b1dda369c7061d",
+    "assertions": [
+      {
+        "id": "e2e-k-historical-verbatim-natural-language-14",
+        "status": "PASSED",
+        "observationRefs": [
+          "observed-e2e-k-historical-verbatim-natural-language-14"
+        ]
+      },
+      {
+        "id": "e2e-k-historical-verbatim-endpoint-domains-6",
+        "status": "PASSED",
+        "observationRefs": [
+          "observed-e2e-k-historical-verbatim-endpoint-domains-6"
+        ]
+      },
+      {
+        "id": "e2e-k-historical-verbatim-executed-proof-19",
+        "status": "PASSED",
+        "observationRefs": [
+          "observed-e2e-k-historical-verbatim-executed-proof-19"
+        ]
+      },
+      {
+        "id": "e2e-k-external-point-lookup-and-original-global-scope",
+        "status": "PASSED",
+        "observationRefs": [
+          "observed-e2e-k-external-point-lookup-and-original-global-scope"
+        ]
+      },
+      {
+        "id": "e2e-o-browser-task-and-approval",
+        "status": "PASSED",
+        "observationRefs": [
+          "observed-e2e-o-browser-task-and-approval"
+        ]
+      },
+      {
+        "id": "e2e-o-sse-disconnect",
+        "status": "PASSED",
+        "observationRefs": [
+          "observed-e2e-o-sse-disconnect"
+        ]
+      },
+      {
+        "id": "e2e-o-real-jvm-restart",
+        "status": "PASSED",
+        "observationRefs": [
+          "observed-e2e-o-real-jvm-restart"
+        ]
+      },
+      {
+        "id": "g-11-observed",
+        "status": "PASSED",
+        "observationRefs": [
+          "observed-g-11-observed"
+        ]
+      },
+      {
+        "id": "s6-18-before-enqueue",
+        "status": "PASSED",
+        "observationRefs": [
+          "observed-s6-18-before-enqueue"
+        ]
+      },
+      {
+        "id": "s6-18-after-enqueue-before-claim",
+        "status": "PASSED",
+        "observationRefs": [
+          "observed-s6-18-after-enqueue-before-claim"
+        ]
+      },
+      {
+        "id": "s6-18-after-claim-before-start",
+        "status": "PASSED",
+        "observationRefs": [
+          "observed-s6-18-after-claim-before-start"
+        ]
+      },
+      {
+        "id": "s6-18-no-fault-control",
+        "status": "PASSED",
+        "observationRefs": [
+          "observed-s6-18-no-fault-control"
+        ]
+      },
+      {
+        "id": "s6-19-pause-while-reasoning",
+        "status": "PASSED",
+        "observationRefs": [
+          "observed-s6-19-pause-while-reasoning"
+        ]
+      },
+      {
+        "id": "s6-19-restart-after-action-before-completion",
+        "status": "PASSED",
+        "observationRefs": [
+          "observed-s6-19-restart-after-action-before-completion"
+        ]
+      },
+      {
+        "id": "s6-19-expired-lease-after-cancel",
+        "status": "PASSED",
+        "observationRefs": [
+          "observed-s6-19-expired-lease-after-cancel"
+        ]
+      },
+      {
+        "id": "s6-20-approval-after-restart",
+        "status": "PASSED",
+        "observationRefs": [
+          "observed-s6-20-approval-after-restart"
+        ]
+      },
+      {
+        "id": "s6-20-reject-after-restart",
+        "status": "PASSED",
+        "observationRefs": [
+          "observed-s6-20-reject-after-restart"
+        ]
+      },
+      {
+        "id": "s6-20-expire-after-restart",
+        "status": "PASSED",
+        "observationRefs": [
+          "observed-s6-20-expire-after-restart"
+        ]
+      },
+      {
+        "id": "s6-21-fork-before-request",
+        "status": "PASSED",
+        "observationRefs": [
+          "observed-s6-21-fork-before-request"
+        ]
+      },
+      {
+        "id": "s6-21-fork-after-request",
+        "status": "PASSED",
+        "observationRefs": [
+          "observed-s6-21-fork-after-request"
+        ]
+      },
+      {
+        "id": "s6-21-fork-before-import",
+        "status": "PASSED",
+        "observationRefs": [
+          "observed-s6-21-fork-before-import"
+        ]
+      },
+      {
+        "id": "s6-21-fork-after-import",
+        "status": "PASSED",
+        "observationRefs": [
+          "observed-s6-21-fork-after-import"
+        ]
+      },
+      {
+        "id": "s6-37-leak-ranking-proof",
+        "status": "PASSED",
+        "observationRefs": [
+          "observed-s6-37-leak-ranking-proof"
+        ]
+      },
+      {
+        "id": "s6-37-bank-one-cent-idempotency",
+        "status": "PASSED",
+        "observationRefs": [
+          "observed-s6-37-bank-one-cent-idempotency"
+        ]
+      },
+      {
+        "id": "s6-37-reimport-preserves-state",
+        "status": "PASSED",
+        "observationRefs": [
+          "observed-s6-37-reimport-preserves-state"
+        ]
+      },
+      {
+        "id": "s6-38-actual-restart-and-no-fault-control",
+        "status": "PASSED",
+        "observationRefs": [
+          "observed-s6-38-actual-restart-and-no-fault-control"
+        ]
+      },
+      {
+        "id": "s6-38-sse-reconnect",
+        "status": "PASSED",
+        "observationRefs": [
+          "observed-s6-38-sse-reconnect"
+        ]
+      },
+      {
+        "id": "s6-38-stale-unauthorized-and-budget",
+        "status": "PASSED",
+        "observationRefs": [
+          "observed-s6-38-stale-unauthorized-and-budget"
+        ]
+      },
+      {
+        "id": "s6-38-historical-regression",
+        "status": "PASSED",
+        "observationRefs": [
+          "observed-s6-38-historical-regression"
+        ]
+      },
+      {
+        "id": "stage05-002-non-head-simulated-origin",
+        "status": "PASSED",
+        "observationRefs": [
+          "observed-stage05-002-non-head-simulated-origin"
+        ]
+      },
+      {
+        "id": "stage05-002-pending-import-recovery",
+        "status": "PASSED",
+        "observationRefs": [
+          "observed-stage05-002-pending-import-recovery"
+        ]
+      },
+      {
+        "id": "stage05-002-historical-read-only",
+        "status": "PASSED",
+        "observationRefs": [
+          "observed-stage05-002-historical-read-only"
+        ]
+      },
+      {
+        "id": "stage05-003-natural-language-14",
+        "status": "PASSED",
+        "observationRefs": [
+          "observed-stage05-003-natural-language-14"
+        ]
+      },
+      {
+        "id": "stage05-003-endpoint-domain-6",
+        "status": "PASSED",
+        "observationRefs": [
+          "observed-stage05-003-endpoint-domain-6"
+        ]
+      },
+      {
+        "id": "stage05-003-executed-proof-19",
+        "status": "PASSED",
+        "observationRefs": [
+          "observed-stage05-003-executed-proof-19"
+        ]
+      },
+      {
+        "id": "stage05-003-external-lookup-and-global-scope",
+        "status": "PASSED",
+        "observationRefs": [
+          "observed-stage05-003-external-lookup-and-global-scope"
+        ]
+      }
+    ]
+  },
+  "worktree": {
+    "mode": "fresh detached local verification checkout",
+    "afterTesting": "CLEAN"
+  },
+  "formalIndependentReviewExecuted": false
+}
