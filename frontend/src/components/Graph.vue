@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { onMounted, onBeforeUnmount, ref, watch } from "vue";
+import { computed, onMounted, onBeforeUnmount, ref, watch } from "vue";
 import cytoscape from "cytoscape";
+import { businessState, stateColors } from "../workbenchPresentation";
 import type { GraphOverlay } from "../graphEvidence";
 import type { BranchOverlay, CandidateLayer, GraphViewport } from "../workbenchEvolution";
 import type { Entity, Lang, World } from "../types";
@@ -17,11 +18,20 @@ const props = withDefaults(
     positions?: ReadonlyMap<string, cytoscape.Position>;
     viewport?: GraphViewport;
     syncViewport?: boolean;
+    locate?: { id: string };
   }>(),
   { lang: "zh", highlightId: "" },
 );
 const emit = defineEmits<{ select: [id: string]; relation: [id: string]; viewport: [view: GraphViewport] }>();
 const element = ref<HTMLDivElement>();
+const stateById = computed(() => new Map(props.world.entities.map(entity => [entity.id, businessState(entity.properties, props.lang)])));
+const representedStates = computed(() => {
+  const known = new Map<string, { tone: string; label: string }>();
+  for (const [id, state] of stateById.value) {
+    if (state && (!props.evidence?.subgraph || props.evidence.nodes.has(id))) known.set(state.label, state);
+  }
+  return [...known.values()];
+});
 let graph: cytoscape.Core | undefined;
 let resize: ResizeObserver | undefined;
 let initialFit = false;
@@ -36,8 +46,11 @@ function readViewport(): GraphViewport | undefined {
   return { x: (graph.width() / 2 - pan.x) / zoom, y: (graph.height() / 2 - pan.y) / zoom, zoom };
 }
 
+function fitPadding(canvas: cytoscape.Core) {
+  return Math.min(52, Math.min(canvas.width(), canvas.height()) * 0.14);
+}
 function fitGraph() {
-  if (graph && graph.nodes().length) graph.fit(undefined, 52);
+  if (graph && graph.nodes().length) graph.fit(undefined, fitPadding(graph));
 }
 function zoomGraph(factor: number) {
   if (!graph) return;
@@ -137,6 +150,7 @@ function update() {
           { selector: "node[kind = 'DOCUMENT']", style: { "background-color": "#7baaff", shape: "round-rectangle" as const } },
           { selector: "node[kind = 'ORGANIZATION']", style: { "background-color": "#f4bc69" } },
           { selector: "node.exposed", style: { "background-color": "#f17c80" } },
+          { selector: "node[businessColor]", style: { "outline-width": 2, "outline-offset": 3, "outline-color": "data(businessColor)" } },
           { selector: ".evidence-muted", style: { opacity: 0.48 } },
           { selector: "node.evidence-marked", style: { "border-width": 2, "border-color": "#92bcff" } },
           { selector: "edge.evidence-marked", style: { width: 4, "line-color": "#6cb6ff", "target-arrow-color": "#6cb6ff", opacity: 1 } },
@@ -176,11 +190,14 @@ function update() {
       const order = evidence?.orders.get(e.id);
       const score = evidence?.metrics.get(e.id);
       const counted = evidence?.counted.has(e.id);
+      const state = props.workbench ? stateById.value.get(e.id) : undefined;
       return {
         data: {
           id: e.id, kind: e.type,
           label: (order ? order.join("/") + " · " : "") + label(e) +
-            (counted ? (props.lang === "zh" ? " [计数]" : " [counted]") : ""),
+            (counted ? (props.lang === "zh" ? " [计数]" : " [counted]") : "") +
+            (state ? "\n" + (state.label.length > 24 ? state.label.slice(0, 24) + "…" : state.label) : ""),
+          ...(state ? { businessColor: stateColors[state.tone] } : {}),
           ...(score != null ? { score: maximum > 0 ? score / maximum : 0 } : {}),
         },
         classes: [
@@ -241,6 +258,7 @@ function update() {
       const existing = graph!.getElementById(item.data.id!);
       if (existing.length) {
         if (!("score" in item.data)) existing.removeData("score");
+        if (!("businessColor" in item.data)) existing.removeData("businessColor");
         existing.data(item.data);
         existing.classes(item.classes ?? "");
       } else {
@@ -264,7 +282,7 @@ function update() {
   if (!props.workbench && added) graph.layout({ name: "circle", padding: 55 }).run();
   if (props.workbench && !initialFit && graph.nodes().length) {
     initialFit = true;
-    graph.layout({ name: "circle", padding: 67 }).run();
+    graph.layout({ name: "circle", padding: fitPadding(graph) }).run();
   } else if (props.workbench && addedNodes.length) {
     const area = graph.extent();
     addedNodes.forEach((id, index) => {
@@ -308,6 +326,16 @@ watch(() => props.evidence, (evidence, previous) => {
     fullGraphViewport = undefined;
   }
 }, { flush: "post" });
+watch(() => props.locate, point => {
+  if (!point || !graph) return;
+  const match = graph.getElementById(point.id);
+  if (!match.length) return;
+  const box = match.renderedBoundingBox();
+  if (box.x1 >= 0 && box.y1 >= 0 && box.x2 <= graph.width() && box.y2 <= graph.height()) return;
+  applyingViewport = true;
+  graph.center(match);
+  applyingViewport = false;
+}, { flush: "post" });
 onBeforeUnmount(() => {
   resize?.disconnect();
   graph?.destroy();
@@ -321,6 +349,7 @@ onBeforeUnmount(() => {
       :role="workbench ? 'group' : 'img'"
       :tabindex="workbench ? 0 : undefined"
       :aria-label="world.name"
+      :data-highlight-id="highlightId || undefined"
       :data-preview-nodes="candidate?.nodes.length"
       :data-preview-edges="candidate?.edges.length"
       :data-diff-nodes="branchDiff?.nodes.size"
@@ -335,11 +364,16 @@ onBeforeUnmount(() => {
       <button type="button" :aria-label="lang === 'zh' ? '缩小图谱' : 'Zoom out'" @click="zoomGraph(0.8)">−</button>
       <button type="button" @click="fitGraph">{{ lang === 'zh' ? '适应画布' : 'Fit graph' }}</button>
     </div>
-    <p v-if="workbench && branchDiff" class="workbench-graph-legend">{{ lang === "zh" ? "绿：右侧新增 · 红：右侧删除 · 琥珀：变化" : "Green: added on right · Red: removed on right · Amber: changed" }}</p>
+    <div v-if="workbench && representedStates.length" class="workbench-state-legend"
+      :aria-label="lang === 'zh' ? '业务状态图例' : 'Business state legend'">
+      <span class="state-key">{{ lang === 'zh' ? '外圈与文字：业务状态' : 'Outer ring and label: business state' }}</span>
+      <span v-for="state in representedStates" :key="state.label" :style="{ '--state-color': stateColors[state.tone] }">{{ state.label }}</span>
+    </div>
+    <p v-if="workbench && branchDiff" class="workbench-graph-legend">{{ lang === "zh" ? "内框 / 边线：绿新增 · 红删除 · 琥珀变化" : "Inner border / edge: green added · red removed · amber changed" }}</p>
     <p v-else-if="workbench && candidate" class="workbench-graph-legend">{{ lang === "zh" ? "紫色虚线：外部候选，尚未导入" : "Purple dashes: external candidate pending import" }}</p>
     <p v-else-if="workbench && evidence" class="workbench-graph-legend">
-      {{ lang === 'zh' ? '实线高亮：精确关系 · 琥珀虚线：候选关系 · 节点数字：路径步序'
-        : 'Solid highlight: verified relation · Amber dashes: candidates · Node numbers: path order' }}
+      {{ lang === 'zh' ? '内框：证据对象 · 实线：精确关系 · 琥珀虚线：候选关系 · 数字：路径步序'
+        : 'Inner border: evidence object · Solid: verified relation · Amber dashes: candidates · Numbers: path order' }}
     </p>
     <p v-else-if="workbench" class="workbench-graph-legend">{{ lang === 'zh'
       ? '蓝色矩形：文件 · 绿色：人员 · 琥珀：机构 · 虚线/半透明：假设或关闭关系'
@@ -357,7 +391,9 @@ onBeforeUnmount(() => {
 <style scoped>
 .workbench-graph-surface { display: flex; flex-direction: column; position: relative; min-height: 0; }
 .workbench-cytoscape { flex: 1; min-height: 0; }
-.workbench-graph-tools { position: absolute; right: 10px; bottom: 40px; display: flex; gap: 5px; }
+.workbench-graph-tools { position: absolute; right: 10px; top: 10px; display: flex; gap: 5px; }
+.workbench-state-legend { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 8px; padding: 4px 8px; color: #c6d4e7; background: #131d2b; font-size: 11px; overflow-wrap: anywhere; }
+.workbench-state-legend span:not(.state-key)::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 4px; border: 1.5px solid var(--state-color); border-radius: 50%; }
 .workbench-graph-legend { color: #b2c4da; background: #131d2b; border-top: 1px solid #304158; padding: 5px 8px; font-size: 11px; }
 .workbench-cytoscape:focus-visible { outline: 2px solid #9ac5ff; outline-offset: -3px; }
 </style>

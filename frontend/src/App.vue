@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { ref, onMounted } from "vue";
+import { useRoute } from "vue-router";
 import Workspace from "./components/Workspace.vue";
 import type { Lang } from "./types";
+const route = useRoute();
 const lang = ref<Lang>("zh"),
   authenticated = ref(false),
   loading = ref(true),
@@ -87,6 +89,7 @@ async function logout() {
 <template>
   <header
     class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 bg-white px-6 py-4"
+    :class="{ 'workbench-header': authenticated && route.path === '/workbench' }"
   >
     <div class="flex items-center gap-3">
       <span
@@ -131,3 +134,9 @@ async function logout() {
     <p v-if="authenticated && error" role="alert">{{ error }}</p>
   </main>
 </template>
+
+<style scoped>
+.workbench-header { background: #111b29; border-color: #304158; color: #e5edf7; }
+.workbench-header button { color: #c6ddff; }
+.workbench-header button:focus-visible { outline: 2px solid #9ac5ff; outline-offset: 4px; }
+</style>

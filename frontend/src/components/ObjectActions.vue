@@ -23,6 +23,7 @@ const key = (c: ActionCapability) => c.targetKind + ":" + c.targetId;
 const targets = computed(() => [...new Map(capabilities.value.map(c => [key(c), c])).values()]);
 const actions = computed(() => capabilities.value.filter(c => key(c) === target.value));
 const chosen = computed(() => actions.value.find(c => c.action.actionType === actionId.value));
+const actionName = (item: ActionCapability) => (props.lang === "zh" ? item.action.nameZh : item.action.nameEn) || item.action.actionType;
 const parameterNames = computed(() => Object.keys(chosen.value?.action.parametersSchema.properties ?? {}));
 const fields = computed(() => (chosen.value?.action.parametersSchema.properties ?? {}) as Record<string, { type?: string; description?: string; enum?: unknown[] }>);
 const required = computed(() => (chosen.value?.action.parametersSchema.required ?? parameterNames.value) as string[]);
@@ -98,17 +99,17 @@ function submit(end = false) {
 </script>
 
 <template>
-  <form class="panel grid gap-4" @submit.prevent="submit()">
-    <h3 class="font-semibold">{{ t.title }}</h3>
-    <p class="text-sm text-slate-500">{{ t.help }}</p>
+  <form class="panel grid gap-4" :class="{ 'compact-action': scoped }" @submit.prevent="submit()">
+    <h3 class="font-semibold">{{ scoped ? (lang === 'zh' ? '人工干预' : 'Manual intervention') : t.title }}</h3>
+    <p v-if="!scoped" class="text-sm text-slate-500">{{ t.help }}</p>
     <fieldset :disabled="busy" class="grid gap-4" :class="{ 'md:grid-cols-3': !scoped }">
       <label>{{ t.agent }}<select v-model="agentId" :aria-label="t.agent"><option v-for="agent in agents" :key="agent.id" :value="agent.id">{{ agentDisplayName(agent, lang) }}</option></select></label>
       <label>{{ t.target }}<select v-model="target" :aria-label="t.target"><option v-for="item in targets" :key="key(item)" :value="key(item)">{{ item.targetName }} · {{ item.type }}</option></select></label>
-      <label>{{ t.action }}<select v-model="actionId" :aria-label="t.action"><option v-for="item in actions" :key="item.action.actionType" :value="item.action.actionType">{{ lang === 'zh' ? item.action.nameZh : item.action.nameEn }} · {{ item.action.actionType }}</option></select></label>
+      <label>{{ t.action }}<select v-model="actionId" :aria-label="t.action"><option v-for="item in actions" :key="item.action.actionType" :value="item.action.actionType">{{ actionName(item) }}<template v-if="!scoped"> · {{ item.action.actionType }}</template></option></select></label>
     </fieldset>
     <p v-if="!capabilities.length" role="status">{{ t.empty }}</p>
     <template v-if="chosen">
-      <p class="text-sm">{{ description }}</p>
+      <p v-if="!scoped || description !== actionName(chosen)" class="text-sm">{{ description }}</p>
       <p v-if="!chosen.available" role="status" class="text-amber-800">{{ blockedReason }}</p>
       <label v-for="name in parameterNames" :key="name">{{ parameterLabel(name) }}
         <select v-if="parameterOptions[name] || fields[name]?.enum || fields[name]?.type === 'boolean'" v-model="parameterValues[name]" :aria-label="parameterLabel(name)" :disabled="busy || !chosen.available">
@@ -118,7 +119,10 @@ function submit(end = false) {
         <input v-else v-model="parameterValues[name]" :type="['integer', 'number'].includes(fields[name]?.type ?? '') ? 'number' : 'text'" :step="fields[name]?.type === 'integer' ? '1' : 'any'" :aria-label="parameterLabel(name)" :required="required.includes(name)" :disabled="busy || !chosen.available" />
       </label>
       <p v-if="!parameterNames.length" class="text-xs text-slate-500">{{ t.noParameters }}</p>
-      <details><summary class="cursor-pointer text-xs">{{ t.schema }}</summary><pre class="overflow-auto text-xs">{{ JSON.stringify(chosen.action.parametersSchema, null, 2) }}</pre></details>
+      <details><summary class="cursor-pointer text-xs">{{ scoped ? (lang === 'zh' ? '行动编码与参数规范' : 'Action code and parameter schema') : t.schema }}</summary>
+        <code v-if="scoped">{{ chosen.action.actionType }}</code>
+        <pre class="overflow-auto text-xs">{{ JSON.stringify(chosen.action.parametersSchema, null, 2) }}</pre>
+      </details>
     </template>
     <div class="flex gap-3">
       <button class="primary" :disabled="busy || !canSubmit">{{ t.submit }}</button>
@@ -126,3 +130,14 @@ function submit(end = false) {
     </div>
   </form>
 </template>
+
+<style scoped>
+.compact-action { gap: 7px; padding: 10px; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.compact-action [aria-label], .compact-action :is(fieldset,label,input,select,pre) {
+  min-width: 0;
+  max-width: 100%;
+}
+.compact-action :is(fieldset,label) { width: 100%; }
+.compact-action :is(select,input) { display: block; width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.compact-action :is(code,pre) { white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>

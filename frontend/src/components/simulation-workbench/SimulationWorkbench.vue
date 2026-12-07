@@ -26,6 +26,7 @@ const view = defineModel<"analysis" | "evolution" | "compare">("view", { default
 const left = ref(true);
 const right = ref(true);
 const timeline = ref(true);
+const timelineExpanded = ref(false);
 function inspectObject() {
   right.value = true;
   panel.value = "objects";
@@ -40,7 +41,7 @@ defineExpose({ inspectObject, inspectEvent });
 <template>
   <section class="simulation-workbench" data-testid="simulation-workbench"
     :data-run-id="runId" :data-version="version" :data-sequence="sequence" :data-mode="live ? 'live' : 'history'"
-    :class="{ 'without-left': !left, 'without-right': !right, 'without-timeline': !timeline }">
+    :class="{ 'without-left': !left, 'without-right': !right, 'without-timeline': !timeline, 'expanded-timeline': timelineExpanded }">
     <header class="workbench-toolbar">
       <h2>{{ text.title }}</h2>
       <div class="workbench-views" role="group" :aria-label="text.views">
@@ -79,7 +80,7 @@ defineExpose({ inspectObject, inspectEvent });
       </aside>
     </div>
     <section v-show="timeline" id="workbench-timeline" class="workbench-timeline" :aria-label="text.timeline">
-      <slot name="timeline" />
+      <slot name="timeline" :expanded="timelineExpanded" :toggle-height="() => timelineExpanded = !timelineExpanded" />
     </section>
   </section>
 </template>
@@ -146,11 +147,12 @@ defineExpose({ inspectObject, inspectEvent });
 .workbench-timeline {
   display: flex;
   flex-direction: column;
-  flex: 0 1 clamp(154px, 23vh, 218px);
+  flex: 0 0 clamp(180px, 25vh, 245px);
   overflow: hidden;
   min-height: 0;
   padding: 9px 10px;
 }
+.expanded-timeline .workbench-timeline { flex-basis: clamp(225px, 34vh, 360px); }
 .simulation-workbench :deep(button:not([role="tab"])), .simulation-workbench :deep(select) {
   border: 1px solid #415775;
   border-radius: 5px;

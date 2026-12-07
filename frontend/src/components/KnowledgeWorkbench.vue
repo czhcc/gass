@@ -4,7 +4,7 @@ import { api, ApiError } from '../api';
 import type { Lang } from '../types';
 import type { CandidateBatch } from '../workbenchEvolution';
 
-const props = defineProps<{ runId: string; version: number; lang: Lang; eventSequence?: number; coverageRevision?: number }>();
+const props = defineProps<{ runId: string; version: number; lang: Lang; eventSequence?: number; coverageRevision?: number; compact?: boolean }>();
 const emit = defineEmits<{ updated: []; preview: [batch?: CandidateBatch] }>();
 interface Settings { sources: string[]; pending: string[]; maxDepth: number; maxEntities: number }
 interface Preview {
@@ -24,6 +24,8 @@ watch([preview, stale], ([value, expired]) => emit('preview', !value || expired 
   ...value.batch, providerCode: value.providerCode, committedEndpoints: value.committedEndpoints,
 }));
 onBeforeUnmount(() => emit('preview', undefined));
+const proposedReaders = computed(() => [...new Set(Object.values(preview.value?.readers ?? {}).flat())]);
+const proposedActors = computed(() => [...new Set(Object.values(preview.value?.actionRoles ?? {}).flat())]);
 const source = ref('');
 const operation = ref('SEARCH');
 const selector = ref('');
@@ -116,10 +118,12 @@ async function operate(kind: 'query' | 'review' | 'approve' | 'reject' | 'revoke
 </script>
 
 <template>
-  <section v-if="settings" class="panel space-y-3" :aria-label="text('外部知识', 'External knowledge')">
+  <section v-if="settings" class="panel space-y-3" :class="{ 'knowledge-compact': compact }" :aria-label="text('外部知识', 'External knowledge')">
     <h3 class="font-semibold">{{ text('外部知识', 'External knowledge') }}</h3>
     <p class="text-sm">{{ text('数据源只读。查询候选后，需要单独批准合并到模拟图谱。', 'Sources are read-only. Query results require explicit approval to merge into the simulation graph.') }}</p>
-    <form v-if="settings.sources.length" class="grid gap-2 sm:grid-cols-2" @submit.prevent="operate('query')">
+    <component v-if="settings.sources.length" :is="compact ? 'details' : 'div'" class="knowledge-query">
+      <summary v-if="compact">{{ text('查询其他候选', 'Search for other candidates') }}</summary>
+    <form class="grid gap-2 sm:grid-cols-2" @submit.prevent="operate('query')">
       <label>{{ text('数据源', 'Source') }}<select v-model="source"><option v-for="code in settings.sources" :key="code">{{ code }}</option></select></label>
       <label>{{ text('查询操作', 'Query operation') }}<select v-model="operation">
         <option value="SEARCH">{{ text('搜索', 'Search') }}</option><option value="GET_ENTITY">{{ text('对象点查', 'Look up object') }}</option>
@@ -130,30 +134,46 @@ async function operate(kind: 'query' | 'review' | 'approve' | 'reject' | 'revoke
       <label v-if="operation === 'EXPAND'">{{ text('扩展深度', 'Expansion depth') }}<input v-model.number="depth" type="number" min="0" :max="settings.maxDepth" required /></label>
       <button type="submit" class="secondary self-end" :disabled="busy">{{ text('查询候选', 'Query candidates') }}</button>
     </form>
+    </component>
     <p v-else class="text-sm">{{ text('当前没有可用的已注册数据源。', 'No registered source is available.') }}</p>
-    <ul v-if="settings.pending.length" class="flex flex-wrap gap-2">
+    <p v-if="compact && settings.pending.length" class="knowledge-pending">{{ text('等待审批', 'Awaiting approval') }} · {{ settings.pending.length }}</p>
+    <ul v-if="settings.pending.length" class="knowledge-choices flex flex-wrap gap-2">
       <li v-for="id in settings.pending" :key="id">
-        <button type="button" class="secondary break-all" :disabled="busy" @click="operate('review', id)">{{ text('审查候选', 'Review candidate') }} {{ id }}</button>
+        <button type="button" class="secondary break-all" :disabled="busy" @click="operate('review', id)">{{ text('审查候选', 'Review candidate') }} {{ compact ? (settings.pending.length > 1 ? '#' + id.slice(0, 8) : '') : id }}</button>
       </li>
     </ul>
-    <article v-if="preview" class="space-y-2 rounded border p-3 text-sm">
-      <h4 class="font-semibold">{{ text('候选及映射预览', 'Candidate and mapping preview') }}</h4>
-      <p><template v-if="preview.providerCode">{{ preview.providerCode }} · </template>{{ text('源版本', 'Source version') }} {{ preview.batch.sourceVersion ?? 'UNKNOWN' }} · {{ text('映射修订', 'Mapping revision') }} {{ preview.mappingRevision }}</p>
+    <article v-if="preview" class="knowledge-preview space-y-2 rounded border p-3 text-sm">
+      <template v-if="compact">
+        <p class="knowledge-pending">{{ stale ? text('候选已过期', 'Candidate is stale') : text('等待明确审批', 'Awaiting explicit approval') }}</p>
+        <ul v-if="preview.batch.entities.length" :aria-label="text('候选对象', 'Candidate objects')">
+          <li v-for="entity in preview.batch.entities" :key="entity.externalId" class="font-semibold" data-testid="candidate-object-name">{{ entity.name || entity.externalId }}</li>
+        </ul>
+      </template>
+
+      <h4 v-if="!compact" class="font-semibold">{{ text('候选及映射预览', 'Candidate and mapping preview') }}</h4>
+      <p><template v-if="preview.providerCode">{{ preview.providerCode }} · </template>{{ text('源版本', 'Source version') }} {{ preview.batch.sourceVersion ?? 'UNKNOWN' }}<template v-if="!compact"> · {{ text('映射修订', 'Mapping revision') }} {{ preview.mappingRevision }}</template></p>
       <p>{{ text('覆盖范围', 'Coverage scope') }} {{ preview.batch.coverage.queryScope }} · {{ preview.batch.coverage.completeness }}
         <span v-if="preview.batch.coverage.truncated || preview.batch.coverage.hasMore"> · {{ text('结果不完整', 'Incomplete results') }}</span></p>
-      <ul v-if="preview.batch.entities.length" :aria-label="text('候选对象', 'Candidate objects')" class="list-disc pl-5">
+      <p v-if="compact">{{ text('候选导入范围', 'Proposed import') }} · {{ preview.batch.entities.length }} {{ text('对象', 'objects') }} / {{ preview.batch.relations.length }} {{ text('关系', 'relationships') }}</p>
+      <ul v-if="!compact && preview.batch.entities.length" :aria-label="text('候选对象', 'Candidate objects')" class="list-disc pl-5">
         <li v-for="entity in preview.batch.entities" :key="entity.externalId" data-testid="candidate-object-name">{{ entity.name || entity.externalId }}</li>
       </ul>
-      <p v-if="preview.conflicts.length">{{ text('现有值或身份冲突', 'Existing value or identity conflicts') }} {{ preview.conflicts.join(', ') }}</p>
-      <details><summary>{{ text('对象、关系、字段映射和拟授权', 'Objects, relations, mapped fields and proposed grants') }}</summary>
-        <pre class="max-h-60 overflow-auto">{{ JSON.stringify({ entities: preview.batch.entities, relations: preview.batch.relations,
-          changedFields: preview.changedFields, readers: preview.readers, actionRoles: preview.actionRoles }, null, 2) }}</pre>
-      </details>
+      <p v-if="preview.conflicts.length" class="knowledge-pending">{{ text('现有值或身份冲突', 'Existing value or identity conflicts') }} · {{ compact ? preview.conflicts.length : preview.conflicts.join(', ') }}</p>
+      <dl v-if="compact" class="knowledge-grants">
+        <div><dt>{{ text('拟授权读取', 'Proposed readers') }}</dt><dd>{{ proposedReaders.join('、') || '—' }}</dd></div>
+        <div><dt>{{ text('拟授权行动', 'Proposed action roles') }}</dt><dd>{{ proposedActors.join('、') || '—' }}</dd></div>
+      </dl>
       <p v-if="stale" role="status">{{ text('图谱或授权已变化，请重新查询候选。', 'The graph or its grants changed. Query the candidate again.') }}</p>
       <div class="flex flex-wrap gap-2">
         <button type="button" class="primary" :disabled="busy || stale" @click="operate('approve')">{{ text('批准导入', 'Approve import') }}</button>
         <button type="button" class="secondary" :disabled="busy" @click="operate('reject')">{{ text('拒绝候选', 'Reject candidate') }}</button>
       </div>
+      <details><summary>{{ text('对象、关系、字段映射和拟授权', 'Objects, relations, mapped fields and proposed grants') }}</summary>
+        <pre class="max-h-60 overflow-auto">{{ JSON.stringify({ ...(compact ? { candidateId: candidate,
+          mappingRevision: preview.mappingRevision, conflicts: preview.conflicts } : {}),
+          entities: preview.batch.entities, relations: preview.batch.relations,
+          changedFields: preview.changedFields, readers: preview.readers, actionRoles: preview.actionRoles }, null, 2) }}</pre>
+      </details>
     </article>
     <details>
       <summary>{{ text('撤销动态授权', 'Revoke dynamic grant') }}</summary>
@@ -167,3 +187,15 @@ async function operate(kind: 'query' | 'review' | 'approve' | 'reject' | 'revoke
     <p v-if="error" role="alert" class="break-words text-red-700">{{ error }}</p>
   </section>
 </template>
+
+<style scoped>
+.knowledge-compact { display: flex; flex-direction: column; gap: 7px; padding: 10px; min-width: 0; overflow-wrap: anywhere; }
+.knowledge-compact > * { margin: 0; }
+.knowledge-compact .knowledge-query { order: 3; }
+.knowledge-compact .knowledge-pending { color: #ffd698; font-size: 12px; font-weight: 600; }
+.knowledge-compact .knowledge-preview { padding: 8px; }
+.knowledge-compact :is(form, dl) { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
+.knowledge-grants dt { color: #aac1dc; font-size: 11px; }
+.knowledge-compact :is(label,input,select) { min-width: 0; max-width: 100%; }
+.knowledge-compact summary { cursor: pointer; }
+</style>

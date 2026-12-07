@@ -985,9 +985,17 @@ onBeforeUnmount(() => {
           <ul v-if="branchFamily.length" class="wb-branches">
             <li v-for="branch in branchFamily" :key="branch.run_id">
               <button type="button" :aria-pressed="branch.run_id === selected" :disabled="busy || branch.run_id === selected"
-                @click="selectRun(branch.run_id)">{{ branch.label || branch.run_id }}</button>
-              <p class="wb-muted wb-full">{{ branch.run_id }} · {{ runs.find(run => run.id === branch.run_id)?.status }}</p>
-              <p v-if="branch.parent_run_id" class="wb-muted wb-full">{{ labelFor('父运行', 'Parent') }} {{ branch.parent_run_id }} · #{{ branch.parent_sequence }}</p>
+                @click="selectRun(branch.run_id)">{{ branch.label || branch.run_id.slice(0, 8) }}</button>
+              <p class="wb-muted wb-branch-meta">
+                {{ runs.find(run => run.id === branch.run_id)?.status ?? '—' }}
+                <span v-if="branch.parent_run_id"> · {{ branch.parent_run_id === selected ? labelFor('子分支', 'Child branch') : labelFor('父运行', 'Parent') + ' ' + (branchLabels[branch.parent_run_id] || branch.parent_run_id.slice(0, 8)) }}
+                  · {{ labelFor('切点', 'Cut') }} #{{ branch.parent_sequence }}</span>
+              </p>
+              <details class="wb-branch-ids">
+                <summary>{{ labelFor('运行标识', 'Run identifiers') }}</summary>
+                <p>{{ branch.run_id }}</p>
+                <p v-if="branch.parent_run_id">{{ labelFor('父运行', 'Parent') }} {{ branch.parent_run_id }}</p>
+              </details>
             </li>
           </ul>
           <p v-else class="wb-muted">{{ labelFor('当前运行没有关联分支', 'No related branches for this run') }}</p>
@@ -1000,7 +1008,7 @@ onBeforeUnmount(() => {
       <a v-else href="#/scenarios">{{ labelFor('打开场景配置', 'Open scenarios') }}</a>
     </template>
     <template #comparison>
-      <BranchComparison :lang="lang" :run-id="selected" :runs="runs" :labels="branchLabels" />
+      <BranchComparison :lang="lang" :run-id="selected" :runs="runs" :labels="branchLabels" :branches="branchRows" />
     </template>
     <template #canvas>
       <div class="wb-canvas-title">
@@ -1099,7 +1107,7 @@ onBeforeUnmount(() => {
       </details>
     </template>
     <template #knowledge>
-      <KnowledgeWorkbench v-if="viewMode !== 'compare' && workbench?.coverage && !displayingHistory && state && !readOnly" :key="selected" :run-id="selected"
+      <KnowledgeWorkbench compact v-if="viewMode !== 'compare' && workbench?.coverage && !displayingHistory && state && !readOnly" :key="selected" :run-id="selected"
         :version="state.version" :lang="lang" :event-sequence="workbench.eventSequence"
         :coverage-revision="workbench.coverage.revision" @updated="refreshLive?.()" @preview="previewBatch = $event" />
       <p v-if="previewLayer?.omittedRelations" class="wb-muted">{{ previewLayer.omittedRelations }}
@@ -1109,7 +1117,7 @@ onBeforeUnmount(() => {
         ? labelFor('只读视图不可操作知识审批', 'Knowledge approval is unavailable in read-only views')
         : labelFor('当前运行没有可用的知识审批信息', 'No knowledge approval information is available for this run') }}</p>
     </template>
-    <template #timeline>
+    <template #timeline="{ expanded, toggleHeight }">
       <div class="wb-timeline-tools">
         <h3>{{ t.events }}</h3>
         <button type="button" :disabled="cursor === 0" @click="seek(cursor - 1)">{{ t.prev }}</button>
@@ -1121,6 +1129,9 @@ onBeforeUnmount(() => {
             @input="seek(Number(($event.target as HTMLInputElement).value))" />
         </label>
         <button v-if="!live || evidenceView" type="button" :disabled="loadingRun" @click="loadRun">{{ t.live }}</button>
+        <button type="button" :aria-pressed="expanded" @click="toggleHeight">
+          {{ expanded ? labelFor('缩小时间线', 'Reduce timeline height') : labelFor('增高时间线', 'Increase timeline height') }}
+        </button>
         <span v-if="viewMode === 'compare'" class="wb-muted">{{ labelFor('主工作台时间线', 'Main workspace timeline') }} · {{ selected }}</span>
       </div>
       <EvolutionTimeline :lang="lang" :run-id="selected" :events="events" :cursor="cursor"
@@ -1476,6 +1487,8 @@ onBeforeUnmount(() => {
 .wb-details > summary { color: #b8d4fd; cursor: pointer; }
 .wb-branches { display: grid; gap: 5px; }
 .wb-branches button { text-align: left; overflow-wrap: anywhere; }
+.wb-branches li { padding-bottom: 6px; border-bottom: 1px solid #304158; }
+.wb-branch-meta, .wb-branch-ids { margin-top: 3px; color: #a1b2c6; font-size: 11px; overflow-wrap: anywhere; }
 .wb-canvas-title { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 8px 10px; background: #131d2b; border-bottom: 1px solid #2d4159; }
 .wb-canvas-title h3, .wb-timeline-tools h3 { font-weight: 650; margin-right: 4px; }
 .wb-placeholder { flex: 1; display: grid; place-items: center; text-align: center; padding: 12px; color: #a1b2c6; }

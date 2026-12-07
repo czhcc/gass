@@ -21,6 +21,7 @@ const filter = ref<TimelineTrack | "all">("all");
 const strip = ref<HTMLElement>();
 const size = ref(12);
 const start = ref<number>();
+const showPending = ref(false);
 const ordered = computed(() => [...props.events].filter(e => e.runId === props.runId).sort((a, b) => a.sequence - b.sequence));
 const lastStart = computed(() => size.value ? Math.max(0, ordered.value.length - size.value) : 0);
 const offset = computed(() => Math.min(start.value ?? lastStart.value, Math.max(0, ordered.value.length - 1)));
@@ -28,7 +29,7 @@ const windowEvents = computed(() => ordered.value.slice(offset.value, size.value
 const rows = computed(() => filter.value === "all" ? tracks : [filter.value]);
 const grid = computed(() => ({ gridTemplateColumns: "112px repeat(" + Math.max(1, windowEvents.value.length) + ", 122px)" }));
 const pending = computed(() => props.pending?.filter(work => ["PENDING", "PROCESSING", "AWAITING_ACTION"].includes(work.status)) ?? []);
-watch(() => props.runId, () => { start.value = undefined; filter.value = "all"; });
+watch(() => props.runId, () => { start.value = undefined; filter.value = "all"; showPending.value = false; });
 watch(() => props.cursor, sequence => {
   const index = ordered.value.findIndex(event => event.sequence === sequence);
   if (index >= 0 && size.value && (index < offset.value || index >= offset.value + size.value))
@@ -60,12 +61,13 @@ function move(step: number) {
     </select></label>
     <button type="button" :disabled="offset === 0" @click="move(-size)">{{ text("较早事件", "Earlier events") }}</button>
     <button type="button" :disabled="offset >= lastStart" @click="move(size)">{{ text("较新事件", "Later events") }}</button>
-    <details v-if="pending.length" class="pending">
-      <summary>{{ text("待执行队列", "Pending work") }} · {{ pending.length }}</summary>
-      <div class="pending-items"><p v-for="item in pending" :key="item.id" :title="item.id">
-        T{{ item.dueTime }} · {{ item.type }} · {{ item.status }} · {{ text("入队", "Enqueue") }} #{{ item.enqueueSequence }}
-      </p></div>
-    </details>
+    <button v-if="pending.length" class="pending" type="button" :aria-expanded="showPending" aria-controls="workbench-pending-items"
+      @click="showPending = !showPending">{{ text("待执行队列", "Pending work") }} · {{ pending.length }}</button>
+  </div>
+  <div v-if="showPending && pending.length" id="workbench-pending-items" class="pending-items" tabindex="0">
+    <p v-for="item in pending" :key="item.id" :title="item.id">
+      T{{ item.dueTime }} · {{ item.type }} · {{ item.status }} · {{ text("入队", "Enqueue") }} #{{ item.enqueueSequence }}
+    </p>
   </div>
   <div ref="strip" class="timeline-scroll" tabindex="0" :aria-label="text('已发生事件', 'Recorded events')">
     <div v-if="windowEvents.length" class="timeline-grid" :style="grid">
@@ -105,7 +107,6 @@ function move(step: number) {
 .timeline-event[data-track='eca'] { border-left: 3px solid #71d9cb; }
 .timeline-event[data-track='action'] { border-left: 3px solid #ffad7a; }
 .timeline-event[data-track='knowledge'] { border-left: 3px solid #e7cd72; }
-.pending { position: relative; margin-left: auto; }
-.pending summary { cursor: pointer; }
-.pending-items { position: absolute; right: 0; bottom: 100%; z-index: 5; padding: 8px; width: max-content; max-width: 80vw; max-height: 7rem; overflow: auto; background: #172639; border: 1px solid #506785; }
+.pending { margin-left: auto; }
+.pending-items { flex: none; max-height: 52px; overflow: auto; margin-top: 4px; padding: 3px 7px; background: #172639; border: 1px solid #506785; font-size: 11px; overflow-wrap: anywhere; }
 </style>

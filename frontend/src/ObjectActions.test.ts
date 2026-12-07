@@ -18,6 +18,17 @@ const catalog: ActionCatalog = { domainCode: "information", version: 3, agents: 
 ] }] };
 const agents = [{ id: "response", name: "Response", goal: "Contain", modelId: "m", allowedActions: ["DISABLE_SYNC", "MARK_REVIEWED", "SIMULATE_PROPAGATION", "END"] }];
 
+it("shows the server business label in the scoped intervention form and sends its original code", async () => {
+  const view = render(ObjectActions, { props: { catalog, agents, busy: false, lang: "en",
+    scoped: true, targetId: "document_f", targetKind: "ENTITY" } });
+  const selector = screen.getByLabelText("Object action") as HTMLSelectElement;
+  expect(selector.selectedOptions[0].textContent?.trim()).toBe("Mark reviewed");
+  expect(screen.getByText("Action code and parameter schema")).toBeTruthy();
+  await fireEvent.click(screen.getByRole("button", { name: "Execute action" }));
+  expect(view.emitted().submit?.[0]).toEqual([expect.objectContaining({ expectedVersion: 3,
+    decision: expect.objectContaining({ actionType: "MARK_REVIEWED", targetId: "document_f" }) })]);
+});
+
 it('supports bank scalar parameters and typed custom values instead of treating every field as an object selector', async () => {
   const scalar = { ...action('TRANSFER', '转账', 'Transfer'), parametersSchema: { type: 'object', properties: {
     sourceId: { type: 'string', description: 'Source account' }, amount: { type: 'string', description: 'Amount' }, currency: { type: 'string', description: 'Currency' },
