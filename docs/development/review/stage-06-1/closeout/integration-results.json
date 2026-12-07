@@ -1,0 +1,683 @@
+{
+  "schemaVersion": 1,
+  "stageId": "Stage 6.1",
+  "validationType": "POST_FAST_FORWARD_MAIN_INTEGRATION",
+  "completedAt": "2026-12-07T17:29:35.632217+08:00",
+  "baseline": "be4600154e0345b4a0545a147429518c673cb845",
+  "formalCandidate": "e8cc2eda2b0dcd930bee1f616e47a8a34075951f",
+  "testedMainCommit": "65761f48466277931a83d8ff9e7b3b78b72af580",
+  "merge": {
+    "strategy": "fast-forward",
+    "worktreeCleanBeforeAndAfter": true
+  },
+  "unchangedCandidateGitObjects": {
+    "backend": "d27592c403ec5659470d3b8539af0177d15a34cc",
+    "frontend": "caa834a334da4cf29a2ad1455feb28ceb275a7a0",
+    "scripts": "7cd85fffc9a2ed62e0a0fa687af4ea5f7a04dd40",
+    "review-fixtures": "f93f1c82703713994113dd0beeb37bccf0fae504",
+    "AGENTS.md": "5966b782a0cb3c6b1f618f68762127f2bdb2b9f3",
+    "docs/design/workbench": "5e001410e236e743ef9305ca7b25c6609475a9ff",
+    "docs/development/acceptance/stage-06-1/check-manifest.json": "9f2d9932d5bfec32d7ff243faa486375c4cac54d",
+    "docs/development/acceptance/stage-06-1/cumulative-regression-map.json": "7409ba3666038a232ffd1d50686de16980694418",
+    "docs/development/acceptance/stage-06": "5f42dd75760f71c4e44d357341e69c2f9071f516",
+    "docs/GASS_Stage6.1_AI开发实施指南.md": "681838d641fa450f2b484e7027c28d791da5332b",
+    "docs/GASS_Stage6.1_AI独立验收指南.md": "5add57f36eab432484086641193296fed22e118e"
+  },
+  "candidateDiffPaths": [
+    "README.md",
+    "docs/development/PROGRESS.md",
+    "docs/development/acceptance/stage-06-1/attempt-01/.gitattributes",
+    "docs/development/acceptance/stage-06-1/attempt-01/cumulative-regression-coverage.json",
+    "docs/development/acceptance/stage-06-1/attempt-01/defects.json",
+    "docs/development/acceptance/stage-06-1/attempt-01/evidence-index.json",
+    "docs/development/acceptance/stage-06-1/attempt-01/evidence-integrity-check.json",
+    "docs/development/acceptance/stage-06-1/attempt-01/historical-browser-coverage.json",
+    "docs/development/acceptance/stage-06-1/attempt-01/result.json",
+    "docs/development/acceptance/stage-06-1/attempt-01/review.md",
+    "docs/development/acceptance/stage-06-1/attempt-01/supplement-01/blocker-closure.json",
+    "docs/development/acceptance/stage-06-1/attempt-01/supplement-01/cumulative-regression-coverage.json",
+    "docs/development/acceptance/stage-06-1/attempt-01/supplement-01/defects.json",
+    "docs/development/acceptance/stage-06-1/attempt-01/supplement-01/evidence-index.json",
+    "docs/development/acceptance/stage-06-1/attempt-01/supplement-01/final-confirmation/blocker-closure.json",
+    "docs/development/acceptance/stage-06-1/attempt-01/supplement-01/final-confirmation/defects.json",
+    "docs/development/acceptance/stage-06-1/attempt-01/supplement-01/final-confirmation/evidence-index.json",
+    "docs/development/acceptance/stage-06-1/attempt-01/supplement-01/final-confirmation/owner-confirmation-source.md",
+    "docs/development/acceptance/stage-06-1/attempt-01/supplement-01/final-confirmation/owner-confirmation.json",
+    "docs/development/acceptance/stage-06-1/attempt-01/supplement-01/final-confirmation/result.json",
+    "docs/development/acceptance/stage-06-1/attempt-01/supplement-01/final-confirmation/review.md",
+    "docs/development/acceptance/stage-06-1/attempt-01/supplement-01/historical-browser-coverage.json",
+    "docs/development/acceptance/stage-06-1/attempt-01/supplement-01/result.json",
+    "docs/development/acceptance/stage-06-1/attempt-01/supplement-01/review.md",
+    "docs/development/acceptance/stage-06-1/attempt-01/supplement-01/verification-delivery.json",
+    "docs/development/acceptance/stage-06-1/attempt-01/verification-delivery.json",
+    "docs/development/acceptance/stage-06-1/candidate.json",
+    "docs/development/acceptance/stage-06-1/handoff-preflight.json",
+    "docs/development/acceptance/stage-06-1/review-handoff.md",
+    "docs/development/review/stage-06-1/closeout/README.md",
+    "docs/development/review/stage-06-1/closeout/archive-index.json",
+    "docs/development/review/stage-06-1/closeout/final-acceptance-summary.json",
+    "docs/development/review/stage-06-1/closeout/owner-admission.json"
+  ],
+  "commands": [
+    {
+      "command": "mvn -B -o -s <local-settings> verify",
+      "exitCode": 0,
+      "junit": {
+        "tests": 220,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "spotless": true
+    },
+    {
+      "command": "pnpm install --offline --frozen-lockfile",
+      "exitCode": 0
+    },
+    {
+      "command": "pnpm test --reporter=junit --outputFile=<isolated-report>",
+      "exitCode": 0,
+      "vitest": {
+        "tests": 116,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "command": "pnpm build",
+      "exitCode": 0
+    },
+    {
+      "command": "python -B docs/development/acceptance/stage-06/resolution-evidence/architecture.py",
+      "exitCode": 0
+    },
+    {
+      "command": "python -B review-fixtures/stage-06/run-historical-proof.py --output <isolated-dir>",
+      "exitCode": 0,
+      "originalJUnitTestsPassed": 110,
+      "typedJUnitTestsPassed": 36
+    },
+    {
+      "command": "Archived Chromium drivers with isolated product fixture and observed queue selector",
+      "exitCode": 0,
+      "passedSteps": {
+        "analysis": [
+          "08-path-ranking-regression",
+          "09-node-ranking-regression",
+          "10-related-subgraph-regression"
+        ],
+        "device": [
+          "01-evolution-approval-pending",
+          "02-candidate-preview",
+          "03-approve-does-not-advance",
+          "04-history-and-fork",
+          "05-authorized-action",
+          "06-dual-branch-comparison",
+          "07-different-knowledge",
+          "11-legacy-run-compatibility",
+          "12-stream-before-disconnect",
+          "13-stream-reconnection",
+          "14-recorded-causality",
+          "15-http-sse-observations",
+          "16-contextual-eca-highlight",
+          "17-context-restored-after-subgraph"
+        ]
+      }
+    }
+  ],
+  "browserNotes": {
+    "firstRunExitCode": 1,
+    "cause": "Archived queue selector did not target the final button.",
+    "changes": "Changed only local fixture selector to button.pending and its controlled element. All business and UI assertions retained.",
+    "secondStartupAttempt": "Output name collision on fixture initialization; re-executed with a new run directory."
+  },
+  "privateEvidence": {
+    "authorityRelativePath": "stage-06-1/closeout/integration",
+    "includesRawArtifacts": true,
+    "files": [
+      {
+        "path": "maven-verify.log",
+        "bytes": 707729,
+        "sha256": "32bcbe7e7533d06b47a6d45f6e88cf6e3b2687bd8652c1e999885995719f3fe5"
+      },
+      {
+        "path": "maven-verify.exit",
+        "bytes": 3,
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      {
+        "path": "pnpm-install.log",
+        "bytes": 1034,
+        "sha256": "728c95488b5ce5f630f21afb27d64cfbae06e76b640f647bc66ff2c1346c5f1a"
+      },
+      {
+        "path": "pnpm-install.exit",
+        "bytes": 3,
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      {
+        "path": "vitest.log",
+        "bytes": 211,
+        "sha256": "2bbd985e14f12767d209047da72f6a555ad8f37247dd256279c0e2e44da2d47d"
+      },
+      {
+        "path": "vitest.exit",
+        "bytes": 3,
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      {
+        "path": "pnpm-build.log",
+        "bytes": 1244,
+        "sha256": "56e9fc78662a0630a514d52aa470c8237d5461c4507e3e232b2c7f85188c3ae4"
+      },
+      {
+        "path": "pnpm-build.exit",
+        "bytes": 3,
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      {
+        "path": "architecture.log",
+        "bytes": 160,
+        "sha256": "61c395954483d0f4f29d679b547a1c2bd61105e86393ab2cbbb59d1301720e51"
+      },
+      {
+        "path": "architecture.exit",
+        "bytes": 3,
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      {
+        "path": "historical.log",
+        "bytes": 933591,
+        "sha256": "d597b7bfe49a624f95e6da67fc5255d1683c1a0f86c822720fc923237a68c546"
+      },
+      {
+        "path": "historical.exit",
+        "bytes": 3,
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      {
+        "path": "vitest.xml",
+        "bytes": 25626,
+        "sha256": "f0bfce881b55787095f0b979a66ce54ced9421eda6f06757014a233b679a4016"
+      },
+      {
+        "path": "historical/original-junit.log",
+        "bytes": 779111,
+        "sha256": "8afd0ffc6432ecbe8542871b058fb14074ab7c161e5ccdd2ff67c9fff0a03940"
+      },
+      {
+        "path": "historical/typed-junit.log",
+        "bytes": 56039,
+        "sha256": "6804c769bb47032d1b8d7c6b92901c95bddbda766cf5863091750492e88dab13"
+      },
+      {
+        "path": "historical/junit.xml",
+        "bytes": 99098,
+        "sha256": "64cc3807a13f3ed705b0e64cd687600b111d2c8b205b76d6c1d5df4fd005df5a"
+      },
+      {
+        "path": "historical/measurements.json",
+        "bytes": 63464,
+        "sha256": "73f276852b1252223f182da2a3e18aee99fc03ea5f3187859e3108a9e011fce9"
+      },
+      {
+        "path": "browser-verified-execution.json",
+        "bytes": 1673,
+        "sha256": "341ea5eaf5b985697958defa0a1f2693376868418b6bda37a008f381605a8a8e"
+      },
+      {
+        "path": "browser-device-retry-plan.json",
+        "bytes": 20180,
+        "sha256": "1e4adcbdfe5bb29366ee847ef6fd14b86141fd835bdc437c0a2d7922cdb3f7d0"
+      },
+      {
+        "path": "preview-integration-verified.py",
+        "bytes": 15801,
+        "sha256": "a9477cfb2b4e53c6183ca1a4329e38d4db9af30eb7875c420146b89822dfb5ec"
+      },
+      {
+        "path": "browser-verified.py",
+        "bytes": 2841,
+        "sha256": "e8799d76922fa6b1f5bad4e9518cee82ce04b8123f48782025642e0c4583ab92"
+      },
+      {
+        "path": "browser-execution.json",
+        "bytes": 1668,
+        "sha256": "74e81c9627403085926567b64fa2e56bc998bbea5d5eed06df81d06a1cdc3e5f"
+      },
+      {
+        "path": "browser-device/judgements.json",
+        "bytes": 3646,
+        "sha256": "790b4e60054c826858b1fce5128b972a803f82b36b1b6bc430739e2095a2994e"
+      },
+      {
+        "path": "browser-device/01-evolution-approval-pending-failure.json",
+        "bytes": 5539,
+        "sha256": "a86f59d946333de698eb504347c9f218bd92e7d12d252d109599aea03df2c73b"
+      },
+      {
+        "path": "browser-retry-execution.json",
+        "bytes": 1655,
+        "sha256": "61dfde0792557b988f5af4482572e11871ab28df31c6823b1173d544f9ea9db9"
+      },
+      {
+        "path": "browser-retry-preview.log",
+        "bytes": 488,
+        "sha256": "6e495a12edc4928801211f14e49c21b8edff9123ce82dcf32365a2f90bf72bc8"
+      },
+      {
+        "path": "junit/TEST-com.trs.simulation.agent.ScopedCompletionTest.xml",
+        "bytes": 46374,
+        "sha256": "cfae564ac4aa0e3f1e33bdb64e5e39d4b26d848d02063ee10150f69372dcc41a"
+      },
+      {
+        "path": "junit/TEST-com.trs.simulation.agent.WorkerToolsTest.xml",
+        "bytes": 43133,
+        "sha256": "4fdd41e21d122456a95a621f373d7f0336dc8109bb058c2e9424da994fe84c6a"
+      },
+      {
+        "path": "junit/TEST-com.trs.simulation.runtime.KnowledgeTaskGatewayTest.xml",
+        "bytes": 59370,
+        "sha256": "b4b8f322e699e12393131a1a16a5887abd367508bf2f4b21386738c8991223af"
+      },
+      {
+        "path": "junit/TEST-com.trs.studio.ActionLibraryIntegrationTest.xml",
+        "bytes": 61618,
+        "sha256": "1a9ab5678f77da53e834fc515f7c6e797deb5a436ec43812d2381ea86e0d2828"
+      },
+      {
+        "path": "junit/TEST-com.trs.studio.AgentScopeContractTest.xml",
+        "bytes": 45750,
+        "sha256": "baf8d6b2d3e647097992805675048bbece06b60f121a40c42fe9ad7fda8b9dfd"
+      },
+      {
+        "path": "junit/TEST-com.trs.studio.AuthIntegrationTest.xml",
+        "bytes": 61180,
+        "sha256": "d5830ff7412388288c09494df27b436e581cd23668529d8f4cb043ece5721640"
+      },
+      {
+        "path": "junit/TEST-com.trs.studio.ContinuationIntegrationTest.xml",
+        "bytes": 96809,
+        "sha256": "26af0d5c4fc0087ee0c66f4c149beb85c2a26c3da629ed86b8959d92d85d07f5"
+      },
+      {
+        "path": "junit/TEST-com.trs.studio.DeclarativeActionEngineTest.xml",
+        "bytes": 45321,
+        "sha256": "99661bcae7b57aa8757a348290c778816e7ce0e37f081270d18e5d9f1c846ffb"
+      },
+      {
+        "path": "junit/TEST-com.trs.studio.EventClockIntegrationTest.xml",
+        "bytes": 60701,
+        "sha256": "d0f8c6044cecde1c60e98fb5fb5d255af353323677107ab32b5c545f61067ae2"
+      },
+      {
+        "path": "junit/TEST-com.trs.studio.HierarchicalFrameworkIntegrationTest.xml",
+        "bytes": 172469,
+        "sha256": "1292135da3bb11503690c68ad54cccd3af8b72675b26872a20eee214ea772bf1"
+      },
+      {
+        "path": "junit/TEST-com.trs.studio.HierarchyGatewayIntegrationTest.xml",
+        "bytes": 60787,
+        "sha256": "1ad93dfcd15852c0b8261e68f088f3fdd56d835215333845fea74629b1b1cf08"
+      },
+      {
+        "path": "junit/TEST-com.trs.studio.HierarchyModelContractTest.xml",
+        "bytes": 122517,
+        "sha256": "5d406a4ac0110e43155d16247c9e269c2bc2d3214f102c694eb01cf9be92f858"
+      },
+      {
+        "path": "junit/TEST-com.trs.studio.InformationObjectActionsTest.xml",
+        "bytes": 44822,
+        "sha256": "4b19b9191ed0e07b319710f718b0ae66d9973d0f0d62def299d903c53c78cb15"
+      },
+      {
+        "path": "junit/TEST-com.trs.studio.KnowledgeExpansionTest.xml",
+        "bytes": 44471,
+        "sha256": "bfbef30e1c2c425a3ce0430b108be171a54b5697dd4cf35f65ef1a65c4d15b51"
+      },
+      {
+        "path": "junit/TEST-com.trs.studio.KnowledgeMcpTest.xml",
+        "bytes": 44134,
+        "sha256": "3118a4bf6c1909e624fa9692971fb48e6051fe2908101787e04bc31f3d833284"
+      },
+      {
+        "path": "junit/TEST-com.trs.studio.KnowledgeRuntimeTest.xml",
+        "bytes": 60244,
+        "sha256": "8cafd4895bbf8e9feeae01e212fe78d3ac4c3f8d44b4b2ca0612dc86295246a1"
+      },
+      {
+        "path": "junit/TEST-com.trs.studio.ModelEditingIntegrationTest.xml",
+        "bytes": 61311,
+        "sha256": "d0f69aebc8ec506168af5b2b6822a0281ed2d7dfeac17853eadcdc2debdc9099"
+      },
+      {
+        "path": "junit/TEST-com.trs.studio.ModelKeyPersistenceTest.xml",
+        "bytes": 44023,
+        "sha256": "159ae6732bc293477508aa4a9a84cea4c9da660b0bb1bbae07ddb881094a50a6"
+      },
+      {
+        "path": "junit/TEST-com.trs.studio.ObjectActionRuntimeIntegrationTest.xml",
+        "bytes": 46441,
+        "sha256": "111fbc22286f63f177fe91946eaae092c39e46b451348bda8299b5a76bc61b85"
+      },
+      {
+        "path": "junit/TEST-com.trs.studio.ObjectiveCoverageTest.xml",
+        "bytes": 44469,
+        "sha256": "4fef9319ef7f94fb99f6e730b3f5e59112ef272db7fa3de27f43434819bf7f55"
+      },
+      {
+        "path": "junit/TEST-com.trs.studio.ObjectiveGraphQueryTest.xml",
+        "bytes": 44914,
+        "sha256": "949f2fcc0db33476dba92767ed4d9abf5b005a0f6e6cc62f228c7a487bd3afc9"
+      },
+      {
+        "path": "junit/TEST-com.trs.studio.ObjectOwnedRelationActionsTest.xml",
+        "bytes": 44851,
+        "sha256": "144a49495c4adcc79118557db9d99bc84b4d0e4869e504208d73d0865581c4dc"
+      },
+      {
+        "path": "junit/TEST-com.trs.studio.ReviewerStage6AuthorityTest.xml",
+        "bytes": 70540,
+        "sha256": "85ee33653232d7dc15a52bd1922472cae3e8401b1c0a87d6d21638780bd7f2a9"
+      },
+      {
+        "path": "junit/TEST-com.trs.studio.ReviewerStage6RequestTest.xml",
+        "bytes": 94404,
+        "sha256": "788ac72d4ed066b0fe68b85f25ccba3dc40a0af909c4ff5860416fcf9f9b22c7"
+      },
+      {
+        "path": "junit/TEST-com.trs.studio.RulePropagationIntegrationTest.xml",
+        "bytes": 73499,
+        "sha256": "49d99ba2f8bcdaab996d6348037f91a56a2dae7f496eb563118ae8190f2802f1"
+      },
+      {
+        "path": "junit/TEST-com.trs.studio.RunDeletionIntegrationTest.xml",
+        "bytes": 58106,
+        "sha256": "9c8b4c9da90b7427ed2de6dc28d0db36f29d4ee8fa3dec1915efeb22a2635e96"
+      },
+      {
+        "path": "junit/TEST-com.trs.studio.RunTerminationIntegrationTest.xml",
+        "bytes": 61360,
+        "sha256": "fe9b9a31b5f5d598697a9b13417ff9333f3c84b1757232a995a6358667b69d2d"
+      },
+      {
+        "path": "junit/TEST-com.trs.studio.ScenarioDeletionIntegrationTest.xml",
+        "bytes": 77763,
+        "sha256": "4441f3b70dda0ec18c6acdad9caf6390b534ad9b48d49137f46000935f0c0f32"
+      },
+      {
+        "path": "junit/TEST-com.trs.studio.SimulationIntegrationTest.xml",
+        "bytes": 46630,
+        "sha256": "834e07417abac15709e2fbd4e83080f0774f07af0615ba41dff92368bbfdca93"
+      },
+      {
+        "path": "junit/TEST-com.trs.studio.Stage61GraphEvidenceTest.xml",
+        "bytes": 44197,
+        "sha256": "4ce80da462f397fbcad587c6b435d2c3db8770c13d4ce8b5f5f5e0d5dc862633"
+      },
+      {
+        "path": "junit/TEST-com.trs.studio.Stage6BusinessBoundaryTest.xml",
+        "bytes": 141195,
+        "sha256": "10dc4e3afe13a1242b24baeb2e75b94d3159616009b91009d401cf9db486fb39"
+      },
+      {
+        "path": "junit/TEST-com.trs.studio.Stage6WorkbenchTest.xml",
+        "bytes": 44600,
+        "sha256": "c93ee81f38587cdb9898995c3ae8d7aecd881c8653a1be58019754c2df2f01cc"
+      },
+      {
+        "path": "junit/TEST-com.trs.studio.WorkbenchRuleLabelsTest.xml",
+        "bytes": 44028,
+        "sha256": "0965973b4175389611433458eb85afa8324621d4bcec6cdb753b8a88ed8952f3"
+      },
+      {
+        "path": "junit/TEST-com.trs.studio.WorldCatalogMigrationTest.xml",
+        "bytes": 95890,
+        "sha256": "a85634af2bc908c5f6b1abe4daa7e7410f3dfc7563798a7d30d578b1675893aa"
+      },
+      {
+        "path": "junit/TEST-com.trs.studio.WorldMaintenanceIntegrationTest.xml",
+        "bytes": 52262,
+        "sha256": "1f0050eed12b4ff63e1e6f39afea787e6ee36338cbf162dfc3aad6544f13ea16"
+      },
+      {
+        "path": "browser-verified-analysis/08-path-ranking-regression.json",
+        "bytes": 5746,
+        "sha256": "ab383e8b3170bab12e252f4f46191cd7df58b782ec949878655a8ca19144a1ea"
+      },
+      {
+        "path": "browser-verified-analysis/08-path-ranking-regression.png",
+        "bytes": 128451,
+        "sha256": "444db8284e2562861be08d2229bf3b91002e605c6a546845dc2567a4851e3fec"
+      },
+      {
+        "path": "browser-verified-analysis/09-node-ranking-regression.json",
+        "bytes": 3624,
+        "sha256": "41f03b6ef12e242fe3994fd80c47f0732aa6f6f3b43a28c49a563d23ad0d886a"
+      },
+      {
+        "path": "browser-verified-analysis/09-node-ranking-regression.png",
+        "bytes": 134722,
+        "sha256": "f57d0d7ba3656ecab3f189040d2d222f1621be7f74c7694fc8560ba8f9b4b468"
+      },
+      {
+        "path": "browser-verified-analysis/10-related-subgraph-regression.json",
+        "bytes": 2493,
+        "sha256": "9b45f9c8d041a1b689bce162d0fe9c0e3bdef62521f1279c5abb0942ce463cc8"
+      },
+      {
+        "path": "browser-verified-analysis/10-related-subgraph-regression.png",
+        "bytes": 144445,
+        "sha256": "c51cee585f045edf1f479364fa703ac58d27a497e06b0c101c8e5b938973b98c"
+      },
+      {
+        "path": "browser-verified-analysis/chromium.log",
+        "bytes": 294,
+        "sha256": "f1cb5d89455185b537254ad9a5b3805af7615d367ce24939e43554a7d8862540"
+      },
+      {
+        "path": "browser-verified-analysis/http-sse-raw.json",
+        "bytes": 19225,
+        "sha256": "59553c2daaaf00e26eb00e5202b3501e575eb6d42c29056a39b1dae80ec7b567"
+      },
+      {
+        "path": "browser-verified-analysis/identity.json",
+        "bytes": 51678,
+        "sha256": "fc7b891f294b12de065fef974eed3e4ee30239b6f4b5883bf2512a30d4806146"
+      },
+      {
+        "path": "browser-verified-analysis/judgements.json",
+        "bytes": 192,
+        "sha256": "b755df73e41dd172a3663874e8f82a56bbe4d1abe0555908c92d25c838cb04f4"
+      },
+      {
+        "path": "browser-verified-device/01-evolution-approval-pending.json",
+        "bytes": 2421,
+        "sha256": "3b3ff3ebd6c66a77dac9ed424d5bd460facbad64e8dace0359f753c9d0b73372"
+      },
+      {
+        "path": "browser-verified-device/01-evolution-approval-pending.png",
+        "bytes": 132254,
+        "sha256": "fdc1414a3cebb6f5b863bf8fb08202d6f0b23adb23dfec55f661e7b0a155187e"
+      },
+      {
+        "path": "browser-verified-device/02-candidate-preview.json",
+        "bytes": 2475,
+        "sha256": "0536e3ba9ef98b498ece194519a31851f053bf652e5e1b47e85e10b1f9c85888"
+      },
+      {
+        "path": "browser-verified-device/02-candidate-preview.png",
+        "bytes": 133457,
+        "sha256": "7a00981efc7550a4f9050030694fd8accb6413027f870218f1636cd3e424b3c3"
+      },
+      {
+        "path": "browser-verified-device/03-approve-does-not-advance.json",
+        "bytes": 7116,
+        "sha256": "5154cc392ab1a3d60b0943f77db54cec2da65ac0c0d899b3e0072d5db9a22337"
+      },
+      {
+        "path": "browser-verified-device/03-approve-does-not-advance.png",
+        "bytes": 128245,
+        "sha256": "6f5643dda2272e1fbfe610a2e8cb91ea46616d591ecf6c1ba2e284fffaa9b0e8"
+      },
+      {
+        "path": "browser-verified-device/04-history-and-fork.json",
+        "bytes": 5382,
+        "sha256": "2f34ac619c6a055c4cddce413ecc1eff5fc6849edd2ed610a1398883382af115"
+      },
+      {
+        "path": "browser-verified-device/04-history-and-fork.png",
+        "bytes": 120560,
+        "sha256": "28a21dafcdd31fe390cb2e58aa613e02d59a5b54edde39e5dc6c55fcf66de810"
+      },
+      {
+        "path": "browser-verified-device/05-authorized-action.json",
+        "bytes": 7660,
+        "sha256": "ae00dcb0abe2e48739cac7372ec1052b529db693f85ae4710d88598dbb4e1b02"
+      },
+      {
+        "path": "browser-verified-device/05-authorized-action.png",
+        "bytes": 134622,
+        "sha256": "2266a80ff2f2178ba6e801565eedf13856e56e38ac188e1bc05e97dbf38268fd"
+      },
+      {
+        "path": "browser-verified-device/06-dual-branch-comparison.json",
+        "bytes": 5407,
+        "sha256": "073766d0b6e13db5fd330a50868b4d8915488582f2f16160da58809ff8b7b0c6"
+      },
+      {
+        "path": "browser-verified-device/06-dual-branch-comparison.png",
+        "bytes": 166709,
+        "sha256": "775de2337dd3fe5fb94d51553e679308977a8acf4bd4cf5ef9fa40b7f6264dca"
+      },
+      {
+        "path": "browser-verified-device/07-different-knowledge.json",
+        "bytes": 2515,
+        "sha256": "ac58ac796a358b7d5a761eabc2acea9345d7d9d5e8381c492853301135985652"
+      },
+      {
+        "path": "browser-verified-device/07-different-knowledge.png",
+        "bytes": 175795,
+        "sha256": "bbf13e8c02495444f08174051d50aa03a1fb86929a5c1464ffc7dab7aabd11e9"
+      },
+      {
+        "path": "browser-verified-device/11-legacy-run-compatibility.json",
+        "bytes": 4766,
+        "sha256": "a70adbe845c6af851b65379697374cc3b108904d4122123edb69cfef6418b7d7"
+      },
+      {
+        "path": "browser-verified-device/11-legacy-run-compatibility.png",
+        "bytes": 155441,
+        "sha256": "1392057b0838263cbc599db1b187d65a5937dd3390d62265c4550b6464636644"
+      },
+      {
+        "path": "browser-verified-device/12-stream-before-disconnect.json",
+        "bytes": 4969,
+        "sha256": "d8c63e6c20dee047a0ed58da8905500f41b0185d95492b063553d8281ba94dda"
+      },
+      {
+        "path": "browser-verified-device/12-stream-before-disconnect.png",
+        "bytes": 158679,
+        "sha256": "966c34ae2b27e9e94792c1dc98342ec76add8549752df3a697ba8a917a3b749b"
+      },
+      {
+        "path": "browser-verified-device/13-stream-reconnection.json",
+        "bytes": 3056,
+        "sha256": "d599b150ef7f59ef5dc0b3c21b47836c41d1674cd7ef754f020e06b9d1e95908"
+      },
+      {
+        "path": "browser-verified-device/13-stream-reconnection.png",
+        "bytes": 158679,
+        "sha256": "966c34ae2b27e9e94792c1dc98342ec76add8549752df3a697ba8a917a3b749b"
+      },
+      {
+        "path": "browser-verified-device/14-recorded-causality.json",
+        "bytes": 10128,
+        "sha256": "b165d616a79cf3a181ff92a1991c9937839d54056ef816be91e4d438943604f6"
+      },
+      {
+        "path": "browser-verified-device/14-recorded-causality.png",
+        "bytes": 176038,
+        "sha256": "76969b6469c46fb6022af0b1c83f7fe42bff574a620b965679a9ddec0c7475c1"
+      },
+      {
+        "path": "browser-verified-device/15-http-sse-observations.json",
+        "bytes": 1383352,
+        "sha256": "cc289d6b9000d42cd4f61b18ef309da626c43075fa096111864a91efe5188c47"
+      },
+      {
+        "path": "browser-verified-device/15-http-sse-observations.png",
+        "bytes": 176088,
+        "sha256": "c2840c6267b70f4f85dad6aaaa367c2aade7767bf6e6d12a6cad02eae38ffdb9"
+      },
+      {
+        "path": "browser-verified-device/16-contextual-eca-highlight.json",
+        "bytes": 9081,
+        "sha256": "73b71ee7b59820a67cea427090212db2ebe18f52c157f10d245faed9b280e1e2"
+      },
+      {
+        "path": "browser-verified-device/16-contextual-eca-highlight.png",
+        "bytes": 165710,
+        "sha256": "fa942ad4da95b2fb01b632294865c15c72f7fb484376d14c71865f22b8ca43fa"
+      },
+      {
+        "path": "browser-verified-device/17-context-restored-after-subgraph.json",
+        "bytes": 5463,
+        "sha256": "6cc6f2aa66f0c9d08f9b23a5fe78927d2d401a9998faf29a70cdc5172017a435"
+      },
+      {
+        "path": "browser-verified-device/17-context-restored-after-subgraph.png",
+        "bytes": 153308,
+        "sha256": "46e225002a764f526549c09a23266d750df53c5ef340c899dd32315aeb6ecdde"
+      },
+      {
+        "path": "browser-verified-device/chromium.log",
+        "bytes": 345,
+        "sha256": "41e6c29f2d8364b874b0068a61fe1c773dcd8fd674e3ba60e98b1dfa0b937a23"
+      },
+      {
+        "path": "browser-verified-device/http-sse-raw.json",
+        "bytes": 191948,
+        "sha256": "56259ca659921c0ff1f5ce931873dd2326037bb92d72e81eee38757154fcc17c"
+      },
+      {
+        "path": "browser-verified-device/identity.json",
+        "bytes": 51676,
+        "sha256": "605c616c96a9c0f91a2e836e884ae8ea8257ec176dcc5292e408a07806024c0b"
+      },
+      {
+        "path": "browser-verified-device/judgements.json",
+        "bytes": 850,
+        "sha256": "ac8865faa78de57e54c6254105acb2dd761d235b6a3683f7f0d02372df9ea3c3"
+      },
+      {
+        "path": "product/runs.json",
+        "bytes": 60977,
+        "sha256": "ba7d65e3744cb36d959a57d09bb22927e93af5fdc26c6a2e2c3ce3e865341725"
+      },
+      {
+        "path": "product/approval.json",
+        "bytes": 82,
+        "sha256": "c5a4978e56f38c70f6a10c3799448d6bc47a09f6c238b5f94dd750419be85a95"
+      },
+      {
+        "path": "product/device-result.json",
+        "bytes": 164,
+        "sha256": "4855903703af8ffed280712971da53c0e8dc5919550c02153ed497c0d5cd62c7"
+      },
+      {
+        "path": "product/device-http-sqlite.json",
+        "bytes": 272343,
+        "sha256": "f26ccb32d345ebef3648ac508a7fed14f724c8edf3cd80410ce9a3e453122eca"
+      }
+    ]
+  },
+  "historicalStage6Gate": {
+    "status": "BLOCKED",
+    "exitCode": 2,
+    "nextStageAllowed": false
+  },
+  "independentReviewRepeated": false,
+  "stage7StartAuthorized": false
+}
