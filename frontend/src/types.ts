@@ -173,7 +173,7 @@ export interface ReasoningRequest {
 }
 export interface Workbench {
   runId: string; eventSequence: number; simulationTime: number; stateVersion: number; round: number;
-  queueState: string; mode: string;
+  queueState: string; mode: string; status?: string;
   pendingEvents: number; pendingRules: number; pendingReasoning: number; awaitingKnowledgeApproval: boolean;
   coverage?: { revision: number } | null;
   frozenRules?: FrozenRuleLabel[];

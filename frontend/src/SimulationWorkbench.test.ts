@@ -174,6 +174,20 @@ it("opens a real zero-version empty snapshot, and surfaces a missing explicit ru
 });
 
 
+it("reconnects on browser network recovery even if the old stream stays open behind a proxy", async () => {
+  fixture();
+  render(RunStudio, { props: { lang: "en", initialId: "first", workbenchMode: true } });
+  await waitFor(() => expect(Stream.opened).toHaveLength(1));
+  const host = screen.getByTestId("simulation-workbench");
+  await fireEvent.click(within(host).getByRole("button", { name: "Previous event" }));
+  await waitFor(() => expect(host.getAttribute("data-version")).toBe("0"));
+  window.dispatchEvent(new Event("offline"));
+  expect(Stream.opened[0].close).toHaveBeenCalledOnce();
+  window.dispatchEvent(new Event("online"));
+  expect(Stream.opened[1]?.url).toBe("/api/runs/first/stream?after=2");
+  expect(host.getAttribute("data-sequence")).toBe("1");
+});
+
 it("reopens a closed stream at the last actual sequence and cancels retries when leaving", async () => {
   const { fetcher } = fixture();
   const view = render(RunStudio, { props: { lang: "en", initialId: "first", workbenchMode: true } });

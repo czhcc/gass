@@ -112,8 +112,11 @@ let refreshLive: (() => Promise<void> | undefined) | undefined;
 let runReads: AbortController | undefined;
 let replayRead: AbortController | undefined;
 let streamRetry: ReturnType<typeof setTimeout> | undefined;
+let removeConnectivityListeners: (() => void) | undefined;
 
 function closeStream() {
+  removeConnectivityListeners?.();
+  removeConnectivityListeners = undefined;
   clearTimeout(streamRetry);
   streamRetry = undefined;
   source?.close();
@@ -442,6 +445,11 @@ async function loadRun() {
     }
   }
   let reconnecting = false;
+  function markReconnecting() {
+    reconnecting = true;
+    connection.value = t.value.reconnecting;
+    connectionStatus.value = "reconnecting";
+  }
   let reconcile: Promise<void> | undefined;
   let observedThrough = 0;
   const buffered = new Map<number, RunEvent>();
@@ -511,6 +519,7 @@ async function loadRun() {
     if (r.id !== runId || s.runId !== runId || baseline.runId !== runId)
       throw new Error(labelFor("服务返回的运行身份不一致", "The service returned a mismatched run"));
     info.value = r;
+    runs.value = runs.value.map(item => item.id === r.id ? r : item);
     actionCatalog.value = catalog;
     agents.value = a;
     tasks.value = Array.isArray(taskList) ? taskList : [];
@@ -528,6 +537,7 @@ async function loadRun() {
     refreshLive = backfill;
     function connectStream() {
       if (!active() || typeof EventSource === 'undefined') return;
+      if (props.workbenchMode && navigator.onLine === false) { markReconnecting(); return; }
       const stream = new EventSource('/api' + path + '/stream?after=' + maxSequence.value);
       source = stream;
       stream.addEventListener('simulation', message => {
@@ -560,9 +570,7 @@ async function loadRun() {
       };
       stream.onerror = () => {
         if (!active() || source !== stream) return;
-        reconnecting = true;
-        connection.value = t.value.reconnecting;
-        connectionStatus.value = "reconnecting";
+        markReconnecting();
         if (props.workbenchMode && stream.readyState === EventSource.CLOSED && streamRetry === undefined) {
           streamRetry = setTimeout(() => {
             streamRetry = undefined;
@@ -574,8 +582,27 @@ async function loadRun() {
         }
       };
     }
-    if (typeof EventSource !== "undefined") connectStream();
-    else connectionStatus.value = "idle";
+    if (typeof EventSource !== "undefined") {
+      if (props.workbenchMode) {
+        // Proxies can leave an idle SSE socket open through a browser network change.
+        const offline = () => {
+          markReconnecting();
+          clearTimeout(streamRetry);
+          streamRetry = undefined;
+          const previous = source;
+          source = undefined;
+          previous?.close();
+        };
+        const online = () => { if (active() && !source) connectStream(); };
+        window.addEventListener("offline", offline);
+        window.addEventListener("online", online);
+        removeConnectivityListeners = () => {
+          window.removeEventListener("offline", offline);
+          window.removeEventListener("online", online);
+        };
+      }
+      connectStream();
+    } else connectionStatus.value = "idle";
   } catch (e) {
     if (active()) {
       error.value = String(e);

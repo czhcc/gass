@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, onBeforeUnmount, ref, watch } from "vue";
 import { api } from "../../api";
-import type { CompareResult, Difference, Lang, Run, RunState, Workbench } from "../../types";
+import type { BusinessOutcome, CompareResult, Difference, Lang, Run, RunState, Workbench } from "../../types";
 import { branchOverlay, type GraphViewport } from "../../workbenchEvolution";
 
 const Graph = defineAsyncComponent(() => import("../Graph.vue"));
@@ -15,7 +15,7 @@ const synchronize = ref(true);
 const viewports = ref<{ left?: GraphViewport; right?: GraphViewport }>({});
 const selected = ref({ left: "", right: "" });
 type Side = "left" | "right";
-interface Observation { state: RunState; metadata: Workbench }
+interface Observation { state: RunState; metadata: Workbench; outcome?: BusinessOutcome }
 const result = ref<{ report: CompareResult; left: Observation; right: Observation }>();
 let request: AbortController | undefined;
 watch(() => props.runId, id => {
@@ -39,11 +39,13 @@ async function compare() {
   const read = <T,>(path: string) => api<T>(path, "GET", undefined, {}, signal);
   async function observe(id: string): Promise<Observation> {
     const uri = "/runs/" + encodeURIComponent(id);
-    const [state, metadata] = await Promise.all([read<RunState>(uri + "/state"), read<Workbench>(uri + "/workbench")]);
+    const [state, metadata, outcome] = await Promise.all([
+      read<RunState>(uri + "/state"), read<Workbench>(uri + "/workbench"), read<BusinessOutcome>(uri + "/outcome"),
+    ]);
     if (state.runId !== id || metadata.runId !== id) throw new Error(text("运行身份不一致", "Run identity mismatch"));
     if (metadata.stateVersion !== state.version || metadata.simulationTime !== state.simulationTime)
       throw new Error(text("读取时运行已变化，请重试。", "The run changed during the read. Please retry."));
-    return { state, metadata };
+    return { state, metadata, outcome: outcome?.version === state.version ? outcome : undefined };
   }
   const stable = (a: Observation, b: Observation) =>
     a.state.version === b.state.version && a.state.simulationTime === b.state.simulationTime
@@ -72,9 +74,9 @@ const pairings = computed(() => {
   const current = result.value;
   if (!current) return [];
   return (["left", "right"] as const).map(side => {
-    const { state, metadata } = current[side];
+    const { state, metadata, outcome } = current[side];
     return {
-      side, state, metadata,
+      side, state, metadata, outcome,
       overlay: branchOverlay(current.report.entityDifferences, current.report.relationDifferences, side),
       metrics: side === "left" ? current.report.leftMetrics : current.report.rightMetrics,
       world: { id: state.runId, name: (props.labels[state.runId] ?? state.runId), domainCode: "", ...state },
@@ -145,6 +147,7 @@ function changeLabel(item: Difference) {
         <article v-for="item in pairings" :key="item.side + item.state.runId" :data-side="item.side" :data-run-id="item.state.runId">
           <header>
             <strong>{{ item.side === "left" ? text("左", "Left") : text("右", "Right") }} · {{ labels[item.state.runId] ?? item.state.runId }}</strong>
+            <span v-if="item.metadata.status">{{ item.metadata.status }}</span>
             <span>T{{ item.state.simulationTime }} · v{{ item.state.version }} · #{{ item.metadata.eventSequence }}</span>
             <code>{{ item.state.runId }}</code>
             <span v-if="item.metadata.coverage">{{ text("覆盖修订", "Coverage revision") }} {{ item.metadata.coverage.revision }}</span>
@@ -154,11 +157,15 @@ function changeLabel(item: Difference) {
             :sync-viewport="synchronize" :highlight-id="selected[item.side]"
             @select="focus(item.side, $event)" @relation="focus(item.side, $event)" @viewport="updateViewport(item.side, $event)" />
           <p v-else>{{ text("此运行图谱为空。", "This run graph is empty.") }}</p>
-          <details><summary>{{ text("业务评价", "Business evaluation") }}</summary>
-            <pre>{{ formatValue(item.metrics) }}</pre>
-          </details>
+          <p class="comparison-outcome">{{ text("业务评价", "Business evaluation") }} ·
+            {{ item.outcome?.result ?? text("当前快照暂无评价", "No evaluation for this snapshot") }}
+          </p>
         </article>
       </div>
+      <details class="comparison-diff">
+        <summary>{{ text("评价与业务指标详情", "Evaluation and business metrics") }}</summary>
+        <div class="comparison-values"><pre v-for="item in pairings" :key="item.side">{{ formatValue({ outcome: item.outcome, metrics: item.metrics }) }}</pre></div>
+      </details>
       <details class="comparison-diff">
         <summary>{{ text("对象与关系差异详情", "Object and relationship changes") }}</summary>
         <div v-for="[key, title, changes] in [
@@ -181,7 +188,7 @@ function changeLabel(item: Difference) {
 .branch-comparison { flex: 1; display: flex; flex-direction: column; overflow: auto; min-height: 0; padding: 8px; gap: 7px; }
 .comparison-toolbar, article header { display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px 10px; }
 .comparison-toolbar select { max-width: min(24vw, 180px); }
-.comparison-note, article header, article details, .comparison-diff { background: #172437; padding: 6px; color: #c9d9eb; }
+.comparison-note, article header, .comparison-outcome, .comparison-diff { background: #172437; padding: 6px; color: #c9d9eb; }
 .comparison-note [role="status"] { color: #ffd798; }
 .comparison-graphs, .comparison-values { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
 .comparison-graphs { flex: 1; min-height: min(315px, 50vh); }
