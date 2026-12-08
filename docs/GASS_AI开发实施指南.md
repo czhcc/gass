@@ -1,49 +1,19 @@
 # GASS 架构演进开发实施指南
 
-**用途：** 提交给本地编码智能体（Codex、Claude Code 或其他本地 AI 开发工具）作为分阶段开发任务书。  
-**项目：** [czhcc/gass](https://github.com/czhcc/gass)  
-**版本：** V3.1（2026-12-01）。两层冻结仅在阶段6正式落地，其他阶段沿用各自批准流程。前五阶段使用各自冻结的历史版本。
-**历史依据（V2）：** 《GASS 知识图谱智能体推演系统——理论基础、源码评审与演进设计》及两次静态源码评审。原评审基线为 main 提交 [`1e11b598aebf3b5f59c7ee7713ec4c1c0591c1cf`](https://github.com/czhcc/gass/commit/1e11b598aebf3b5f59c7ee7713ec4c1c0591c1cf)，提交时间 2026-11-25 14:26:55（UTC+8）。相对旧基线 `4975f174` 新增 2 个提交、涉及 19 个文件。主要功能提交 `813c3cf`（完善推演目标研判与图谱证据复用）。[版本差异](https://github.com/czhcc/gass/compare/4975f174d20cea21e604001d1fb70a8d02448560...1e11b598aebf3b5f59c7ee7713ec4c1c0591c1cf)。实施时以本地实际 checkout 为准。  
-**原则：** 第一阶段先调整代码结构；先稳定内核，再扩展机制；每阶段单独验收，不一次性重写。  
-**范围说明：** 下文新增类、接口、表名和配置均为建议设计，不表示已经存在；不要求引入新的框架。具体命名可遵循仓库已有约定，但必须保留本文规定的语义、边界和验收能力。
+**版本：V4.0（2026-12-08）** · **适用：阶段7及后续经批准的建设。** 文档修订已获授权，不代表阶段7开工或冻结批准。
+项目：[czhcc/gass](https://github.com/czhcc/gass)；配套[独立验收指南](GASS_AI独立验收指南.md)、[AGENTS.md](../AGENTS.md)、[第七阶段详细设计](design/stage-07/DESIGN.md)。
 
----
-
-## V3.0 修订说明与当前基线
-
-本次修订依据 [阶段5完成后的固定 main](https://github.com/czhcc/gass/tree/79ae81f7de2426017dc90924a5a7fe3d7ad15cbd)、[第五阶段总结](development/acceptance/stage-05/summary.md)、[最终架构评审](development/review/stage-05/final-architecture-review.md) 和第五次独立验收记录。阶段1–5均已通过；阶段5候选 bc16eafe3e8a058310689cff88786e1fb55ab979，100项适用必验、47条命令、后端175项、前端86项、Stage Gate=0。真实业务 MCP 按原批准不适用。当前最高迁移 V15。阶段6已准入但未开工；V3.0 发布不是阶段6验收清单批准。
-
-现有模块：contract/ObjectiveContract、objective/ObjectiveContractResolver/ObjectiveLanguage、evidence/ObjectiveProof、graph/RunGraphReadService/GraphQueries、runtime/EventClockScheduler/DurableReasoning/EcaRuntime/ActionCommitService/KnowledgeExpansionService/EventRunPolicy、state/VisibilityPolicy、history/HistoryService。目标契约和实际查询审计已实现；范围与证据校验基于有限中英文组合语法和确定性证明，不支持任意自然语言或未经证明的外部全域结论。阶段5未修改前端源码，新增后端知识功能须在阶段6变成可操作产品功能。
-
-**历史保护：** 原阶段1–5条款用于历史建设及回归，使用各自冻结指南、清单摘要和候选。阶段6旧版 [V3.0 原字节](development/acceptance/stage-06/resolution-evidence/v3.0/GASS_AI开发实施指南.md) 单独保存。阶段6使用经批准、重新登记的指南和可信门禁摘要。门禁适配须在第一层冻结前独立验证，见11.0。
-
-## 0. V2 历史基线与修订重点（阶段1–5历史记录）
-
-本次版本已强化任务智能体的研判闭环，但未实现独立世界演化或外部图谱导入。以下能力属于现有代码，不能作为新增功能重复开发。
-
-| 最新实现 | 现有代码 | 必须保留的行为 |
-|---|---|---|
-| 用户目标优先 | HierarchicalCoordinator.run | 使用保存的 objective，查询任务不无故执行 Action |
-| 文字目标提前完成 | CompleteObjective、RunService.checkTermination | complete_objective 校验引用并记录 OBJECTIVE_COMPLETION_RECORDED；无 CEL 条件时允许按现有规则提前结束；业务结果仍是 NO_CONDITIONS |
-| 图谱路径排名 | GraphQueries.rankPaths | 有向启用边、不重复节点、类型计数、并列最优、maxDepth≤64、50,000 路径前缀预算及完整性标志 |
-| 查询计算缓存 | RunGraphReadService.read / QueryKey / GraphRead | 128 项 LRU；runId、version、精确 scope、工具及规范化参数隔离；每次查询仍有审计记录及 reused 标记 |
-| 证据复用 | ObjectiveEvidence、recentGraphEvidence | 当前版本查询证据与历史 Action 证据分开；授权及截断边界；状态变更后不复用旧版本作为当前证据 |
-| 最终研判 | ObjectiveReview、ObjectiveResult.vue、taskNarrative.ts | conclusion、history、finalState、limitations、evidenceSequences；旧报告兼容；可读文本不修改原始审计记录 |
-| 回归测试 | ObjectiveGraphQueryTest、HierarchyModelContractTest 等 | 覆盖路径排名、授权隔离、跨轮证据复用、提前结束和历史/最终状态区别 |
-
-当前仍待建设：本体属性约束、独立模拟时钟、持久化衍生事件队列、ECA、外部知识扩展、动态授权、显式因果关联及实验指标。Action 执行引擎、已有数据库迁移 V1–V9 和核心技术栈没有因这次提交改变。第一阶段只拆分结构，不修改以下语义问题；将问题登记到指定阶段处理。
-
-| 待处理问题（静态审查） | 处理阶段 |
-|---|---|
-| 查询证据完整性、旧事件缺少 scopeIds、可见范围计算分散 | 阶段2统一可见性；阶段5扩展外部数据覆盖语义 |
-| ObjectiveEvidence 通过 sequence±1 关联 Action 事件，未来插入衍生事件会影响可靠性 | 阶段2引入显式 actionRunId，阶段4补齐因果链 |
-| complete_objective 与整个运行的终止仍耦合；未来轮次约束主要依赖提示词 | 阶段3结构化评价策略及终止门禁 |
-| 证据序号有效不代表内容足以证明任务目标 | 阶段3明确完成语义；阶段6/7增强证据和评价 |
-| 旧时钟按轮次推进、每轮最多投递10个事件 | 阶段3处理，阶段1保持原状 |
+## 0. 当前基线与历史保护
+- 产品参考基线：[`13b3fe52f428597bbbd15a8ff45e48d8bdeb5d59`](https://github.com/czhcc/gass/tree/13b3fe52f428597bbbd15a8ff45e48d8bdeb5d59)，Stage 6.1 正式通过候选 e8cc2eda2b0dcd930bee1f616e47a8a34075951f、准入 APPROVED。正式开工以届时已核对的实际 main SHA 为准。
+- 阶段1～6及6.1均结项。阶段6修订双轨151/151、3原不适用；原自动 Gate BLOCKED/2/false 真实保留。6.1专项27/27、累计151/151、358关联/65变体，负责人四态确认；后端220、前端116、原样110/类型化36、17个合并后 Chromium 步骤。见[阶段6结项](development/review/stage-06/closeout/README.md)、[6.1结项](development/review/stage-06-1/closeout/README.md)、[集成回归](development/review/stage-06-1/closeout/integration-results.json)。当前最高迁移 V16（agent_reasoning_request）。
+- 已实现三种驱动、Master/QUERY/ACTION Worker、声明式对象Action、统一状态提交、逻辑时钟/持久化研判、ECA、知识审批/授权/来源、有限目标契约和证据证明、历史分支及比较。Stage6.1 新增 /#/workbench，保留 /#/studio，共享运行会话，GraphEvidenceView/GraphEvidenceReader 只读投影、五区布局、业务状态、多轨时间线、双图比较。真实外部 LLM/MCP、通用指标/实验、自动干预搜索及完整图模式检测尚未纳入正式完成范围。
+- 当前 BusinessEvaluation 仍按 type.property 聚合及 CEL 条件判定；HistoryService.compare 比较同世界模板的当前态、领域指标和导入批次；ObjectiveDraftService 可生成可编辑条件，ObjectiveContract/ObjectiveProof 仍为有限语义与确定性证明。不得把这些当作任意自然语言理解或完整实验评价。
+- **历史条款不追溯改写。** V3.1 [开发指南原字节](https://github.com/czhcc/gass/blob/13b3fe52f428597bbbd15a8ff45e48d8bdeb5d59/docs/GASS_AI开发实施指南.md)、[验收指南原字节](https://github.com/czhcc/gass/blob/13b3fe52f428597bbbd15a8ff45e48d8bdeb5d59/docs/GASS_AI独立验收指南.md)、[原AGENTS](https://github.com/czhcc/gass/blob/13b3fe52f428597bbbd15a8ff45e48d8bdeb5d59/AGENTS.md) 固定在本次产品基线；各历史阶段使用自身批准的原版本及契约。Stage 6.1 专项[实施](GASS_Stage6.1_AI开发实施指南.md)/[验收](GASS_Stage6.1_AI独立验收指南.md)/[设计](design/workbench/DESIGN.md)仍保留。本文内阶段1～6旧章节仅作历史技术要求及回归参考，其中旧开工/门禁/冻结指令不得用于新阶段；原阶段7条款由本版第12节扩展，原强制要求保留。阶段8/9按各自批准启动。
+- 本版为文档方案，不是已实现功能或测试报告。建议类、字段、接口名可按实际源码调整，不允许削弱语义。
 
 ## 1. 给本地 AI 的总任务
 
-在现有 GASS 上完成增量架构演进，将其建设为基于动态本体和声明式对象 Action 的分层智能体推演平台，支持三种驱动机制：
+在现有 GASS 上完成增量演进，面向业务人员提供智能研判、动态推演、干预方案评价及可追溯决策支持。以内核真实证据解释业务问题，不要求业务人员理解 ECA、CEL、Action 等内部术语。保留基于动态本体和声明式对象 Action 的分层智能体推演平台及三种驱动机制：
 
 - **Agent-driven：** 主从任务智能体主动分析、规划、调用对象 Action、实施干预。
 - **Event-driven：** 状态变化、领域事件和 ECA 规则驱动虚拟世界自动演化。
@@ -89,44 +59,35 @@ flowchart TD
     S -.未来可选.-> B[模拟智能体行为策略]
     B -.行动请求.-> S
     W --> WQ
-    W --> V[业务评价与实验]
+    W --> V[确定性业务指标与方案评价（阶段7）]
     L --> H[回放 / 分支 / SSE]
     H --> U
-    V --> U
+    V --> P[业务过程解释及报告（阶段7）]
+    L --> P
+    EV --> P
+    P --> U
     EV --> H
 ```
 
 说明：图中查询/导入工具为受控调用，不代表 QUERY Worker 天然具有导入权限；所有 Action，包括规则触发和人工干预，统一校验。Rule Engine 只生成调度请求，不递归执行 Action。事件日志与待处理队列语义不同，不允许回放触发新规则。
 
-## 2. 执行纪律与阶段门禁
+## 2. V4.0 阶段治理与执行纪律（阶段7起）
 
-### 2.1 开始前
+### 2.1 开工准备与一次冻结
+- 读取 AGENTS.md、两份 V4.0 指南、README、根 DESIGN.md、架构/API/编码规范、当前阶段设计和 PROGRESS.md。核对前置正式准入（阶段6及6.1采用已批准的独立验收与负责人准入；旧 Gate BLOCKED 不是否定准入的理由）。
+- 同步 main，检查工作区，记录实际完整 Git SHA、指南/设计 SHA-256、环境和实际最高 Flyway；创建阶段功能分支，禁止直接在 main 写代码。不要覆盖用户改动，不主动创建额外 worktree。
+- 基线执行 Maven 全量、Spotless、架构、pnpm 锁定安装/test/build；记录真实退出码、报告、失败及限制。阶段7参考基线后端220、前端116、历史原样110、类型化36；数目不代替断言覆盖。
+- 在 docs/development/acceptance/stage-NN/ 形成 baseline.json、kickoff-plan.md、check-manifest.draft.json、cumulative-regression-map.json（可合并简短文档，但索引清楚）。一次性明确必验业务范围、独立场景输入/预期、判定标准、最低证据、条件项、预算、检查点、回归映射和准入方式。负责人明确批准后冻结 check-manifest.json 与 SHA-256，记录实际批准、冻结时间和仓库外负责人批准原件；此后才开始业务代码及正式业务测试。文档发布、准备就绪不等于开工。
+- 不预先冻结 DOM 选择器、临时目录、测试方法名、命令拼写、浏览器端口或尚未知的技术细节；实际执行定义随开发完善，在候选交接前登记。等价变动记录原因与证据，不逐路径审批。涉及业务范围、独立预期、通过标准、适用性、最低证据、预算或准入机制的变化必须负责人批准并保留旧版本，不可迎合候选结果。
 
-1. 阅读本地 `AGENTS.md`、`docs/CODING_STANDARDS.md`、`DESIGN.md`、`README.md`、`docs/ARCHITECTURE.md`、`docs/DECLARATIVE_ACTIONS.md`、`docs/HIERARCHICAL_RUNTIME.md`、`docs/API.md`、`docs/ACCEPTANCE.md`；检查现有源码和测试。
-2. 记录 `git status --short`、`git branch --show-current`、`git rev-parse HEAD`、当前 Flyway 最高版本。不要覆盖用户未提交的修改，不主动创建额外 worktree。发现本地差异时按真实代码调整设计，并记录差异。
-3. 遵循仓库约定：禁止在 main 上修改代码；创建功能/修复分支，例如 `refactor/simulation-structure`。未经用户指示不要推送；不要擅自合并 main。每阶段以独立提交为单位，保留可追溯历史。
-4. 在改动前建立基线：运行后端 Maven 测试、前端 pnpm 测试和构建，并记录已有失败。保存银行与信息领域的典型 Mock 场景 API、事件序列、业务评价、回放与分支结果作为回归参照。新增保存文字目标提前完成、历史 Action/最终图谱、路径排名和缓存复用的基线；比较语义，不比较随机 ID 或真实耗时。不要提交 SQLite 文件、凭证、构建产物。
+### 2.2 开发、检查点与候选
+先测试后实现；维持技术栈、API、事务、权限、历史、数据迁移和原断言。Java Javadoc/@author 取 whoami，包前缀 com.trs，JUnit Jupiter、Vitest + jsdom；所有用户文案中英文。按阶段检查点提交自测和真实产品效果；涉及界面及报告的关键检查点由负责人实际操作确认，可在一次开工批准中授权连续实施不依赖确认的检查点。内部检查点不冒充正式验收。完成开发后实际全量工程测试及必要业务回归，登记执行计划、开发报告、候选完整 SHA、冻结摘要、已知限制、证据索引、干净工作树，更新 PROGRESS.md。正式候选之后新增纯归档文档可独立提交；不自引用或夹带代码。
 
-### 2.1.1 新阶段冻结（V3.1）
-
-依据 AGENTS.md 核对前置准入、基线测试及指南 SHA-256。阶段6在第一层批准及冻结后，经负责人明确授权方可修改业务代码和正式业务测试。其他阶段沿用原流程。冻结后变更范围、预期、适用性、最低证据或准入方式须经负责人重新批准并保存版本。历史阶段依据各自冻结版本和候选。完成阶段6之前不启动阶段7；同类缺陷第二次未关闭时加强根因及矩阵检查，第三次仍失败时提交专项方案待批准。
-
-### 2.2 测试与交付
-
-按照仓库现有脚本执行，通常为：
-
-```bash
-# 项目根目录；必要时使用本地已安装的 Maven/JDK 21
-cd backend && mvn test
-# 返回项目根目录
-cd ../frontend && pnpm install --frozen-lockfile
-pnpm test
-pnpm build
-```
-
-测试命令如与本地 package.json 或 README 不同，以仓库定义的非交互式命令为准。若命令失败，保留真实日志、失败用例及原因，不删除、跳过、弱化断言，不用假结果冒充通过。后端 JUnit Jupiter，前端 Vitest + jsdom。先编写特征/回归测试，再修改实现。Java 类和公共方法使用 Javadoc，`@author` 取当前系统 `whoami`；包名前缀 `com.trs`。所有用户文案提供中英文，表单遵循既有设计规范。
-
-每阶段完成后必须输出：目标完成情况、变更文件、关键设计与偏差、迁移情况、API 兼容情况、测试命令及实际结果、未解决问题、Git 提交号。建议使用 `docs/development/PROGRESS.md` 记录。未通过该阶段验收不得开始后续阶段；如果环境阻塞，明确阻塞，不宣称完成。
+### 2.3 独立验收、补充执行及准入
+独立 Reviewer Session 检出指定候选，核对仓外批准及冻结身份，执行 A 类自动化和 B 类独立真实场景（同一检查可组合两种证据），按检查逐项给出 PASSED/FAILED/BLOCKED/NOT_APPLICABLE。真实场景用实际浏览器、HTTP/SSE、SQLite/JVM 和业务收据等充分证据，不强求专用自动判定器。涉及产品界面和业务报告，负责人对最终候选实际体验并签认，不能替代技术验证。全部适用必验通过、无开放重大缺陷、负责人正式批准后方可归档、合并 main；按用户指示推送，验证 Git 对象及回归。下一阶段另行授权。
+- 缺证据/环境/辅助工具兼容：保留 BLOCKED，在同一候选、同一冻结标准下补充执行；有效正式证据可复用并注明来源。发现真实缺陷：记录 FAILED，开发修复新 SHA，独立复验受影响项、原反例和必要累计回归；未重跑项须有冻结批准的复用依据及影响分析。不能用旧候选结果冒充新候选实跑。两次同类失败加强根因，第三次仍失败暂停盲修；实际预算由负责人在开工冻结时确认。
+- 默认不建设、不改造、不迁移专用 Stage Gate、证据 DSL 或可信工具。已有自动校验可复用作辅助，保留真实退出码，不把旧协议 BLOCKED 改写 PASS。只有负责人另行批准的明确自动门禁准入方式才要求其通过，不能由 AI 自行切换治理。原阶段1～6/6.1的历史机制和批准不受影响。
+- 验收证据按检查关联候选、输入、预期、实际结果、命令、环境、时间、路径和 SHA-256。原始敏感/大体积数据保存私有受控归档，不提交凭证、SQLite、依赖或构建产物。哈希证明字节完整性，不代替业务判断。
 
 ## 3. 开发阶段总览
 
@@ -138,13 +99,16 @@ pnpm build
 | 4 | ECA 自主传播 | P0 | 属性变化自动触发衍生 Action，因果链可追溯，无 LLM 也可运行 |
 | 5 | 外部知识图谱按需扩展 | P0 | 安全、可回放的局部世界导入 |
 | 6 | 事件驱动任务智能体及可视化 | P1 | 6A 请求与恢复、6B 目标/知识/证据工作台、6C 综合闭环 |
-| 7 | 指标与实验评价 | P1 | 区分导入/业务变化、支持可比较实验 |
+| 6.1 | 专业可视化推演工作台 | 已结项 | 三视图、通用证据高亮、业务状态、分支对照 |
+| 7 | 面向业务的智能研判、推演评价与决策支持 | P1 | 7A/B/D 必做；7C 实验可选；业务语言与证据贯穿 |
 | 8 | 显式任务规划 | P2 | 任务 DAG、依赖和重规划，可按需启用 |
 | 9 | 模拟智能体扩展 | P2/可选 | 对象自主行为策略，不改变任务智能体架构 |
 
 阶段 1–5 是核心建设范围；阶段 6–7 完成工作台和评价闭环；阶段 8–9 仅在前面稳定后实施。第一阶段绝不能与新功能混合开发。阶段 2–4 共享状态提交/调度基础，按顺序推进；阶段 5 复用此基础，但导入不产生默认业务传播。阶段 7 中的导入指标兼容最小能力必须提前在阶段 5 完成。
 
 ---
+
+> **历史阶段1～6以下原技术章节保留。** 其中涉及旧门禁及冻结的条款只描述当时要求，实际结项以原批准/修订记录为准，不用于 V4.0 新阶段治理。
 
 # 阶段 1：代码结构调整（首要任务）
 
@@ -641,27 +605,41 @@ SSE 使用现有持久化 sequence/Last-Event-ID/after 去重、重连、补齐�
 
 ---
 
-# 阶段 7：业务指标与实验评价
+# 阶段 7：面向业务的智能研判、推演评价与决策支持（P1）
 
-## 12. 目标与实现
+## 12. 目标、范围与实施顺序
 
-保留 `GoalCondition` 与 `BusinessEvaluation` 的独立确定性判定，不让 LLM 文字决定成功。分别报告文字任务完成、CEL 目标判定（包括 NO_CONDITIONS）、事件演化终止原因、是否到达评价时点、队列是否静止和数据覆盖范围；基线扩展、干预效果、尚未处理事件不可合并为一个成功标签。现有 totals 按 `type.property` 聚合数值（不同币种或风险分不适合盲目求和），改为可配置 `MetricDefinition`：id、表达式、单位、聚合方式、分组、方向、评价范围与缺失数据策略；支持 COUNT/SUM/AVG/MAX/RATIO 以及受控 CEL。旧条件保留兼容变量，新场景可使用分币种、初始/导入/行为 delta、规则直接/衍生影响等指标。
+详细设计见 [Stage 7 DESIGN](design/stage-07/DESIGN.md)。以阶段6.1实际产品为起点，不重建工作台或推演内核。面向业务人员，以自然业务语言提出问题、显示真实推演过程、评价方案、解释结论及剩余风险；技术证据保留并可定位。保留 Agent-driven、Event-driven、Knowledge-driven 三种机制、研判分析与演化推演两类业务、三种现有工作台视图。
 
-先完成指标与同基线对照，再新增可选 `SimulationExperiment`：冻结初始世界、导入数据批次、Action/规则/策略版本、随机种子、模型配置版本、实验分组、重复次数、预算和终止条件；记录实际模型决策。批量实验优先使用确定性/Mock 策略或有随机种子的行为模型；真实 LLM 重复运行仅说明分布，不承诺同种子复现。展示样本量、均值、分布、失败/中断比例、适用范围及不确定性；无校准数据不得声称现实预测准确性。验证（代码是否执行模型）、确认（模型是否适合业务）、校准、敏感性分析分别记录。
+**必做：7A、7B、7D；7C 可选，开工前明确批准是否纳入及预算。** 实施顺序建议 7A → 7B → 7D → 7C（仅批准时）；7D 的业务语言表达及证据约束从 7A 开始贯穿，不单独等待全部开发完成。阶段内检查点不是新正式阶段；按批准顺序连续实施，涉及业务界面/报告的检查点由负责人实际查看，最后统一独立验收。未批准 7C 时，7A/B/D 仍应能评价用户明确选择的多个已实际执行方案，但不自动枚举或运行所有方案。
 
-验收：目标条件错误独立报告，汇总指标按币种/范围正确；导入不污染业务变化；不同基线比较有显式警告；固定输入与已记录行动序列产生一致结果；回放不请求模型，批量实验预算受控，失败样本不被悄悄删除。
+### 12.1 7A：业务目标与通用确定性评价（S7-01～04、07、09、10、14～16）
+- 保留用户原始目标；复用 ObjectiveDraftService、ObjectiveContractResolver、ObjectiveContract、ObjectiveProof、GoalCondition、BusinessEvaluation。模型只生成可编辑提案；新增业务评价契约（建议 BusinessObjective/EvaluationContract）补充对象、指标、比较方案、观察/评价时点、成功判据、范围、约束、假设及未知项。不将比较目标硬塞进原路径语法，不绕过旧证明。自然语言无法唯一绑定时显示 UNDETERMINED/CONFLICT、澄清/人工确认；冻结后不得由模型改目标。允许不使用 LLM 完成业务目标配置。
+- 通用 MetricDefinition 版本化：ID/修订、名称、描述、适用对象类型/筛选、表达式、单位/币种、聚合 COUNT/SUM/AVG/MAX/RATIO、分组、方向、评价域、观测类型/时点、缺失策略、精度和证据。复用受控 CEL，禁止任意 SQL、代码、I/O。精确金额按最小货币单位或十进制，分币种；未知不等于0，零分母/错误独立状态。保留原 totals/initialTotals 和 CEL 兼容变量，不静默替换旧语义。
+- 区分最终受影响数、历史曾受影响数、停机持续时间、实际传播对象、结构可达对象、业务状态与知识新增。时间依据模拟时钟及事件边界，不用真实耗时或事件序号差代替。指标取冻结授权域和实际快照/状态差异/收据；按 importDelta/actionDelta（规则直接/衍生、用户/智能体等归因）区分，无法证明分解时标未知。不可加性指标不强行相加。
+- 文字任务完成、CEL 条件、业务指标/比较判定、运行状态、终止原因、队列静止、观测时点、覆盖完整性分别呈现。NO_CONDITIONS 不冒充成功，预算终止/未达评价点不当作完整结论。历史评价读取冻结版本，重算是明确的只读操作及独立记录，不能改写历史。指标/报告不得调用模型或 Provider 来补齐不存在的事实。
 
----
+### 12.2 7B：面向业务的方案比较与效果评价（S7-05～06、08、11、17～19）
+- 复用历史 fork 和现有 compare（当前状态差异）以及 Stage 6.1 双图、GraphEvidenceView/GraphEvidenceReader。新增独立评价坐标/比较结果，使用各分支真实同一评价时点的快照，明确共同父切点、冻结世界/本体、Action/规则/策略/模型、知识域/导入/权限、指标及目标版本、预算/停止条件、外生事件和行动差异。比较当前状态与历史时点区别显示。不能证明可比时标记 LIMITED/NOT_COMPARABLE 并说明原因；不输出无依据的因果改善百分比或最优结论。
+- 支持用户明确指定的两种或多种已执行方案；统一指标、单位、分母、方向、同基线、时点和范围，给出实际值/差值/相对变化（合法分母）、目标满足与否、剩余风险和证据。多目标权重/硬约束须明确批准；无权重不虚构综合评分。只在已实际比较的合格方案集内称最佳，可并列，不把中心性或路径排名当干预效果。
+- 设备场景必须使用面向业务目标：“主设备 A 故障后，比较启用和不启用备用设备 D 两种方案，判断哪种方案能让流程 C 恢复运行。” 使用实际共享 T1/v3 切点和 T3 结果；两支都曾停机、未启用 D 仍停机、启用后 C 恢复、A/B 仍故障、E 未受影响均须由真实历史及两侧状态证明。若实际输入不支持任何一项，不能生成该断言。说明此为模型内结论。若旧 CEL 无条件，原值仍是 NO_CONDITIONS；独立比较结果可证明 C 状态差异，不冒充旧引擎成功。
+- 传播干预例：“控制哪一个点可以最大减少传播范围？” 先澄清传播源、影响定义、候选节点、可执行 Action、干预时点、评价时间、成本和约束。中心性只用于候选筛选；比较实际运行的合法干预方案及无干预基线。7B 只承诺已比较方案结果；自动枚举/优化在批准的7C，不承诺全局最优。结构可达性估算与实际 ECA 影响分别报告。
 
-### 12.1 V3.0 补充：7A 评价、7B 比较、7C 可选实验
+### 12.3 7C：多方案实验与决策支持（可选 S7-C01～06）
+仅经负责人冻结前批准。复用现有运行/分支/调度/Action，不引入第二推演内核或阶段8规划器。SimulationExperiment 冻结初始世界/知识批次、规则/Action/策略/模型/目标/指标版本、候选范围/方案、种子、重复数、预算、终止条件和外生输入。每次真实执行保留 runId、决策、结果、错误、未完成及取消样本。固定输入和已记录行动可重放；真实 LLM 不承诺固定种子重现。受控实验优先确定性 Mock 或固定种子策略。统计 n、成功/失败/中断率、均值/分布、适用范围；不删除失败样本、不伪造置信区间。按批准的有限候选集枚举、排名、保留并列及未执行/失败/不可比原因，预算耗尽不得称全局最优。真实外部服务另授权。敏感性分析、模型确认与校准分别记录；无校准不声称现实预测准确。详见设计。
+ 
+### 12.4 7D：业务过程解释与推演报告（S7-12～13、20～25）
+- 默认面向业务的目标、过程和结论：为什么推演、发生什么、发现什么、采取何种方案、效果如何、剩余问题/风险、依据与限制。保留原始输入和技术日志，工作台提供业务/技术视角切换（共用实际数据及证据坐标），三种现有视图均能展示对应业务摘要；保留原推演与回放。研判型任务不虚构干预或方案；演化单运行不虚构对照。
+- 从实际结构化查询、目标证明、真实事件/任务、Action 裁定和收据、快照、评价指标及分支对照构造受权事实集和业务里程碑。因果只来自已记录因果引用，区分相关与因果、候选与提交、提案/拒绝/实际执行、历史与终态、潜在可达与实际传播。将配置中的双语业务名称/术语映射、实际属性值及受控表达用于通用模板，不按对象名称硬编码设备场景。
+- 先实现确定性业务报告，无模型也可生成；可复用现有 LLM 组织语言能力作为**可选**表达层，仅输入授权事实与编号，输出可验证结构化陈述/引用（具体策略见设计）。未经事实验证的文字不作为已证实结论，无法校验则回退确定性模板并标限制。模型不能修改目标、指标、因果、权限、评价、状态、实验结果或执行 Action；不暴露私有思维链/密钥。报告建议须标为建议并说明条件/代价，不自动执行。
+- 业务报告保存版本、输入/目标契约摘要、实际运行/分支/快照及指标定义坐标、事实与引用、生成来源、限制。历史只读及撤权过滤：报告内容、缓存、证据跳转、可能由多个对象推导的计数/摘要同样受权；不泄漏不可见 ID、数值或过期响应，不重新生成历史“事实”。缺证据、未知、不可比、失败和无条件必须用业务语言明确说明。
+- 最少真实设备比较、信息路径/关键节点研判、传播干预对照、银行多币种/缺失数据业务报告（使用实际业务夹具、独立预期）。相同报告机制覆盖不同目标；不能只对设备演示成功。业务人员能在首屏快速理解目标、过程、结果和剩余风险，技术证据点击定位 GraphEvidenceView。保持双语、键盘、五区布局及新旧路由；实际1440×900/1920×1080和负责人操作确认。交通、供应链、完整反洗钱模式等仅扩展方向，未实施不得声称已实现。
 
-7A 建立明确的 MetricDefinition/单位/分组/缺失策略/评价域及版本，复用 BusinessEvaluation、GoalCondition、ObjectiveContract 和 ObjectiveProof；分别记录文字回答、CEL 结果、世界终止、证据覆盖、真实观测时点。不得把合法证据等同于充分证据或未知值当0。按独立可复算数值、来源和版本验收（S7-01～04、S7-07、S7-09、S7-10）。
+### 12.5 边界、回归与交付
+- 阶段7不实施阶段8显式计划、阶段9模拟智能体或完整图模式检测/洗钱算法，不换 SQLite/AgentScope，不引入新框架。S7-01～13 全部保留；新增 S7-14～25 强制，S7-C01～06 条件。阶段6与6.1既有条件 N/A 原样；真实 LLM/业务 MCP 里程碑另按负责人批准、配置和预算办理，不将 Mock 当真实联调，不将其自动设为开工阻塞。
+- 累计覆盖阶段6的154检查（151适用、3原 N/A）、358关联/65变体和6.1的27专项检查，按冻结映射消除重复执行而不删除 ID。受影响的目标证明、评价、权限、历史、工作台、比较、恢复及旧缺陷反例必须实跑；其他历史证据引用必须符合 V4.0 冻结规则。
+- 迁移在当前 V16 后按实际最高版本追加（若需）；优先复用冻结 JSON/既有表，保留空库、升级、历史回放/Fork/删除测试。以本阶段设计、冻结清单、业务报告样例/真实浏览器、独立复算、实际测试、候选 SHA 交付；不改可信门禁。阶段7正式开工须另获批准。
 
-7B 同冻结基线、Action/规则/策略与知识域的干预分支比较，区分初始值、importDelta、actionDelta、直接/衍生影响；不同导入、覆盖、单位、评价时点或规则/契约不能直接宣称干预收益，明确限制或统一后再比较（S7-05～06、S7-08、S7-11）。复用阶段6实际工作台，不重建指标框架之外的调度或目标模型。
-
-7C 批量实验仅经负责人冻结前批准后实施（原 S7-C01～04）；固定输入、种子、行动记录、版本和预算；失败/中断样本不丢弃；真实 LLM 输出不承诺固定种子可重现。根据11.5真实业务验证结果明确领域参数、业务专家预期及校准数据；未取得校准时如实标记，仅报告模型内结果，不作现实预测保证（S7-12～13）。真实业务验证里程碑是否作为阶段7额外准入由负责人批准，不由开发 AI 默认为已完成。
-
-S7-10～13 为本版补充验收；阶段7须继续累计阶段6及前五阶段全部适用回归。
 
 # 阶段 8：显式任务规划（可延后）
 
@@ -703,10 +681,11 @@ S7-10～13 为本版补充验收；阶段7须继续累计阶段6及前五阶段�
 | 4 | 规则草稿/发布版本、场景绑定、处理收据与因果引用 |
 | 5 | 数据源配置引用、映射版本、导入批次、外部身份、字段来源与动态可见授权 |
 | 6 | 如需要，持久化研判请求/合并/任务关联与检查点；优先复用阶段3队列、收据和冻结 JSON |
-| 7 | 指标定义及实验/实验运行关联 |
+| 6.1 | 只读图谱证据投影（已完成，无新迁移） |
+| 7 | 指标/业务评价契约、报告事实与版本；获批时实验/实验运行关联 |
 | 8–9 | 可选计划与对象行为状态 |
 
-按实际需要选择表或冻结 JSON，避免过度建表。迁移按实际最高版本追加（V3.0 评审基线 V15，下一版原则上 V16），已执行迁移不修改、不清空数据。外键/唯一索引含运行身份；运行与场景删除、分支继承、历史数据读取需要显式覆盖。SQLite WAL、foreign_keys、busy_timeout 保持；SQL 大写关键字、snake_case、`--` 注释，禁止 SQLite 不支持的 COMMENT ON。新字段缺省值保证旧运行语义。验证空库、旧版本升级和历史运行 fixture 三条路径。数据库事务失败时不可只写审计成功而不写状态，或只写状态而漏掉调度工作项。
+按实际需要选择表或冻结 JSON，避免过度建表。迁移按实际最高版本追加（V4.0 产品参考基线 V16，下一版原则上 V17），已执行迁移不修改、不清空数据。外键/唯一索引含运行身份；运行与场景删除、分支继承、历史数据读取需要显式覆盖。SQLite WAL、foreign_keys、busy_timeout 保持；SQL 大写关键字、snake_case、`--` 注释，禁止 SQLite 不支持的 COMMENT ON。新字段缺省值保证旧运行语义。验证空库、旧版本升级和历史运行 fixture 三条路径。数据库事务失败时不可只写审计成功而不写状态，或只写状态而漏掉调度工作项。
 
 ## 16. 端到端验收用例（建议作为最终 Demo）
 
@@ -728,26 +707,10 @@ S7-10～13 为本版补充验收；阶段7须继续累计阶段6及前五阶段�
 
 阶段6新增综合 E2E-N（设备故障→规则→研判→只读知识扩展→干预→证明/回放）、E2E-O（真实浏览器目标/知识审批/因果/分支及断线、JVM 恢复）；对应 S6-35～38 与独立验收指南第13节。原 A–M 不改历史要求，新阶段累计检查按批准冻结清单执行。
 
-## 17. 可直接复制给本地 AI 的阶段一执行指令（历史保留）
+## 17. 可直接交给本地开发 AI 的 V4.0 开工准备指令
 
-> 你是 GASS 项目的本地编码智能体。阅读 AGENTS.md、编码规范、现有源码、测试以及本开发指南。当前只执行阶段1“代码结构调整”，不要开始阶段2及以后。先检查本地分支及未提交修改，遵循仓库要求创建功能分支，记录基线测试结果。以本地实际版本为准并对照评审提交 1e11b598。先补充行为特征测试，再按指南逐步迁移包（特别是 graph、evidence）、拆分 RunService 与 HierarchicalCoordinator，保留 SimulationTypes 的外部契约、现有 REST API、数据库、事件顺序、权限、事务、模拟时间算法和业务行为。必须保留新版 complete_objective、查询缓存、rankPaths、ObjectiveEvidence、历史行动和最终状态报告；不得在第一阶段修复终止、权限或事件关联语义，登记到后续阶段。每一小步编译及运行相关测试。不得引入事件规则、外部图谱、规划器或新的运行模式，不修改已执行 Flyway 迁移，不推送远程仓库。发现与指南不一致的本地源码时，以实际源码为准并记录原因。完成后运行 backend Maven test、frontend pnpm test 与 pnpm build，输出 REFACTOR_MAP.md 和 PROGRESS.md，列出变更、实际测试结果、未解决问题、回滚点和 Git 提交。测试失败必须如实记录，不得跳过断言。只有阶段1验收通过，才可接受下一阶段的单独任务。
-
-### 后续阶段复用指令
-
-> 读取本指南与 PROGRESS.md，确认上一阶段的提交和验收结果，先检查当前工作区。只实施阶段 N，遵守阶段范围、测试先行、兼容契约、权限和事务边界。不得提前开展后续阶段，不得删除现有测试或未经指示推送远程仓库。更新 API/架构/验收文档与进展记录，汇报测试、迁移和限制；等待下一次明确的开发任务。
-
-### 阶段6开工准备指令（V3.1）
-
-> 前五阶段已通过并合并。读取 AGENTS.md、两份 V3.1 指南、实际基线、阶段5最终总结及独立证据。依据第11节和配套第9节准备第一层业务契约、清单草案和真实服务独立决定。取得第一层批准、冻结和开工授权前保留当前业务代码。独立审查后续执行绑定，第二层冻结后形成并登记正式候选。未经授权不推送或提前实施阶段7。
+> 只准备负责人指定阶段，不直接修改业务代码。读取 AGENTS.md、两份 V4.0 指南、当前阶段设计、前置准入和 PROGRESS.md；检查实际 main/干净工作区、创建功能分支并锁定完整 SHA。执行基线测试；一次性生成实施计划、冻结业务清单草案、累计回归映射及条件/预算/检查点决定。阶段7明确7C、真实外部服务是否纳入，保留7A/B/D及全部必验。经负责人批准冻结后直接实施指定范围，不建设专用门禁、不逐物理路径审批。完成各检查点交付真实产品并按批准方式确认，最后登记完整候选，交独立 Reviewer，不自行准入、不提前实施下一阶段、不擅自推送。
 
 ## 18. 参考与审查边界
 
-- V3.0 当前评审固定版本：[main 79ae81f7de2426017dc90924a5a7fe3d7ad15cbd](https://github.com/czhcc/gass/tree/79ae81f7de2426017dc90924a5a7fe3d7ad15cbd)；[ARCHITECTURE.md](ARCHITECTURE.md)、[最终阶段5架构评审](development/review/stage-05/final-architecture-review.md)、[验收归档](development/review/stage-05/closeout/README.md)。以下链接为 V2 历史参考。
-
-- 源码基线目录：<https://github.com/czhcc/gass/tree/1e11b598aebf3b5f59c7ee7713ec4c1c0591c1cf/backend/app/src/main/java/com/trs/simulation>
-- [AGENTS.md](https://github.com/czhcc/gass/blob/1e11b598aebf3b5f59c7ee7713ec4c1c0591c1cf/AGENTS.md)、[CODING_STANDARDS.md](https://github.com/czhcc/gass/blob/1e11b598aebf3b5f59c7ee7713ec4c1c0591c1cf/docs/CODING_STANDARDS.md)、[ARCHITECTURE.md](https://github.com/czhcc/gass/blob/1e11b598aebf3b5f59c7ee7713ec4c1c0591c1cf/docs/ARCHITECTURE.md)、[DECLARATIVE_ACTIONS.md](https://github.com/czhcc/gass/blob/1e11b598aebf3b5f59c7ee7713ec4c1c0591c1cf/docs/DECLARATIVE_ACTIONS.md)、[HIERARCHICAL_RUNTIME.md](https://github.com/czhcc/gass/blob/1e11b598aebf3b5f59c7ee7713ec4c1c0591c1cf/docs/HIERARCHICAL_RUNTIME.md)
-- 核心审查文件：`SimulationTypes.java`、`RunService.java`、`HierarchicalCoordinator.java`、`DeclarativeActionEngine.java`、`ActionPrograms.java`、`BusinessEvaluation.java`。实际路径将在阶段1改变。
-- 本次增量审查：[ObjectiveEvidence.java](https://github.com/czhcc/gass/blob/1e11b598aebf3b5f59c7ee7713ec4c1c0591c1cf/backend/app/src/main/java/com/trs/simulation/ObjectiveEvidence.java)、[RunGraphReadService.java](https://github.com/czhcc/gass/blob/1e11b598aebf3b5f59c7ee7713ec4c1c0591c1cf/backend/app/src/main/java/com/trs/simulation/RunGraphReadService.java)、[GraphQueries.java](https://github.com/czhcc/gass/blob/1e11b598aebf3b5f59c7ee7713ec4c1c0591c1cf/backend/app/src/main/java/com/trs/simulation/GraphQueries.java)、[ObjectiveGraphQueryTest.java](https://github.com/czhcc/gass/blob/1e11b598aebf3b5f59c7ee7713ec4c1c0591c1cf/backend/bootstart/src/test/java/com/trs/studio/ObjectiveGraphQueryTest.java)、`HierarchyModelContractTest.java`、`ObjectiveResult.vue`、`taskNarrative.ts`。
-- 理论指导：KRR 与本体、Situation Calculus、STRIPS/PDDL、ECA/Active Database、DES、HTN、MAS/ABM/BDI、模型验证及实验设计。它们是设计依据，不代表现有 GASS 已实现完整标准或严格形式化规划器。
-
-V3.0 根据阶段5收尾固定版本及两份原指南修订，保留阶段1–5历史原文；阶段6–9为后续建设计划。本次为文档修订，不是代码开发、阶段6冻结批准或实际测试。类/字段建议可适配实际源码，但要求、边界及冻结验收不可擅自降低。
+历史技术参考及各阶段原始指令见 [V3.1 固定版本](https://github.com/czhcc/gass/blob/13b3fe52f428597bbbd15a8ff45e48d8bdeb5d59/docs/GASS_AI开发实施指南.md)。第七阶段为建议实现，未执行代码或测试。依据当前源码与阶段6/6.1结项记录，采用已有 ObjectiveContract、BusinessEvaluation、HistoryService、GraphEvidenceView 等真实能力；详细合同与验收设计见第12节及专项设计。理论依据仍为 KRR/本体、DES/ECA、HTN/ABM（后续可选）、模型验证及实验设计；不代表系统已实现完整标准或现实预测能力。
