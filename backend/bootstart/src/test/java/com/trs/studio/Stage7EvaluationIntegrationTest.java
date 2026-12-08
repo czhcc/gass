@@ -41,6 +41,7 @@ class Stage7EvaluationIntegrationTest extends ReviewerStage6Scenario {
                 .confirm(scenario, contract(0, type, "Did the device go down?", "A", 0))
                 .contract();
         assertEquals(1, updated.revision());
+        assertEquals("MAX", updated.definitions().getFirst().direction());
         var first = runs.create(scenario, updated.revision());
         assertTrue(evaluations
                 .read(first.id(), null, 0L)
@@ -94,7 +95,8 @@ class Stage7EvaluationIntegrationTest extends ReviewerStage6Scenario {
                         "FAILED",
                         "UNKNOWN",
                         0,
-                        null)),
+                        null,
+                        "MAX")),
                 List.of(new EvaluationContract.Criterion("down", null, "GE", BigDecimal.ONE)),
                 "Synthetic simulation");
     }

@@ -14,6 +14,7 @@ export type MetricDefinition = {
   missingPolicy: string;
   scale: number;
   expression?: string;
+  direction?: string;
 };
 
 export type EvaluationContract = {

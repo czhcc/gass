@@ -205,7 +205,7 @@ public class BusinessEvaluationService {
             return restricted(observation, through, tail, run);
         }
         var lineage = lineage(id, observation.sequence());
-        if (lineage.size() > 32 || observation.sequence() > EVENT_LIMIT) {
+        if (lineage.size() > 32 || lineage.stream().mapToLong(Lineage::cut).sum() > EVENT_LIMIT) {
             return limited(contract, at, observation, through, tail, run);
         }
         var initial = frame(initial(lineage.getLast().id()), contract, currentScope);
@@ -445,7 +445,8 @@ public class BusinessEvaluationService {
                 d.filterValue(),
                 d.missingPolicy(),
                 d.scale(),
-                d.expression());
+                d.expression(),
+                d.direction());
     }
 
     private static AgentDefinition root(Scenario scenario) {

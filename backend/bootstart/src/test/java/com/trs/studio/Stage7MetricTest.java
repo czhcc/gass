@@ -40,7 +40,8 @@ class Stage7MetricTest {
                 match,
                 missing,
                 4,
-                expression);
+                expression,
+                "OBSERVE");
     }
 
     private static Entity item(String id, Object value, String currency) {

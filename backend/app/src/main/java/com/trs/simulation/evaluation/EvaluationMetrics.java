@@ -32,7 +32,13 @@ public final class EvaluationMetrics {
             String filterValue,
             String missingPolicy,
             Integer scale,
-            String expression) {}
+            String expression,
+            String direction) {
+        /** Older drafts without a direction are for observation alone. @author czhcc-trsdsj\czhcc */
+        public Definition {
+            if (direction == null) direction = "OBSERVE";
+        }
+    }
 
     /** Authoritative authorized entities at a logical time. @author czhcc-trsdsj\czhcc */
     public record Frame(long tick, List<Entity> entities) {}
@@ -91,6 +97,7 @@ public final class EvaluationMetrics {
                 || !AGGREGATES.contains(orEmpty(d.aggregate()))
                 || !OBSERVATIONS.contains(orEmpty(d.observation()))
                 || !List.of("UNKNOWN", "SKIP_WITH_COVERAGE").contains(orEmpty(d.missingPolicy()))
+                || !List.of("MIN", "MAX", "TARGET", "OBSERVE").contains(d.direction())
                 || d.scale() == null
                 || d.scale() < 0
                 || d.scale() > 12

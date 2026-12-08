@@ -45,7 +45,7 @@ function addMetric() {
   contract.value.definitions.push({
     id: key, revision: 0, name: '', entityType: '', aggregate: 'COUNT', observation: 'SNAPSHOT',
     field: '', groupBy: '', denominatorField: '', unit: 'objects', filterField: '', filterValue: '',
-    missingPolicy: 'UNKNOWN', scale: 4,
+    missingPolicy: 'UNKNOWN', scale: 4, direction: 'OBSERVE',
   });
 }
 function removeMetric(metricId: string) {
@@ -197,6 +197,18 @@ onBeforeUnmount(() => { const pending = request; request = undefined; pending?.a
         </label>
         <label v-if="metric.filterField">{{ text('字段等于', 'Field equals') }}<input v-model="metric.filterValue" /></label>
         <label>{{ text('结果单位', 'Unit') }}<input v-model="metric.unit" maxlength="40" /></label>
+        <label>{{ text('评价方向', 'Evaluation direction') }}
+          <select v-model="metric.direction">
+            <option value="OBSERVE">{{ text('仅观察', 'Observe only') }}</option>
+            <option value="MIN">{{ text('越低越好', 'Lower is better') }}</option>
+            <option value="MAX">{{ text('越高越好', 'Higher is better') }}</option>
+            <option value="TARGET">{{ text('达到指定目标', 'Meet the specified target') }}</option>
+          </select>
+        </label>
+        <label v-if="metric.aggregate === 'AVG' || metric.aggregate === 'RATIO'">
+          {{ text('保留小数位（四舍五入）', 'Decimal places (round half up)') }}
+          <input v-model.number="metric.scale" type="number" step="1" min="0" max="12" />
+        </label>
         <label>{{ text('缺失值处理', 'Missing values') }}
           <select v-model="metric.missingPolicy">
             <option value="UNKNOWN">{{ text('报告未知', 'Report unknown') }}</option>

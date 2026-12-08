@@ -11,6 +11,12 @@ const error = ref('');
 const loading = ref(false);
 let read: AbortController | undefined;
 const text = (zh: string, en: string) => props.lang === 'zh' ? zh : en;
+function unitLabel(unit: string) {
+  if (unit === 'MINOR') return text('最小货币单位', 'minor currency units');
+  if (unit === 'objects') return text('个', 'objects');
+  if (unit === 'object-ticks') return text('对象·刻', 'object-ticks');
+  return unit;
+}
 function symbol(op: string) { return ({ EQ: '=', GE: '≥', LE: '≤' } as Record<string, string>)[op] ?? op; }
 function status(value: string) {
   const words: Record<string, [string, string]> = {
@@ -76,7 +82,7 @@ onBeforeUnmount(() => { const request = read; read = undefined; request?.abort()
         <ul v-if="result.values.length">
           <li v-for="item in result.values" :key="item.metricId + ':' + item.group">
             <strong>{{ item.name }} {{ item.group }}</strong>
-            <p>{{ item.value == null ? status(item.status) : item.value + ' ' + item.unit }}
+            <p>{{ item.value == null ? status(item.status) : item.value + ' ' + unitLabel(item.unit) }}
               <small v-if="item.value != null && item.status !== 'VALUE'"> · {{ status(item.status) }}</small>
             </p>
             <small v-if="item.observed !== undefined">{{ text('观测 / 适用 / 缺失', 'Observed / eligible / missing') }} {{ item.observed }} / {{ item.eligible }} / {{ item.missing }}</small>
