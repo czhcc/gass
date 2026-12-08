@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import BusinessEvaluationPanel from './BusinessEvaluationPanel.vue';
 import {
   computed,
   defineAsyncComponent,
@@ -56,6 +57,7 @@ const actionKeys = new Map<string, string>();
 const loadingRun = ref(false);
 const loadingFrame = ref(false);
 const frameError = ref(false);
+const businessEvaluationOpen = ref(false);
 const connectionStatus = ref<"idle" | "connecting" | "connected" | "reconnecting">("idle");
 const branchRows = ref<{ run_id: string; parent_run_id?: string; parent_sequence?: number; label: string }[]>([]);
 const actionCatalog = ref<ActionCatalog>();
@@ -1036,6 +1038,17 @@ onBeforeUnmount(() => {
       <div v-else class="wb-placeholder">{{ selected ? labelFor('运行状态暂不可用', 'Run state unavailable') : t.none }}</div>
     </template>
     <template #summary>
+      <details v-if="selected && info?.id === selected" class="wb-details"
+        @toggle="businessEvaluationOpen = ($event.target as HTMLDetailsElement).open">
+        <summary>{{ labelFor('业务目标与评价', 'Business objective and evaluation') }}</summary>
+        <BusinessEvaluationPanel v-if="businessEvaluationOpen && displayState && !loadingFrame && !frameError
+          && (!evidenceView || evidenceView.originRunId === selected)" :key="selected"
+          :lang="lang" :run-id="selected" :sequence="inspectorSequence ?? workbench?.eventSequence"
+          :version="displayState.version" @evidence="point => point.runId === selected && point.kind === 'OBSERVATION' ? chooseTimelineEvent(point.sequence) : showCausalEvent(point)" />
+        <p v-else-if="businessEvaluationOpen && evidenceView && evidenceView.originRunId !== selected" class="wb-muted">
+          {{ labelFor('祖先证据独立展示，请切换到当前分支时间线查看本次业务评价。', 'This evidence belongs to an ancestor. Select a position on the current branch to read its evaluation.') }}
+        </p>
+      </details>
       <GraphEvidencePanel :lang="lang" :objective="info?.objective" :run-status="info?.status"
         :choices="evidenceChoices" :conclusion-reference="conclusionReference" :review="publicReview?.payload.review" :review-status="publicReview?.payload.status" :verdict="reviewOutcome"
         :view="evidenceView" :selected-node="selectedEntityId" :status="evidenceStatus" :path="evidencePath" :mode="evidenceMode" :metric="evidenceMetric"

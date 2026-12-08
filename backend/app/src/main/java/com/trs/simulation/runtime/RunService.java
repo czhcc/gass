@@ -104,6 +104,8 @@ public class RunService {
         }
     }
 
+    private final BusinessEvaluationService businessEvaluation;
+
     private final Map<String, DomainEnvironment> domains = new HashMap<>();
     private final ExecutorService workers = Executors.newVirtualThreadPerTaskExecutor();
     private final Map<String, UUID> active = new ConcurrentHashMap<>();
@@ -120,7 +122,9 @@ public class RunService {
             HierarchicalCoordinator hierarchy,
             ModelService models,
             TriggerRuleCatalog rules,
-            org.springframework.beans.factory.ObjectProvider<KnowledgeExpansionService> expansion) {
+            org.springframework.beans.factory.ObjectProvider<KnowledgeExpansionService> expansion,
+            BusinessEvaluationService businessEvaluation) {
+        this.businessEvaluation = businessEvaluation;
         this.db = db;
         this.store = new RunStateRepository(db);
         this.eventClock = new EventClockScheduler(db, tx, store);
@@ -202,6 +206,11 @@ public class RunService {
      * @author czhcc-trsdsj\codexsandboxoffline
      */
     public synchronized Run create(String scenarioId) {
+        return create(scenarioId, null);
+    }
+
+    /** Creates a run only while the selected evaluation revision is current. @author czhcc-trsdsj\czhcc */
+    public synchronized Run create(String scenarioId, Long evaluationRevision) {
         var configured = worlds.scenario(scenarioId);
         var world = worlds.get(configured.worldId());
         boolean inspection = configured.agents().isEmpty();
@@ -224,6 +233,7 @@ public class RunService {
                     System.currentTimeMillis(),
                     Json.write(world),
                     frozen.isEmpty() ? null : Json.write(frozen));
+            businessEvaluation.freeze(id, scenario, world, evaluationRevision);
             if (frozen.stream().anyMatch(rule -> rule.enabled() && rule.agentRequest() != null)) {
                 var limits = new ReasoningRequests.Limits(
                         maxReasoningRequests, 2, 50, 4096, 100000L, 600, 5, 40, 4, 24, 3000, 262144, 50, 100);

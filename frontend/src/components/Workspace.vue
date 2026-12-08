@@ -7,6 +7,8 @@ import Worlds from "./Worlds.vue";
 import Actions from "./Actions.vue";
 import Rules from "./Rules.vue";
 import ObjectiveFields from './ObjectiveFields.vue';
+import BusinessEvaluationEditor from './BusinessEvaluationEditor.vue';
+const editingEvaluation = ref('');
 import { defineAsyncComponent } from "vue";
 import { RouterLink, useRoute, useRouter } from "vue-router";
 import { storeToRefs } from "pinia";
@@ -452,6 +454,12 @@ async function demo(domain: string) {
           </button>
           <button class="secondary mt-3 ml-2" type="button" :disabled="busy"
             @click="loadRules(scenario.worldId, scenario)">{{ ruleText.edit }}</button>
+          <button class="secondary mt-3 ml-2" type="button" :aria-expanded="editingEvaluation === scenario.id"
+            @click="editingEvaluation = editingEvaluation === scenario.id ? '' : scenario.id">
+            {{ lang === 'zh' ? '配置业务评价' : 'Configure business evaluation' }}
+          </button>
+          <BusinessEvaluationEditor v-if="editingEvaluation === scenario.id" :key="scenario.id"
+            :lang="lang" :scenario-id="scenario.id" @started="router.push('/workbench?run=' + encodeURIComponent($event))" />
           <form v-if="bindingScenario?.id === scenario.id" class="mt-3 grid gap-3" @submit.prevent="saveRuleBindings">
             <fieldset :disabled="busy" class="grid gap-2">
               <legend>{{ ruleText.label }}</legend>

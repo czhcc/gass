@@ -267,8 +267,8 @@ public class SimulationController {
 
     /** Creates a paused run for inspection or single-step. @author agent */
     @PostMapping("/scenarios/{id}/runs")
-    public Run run(@PathVariable String id) {
-        return runs.create(id);
+    public Run run(@PathVariable String id, @RequestParam(required = false) Long evaluationRevision) {
+        return runs.create(id, evaluationRevision);
     }
 
     /** Lists runs. @author agent */

@@ -33,6 +33,11 @@ public final class CelExpressions {
             .addVar("metrics", SimpleType.DYN)
             .addVar("pendingEvents", SimpleType.INT)
             .build();
+    private static final CelCompiler METRIC_COMPILER = CelCompilerFactory.standardCelCompilerBuilder()
+            .setOptions(OPTIONS)
+            .setStandardMacros(CelStandardMacro.STANDARD_MACROS)
+            .addVar("target", SimpleType.DYN)
+            .build();
     private static final CelRuntime RUNTIME =
             CelRuntimeFactory.standardCelRuntimeBuilder().setOptions(OPTIONS).build();
     private static final CelCompiler RULE_COMPILER = CelCompilerFactory.standardCelCompilerBuilder()
@@ -46,7 +51,19 @@ public final class CelExpressions {
     private static final Map<String, CelRuntime.Program> CACHE = new LinkedHashMap<>(256, .75f, true);
     private static final Map<String, CelRuntime.Program> RULE_CACHE = new LinkedHashMap<>(256, .75f, true);
 
+    private static final Map<String, CelRuntime.Program> METRIC_CACHE = new LinkedHashMap<>(64, .75f, true);
+
     private CelExpressions() {}
+
+    /** Validates an expression limited to the selected object's properties. @author czhcc-trsdsj\czhcc */
+    public static synchronized void validateMetric(String expression) {
+        program(expression, METRIC_COMPILER, METRIC_CACHE);
+    }
+
+    /** Evaluates only the supplied authorized properties. @author czhcc-trsdsj\czhcc */
+    public static Object evaluateMetric(String expression, Map<String, Object> properties) {
+        return evaluate(program(expression, METRIC_COMPILER, METRIC_CACHE), Map.of("target", properties));
+    }
 
     /** Compiles and type-checks an expression without executing it. @author czhcc-trsdsj\czhcc */
     public static synchronized void validate(String expression) {

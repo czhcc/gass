@@ -137,8 +137,11 @@ public class HistoryService {
                         snapshot.entities(),
                         snapshot.relations());
                 db.update(
-                        "INSERT INTO simulation_run (id,scenario_json,status,step,state_json,created_at,world_json)"
-                                + " VALUES (?,?,'PAUSED',?,?,?,(SELECT world_json FROM simulation_run WHERE id=?))",
+                        """
+                        INSERT INTO simulation_run
+                          (id,scenario_json,status,step,state_json,created_at,world_json,business_evaluation_json)
+                        SELECT ?,?,'PAUSED',?,?,?,world_json,business_evaluation_json FROM simulation_run WHERE id=?
+                        """,
                         child,
                         Json.write(scenario),
                         snapshot.simulationTime(),

@@ -180,6 +180,10 @@ final class RunStateRepository {
     }
 
     Scenario scopedScenario(String id) {
+        return scopedScenario(id, null);
+    }
+
+    Scenario scopedScenario(String id, Long throughSequence) {
         var scene = scenario(id);
         if (scene.expansionPolicy() == null) {
             return scene;
@@ -187,9 +191,10 @@ final class RunStateRepository {
         var readers = new HashMap<String, Set<String>>();
         var actionRoles = new HashMap<String, Set<String>>();
         for (var receipt : db.query(
-                "SELECT receipt_json FROM simulation_knowledge_import WHERE run_id=?",
+                "SELECT receipt_json FROM simulation_knowledge_import WHERE run_id=? AND event_sequence<=?",
                 (row, index) -> Json.read(row.getString(1), KnowledgeExpansionService.Receipt.class),
-                id)) {
+                id,
+                throughSequence == null ? Long.MAX_VALUE : throughSequence)) {
             receipt.readers()
                     .forEach((role, objects) -> readers.computeIfAbsent(role, key -> new HashSet<>())
                             .addAll(objects));
@@ -198,7 +203,10 @@ final class RunStateRepository {
                             .computeIfAbsent(role, key -> new HashSet<>())
                             .addAll(objects));
         }
-        db.queryForList("SELECT role_id,object_id FROM simulation_knowledge_revocation WHERE run_id=?", id)
+        db.queryForList(
+                        "SELECT role_id,object_id FROM simulation_knowledge_revocation WHERE run_id=? AND event_sequence<=?",
+                        id,
+                        throughSequence == null ? Long.MAX_VALUE : throughSequence)
                 .forEach(row -> {
                     var role = row.get("role_id");
                     var object = row.get("object_id");
