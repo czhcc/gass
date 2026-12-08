@@ -466,3 +466,9 @@ Stage 6.1 正式独立验收 **PASSED**，负责人准入 **APPROVED**。正式�
 首轮 BLOCKED 和补充报告原样保留。私有归档完成 1,760 份原始证据和 2 份确认记录的逐项 SHA-256 核对。采用专项独立验收和负责人准入机制。第六阶段原自动 Stage Gate 为 BLOCKED、退出 2、`nextStageAllowed=false`。第七阶段开工待另行批准。 [结项报告](review/stage-06-1/closeout/README.md) · [负责人准入](review/stage-06-1/closeout/owner-admission.json) · [最终验收](acceptance/stage-06-1/attempt-01/supplement-01/final-confirmation/review.md) · [归档索引](review/stage-06-1/closeout/archive-index.json)
 
 专项分支快进合并后的集成验证通过。测试提交 `65761f48466277931a83d8ff9e7b3b78b72af580` 与正式候选的业务代码、测试、依赖、迁移及夹具一致。Maven 220 项、Vitest 116 项、原样历史 110 项、类型化证明 36 项、Spotless、架构检查、生产构建及真实 Chromium 业务回归均通过。 [集成结果](review/stage-06-1/closeout/integration-results.json)
+
+## Stage 7 面向业务的智能研判、推演评价与决策支持
+
+**READY_FOR_KICKOFF_APPROVAL**。开发分支 `feat/stage-07-business-evaluation`，实测基线 `32ef4959c30c60f8c7fc75f493572ea2f32b118e`，同步核对 GitHub main。两份 V4.0 指南及阶段设计已按 Git 原字节登记摘要。后端 220、前端 116、历史原样 110、类型化历史 36 项通过；Spotless、架构、锁定安装及生产构建通过。
+
+草案包含 G-01～13、S7-01～25 和 S7-C01～06，继承 154 项历史检查（适用 151、原批准不适用 3）、358 条关联、65 个冻结变体及 Stage 6.1 的 27 项专项。草案 SHA-256 `3311ecd6d2f1cbbd881d3230c292cb8c28f6dc21eac62832a8e3d1498c659bcc`。建议 7A → 7B → 7D、7C 延期，真实 LLM 联调的配置、预算和准入适用性待批准。正式冻结和 7A 开工授权尚待负责人。 [开工准备](acceptance/stage-07/kickoff-plan.md) · [基线](acceptance/stage-07/baseline.json) · [验收草案](acceptance/stage-07/check-manifest.draft.json) · [累计映射](acceptance/stage-07/cumulative-regression-map.json)

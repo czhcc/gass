@@ -1,0 +1,1569 @@
+{
+  "schemaVersion": 1,
+  "stageId": "stage-07",
+  "title": "面向业务的智能研判、推演评价与决策支持",
+  "status": "DRAFT_PENDING_OWNER_APPROVAL",
+  "baselineCommit": "32ef4959c30c60f8c7fc75f493572ea2f32b118e",
+  "developmentBranch": "feat/stage-07-business-evaluation",
+  "frozen": false,
+  "approval": null,
+  "sourceInputs": [
+    {
+      "path": "AGENTS.md",
+      "gitCommit": "32ef4959c30c60f8c7fc75f493572ea2f32b118e",
+      "sha256": "95fff05776d2c3ce498361644515b98777f5c62f3e76eeeabbe8f9ef3a18cad5",
+      "bytes": 4883
+    },
+    {
+      "path": "docs/GASS_AI独立验收指南.md",
+      "gitCommit": "32ef4959c30c60f8c7fc75f493572ea2f32b118e",
+      "sha256": "599b7978553017de9794cebdc4d77b585a97046a7639e59e90dfa5351f22b301",
+      "bytes": 69119
+    },
+    {
+      "path": "docs/GASS_AI开发实施指南.md",
+      "gitCommit": "32ef4959c30c60f8c7fc75f493572ea2f32b118e",
+      "sha256": "422a2d7f15fe20c0993d56d301e514765cd0b08d0a3f0427385a2e50674e5104",
+      "bytes": 91973
+    },
+    {
+      "path": "docs/design/stage-07/DESIGN.md",
+      "gitCommit": "32ef4959c30c60f8c7fc75f493572ea2f32b118e",
+      "sha256": "efad84cf4caa824ed48eef161bea9d4bc88d13ddc691449ac253018d718a4170",
+      "bytes": 21445
+    }
+  ],
+  "counts": {
+    "generalMandatory": 13,
+    "stageMandatory": 25,
+    "stageConditional": 6,
+    "historical": {
+      "historicalChecks": 154,
+      "historicalApplicable": 151,
+      "historicalApprovedNotApplicable": 3,
+      "originalVerificationLinks": 358,
+      "originalScenarioVariants": 65,
+      "stage61Checks": 27
+    }
+  },
+  "scope": {
+    "mandatoryOrder": [
+      "7A",
+      "7B",
+      "7D"
+    ],
+    "optional7C": "DEFER_RECOMMENDATION_PENDING_OWNER_APPROVAL",
+    "additionalExternalMilestones": "SEPARATE_OWNER_DECISION",
+    "noNewStageGate": true
+  },
+  "checkpoints": {
+    "7A": "Owner operates objective drafting, confirmation and deterministic evaluation/limitations.",
+    "7B": "Owner operates device and three executed information-propagation schemes, explains limits and evidence.",
+    "7D": "Final independent Reviewer runs all frozen checks; owner separately operates four states and confirms business reports and formal admission."
+  },
+  "admission": {
+    "mechanism": "INDEPENDENT_A_B_REVIEW_AND_EXPLICIT_OWNER_ADMISSION",
+    "ownerDecision": "PENDING",
+    "required": [
+      "All applicable frozen checks PASSED",
+      "No open major defects",
+      "Owner performs product UI/business report confirmation",
+      "Separate explicit owner admission"
+    ],
+    "historicStage6AutoGate": {
+      "status": "BLOCKED",
+      "exitCode": 2,
+      "nextStageAllowed": false
+    }
+  },
+  "externalServices": {
+    "realLlm": {
+      "recommendation": "SEPARATE_INTEGRATION_MILESTONE",
+      "approvalStatus": "PENDING",
+      "requiredForAdmission": null,
+      "provider": null,
+      "modelId": null,
+      "protocolRecommendation": "existing AgentScope OpenAI-compatible adapter",
+      "approvedEndpoint": null,
+      "runtimeCredentialReference": null,
+      "egressAllowlist": null,
+      "approvedRetention": null,
+      "fundingCap": null,
+      "currency": null,
+      "data": "authorized minimal synthetic inputs only",
+      "externalCallsAuthorized": false
+    },
+    "realBusinessMcp": {
+      "recommendation": "DEFER_NOT_MANDATORY",
+      "approvalStatus": "PENDING",
+      "externalCallsAuthorized": false,
+      "mandatoryLocalProtocolAndSafety": true
+    },
+    "realWorldCalibration": {
+      "recommendation": "SEPARATE_APPROVAL",
+      "approvalStatus": "PENDING"
+    }
+  },
+  "proposedBudgets": {
+    "status": "PENDING_OWNER_APPROVAL",
+    "productDefaultsChanged": false,
+    "localDeterministicFixtureReferenceLimits": {
+      "runModelRequests": 50,
+      "modelOutputTokensPerRequest": 4096,
+      "totalReservedOutputTokens": 100000,
+      "activeRunSeconds": 600,
+      "reasoningRequestsPerRun": 20,
+      "delegationsPerReasoning": 5,
+      "failedRequestRetries": 2,
+      "successfulActionsPerRun": 40,
+      "successfulActionsPerReasoning": 4,
+      "localMcpCallsPerRun": 24,
+      "localMcpTimeoutSeconds": 3,
+      "localMcpResponseBytes": 262144,
+      "responseObjects": 50,
+      "responseRelations": 100
+    },
+    "comparison": {
+      "maxExistingRunSelection": 8,
+      "automaticRunBudget": 0
+    },
+    "metricReport": {
+      "maxVisibleObjectsOrCausalContributions": 10000,
+      "maxEventsPerRequest": 50000,
+      "softDeadlineSeconds": 3,
+      "limitsAreExplicitIncompletenessNeverAFullCoverageProof": true
+    },
+    "externalLlm": {
+      "totalAttemptsIncludingRetryAndProviderTests": 20,
+      "maxAttemptsRetryPerRequest": 1,
+      "transientRetryOnly": true,
+      "concurrency": 1,
+      "perAttemptTimeoutSeconds": 30,
+      "totalActiveSeconds": 600,
+      "maxInputTokensPerAttempt": 8192,
+      "maxOutputTokensPerAttempt": 2048,
+      "totalReservedInputTokens": 163840,
+      "totalReservedOutputTokens": 40960,
+      "currencyAndFeeCap": null,
+      "rule": "Any approved quota exhausted stops use. Reserve worst-case per request. Price bounded by approved provider rate and hard fee cap before authorizing."
+    }
+  },
+  "evidence": {
+    "bindToActualCandidate": true,
+    "mustRecord": [
+      "id",
+      "originalInput",
+      "independentExpected",
+      "actual",
+      "runCoordinates",
+      "commandAndEnvironment",
+      "observedLimits",
+      "exitAndStatus",
+      "originalArtifactDigest"
+    ],
+    "archiveSensitiveAndLargeEvidencePrivately": true,
+    "technicalBindings": "Physical paths, selectors, concrete methods and commands follow the implementation, recorded before handoff. No second freeze or per-path approval."
+  },
+  "cumulativeRegressionMap": {
+    "path": "cumulative-regression-map.json",
+    "sha256": "938ac7ffcc8fee13200ddfe1efc7ca839664320db8229ef7e6a89e4ec63ed0cd"
+  },
+  "scenarios": {
+    "DEVICE": {
+      "objective": "主设备A故障后，比较启用和不启用备用设备D两种方案，判断哪种方案能让流程C恢复运行。",
+      "originalFixture": "docs/development/acceptance/stage-06/business-contract-precheck/device-scenario.json",
+      "executionFixture": "review-fixtures/stage-06/device-closed-loop.py",
+      "initialStatus": {
+        "A": "UP",
+        "B": "UP",
+        "C": "RUNNING",
+        "E": "UP"
+      },
+      "direction": [
+        "A→B",
+        "B→C"
+      ],
+      "sharedCut": {
+        "tick": 1,
+        "version": 3,
+        "externalD": "STANDBY",
+        "explicitApproval": true
+      },
+      "comparisonTick": 3,
+      "expected": {
+        "control": {
+          "A": "DOWN",
+          "B": "DOWN",
+          "C": "STOPPED",
+          "D": "STANDBY",
+          "E": "UP",
+          "everStopped": true,
+          "activationReceipts": 0
+        },
+        "intervention": {
+          "A": "DOWN",
+          "B": "DOWN",
+          "C": "RUNNING",
+          "D": "ACTIVE",
+          "E": "UP",
+          "everStopped": true,
+          "activationReceipts": 1
+        },
+        "legacyOutcome": "NO_CONDITIONS",
+        "processRunningCount": "0 vs 1"
+      },
+      "controls": [
+        "不同知识基线/规则版本",
+        "不在批准角色或权限越界",
+        "纯ECA零模型和外查",
+        "真实未到T3标为NOT_REACHED"
+      ],
+      "timingRule": "停机/恢复分别由原记录定位，若同tick则时长为0且曾停机仍为真。不伪造恢复时间。"
+    },
+    "PATH": {
+      "objective": "找出涉及最多人员的信息传播路径并说明相关人员及范围。",
+      "vertices": {
+        "F": "DOCUMENT",
+        "A": "PERSON",
+        "B": "PERSON",
+        "C": "PERSON",
+        "D": "PERSON",
+        "I": "ORG"
+      },
+      "directedEdges": [
+        [
+          "F",
+          "A"
+        ],
+        [
+          "A",
+          "C"
+        ],
+        [
+          "C",
+          "I"
+        ],
+        [
+          "F",
+          "B"
+        ],
+        [
+          "B",
+          "D"
+        ],
+        [
+          "D",
+          "I"
+        ]
+      ],
+      "binding": {
+        "sourceId": "F",
+        "endpoint": "I",
+        "rankByType": "PERSON",
+        "maxDepth": 3,
+        "limit": 10,
+        "scope": "AUTHORIZED_RUN_GRAPH"
+      },
+      "expected": {
+        "topValue": 2,
+        "tieCount": 2,
+        "paths": [
+          [
+            "F",
+            "A",
+            "C",
+            "I"
+          ],
+          [
+            "F",
+            "B",
+            "D",
+            "I"
+          ]
+        ],
+        "contributors": [
+          [
+            "A",
+            "C"
+          ],
+          [
+            "B",
+            "D"
+          ]
+        ],
+        "interventions": 0,
+        "realPropagationClaims": 0
+      },
+      "controls": [
+        "禁用额外边不进入路径",
+        "并行边未证实则标歧义",
+        "同名不同ID不合并",
+        "limit=1仅显示返回的路径及并列截断",
+        "外部全域UNKNOWN拒绝升级结论",
+        "另取 graph_metrics 或子图作为兼容负/正对照，不能代替路径指标"
+      ]
+    },
+    "PROPAGATION": {
+      "objective": "控制哪一个传播节点，可以最大程度减少传播范围？",
+      "vertices": [
+        "F",
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "directedEdges": [
+        [
+          "F",
+          "A"
+        ],
+        [
+          "A",
+          "B"
+        ],
+        [
+          "A",
+          "C"
+        ],
+        [
+          "B",
+          "D"
+        ],
+        [
+          "C",
+          "D"
+        ]
+      ],
+      "initial": {
+        "tick": 0,
+        "affected": [
+          "F"
+        ],
+        "forwardEnabled": true
+      },
+      "sharedCut": {
+        "tick": 1,
+        "affected": [
+          "F",
+          "A"
+        ],
+        "beforeScheduledForwarding": true
+      },
+      "action": {
+        "kind": "声明式合法 SET_PROPERTY",
+        "targetProperty": "forwardEnabled",
+        "value": false,
+        "roles": "仅冻结授权对象和受权角色；必须保留已受影响属性",
+        "costUnits": 1
+      },
+      "rule": "对确认受影响的节点在下一tick触发可转发判断；从仍启用的方向边扩散。关闭转发不影响节点接收，汇合目标只计一次，幂等条件阻止重复效果。",
+      "evaluationTick": 4,
+      "denominator": "无干预的受影响下游对象数，排除源F",
+      "expected": [
+        {
+          "scheme": "CONTROL",
+          "actualAffected": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "count": 4,
+          "cost": 0
+        },
+        {
+          "scheme": "BLOCK_A",
+          "actualAffected": [
+            "A"
+          ],
+          "count": 1,
+          "cost": 1,
+          "reducedBy": 3,
+          "relativeReduction": "75%"
+        },
+        {
+          "scheme": "BLOCK_B",
+          "actualAffected": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "count": 4,
+          "cost": 1,
+          "reducedBy": 0,
+          "relativeReduction": "0%"
+        }
+      ],
+      "controls": [
+        "无操作资格或错误版本不产生收据",
+        "零基线无百分比",
+        "冻结成本约束另作筛选；不强行汇总不同指标",
+        "对照与 BLOCK_B 仅在影响数指标并列",
+        "未执行或失败保留原因不参加排名",
+        "禁止自动批跑和全局最优宣称"
+      ]
+    },
+    "BANK": {
+      "objective": "核对实际资金变动及余额，分币种说明异常或证据限制。",
+      "initialMinorUnits": {
+        "CNY_A": 10001,
+        "CNY_B": 19999,
+        "USD_C": 5000
+      },
+      "command": {
+        "source": "CNY_A",
+        "target": "CNY_B",
+        "amountMinor": 1,
+        "currency": "CNY"
+      },
+      "expected": {
+        "endMinorUnits": {
+          "CNY_A": 10000,
+          "CNY_B": 20000,
+          "USD_C": 5000
+        },
+        "totals": {
+          "CNY": 30000,
+          "USD": 5000
+        },
+        "receiptCount": 1,
+        "riskFindingBound": "只报告实际规则与可核对数据，无洗钱认定"
+      },
+      "controls": [
+        "同键重复不增收据",
+        "跨币种无副作用",
+        "授权域内缺失可选风险输入为UNKNOWN",
+        "零分母UNDEFINED",
+        "缺金额历史证据保持未知，不用非法账户绕开本体"
+      ]
+    },
+    "CEL": {
+      "input": [
+        "两个真条件",
+        "真与假并存",
+        "非法表达式",
+        "无条件"
+      ],
+      "expected": [
+        "SUCCEEDED",
+        "FAILED",
+        "ERROR",
+        "NO_CONDITIONS"
+      ]
+    },
+    "AGG": {
+      "sample": [
+        2,
+        4,
+        6
+      ],
+      "count": 3,
+      "sum": 12,
+      "average": 4,
+      "max": 6,
+      "ratio": {
+        "numerator": 2,
+        "denominator": 6,
+        "scale": 4,
+        "rounding": "HALF_UP",
+        "expected": "0.3333"
+      },
+      "negative": [
+        "有效零值与缺值分开",
+        "RATIO零分母为UNDEFINED",
+        "默认缺失UNKNOWN",
+        "显式跳过仅报告可见分母",
+        "错误或越权表达式被拒"
+      ]
+    },
+    "IMPORT": {
+      "source": "阶段5原样保护回归，另以同口径可加指标做独立对照",
+      "original": 100,
+      "afterImport": 150,
+      "afterAction": 140,
+      "expectedDeltas": {
+        "import": 50,
+        "action": -10
+      },
+      "control": "非线性、不同域、无归因证据不能强拆。"
+    },
+    "IMPACT": {
+      "orderedEvents": [
+        {
+          "tick": 1,
+          "sequence": 1,
+          "status": "STOPPED"
+        },
+        {
+          "tick": 1,
+          "sequence": 2,
+          "status": "RUNNING"
+        },
+        {
+          "tick": 2,
+          "sequence": 3,
+          "status": "STOPPED"
+        },
+        {
+          "tick": 4,
+          "sequence": 4,
+          "status": "RUNNING"
+        }
+      ],
+      "observedTick": 4,
+      "expected": {
+        "uniqueEverAffected": 1,
+        "finalAffected": 0,
+        "events": 4,
+        "continuousStoppedTicks": 2
+      },
+      "countercases": [
+        "终点截断只报观察时长",
+        "同tick零长度也可证明曾停",
+        "加入可达但未实际影响节点",
+        "未知审计及关系变化不当作实际传播"
+      ]
+    },
+    "COMPARABLE": {
+      "positive": "相同父切点、逻辑时点和冻结条件，允许两侧不同实际图谱版本；P−B与指标方向另存。",
+      "negative": [
+        "分别改变覆盖/导入、规则、时点、目标、权限、外生事件",
+        "共同模板ID但父切点不同",
+        "零基线只给合法绝对变化",
+        "权限或状态无法证实时终止比较或标注有限域"
+      ]
+    },
+    "STOP": {
+      "input": [
+        "预算先触发",
+        "horizon",
+        "队列静止",
+        "目标未完成",
+        "取消/失败且观察点未到"
+      ],
+      "expected": "运行终态、任务完成、旧CEL、业务判定、待办和实际时点独立；未到观察点为NOT_REACHED。"
+    },
+    "REVISIONS": {
+      "input": "冻结旧运行后发布新目标/指标/模型定义，重启、回放并从旧位置fork。",
+      "expected": "历史仍使用旧版本及来源；无原定义只读降级，不回填未经证实的历史事实。"
+    },
+    "AUTH": {
+      "input": "同一运行访问授权报告后暂缓旧响应，撤权；再请求旧报告/缓存、异运行、父未来及非法Action。",
+      "expected": "拒绝或安全降级，服务端响应和界面不得泄漏任何隐藏对象、摘要、计数或排序，历史只读零副作用。"
+    },
+    "MODEL": {
+      "input": [
+        "错误人数",
+        "反向因果",
+        "虚构引用",
+        "假成功",
+        "任意输入指令",
+        "无模型配置"
+      ],
+      "expected": "事实和评价由服务端决定，非法提案拒绝或回退确定性模板，表达失败不改变状态。"
+    },
+    "REPORT": {
+      "input": "DEVICE、PATH、PROPAGATION、BANK，另改名称和实际状态、失败/中断/缺证据。",
+      "expected": "目标、过程、发现、措施、效果、风险与依据限制可追溯；单运行无虚构对照，无Action无虚构干预。"
+    },
+    "UX": {
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          1920,
+          1080
+        ]
+      ],
+      "routes": [
+        "/#/workbench",
+        "/#/studio"
+      ],
+      "needs": [
+        "业务/技术视角一致",
+        "三视图、五区、可见状态",
+        "证据匹配到运行和历史坐标",
+        "中英和键盘",
+        "负责人四态操作并逐项签认"
+      ]
+    },
+    "SERVICES": {
+      "input": "现有确定性Mock、AgentScope真实本地协议、只读MCP、异常/超时/限流；真实外部服务和校准以负责人批准为准。",
+      "expected": "明确记录各服务实际是否调用、版本、限制、费用与校准状态，不将模拟或Mock当现实能力。"
+    }
+  },
+  "checks": [
+    {
+      "id": "G-01",
+      "title": "输入一致",
+      "applicability": "ALWAYS",
+      "classification": "A",
+      "checkPoint": "FULL_STAGE",
+      "independentInput": "冻结清单、负责人原件、批准与冻结时间、前置准入及实际候选",
+      "independentExpected": "同一阶段、基线及 SHA 可从独立来源核对，冻结早于业务实现，候选检出干净。",
+      "passCriteria": "完整 SHA、阶段、冻结计划和前置阶段记录一致；无未纳入候选的业务修改",
+      "minimumEvidence": [
+        "Git 输出、计划哈希",
+        "Git、批准原件、文件摘要"
+      ],
+      "verificationMethod": "逐 Git 对象及 SHA-256 核对。",
+      "historyRegressionIds": [
+        "G-01"
+      ]
+    },
+    {
+      "id": "G-02",
+      "title": "需求与范围",
+      "applicability": "ALWAYS",
+      "classification": "A",
+      "checkPoint": "FULL_STAGE",
+      "independentInput": "检查7A/B/D的源码、API、映射及7C/8/9范围",
+      "independentExpected": "所有需求有实现和测试关系，未批准的7C、阶段8/9、自动门禁和外部调用均未进入产品。",
+      "passCriteria": "每项需求映射实现和测试；无提前实施后续阶段或未批准偏差",
+      "minimumEvidence": [
+        "追踪矩阵、diff",
+        "追踪矩阵及源码 diff"
+      ],
+      "verificationMethod": "静态差异审查和范围反查。",
+      "historyRegressionIds": [
+        "G-02"
+      ]
+    },
+    {
+      "id": "G-03",
+      "title": "架构与技术栈",
+      "applicability": "ALWAYS",
+      "classification": "A",
+      "checkPoint": "FULL_STAGE",
+      "independentInput": "依赖树、锁文件、已构建类及模块图",
+      "independentExpected": "锁定技术可构建，模块依赖 bootstart→app→common，无循环、无新增未批准框架。",
+      "passCriteria": "保持 JDK21/Spring Boot4/Maven、AgentScope、CEL、SQLite/Flyway、Vue3 等锁定技术；模块 `bootstart → app → common`；无未经批准新框架及循环依赖",
+      "minimumEvidence": [
+        "POM/依赖检查、源码",
+        "POM、锁文件、架构命令输出"
+      ],
+      "verificationMethod": "用实际编译产物运行既有架构检查。",
+      "historyRegressionIds": [
+        "G-03",
+        "STAGE05-001"
+      ]
+    },
+    {
+      "id": "G-04",
+      "title": "测试完整性",
+      "applicability": "ALWAYS",
+      "classification": "A",
+      "checkPoint": "FULL_STAGE",
+      "independentInput": "原测试、反例清单及新旧测试源码",
+      "independentExpected": "原断言、冻结夹具和安全边界保持；移除或跳过任一冻结负例都不能作为通过。",
+      "passCriteria": "原有断言不被削弱；新增测试验证负例、边界与实际业务效果",
+      "minimumEvidence": [
+        "测试 diff、报告",
+        "diff、失败对照、JUnit/Vitest"
+      ],
+      "verificationMethod": "审查测试变化与实际正反例。",
+      "historyRegressionIds": [
+        "G-04"
+      ]
+    },
+    {
+      "id": "G-05",
+      "title": "后端测试",
+      "applicability": "ALWAYS",
+      "classification": "A",
+      "checkPoint": "FULL_STAGE",
+      "independentInput": "干净候选，JDK21与锁定 Maven",
+      "independentExpected": "全量 Maven verify、Spotless 真正退出0，逐方法无失败、错误及未批准跳过。",
+      "passCriteria": "全量 Maven 测试实际退出 0；无未经批准失败、跳过或未运行强制套件",
+      "minimumEvidence": [
+        "命令日志、XML",
+        "Maven日志、Surefire XML"
+      ],
+      "verificationMethod": "执行实际 Maven verify。",
+      "historyRegressionIds": [
+        "G-05",
+        "S61-R01"
+      ]
+    },
+    {
+      "id": "G-06",
+      "title": "前端测试及构建",
+      "applicability": "ALWAYS",
+      "classification": "A+B",
+      "checkPoint": "FULL_STAGE",
+      "independentInput": "锁定前端依赖，旧导航和实测运行",
+      "independentExpected": "锁定安装、全量 Vitest、构建退出0。旧入口和运行行为通过真实页面回归。",
+      "passCriteria": "pnpm 全量测试及生产构建退出 0，保留既有页面行为",
+      "minimumEvidence": [
+        "命令日志、报告",
+        "命令、Vitest报告、Chromium截图"
+      ],
+      "verificationMethod": "锁定安装后全测/build并回归旧页。",
+      "historyRegressionIds": [
+        "G-06",
+        "S61-R01",
+        "S61-R02"
+      ]
+    },
+    {
+      "id": "G-07",
+      "title": "数据兼容",
+      "applicability": "ALWAYS",
+      "classification": "A+B",
+      "checkPoint": "FULL_STAGE",
+      "independentInput": "空库、冻结 V16 旧库副本、失去指标定义或新字段的旧分支",
+      "independentExpected": "已有 V1～V16 不改，新增迁移顺序正确，历史仍可读和 fork，缺新增数据有明确状态。",
+      "passCriteria": "已执行 Flyway 不修改；空库、旧库升级与历史运行读取通过；阶段1不新增迁移",
+      "minimumEvidence": [
+        "迁移 diff、集成测试",
+        "迁移摘要、启动/升级、SQLite对账"
+      ],
+      "verificationMethod": "使用空库和历史只读兼容夹具检验。",
+      "historyRegressionIds": [
+        "G-07",
+        "S61-C04",
+        "STAGE05-002"
+      ]
+    },
+    {
+      "id": "G-08",
+      "title": "API 兼容",
+      "applicability": "ALWAYS",
+      "classification": "A+B",
+      "checkPoint": "FULL_STAGE",
+      "independentInput": "旧客户端请求、旧冻结 JSON、事件、兼容新增字段及坏请求",
+      "independentExpected": "旧契约同义，错误码不漂移，新只读 API 不变更历史结果或数据。",
+      "passCriteria": "旧请求、响应、错误码、冻结 JSON、事件读取保持兼容或明确批准兼容扩展",
+      "minimumEvidence": [
+        "契约测试、API diff",
+        "契约测试、HTTP及输入输出"
+      ],
+      "verificationMethod": "原 API 对照与新接口负例。",
+      "historyRegressionIds": [
+        "G-08",
+        "S61-R02"
+      ]
+    },
+    {
+      "id": "G-09",
+      "title": "权限与安全",
+      "applicability": "ALWAYS",
+      "classification": "A+B",
+      "checkPoint": "FULL_STAGE",
+      "independentInput": "未授权/撤权的对象、错误角色、恶意模型表达、外部写和无效密钥配置",
+      "independentExpected": "读与写、系统与任务权限分离，推导值也不泄漏，无直接 SQL/脚本/外部写/秘密日志。",
+      "passCriteria": "模型无直接 DB/任意脚本/真实写接口；读、Action、系统执行权限独立；日志无密钥",
+      "minimumEvidence": [
+        "静态审查、越权测试",
+        "真实HTTP/SSE、前后态、日志扫描"
+      ],
+      "verificationMethod": "复用权限/迟到 Action 夹具及模型输入负例。",
+      "historyRegressionIds": [
+        "G-09",
+        "S61-B06",
+        "STAGE02-002"
+      ]
+    },
+    {
+      "id": "G-10",
+      "title": "状态一致",
+      "applicability": "ALWAYS",
+      "classification": "A+B",
+      "checkPoint": "FULL_STAGE",
+      "independentInput": "同一幂等键重试、错版本、事务中断、回放/重启",
+      "independentExpected": "状态、事件、收据和版本原子一致；拒绝不写、只读不触发推演，恢复不二次提交。",
+      "passCriteria": "原子提交、拒绝不改状态、版本冲突及幂等；回放无副作用",
+      "minimumEvidence": [
+        "集成测试、状态/事件对比",
+        "事件、SQLite、Action收据"
+      ],
+      "verificationMethod": "跑事务恢复及历史只读对照。",
+      "historyRegressionIds": [
+        "G-10",
+        "S61-A07",
+        "STAGE03-001"
+      ]
+    },
+    {
+      "id": "G-11",
+      "title": "现有业务回归",
+      "applicability": "ALWAYS",
+      "classification": "A+B",
+      "checkPoint": "FULL_STAGE",
+      "independentInput": "原银行、信息、设备、分支、控制和 SSE 夹具",
+      "independentExpected": "原业务结果、权限、资金、终止和界面保持，历史原样/类型化和受影响正反例实跑。",
+      "passCriteria": "银行与信息场景、人工干预、停止恢复、分支、目标报告和 SSE 保持应有行为",
+      "minimumEvidence": [
+        "固定 fixture、测试输出",
+        "历史报告、业务收据和浏览器"
+      ],
+      "verificationMethod": "原样夹具、定向业务及工作台回归。",
+      "historyRegressionIds": [
+        "G-11",
+        "S61-R02",
+        "S61-R03"
+      ]
+    },
+    {
+      "id": "G-12",
+      "title": "工程规范",
+      "applicability": "ALWAYS",
+      "classification": "A+B",
+      "checkPoint": "FULL_STAGE",
+      "independentInput": "变更源码及两视口、中英和键盘实际工作台",
+      "independentExpected": "符合现有规范、正确错误状态、业务和技术视角一致。",
+      "passCriteria": "注释、@author、命名、SQL、双语、错误反馈符合 AGENTS.md 和编码规范",
+      "minimumEvidence": [
+        "diff、UI 检查",
+        "源码 diff、真实操作与截图"
+      ],
+      "verificationMethod": "静态规范审查和真实 Chromium。",
+      "historyRegressionIds": [
+        "G-12",
+        "S61-A02",
+        "S61-A03"
+      ]
+    },
+    {
+      "id": "G-13",
+      "title": "交付与可追溯",
+      "applicability": "ALWAYS",
+      "classification": "A",
+      "checkPoint": "FULL_STAGE",
+      "independentInput": "实际候选、清册、映射、证据索引及未执行项",
+      "independentExpected": "范围、限制、回滚点、SHA和结果对应，私有敏感证据不上库，无未说明生成文件。",
+      "passCriteria": "文档、变更、限制、回滚点、测试和候选 SHA 一致；无敏感或生成文件提交",
+      "minimumEvidence": [
+        "文档、git 状态、证据索引",
+        "候选、复现计划、证据摘要"
+      ],
+      "verificationMethod": "逐路径和 SHA 校验可追溯性。",
+      "historyRegressionIds": [
+        "G-13",
+        "S61-G01"
+      ]
+    },
+    {
+      "id": "S7-01",
+      "applicability": "ALWAYS",
+      "classification": "A",
+      "checkPoint": "7A",
+      "scenarioIds": [
+        "CEL"
+      ],
+      "independentInput": {
+        "guideIndependentTest": "CEL 条件全部满足、部分不满足、非法表达式、空条件",
+        "supplementalIndependentInput": "将条件分别校验为全真、一真一假、非法、空条件；同一图状态重复读取。"
+      },
+      "independentExpected": "分别为 SUCCEEDED、FAILED、ERROR、NO_CONDITIONS；运行终了和文字证明状态仍可不同。",
+      "passCriteria": "分别输出 SUCCEEDED/FAILED/ERROR/NO_CONDITIONS 或兼容等价码；与运行状态、文字回答分开",
+      "minimumEvidence": [
+        "Surefire与实测旧outcome",
+        "Candidate-bound artifacts that demonstrate every independent input and frozen criterion."
+      ],
+      "verificationMethod": "Independent automated or static verification with numeric and negative controls.",
+      "historyRegressionIds": [
+        "G-08",
+        "S3-08",
+        "S61-G02"
+      ]
+    },
+    {
+      "id": "S7-02",
+      "applicability": "ALWAYS",
+      "classification": "A+B",
+      "checkPoint": "7A",
+      "scenarioIds": [
+        "BANK"
+      ],
+      "independentInput": {
+        "guideIndependentTest": "两个同币种账户与一个不同币种账户；独立复算余额与守恒",
+        "supplementalIndependentInput": "CNY 10001/19999 和 USD 5000 最小单位；合法 CNY 从甲到乙一分；尝试异币种。"
+      },
+      "independentExpected": "CNY 10000/20000、总30000，USD 5000不变；异币种不写，收据唯一，风险评分不混加。",
+      "passCriteria": "按币种分组，不将异币种金额或风险评分直接相加",
+      "minimumEvidence": [
+        "前后余额、DB、实际Action收据",
+        "Candidate-bound artifacts that demonstrate every independent input and frozen criterion."
+      ],
+      "verificationMethod": "Independent assertions plus real GASS isolated runtime and applicable Chromium/HTTP interaction, cross-checked with persisted original events, state or receipts.",
+      "historyRegressionIds": [
+        "STAGE02-001",
+        "E2E-A",
+        "S61-C03"
+      ]
+    },
+    {
+      "id": "S7-03",
+      "applicability": "ALWAYS",
+      "classification": "A",
+      "checkPoint": "7A",
+      "scenarioIds": [
+        "AGG"
+      ],
+      "independentInput": {
+        "guideIndependentTest": "固定数据测试 COUNT/SUM/AVG/MAX/RATIO，缺值与零分母",
+        "supplementalIndependentInput": "以 [2,4,6] 测全聚合，独立测缺值、零分母、非法表达式。"
+      },
+      "independentExpected": "COUNT 3，SUM 12，AVG 4，MAX 6，RATIO 2/6 按批准精度 0.3333；缺失 UNKNOWN，零除 UNDEFINED，非法 ERROR。",
+      "passCriteria": "指标、单位、聚合及缺失策略与定义一致；不把未知当0；非法表达式有错误",
+      "minimumEvidence": [
+        "独立数值表、JUnit、单位",
+        "Candidate-bound artifacts that demonstrate every independent input and frozen criterion."
+      ],
+      "verificationMethod": "Independent automated or static verification with numeric and negative controls.",
+      "historyRegressionIds": [
+        "G-04",
+        "E2E-A"
+      ]
+    },
+    {
+      "id": "S7-04",
+      "applicability": "ALWAYS",
+      "classification": "A+B",
+      "checkPoint": "7A",
+      "scenarioIds": [
+        "IMPORT",
+        "DEVICE"
+      ],
+      "independentInput": {
+        "guideIndependentTest": "使用阶段5固定导入 fixture，并追加合法 Action",
+        "supplementalIndependentInput": "复用阶段5保护夹具并追加合法Action。以可比的可加指标校验 100→150(导入)→140(业务)。"
+      },
+      "independentExpected": "importDelta +50，actionDelta -10；领域守恒和新增范围独立，潜在可达不进入已影响。非线性或原因无法证实时不硬拆。",
+      "passCriteria": "importDelta/actionDelta 分开，守恒与范围扩展独立；潜在关联不计为实际模拟影响",
+      "minimumEvidence": [
+        "来源、前后态、版本和收据",
+        "Candidate-bound artifacts that demonstrate every independent input and frozen criterion."
+      ],
+      "verificationMethod": "Independent assertions plus real GASS isolated runtime and applicable Chromium/HTTP interaction, cross-checked with persisted original events, state or receipts.",
+      "historyRegressionIds": [
+        "STAGE05-002",
+        "S61-C02",
+        "S61-C05"
+      ]
+    },
+    {
+      "id": "S7-05",
+      "applicability": "ALWAYS",
+      "classification": "A+B",
+      "checkPoint": "7B",
+      "scenarioIds": [
+        "DEVICE"
+      ],
+      "independentInput": {
+        "guideIndependentTest": "同冻结基线，设备有备用与无备用两个干预分支",
+        "supplementalIndependentInput": "选择共同 T1/v3 切点与 T3，唯一批准激活 D 的分支对照未激活。"
+      },
+      "independentExpected": "对照 C 停机、干预 C 恢复，A/B 仍故障、E 不变。报告列模型假设、实际直接/衍生因果及相同评价点。",
+      "passCriteria": "可独立复算直接/衍生影响及差异；报告注明模型假设与评价范围",
+      "minimumEvidence": [
+        "双历史、收据和比较接口",
+        "Candidate-bound artifacts that demonstrate every independent input and frozen criterion."
+      ],
+      "verificationMethod": "Independent assertions plus real GASS isolated runtime and applicable Chromium/HTTP interaction, cross-checked with persisted original events, state or receipts.",
+      "historyRegressionIds": [
+        "S61-C04",
+        "S61-C05",
+        "S61-C06"
+      ]
+    },
+    {
+      "id": "S7-06",
+      "applicability": "ALWAYS",
+      "classification": "A+B",
+      "checkPoint": "7B",
+      "scenarioIds": [
+        "DEVICE",
+        "COMPARABLE"
+      ],
+      "independentInput": {
+        "guideIndependentTest": "两分支引入不同外部数据或冻结规则版本不一致",
+        "supplementalIndependentInput": "比较已导入与 pre-import 分支；只改冻结规则版本做第二负例。"
+      },
+      "independentExpected": "明确列外部知识或规则不一致。只读可展示现有对照值，不能生成纯干预改善或比例。",
+      "passCriteria": "明确不可比或要求统一基线；不输出无依据干预改善百分比",
+      "minimumEvidence": [
+        "两侧坐标、修订、覆盖和比较UI",
+        "Candidate-bound artifacts that demonstrate every independent input and frozen criterion."
+      ],
+      "verificationMethod": "Independent assertions plus real GASS isolated runtime and applicable Chromium/HTTP interaction, cross-checked with persisted original events, state or receipts.",
+      "historyRegressionIds": [
+        "S61-C07",
+        "STAGE05-002"
+      ]
+    },
+    {
+      "id": "S7-07",
+      "applicability": "ALWAYS",
+      "classification": "A+B",
+      "checkPoint": "7A",
+      "scenarioIds": [
+        "STOP"
+      ],
+      "independentInput": {
+        "guideIndependentTest": "终止于预算、horizon、队列静止、未完成目标等情形",
+        "supplementalIndependentInput": "预算已耗尽、到 horizon、队列静止、目标未完成及评价点未到。"
+      },
+      "independentExpected": "每个停止理由独立可查；保留未处理事件与限制，未到评价点 NOT_REACHED，业务结果不以 COMPLETED 代替。",
+      "passCriteria": "指标报告说明终止原因、未处理事件、评价时点和覆盖限制",
+      "minimumEvidence": [
+        "实际运行状态、队列、时间和评估",
+        "Candidate-bound artifacts that demonstrate every independent input and frozen criterion."
+      ],
+      "verificationMethod": "Independent assertions plus real GASS isolated runtime and applicable Chromium/HTTP interaction, cross-checked with persisted original events, state or receipts.",
+      "historyRegressionIds": [
+        "STAGE03-001",
+        "S61-A05"
+      ]
+    },
+    {
+      "id": "S7-08",
+      "applicability": "ALWAYS",
+      "classification": "A+B",
+      "checkPoint": "7B",
+      "scenarioIds": [
+        "PROPAGATION"
+      ],
+      "independentInput": {
+        "guideIndependentTest": "相同冻结输入及已记录行动序列执行两次；离线回放",
+        "supplementalIndependentInput": "固定冻结输入和记录的行动序列独立执行两次及离线回放。"
+      },
+      "independentExpected": "相同业务/时间/指标结果；随机身份不参与业务相等比较。离线不调用模型、Provider或Action，不声称外部模型重跑可重现。",
+      "passCriteria": "确定性机制结果一致；回放不调用 LLM/外部源；真实 LLM 重新运行不承诺复现",
+      "minimumEvidence": [
+        "双事件账本、独立值、调用计数",
+        "Candidate-bound artifacts that demonstrate every independent input and frozen criterion."
+      ],
+      "verificationMethod": "Independent assertions plus real GASS isolated runtime and applicable Chromium/HTTP interaction, cross-checked with persisted original events, state or receipts.",
+      "historyRegressionIds": [
+        "G-10",
+        "S61-C04",
+        "S61-A07"
+      ]
+    },
+    {
+      "id": "S7-09",
+      "applicability": "ALWAYS",
+      "classification": "A+B",
+      "checkPoint": "7A",
+      "scenarioIds": [
+        "REVISIONS"
+      ],
+      "independentInput": {
+        "guideIndependentTest": "修改目标条件、指标定义或模型配置后查看旧运行",
+        "supplementalIndependentInput": "保存原运行，然后修订目标条件、指标或模型，执行新运行并重启。"
+      },
+      "independentExpected": "历史仍显示原输入和定义版本、来源与评价。缺旧定义明确不足，禁止用新定义静默改写。",
+      "passCriteria": "冻结定义与来源正确，原评价/证据不被新配置覆盖",
+      "minimumEvidence": [
+        "冻结JSON、重启前后和报告",
+        "Candidate-bound artifacts that demonstrate every independent input and frozen criterion."
+      ],
+      "verificationMethod": "Independent assertions plus real GASS isolated runtime and applicable Chromium/HTTP interaction, cross-checked with persisted original events, state or receipts.",
+      "historyRegressionIds": [
+        "STAGE05-002",
+        "S61-C04"
+      ]
+    },
+    {
+      "id": "S7-10",
+      "applicability": "ALWAYS",
+      "classification": "A+B",
+      "checkPoint": "7A",
+      "scenarioIds": [
+        "PATH",
+        "CEL"
+      ],
+      "independentInput": {
+        "guideIndependentTest": "固定目标契约，合法但与目标无关证据、UNKNOWN覆盖、过期观测时间；独立复算指标",
+        "supplementalIndependentInput": "交叉提交与目标无关证据、UNKNOWN全图、过期时点，独立复算合法指标。"
+      },
+      "independentExpected": "原 ObjectiveProof 拒绝不足证据且不产生完成事件；CEL/指标结果及位置分别显示，未知不计0，授权局部任务可正常完成。",
+      "passCriteria": "文字证明与 CEL/指标评价分别处理；结论、范围、单位、来源、时点可核查；未知不当0",
+      "minimumEvidence": [
+        "原反例、证明、事件、快照",
+        "Candidate-bound artifacts that demonstrate every independent input and frozen criterion."
+      ],
+      "verificationMethod": "Independent assertions plus real GASS isolated runtime and applicable Chromium/HTTP interaction, cross-checked with persisted original events, state or receipts.",
+      "historyRegressionIds": [
+        "STAGE05-003",
+        "E2E-K",
+        "S61-B06"
+      ]
+    },
+    {
+      "id": "S7-11",
+      "applicability": "ALWAYS",
+      "classification": "A+B",
+      "checkPoint": "7B",
+      "scenarioIds": [
+        "COMPARABLE"
+      ],
+      "independentInput": {
+        "guideIndependentTest": "比较契约/规则/覆盖或评价时点不同的分支及同冻结基线正向对照",
+        "supplementalIndependentInput": "同一父切点正例，对契约、规则、覆盖、权限、时点分别构造反例。"
+      },
+      "independentExpected": "正例与独立手算相符；负例理由可查，无无依据收益或因果断言。不同图谱版本可在同真实评价点比较。",
+      "passCriteria": "不可比原因可查，不宣称无依据的干预改善；相同基线计算结果与独立复算一致",
+      "minimumEvidence": [
+        "冻结指纹、两侧真实快照",
+        "Candidate-bound artifacts that demonstrate every independent input and frozen criterion."
+      ],
+      "verificationMethod": "Independent assertions plus real GASS isolated runtime and applicable Chromium/HTTP interaction, cross-checked with persisted original events, state or receipts.",
+      "historyRegressionIds": [
+        "S61-C06",
+        "S61-C07"
+      ]
+    },
+    {
+      "id": "S7-12",
+      "applicability": "ALWAYS",
+      "classification": "A+B",
+      "checkPoint": "7D",
+      "scenarioIds": [
+        "SERVICES"
+      ],
+      "independentInput": {
+        "guideIndependentTest": "检查真实业务验证里程碑、领域假设/参数及有无校准证据",
+        "supplementalIndependentInput": "登记 Mock/SDK/本地MCP证据和领域假设；仅在获批后执行真实外部服务或校准。"
+      },
+      "independentExpected": "报告区分真实已执行、未执行、限制、程序验证和未校准，按冻结要求检查额外准入，无现实预测准确率宣称。",
+      "passCriteria": "实际执行、未执行及限制分开记录；若该里程碑经批准为额外准入，依批准核查；未校准不宣称现实预测准确",
+      "minimumEvidence": [
+        "实际协议和限制、批准范围",
+        "Candidate-bound artifacts that demonstrate every independent input and frozen criterion."
+      ],
+      "verificationMethod": "Independent assertions plus real GASS isolated runtime and applicable Chromium/HTTP interaction, cross-checked with persisted original events, state or receipts.",
+      "historyRegressionIds": [
+        "S61-R04",
+        "S5-C01",
+        "S6-C01",
+        "S6-C02"
+      ]
+    },
+    {
+      "id": "S7-13",
+      "applicability": "ALWAYS",
+      "classification": "A+B",
+      "checkPoint": "7D",
+      "scenarioIds": [
+        "REPORT",
+        "STOP"
+      ],
+      "independentInput": {
+        "guideIndependentTest": "确定性评价与可选真实模型/实验数据的结果报告，含失败、中断、未知及无校准状态",
+        "supplementalIndependentInput": "确定性报告对照正常、失败、中断、未知、无校准状态；条件实验有批准才纳入。"
+      },
+      "independentExpected": "完成运行不等同目标满足；报告清楚分母、实际样本边界与可信限制，不伪造干预统计或实验。",
+      "passCriteria": "报告不把运行结束当目标满足；不伪造统计/实验，样本与结论边界明确；可选实验仅按冻结批准执行",
+      "minimumEvidence": [
+        "事实对账、报告、多状态原始输出",
+        "Candidate-bound artifacts that demonstrate every independent input and frozen criterion."
+      ],
+      "verificationMethod": "Independent assertions plus real GASS isolated runtime and applicable Chromium/HTTP interaction, cross-checked with persisted original events, state or receipts.",
+      "historyRegressionIds": [
+        "S61-C06",
+        "S61-G03"
+      ]
+    },
+    {
+      "id": "S7-14",
+      "applicability": "ALWAYS",
+      "classification": "A+B",
+      "checkPoint": "7A",
+      "scenarioIds": [
+        "DEVICE",
+        "PATH"
+      ],
+      "independentInput": "真实录入设备比较和信息路径自然语言，加入同名、未知对象、权限冲突。",
+      "independentExpected": "保留原文，确认前明确主体、域、观察时点、参考方案/指标和歧义，确认后版本冻结。无自动跳过澄清或篡改旧证明。",
+      "passCriteria": "自然业务目标（设备比较、信息研判）；保存原文，草案明确目标域/对象/评价时点/方案/指标/约束；同名、歧义、冲突、未知项不能误完成；人工确认/版本冻结，旧 ObjectiveProof 不变",
+      "minimumEvidence": [
+        "草案/确认、正反例、冻结契约、真实UI",
+        "草案HTTP、冻结JSON、正反UI"
+      ],
+      "verificationMethod": "Independent assertions plus real GASS isolated runtime and applicable Chromium/HTTP interaction, cross-checked with persisted original events, state or receipts.",
+      "historyRegressionIds": [
+        "STAGE05-003",
+        "S61-B06"
+      ]
+    },
+    {
+      "id": "S7-15",
+      "applicability": "ALWAYS",
+      "classification": "A",
+      "checkPoint": "7A",
+      "scenarioIds": [
+        "AGG",
+        "BANK",
+        "REVISIONS"
+      ],
+      "independentInput": "多个聚合、币种和单位；交叉加入非法CEL、越权选择、舍入和旧修订。",
+      "independentExpected": "精度及舍入明确，未知和未定义分别返回；保留旧CEL变量；修订后读取旧契约仍可复算。",
+      "passCriteria": "固定数据及手算 COUNT/SUM/AVG/MAX/RATIO、币种/单位、缺值、零分母、精度/舍入；指标修订、历史读取、表达式非法/越权拒绝；保留旧CEL变量及条件判定",
+      "minimumEvidence": [
+        "JUnit、独立数值表、旧新对照、快照",
+        "JUnit独立手算及旧新快照"
+      ],
+      "verificationMethod": "Independent automated or static verification with numeric and negative controls.",
+      "historyRegressionIds": [
+        "G-04",
+        "STAGE02-001"
+      ]
+    },
+    {
+      "id": "S7-16",
+      "applicability": "ALWAYS",
+      "classification": "A+B",
+      "checkPoint": "7A",
+      "scenarioIds": [
+        "IMPACT",
+        "IMPORT"
+      ],
+      "independentInput": "同对象多次停止/恢复及同tick相继事件，输入知识导入、Action及未达时点。",
+      "independentExpected": "终态计数、曾影响 distinct、事件数、时长、可达与真实传播分别正确。导入与Action分离，不能归因 UNKNOWN。",
+      "passCriteria": "同一对象重复受影响/恢复、同tick多事件、未达评价点、导入与Action分离；曾受影响数、终态数、逻辑时长和实际传播/潜在可达分别正确；不能归因时UNKNOWN",
+      "minimumEvidence": [
+        "事件、前后态、指标独立计算、UI",
+        "原事件、因果、前后态与UI"
+      ],
+      "verificationMethod": "Independent assertions plus real GASS isolated runtime and applicable Chromium/HTTP interaction, cross-checked with persisted original events, state or receipts.",
+      "historyRegressionIds": [
+        "S61-C01",
+        "S61-C05",
+        "STAGE05-002"
+      ]
+    },
+    {
+      "id": "S7-17",
+      "applicability": "ALWAYS",
+      "classification": "A+B",
+      "checkPoint": "7B",
+      "scenarioIds": [
+        "COMPARABLE",
+        "PROPAGATION"
+      ],
+      "independentInput": "比较同一父切点，反向指标方向及零基线；改变知识/规则/目标/授权/时点。",
+      "independentExpected": "P−B和方向改善遵循冻结定义，单位相同，基线为0无百分比。不同状态提交版本但同评价时间有效，范围/权限不可比时不得暗示因果。",
+      "passCriteria": "同一父切点两分支，实际时点/版本及冻结参数对齐，正确指标差值/分母/单位/方向；不同知识、规则、权限、目标或时点拒绝无依据因果结论，零基线无百分比",
+      "minimumEvidence": [
+        "两侧真实坐标、冻结配置、独立复算及比较UI",
+        "两侧坐标、定义、手算与比较UI"
+      ],
+      "verificationMethod": "Independent assertions plus real GASS isolated runtime and applicable Chromium/HTTP interaction, cross-checked with persisted original events, state or receipts.",
+      "historyRegressionIds": [
+        "S61-C05",
+        "S61-C06",
+        "S61-C07"
+      ]
+    },
+    {
+      "id": "S7-18",
+      "applicability": "ALWAYS",
+      "classification": "B",
+      "checkPoint": "7B",
+      "scenarioIds": [
+        "DEVICE"
+      ],
+      "independentInput": "共同 T1/v3 后真实 T3；对两支的历史和最终证据独立核验。",
+      "independentExpected": "两支均曾停机；未激活 D 时 C 停机，激活后 C 运行；A/B 故障、E 保持；旧 NO_CONDITIONS 与证据支持的比较结论分开。",
+      "passCriteria": "设备业务目标原文及真实T3比较，验证两支曾停机、D待机时C仍停止、D启用后C恢复、A/B仍故障、E不变（各事实以冻结输入及实际证据为准）。业务比较判定与旧NO_CONDITIONS分开，不硬编码设备结果",
+      "minimumEvidence": [
+        "双运行历史/终态、Action收据、业务报告和跳转",
+        "两支HTTP、原事件/收据、报告跳转"
+      ],
+      "verificationMethod": "Independent actual product interaction with real GASS and where applicable Chromium, against the precomputed inputs and expected results.",
+      "historyRegressionIds": [
+        "S61-C05",
+        "S61-C06"
+      ]
+    },
+    {
+      "id": "S7-19",
+      "applicability": "ALWAYS",
+      "classification": "B",
+      "checkPoint": "7B",
+      "scenarioIds": [
+        "PROPAGATION"
+      ],
+      "independentInput": "从共同切点独立执行控制 A、控制 B 和无干预，另列失败/未执行/不可比项。",
+      "independentExpected": "T4 输出 1、4、4 及替代路径；控制A减少3/4；保留同指标并列、成本限制及实际收据；失败/未执行无结果排名。",
+      "passCriteria": "传播干预对照：指定无干预及至少两种合法干预方案，按独立影响指标/时间/成本范围排序或明确不可比，保留并列和失败；中心性不冒充实际效果，仅对已验证方案集下结论；7C未批准不自动批跑",
+      "minimumEvidence": [
+        "冻结输入、各运行收据/状态、手算与报告",
+        "各运行、队列/收据、影响独立复算和报告"
+      ],
+      "verificationMethod": "Independent actual product interaction with real GASS and where applicable Chromium, against the precomputed inputs and expected results.",
+      "historyRegressionIds": [
+        "S61-C05",
+        "S61-C06",
+        "S61-C07"
+      ]
+    },
+    {
+      "id": "S7-20",
+      "applicability": "ALWAYS",
+      "classification": "A+B",
+      "checkPoint": "7D",
+      "scenarioIds": [
+        "IMPACT",
+        "DEVICE"
+      ],
+      "independentInput": "混合提案、拒绝、真实提交、同tick并发审计未知事件、跨分支引用。",
+      "independentExpected": "业务里程碑按已记录序号与逻辑时点；派生影响仅在有明确因果时生成，未知事件保留中性限制，不借旁支事件编造过程。",
+      "passCriteria": "业务过程事实投影区分提案、拒绝、执行、实际状态、因果与关联；同一时点多事件、未知审计事件及跨分支引用不会编造顺序或影响；事实引用正确",
+      "minimumEvidence": [
+        "原始事件/因果/状态、事实清册、UI",
+        "真实事件、因果链接、状态、事实及UI"
+      ],
+      "verificationMethod": "Independent assertions plus real GASS isolated runtime and applicable Chromium/HTTP interaction, cross-checked with persisted original events, state or receipts.",
+      "historyRegressionIds": [
+        "S61-C01",
+        "S61-C04",
+        "S61-B06"
+      ]
+    },
+    {
+      "id": "S7-21",
+      "applicability": "ALWAYS",
+      "classification": "A+B",
+      "checkPoint": "7D",
+      "scenarioIds": [
+        "REPORT",
+        "DEVICE",
+        "PATH",
+        "PROPAGATION",
+        "BANK"
+      ],
+      "independentInput": "四种业务目标输入、名称对换、单运行和无行动案例。",
+      "independentExpected": "同一机制报告适用目标、过程、发现、措施、效果、剩余风险和证据限制。纯研判无虚构干预，单运行无虚构对照，两视角一致。",
+      "passCriteria": "确定性业务报告覆盖目标/过程/发现/措施/效果/剩余风险/证据限制；路径研判不虚构行动、单运行不虚构对照；设备、信息、银行共享机制（实际数据与不同名称/状态反例）；业务/技术视角一致",
+      "minimumEvidence": [
+        "多场景报告、独立事实核对、浏览器",
+        "四个实际报告、事实核对、浏览器"
+      ],
+      "verificationMethod": "Independent assertions plus real GASS isolated runtime and applicable Chromium/HTTP interaction, cross-checked with persisted original events, state or receipts.",
+      "historyRegressionIds": [
+        "S61-B01",
+        "S61-B04",
+        "S61-C06",
+        "S61-G03"
+      ]
+    },
+    {
+      "id": "S7-22",
+      "applicability": "ALWAYS",
+      "classification": "A+B",
+      "checkPoint": "7D",
+      "scenarioIds": [
+        "REPORT",
+        "MODEL"
+      ],
+      "independentInput": "注入篡改人数/假成功、反向因果、伪造证据及恶意用户内容；可选表达关闭对照。",
+      "independentExpected": "限定授权事实，任何不合结构或无依据主张被拒绝或回退。无模型能完整输出，状态、指标、授权和评价均不变。",
+      "passCriteria": "模型表达若启用，仅基于真实授权事实；注入错误人数、反向因果、假成功、虚构证据、恶意输入等被拒绝/回退，不改变评价及状态。未启用模型表达仍可完整生成确定性报告",
+      "minimumEvidence": [
+        "实际生成/拒绝记录、对照数据、无副作用证明",
+        "实际支持的模型提案、拒绝/fallback、前后态"
+      ],
+      "verificationMethod": "Independent assertions plus real GASS isolated runtime and applicable Chromium/HTTP interaction, cross-checked with persisted original events, state or receipts.",
+      "historyRegressionIds": [
+        "S61-B06",
+        "S61-R04",
+        "STAGE05-003"
+      ]
+    },
+    {
+      "id": "S7-23",
+      "applicability": "ALWAYS",
+      "classification": "A+B",
+      "checkPoint": "7D",
+      "scenarioIds": [
+        "REPORT",
+        "AUTH"
+      ],
+      "independentInput": "运行内查询、授权撤销迟到、历史fork引用父未来、跨运行缓存命中尝试。",
+      "independentExpected": "报告/指标/排序及其缓存与定义/证据坐标和当前授权一致。撤权后不泄漏采样大小或摘要，回放零模型/外部源/Action。",
+      "passCriteria": "报告/指标/缓存与运行、快照、定义版本、作用域及当前权限绑定；越权、撤权迟到响应、历史Fork和父未来引用不能泄漏，未知/缺证据安全降级；回放不调用模型/Provider或Action",
+      "minimumEvidence": [
+        "授权与撤权真实HTTP/SSE、DB、历史证据及负例",
+        "HTTP/SSE、父子快照、SQLite和调用计数"
+      ],
+      "verificationMethod": "Independent assertions plus real GASS isolated runtime and applicable Chromium/HTTP interaction, cross-checked with persisted original events, state or receipts.",
+      "historyRegressionIds": [
+        "STAGE02-002",
+        "S61-A04",
+        "S61-B06",
+        "S61-C04"
+      ]
+    },
+    {
+      "id": "S7-24",
+      "applicability": "ALWAYS",
+      "classification": "B",
+      "checkPoint": "7D",
+      "scenarioIds": [
+        "UX"
+      ],
+      "independentInput": "三视图、旧入口，两桌面视口，中英、键盘、长文字和错误/未知/不可比/无条件。",
+      "independentExpected": "业务视角默认可读，点击证据定位匹配图谱，技术视角保持完整，同一状态对账。五区正常可操作。",
+      "passCriteria": "新工作台业务视角默认可读，技术详情及原始证据可展开、定位实际GraphEvidenceView；三视图、旧/#/studio、中英文、键盘、1440×900/1920×1080、错误/未知/不可比/无条件反馈",
+      "minimumEvidence": [
+        "实际Chromium操作、截图、HTTP/SSE/状态对账",
+        "实际Chrome双视口、键盘、网络和快照"
+      ],
+      "verificationMethod": "Independent actual product interaction with real GASS and where applicable Chromium, against the precomputed inputs and expected results.",
+      "historyRegressionIds": [
+        "S61-A01",
+        "S61-A02",
+        "S61-A03",
+        "S61-R02"
+      ]
+    },
+    {
+      "id": "S7-25",
+      "applicability": "ALWAYS",
+      "classification": "B",
+      "checkPoint": "7D",
+      "scenarioIds": [
+        "UX",
+        "REPORT"
+      ],
+      "independentInput": "负责人实际操作设备目标/过程/结论、路径、传播比较和技术证据。",
+      "independentExpected": "能回答目标、过程、发现、方案、效果、剩余风险、依据限制七问。签认正式候选和报告质量，与独立技术结论分开。",
+      "passCriteria": "负责人在实际正式候选检查设备业务目标/过程/结论、路径研判、传播方案比较及技术证据；能回答七个业务问题且不依赖理解内部事件名；签认真实界面及报告质量，不能代替技术验收",
+      "minimumEvidence": [
+        "候选四态/报告实际材料、操作及负责人独立记录",
+        "四个场景界面/报告、操作、仓外负责人签认"
+      ],
+      "verificationMethod": "Independent actual product interaction with real GASS and where applicable Chromium, against the precomputed inputs and expected results.",
+      "historyRegressionIds": [
+        "S61-G03"
+      ]
+    },
+    {
+      "id": "S7-C01",
+      "applicability": "ONLY_IF_OWNER_APPROVES_7C_BEFORE_FREEZE",
+      "conditionStatus": "PENDING_OWNER_DECISION_RECOMMEND_NOT_APPLICABLE",
+      "classification": "A+B",
+      "checkPoint": "7C_OPTIONAL",
+      "independentInput": "多次独立运行基线/干预，复用固定种子与行动记录。",
+      "independentExpected": "逐样本绑定冻结版本、种子和决策/终止，确定性可重现。",
+      "passCriteria": "每次关联冻结世界、Action/规则/策略/模型版本、种子、决策及停止原因；确定性策略可重现",
+      "minimumEvidence": [
+        "运行清册、实际决策与停止记录。"
+      ],
+      "verificationMethod": "Independent experiment fixture over real runs, events, and retained outcomes; automatic and real observations as specified.",
+      "historyRegressionIds": [
+        "G-10",
+        "S61-C04",
+        "S61-C06"
+      ],
+      "subcondition": null
+    },
+    {
+      "id": "S7-C02",
+      "applicability": "ONLY_IF_OWNER_APPROVES_7C_BEFORE_FREEZE",
+      "conditionStatus": "PENDING_OWNER_DECISION_RECOMMEND_NOT_APPLICABLE",
+      "classification": "A+B",
+      "checkPoint": "7C_OPTIONAL",
+      "independentInput": "有效 [2,4,6]，另失败、中断各1个。",
+      "independentExpected": "有效样本 n=3 均值4，失败与中断进入相应计数及分母，不填0。",
+      "passCriteria": "n=3、均值4；按定义报告分布和失败比例；不丢弃失败样本或误当成功样本",
+      "minimumEvidence": [
+        "统计手算、原始样本和报告。"
+      ],
+      "verificationMethod": "Independent experiment fixture over real runs, events, and retained outcomes; automatic and real observations as specified.",
+      "historyRegressionIds": [
+        "G-10",
+        "S61-C04",
+        "S61-C06"
+      ],
+      "subcondition": null
+    },
+    {
+      "id": "S7-C03",
+      "applicability": "ONLY_IF_OWNER_APPROVES_7C_BEFORE_FREEZE",
+      "conditionStatus": "PENDING_OWNER_DECISION_RECOMMEND_NOT_APPLICABLE",
+      "classification": "A+B",
+      "checkPoint": "7C_OPTIONAL",
+      "independentInput": "分别制造运行次数、请求、时间或 Token 耗尽，再暂停和取消。",
+      "independentExpected": "资源有上限，失败和停止保留实际状态，未获授权的真实调用数为0。",
+      "passCriteria": "资源受控，实验记录完整；不擅自调用真实模型消耗资源",
+      "minimumEvidence": [
+        "配置、用量收据和状态履历。"
+      ],
+      "verificationMethod": "Independent experiment fixture over real runs, events, and retained outcomes; automatic and real observations as specified.",
+      "historyRegressionIds": [
+        "G-10",
+        "S61-C04",
+        "S61-C06"
+      ],
+      "subcondition": null
+    },
+    {
+      "id": "S7-C04",
+      "applicability": "ONLY_IF_OWNER_APPROVES_7C_BEFORE_FREEZE",
+      "conditionStatus": "PENDING_OWNER_DECISION_RECOMMEND_NOT_APPLICABLE",
+      "classification": "A+B",
+      "checkPoint": "7C_OPTIONAL",
+      "independentInput": "只改变一个冻结领域参数，其余不变。",
+      "independentExpected": "敏感性与变化参数对应，程序验证、业务模型确认与实际校准分开。",
+      "passCriteria": "敏感性结果有参数依据；区分程序验证、业务模型确认与真实数据校准；无校准不得声称现实预测准确",
+      "minimumEvidence": [
+        "冻结差异、原始结果与报告。"
+      ],
+      "verificationMethod": "Independent experiment fixture over real runs, events, and retained outcomes; automatic and real observations as specified.",
+      "historyRegressionIds": [
+        "G-10",
+        "S61-C04",
+        "S61-C06"
+      ],
+      "subcondition": null
+    },
+    {
+      "id": "S7-C05",
+      "applicability": "ONLY_IF_OWNER_APPROVES_7C_BEFORE_FREEZE",
+      "conditionStatus": "PENDING_OWNER_DECISION_RECOMMEND_NOT_APPLICABLE",
+      "classification": "A+B",
+      "checkPoint": "7C_OPTIONAL",
+      "independentInput": "案例集合包含并列、失败、不可比、未执行以及预算先耗尽。",
+      "independentExpected": "只排已执行且合格方案，有限集合与原因齐全，不称全局最优。",
+      "passCriteria": "独立复算各方案、可比集合与排序；排名不冒充全局最优，失败/未运行保留；运行ID、预算及完整清册",
+      "minimumEvidence": [
+        "各运行ID、冻结候选、预算及独立手算。"
+      ],
+      "verificationMethod": "Independent experiment fixture over real runs, events, and retained outcomes; automatic and real observations as specified.",
+      "historyRegressionIds": [
+        "G-10",
+        "S61-C04",
+        "S61-C06"
+      ],
+      "subcondition": null
+    },
+    {
+      "id": "S7-C06",
+      "applicability": "ONLY_IF_OWNER_APPROVES_7C_BEFORE_FREEZE",
+      "conditionStatus": "PENDING_OWNER_DECISION_RECOMMEND_NOT_APPLICABLE",
+      "classification": "A+B",
+      "checkPoint": "7C_OPTIONAL",
+      "independentInput": "持久实验获批后，真实JVM同SQLite中断、重复请求和取消。",
+      "independentExpected": "完成业务效果不重复，样本持久可核，回放外部调用为0；若不含持久实验则依单独批准处理此子条件。",
+      "passCriteria": "不重复执行已完成业务效果，样本及状态可追溯，回放无外部请求；实际DB/收据/事件及故障证据",
+      "minimumEvidence": [
+        "JVM/数据库/收据及重启前后证据。"
+      ],
+      "verificationMethod": "Independent experiment fixture over real runs, events, and retained outcomes; automatic and real observations as specified.",
+      "historyRegressionIds": [
+        "G-10",
+        "S61-C04",
+        "S61-C06"
+      ],
+      "subcondition": "Persisted restart applies if durable experiments are approved."
+    }
+  ]
+}

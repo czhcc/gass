@@ -1,0 +1,1389 @@
+{
+  "schemaVersion": 1,
+  "stageId": "stage-07",
+  "status": "BASELINE_VERIFIED_PRE_KICKOFF",
+  "recordedAt": "2026-12-08T15:37:49.993490+08:00",
+  "branch": "feat/stage-07-business-evaluation",
+  "baselineCommit": "32ef4959c30c60f8c7fc75f493572ea2f32b118e",
+  "localMain": "32ef4959c30c60f8c7fc75f493572ea2f32b118e",
+  "originTrackingMain": "32ef4959c30c60f8c7fc75f493572ea2f32b118e",
+  "observedGithubMain": "32ef4959c30c60f8c7fc75f493572ea2f32b118e",
+  "remoteVerification": "git ls-remote --exit-code origin refs/heads/main",
+  "previousProductMain": "13b3fe52f428597bbbd15a8ff45e48d8bdeb5d59",
+  "differencesFromProductMain": [
+    "AGENTS.md",
+    "docs/GASS_AI开发实施指南.md",
+    "docs/GASS_AI独立验收指南.md",
+    "docs/design/stage-07/DESIGN.md"
+  ],
+  "productTestsMigrationsAndFixturesUnchanged": true,
+  "worktree": {
+    "originalBranch": "main",
+    "baselineTestsInSeparateCleanLocalCheckout": true,
+    "testedCheckoutCleanAfter": true,
+    "initialTrackedEvidenceStatusEntries": 11,
+    "initialUntrackedEntries": 6,
+    "localWorkPreserved": true,
+    "initialStatus": {
+      "archivePath": "initial-status.txt",
+      "sha256": "1def0cc70a310560f661f5b65510ca4730175ac9f7b12956e6eeef909bb3a3a5",
+      "bytes": 1226
+    }
+  },
+  "sourceInputs": [
+    {
+      "path": "AGENTS.md",
+      "gitCommit": "32ef4959c30c60f8c7fc75f493572ea2f32b118e",
+      "sha256": "95fff05776d2c3ce498361644515b98777f5c62f3e76eeeabbe8f9ef3a18cad5",
+      "bytes": 4883
+    },
+    {
+      "path": "docs/GASS_AI开发实施指南.md",
+      "gitCommit": "32ef4959c30c60f8c7fc75f493572ea2f32b118e",
+      "sha256": "422a2d7f15fe20c0993d56d301e514765cd0b08d0a3f0427385a2e50674e5104",
+      "bytes": 91973
+    },
+    {
+      "path": "docs/GASS_AI独立验收指南.md",
+      "gitCommit": "32ef4959c30c60f8c7fc75f493572ea2f32b118e",
+      "sha256": "599b7978553017de9794cebdc4d77b585a97046a7639e59e90dfa5351f22b301",
+      "bytes": 69119
+    },
+    {
+      "path": "docs/design/stage-07/DESIGN.md",
+      "gitCommit": "32ef4959c30c60f8c7fc75f493572ea2f32b118e",
+      "sha256": "efad84cf4caa824ed48eef161bea9d4bc88d13ddc691449ac253018d718a4170",
+      "bytes": 21445
+    },
+    {
+      "path": "docs/development/PROGRESS.md",
+      "gitCommit": "32ef4959c30c60f8c7fc75f493572ea2f32b118e",
+      "sha256": "d947c92df4868fa061e04214fa7531d6b17dcc42199dbbd06e88d1ccc1c09b33",
+      "bytes": 68413
+    },
+    {
+      "path": "frontend/pnpm-lock.yaml",
+      "gitCommit": "32ef4959c30c60f8c7fc75f493572ea2f32b118e",
+      "sha256": "dd0235a640e3d4868e1442c3b0fc8e85e5e1bb2b653dfe3946c38261827fa2a4",
+      "bytes": 98571
+    },
+    {
+      "path": "backend/pom.xml",
+      "gitCommit": "32ef4959c30c60f8c7fc75f493572ea2f32b118e",
+      "sha256": "c66f123731b54837e682223ecf077f7548ee078121923dfcb0dc0e94bb4f714c",
+      "bytes": 1745
+    },
+    {
+      "path": "backend/app/pom.xml",
+      "gitCommit": "32ef4959c30c60f8c7fc75f493572ea2f32b118e",
+      "sha256": "d868695ed87952bc25c7f090ee75dd5eec4016d368d97109cab67788ff8dc6f6",
+      "bytes": 1515
+    },
+    {
+      "path": "backend/bootstart/pom.xml",
+      "gitCommit": "32ef4959c30c60f8c7fc75f493572ea2f32b118e",
+      "sha256": "2b33811a7ef33a7a372229478a41a720d7e13fcd4203086c75c11342c730bfcd",
+      "bytes": 1257
+    },
+    {
+      "path": "review-fixtures/stage-06/run-historical-proof.py",
+      "gitCommit": "32ef4959c30c60f8c7fc75f493572ea2f32b118e",
+      "sha256": "d2973eb802fe6ffafb036af77e2c4f2ee18c9829dce0d4fa5584e64453f07f2b",
+      "bytes": 8044
+    },
+    {
+      "path": "docs/development/review/stage-06-1/closeout/integration-results.json",
+      "gitCommit": "32ef4959c30c60f8c7fc75f493572ea2f32b118e",
+      "sha256": "80d02788bdc3eabffacce753a944712c8a57ea3a0d48584c71399c54207bc836",
+      "bytes": 27070
+    }
+  ],
+  "guideVersions": {
+    "development": "V4.0",
+    "independentAcceptance": "V4.0"
+  },
+  "prerequisites": [
+    {
+      "stage": 6,
+      "candidate": "42d4ac9218f1a16a832adc460f6266c5cb8c93b9",
+      "independentReview": "PASSED",
+      "ownerAdmission": "APPROVED",
+      "shaVerifiedAgainstPrivateOriginal": true,
+      "admissionRecord": {
+        "path": "docs/development/review/stage-06/closeout/owner-admission.json",
+        "gitCommit": "32ef4959c30c60f8c7fc75f493572ea2f32b118e",
+        "sha256": "94921cd0d29608dc346d1c6f9b701a812645d9c792461be60f6c4dbd0f9b3d80",
+        "bytes": 2502
+      }
+    },
+    {
+      "stage": "Stage 6.1",
+      "candidate": "e8cc2eda2b0dcd930bee1f616e47a8a34075951f",
+      "independentReview": "PASSED",
+      "ownerAdmission": "APPROVED",
+      "shaVerifiedAgainstPrivateOriginal": true,
+      "admissionRecord": {
+        "path": "docs/development/review/stage-06-1/closeout/owner-admission.json",
+        "gitCommit": "32ef4959c30c60f8c7fc75f493572ea2f32b118e",
+        "sha256": "14b1a26f9bb266b87f5498ddac075560b9999ec4782d760b9e48891a8e2baf92",
+        "bytes": 3616
+      }
+    }
+  ],
+  "historicalStage6OriginalAutomaticGate": {
+    "status": "BLOCKED",
+    "exitCode": 2,
+    "nextStageAllowed": false,
+    "report": {
+      "path": "docs/development/acceptance/stage-06/attempt-01/original-stage-gate-report.json",
+      "gitCommit": "32ef4959c30c60f8c7fc75f493572ea2f32b118e",
+      "sha256": "8d008bc3dcb978f3a691ecd494779f4a4e927d939945cc9e576af2c36509c56a",
+      "bytes": 390
+    }
+  },
+  "environment": {
+    "os": "Windows",
+    "timezone": "Asia/Shanghai",
+    "java": "21.0.8",
+    "maven": "3.9.16",
+    "node": "24.22.1",
+    "pnpm": "11.25.0 (frontend package-managed)",
+    "python": "3.12.7",
+    "chromium": "158.0.8127.108",
+    "springBoot": "4.1.2",
+    "agentScope": "2.0.5",
+    "celJava": "0.15.0",
+    "sqliteJdbc": "3.51.0.0",
+    "flywayCore": "12.4.0",
+    "junitJupiter": "6.0.3",
+    "jGraphT": "1.5.2",
+    "spotless": "3.11.0",
+    "lockedFrontend": {
+      "vue": "3.5.45",
+      "vue-router": "4.6.5",
+      "pinia": "3.0.4",
+      "cytoscape": "3.35.0",
+      "echarts": "6.1.0",
+      "tailwindcss": "4.3.5",
+      "typescript": "5.9.3",
+      "vite": "7.3.8",
+      "vitest": "3.2.7",
+      "jsdom": "27.4.0",
+      "vue-tsc": "3.3.14"
+    }
+  },
+  "flyway": {
+    "highest": 16,
+    "latest": {
+      "path": "backend/bootstart/src/main/resources/db/migration/V16__agent_reasoning_request.sql",
+      "gitCommit": "32ef4959c30c60f8c7fc75f493572ea2f32b118e",
+      "sha256": "b0effc1fbf1f242f72e89378956bec2ab55e43d9dc70aae593ced3a85f5552f2",
+      "bytes": 1511
+    }
+  },
+  "results": {
+    "backend": 220,
+    "frontend": 116,
+    "verbatimHistorical": 110,
+    "typedHistorical": 36,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "spotless": true,
+    "architecture": true,
+    "lockedInstall": true,
+    "productionBuild": true,
+    "runs": [
+      {
+        "label": "Maven backend full test and package",
+        "command": "backend: mvn -B -o -s <local offline settings> verify",
+        "exitCode": 0,
+        "evidence": [
+          {
+            "archivePath": "maven.log",
+            "sha256": "31aabe432b5769c0c9b4a9ccef9606699af691b6a384e0d565065c4a2080add0",
+            "bytes": 707716
+          },
+          {
+            "archivePath": "maven.exit",
+            "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+            "bytes": 3
+          }
+        ],
+        "counts": {
+          "tests": 220,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "methodInventory": {
+          "com.trs.simulation.agent.ScopedCompletionTest": [
+            "declaredLocalScopeDoesNotOverrideTheOriginalComparisonDomain(String)[1]",
+            "declaredLocalScopeDoesNotOverrideTheOriginalComparisonDomain(String)[2]",
+            "declaredLocalScopeDoesNotOverrideTheOriginalComparisonDomain(String)[3]",
+            "boundedRankingRequiresExactDepthAndAnUnexhaustedSearch",
+            "explicitPersonRankingRequiresTheSameType",
+            "singleEndpointCannotCompleteAllEndpointsButCorrectedQueryCan",
+            "equivalentBoundedRankingsUseTheSameProof(String)[1]",
+            "equivalentBoundedRankingsUseTheSameProof(String)[2]",
+            "equivalentBoundedRankingsUseTheSameProof(String)[3]",
+            "equivalentBoundedRankingsUseTheSameProof(String)[4]",
+            "boundedRankingPublishesServerScopeInCompletionAndFinalReport",
+            "timedUnboundedRequestDoesNotWriteCompletedEvent",
+            "boundStartAndObservationTickMustMatchTheCitedQuery",
+            "endpointStartMetricAndSearchLimitsAreIndependentlyChecked",
+            "unrelatedObservationAndMissingFixedStartCannotProveRanking",
+            "frozenBindingRequiresTheMatchingStartAndRejectsFutureCitations",
+            "implicitSingleObjectObservationRequiresAuthorizedPointEvidence"
+          ],
+          "com.trs.simulation.agent.WorkerToolsTest": [
+            "workerAuditsTheExactLimitedScopeAndCannotReexpandTransactions"
+          ],
+          "com.trs.simulation.runtime.KnowledgeTaskGatewayTest": [
+            "workerSeesOnlyItsApprovedBatchAndRequiresOperatorApproval",
+            "explicitTaskScopeDoesNotAllowNewObjectsAndNoWorldWriteOccursDuringBlockedQuery",
+            "goalRevisionIsFrozenAndForkKeepsTheParentContract",
+            "explicitReasoningCandidateHasItsOwnScopeAndApprovalCausality",
+            "exactAuthorizedExternalWitnessProvesPresenceWithoutWholeSourceCoverage"
+          ],
+          "com.trs.studio.ActionLibraryIntegrationTest": [
+            "libraryEndpointsRequireAuthenticationAndExposeValidationFailures",
+            "generationValidatesBeforeSavingAndNeverPublishesOrBinds",
+            "draftPreviewPublicationBindingAndRevisionsPreserveFrozenRuns"
+          ],
+          "com.trs.studio.AgentScopeContractTest": [
+            "configuredLlmGeneratesNestedDeclarativeContractWithoutGraphTools",
+            "modelCredentialsAreEncryptedAndNeverReturned",
+            "sdkSelectsReadOnlyToolAndParsesStructuredDecision"
+          ],
+          "com.trs.studio.AuthIntegrationTest": [
+            "loginAndLogout"
+          ],
+          "com.trs.studio.ContinuationIntegrationTest": [
+            "runListDoesNotNestConnectionRequests",
+            "pauseResumeAndStopControlComputationAtRoundBoundaries",
+            "bankDemoActuallyExecutesCelScoringAndKeepsMoneyConserved",
+            "forkCopiesExactCheckpointWithoutChangingParentOrCallingModelsDuringReplay",
+            "bankRunsInSameRuntimeAndConservesFunds",
+            "simulatedModelUsesSdkToolsAndCurrentStateForFiveRounds",
+            "simulatedAgentEndsWhenItsWorldDefinesNoObjectActions",
+            "bankRejectsInvalidInitialBalancesAndFractionalMinorUnits",
+            "branchClockContinuesAndLateEventsAreNotCopied",
+            "commitsALegalTransferBeyondTheInitialBalanceCapAndPreservesTheTemplateCap"
+          ],
+          "com.trs.studio.DeclarativeActionEngineTest": [
+            "celRejectsNonBooleanConditionsAndStopsExcessiveComprehensionWork",
+            "validatesCelBeforePublishingAndNeverAllowsHostCallsOrBalancePropertyPatches",
+            "temporaryPropertyWriteAndRestoreDoesNotCreateProvenanceOrIncrementVersion",
+            "customCelCanCalculatePropertiesWithoutWritingJavaAndFailuresRollBackAllOperations",
+            "transferUsesExactMoneyPrimitiveAndRejectsMalformedAmountsAndHiddenSources",
+            "transferRejectsOverflowWithoutMutatingEitherAccount",
+            "diffDistinguishesAbsentFieldsFromNullAndTreatsEquivalentNumbersAsEqual",
+            "allBuiltinsHaveRealCelProgramsAndBankRiskCalculationExecutes",
+            "strictContractValidatesFinalCandidateAndKeepsNumericNoOpsAtTheSameVersion"
+          ],
+          "com.trs.studio.EventClockIntegrationTest": [
+            "preservesWorkAtTheBudgetBoundary",
+            "resumesAUserPausedReasoningRoundWithoutRedeliveryOrEarlyCompletion",
+            "recoversAfterCommittedActionWithoutCallingTheAgentOrRepeatingTheEffect",
+            "jumpsToDueTimesAndDrainsTheWholeTimeSliceInStableOrder",
+            "recoversAClaimAfterTransactionalFailureAndForksTheExactPendingQueue",
+            "recoversDeliveredWorkAtTheSameTimeAndOnlyForksWorkOutstandingAtTheSelectedSequence",
+            "waitsForCurrentWorkWithoutAdvancingTheClockAndRevokesItsCommitOnStop",
+            "distinguishesAnEmptyQueueFromAConfiguredHorizonWithFutureWork"
+          ],
+          "com.trs.studio.HierarchicalFrameworkIntegrationTest": [
+            "strictClockCommitsBoundInputAndDerivedEventsExactlyOnce",
+            "profilesAreConfigurationAndInvalidDelegationRolesAreRejected",
+            "bankDemoUsesRealSdkSubagentsWithConcurrencyOneAndPreservesMoney",
+            "configuredLeakObjectiveFreezesEditedRulesAndRecordsAnEvidenceBackedMasterReview",
+            "frozenTeamsAndTaskHistoryRemainIsolatedWhenForking",
+            "recoversAnInterruptedMasterWithoutRepeatingCommittedBankEffects",
+            "leakDemoUsesTheSameFrameworkAndEvaluatesAtTheConfiguredHorizon",
+            "strictClockReassessesTheGraphAfterAnActionChangesItDuringReasoning",
+            "newRolesAndCustomObjectActionUseTheFrameworkWithoutDomainDispatchCode"
+          ],
+          "com.trs.studio.HierarchyGatewayIntegrationTest": [
+            "anEnabledOutputTokenBudgetIsSharedAcrossMasterAndChildren",
+            "rejectsStaleVersionsAndReusesAcceptedReceiptsWithoutAnotherTransfer",
+            "restartFinalizesInterruptedTasksAndPreservesCommittedReceipts",
+            "graphQueriesCannotReadHiddenObjectsAndObserveCurrentRelationState",
+            "terminalFailureRecordsSafeDiagnosticFieldsWithoutProviderMessages",
+            "anInputSelectedByTheActionStillRequiresTheOriginalTargetAndParameters",
+            "actualRequestsShareOneBudgetAcrossMasterAndChildren",
+            "pauseCancelsInFlightWorkAndPreventsLateStateWrites"
+          ],
+          "com.trs.studio.HierarchyModelContractTest": [
+            "exposesObjectBoundLeakSchemasAndBlocksMalformedCallsBeforeExecution",
+            "pausingANestedNetworkRequestCancelsTheWholeTaskTree",
+            "draftsLeakConditionsAndChecksFinalModelCitationsThroughTheProviderProtocol",
+            "preservesCommittedActionsAndEvaluatesTheHorizonWhenTheMasterOmitsItsStructuredReport",
+            "endsAnEvidenceBackedTextObjectiveAndReviewsHistorySeparatelyFromFinalState(String)[1]",
+            "endsAnEvidenceBackedTextObjectiveAndReviewsHistorySeparatelyFromFinalState(String)[2]",
+            "endsAnEvidenceBackedTextObjectiveAndReviewsHistorySeparatelyFromFinalState(String)[3]",
+            "configuredModelDelegatesAndReceivesQueryFeedbackWithConcurrencyOne",
+            "routesAUserObjectiveAndReusesOnlyCurrentGraphEvidenceAcrossRounds"
+          ],
+          "com.trs.studio.InformationObjectActionsTest": [
+            "propagationUsesOnlyEnabledVisibleDirectSourcesAndLabelsEffects",
+            "enforcesTargetKindTypeVisibilityPermissionAndCurrentRelationState",
+            "ontologyOwnsActionsAndCapabilitiesFilterPermissionsAndVisibility",
+            "legacyDecisionsRemainExecutableAndEndIsAnAgentLifecycleDecision",
+            "hiddenEndpointsAndSourcesCannotBeUsedOrDiscoveredThroughCapabilities",
+            "rejectsExtraParametersWithSpecificFeedbackAndNeverAppliesThem"
+          ],
+          "com.trs.studio.KnowledgeExpansionTest": [
+            "rejectsAnInvalidBatchWithoutChangingPreviousStateOrIdentityBindings",
+            "identityUsesSourceAndExternalIdEvenWithTheSameName",
+            "mockExposesFixedScopedCandidatesWithoutModifyingTheWorld",
+            "onlyFillsMissingFieldsAndPreservesSimulatedBalancesAndDisabledRelations"
+          ],
+          "com.trs.studio.KnowledgeMcpTest": [
+            "rejectsRedirectsAndUnboundedResponses",
+            "callsOnlyTheConfiguredReadOnlyToolAndMapsStructuredContent"
+          ],
+          "com.trs.studio.KnowledgeRuntimeTest": [
+            "candidatePreviewOnlyExposesIdentitiesForReferencedCommittedEndpoints",
+            "importsOnlyGrantFrozenReadersAndNeverExpandAnExplicitTaskOrBusinessPermissions",
+            "rollsBackSnapshotAndEventWhenWritingAnImportReceiptFails",
+            "operatorCanReadOnlyAuthorizedFieldProvenanceFromFrozenReceipts",
+            "importedAccountParticipatesInAuthorizedTransferAndCurrenciesStaySeparate",
+            "explicitLocalActionGrantLetsTheExistingBankEngineModifyAnImportedObject",
+            "searchesWithoutChangingTheGraphAndPersistsAnIsolatedImport",
+            "simulatedFieldProvenanceUsesTheExactForkCutAndSurvivesNestedForks",
+            "revocationKeepsTheGraphVersionAndHistoricalGrantAndDoesNotRegrantOnRepeatedImport",
+            "importDoesNotConsumeTheBusinessChangeBudgetOrHideItsFinancialContribution"
+          ],
+          "com.trs.studio.ModelEditingIntegrationTest": [
+            "editingPersistsExistingIdRetainsBlankKeyAndRejectsInvalidUpdates"
+          ],
+          "com.trs.studio.ModelKeyPersistenceTest": [
+            "savesEncryptedCredentialsAndReusesKeyAfterRestart"
+          ],
+          "com.trs.studio.ObjectActionRuntimeIntegrationTest": [
+            "authenticatedCapabilitiesAndManualActionShareValidationAndVersionChecks",
+            "readingCapabilitiesDoesNotWaitForAnInFlightModelDecision",
+            "legacyFrozenRunUsesObjectDecisionsAndAuditsAffectedRelationsThroughHttp",
+            "freshCapabilitiesDriveSequentialDecisionsAndContractsStayFrozen",
+            "rejectsMalformedOrAlteredContractsAndPreservesBindingsOnCopy"
+          ],
+          "com.trs.studio.ObjectiveCoverageTest": [
+            "timeDoesNotAuthorizeAnUnboundedComparisonOrNegativeConclusion",
+            "externalAndAmbiguousGoalsCannotUseLocalPathsAsGlobalProof",
+            "explicitLocalGoalsCanUseCompleteLocalPathsEvenWhenExternalCoverageIsUnknown",
+            "coveredSourceCannotMakeATruncatedOrStaleSearchSufficient"
+          ],
+          "com.trs.studio.ObjectiveGraphQueryTest": [
+            "ranksUniqueNodesOnEnabledDirectedPathsAndReportsTies",
+            "legacyQueryWithoutScopeNeedsProvenFullVisibility",
+            "reusesEquivalentRequestsOnlyWithinTheSameRunVersionAndExactScope",
+            "importedCoverageSeparatesSameVersionCachesAndCompletionEvidence",
+            "explicitActionIdentitySurvivesInterleavingAndRequiresAllRelatedObjects",
+            "taskScopeCapsDerivedTransactionsInQueriesCacheAndCitations",
+            "cachedProjectionCannotBeMutatedAndOmitsFieldsReferencingHiddenObjects"
+          ],
+          "com.trs.studio.ObjectOwnedRelationActionsTest": [
+            "rejectsRelationTargetsWrongOwnersAndMalformedRelatedObjectParameters",
+            "disablesAllMatchingOutgoingEdgesButPreservesOtherRecipientsAndIncomingEdges",
+            "upgradesLegacyTypeBindingsWithoutChangingTheirHistoricalGraph",
+            "allBusinessActionsAreOwnedByEntityTypesWithRelatedObjectParameters",
+            "relatedObjectsMustBeVisibleAndCandidateListsDoNotExposeHiddenRecipients",
+            "personRevokesOutgoingSharingAndSystemDisablesOutgoingSync"
+          ],
+          "com.trs.studio.ReviewerStage6AuthorityTest": [
+            "checks_g_09_observed",
+            "checks_s6_03_observed",
+            "checks_s6_22_observed",
+            "checks_s6_17_observed"
+          ],
+          "com.trs.studio.ReviewerStage6RequestTest": [
+            "checks_g_10_observed",
+            "checks_s6_03_observed",
+            "checks_s6_02_observed",
+            "checks_s6_01_observed",
+            "checks_s6_23_observed",
+            "checks_s6_22_observed",
+            "checks_s6_21_observed",
+            "checks_s6_20_observed",
+            "checks_s6_19_observed",
+            "checks_s6_18_observed",
+            "checks_s6_17_observed",
+            "checks_s6_16_observed",
+            "checks_s6_15_observed",
+            "checks_s6_14_observed",
+            "checks_s6_13_observed",
+            "checks_s6_12_observed"
+          ],
+          "com.trs.studio.RulePropagationIntegrationTest": [
+            "matchesOnlyExplicitRelationsAndDoesNotWriteDuringPreview",
+            "agentResponseCannotTargetAnAgentOutsideTheFrozenHierarchy",
+            "requestBudgetLeavesTheThirdSourceUnfinishedWithoutCallingTheModel",
+            "frozenAgentResponseUsesItsOwnClockAndDurableRequestIdentity",
+            "aRuleCannotSelectAHiddenTargetEvenWhenItsTypeIsGranted",
+            "capsZeroDelayOscillationAndRetainsThePendingWork(int, String, long)[1]",
+            "capsZeroDelayOscillationAndRetainsThePendingWork(int, String, long)[2]",
+            "compatibleRequestsMergeAndHistoricalForkKeepsOnlyKnownSources",
+            "userActionCannotDeclareSystemRuleProvenance",
+            "rollsBackRuleConsumptionWithSchedulingFailureAndResumesExactlyOnce",
+            "requestAndSourceAreAtomicAndStartedRequestSurvivesCheckpointFailure",
+            "deterministicWorkSettlesBeforeSameTimeReasoningAndPriorityIsStable",
+            "externalFailedDeviceImportDoesNotQueueEcaAndRealFailureStillPropagates",
+            "propagatesAtT1AndT2WithoutModelsAndFreezesRuleRevisions",
+            "rechecksActionPreconditionsAtTheDueTimeWithoutRollingBackTheParent"
+          ],
+          "com.trs.studio.RunDeletionIntegrationTest": [
+            "deletesLeafHistoryOnlyAndRequiresAuthentication",
+            "refusesRunningRunThenDeletesPausedRunWithQueuedData"
+          ],
+          "com.trs.studio.RunTerminationIntegrationTest": [
+            "legacyRunUsesItsRoundLimitWithTheOutputTokenBudgetDisabledByDefault",
+            "roundAndAgentLimitsAreNotTaskCompletion(int, int, String)[1]",
+            "roundAndAgentLimitsAreNotTaskCompletion(int, int, String)[2]",
+            "eachGlobalBudgetRecordsItsSpecificReason(String, long, String)[1]",
+            "eachGlobalBudgetRecordsItsSpecificReason(String, long, String)[2]",
+            "eachGlobalBudgetRecordsItsSpecificReason(String, long, String)[3]",
+            "eachGlobalBudgetRecordsItsSpecificReason(String, long, String)[4]",
+            "eventBudgetAndLegacyCompletionRemainAuditable",
+            "modelFailureTimeAndUserStopReasonsAreDurable",
+            "allAcceptedEndsAreTaskCompletionEvenOnLastAllowedRound",
+            "pausedWallTimeIsExcludedAndActiveTimePersistsAcrossRecoveryAndFork",
+            "slowFinalModelCallCountsImmediatelyAndTerminalStateCannotResume"
+          ],
+          "com.trs.studio.ScenarioDeletionIntegrationTest": [
+            "reconnectStreamsPersistedEventsInOrderUsingLastEventId",
+            "selectedWorldEntityIdsAreUsedForInitialDemoEvents",
+            "hierarchyEndpointsRequireLoginAndExposeTaskAndOutcomeRecords",
+            "demosRequireSelectedWorldAndNeverCreateWorldCopies",
+            "demoRoundLimitsAreRequiredValidatedPersistedAndEnforcedForBothDomains",
+            "deletesOnlySelectedScenarioAndPreservesRunnableHistory"
+          ],
+          "com.trs.studio.SimulationIntegrationTest": [
+            "sqliteCapabilitiesAndGraph",
+            "actionsAreAtomicIdempotentAndVisibleToNextAgent",
+            "forbiddenActionDoesNotChangeWorldAndRunsRepeatDeterministically",
+            "noOpInterventionRetryRetainsItsClockWithoutAddingASnapshot",
+            "injectedEventsAreScheduledAndVisibleOnlyInsideScope",
+            "propagationRequiresAnEnabledPathAndPreservesSimulatedEvidence",
+            "interventionPersistsItsReceiptAndRejectsAConflictingRetry",
+            "twoAgentsUseFiveRoundsOfFeedbackWithoutMutatingTemplates",
+            "failedReceiptWriteRollsBackStateSnapshotAuditAndCommandKey",
+            "failedSnapshotWriteRollsBackInterventionAndAllowsSameCommandToRetry"
+          ],
+          "com.trs.studio.Stage61GraphEvidenceTest": [
+            "usesTheHistoricalAuthorizedSnapshotAndRejectsForeignFutureAndForgedEvidence",
+            "rendersRecordedStateChangesAndLinksWithoutInventingGraphEdges"
+          ],
+          "com.trs.studio.Stage6BusinessBoundaryTest": [
+            "aProvenAnswerDoesNotEndUnfinishedWorkOrSkipTheEvaluationTick",
+            "aLateActionReachingTheServerWithACancelledLeaseCannotCommit",
+            "anAnsweredObjectiveStillWaitsForThePendingOwnerDecision",
+            "repeatedAndMergedAdmissionsKeepTheirSourceKeysAndOnlyOneModelRound",
+            "objectiveReviewRemainsAvailableWhenTheLastRequestSettlesAtTheHorizon",
+            "distinctPersistedModelTimeAndRoundLimitsStopWithoutLosingRequests",
+            "equalPriorityFollowsObservedEnqueueOrderDespiteDifferentModelLatency",
+            "sameMergeKeyDoesNotCombineDifferentPermissions",
+            "requestLimitsRejectExtraDelegationsAndActionCommitsIndependently"
+          ],
+          "com.trs.studio.Stage6WorkbenchTest": [
+            "workbenchIsReadOnlyAndReportsTheRealRunCoordinates",
+            "agentlessScenariosRequireAnActuallyEmptyAndInactiveWorld",
+            "serverPreviewDetectsDeclaredScopeConflictAndOldRunsKeepTheFrozenContract",
+            "causalTraceUsesOnlyRealCoordinatesAndNeverTraversesBeyondAFork",
+            "emptyGraphIsPersistedForReadOnlyInspectionWithoutChangingOtherRuns"
+          ],
+          "com.trs.studio.WorkbenchRuleLabelsTest": [
+            "labelsFollowFrozenRuleRevisionsAndRemainScopedToTheRun"
+          ],
+          "com.trs.studio.WorldCatalogMigrationTest": [
+            "resetIsOneTimeAndRetainsAccountsAndCredentials",
+            "v10PreservesExistingV9RunsAndTheirSnapshotAndAuditBytes",
+            "v13PreservesTheV12ReceiptsAndAcceptsSeparateRuleCommands",
+            "v11KeepsTheLegacyScenarioAndDeliveryMarkersOnDisk",
+            "v14RetainsV13FrozenRulesAndCreatesEmptyExpansionStorage"
+          ],
+          "com.trs.studio.WorldMaintenanceIntegrationTest": [
+            "templateDefaultsAndRelationsUseTheFrozenConstraintContract",
+            "builtinImportsAreIdempotentAndBothWorldsAreAvailable",
+            "authenticatedWorldEndpointsSupportUpdateCopyExportAndDeletion",
+            "editsValidateVersionGraphAndSceneReferencesAndDoNotChangeFrozenRuns"
+          ]
+        },
+        "reports": [
+          {
+            "archivePath": "maven-xml/TEST-com.trs.simulation.agent.ScopedCompletionTest.xml",
+            "sha256": "5f53cf5480585bb80e483145b474a9933f651dc4c16236ec734f7180ae4e31d1",
+            "bytes": 46366
+          },
+          {
+            "archivePath": "maven-xml/TEST-com.trs.simulation.agent.WorkerToolsTest.xml",
+            "sha256": "2e3ee3e1a38f2a0a929b097b39442e1a23c678b70aabfc821b67f5703a106863",
+            "bytes": 43125
+          },
+          {
+            "archivePath": "maven-xml/TEST-com.trs.simulation.runtime.KnowledgeTaskGatewayTest.xml",
+            "sha256": "7dc48aa380bcfb8e32fc414b65ede29a7f20519e93e70b1ad429bd281edee982",
+            "bytes": 59364
+          },
+          {
+            "archivePath": "maven-xml/TEST-com.trs.studio.ActionLibraryIntegrationTest.xml",
+            "sha256": "c095cf4fd82d9c47b2e1453b709ed0a2ede9c4bac1a91033328f4c230eb25967",
+            "bytes": 61603
+          },
+          {
+            "archivePath": "maven-xml/TEST-com.trs.studio.AgentScopeContractTest.xml",
+            "sha256": "67fb6404141dbb7bbeba029d693b22ef3136185d4c50cb0afbcf30823cdd35c1",
+            "bytes": 45739
+          },
+          {
+            "archivePath": "maven-xml/TEST-com.trs.studio.AuthIntegrationTest.xml",
+            "sha256": "65266f9ad9eb8ceb4f00643a99ed2ac4d91321fd49b812aad7285540970fca36",
+            "bytes": 61170
+          },
+          {
+            "archivePath": "maven-xml/TEST-com.trs.studio.ContinuationIntegrationTest.xml",
+            "sha256": "960a3dc6c8d83ffc0ade75fe4b441337237dfc8ec0fabb874faa27694d3d2ee7",
+            "bytes": 96801
+          },
+          {
+            "archivePath": "maven-xml/TEST-com.trs.studio.DeclarativeActionEngineTest.xml",
+            "sha256": "93c15ad9802812a61da46b6e0558583bce96cc13a3b0470a0f961bb42df8863b",
+            "bytes": 45310
+          },
+          {
+            "archivePath": "maven-xml/TEST-com.trs.studio.EventClockIntegrationTest.xml",
+            "sha256": "0bfc97f4ba61e9508cf56b4496461e98c4215f9563d55c9ff17f787594270386",
+            "bytes": 60690
+          },
+          {
+            "archivePath": "maven-xml/TEST-com.trs.studio.HierarchicalFrameworkIntegrationTest.xml",
+            "sha256": "4f8b63a02c23dba2b628ac8777157c1240be8d7c5df89479cc0b19d45c97f51e",
+            "bytes": 172458
+          },
+          {
+            "archivePath": "maven-xml/TEST-com.trs.studio.HierarchyGatewayIntegrationTest.xml",
+            "sha256": "4c29cd56fc32f84f2e3452bc6268425d7863c47d222c2bfeca34dfe17443ef88",
+            "bytes": 60778
+          },
+          {
+            "archivePath": "maven-xml/TEST-com.trs.studio.HierarchyModelContractTest.xml",
+            "sha256": "98cdafe6ee64fed33f02d19c27c63f606b13a6c7410629dad139f8da443c54a8",
+            "bytes": 122504
+          },
+          {
+            "archivePath": "maven-xml/TEST-com.trs.studio.InformationObjectActionsTest.xml",
+            "sha256": "d92a12cf74fe9934e48fec8366aef4c3ad2b7133811b795e8cab8cdf01b6398f",
+            "bytes": 44811
+          },
+          {
+            "archivePath": "maven-xml/TEST-com.trs.studio.KnowledgeExpansionTest.xml",
+            "sha256": "77fd81b43b6e7c2b6e90761d99a5c6bc9c322a5e9b3d847db8794632ab72a277",
+            "bytes": 44460
+          },
+          {
+            "archivePath": "maven-xml/TEST-com.trs.studio.KnowledgeMcpTest.xml",
+            "sha256": "0d02b851760a313b1e05b35b0be747a264f87b8df80c341a0fa7b16d7ea275cc",
+            "bytes": 44122
+          },
+          {
+            "archivePath": "maven-xml/TEST-com.trs.studio.KnowledgeRuntimeTest.xml",
+            "sha256": "6078eea3ac361c111e31f4cbad6badaa072bad98a6bf0edefe3a0f999f49637c",
+            "bytes": 60234
+          },
+          {
+            "archivePath": "maven-xml/TEST-com.trs.studio.ModelEditingIntegrationTest.xml",
+            "sha256": "6e8754dfa8e6ba82e9de0c587826fe06275778c153669df42a9772bc0bdceb91",
+            "bytes": 61299
+          },
+          {
+            "archivePath": "maven-xml/TEST-com.trs.studio.ModelKeyPersistenceTest.xml",
+            "sha256": "9d503f0f004f286c4bb90dafde5e502381f7490937dcf0374f22b1796b0c1e77",
+            "bytes": 44011
+          },
+          {
+            "archivePath": "maven-xml/TEST-com.trs.studio.ObjectActionRuntimeIntegrationTest.xml",
+            "sha256": "fd5dcbe30ee9080063ced51ec5225e9972b6ed45f5185717dfc916065068a9a8",
+            "bytes": 46426
+          },
+          {
+            "archivePath": "maven-xml/TEST-com.trs.studio.ObjectiveCoverageTest.xml",
+            "sha256": "45b629e0df533fc97fc05bdeefc6555927203aa63242b81e2f33e01e52c73ad1",
+            "bytes": 44453
+          },
+          {
+            "archivePath": "maven-xml/TEST-com.trs.studio.ObjectiveGraphQueryTest.xml",
+            "sha256": "26f56017add69f4f81688303b3e387d628ada74762f67d58ae84df4d5ef62871",
+            "bytes": 44898
+          },
+          {
+            "archivePath": "maven-xml/TEST-com.trs.studio.ObjectOwnedRelationActionsTest.xml",
+            "sha256": "314ac65bb94959b69102acdf9cd0f255e6298c2d5628b5ee9a914cf87350db85",
+            "bytes": 44837
+          },
+          {
+            "archivePath": "maven-xml/TEST-com.trs.studio.ReviewerStage6AuthorityTest.xml",
+            "sha256": "be67c52d6a3504cc125790518c7796143619f18822e04372639dd6befc401299",
+            "bytes": 70528
+          },
+          {
+            "archivePath": "maven-xml/TEST-com.trs.studio.ReviewerStage6RequestTest.xml",
+            "sha256": "c51aab9efc21162da1c198da3b9579c570e1c5229aeea9fd13546f4c37d0f647",
+            "bytes": 94393
+          },
+          {
+            "archivePath": "maven-xml/TEST-com.trs.studio.RulePropagationIntegrationTest.xml",
+            "sha256": "dd391c6cd6cc6231dafd4b36c3d2fd8dcf3e2c6365ce7f1f2ebc9fa02bd1b57b",
+            "bytes": 73489
+          },
+          {
+            "archivePath": "maven-xml/TEST-com.trs.studio.RunDeletionIntegrationTest.xml",
+            "sha256": "593ea3f4f7ef27b71997fa7535d321ab6dbbd571d12b6f19a44196330c4fd3d1",
+            "bytes": 58095
+          },
+          {
+            "archivePath": "maven-xml/TEST-com.trs.studio.RunTerminationIntegrationTest.xml",
+            "sha256": "0541b22511272f63d778797e9d4af50a4ee4003041d309c96c0ad5acedd24bb5",
+            "bytes": 61347
+          },
+          {
+            "archivePath": "maven-xml/TEST-com.trs.studio.ScenarioDeletionIntegrationTest.xml",
+            "sha256": "8118fb1a58fb19a6f216171317b6f3adfbc0a502118b2e1c010491ba2cba867d",
+            "bytes": 77751
+          },
+          {
+            "archivePath": "maven-xml/TEST-com.trs.studio.SimulationIntegrationTest.xml",
+            "sha256": "ee6c700f9993651fc9afe763bc65cb05643a0829da6fbae77401304e512c6001",
+            "bytes": 46619
+          },
+          {
+            "archivePath": "maven-xml/TEST-com.trs.studio.Stage61GraphEvidenceTest.xml",
+            "sha256": "1110259f9bf3af3d99e1046a7c75d5336e4181ef894eac87370ad15407082521",
+            "bytes": 44188
+          },
+          {
+            "archivePath": "maven-xml/TEST-com.trs.studio.Stage6BusinessBoundaryTest.xml",
+            "sha256": "15a3e91518972ace66e1b0f0587dd209a5aac70b9cf46ccacb38ef4ab4041c8b",
+            "bytes": 141185
+          },
+          {
+            "archivePath": "maven-xml/TEST-com.trs.studio.Stage6WorkbenchTest.xml",
+            "sha256": "2714767d4ace7645a5683f944e4e4a31acdde6ee26e66dbb3073237e4924700c",
+            "bytes": 44589
+          },
+          {
+            "archivePath": "maven-xml/TEST-com.trs.studio.WorkbenchRuleLabelsTest.xml",
+            "sha256": "6447881b86ea33ab4c71ddce559b304fe2e5533ed89d23671454f15dcc00a61d",
+            "bytes": 44017
+          },
+          {
+            "archivePath": "maven-xml/TEST-com.trs.studio.WorldCatalogMigrationTest.xml",
+            "sha256": "d8468355b0baaaae7789341b40269e4c4be5bb58d1882e54322e3381d575e1b4",
+            "bytes": 95865
+          },
+          {
+            "archivePath": "maven-xml/TEST-com.trs.studio.WorldMaintenanceIntegrationTest.xml",
+            "sha256": "3b6e9be7d945a31abd72acddd859d7d407b08a40fdee4ffcd0941680a82a50a7",
+            "bytes": 52250
+          }
+        ]
+      },
+      {
+        "label": "Spotless",
+        "command": "Spotless:check bound in Maven verify for root/common/app/bootstart",
+        "exitCode": 0,
+        "evidence": [
+          {
+            "archivePath": "maven.log",
+            "sha256": "31aabe432b5769c0c9b4a9ccef9606699af691b6a384e0d565065c4a2080add0",
+            "bytes": 707716
+          }
+        ],
+        "modulesChecked": 4
+      },
+      {
+        "label": "Architecture",
+        "command": "python -B docs/development/acceptance/stage-06/resolution-evidence/architecture.py with JDK21 jdeps",
+        "exitCode": 0,
+        "evidence": [
+          {
+            "archivePath": "architecture.log",
+            "sha256": "5a5b8da3369571ca0d4dcca8c8623dd9328c989eb69f899b8e389d21fdc7d532",
+            "bytes": 160
+          },
+          {
+            "archivePath": "architecture.exit",
+            "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+            "bytes": 3
+          }
+        ],
+        "compiledDependencies": {
+          "common": [],
+          "app": [
+            "common"
+          ],
+          "bootstart": [
+            "app"
+          ]
+        }
+      },
+      {
+        "label": "Frontend locked install",
+        "command": "frontend: pnpm install --offline --frozen-lockfile",
+        "exitCode": 0,
+        "evidence": [
+          {
+            "archivePath": "install.log",
+            "sha256": "5e0a30d4fe3128a95b5f6b0d342d3ef864a66511983a41aa5e7f686de647c2dc",
+            "bytes": 1034
+          },
+          {
+            "archivePath": "install.exit",
+            "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+            "bytes": 3
+          }
+        ]
+      },
+      {
+        "label": "Vitest full run",
+        "command": "frontend: pnpm test --reporter=junit --outputFile=<evidence>/vitest.xml",
+        "exitCode": 0,
+        "evidence": [
+          {
+            "archivePath": "vitest.log",
+            "sha256": "eb8c8c1d062cc2b2e3006ad8affe7637845245ffe9e00970999ca431809d700b",
+            "bytes": 211
+          },
+          {
+            "archivePath": "vitest.exit",
+            "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+            "bytes": 3
+          }
+        ],
+        "counts": {
+          "tests": 116,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "methodInventory": {
+          "src/Actions.test.ts": [
+            "creates, validates, previews and publishes a manual CEL draft, then explicitly binds its revision",
+            "labels simulated generation and saves it as a draft without publishing or binding",
+            "confirms deleting a draft in a dialog and sends its edit version only after confirmation"
+          ],
+          "src/agentPresentation.test.ts": [
+            "localizes the names and goals used by existing two-agent scenarios",
+            "localizes the bank demo role without changing persisted definitions",
+            "localizes the risk demo role without changing persisted definitions",
+            "localizes the investigation demo role without changing persisted definitions",
+            "localizes the propagation demo role without changing persisted definitions",
+            "localizes the response demo role without changing persisted definitions",
+            "localizes the evaluation demo role without changing persisted definitions",
+            "keeps custom names and goals intact instead of guessing their meaning from an agent ID"
+          ],
+          "src/App.test.ts": [
+            "studio authentication > switches language and preserves login/logout",
+            "studio authentication > shows credential failures"
+          ],
+          "src/EntityDetails.test.ts": [
+            "shows object state and type-owned action contract, ignoring other types",
+            "explains parameter sourceId and keeps unknown fields visible",
+            "explains parameter destinationId and keeps unknown fields visible",
+            "explains parameter customValue and keeps unknown fields visible",
+            "explains SET_REVIEWED in Chinese without changing the technical definition",
+            "explains READ_ONLY in Chinese without changing the technical definition",
+            "explains EXPOSE_ENTITY in Chinese without changing the technical definition",
+            "explains DISABLE_SYNC_TO in Chinese without changing the technical definition",
+            "filters capabilities by object and never presents live availability as historical state"
+          ],
+          "src/EventDetails.test.ts": [
+            "shows the server reason, conclusion scope and remediation of a deferred proof",
+            "labels rule work and displays its frozen revision and cause",
+            "shows readable objective conclusions while preserving the original event",
+            "labels a fallback round review as an execution summary and shows its counts",
+            "shows the specific runtime diagnosis for a recorded model timeout",
+            "shows logical clock jumps separately from committed graph versions",
+            "explains the actor, owner, related object and verdict while preserving raw data in a closed disclosure",
+            "distinguishes a proposal, a rejected action and a read-only analysis without claiming a committed change",
+            "renders changes from the event snapshots, not from the current live state",
+            "describes disabled relationships, bank balances and newly created transactions",
+            "explains budget exhaustion and preserves unknown event kinds without inventing success",
+            "does not recover parameters or explanations from a later or unrelated proposal",
+            "uses custom names and conditions and never assumes a revised analysis Action is read-only"
+          ],
+          "src/graphEvidence.test.ts": [
+            "keeps ambiguous edges separate from confirmed steps and follows the selected parallel optimum",
+            "scales metric nodes by observed scores without highlighting inferred incident edges"
+          ],
+          "src/GraphEvidenceWorkbench.test.ts": [
+            "automatically selects a valid final citation but respects clear and manual selection through later events"
+          ],
+          "src/HierarchyTrace.test.ts": [
+            "renders task hierarchy and distinguishes a finished run from failed business effects",
+            "hides future task results and outcome while replaying an earlier event",
+            "uses object names and business terms in findings and next steps",
+            "uses Chinese execution-record summaries for older English reports and keeps original text collapsed"
+          ],
+          "src/KnowledgeWorkbench.test.ts": [
+            "requires a real server preview and explicit approval and disables approval after the graph version changes"
+          ],
+          "src/Models.test.ts": [
+            "model configuration > saves settings, clears secret input, and tests the saved model",
+            "simulated model mode > creates an explicitly labelled local model without credentials",
+            "saved models > shows saved models below mock controls and edits in place without exposing a secret",
+            "saved models > does not lose a newly saved model when the initial list request completes late",
+            "saved models > keeps the editor and original saved entry when an update fails"
+          ],
+          "src/ObjectActions.test.ts": [
+            "shows the server business label in the scoped intervention form and sends its original code",
+            "supports bank scalar parameters and typed custom values instead of treating every field as an object selector",
+            "submits REVOKE_SHARING on its owner object with a selected related object",
+            "submits DISABLE_SYNC on its owner object with a selected related object",
+            "submits typed object actions with engine version and empty parameters in en",
+            "submits typed object actions with engine version and empty parameters in zh",
+            "uses engine-provided propagation sources and rechecks availability after state updates",
+            "disables object decisions during requests and hides lifecycle control after the agent ends"
+          ],
+          "src/ObjectiveFields.test.ts": [
+            "previews the server contract using the current world without drafting conditions or persisting a scenario"
+          ],
+          "src/playback.test.ts": [
+            "durable event playback > deduplicates SSE reconnects, sorts sequences and restores version without actions"
+          ],
+          "src/RuleManager.test.ts": [
+            "validates, previews without saving, then saves and publishes a rule draft"
+          ],
+          "src/Rules.test.ts": [
+            "prepares a REQUEST_AGENT draft while server validation remains authoritative"
+          ],
+          "src/RunDeletion.test.ts": [
+            "confirms deletion in a popup and selects the remaining run in en",
+            "confirms deletion in a popup and selects the remaining run in zh",
+            "keeps the dialog on branch conflicts and prevents duplicate submissions",
+            "clears state when the last run is deleted",
+            "falls back to an existing run when the page URL still refers to a deleted run"
+          ],
+          "src/RunStudio.test.ts": [
+            "shows readable key events and related objects, retaining all-event playback without computation",
+            "shows the engine verdict and the master’s cited evidence only at their recorded replay positions",
+            "keeps an empty read-only run accessible for replay without offering simulation controls",
+            "historical playback > explains terminal status BUDGET_EXHAUSTED with reason MAX_RUNTIME",
+            "historical playback > explains terminal status COMPLETED with reason ALL_AGENTS_ENDED",
+            "historical playback > explains terminal status COMPLETED with reason null",
+            "historical playback > uses engine-provided object actions and refreshes their state after manual execution",
+            "historical playback > seeks persisted history without triggering computation",
+            "backfills a stream gap and ignores duplicate or foreign events without overwriting historical playback"
+          ],
+          "src/SimulationWorkbench.test.ts": [
+            "keeps both product routes and accepts a workbench run deep link",
+            "opens the five workbench regions read-only on entry and restores collapsible panes",
+            "discards a replay response and stream messages from a previously selected run",
+            "preserves a historical cursor while the same stream receives live events",
+            "loads the chosen track event at its exact sequence without letting filters move the cursor",
+            "opens a real zero-version empty snapshot, and surfaces a missing explicit run",
+            "reconnects on browser network recovery even if the old stream stays open behind a proxy",
+            "reopens a closed stream at the last actual sequence and cancels retries when leaving"
+          ],
+          "src/workbenchEvolution.test.ts": [
+            "workbench evolution > keeps five distinct event tracks and separates scheduling from delivery",
+            "workbench evolution > marks additions and removals on the side that actually contains the element",
+            "workbench evolution > does not guess missing endpoints or attach candidates using coincident local IDs"
+          ],
+          "src/WorkbenchLabels.test.ts": [
+            "identifies the entity selected in the current or historical object view",
+            "keeps the frozen contract status separately readable from the explanation",
+            "shows only the matching frozen revision name for the selected event"
+          ],
+          "src/workbenchPresentation.test.ts": [
+            "workbench state presentation > uses exact persisted property values with separate status families",
+            "workbench state presentation > does not infer operational state from a name, arbitrary prose or another property",
+            "workbench state presentation > extracts changed business fields without discarding zero, false or null",
+            "workbench state presentation > keeps relationship updates and attachments distinct from absent-side values"
+          ],
+          "src/Workspace.test.ts": [
+            "opens a READ_ONLY run with the appropriate initialization",
+            "opens a PAUSED run with the appropriate initialization",
+            "explicitly grants selected custom world Actions to the primary default agent",
+            "binds a published rule using the strict event contract",
+            "loads editable roles and outcome rules without losing the selected model or hierarchy",
+            "generates editable objective conditions and saves the edited rules with the natural-language goal",
+            "demos use existing worlds > requires a world and sends its ID without importing another world",
+            "demos use existing worlds > enables only the matching bank demo for a bank world",
+            "demos use existing worlds > explains where to create a world when none exist",
+            "validates integer round limits in both creation forms in zh",
+            "validates integer round limits in both creation forms in en",
+            "keeps all legacy destinations, adds the workbench before the studio, and confines demo controls",
+            "scenario deletion > confirms or cancels deletion in en",
+            "scenario deletion > confirms or cancels deletion in zh",
+            "scenario deletion > blocks repeated deletion and retains the scenario on failure",
+            "scenario deletion > focuses the cancel button, traps Tab and closes with Escape without deleting"
+          ],
+          "src/Worlds.test.ts": [
+            "world maintenance > shows type-owned action contracts and preserves them when editing graph data",
+            "world maintenance > filters worlds, views their graph and protects the initial worlds",
+            "world maintenance > updates a world in place with its current version",
+            "world maintenance > keeps input on update failure and validates JSON before sending",
+            "world maintenance > creates a world from editable initial data and copies worlds independently",
+            "world maintenance > confirms deletion in a popup and retains the world when referenced",
+            "world maintenance > imports JSON into the editor for review before creating a new world",
+            "world maintenance > exports a selected world as a reusable JSON download"
+          ]
+        },
+        "reports": [
+          {
+            "archivePath": "vitest-xml/vitest.xml",
+            "sha256": "db739a1329a6cf05c4090c987889d2fde99f7190bc94423322f4109a1967e68c",
+            "bytes": 25621
+          }
+        ]
+      },
+      {
+        "label": "Frontend production build",
+        "command": "frontend: pnpm build",
+        "exitCode": 0,
+        "evidence": [
+          {
+            "archivePath": "build.log",
+            "sha256": "65d02c96247b93846dd0b261737f70d85d18a88f15f3d3528cb7e3683329fa0d",
+            "bytes": 1244
+          },
+          {
+            "archivePath": "build.exit",
+            "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+            "bytes": 3
+          }
+        ]
+      },
+      {
+        "label": "Historical originals and typed proofs",
+        "command": "python -B review-fixtures/stage-06/run-historical-proof.py --output <isolated output>; tested baseline dist, isolated Chromium, same Maven offline cache",
+        "exitCode": 0,
+        "evidence": [
+          {
+            "archivePath": "history.log",
+            "sha256": "f7cfed051b0246dc7864d23c1f603b864b4b42256a1f305a6ff5cc8ac0567be8",
+            "bytes": 934519
+          },
+          {
+            "archivePath": "history.exit",
+            "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+            "bytes": 3
+          },
+          {
+            "archivePath": "history/original-junit.log",
+            "sha256": "ff2b833e317d27cef74b495f664db4888b5d44d4985a600b8529b6fcc12e5d40",
+            "bytes": 780207
+          },
+          {
+            "archivePath": "history/support-junit.log",
+            "sha256": "086d9f4cf7c08eb207c890d670dc8c5c10978ab5e658d820a1c11b2731152d0e",
+            "bytes": 88454
+          },
+          {
+            "archivePath": "history/typed-junit.log",
+            "sha256": "4170de0acf64c087717889fd76d104ce6b961a1ffe8d9f5a6905569ad427feda",
+            "bytes": 56008
+          },
+          {
+            "archivePath": "history/assertions.json",
+            "sha256": "c7c6941d3762fcd0110a4d0273578b996d1600c2ab4685f2e582c4f68f8ab4ca",
+            "bytes": 6290
+          },
+          {
+            "archivePath": "history/measurements.json",
+            "sha256": "7e1acc7a985282774dbc4281d60bfb0a67a9884e654061bcb3c3c4cbad977ea2",
+            "bytes": 63464
+          }
+        ],
+        "original": {
+          "counts": {
+            "tests": 110,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "methodInventory": {
+            "com.trs.simulation.runtime.ReviewerStage5ProofTest": [
+              "matchingPointLookupIsEnoughAndStaleOrUnrelatedProofIsRejected"
+            ],
+            "com.trs.studio.ReviewerQueryObjectiveTest": [
+              "exposesObjectBoundLeakSchemasAndBlocksMalformedCallsBeforeExecution",
+              "pausingANestedNetworkRequestCancelsTheWholeTaskTree",
+              "draftsLeakConditionsAndChecksFinalModelCitationsThroughTheProviderProtocol",
+              "preservesCommittedActionsAndEvaluatesTheHorizonWhenTheMasterOmitsItsStructuredReport",
+              "endsAnEvidenceBackedTextObjectiveAndReviewsHistorySeparatelyFromFinalState",
+              "configuredModelDelegatesAndReceivesQueryFeedbackWithConcurrencyOne",
+              "routesAUserObjectiveAndReusesOnlyCurrentGraphEvidenceAcrossRounds"
+            ],
+            "com.trs.studio.ReviewerStage2CommitTest": [
+              "finalDiffDistinguishesNullFromMissingAndTreatsNumericRepresentationsAsEqual",
+              "auditWriteFailureRollsBackSnapshotAndReceiptThenSameKeyCanRetry"
+            ],
+            "com.trs.studio.ReviewerStage2EvidenceTest": [
+              "completeSearchWithUnreturnedTiesIsInsufficientForObjective",
+              "explicitIdentityMatchesAcrossUnrelatedEvents"
+            ],
+            "com.trs.studio.ReviewerStage2OntologyTest": [
+              "legalLegacyTransferAtTemplateBalanceBoundaryStillExecutes",
+              "checksDefaultsRangeExactTypeImmutabilityUnknownAndCardinality"
+            ],
+            "com.trs.studio.ReviewerStage2VisibilityTest": [
+              "explicitTaskScopeDoesNotReintroduceDerivedTransaction",
+              "unknownHistoricalScopeAndHiddenNestedReferencesStayRestricted"
+            ],
+            "com.trs.studio.ReviewerStage3EvaluationTest": [
+              "horizonStopsWithFutureWorkWhileEmptyQueueIsQuiescent",
+              "anAnswerCannotBypassConfiguredTimeAndFutureWorkRemainsExplicit",
+              "conditionFailureAndEvaluationErrorAreDistinctDurableVerdicts",
+              "refusesConflictingPolicyAndFreezesPerRunCutoffAcrossScenarioEdits"
+            ],
+            "com.trs.studio.ReviewerStage3PauseTest": [
+              "pausePreventsLateWriteAndResumeContinuesTheUndoneWork"
+            ],
+            "com.trs.studio.ReviewerStage3RecoveryTest": [
+              "recoversDeliveryTransactionAndForksCorrectClockAndPendingQueue",
+              "replaysInterruptedReasoningWhenDeliveryAndStepKeyHaveAlreadyCommitted"
+            ],
+            "com.trs.studio.ReviewerStage3SchedulerTest": [
+              "workBudgetStopsAtSameTimeAndLegacyStillUsesRounds",
+              "drainsSameTimeAndJumpsWithoutEmptyRounds",
+              "clockIsUnaffectedByInFlightModelAndStopCancelsItsCommit"
+            ],
+            "com.trs.studio.ReviewerStage3TerminationFlowTest": [
+              "sdkAnswerIsRevalidatedAfterAnActionAndWaitsForRequiredWork(boolean)[1]",
+              "sdkAnswerIsRevalidatedAfterAnActionAndWaitsForRequiredWork(boolean)[2]"
+            ],
+            "com.trs.studio.ReviewerStage4ManagementTest": [
+              "validatesParametersAndRejectsExternalSystemRuleOrigin",
+              "draftsValidatePreviewAndPublishWithoutEditingFrozenRuns"
+            ],
+            "com.trs.studio.ReviewerStage4ObjectiveFlowTest": [
+              "sdkAnswerIsRevalidatedAfterAnActionAndWaitsForRequiredWork(boolean)[1]",
+              "sdkAnswerIsRevalidatedAfterAnActionAndWaitsForRequiredWork(boolean)[2]"
+            ],
+            "com.trs.studio.ReviewerStage4PropagationTest": [
+              "configuredHorizonLeavesRequiredFutureRuleWorkVisible",
+              "backupEdgeDirectionAndBindingsHaveIndependentControls",
+              "deterministicDeviceChainRunsWithoutModelsAndRetainsExplicitCausality"
+            ],
+            "com.trs.studio.ReviewerStage4RecoveryTest": [
+              "pauseAtDepthFanoutAndSameTickBudgetRetainsWork",
+              "ruleResponsesWithEquivalentNumericParametersUseOneWorkAndOneReceipt",
+              "branchBudgetsPreserveFiniteWorkAndLimitCrossObjectCycles",
+              "sameHistoricalCheckpointWithOneBackupProducesTheExpectedCounterfactual",
+              "forksBeforeMatchAfterMatchAndAfterEffectWithIndependentState",
+              "failuresRollbackMatchAndAutomaticCommitThenExactRedeliveryIsIdempotent",
+              "sameTickFifteenExternalEntriesAndRulesKeepTheirDeterministicOrder"
+            ],
+            "com.trs.studio.ReviewerStage4RuleSafetyTest": [
+              "validationAndPureEvaluationEnforceDeclaredTypesBudgetsAndRange",
+              "equivalentNumericRelationPropertyIsNotAStateChange",
+              "beforeExecutionRechecksBackupAndKeepsParentAction",
+              "noOpAndRejectedActionDoNotAdvanceVersionOrQueueMoreWork",
+              "initializationReplayAndImportedSourceDoNotPropagate"
+            ],
+            "com.trs.studio.ReviewerStage5AuthorityTest": [
+              "frozenReadWriteAndExplicitTaskIntersectionAgree",
+              "revokePersistsAcrossNoOpReimportAndHistoryKeepsEarlierScope",
+              "workerUsesApprovalWithoutWideningAnExplicitTaskScope"
+            ],
+            "com.trs.studio.ReviewerStage5BranchRepairTest": [
+              "beforeAndAfterForkAndReimportPreserveSourceAndValues"
+            ],
+            "com.trs.studio.ReviewerStage5EvidenceTest": [
+              "cachedGraphResultAndCitationExpireOnNoOpCoverageRevision",
+              "keepsCurrenciesSeparateAndProvenanceAuditable"
+            ],
+            "com.trs.studio.ReviewerStage5ExecutedProofTest": [
+              "scopedObjective(Sample)[1]",
+              "scopedObjective(Sample)[2]",
+              "scopedObjective(Sample)[3]",
+              "scopedObjective(Sample)[4]",
+              "scopedObjective(Sample)[5]",
+              "scopedObjective(Sample)[6]",
+              "scopedObjective(Sample)[7]",
+              "scopedObjective(Sample)[8]",
+              "scopedObjective(Sample)[9]",
+              "scopedObjective(Sample)[10]",
+              "scopedObjective(Sample)[11]",
+              "scopedObjective(Sample)[12]",
+              "scopedObjective(Sample)[13]",
+              "scopedObjective(Sample)[14]",
+              "scopedObjective(Sample)[15]",
+              "scopedObjective(Sample)[16]",
+              "scopedObjective(Sample)[17]",
+              "scopedObjective(Sample)[18]",
+              "scopedObjective(Sample)[19]"
+            ],
+            "com.trs.studio.ReviewerStage5GlobalClaimTest": [
+              "aLocalSearchCannotCompleteAnExternalGlobalObjective"
+            ],
+            "com.trs.studio.ReviewerStage5ImportTest": [
+              "keepsSeparateProviderIdentitiesAndEnforcesTotalLimit",
+              "rejectsInvalidBatchAndRollsBackWhenReceiptCannotCommit",
+              "fixedTransferAndTwoImportsKeepEditedBalanceAndDisabledRelationship"
+            ],
+            "com.trs.studio.ReviewerStage5McpContractTest": [
+              "mapsOnlyConfiguredReadsAndPreservesStructuredScope",
+              "redirectAndProtocolSizeAreRefusedByLocalAdapter"
+            ],
+            "com.trs.studio.ReviewerStage5NaturalScopeTest": [
+              "scopedObjective(Sample)[1]",
+              "scopedObjective(Sample)[2]",
+              "scopedObjective(Sample)[3]",
+              "scopedObjective(Sample)[4]",
+              "scopedObjective(Sample)[5]",
+              "scopedObjective(Sample)[6]",
+              "scopedObjective(Sample)[7]",
+              "scopedObjective(Sample)[8]",
+              "scopedObjective(Sample)[9]",
+              "scopedObjective(Sample)[10]",
+              "scopedObjective(Sample)[11]",
+              "scopedObjective(Sample)[12]",
+              "scopedObjective(Sample)[13]",
+              "scopedObjective(Sample)[14]"
+            ],
+            "com.trs.studio.ReviewerStage5ProviderTest": [
+              "otherWriteCompletesWhileExternalIoWaitsAndInvalidatesResult",
+              "candidateIsBoundToRunOwnerAndExpiry",
+              "fixedReadDoesNotChangeGraphAndDescribesIncompleteAndEmptyScopes",
+              "reservesBoundedCallsAndRefusesExcessiveResult"
+            ],
+            "com.trs.studio.ReviewerStage5RankingDomainTest": [
+              "scopedObjective(Sample)[1]",
+              "scopedObjective(Sample)[2]",
+              "scopedObjective(Sample)[3]",
+              "scopedObjective(Sample)[4]",
+              "scopedObjective(Sample)[5]",
+              "scopedObjective(Sample)[6]"
+            ],
+            "com.trs.studio.ReviewerStage5ReplayTest": [
+              "forkUsesHistoricalIdentitySourceAndPermissionsWithoutExternalRead",
+              "forkRetainsFieldProvenanceForInheritedSimulatedWrite"
+            ],
+            "com.trs.studio.ReviewerStage5ScopeMatrixTest": [
+              "externalPartialCoverageIsNotProofAndLocalCompletenessRemainsAvailable",
+              "objectiveBoundaryUsesEvidenceScopeRatherThanTheClock(String)[1]",
+              "objectiveBoundaryUsesEvidenceScopeRatherThanTheClock(String)[2]",
+              "objectiveBoundaryUsesEvidenceScopeRatherThanTheClock(String)[3]"
+            ],
+            "com.trs.studio.ReviewerStage5TimingTest": [
+              "sdkAnswerIsRevalidatedAfterAnActionAndWaitsForRequiredWork(boolean)[1]",
+              "sdkAnswerIsRevalidatedAfterAnActionAndWaitsForRequiredWork(boolean)[2]"
+            ]
+          },
+          "reports": [
+            {
+              "archivePath": "history/original-junit-xml/TEST-com.trs.simulation.runtime.ReviewerStage5ProofTest.xml",
+              "sha256": "d02b278fec256a7fbafdeedd48f3e8873e5cc78638344cda505026463202ec18",
+              "bytes": 59557
+            },
+            {
+              "archivePath": "history/original-junit-xml/TEST-com.trs.studio.ReviewerQueryObjectiveTest.xml",
+              "sha256": "6c47ea281a96e156107f8ff2c59b76d17265016aa7933a8d301c8f19e65a1a9c",
+              "bytes": 131530
+            },
+            {
+              "archivePath": "history/original-junit-xml/TEST-com.trs.studio.ReviewerStage2CommitTest.xml",
+              "sha256": "19f2541f8aea1e8840766870edcb6757c80c2908cb725136ebf05fc958a6a089",
+              "bytes": 45443
+            },
+            {
+              "archivePath": "history/original-junit-xml/TEST-com.trs.studio.ReviewerStage2EvidenceTest.xml",
+              "sha256": "19e96aa319c78861f783e1a4646086ca71301f1d265cd7083a153c9a37abc251",
+              "bytes": 44100
+            },
+            {
+              "archivePath": "history/original-junit-xml/TEST-com.trs.studio.ReviewerStage2OntologyTest.xml",
+              "sha256": "0898d6f142f9ca6f9eb9e21a6a4b0aab0aa5f67778cf9192acdcda3eb0591770",
+              "bytes": 44117
+            },
+            {
+              "archivePath": "history/original-junit-xml/TEST-com.trs.studio.ReviewerStage2VisibilityTest.xml",
+              "sha256": "7e3eb27c14a6e65b92b52c5a4b281c6608fa2f083a5e6b8e782088c318cfd7d3",
+              "bytes": 44120
+            },
+            {
+              "archivePath": "history/original-junit-xml/TEST-com.trs.studio.ReviewerStage3EvaluationTest.xml",
+              "sha256": "72246cf04ce775cd5a6dc7e5214b164712ceacec23d27d184d444041d7122e37",
+              "bytes": 60426
+            },
+            {
+              "archivePath": "history/original-junit-xml/TEST-com.trs.studio.ReviewerStage3PauseTest.xml",
+              "sha256": "66745faa2be69d54722ea9ccf72a2390bb974bbd5e04163096ce2879c173b145",
+              "bytes": 45626
+            },
+            {
+              "archivePath": "history/original-junit-xml/TEST-com.trs.studio.ReviewerStage3RecoveryTest.xml",
+              "sha256": "60278e8cf4faf67722ba3e811783e3c086a249bf9362aafe9c4d4c43f9920a69",
+              "bytes": 45817
+            },
+            {
+              "archivePath": "history/original-junit-xml/TEST-com.trs.studio.ReviewerStage3SchedulerTest.xml",
+              "sha256": "8af32c4186ae64ee10d50c1fc85be73f69dde22125f1b6c047e9b1cea1bf781a",
+              "bytes": 45929
+            },
+            {
+              "archivePath": "history/original-junit-xml/TEST-com.trs.studio.ReviewerStage3TerminationFlowTest.xml",
+              "sha256": "f074d01e95bc1e8a22be8d797c4fd287f5de16b3ea6da6019be003adb6ca3f39",
+              "bytes": 72866
+            },
+            {
+              "archivePath": "history/original-junit-xml/TEST-com.trs.studio.ReviewerStage4ManagementTest.xml",
+              "sha256": "eb7308b9a012f1bffb498a2b7d343168e3e33a1844cd13809280ee298e7616b6",
+              "bytes": 48428
+            },
+            {
+              "archivePath": "history/original-junit-xml/TEST-com.trs.studio.ReviewerStage4ObjectiveFlowTest.xml",
+              "sha256": "674dfa24bd868902980a745354e50585fee48cf181109ab29c5f77a69099c7f0",
+              "bytes": 57407
+            },
+            {
+              "archivePath": "history/original-junit-xml/TEST-com.trs.studio.ReviewerStage4PropagationTest.xml",
+              "sha256": "e060d67d615f286f2a36f456237a74852a6e48c336d84367594c483853c76e1a",
+              "bytes": 101671
+            },
+            {
+              "archivePath": "history/original-junit-xml/TEST-com.trs.studio.ReviewerStage4RecoveryTest.xml",
+              "sha256": "5bcb4b9b5b3f89e76cd4e5d509cd05f2cb2f32d2ceda7c11abcfc7fb93162a91",
+              "bytes": 305426
+            },
+            {
+              "archivePath": "history/original-junit-xml/TEST-com.trs.studio.ReviewerStage4RuleSafetyTest.xml",
+              "sha256": "3986943c5592ec5e086a8b3f69671393106882ab31dd966eacbc1897b5e54a9a",
+              "bytes": 73603
+            },
+            {
+              "archivePath": "history/original-junit-xml/TEST-com.trs.studio.ReviewerStage5AuthorityTest.xml",
+              "sha256": "4c58542d79db3e3989c1c9fe298995878abb2d3e9db14e5ae56368f78db7c809",
+              "bytes": 63512
+            },
+            {
+              "archivePath": "history/original-junit-xml/TEST-com.trs.studio.ReviewerStage5BranchRepairTest.xml",
+              "sha256": "765c5e02dd682f76ffcf8b18dce297c3472da3bf28191de9b5111bb3bb7a818a",
+              "bytes": 44309
+            },
+            {
+              "archivePath": "history/original-junit-xml/TEST-com.trs.studio.ReviewerStage5EvidenceTest.xml",
+              "sha256": "2e9680c4707b7dc21352fbfe87303bd2baf3ae9e264c33d9f4a7070e9ab76670",
+              "bytes": 47189
+            },
+            {
+              "archivePath": "history/original-junit-xml/TEST-com.trs.studio.ReviewerStage5ExecutedProofTest.xml",
+              "sha256": "fdc0fce5e262a9c3e97d150435a501bff120192c43b6e56c30e2b322d591a453",
+              "bytes": 131710
+            },
+            {
+              "archivePath": "history/original-junit-xml/TEST-com.trs.studio.ReviewerStage5GlobalClaimTest.xml",
+              "sha256": "c584f1c7687b5d5588e3e879a97908a8d6d990b7bfccb4053df725032bf7bc06",
+              "bytes": 49828
+            },
+            {
+              "archivePath": "history/original-junit-xml/TEST-com.trs.studio.ReviewerStage5ImportTest.xml",
+              "sha256": "51e9c01f5fca22b60d492b5579372969c3e8d1e88917c4ef6da3784ac7c6aecc",
+              "bytes": 47306
+            },
+            {
+              "archivePath": "history/original-junit-xml/TEST-com.trs.studio.ReviewerStage5McpContractTest.xml",
+              "sha256": "72288e9b5d3a9c626fa6f5a3c300ae7ac4ffc33ad6bcb0bc635f790185ab8eac",
+              "bytes": 44921
+            },
+            {
+              "archivePath": "history/original-junit-xml/TEST-com.trs.studio.ReviewerStage5NaturalScopeTest.xml",
+              "sha256": "e0c74436431d1ecbadd0c63f50abbcaca80ac67a3a7f47f10cc489843e703a71",
+              "bytes": 109198
+            },
+            {
+              "archivePath": "history/original-junit-xml/TEST-com.trs.studio.ReviewerStage5ProviderTest.xml",
+              "sha256": "3fac8beb8a48f4524bc840fc18a23502ea4d9c6809a6e3ef1e9f10f35d08b1d7",
+              "bytes": 46788
+            },
+            {
+              "archivePath": "history/original-junit-xml/TEST-com.trs.studio.ReviewerStage5RankingDomainTest.xml",
+              "sha256": "24b069f76d1d12f9ed8b2621a0854383ea76657a0eadc29778b4d07cffdfef36",
+              "bytes": 73077
+            },
+            {
+              "archivePath": "history/original-junit-xml/TEST-com.trs.studio.ReviewerStage5ReplayTest.xml",
+              "sha256": "a99d53c181c5881754218110aa894cfc82e258d9317c3e7658201a62ea5ffc5f",
+              "bytes": 48657
+            },
+            {
+              "archivePath": "history/original-junit-xml/TEST-com.trs.studio.ReviewerStage5ScopeMatrixTest.xml",
+              "sha256": "4aeb2017500ebf3c6933f7e99acbb3951d81bc61e0149897cd2ca982fb849831",
+              "bytes": 59374
+            },
+            {
+              "archivePath": "history/original-junit-xml/TEST-com.trs.studio.ReviewerStage5TimingTest.xml",
+              "sha256": "92a742eccdb44753304d39c52c8e15d74ed59905da9264cb3cc167e646700dd8",
+              "bytes": 71510
+            }
+          ]
+        },
+        "typed": {
+          "counts": {
+            "tests": 36,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "methodInventory": {
+            "com.trs.studio.ReviewerStage6HistoricalProofTest": [
+              "checks_g_11_observed",
+              "checks_s6_20_expire_after_restart",
+              "checks_s6_21_fork_before_import",
+              "checks_s6_19_pause_while_reasoning",
+              "checks_e2e_k_historical_verbatim_endpoint_domains_6",
+              "checks_s6_37_bank_one_cent_idempotency",
+              "checks_e2e_o_real_jvm_restart",
+              "checks_s6_21_fork_after_import",
+              "checks_s6_38_historical_regression",
+              "checks_s6_21_fork_after_request",
+              "checks_s6_19_restart_after_action_before_completion",
+              "checks_stage05_002_pending_import_recovery",
+              "checks_e2e_k_external_point_lookup_and_original_global_scope",
+              "checks_s6_18_before_enqueue",
+              "checks_s6_38_sse_reconnect",
+              "checks_stage05_003_endpoint_domain_6",
+              "checks_e2e_o_sse_disconnect",
+              "checks_stage05_003_natural_language_14",
+              "checks_s6_37_reimport_preserves_state",
+              "checks_s6_38_actual_restart_and_no_fault_control",
+              "checks_s6_20_approval_after_restart",
+              "checks_s6_18_after_claim_before_start",
+              "checks_s6_19_expired_lease_after_cancel",
+              "checks_stage05_002_historical_read_only",
+              "checks_stage05_003_external_lookup_and_global_scope",
+              "checks_e2e_k_historical_verbatim_natural_language_14",
+              "checks_s6_38_stale_unauthorized_and_budget",
+              "checks_s6_18_no_fault_control",
+              "checks_s6_37_leak_ranking_proof",
+              "checks_s6_21_fork_before_request",
+              "checks_s6_20_reject_after_restart",
+              "checks_s6_18_after_enqueue_before_claim",
+              "checks_e2e_k_historical_verbatim_executed_proof_19",
+              "checks_stage05_003_executed_proof_19",
+              "checks_stage05_002_non_head_simulated_origin",
+              "checks_e2e_o_browser_task_and_approval"
+            ]
+          },
+          "reports": [
+            {
+              "archivePath": "history/typed-junit-xml/junit.xml",
+              "sha256": "f707dbc338d2d61bd95fb8c3aab55186256b5ef09e5def5ce9284cd96f76e8c3",
+              "bytes": 99063
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "knownObservations": [
+    "Vite reports a Comparison chunk above 500 kB after minification; build is successful.",
+    "JDK reports dynamic test-agent attachment. During historical browser disconnections the local fixture logged a connection reset; the unchanged historical command completed exit 0 and all typed cases matched."
+  ],
+  "privateEvidence": {
+    "rootTemplate": "%LOCALAPPDATA%/GASS/acceptance-archive/stage-07/32ef4959c30c60f8c7fc75f493572ea2f32b118e/baseline",
+    "policy": "Archive original logs, reports and pin their SHA-256; no temporary credentials, SQLite, binaries or browser profiles are committed."
+  },
+  "stage7Authorized": false
+}
