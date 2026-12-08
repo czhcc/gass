@@ -1,0 +1,542 @@
+{
+  "schemaVersion": 1,
+  "stageId": "stage-07",
+  "checkpoint": "7A",
+  "status": "READY_FOR_7A_OWNER_REVIEW",
+  "implementationCommit": "510e0591af30883dec43965e711bd47f08946bc5",
+  "frozenManifestCommit": "603c171af53e11e48c733195c1ad0102de05a832",
+  "frozenManifestSha256": "8d849f0be40b3494882c8595958d33d44ccee6d76f75b0fc83b1772700199d37",
+  "verifiedAt": "2026-12-08T16:34:06.119059+08:00",
+  "commands": {
+    "maven": "mvn -B -o -s <offline-settings> verify",
+    "frontend": "pnpm test --reporter=junit and pnpm build",
+    "architecture": "python -B docs/development/acceptance/stage-06/resolution-evidence/architecture.py",
+    "history": "python -B review-fixtures/stage-06/run-historical-proof.py --output <isolated-path>",
+    "attribution": "python -B import-attribution.py --java <jdk21> --jar <final-jar> --output <isolated-path>",
+    "browser": "browser.ps1 using isolated Chromium against the final GASS localhost product",
+    "exitCodes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "results": {
+    "backend": {
+      "tests": 224,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "frontend": {
+      "tests": 117,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "originalHistory": 110,
+    "typedHistory": {
+      "tests": 36,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "spotlessModules": 4
+  },
+  "browserScreenshots": [
+    {
+      "path": "evidence/01-objective-configuration.png",
+      "bytes": 97756,
+      "sha256": "422ad64b3582d27c4cdba8d25ade662c26fb718b442b2288e551da72aed6f06e",
+      "viewport": [
+        1440,
+        900
+      ],
+      "observation": "owner-7a-final/browser/01-objective-configuration.json"
+    },
+    {
+      "path": "evidence/02-device-recovered.png",
+      "bytes": 182730,
+      "sha256": "e00f480702c975f07a9521f734602eac6d1e7a3d24862d6069c3f52663559cac",
+      "viewport": [
+        1440,
+        900
+      ],
+      "observation": "owner-7a-final/browser/02-device-recovered.json"
+    },
+    {
+      "path": "evidence/03-device-control.png",
+      "bytes": 178647,
+      "sha256": "fd79702213c44d0fec92aa4c98197f81abcd954e15703879052c3d9a2170b183",
+      "viewport": [
+        1440,
+        900
+      ],
+      "observation": "owner-7a-final/browser/03-device-control.json"
+    },
+    {
+      "path": "evidence/04-information-path.png",
+      "bytes": 183728,
+      "sha256": "e1817c844522005bbcde70d96795090478d191a999acb591090ff97cdeba0a91",
+      "viewport": [
+        1440,
+        900
+      ],
+      "observation": "owner-7a-final/browser/04-information-path.json"
+    },
+    {
+      "path": "evidence/05-bank-currencies.png",
+      "bytes": 192144,
+      "sha256": "bfb535ddb59f884e1b872334d965df208b2deed7d61826cb6d0b251368dddd01",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "observation": "owner-7a-final/browser/05-bank-currencies.json"
+    },
+    {
+      "path": "evidence/06-history-before-evaluation.png",
+      "bytes": 185465,
+      "sha256": "5433e494a16f9fa87a563d4d722964fda3a93211d7bc6125b5842d09c2d36cf4",
+      "viewport": [
+        1440,
+        900
+      ],
+      "observation": "owner-7a-final/browser/06-history-before-evaluation.json"
+    }
+  ],
+  "runLinks": {
+    "configuration": "http://127.0.0.1:30172/#/scenarios",
+    "deviceProtected": "http://127.0.0.1:30172/#/workbench?run=cfcb9d60-60aa-4393-8132-59c71ac8136e",
+    "deviceUnprotected": "http://127.0.0.1:30172/#/workbench?run=3e88a6a7-f4bb-4b85-b5bf-c03021733190",
+    "informationPath": "http://127.0.0.1:30172/#/workbench?run=cc99a460-45f7-4938-bb4a-45a87f7c678c",
+    "bank": "http://127.0.0.1:30172/#/workbench?run=98ac3904-06f6-406a-bbab-781fd34e133a"
+  },
+  "device": {
+    "protected": {
+      "run": "cfcb9d60-60aa-4393-8132-59c71ac8136e",
+      "tick": 3,
+      "version": 6,
+      "sequence": 80,
+      "legacyOutcome": "NO_CONDITIONS",
+      "values": {
+        "running": "1",
+        "ever": "1",
+        "final": "0",
+        "duration": "0"
+      }
+    },
+    "skip-intervention": {
+      "run": "3e88a6a7-f4bb-4b85-b5bf-c03021733190",
+      "tick": 3,
+      "version": 4,
+      "sequence": 49,
+      "legacyOutcome": "NO_CONDITIONS",
+      "values": {
+        "running": "0",
+        "ever": "1",
+        "final": "1",
+        "duration": "1"
+      }
+    }
+  },
+  "path": {
+    "run": "cc99a460-45f7-4938-bb4a-45a87f7c678c",
+    "maxPersonCount": 2,
+    "ties": 2,
+    "authorizedPersonCount": "3"
+  },
+  "bank": {
+    "run": "98ac3904-06f6-406a-bbab-781fd34e133a",
+    "CNYMinor": 30000,
+    "USDMinor": 5000,
+    "actionReceipts": 1,
+    "localMcpImportDeltaMinor": 5000,
+    "localMcpActionNetDeltaMinor": 0
+  },
+  "privateArchive": {
+    "relativeToGassAcceptanceArchive": "stage-07/510e0591af30883dec43965e711bd47f08946bc5/7a",
+    "files": [
+      {
+        "path": "maven-final.log",
+        "bytes": 724046,
+        "sha256": "6476100052c526de76877087a70802924b11a128258dc39caa738e9bf1962001"
+      },
+      {
+        "path": "vitest.xml",
+        "bytes": 26021,
+        "sha256": "cc95b2104b031d497c2d68e534c1a50272937f129f06f244e216b1f68cc6095a"
+      },
+      {
+        "path": "vitest.log",
+        "bytes": 193,
+        "sha256": "243b724c9aec06da2ae1a7ec7f80d44e3a18216405faaadac2cad05c1212523c"
+      },
+      {
+        "path": "build.log",
+        "bytes": 1244,
+        "sha256": "beadee39dbdaa5371848f1db1041818d5ca545867ce04260e0cc1a7c3ce8c6a5"
+      },
+      {
+        "path": "architecture-final.log",
+        "bytes": 160,
+        "sha256": "83ab072dac4fcb04a48bbc49ea0024578e9a1c9282ef3c58460c489ba7bcb0e2"
+      },
+      {
+        "path": "historical-final.log",
+        "bytes": 946070,
+        "sha256": "fed9fd59461fc80331625e3e74c8cba55a934d03125dcb0c77f3ec61afd5a4e0"
+      },
+      {
+        "path": "historical-final/original-junit.log",
+        "bytes": 788865,
+        "sha256": "65e4414ec9c2d5fdbcaae10507be12dd18efefca789724a340dbc33b850fc32b"
+      },
+      {
+        "path": "historical-final/support-junit.log",
+        "bytes": 91442,
+        "sha256": "8765555eb061f0a82956a62fd6d020846f181eaf2dca98edefe5199e1b942d56"
+      },
+      {
+        "path": "historical-final/junit.xml",
+        "bytes": 99060,
+        "sha256": "7a921ddfcab2a28a00522944d11310f7a2bccbe1cc44bc49c3edea6d643fde94"
+      },
+      {
+        "path": "historical-final/assertions.json",
+        "bytes": 6290,
+        "sha256": "161b4815e0fd6d453ebdce9a99ca7a8b8bec66567807642748661c9dbd309370"
+      },
+      {
+        "path": "historical-final/measurements.json",
+        "bytes": 63464,
+        "sha256": "fb6ad937411444820d62153240e5df09de4983f8344aa7ee2052f5002c4043e2"
+      },
+      {
+        "path": "actual-import-final/evaluation-attribution.json",
+        "bytes": 2576,
+        "sha256": "22b0497dfc2dd716c67ebf3ee33d4aa52ae7f11a9b95ef432ef35d4bc6bac0f8"
+      },
+      {
+        "path": "import-final.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "import-attribution.py",
+        "bytes": 3317,
+        "sha256": "b5eab6165dd0d766379a49419391b9061e25770edfb2c2cd4c6c85f4162cc96a"
+      },
+      {
+        "path": "browser.ps1",
+        "bytes": 9047,
+        "sha256": "c36f5394533653eb776a07444e3219581f8f6c1a4c3c46b70791fc442d931b2e"
+      },
+      {
+        "path": "demo.py",
+        "bytes": 8593,
+        "sha256": "106ec8d3fb91e339564fb725e91ce5d3583e1ebab4470ccb7befb031546e2c06"
+      },
+      {
+        "path": "demo-error.log",
+        "bytes": 400,
+        "sha256": "01a3d99abd0f00e9e4203f96841e0db20de9b505f50c890a5b31f99fb60337b7"
+      },
+      {
+        "path": "demo-r2-error.log",
+        "bytes": 2485,
+        "sha256": "67443bac59a04bf26b3d4ec41d9035695d5b43d3814d339ba5cff35d05231a00"
+      },
+      {
+        "path": "demo-r3-error.log",
+        "bytes": 687,
+        "sha256": "05cafc6416acb9bafb4e3c277bd2fdbabeff7a769d3f9d6d5696bd52e85c070e"
+      },
+      {
+        "path": "owner-7a-final/runs.json",
+        "bytes": 228638,
+        "sha256": "ee140980c0052cee318b2c1620b0245c05316ae2c1eaa2422ed028b5dfbae9a5"
+      },
+      {
+        "path": "owner-7a-final/browser/01-objective-configuration.js",
+        "bytes": 4139,
+        "sha256": "63098392372d3dbc98f1e245d521ac36c1806e0437bd4f76956e63cdec280191"
+      },
+      {
+        "path": "owner-7a-final/browser/01-objective-configuration.json",
+        "bytes": 2378,
+        "sha256": "ebf8b40a45030bbd8ddde0a1e3af69a33c6cdcb2f0e25641e4e8c7f04ce24cdf"
+      },
+      {
+        "path": "owner-7a-final/browser/01-objective-configuration.png",
+        "bytes": 97756,
+        "sha256": "422ad64b3582d27c4cdba8d25ade662c26fb718b442b2288e551da72aed6f06e"
+      },
+      {
+        "path": "owner-7a-final/browser/02-device-recovered.js",
+        "bytes": 2422,
+        "sha256": "824cc0fa257688ce8578c59f69e984526a6d9b01c1dab133cf425c7abc8d295f"
+      },
+      {
+        "path": "owner-7a-final/browser/02-device-recovered.json",
+        "bytes": 4707,
+        "sha256": "77ce09bc0f6d754ef6bb1163225d3b737dd3cc86b4c9ad6ba59cc6f8644b8ffd"
+      },
+      {
+        "path": "owner-7a-final/browser/02-device-recovered.png",
+        "bytes": 182730,
+        "sha256": "e00f480702c975f07a9521f734602eac6d1e7a3d24862d6069c3f52663559cac"
+      },
+      {
+        "path": "owner-7a-final/browser/03-device-control.js",
+        "bytes": 2364,
+        "sha256": "b5f697be4f42c6c81da6a3858a333fe2f9c2ef78a9cfab05a9476bd82727ddad"
+      },
+      {
+        "path": "owner-7a-final/browser/03-device-control.json",
+        "bytes": 4595,
+        "sha256": "bbfc75a2511281f5f9020ad6cb6c288c2025804dd5c62e1d642b589a100ea030"
+      },
+      {
+        "path": "owner-7a-final/browser/03-device-control.png",
+        "bytes": 178647,
+        "sha256": "fd79702213c44d0fec92aa4c98197f81abcd954e15703879052c3d9a2170b183"
+      },
+      {
+        "path": "owner-7a-final/browser/04-information-path.js",
+        "bytes": 2466,
+        "sha256": "8a10509550ea8e24ce150cc8eb401447c640cc3fbb66493c5057e8bde7c4d25e"
+      },
+      {
+        "path": "owner-7a-final/browser/04-information-path.json",
+        "bytes": 2298,
+        "sha256": "1752207d12643457c2b5067a59af0962b42a716c392683c25dfd668ed8890cdf"
+      },
+      {
+        "path": "owner-7a-final/browser/04-information-path.png",
+        "bytes": 183728,
+        "sha256": "e1817c844522005bbcde70d96795090478d191a999acb591090ff97cdeba0a91"
+      },
+      {
+        "path": "owner-7a-final/browser/05-bank-currencies.js",
+        "bytes": 2460,
+        "sha256": "ad744aeb443c15e9a016ee1f8665952dee2e611ac416ef7ddb552b3011c0d603"
+      },
+      {
+        "path": "owner-7a-final/browser/05-bank-currencies.json",
+        "bytes": 2939,
+        "sha256": "20d576464b0687baed0e115b8b75ee0dadb809a10985e9a8762ebdb1e87d5125"
+      },
+      {
+        "path": "owner-7a-final/browser/05-bank-currencies.png",
+        "bytes": 192144,
+        "sha256": "bfb535ddb59f884e1b872334d965df208b2deed7d61826cb6d0b251368dddd01"
+      },
+      {
+        "path": "owner-7a-final/browser/06-history-before-evaluation.js",
+        "bytes": 1331,
+        "sha256": "48291d7f44515e77fe47381dd2dadf7d14500589848f360caa63489f2f64866d"
+      },
+      {
+        "path": "owner-7a-final/browser/06-history-before-evaluation.json",
+        "bytes": 737,
+        "sha256": "63d4601d8bd84da778346f4d3b705b6b64edbbdcf8b3af7734b9cd01fbfc96b4"
+      },
+      {
+        "path": "owner-7a-final/browser/06-history-before-evaluation.png",
+        "bytes": 185465,
+        "sha256": "5433e494a16f9fa87a563d4d722964fda3a93211d7bc6125b5842d09c2d36cf4"
+      },
+      {
+        "path": "maven-xml/TEST-com.trs.simulation.agent.ScopedCompletionTest.xml",
+        "bytes": 45807,
+        "sha256": "d07d4b16f25937a0e546ac4308621039966c92740a050ae89dc94b193c5ff16d"
+      },
+      {
+        "path": "maven-xml/TEST-com.trs.simulation.agent.WorkerToolsTest.xml",
+        "bytes": 42569,
+        "sha256": "a09ea4a8aad45ad888710626b00dfc372a40c62e2228dd42169f2f65aaf8244b"
+      },
+      {
+        "path": "maven-xml/TEST-com.trs.simulation.runtime.KnowledgeTaskGatewayTest.xml",
+        "bytes": 60213,
+        "sha256": "8ba00b2e3ed9aab1a242c2e3baf1cc4295a0be7cf5b5e83b515426714c65e6e5"
+      },
+      {
+        "path": "maven-xml/TEST-com.trs.studio.ActionLibraryIntegrationTest.xml",
+        "bytes": 62348,
+        "sha256": "c89bac301fda63cd0f236dcb25175627fd3896acc57ec6d4e6b5fe518a0ba4d8"
+      },
+      {
+        "path": "maven-xml/TEST-com.trs.studio.AgentScopeContractTest.xml",
+        "bytes": 45074,
+        "sha256": "021c304d7de0e8fcc4969e664fa5d5bdb26080df2a70c509f96440aa983f3a52"
+      },
+      {
+        "path": "maven-xml/TEST-com.trs.studio.AuthIntegrationTest.xml",
+        "bytes": 61913,
+        "sha256": "528335fb10f8ad1fc8639f3458ed6c57e90804e1c40c5a91a536c9f64574e1cb"
+      },
+      {
+        "path": "maven-xml/TEST-com.trs.studio.ContinuationIntegrationTest.xml",
+        "bytes": 97545,
+        "sha256": "b244c40c16d4631122ddd5a5ac3cc193dc8218543eddfd644be9edf884d57e47"
+      },
+      {
+        "path": "maven-xml/TEST-com.trs.studio.DeclarativeActionEngineTest.xml",
+        "bytes": 44644,
+        "sha256": "548a726d90a55d2cef48bb0c2c88957f729212bb3dc70a18548c6f397096760b"
+      },
+      {
+        "path": "maven-xml/TEST-com.trs.studio.EventClockIntegrationTest.xml",
+        "bytes": 61433,
+        "sha256": "a47f9a168245b65bf50c2c3682bf2e7628d774ef923b893700db86170d7e0049"
+      },
+      {
+        "path": "maven-xml/TEST-com.trs.studio.HierarchicalFrameworkIntegrationTest.xml",
+        "bytes": 173200,
+        "sha256": "fc0db8035dd9b53bf662fee2dad0f665068e041f1cf06f0e1facf630391ae032"
+      },
+      {
+        "path": "maven-xml/TEST-com.trs.studio.HierarchyGatewayIntegrationTest.xml",
+        "bytes": 61519,
+        "sha256": "b0403dc6c5fcbb6302890ee69b78315b55331eef599be7c15ab3e1d4ad62ac57"
+      },
+      {
+        "path": "maven-xml/TEST-com.trs.studio.HierarchyModelContractTest.xml",
+        "bytes": 121840,
+        "sha256": "fce078de8a60471b6079949d5ccd17ab4ce0de1e698f7bbeac6d5dad7c3a4a8c"
+      },
+      {
+        "path": "maven-xml/TEST-com.trs.studio.InformationObjectActionsTest.xml",
+        "bytes": 44145,
+        "sha256": "d2bcfc291a5622ba48b3ccd858b52699a4bfe386cc12c635f7f18afedab325c0"
+      },
+      {
+        "path": "maven-xml/TEST-com.trs.studio.KnowledgeExpansionTest.xml",
+        "bytes": 43790,
+        "sha256": "f79fc2bb58f5049d0484e2c94affcfa48bd95a8f6d5b62e5e8fb7ca705d3ad88"
+      },
+      {
+        "path": "maven-xml/TEST-com.trs.studio.KnowledgeMcpTest.xml",
+        "bytes": 43456,
+        "sha256": "4f2f7704a2e5373c13269ad3c1ccf36f2c4c28100d326c68d63bc10b151e9ee8"
+      },
+      {
+        "path": "maven-xml/TEST-com.trs.studio.KnowledgeRuntimeTest.xml",
+        "bytes": 60976,
+        "sha256": "23bbf8713fe41ab97f786914434f67fde5bf2ed3862ac69112c12e09efa920b5"
+      },
+      {
+        "path": "maven-xml/TEST-com.trs.studio.ModelEditingIntegrationTest.xml",
+        "bytes": 62043,
+        "sha256": "17ffc1eb59a62cfcedcbda79290bf5987b7ec4df3950b61e9cd4f892b70dcd58"
+      },
+      {
+        "path": "maven-xml/TEST-com.trs.studio.ModelKeyPersistenceTest.xml",
+        "bytes": 43346,
+        "sha256": "38335beec6587353a148a5d497753d1e92c0ca80be49aa87311fd6a13884e449"
+      },
+      {
+        "path": "maven-xml/TEST-com.trs.studio.ObjectActionRuntimeIntegrationTest.xml",
+        "bytes": 45763,
+        "sha256": "79119fd278b1b333d844cab18e47a134b6757a4a181dfdb2296e665eec74e5c4"
+      },
+      {
+        "path": "maven-xml/TEST-com.trs.studio.ObjectiveCoverageTest.xml",
+        "bytes": 43790,
+        "sha256": "43a6c6521975d43f95df8aceab9e694352719c4b5f93e8b1d3a734e447785637"
+      },
+      {
+        "path": "maven-xml/TEST-com.trs.studio.ObjectiveGraphQueryTest.xml",
+        "bytes": 44231,
+        "sha256": "4c3db354c32dc70fae3066c8635e1be04ea21556668f1f6582e568ef96f84ee2"
+      },
+      {
+        "path": "maven-xml/TEST-com.trs.studio.ObjectOwnedRelationActionsTest.xml",
+        "bytes": 44172,
+        "sha256": "9345c23edf5b6f55d2fcbb6943c6cb635c9a29734c99ae35faf9ca910870cb8c"
+      },
+      {
+        "path": "maven-xml/TEST-com.trs.studio.ReviewerStage6AuthorityTest.xml",
+        "bytes": 71273,
+        "sha256": "4861432225f341ca72f9dfaff26632fca44705f5a08373bad01aaff0a1e923e1"
+      },
+      {
+        "path": "maven-xml/TEST-com.trs.studio.ReviewerStage6RequestTest.xml",
+        "bytes": 93727,
+        "sha256": "7f49a2561cca5d89961c6cbd18b5e193c77a8b1967a57aa30e6eca042a1b9df6"
+      },
+      {
+        "path": "maven-xml/TEST-com.trs.studio.RulePropagationIntegrationTest.xml",
+        "bytes": 74233,
+        "sha256": "fb1f2db607584ad14b10f4b889bfe46dc70fd77302638c6d89a98c4c14e0e68e"
+      },
+      {
+        "path": "maven-xml/TEST-com.trs.studio.RunDeletionIntegrationTest.xml",
+        "bytes": 57429,
+        "sha256": "308b97d8bec6149bb3420120a7a01b7de24d42da0d7e2334b21cd72ebb77c087"
+      },
+      {
+        "path": "maven-xml/TEST-com.trs.studio.RunTerminationIntegrationTest.xml",
+        "bytes": 62091,
+        "sha256": "beabe4f18b7040e024cecd710700b447a058445c6d0a422a7de6273970b6660f"
+      },
+      {
+        "path": "maven-xml/TEST-com.trs.studio.ScenarioDeletionIntegrationTest.xml",
+        "bytes": 77086,
+        "sha256": "3f3a89c4602697e851310f624a150a72e6e395d878a9b79c8aed134145ae6eaf"
+      },
+      {
+        "path": "maven-xml/TEST-com.trs.studio.SimulationIntegrationTest.xml",
+        "bytes": 45955,
+        "sha256": "d2930387d625278f6f251b912691ce1a1cad772ee8d45830a4df98a8edcbabdf"
+      },
+      {
+        "path": "maven-xml/TEST-com.trs.studio.Stage61GraphEvidenceTest.xml",
+        "bytes": 43522,
+        "sha256": "e699db55569093f01fd410c298b6fb406bbd129b5b0993f858e0088f8f3daefd"
+      },
+      {
+        "path": "maven-xml/TEST-com.trs.studio.Stage6BusinessBoundaryTest.xml",
+        "bytes": 140520,
+        "sha256": "abcc8079cd08c70ef9abeb5923c5a53f80b52a384d66ca4484259119583987e7"
+      },
+      {
+        "path": "maven-xml/TEST-com.trs.studio.Stage6WorkbenchTest.xml",
+        "bytes": 43923,
+        "sha256": "a4422f9257c6046c72d424a97e6958d0d19f267bfe958b026694ae60029e4e2a"
+      },
+      {
+        "path": "maven-xml/TEST-com.trs.studio.Stage7EvaluationIntegrationTest.xml",
+        "bytes": 43371,
+        "sha256": "622bfbd3c570b3283dab66adf6cf53cdc380f1f529e502c02b252137d203d9ab"
+      },
+      {
+        "path": "maven-xml/TEST-com.trs.studio.Stage7MetricTest.xml",
+        "bytes": 43615,
+        "sha256": "f31188abdc0dee5ef1fbb846b6685b10b147f351ee92daab3785d8e51f367a26"
+      },
+      {
+        "path": "maven-xml/TEST-com.trs.studio.WorkbenchRuleLabelsTest.xml",
+        "bytes": 43351,
+        "sha256": "00a8948983e30ce470ad418e2ec7f4a22f610186980d9566708cebb0552708eb"
+      },
+      {
+        "path": "maven-xml/TEST-com.trs.studio.WorldCatalogMigrationTest.xml",
+        "bytes": 95870,
+        "sha256": "0ca73e331f946f6ec5f7e19f5552a2af859c78be1d32d9cafd51fbd49e1a7d5b"
+      },
+      {
+        "path": "maven-xml/TEST-com.trs.studio.WorldMaintenanceIntegrationTest.xml",
+        "bytes": 51585,
+        "sha256": "e9e73d50f998d6703ff051d2ef95f7dd5bf6f3529f8bfd091d5bad93ca582fda"
+      }
+    ]
+  },
+  "externalLlmCalls": 0,
+  "realBusinessMcpCalls": 0,
+  "formalIndependentAcceptancePerformed": false
+}

@@ -476,3 +476,7 @@ Stage 6.1 正式独立验收 **PASSED**，负责人准入 **APPROVED**。正式�
 ### Stage 7 业务验收冻结与 7A 开工
 
 负责人 APPROVED，7A 允许开工。实际批准登记 2026-12-08T15:47:09.5653569+08:00，冻结 2026-12-08T15:49:06.675937+08:00，清单 SHA-256 8d849f0be40b3494882c8595958d33d44ccee6d76f75b0fc83b1772700199d37。7C 延期，真实外部服务未获调用授权，7B 待 7A 负责人确认。 [正式冻结](acceptance/stage-07/check-manifest.json) · [批准记录](acceptance/stage-07/owner-approval.json)
+
+### Stage 7A 实施检查点
+
+**READY_FOR_7A_OWNER_REVIEW**。实施提交 `510e0591af30883dec43965e711bd47f08946bc5`。已完成业务目标确认、指标修订、确定性聚合、影响时间、依据与工作台呈现。后端 224、前端 117、历史 110/36 项、格式、架构、构建和真实 Chromium 通过。等待负责人实际体验后决定 7B。 [实施报告](acceptance/stage-07/7a/implementation.md) · [证据索引](acceptance/stage-07/7a/evidence-index.json)
