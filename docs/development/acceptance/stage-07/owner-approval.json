@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "stageId": "stage-07",
+  "status": "APPROVED",
+  "role": "PROJECT_OWNER",
+  "source": "GASS Stage 7 正式开工批准及7A实施授权 (current project conversation)",
+  "approvedAt": "2026-12-08T15:47:09.5653569+08:00",
+  "approvalTimeBasis": "First observed local timestamp after receiving explicit owner approval, platform send time unavailable",
+  "frozenAt": "2026-12-08T15:49:06.675937+08:00",
+  "baselineCommit": "32ef4959c30c60f8c7fc75f493572ea2f32b118e",
+  "preparedCommit": "ca4e483bf7fcd6741f9dbc918e4db0a9bf8577f4",
+  "branch": "feat/stage-07-business-evaluation",
+  "draft": {
+    "path": "docs/development/acceptance/stage-07/check-manifest.draft.json",
+    "sha256": "3311ecd6d2f1cbbd881d3230c292cb8c28f6dc21eac62832a8e3d1498c659bcc"
+  },
+  "baseline": {
+    "path": "docs/development/acceptance/stage-07/baseline.json",
+    "sha256": "1a0f9aa74afc58357bcbbc8999054a4ab274c05309cb0585ed3c9c7622a180cd"
+  },
+  "cumulativeMap": {
+    "path": "docs/development/acceptance/stage-07/cumulative-regression-map.json",
+    "sha256": "938ac7ffcc8fee13200ddfe1efc7ca839664320db8229ef7e6a89e4ec63ed0cd"
+  },
+  "inputs": [
+    {
+      "path": "AGENTS.md",
+      "gitCommit": "32ef4959c30c60f8c7fc75f493572ea2f32b118e",
+      "sha256": "95fff05776d2c3ce498361644515b98777f5c62f3e76eeeabbe8f9ef3a18cad5",
+      "bytes": 4883
+    },
+    {
+      "path": "docs/GASS_AI独立验收指南.md",
+      "gitCommit": "32ef4959c30c60f8c7fc75f493572ea2f32b118e",
+      "sha256": "599b7978553017de9794cebdc4d77b585a97046a7639e59e90dfa5351f22b301",
+      "bytes": 69119
+    },
+    {
+      "path": "docs/GASS_AI开发实施指南.md",
+      "gitCommit": "32ef4959c30c60f8c7fc75f493572ea2f32b118e",
+      "sha256": "422a2d7f15fe20c0993d56d301e514765cd0b08d0a3f0427385a2e50674e5104",
+      "bytes": 91973
+    },
+    {
+      "path": "docs/design/stage-07/DESIGN.md",
+      "gitCommit": "32ef4959c30c60f8c7fc75f493572ea2f32b118e",
+      "sha256": "efad84cf4caa824ed48eef161bea9d4bc88d13ddc691449ac253018d718a4170",
+      "bytes": 21445
+    }
+  ],
+  "frozenManifest": {
+    "path": "docs/development/acceptance/stage-07/check-manifest.json",
+    "sha256": "8d849f0be40b3494882c8595958d33d44ccee6d76f75b0fc83b1772700199d37"
+  },
+  "decisions": {
+    "stageScope": [
+      "7A",
+      "7B",
+      "7D"
+    ],
+    "implementationOrder": [
+      "7A",
+      "7B",
+      "7D"
+    ],
+    "7AAuthorized": true,
+    "7BRequiresOwnerCheckpoint": true,
+    "7CDeferred": true,
+    "realLlmRequiredForAdmission": false,
+    "realMcpRequiredForAdmission": false,
+    "approvedExternalCost": 0,
+    "approvedExternalCalls": 0,
+    "localBudget": {
+      "status": "LOCAL_DETERMINISTIC_AND_CONTROLLED_RESOURCE_BUDGET_APPROVED",
+      "productDefaultsChanged": false,
+      "localDeterministicFixtureReferenceLimits": {
+        "runModelRequests": 50,
+        "modelOutputTokensPerRequest": 4096,
+        "totalReservedOutputTokens": 100000,
+        "activeRunSeconds": 600,
+        "reasoningRequestsPerRun": 20,
+        "delegationsPerReasoning": 5,
+        "failedRequestRetries": 2,
+        "successfulActionsPerRun": 40,
+        "successfulActionsPerReasoning": 4,
+        "localMcpCallsPerRun": 24,
+        "localMcpTimeoutSeconds": 3,
+        "localMcpResponseBytes": 262144,
+        "responseObjects": 50,
+        "responseRelations": 100
+      },
+      "comparison": {
+        "maxExistingRunSelection": 8,
+        "automaticRunBudget": 0
+      },
+      "metricReport": {
+        "maxVisibleObjectsOrCausalContributions": 10000,
+        "maxEventsPerRequest": 50000,
+        "softDeadlineSeconds": 3,
+        "limitsAreExplicitIncompletenessNeverAFullCoverageProof": true
+      },
+      "externalLlm": {
+        "totalAttemptsIncludingRetryAndProviderTests": 20,
+        "maxAttemptsRetryPerRequest": 1,
+        "transientRetryOnly": true,
+        "concurrency": 1,
+        "perAttemptTimeoutSeconds": 30,
+        "totalActiveSeconds": 600,
+        "maxInputTokensPerAttempt": 8192,
+        "maxOutputTokensPerAttempt": 2048,
+        "totalReservedInputTokens": 163840,
+        "totalReservedOutputTokens": 40960,
+        "currencyAndFeeCap": null,
+        "rule": "Any approved quota exhausted stops use. Reserve worst-case per request. Price bounded by approved provider rate and hard fee cap before authorizing.",
+        "approvedSpendCap": 0,
+        "approvedAttempts": 0,
+        "recommendationLimitsNotAuthorized": true
+      }
+    },
+    "oneBusinessFreeze": true,
+    "independentOwnerAdmissionRequired": true
+  },
+  "draftToFreeze": {
+    "ownerFields": "Status, freeze and approval fields, admitted scope and use of existing admission method.",
+    "conditionalChecks": "Six S7-C01 through S7-C06 checks are inapplicable because 7C is deferred. Historical N/A unchanged.",
+    "servicesAndBudget": "Approved proposed local and controlled calculation ceilings; real service costs and calls are zero until separate approval. Prospective limits are non-authorized recommendations.",
+    "criteriaScenariosEvidenceAndMappingUnchanged": true
+  },
+  "independentRecordRelativePath": "stage-07/owner-approval.json"
+}

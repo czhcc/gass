@@ -472,3 +472,7 @@ Stage 6.1 正式独立验收 **PASSED**，负责人准入 **APPROVED**。正式�
 **READY_FOR_KICKOFF_APPROVAL**。开发分支 `feat/stage-07-business-evaluation`，实测基线 `32ef4959c30c60f8c7fc75f493572ea2f32b118e`，同步核对 GitHub main。两份 V4.0 指南及阶段设计已按 Git 原字节登记摘要。后端 220、前端 116、历史原样 110、类型化历史 36 项通过；Spotless、架构、锁定安装及生产构建通过。
 
 草案包含 G-01～13、S7-01～25 和 S7-C01～06，继承 154 项历史检查（适用 151、原批准不适用 3）、358 条关联、65 个冻结变体及 Stage 6.1 的 27 项专项。草案 SHA-256 `3311ecd6d2f1cbbd881d3230c292cb8c28f6dc21eac62832a8e3d1498c659bcc`。建议 7A → 7B → 7D、7C 延期，真实 LLM 联调的配置、预算和准入适用性待批准。正式冻结和 7A 开工授权尚待负责人。 [开工准备](acceptance/stage-07/kickoff-plan.md) · [基线](acceptance/stage-07/baseline.json) · [验收草案](acceptance/stage-07/check-manifest.draft.json) · [累计映射](acceptance/stage-07/cumulative-regression-map.json)
+
+### Stage 7 业务验收冻结与 7A 开工
+
+负责人 APPROVED，7A 允许开工。实际批准登记 2026-12-08T15:47:09.5653569+08:00，冻结 2026-12-08T15:49:06.675937+08:00，清单 SHA-256 8d849f0be40b3494882c8595958d33d44ccee6d76f75b0fc83b1772700199d37。7C 延期，真实外部服务未获调用授权，7B 待 7A 负责人确认。 [正式冻结](acceptance/stage-07/check-manifest.json) · [批准记录](acceptance/stage-07/owner-approval.json)
