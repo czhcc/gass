@@ -206,9 +206,10 @@ public class BusinessObjectiveService {
                         .filter(a -> Objects.equals(a.id(), scene.team().rootAgentId()))
                         .findFirst()
                         .orElse(null);
+        var initial = new State(world.id(), 0, 0, world.entities(), world.relations());
         var scope = root == null || root.visibleEntityIds() == null
                 ? Set.<String>of()
-                : VisibilityPolicy.readableIds(root, new State(world.id(), 0, 0, world.entities(), world.relations()));
+                : VisibilityPolicy.readableIds(root, initial);
         var entities =
                 world.entities().stream().filter(e -> scope.contains(e.id())).toList();
         var states = entities.stream()
@@ -216,21 +217,35 @@ public class BusinessObjectiveService {
                 .filter(String.class::isInstance)
                 .map(String.class::cast)
                 .collect(Collectors.toCollection(TreeSet::new));
-        var targets = activationTargets(world, scene, scope, states);
+        var targets = activationTargets(world, scene, initial, scope, states);
         var policy = scene.evaluationPolicy();
         Long tick = policy == null ? null : policy.horizonSimulationTime();
         return new Prepared(world, new Context(entities, states, targets, tick), clarification, root);
     }
 
-    private static Set<String> activationTargets(World world, Scenario scene, Set<String> scope, Set<String> states) {
+    private static Set<String> activationTargets(
+            World world, Scenario scene, State initial, Set<String> scope, Set<String> states) {
         var targets = new TreeSet<String>();
         if (world.ontology() == null || world.ontology().types() == null || scene.agents() == null) return targets;
+        var writable = scene.agents().stream()
+                .filter(agent -> agent.runtime() != null
+                        && "ACTION".equals(agent.runtime().role())
+                        && agent.allowedActions() != null
+                        && agent.visibleEntityIds() != null)
+                .map(agent -> Map.entry(
+                        agent,
+                        VisibilityPolicy.readableIds(agent, initial).stream()
+                                .filter(scope::contains)
+                                .filter(id -> !agent.readOnlyEntityIds().contains(id))
+                                .collect(Collectors.toSet())))
+                .toList();
         for (var type : world.ontology().types()) {
-            if (type.actions() == null) continue;
+            if (!"ENTITY".equals(type.targetKind()) || type.actions() == null) continue;
             for (var action : type.actions()) {
                 if (action.program() == null || action.program().operations() == null) continue;
                 for (var item : action.program().operations()) {
                     if (!"SET_PROPERTY".equals(item.op())
+                            || !"target.id".equals(item.arguments().get("object"))
                             || !"'status'".equals(item.arguments().get("property"))) continue;
                     String value = Objects.toString(item.arguments().get("value"), "");
                     if (!value.matches("'[A-Z_]{2,40}'")) continue;
@@ -240,14 +255,11 @@ public class BusinessObjectiveService {
                         states.add(state);
                     }
                     if (Set.of("ACTIVE", "RUNNING", "UP", "AVAILABLE").contains(state)) {
-                        for (var a : scene.agents()) {
-                            if (a.allowedActions() == null
-                                    || a.visibleEntityIds() == null
-                                    || !a.allowedActions().contains(action.actionType())) continue;
+                        for (var grant : writable) {
+                            if (!grant.getKey().allowedActions().contains(action.actionType())) continue;
                             world.entities().stream()
                                     .filter(e -> type.type().equals(e.type())
-                                            && scope.contains(e.id())
-                                            && a.visibleEntityIds().contains(e.id()))
+                                            && grant.getValue().contains(e.id()))
                                     .map(Entity::id)
                                     .forEach(targets::add);
                         }
