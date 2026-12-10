@@ -18,7 +18,7 @@ import GraphEvidencePanel from "./simulation-workbench/GraphEvidencePanel.vue";
 import EvolutionTimeline from "./simulation-workbench/EvolutionTimeline.vue";
 import BranchComparison from "./simulation-workbench/BranchComparison.vue";
 import { candidateLayer, type CandidateBatch, type ScheduledWork } from "../workbenchEvolution";
-import { objectiveEvidenceSequences, useGraphEvidence } from "../graphEvidence";
+import { objectiveEvidenceSequences, replacementDiscoveryGraph, useGraphEvidence } from "../graphEvidence";
 import KnowledgeWorkbench from "./KnowledgeWorkbench.vue";
 import ObjectProvenance from "./ObjectProvenance.vue";
 import CausalTrace from "./CausalTrace.vue";
@@ -253,16 +253,21 @@ const highlight = computed(() => {
     | undefined;
   return action?.targetId ?? String(p?.targetId ?? "");
 });
-const graphWorld = computed(() =>
-  displayState.value
-    ? {
-        ...displayState.value,
-        id: selected.value,
-        name: t.value.title,
-        domainCode: "",
-      }
-    : undefined,
-);
+const replacementSubject = computed(() => {
+  const contract = workbench.value?.evaluationPolicy?.objectiveContract;
+  const subject = contract?.binding?.entityId;
+  return props.workbenchMode && contract?.proof === "REPLACEMENT_OPTIONS" && typeof subject === "string"
+    ? subject : undefined;
+});
+const graphWorld = computed(() => {
+  const frame = displayState.value;
+  if (!frame) return;
+  const graph = replacementSubject.value
+    ? replacementDiscoveryGraph(frame, replacementSubject.value, events.value,
+      evidenceView.value?.eventSequence ?? cursor.value, evidenceView.value)
+    : frame;
+  return { ...graph, id: selected.value, name: t.value.title, domainCode: "" };
+});
 const scenario = computed(() => props.scenarios?.find(item => item.id === info.value?.scenarioId));
 const branchFamily = computed(() => {
   const current = branchRows.value.find(item => item.run_id === selected.value);
@@ -513,9 +518,10 @@ async function loadRun() {
   }
 
   try {
-    const [r, a, e, s, baseline, catalog, taskList] = await Promise.all([
+    const [r, a, e, s, baseline, catalog, taskList, metadata] = await Promise.all([
       read<Run>(), read<Agent[]>('/agents'), read<RunEvent[]>('/events'), read<RunState>('/state'),
       read<RunState>('/replay?sequence=0'), read<ActionCatalog>('/action-capabilities'), read<TaskRecord[]>('/tasks'),
+      props.workbenchMode ? read<Workbench>('/workbench').catch(() => undefined) : undefined,
     ]);
     if (!active()) return;
     if (r.id !== runId || s.runId !== runId || baseline.runId !== runId)
@@ -525,6 +531,7 @@ async function loadRun() {
     actionCatalog.value = catalog;
     agents.value = a;
     tasks.value = Array.isArray(taskList) ? taskList : [];
+    if (metadata?.runId === runId) workbench.value = metadata;
     events.value = mergeEvents([], e.filter(event => event.runId === runId));
     state.value = s;
     latestState.value = s;
@@ -1021,15 +1028,16 @@ onBeforeUnmount(() => {
         <span v-else class="wb-status" :class="{ 'wb-attention': !live }">
           {{ live ? (readOnly ? labelFor('只读运行', 'Read-only run') : labelFor('实时状态', 'Live state')) : t.history }}
         </span>
-        <span v-if="displayState && !loadingFrame && !frameError" class="wb-muted">
-          {{ displayState.entities.length }} {{ labelFor('对象', 'objects') }} · {{ displayState.relations.length }} {{ labelFor('关系', 'relations') }}
+        <span v-if="graphWorld && !loadingFrame && !frameError" class="wb-muted">
+          {{ graphWorld.entities.length }} {{ labelFor('对象', 'objects') }} · {{ graphWorld.relations.length }} {{ labelFor('关系', 'relations') }}
         </span>
-        <button v-if="evidenceView" class="wb-return-live" @click="clearEvidence">{{ labelFor('恢复原始全图', 'Restore full graph') }}</button>
+        <button v-if="evidenceView" class="wb-return-live" @click="clearEvidence">{{ replacementSubject
+          ? labelFor('退出证据高亮', 'Exit evidence highlight') : labelFor('恢复原始全图', 'Restore full graph') }}</button>
         <button v-if="!live" class="wb-return-live" :disabled="loadingRun" @click="loadRun">{{ t.live }}</button>
       </div>
       <div v-if="loadingRun || loadingFrame" class="wb-placeholder" role="status">{{ labelFor('正在读取运行快照…', 'Loading the run snapshot…') }}</div>
       <div v-else-if="frameError" class="wb-placeholder">{{ labelFor('无法读取该历史快照', 'This historical snapshot could not be loaded') }}</div>
-      <div v-else-if="displayState && !displayState.entities.length && !displayState.relations.length && !previewLayer" class="wb-placeholder">
+      <div v-else-if="graphWorld && !graphWorld.entities.length && !graphWorld.relations.length && !previewLayer" class="wb-placeholder">
         {{ labelFor('图谱中暂无对象或关系。', 'This graph has no objects or relationships.') }}
       </div>
       <Graph v-else-if="graphWorld" :key="selected" class="wb-graph-fill" workbench :world="graphWorld" :evidence="overlay" :candidate="previewLayer" :lang="lang"
@@ -1079,13 +1087,13 @@ onBeforeUnmount(() => {
         <label class="wb-field">{{ labelFor('选择对象', 'Select object') }}
           <select :value="selectedEntityId" @change="selectEntity(($event.target as HTMLSelectElement).value)">
             <option value="">—</option>
-            <option v-for="entity in displayState.entities" :key="entity.id" :value="entity.id">{{ entity.name }} · {{ entity.id }}</option>
+            <option v-for="entity in graphWorld?.entities ?? []" :key="entity.id" :value="entity.id">{{ entity.name }} · {{ entity.id }}</option>
           </select>
         </label>
         <label class="wb-field">{{ labelFor('选择关系', 'Select relation') }}
           <select :value="selectedRelationId" @change="selectRelation(($event.target as HTMLSelectElement).value)">
             <option value="">—</option>
-            <option v-for="edge in displayState.relations" :key="edge.id" :value="edge.id">{{ edge.relationType }} · {{ edge.id }}</option>
+            <option v-for="edge in graphWorld?.relations ?? []" :key="edge.id" :value="edge.id">{{ edge.relationType }} · {{ edge.id }}</option>
           </select>
         </label>
         <template v-if="selectedEntity">

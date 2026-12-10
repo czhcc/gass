@@ -5,7 +5,7 @@ import type { GraphEvidenceView } from "./graphEvidence";
 
 vi.mock("./components/Graph.vue", () => ({
   __esModule: true,
-  default: { props: ["evidence"], template: '<div data-testid="overlay">{{ evidence?.nodes.size ?? 0 }}</div>' },
+  default: { props: ["evidence", "world"], template: '<div data-testid="overlay">{{ evidence?.nodes.size ?? 0 }}<span data-testid="graph-objects">{{ world.entities.map(e => e.name).join(",") }}</span><span data-testid="graph-relations">{{ world.relations.map(e => e.id).join(",") }}</span></div>' },
 }));
 
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
@@ -54,4 +54,52 @@ it("automatically selects a valid final citation but respects clear and manual s
   expect(host.getAttribute("data-version")).toBe("2");
   expect(fetcher.mock.calls.filter(([url]) => url.includes("graph-evidence"))).toHaveLength(2);
   expect(fetcher.mock.calls.every(([, init]) => init?.method === "GET")).toBe(true);
+});
+
+it("reveals a replacement and its relationship at the actual query event, even at the same tick and state version", async () => {
+  const run = { id: "r", scenarioId: "fixture", status: "PAUSED", step: 0, maxSteps: 1, version: 0 };
+  const snapshot = { runId: "r", version: 0, simulationTime: 0, entities: [
+    { id: "subject", name: "Failed service", type: "RESOURCE", properties: {} },
+    { id: "consumer", name: "Dependent process", type: "PROCESS", properties: {} },
+    { id: "reserve", name: "Standby service", type: "RESOURCE", properties: {} },
+    { id: "other", name: "Other reserve", type: "RESOURCE", properties: {} },
+  ], relations: [
+    { id: "dependency", sourceId: "consumer", targetId: "subject", relationType: "DEPENDS_ON", enabled: true },
+    { id: "replacement", sourceId: "reserve", targetId: "subject", relationType: "SUBSTITUTES_FOR", enabled: true },
+    { id: "another-replacement", sourceId: "other", targetId: "subject", relationType: "SUBSTITUTES_FOR", enabled: true },
+  ] };
+  const event = (sequence: number, eventType: string, payload: Record<string, unknown> = {}, runId = "r") =>
+    ({ runId, sequence, eventType, payload, agentId: null, simulationTime: 0 });
+  const entries = [event(1, "RUN_STARTED"), event(2, "GRAPH_QUERY_RESULT", { tool: "graph_neighbors",
+    result: { replacementAnalysis: { subjectId: "subject", candidates: [{ id: "reserve" }] } } })];
+  let dispatch: (message: MessageEvent) => void = () => undefined;
+  vi.stubGlobal("EventSource", class {
+    addEventListener(_type: string, receive: (message: MessageEvent) => void) { dispatch = receive; }
+    close() {}
+  });
+  vi.stubGlobal("fetch", vi.fn(async (url: string) => ({ ok: true, json: async () =>
+    url === "/api/runs" ? [run] : url === "/api/runs/r" ? run
+      : url.endsWith("/workbench") ? { runId: "r",
+        evaluationPolicy: { objectiveContract: { proof: "REPLACEMENT_OPTIONS", binding: { entityId: "subject" } } } }
+      : url.endsWith("/events") ? entries : url.endsWith("/state") || url.includes("/replay") ? snapshot : [] })));
+  render(RunStudio, { props: { lang: "en", initialId: "r", workbenchMode: true } });
+  const graph = await screen.findByTestId("graph-objects");
+  const edges = screen.getByTestId("graph-relations");
+  expect(graph.textContent).toBe("Failed service,Dependent process");
+  expect(edges.textContent).toBe("dependency");
+
+  const result = { replacementAnalysis: { subjectId: "subject", candidates: [{ id: "reserve" }] } };
+  const observed = { tool: "graph_replacement_options", effectiveArguments: { entityId: "subject" },
+    scopeIds: ["subject", "reserve"], result };
+  dispatch(new MessageEvent("simulation", { data: JSON.stringify(event(3, "GRAPH_QUERY_RESULT", observed, "foreign-run")) }));
+  expect(graph.textContent).not.toContain("Standby service");
+  dispatch(new MessageEvent("simulation", { data: JSON.stringify(event(3, "GRAPH_QUERY_RESULT", observed)) }));
+  await waitFor(() => expect(graph.textContent).toBe("Failed service,Dependent process,Standby service"));
+  expect(edges.textContent).toBe("dependency,replacement");
+
+  const timeline = screen.getByLabelText(/Event position/);
+  await fireEvent.update(timeline, "2");
+  await waitFor(() => expect(screen.getByTestId("graph-objects").textContent).toBe("Failed service,Dependent process"));
+  await fireEvent.update(timeline, "3");
+  await waitFor(() => expect(screen.getByTestId("graph-objects").textContent).toBe("Failed service,Dependent process,Standby service"));
 });

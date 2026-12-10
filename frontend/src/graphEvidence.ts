@@ -87,6 +87,41 @@ export function objectiveEvidenceSequences(event: RunEvent | undefined): number[
     typeof value === "number" && Number.isSafeInteger(value) && value > 0 && value < event.sequence))];
 }
 
+export function replacementDiscoveryGraph(
+  state: RunState, subject: string, journal: readonly RunEvent[], through: number, view?: GraphEvidenceView,
+): RunState {
+  const discovered = new Set<string>();
+  function include(value: unknown, scope: unknown) {
+    const analysis = (value as { replacementAnalysis?: { subjectId?: unknown; candidates?: unknown } } | undefined)
+      ?.replacementAnalysis;
+    if (analysis?.subjectId !== subject || !Array.isArray(analysis.candidates) || !Array.isArray(scope)) return;
+    for (const candidate of analysis.candidates) {
+      const id = (candidate as { id?: unknown } | null)?.id;
+      if (typeof id === "string" && scope.includes(id)) discovered.add(id);
+    }
+  }
+  for (const event of journal) {
+    if (event.runId === state.runId && event.sequence <= through && event.eventType === "GRAPH_QUERY_RESULT"
+        && event.payload.tool === "graph_replacement_options"
+        && (event.payload.effectiveArguments as { entityId?: unknown } | undefined)?.entityId === subject) {
+      include(event.payload.result, event.payload.scopeIds);
+    }
+  }
+  if (view?.originRunId === state.runId && view.eventSequence === through && view.arguments.entityId === subject) {
+    include(view.result, view.scopeIds);
+  }
+  const unrevealed = new Set(state.relations
+    .filter(edge => edge.enabled && edge.targetId === subject && edge.sourceId !== subject
+      && edge.relationType === "SUBSTITUTES_FOR" && !discovered.has(edge.sourceId))
+    .map(edge => edge.sourceId));
+  if (!unrevealed.size) return state;
+  return {
+    ...state,
+    entities: state.entities.filter(entity => !unrevealed.has(entity.id)),
+    relations: state.relations.filter(edge => !unrevealed.has(edge.sourceId) && !unrevealed.has(edge.targetId)),
+  };
+}
+
 export function useGraphEvidence(runId: Ref<string>) {
   const view = shallowRef<GraphEvidenceView>();
   const mode = ref<"HIGHLIGHT" | "SUBGRAPH">("HIGHLIGHT");
