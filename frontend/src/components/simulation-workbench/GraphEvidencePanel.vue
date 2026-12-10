@@ -89,6 +89,21 @@ const verdictFields = computed(() => props.verdict as { result?: string; version
     </p>
     <p v-if="runStatus" class="muted">{{ text('运行状态', 'Run status') }} · {{ runStatus }}</p>
     <p v-if="replacementDiscovery && !replacement && reviewFields?.conclusion">{{ reviewFields.conclusion }}</p>
+  <section v-if="replacement && view" class="evidence-list" :aria-label="text('处理方案研判', 'Replacement investigation')">
+    <h3>{{ text('处理方案研判', 'Replacement investigation') }}</h3>
+    <p>{{ name(replacement.subjectId) }} · {{ observedStatus(replacement.subjectId) }}
+      <span v-if="replacement.incident === 'HYPOTHETICAL'"> · {{ text('假设性研判', 'Hypothetical') }}</span>
+    </p>
+    <p v-if="replacement.dependents.length">{{ text('直接依赖对象及实际状态', 'Direct dependents and observed state') }}</p>
+    <button v-for="id in replacement.dependents" :key="id" type="button" @click="emit('node', id)">{{ name(id) }} · {{ observedStatus(id) }}</button>
+    <p v-if="view.limits.includes('RESULT_TRUNCATED')">{{ text('查询结果不完整。', 'Search results are incomplete.') }}</p>
+    <p v-else-if="!replacement.candidates.length">{{ text('当前授权范围未找到有明确替代关系的候选。', 'No documented replacement was found in the authorized scope.') }}</p>
+    <button v-for="candidate in replacement.candidates" :key="candidate.id" type="button" @click="emit('node',candidate.id)">
+      <strong>{{ name(candidate.id) }} · {{ availabilityText(candidate.availability) }}</strong>
+      <span>{{ text('图谱记录了替代关系', 'Supported by a recorded replacement relationship') }}</span>
+    </button>
+    <p class="muted">{{ text('以上为当前图谱及快照的研判，实施效果尚未验证。', 'These findings reflect the current graph snapshot. Intervention effects have yet to be verified.') }}</p>
+  </section>
     <button v-if="conclusionReference" type="button" @click="emit('locate',conclusionReference)">
       {{ text('定位结论依据', 'Locate cited conclusion') }} #{{ conclusionReference }}
     </button>
@@ -112,21 +127,6 @@ const verdictFields = computed(() => props.verdict as { result?: string; version
         <h3>{{ types[view.type]?.[lang === 'zh' ? 0 : 1] ?? view.type }}</h3>
         <span>#{{ view.eventSequence }} · T{{ view.simulationTime }} · v{{ view.stateVersion }}</span>
       </div>
-      <section v-if="replacement" class="evidence-list" :aria-label="text('处理方案研判', 'Replacement investigation')">
-        <h3>{{ text('处理方案研判', 'Replacement investigation') }}</h3>
-        <p>{{ name(replacement.subjectId) }} · {{ observedStatus(replacement.subjectId) }}
-          <span v-if="replacement.incident === 'HYPOTHETICAL'"> · {{ text('假设性研判', 'Hypothetical') }}</span>
-        </p>
-        <p v-if="replacement.dependents.length">{{ text('直接依赖对象及实际状态', 'Direct dependents and observed state') }}</p>
-        <button v-for="id in replacement.dependents" :key="id" type="button" @click="emit('node', id)">{{ name(id) }} · {{ observedStatus(id) }}</button>
-        <p v-if="view.limits.includes('RESULT_TRUNCATED')">{{ text('查询结果不完整。', 'Search results are incomplete.') }}</p>
-        <p v-else-if="!replacement.candidates.length">{{ text('当前授权范围未找到有明确替代关系的候选。', 'No documented replacement was found in the authorized scope.') }}</p>
-        <button v-for="candidate in replacement.candidates" :key="candidate.id" type="button" @click="emit('node',candidate.id)">
-          <strong>{{ name(candidate.id) }} · {{ availabilityText(candidate.availability) }}</strong>
-          <span>{{ text('图谱记录了替代关系', 'Supported by a recorded replacement relationship') }}</span>
-        </button>
-        <p class="muted">{{ text('以上为当前图谱及快照的研判，实施效果尚未验证。', 'These findings reflect the current graph snapshot. Intervention effects have yet to be verified.') }}</p>
-      </section>
       <ul v-if="ranking" class="evidence-stats">
         <li><strong>{{ ranking.maxCount }}</strong>{{ text('最优计数', 'Best count') }}</li>
         <li><strong>{{ ranking.tieCount }}</strong>{{ text('并列最优', 'Optimal ties') }}</li>
