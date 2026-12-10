@@ -236,6 +236,9 @@ const businessScenario = computed(() => {
   try { return scenarioInput(); } catch { return null; }
 });
 watch(businessScenario, (value) => { if (!value) { businessConfirmation.value = undefined; businessPending.value = false; } });
+function keepInvestigationDetails(clarification: string) {
+  if (clarification) objective.value = objective.value.trim() + '\n\n' + clarification;
+}
 async function createScenario() {
   if (busy.value || businessPending.value || draftingObjective.value || !validRounds(scenarioForm.value.maxSteps) || !validObjectiveConditions.value) return;
   busy.value = true;
@@ -443,7 +446,8 @@ async function demo(domain: string) {
           :busy="busy" :valid-rounds="validRounds(scenarioForm.maxSteps)">
           <template #business>
             <BusinessObjectiveDraft :lang="lang" :scenario="businessScenario" :model-id="scenarioForm.modelId"
-              :disabled="busy" @confirmed="businessConfirmation = $event" @pending="businessPending = $event" />
+              :disabled="busy" @confirmed="businessConfirmation = $event" @pending="businessPending = $event"
+              @investigate="keepInvestigationDetails" />
           </template>
         </ObjectiveFields>
         <fieldset v-if="customActions.length && !agentsJson.trim()" :disabled="busy" class="grid gap-2 rounded border border-slate-200 p-3">

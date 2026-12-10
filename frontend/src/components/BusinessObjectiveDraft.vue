@@ -11,7 +11,11 @@ type Proposal = {
   modelKind?: string; confirmation?: string;
 };
 const props = defineProps<{ lang: Lang; scenario: ScenarioInput | null; modelId: string; disabled?: boolean }>();
-const emit = defineEmits<{ confirmed: [value: Record<string, unknown> | undefined]; pending: [value: boolean] }>();
+const emit = defineEmits<{
+  confirmed: [value: Record<string, unknown> | undefined];
+  pending: [value: boolean];
+  investigate: [clarification: string];
+}>();
 const result = ref<Proposal>();
 const clarification = ref('');
 const useLocalModel = ref(false);
@@ -32,6 +36,7 @@ const messages: Record<string, [string, string]> = {
   COMPARE_SCHEMES: ['请明确要对照的可执行方案。只有已获授权的操作才能作为方案。', 'Which authorized alternatives should be compared?'],
   PROPAGATION_SOURCE: ['请说明传播从哪个已授权对象开始。', 'Which authorized object starts the propagation?'],
   IMPACT_DEFINITION: ['请说明怎样算作受到传播影响，例如收到并转发，还是仅收到。', 'What counts as affected by propagation, receipt alone or also forwarding?'],
+  DISCOVERY_SUBJECT: ['哪个对象发生了故障？只需补充它的名称。', 'Which object failed? Its name is enough.'],
   PATH_BOUNDARY: ['请补充实际起点和分析范围，例如「从文档甲出发，在当前授权图谱内」。路径研判无需设置成功判据。', 'Supply an actual starting object and the authorized graph scope. A path investigation needs no success criterion.'],
   PATH_CONDITIONS: ['此路径研判不需要成功判据。请在高级设置中检查已填写的判据。', 'Review the success criteria already entered in advanced settings. The path investigation needs none.'],
   UNSUPPORTED_OBJECTIVE: ['暂不能可靠转换该目标。可改写目标，或使用高级业务评价配置。', 'There is no reliable structured reading yet. Revise the goal or use advanced evaluation settings.'],
@@ -67,6 +72,9 @@ const statusNames: Record<string, [string, string]> = {
 const input = computed(() => ({ scenario: props.scenario, clarification: clarification.value, modelId: props.modelId,
   useLocalModel: useLocalModel.value }));
 const signature = computed(() => JSON.stringify(input.value));
+const discoveryOnly = computed(() => result.value?.issues.includes('DISCOVERY_ONLY') ?? false);
+const discoveryTooLong = computed(() => discoveryOnly.value && clarification.value.trim().length > 0
+  && String(props.scenario?.objective ?? '').trim().length + clarification.value.trim().length + 2 > 2000);
 function invalidate() {
   const pending = request;
   request = undefined;
@@ -104,6 +112,7 @@ function confirm() {
   emit('pending', false);
 }
 function reset() {
+  if (discoveryOnly.value) emit('investigate', clarification.value.trim());
   engaged.value = false;
   invalidate();
 }
@@ -120,14 +129,18 @@ function reset() {
       <button type="button" class="primary" :disabled="!scenario || disabled || loading" @click="generate">
         {{ loading ? text('正在理解目标…', 'Interpreting the goal…') : text('生成业务评价草案', 'Draft business evaluation') }}
       </button>
-      <button v-if="engaged" type="button" class="secondary" @click="reset">{{ text('沿用原场景创建', 'Use original scenario setup') }}</button>
+      <button v-if="engaged" type="button" class="secondary" :disabled="discoveryTooLong" @click="reset">
+        {{ discoveryOnly ? text('按研判目标继续', 'Continue with investigation') : text('沿用原场景创建', 'Use original scenario setup') }}
+      </button>
     </div>
     <p v-if="failed" role="alert">{{ text('无法生成草案。请检查场景配置，或使用高级配置。', 'The draft could not be generated. Check the scenario or use advanced settings.') }}</p>
     <div v-if="result" class="grid gap-2 text-sm">
       <strong>{{ text(...(modes[result.mode] ?? modes.UNDETERMINED)) }}</strong>
       <p>{{ scenario?.objective }}</p>
       <p v-if="result.origin === 'LOCAL_MODEL'">{{ text('本地模型辅助理解，业务条件经服务端校验。', 'The local model assisted interpretation. The server validates the business conditions.') }}</p>
-      <p v-if="result.notice" role="status">{{ message(result.notice) }}</p>
+      <p v-if="result.notice" role="status">{{ result.kind === 'ALTERNATIVE_DISCOVERY' && result.notice === 'MODEL_NOT_AVAILABLE'
+        ? text('当前模型不能辅助理解，仍可保留这个研判问题。', 'The model cannot assist right now. You can still keep this investigation question.')
+        : message(result.notice) }}</p>
       <p v-if="result.subjects.length">{{ text('实际业务对象', 'Business subjects') }} · {{ result.subjects.map(subject => subject.name).join('、') }}</p>
       <p v-if="result.schemes.length">{{ text('拟比较方案', 'Alternatives to compare') }} · {{ result.schemes.join(' / ') }}</p>
       <p v-for="(item, index) in result.observations" :key="index" v-show="kinds[item.kind]">
@@ -135,18 +148,23 @@ function reset() {
         <span v-if="item.expectedState"> · {{ statusNames[item.expectedState] ? text(...statusNames[item.expectedState]) : item.expectedState }}</span>
       </p>
       <p v-if="result.tick != null">{{ text('评价时点', 'Observation time') }} · T{{ result.tick }}</p>
-      <p v-if="result.proofOnly">{{ text('以授权图谱的实际查询结果为证，不设置成功判据。', 'Use actual authorized graph results as evidence; no success criterion is added.') }}</p>
+      <p v-if="discoveryOnly" role="status">{{ text('还不知道替代方案也可以先创建研判场景。', 'You can create an investigation before you know the alternatives.') }}</p>
+      <p v-else-if="result.kind === 'ALTERNATIVE_DISCOVERY'">{{ text('知道故障对象即可开始，不用先填写替代方案。', 'You only need to identify what failed to get started.') }}</p>
+      <p v-else-if="result.proofOnly">{{ text('以授权图谱的实际查询结果为证，不设置成功判据。', 'Use actual authorized graph results as evidence; no success criterion is added.') }}</p>
       <p v-else-if="result.mode === 'COMPARE'">{{ text('依据授权的模拟数据评价。拟比较的方案需分别实际运行。', 'Evaluation uses authorized simulation data. Alternatives must each be executed before comparison.') }}</p>
       <p v-else>{{ text('评价使用授权的模拟数据以及已经发生并记录的业务变化。', 'Evaluation uses authorized simulation data and recorded business changes.') }}</p>
-      <ul v-if="result.issues.length" class="space-y-1 rounded bg-amber-50 p-2 text-amber-900" role="status">
+      <p v-if="discoveryTooLong" role="status">{{ text('请缩短原目标或补充信息，使合并后的目标不超过 2000 字。', 'Shorten the goal or clarification so the combined text stays within 2,000 characters.') }}</p>
+      <ul v-if="result.issues.length && !discoveryOnly" class="space-y-1 rounded bg-amber-50 p-2 text-amber-900" role="status">
         <li v-for="issue in result.issues" :key="issue">{{ message(issue) }}</li>
       </ul>
       <button v-if="result.confirmation && !result.issues.length" type="button" class="secondary justify-self-start"
         :disabled="approved" @click="confirm">{{ approved ? text('已确认草案', 'Draft confirmed') : text('确认业务草案', 'Confirm business draft') }}</button>
     </div>
-    <label v-if="engaged && (!approved && (!result || result.issues.length > 0) || clarification)" class="text-sm">
+    <label v-if="engaged && (!discoveryOnly || discoveryTooLong) && (!approved && (!result || result.issues.length > 0) || clarification)" class="text-sm">
       {{ text('补充业务信息', 'Clarify business details') }}
-      <textarea v-model="clarification" rows="2" maxlength="1200" :placeholder="text('例如：在 T3 查看流程是否恢复。', 'For example: check at T3 whether the process recovers.')" />
+      <textarea v-model="clarification" rows="2" maxlength="1200"
+        :placeholder="result?.kind === 'ALTERNATIVE_DISCOVERY' ? text('例如：设备 A 故障。', 'For example: Device A failed.')
+          : text('例如：在 T3 查看流程是否恢复。', 'For example: check at T3 whether the process recovers.')" />
     </label>
   </section>
 </template>

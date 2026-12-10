@@ -74,7 +74,9 @@ function addCondition() {
   <fieldset class="grid gap-3 rounded border border-slate-200 p-3" :disabled="busy">
     <legend class="px-1 font-medium">{{ text('目标与判定条件', 'Objective and conditions') }}</legend>
     <label>{{ text('推演目标', 'Simulation objective') }}
-      <textarea v-model="objective" rows="3" maxlength="2000" :placeholder="text('写出截止轮次要验证的问题，以及希望看到的依据。', 'Describe what to verify at the deadline and the evidence you want to see.')" />
+      <textarea v-model="objective" rows="3" maxlength="2000"
+        :placeholder="$slots.business ? text('例如：设备 A 故障了，有没有别的办法？', 'For example: Device A failed. What else could we try?')
+          : text('写出截止轮次要验证的问题，以及希望看到的依据。', 'Describe what to verify at the deadline and the evidence you want to see.')" />
     </label>
     <template v-if="objective.trim()">
       <slot name="business" />

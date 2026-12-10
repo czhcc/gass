@@ -69,6 +69,19 @@ class BusinessObjectiveLanguageTest {
     }
 
     @Test
+    void separatesFindingAlternativesFromEvaluatingKnownOptions() {
+        var context = new Context(OBJECTS, Set.of("RUNNING"), Set.of("backup"), null);
+        var missing = BusinessObjectiveLanguage.interpret("故障发生时是否有可以替换的方案", context);
+        assertEquals(List.of("DISCOVERY_SUBJECT"), missing.issues());
+        var known = BusinessObjectiveLanguage.interpret("主机甲坏了，有没有别的办法？", context);
+        assertEquals("ANALYSIS", known.mode());
+        assertEquals("ALTERNATIVE_DISCOVERY", known.kind());
+        assertEquals(List.of("main"), known.referencedIds());
+        assertEquals(List.of("DISCOVERY_ONLY"), known.issues());
+        assertNull(known.contract());
+    }
+
+    @Test
     void modelCannotAddAnUnstatedComparisonAlternative() {
         var result = BusinessObjectiveLanguage.interpret(
                 "启用备用机乙后查看生产线丙恢复运行。",

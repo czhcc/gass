@@ -26,6 +26,10 @@ public final class BusinessObjectiveLanguage {
     private static final Pattern IMPACT_QUERY = Pattern.compile("(控制|阻断|干预|切断).{0,35}(传播范围|传播影响|影响范围|受影响)|"
             + "(reduce|minimize|limit).{0,30}(spread|propagation).{0,40}(interven|block)|"
             + "(block|interven).{0,40}(reduce|limit|minimize).{0,24}(spread|propagation)");
+    private static final Pattern DISCOVERY_QUERY =
+            Pattern.compile("(是否|有没有|有无|查找|找找|看看|有哪些|能否|还有|能不能).{0,32}(替代|替换|顶替|备选|备用|别的办法|其他办法)|"
+                    + "(替代|替换|备选|备用).{0,14}(有哪些|是否存在)|"
+                    + "(any|look for|find|identify|available).{0,30}(alternatives?|replacements?|backups?)");
     private static final Pattern FUNDS = Pattern.compile("(资金|余额|金额).{0,16}(变化|变动|余额|变化情况|核对)|"
             + "(分析|观察|核对|追踪).{0,24}(资金|余额|金额)|"
             + "(check|analy[sz]e|track|observe).{0,35}(balance|funds|cash)");
@@ -76,11 +80,17 @@ public final class BusinessObjectiveLanguage {
                         ? "STATE_COMPARISON"
                         : IMPACT_QUERY.matcher(text).find()
                                 ? "IMPACT"
-                                : FUNDS.matcher(text).find()
-                                        ? "BALANCE"
-                                        : STATE_QUESTION.matcher(text).find()
-                                                ? "STATE"
-                                                : COUNT_QUERY.matcher(text).find() ? "COUNT" : null;
+                                : DISCOVERY_QUERY.matcher(text).find()
+                                        ? "ALTERNATIVE_DISCOVERY"
+                                        : FUNDS.matcher(text).find()
+                                                ? "BALANCE"
+                                                : STATE_QUESTION.matcher(text).find()
+                                                        ? "STATE"
+                                                        : COUNT_QUERY
+                                                                        .matcher(text)
+                                                                        .find()
+                                                                ? "COUNT"
+                                                                : null;
         if (kind == null) kind = modelKind;
         if (kind == null) return unresolved("UNDETERMINED", "UNKNOWN", List.of("UNSUPPORTED_OBJECTIVE"), mentioned);
         if (modelKind != null && !kind.equals(modelKind)) {
@@ -88,6 +98,13 @@ public final class BusinessObjectiveLanguage {
         }
         if ("PATH".equals(kind)) {
             return unresolved("ANALYSIS", kind, List.of("PATH_BOUNDARY"), mentioned);
+        }
+        if ("ALTERNATIVE_DISCOVERY".equals(kind)) {
+            return unresolved(
+                    "ANALYSIS",
+                    kind,
+                    List.of(mentioned.size() == 1 ? "DISCOVERY_ONLY" : "DISCOVERY_SUBJECT"),
+                    mentioned);
         }
         if ("IMPACT".equals(kind)) {
             if (mentioned.isEmpty()) issues.add("PROPAGATION_SOURCE");
