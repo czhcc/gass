@@ -39,7 +39,7 @@ async function preview() {
     });
     if (current === request) contract.value = value;
   } catch (cause) {
-    if (current === request) error.value = String(cause);
+    if (current === request) error.value = props.lang === 'zh' ? '未能读取目标或生成条件，请检查场景与模型设置。' : String(cause);
   } finally {
     if (current === request) previewing.value = false;
   }
@@ -58,7 +58,7 @@ async function generate() {
     if (!objectiveScope.value) contract.value = value.objectiveContract;
     conditions.value = value.conditions;
   } catch (cause) {
-    if (current === request) error.value = String(cause);
+    if (current === request) error.value = props.lang === 'zh' ? '未能读取目标或生成条件，请检查场景与模型设置。' : String(cause);
   } finally {
     if (current === request) generating.value = false;
   }
@@ -77,6 +77,9 @@ function addCondition() {
       <textarea v-model="objective" rows="3" maxlength="2000" :placeholder="text('写出截止轮次要验证的问题，以及希望看到的依据。', 'Describe what to verify at the deadline and the evidence you want to see.')" />
     </label>
     <template v-if="objective.trim()">
+      <slot name="business" />
+      <details :open="!$slots.business">
+        <summary v-if="$slots.business">{{ text('高级目标与判定条件', 'Advanced objective and conditions') }}</summary>
       <label>{{ text('声明的目标范围', 'Declared objective scope') }}<select v-model="objectiveScope">
         <option value="">{{ text('依据目标和配置解析', 'Resolve from objective and configuration') }}</option>
         <option value="RUN_GRAPH">{{ text('当前模拟图谱', 'Current run graph') }}</option>
@@ -112,6 +115,7 @@ function addCondition() {
         <label>{{ text('依据取值式（CEL，可选）', 'Evidence value (CEL, optional)') }}<textarea v-model="condition.evidenceExpression" maxlength="2048" rows="2" /></label>
         <button type="button" class="justify-self-start text-sm text-red-700" @click="conditions = conditions.filter(entry => entry.id !== condition.id)">{{ text('移除条件', 'Remove condition') }}</button>
       </fieldset>
+      </details>
     </template>
   </fieldset>
 </template>

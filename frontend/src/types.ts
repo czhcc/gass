@@ -90,6 +90,7 @@ export interface Scenario {
   objective?: string | null;
   ruleIds?: string[];
   scheduling?: { contractVersion: number; mode: string; timeUnit: string; maxWorkPerTime?: number } | null;
+  evaluationPolicy?: { objectiveContract?: ObjectiveContract | null } | null;
 }
 
 export interface RuleSummary {

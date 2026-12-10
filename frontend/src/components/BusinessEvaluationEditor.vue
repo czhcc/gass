@@ -23,6 +23,23 @@ const canConfirm = computed(() => !!verified.value && verified.value === fingerp
 const canStart = computed(() => confirmed.value > 0 && canConfirm.value && fingerprint.value === confirmedFingerprint.value);
 const issues = computed(() => verified.value === fingerprint.value || !verified.value ? proposal.value?.issues ?? [] : []);
 
+function evaluationIssue(problem: string) {
+  if (props.lang !== 'zh') return problem;
+  const labels: [string, string][] = [
+    ['original business objective', '请输入原始业务目标。'],
+    ['type of business objective', '请选择业务目标类型。'],
+    ['authorized object types', '请选择授权对象类型或明确的业务对象。'],
+    ['subject bindings', '部分对象无效或已不在授权范围内。'],
+    ['logical observation time', '请输入有效的模拟评价时点。'],
+    ['uniquely named schemes', '请填写两到八个名称不重复的方案。'],
+    ['one and twenty metrics', '请选择一到二十个指标。'],
+    ['fields and types', '请选择已绑定对象具备的业务字段。'],
+    ['currency grouping', '金额必须按币种分组并使用最小货币单位。'],
+    ['success criterion', '请补充可衡量的成功判据，或选择无需判据的研判分析。'],
+    ['valid metric, comparator', '请为判据选择有效的指标、比较方式和阈值。'],
+  ];
+  return labels.find(([part]) => problem.includes(part))?.[1] ?? '指标设置不完整或不受支持，请核对字段、统计方式和取值。';
+}
 function fieldLabel(code: string) {
   const names: Record<string, [string, string]> = {
     status: ['业务状态', 'Business status'],
@@ -94,7 +111,7 @@ async function load(mode: 'GET' | 'PUT' | 'POST') {
       confirmedFingerprint.value = fingerprint.value;
     }
   } catch (cause) {
-    if (request === pending && !pending.signal.aborted) error.value = String(cause);
+    if (request === pending && !pending.signal.aborted) error.value = text('操作未完成。请检查场景、指标或已发布版本后重试。', String(cause));
   } finally {
     if (request === pending) busy.value = false;
   }
@@ -112,7 +129,7 @@ async function start() {
     if (run.status !== 'READ_ONLY') await api('/runs/' + run.id + '/initial-input', 'POST', undefined, {}, pending.signal);
     if (request === pending) emit('started', run.id);
   } catch (cause) {
-    if (request === pending && !pending.signal.aborted) error.value = String(cause);
+    if (request === pending && !pending.signal.aborted) error.value = text('操作未完成。请检查场景、指标或已发布版本后重试。', String(cause));
   } finally {
     if (request === pending) busy.value = false;
   }
@@ -233,7 +250,7 @@ onBeforeUnmount(() => { const pending = request; request = undefined; pending?.a
       </fieldset>
       <button type="button" class="secondary" :disabled="contract.criteria.length >= 20" @click="addCriterion">{{ text('添加成功判据', 'Add success criterion') }}</button>
       <ul v-if="issues.length" role="status">
-        <li v-for="(problem, index) in issues" :key="index">{{ problem }}</li>
+        <li v-for="(problem, index) in issues" :key="index">{{ evaluationIssue(problem) }}</li>
       </ul>
       <div class="flex flex-wrap gap-2">
         <button type="button" class="secondary" @click="load('POST')">{{ text('预览并检查', 'Preview and validate') }}</button>

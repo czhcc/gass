@@ -7,6 +7,9 @@ import Worlds from "./Worlds.vue";
 import Actions from "./Actions.vue";
 import Rules from "./Rules.vue";
 import ObjectiveFields from './ObjectiveFields.vue';
+import BusinessObjectiveDraft from './BusinessObjectiveDraft.vue';
+const businessConfirmation = ref<Record<string, unknown>>();
+const businessPending = ref(false);
 import BusinessEvaluationEditor from './BusinessEvaluationEditor.vue';
 const editingEvaluation = ref('');
 import { defineAsyncComponent } from "vue";
@@ -200,11 +203,7 @@ async function saveRuleBindings() {
   }
 }
 
-async function createScenario() {
-  if (busy.value || draftingObjective.value || !validRounds(scenarioForm.value.maxSteps) || !validObjectiveConditions.value) return;
-  busy.value = true;
-  error.value = "";
-  try {
+function scenarioInput() {
     const w = worlds.value.find((w) => w.id === scenarioForm.value.worldId)!;
     const visible = w.entities.map((e) => e.id);
     const profile = selectedProfile.value;
@@ -219,7 +218,7 @@ async function createScenario() {
       ...condition, nameZh: condition.nameZh.trim() || condition.nameEn.trim(), nameEn: condition.nameEn.trim() || condition.nameZh.trim(),
       expression: condition.expression.trim(), evidenceExpression: condition.evidenceExpression?.trim() || null,
     }));
-    const s = await api<Scenario>("/scenarios", "POST", {
+    return {
       name: scenarioForm.value.name,
       worldId: w.id,
       maxSteps: scenarioForm.value.maxSteps,
@@ -229,10 +228,33 @@ async function createScenario() {
       ...(description ? { objective: description } : {}),
       ...(newRuleIds.value.length || description && objectiveScope.value ? { scheduling: strictScheduling, ruleIds: newRuleIds.value } : {}),
       ...(description && objectiveScope.value ? { evaluationPolicy: { objectiveScope: objectiveScope.value } } : {}),
-    });
-    scenarios.value.push(s);
-  } catch (e) {
-    error.value = String(e);
+    };
+}
+const businessScenario = computed(() => {
+  if (!scenarioForm.value.worldId || !scenarioForm.value.modelId || !objective.value.trim()
+    || !validRounds(scenarioForm.value.maxSteps) || !validObjectiveConditions.value) return null;
+  try { return scenarioInput(); } catch { return null; }
+});
+watch(businessScenario, (value) => { if (!value) { businessConfirmation.value = undefined; businessPending.value = false; } });
+async function createScenario() {
+  if (busy.value || businessPending.value || draftingObjective.value || !validRounds(scenarioForm.value.maxSteps) || !validObjectiveConditions.value) return;
+  busy.value = true;
+  error.value = "";
+  const approved = businessConfirmation.value;
+  try {
+    const scene = approved
+      ? await api<Scenario>('/scenario-objectives/business/create', 'POST', approved)
+      : await api<Scenario>('/scenarios', 'POST', scenarioInput());
+    scenarios.value.push(scene);
+    if (approved) {
+      await router.push({ path: '/scenarios', query: { scene: scene.id } });
+      await nextTick();
+      document.getElementById('scenario-' + scene.id)?.scrollIntoView?.({ block: 'center' });
+      businessConfirmation.value = undefined;
+      objective.value = '';
+    }
+  } catch (cause) {
+    error.value = approved && props.lang === 'zh' ? '未能按已确认的草案创建场景。请重新生成并核对草案，或检查场景设置。' : String(cause);
   } finally {
     busy.value = false;
   }
@@ -296,10 +318,11 @@ async function run(id: string) {
     createdRun.value = result.id;
     const scenario = scenarios.value.find((s) => s.id === id);
     const world = worlds.value.find((w) => w.id === scenario?.worldId);
-    if (world && result.status !== "READ_ONLY") {
+    const readOnlyObjective = scenario?.evaluationPolicy?.objectiveContract?.reason === 'BUSINESS_PATH_CONFIRMED';
+    if (world && result.status !== "READ_ONLY" && !readOnlyObjective) {
       await api("/runs/" + result.id + "/initial-input", "POST");
     }
-    await router.push("/studio?run=" + result.id);
+    await router.push((readOnlyObjective ? "/workbench" : "/studio") + "?run=" + result.id);
   } catch (e) {
     error.value = String(e);
   } finally {
@@ -412,7 +435,12 @@ async function demo(domain: string) {
         <p v-if="!validRounds(scenarioForm.maxSteps)" role="alert" class="text-sm text-red-700">{{ t.roundsInvalid }}</p>
         <ObjectiveFields v-model:objective="objective" v-model:conditions="objectiveConditions" v-model:generating="draftingObjective" v-model:objective-scope="objectiveScope"
           :lang="lang" :world-id="scenarioForm.worldId" :model-id="scenarioForm.modelId" :max-steps="scenarioForm.maxSteps"
-          :busy="busy" :valid-rounds="validRounds(scenarioForm.maxSteps)" />
+          :busy="busy" :valid-rounds="validRounds(scenarioForm.maxSteps)">
+          <template #business>
+            <BusinessObjectiveDraft :lang="lang" :scenario="businessScenario" :model-id="scenarioForm.modelId"
+              :disabled="busy" @confirmed="businessConfirmation = $event" @pending="businessPending = $event" />
+          </template>
+        </ObjectiveFields>
         <fieldset v-if="customActions.length && !agentsJson.trim()" :disabled="busy" class="grid gap-2 rounded border border-slate-200 p-3">
           <legend class="text-sm">{{ lang === 'zh' ? '额外授权给首个对象操作子 Agent 的自定义 Action' : 'Custom Actions for the first Action worker' }}</legend>
           <label v-for="action in customActions" :key="action.actionType" class="flex items-center gap-2 text-sm"><input v-model="extraPermissions" type="checkbox" :value="action.actionType" class="w-auto" />{{ action.actionType }} · {{ lang === 'zh' ? action.nameZh : action.nameEn }}</label>
@@ -431,10 +459,10 @@ async function demo(domain: string) {
             {{ rule.name }} · v{{ rule.revision }}
           </label>
         </fieldset>
-        <button class="primary" :disabled="busy || draftingObjective || !validRounds(scenarioForm.maxSteps) || !validObjectiveConditions">{{ t.create }}</button>
+        <button class="primary" :disabled="busy || businessPending || draftingObjective || !validRounds(scenarioForm.maxSteps) || !validObjectiveConditions">{{ t.create }}</button>
       </form>
       <div ref="scenarioList" class="space-y-4" tabindex="-1">
-        <article v-for="scenario in scenarios" :key="scenario.id" class="panel">
+        <article v-for="scenario in scenarios" :id="'scenario-' + scenario.id" :key="scenario.id" class="panel">
           <h3 class="font-semibold">{{ scenario.name }}</h3>
           <p v-if="scenario.objective" class="mt-1 whitespace-pre-line break-words text-sm text-slate-600">{{ scenario.objective }}</p>
           <button
@@ -456,7 +484,7 @@ async function demo(domain: string) {
             @click="loadRules(scenario.worldId, scenario)">{{ ruleText.edit }}</button>
           <button class="secondary mt-3 ml-2" type="button" :aria-expanded="editingEvaluation === scenario.id"
             @click="editingEvaluation = editingEvaluation === scenario.id ? '' : scenario.id">
-            {{ lang === 'zh' ? '配置业务评价' : 'Configure business evaluation' }}
+            {{ lang === 'zh' ? '高级业务评价配置' : 'Advanced business evaluation' }}
           </button>
           <BusinessEvaluationEditor v-if="editingEvaluation === scenario.id" :key="scenario.id"
             :lang="lang" :scenario-id="scenario.id" @started="router.push('/workbench?run=' + encodeURIComponent($event))" />

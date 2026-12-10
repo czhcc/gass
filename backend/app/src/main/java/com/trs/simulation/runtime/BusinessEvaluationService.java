@@ -101,6 +101,11 @@ public class BusinessEvaluationService {
         return preview(input(worlds.scenario(scenarioId)), contract);
     }
 
+    /** Validates a draft against an unsaved scenario and its authorized world. @author czhcc-trsdsj\czhcc */
+    public Draft preview(Scenario scene, EvaluationContract contract) {
+        return preview(input(scene), contract);
+    }
+
     /** Publishes a complete revision using optimistic concurrency. @author czhcc-trsdsj\czhcc */
     @Transactional
     public Draft confirm(String scenarioId, EvaluationContract contract) {

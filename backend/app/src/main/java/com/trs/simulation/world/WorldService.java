@@ -310,6 +310,11 @@ public class WorldService {
 
     /** Validates scenario budgets, visibility and registered action permissions. @author agent */
     public synchronized Scenario scenario(Scenario s) {
+        return scenario(s, null);
+    }
+
+    /** Saves an internally validated draft with its verified graph proof binding. @author czhcc-trsdsj\czhcc */
+    public synchronized Scenario scenario(Scenario s, com.trs.simulation.contract.ObjectiveContract businessProof) {
         var w = get(s.worldId());
         require(s.name() != null && !s.name().isBlank(), "Scenario name required");
         require(s.agents() != null && s.agents().size() <= 20, "Requires 1 to 20 agents");
@@ -416,7 +421,10 @@ public class WorldService {
                 s.expansionPolicy());
         if (evaluation != null && !"CONDITIONS".equals(evaluation.mode()) && result.objective() != null) {
             result = ObjectiveContractResolver.attach(
-                    result, ObjectiveContractResolver.resolve(result, w.entities(), w.entityTypes()));
+                    result,
+                    businessProof == null
+                            ? ObjectiveContractResolver.resolve(result, w.entities(), w.entityTypes())
+                            : businessProof);
         }
         require(Json.write(result).length() < 200000, "Scenario configuration too large");
         rules.freeze(w, result);

@@ -84,6 +84,27 @@ public final class ObjectiveContractResolver {
                 scene.expansionPolicy());
     }
 
+    /** Attaches the original objective identity to a verified local path binding. @author czhcc-trsdsj\czhcc */
+    public static ObjectiveContract confirmedBusinessPath(String objective, ObjectiveContract ranked) {
+        if (ranked.resolution() != Resolution.RESOLVED
+                || ranked.scope() != Scope.RUN_GRAPH
+                || ranked.proof() != Proof.PATH_RANKING
+                || ranked.binding() == null
+                || ranked.binding().pathRanking() == null
+                || ranked.binding().from() == null) {
+            throw new IllegalArgumentException("BUSINESS_PATH_UNRESOLVED");
+        }
+        return contract(
+                objective,
+                Resolution.RESOLVED,
+                ranked.scope(),
+                ranked.completeness(),
+                ranked.proof(),
+                ranked.binding(),
+                ranked.timing(),
+                "BUSINESS_PATH_CONFIRMED");
+    }
+
     /** Freezes the saved contract and checks that its object bindings remain available. @author czhcc-trsdsj\codexsandboxoffline */
     public static Scenario freeze(Scenario scene, List<Entity> initial) {
         var policy = scene.evaluationPolicy();
