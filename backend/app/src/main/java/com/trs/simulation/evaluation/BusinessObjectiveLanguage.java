@@ -28,6 +28,7 @@ public final class BusinessObjectiveLanguage {
             + "(block|interven).{0,40}(reduce|limit|minimize).{0,24}(spread|propagation)");
     private static final Pattern DISCOVERY_QUERY =
             Pattern.compile("(是否|有没有|有无|查找|找找|看看|有哪些|能否|还有|能不能).{0,32}(替代|替换|顶替|备选|备用|别的办法|其他办法)|"
+                    + "(故障|失效|停机|坏了).{0,28}(什么|哪些|有没有).{0,12}(处理方案|应对方案|恢复办法|解决办法)|"
                     + "(替代|替换|备选|备用).{0,14}(有哪些|是否存在)|"
                     + "(any|look for|find|identify|available).{0,30}(alternatives?|replacements?|backups?)");
     private static final Pattern FUNDS = Pattern.compile("(资金|余额|金额).{0,16}(变化|变动|余额|变化情况|核对)|"

@@ -82,6 +82,11 @@ public class HierarchicalCoordinator {
             toolkit.registration().agentTool(round.new Delegate(child)).apply();
         boolean textOnly = hasObjective && scene.team().conditions().isEmpty();
         if (textOnly) toolkit.registration().agentTool(round.completion).apply();
+        var proof = scene.evaluationPolicy() == null
+                ? null
+                : scene.evaluationPolicy().objectiveContract();
+        boolean discover = proof != null
+                && proof.proof() == com.trs.simulation.contract.ObjectiveContract.Proof.REPLACEMENT_OPTIONS;
         String prompt = "You are the master decision agent of a bounded simulation. "
                 + (request != null
                         ? "Perform the persisted rule-triggered task described in the task context. "
@@ -96,6 +101,12 @@ public class HierarchicalCoordinator {
                 + (textOnly
                         ? "As soon as the saved objective is fully answered or achieved, call complete_objective with a concise answer and the recorded evidence sequence numbers. "
                                 + "Use the actual action receipts for effects and a current scoped query if the objective asks to confirm final state. An explicit future round in the objective still applies; otherwise the configured round count is an upper bound. "
+                        : "")
+                + (discover
+                        ? "This is a read-only investigation of replacement options. Ask a QUERY worker to call graph_replacement_options for the frozen subject id "
+                                + com.trs.simulation.common.Json.write(
+                                        proof.binding().entityId())
+                                + " in the entire authorized run scope. Cite that result. A candidate or its observed status does not prove recovery. "
                         : "")
                 + "You choose and delegate tasks; only workers can mutate state, and the engine alone evaluates configured conditions. Child tools accept goal and optional scopeIds and allowedActions. "
                 + "Empty lists use the child's authorized scope and Actions. "

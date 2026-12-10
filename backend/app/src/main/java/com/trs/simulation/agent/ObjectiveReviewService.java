@@ -20,6 +20,7 @@ import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.Supplier;
 
 /** Builds and validates the master's read-only final review. @author czhcc-trsdsj\codexsandboxoffline */
@@ -52,6 +53,17 @@ final class ObjectiveReviewService {
                         && (scene.eventDriven() || round.intValue() == outcome.evaluatedRound())
                         && ObjectiveProof.recorded(proofContext, history, event).check() == CompletionCheck.SUPPORTED)
                 .findFirst();
+        if (proofContext.contract().proof() == Proof.REPLACEMENT_OPTIONS) {
+            for (var event : history.reversed()) {
+                if (!com.trs.simulation.graph.ReplacementOptions.TOOL.equals(
+                        event.payload().get("tool"))) continue;
+                var proof = ObjectiveProof.assess(proofContext, history, Set.of(event.sequence()));
+                if (proof.check() == CompletionCheck.SUPPORTED) {
+                    return new ObjectiveReview(proof.summary(), List.of(event.sequence()), "限当前授权图谱，证据不包含实施后的业务效果。");
+                }
+            }
+            return new ObjectiveReview("替代方案证据不足，尚未完成对应对象的完整授权查询。", List.of(), "普通关联查询和推演结束状态不足以证明替代方案。");
+        }
         if ((goal != ObjectiveEvidence.GoalScope.RUN_GRAPH
                         || proofContext.resolutionCheck() != CompletionCheck.SUPPORTED)
                 && scene.objective() != null

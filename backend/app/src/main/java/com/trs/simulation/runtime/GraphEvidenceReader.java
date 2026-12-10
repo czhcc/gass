@@ -153,7 +153,8 @@ final class GraphEvidenceReader {
             type = switch (String.valueOf(tool)) {
                 case "graph_path" -> result.containsKey("pathRanking") ? Type.PATH_RANKING : Type.PATH;
                 case "graph_metrics" -> Type.NODE_RANKING;
-                case "graph_subgraph", "graph_neighbors", "graph_get_entity" -> Type.SUBGRAPH;
+                case "graph_subgraph", "graph_neighbors", "graph_get_entity", "graph_replacement_options" ->
+                    Type.SUBGRAPH;
                 default -> throw unavailable();
             };
             if (arguments.isEmpty()) limits.add("ARGUMENTS_UNAVAILABLE");

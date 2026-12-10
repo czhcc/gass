@@ -64,7 +64,7 @@ final class WorkerTools {
     @Tool(
             name = "graph_query",
             description =
-                    "Read the authorized runtime graph. Allowed tools: graph_get_entity, graph_neighbors, graph_subgraph, graph_path, graph_metrics. For graph_path, pass {from,to} for a shortest route or {from,rankByType} to find the paths with the most distinct nodes of the selected type; the latter can optionally specify to, maxDepth and limit. Other arguments may include entityId, direction, relationType, depth, offset and limit. Results cite an eventSequence.",
+                    "Read the authorized runtime graph. Tools depend on the configured role: graph_get_entity, graph_neighbors, graph_subgraph, graph_path, graph_metrics, graph_replacement_options. For graph_replacement_options pass {entityId} to check the subject state, direct dependencies and explicit replacement relationships. For graph_path, pass {from,to} for a shortest route or {from,rankByType} to find the paths with the most distinct nodes of the selected type; the latter can optionally specify to, maxDepth and limit. Other arguments may include entityId, direction, relationType, depth, offset and limit. Results cite an eventSequence.",
             readOnly = true)
     public Map<String, Object> query(
             @ToolParam(name = "tool", description = "Authorized query tool name") String tool,

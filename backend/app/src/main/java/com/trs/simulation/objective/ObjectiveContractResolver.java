@@ -105,6 +105,19 @@ public final class ObjectiveContractResolver {
                 "BUSINESS_PATH_CONFIRMED");
     }
 
+    /** Freezes a named investigation within the authorized run graph. @author czhcc-trsdsj\czhcc */
+    public static ObjectiveContract replacementDiscovery(String original, String subjectId) {
+        return contract(
+                original,
+                Resolution.RESOLVED,
+                Scope.RUN_GRAPH,
+                Completeness.QUERY,
+                Proof.REPLACEMENT_OPTIONS,
+                new Binding(subjectId, null, null, null, null, null),
+                null,
+                "BUSINESS_DISCOVERY_CONFIRMED");
+    }
+
     /** Freezes the saved contract and checks that its object bindings remain available. @author czhcc-trsdsj\codexsandboxoffline */
     public static Scenario freeze(Scenario scene, List<Entity> initial) {
         var policy = scene.evaluationPolicy();

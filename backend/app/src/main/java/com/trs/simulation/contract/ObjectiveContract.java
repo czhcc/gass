@@ -41,6 +41,7 @@ public record ObjectiveContract(
     public enum Proof {
         LOCAL_RESULT,
         PATH_RANKING,
+        REPLACEMENT_OPTIONS,
         OBJECT_OBSERVATION,
         EXTERNAL_POINT,
         EXTERNAL_COVERAGE

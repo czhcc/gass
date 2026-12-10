@@ -9,6 +9,7 @@ const props = defineProps<{
   runStatus?: string;
   review?: unknown;
   reviewStatus?: unknown;
+  replacementDiscovery?: boolean;
   conclusionReference?: number;
   verdict?: unknown;
   choices: { sequence: number; label: string }[];
@@ -31,7 +32,25 @@ const emit = defineEmits<{
 
 const text = (zh: string, en: string) => props.lang === "zh" ? zh : en;
 const names = computed(() => new Map(props.view?.snapshot.entities.map(object => [object.id, object.name]) ?? []));
+const observedObjects = computed(() => new Map(props.view?.snapshot.entities.map(object => [object.id, object]) ?? []));
 const name = (id: string) => names.value.get(id) ?? id;
+const replacement = computed(() => props.view?.result.replacementAnalysis as {
+  subjectId: string; status: string; incident: string; finding: string;
+  dependents: string[]; candidates: { id: string; availability: string }[];
+} | undefined);
+const availabilityText = (value: string) => ({
+  AVAILABLE: text('当前可用', 'Currently available'),
+  UNAVAILABLE: text('当前不可用', 'Currently unavailable'),
+  UNVERIFIED: text('可用性待核实', 'Availability unverified'),
+})[value];
+const observedStatus = (id: string) => {
+  const value = String(observedObjects.value.get(id)?.properties.status ?? '');
+  return ({
+    DOWN: text('故障', 'Failed'), FAILED: text('故障', 'Failed'),
+    STOPPED: text('停机', 'Stopped'), RUNNING: text('运行中', 'Running'),
+    STANDBY: text('待机', 'On standby'), UP: text('正常', 'Operational'),
+  })[value] ?? (value || text('状态待核实', 'State unverified'));
+};
 const types: Record<string, [string, string]> = {
   PATH: ["路径", "Path"], PATH_RANKING: ["路径排名", "Path ranking"],
   NODE_RANKING: ["节点排名", "Node ranking"], SUBGRAPH: ["关联子图", "Related subgraph"],
@@ -69,6 +88,7 @@ const verdictFields = computed(() => props.verdict as { result?: string; version
         : text('最终研判暂不可用', 'Final review unavailable') }}
     </p>
     <p v-if="runStatus" class="muted">{{ text('运行状态', 'Run status') }} · {{ runStatus }}</p>
+    <p v-if="replacementDiscovery && !replacement && reviewFields?.conclusion">{{ reviewFields.conclusion }}</p>
     <button v-if="conclusionReference" type="button" @click="emit('locate',conclusionReference)">
       {{ text('定位结论依据', 'Locate cited conclusion') }} #{{ conclusionReference }}
     </button>
@@ -92,6 +112,21 @@ const verdictFields = computed(() => props.verdict as { result?: string; version
         <h3>{{ types[view.type]?.[lang === 'zh' ? 0 : 1] ?? view.type }}</h3>
         <span>#{{ view.eventSequence }} · T{{ view.simulationTime }} · v{{ view.stateVersion }}</span>
       </div>
+      <section v-if="replacement" class="evidence-list" :aria-label="text('处理方案研判', 'Replacement investigation')">
+        <h3>{{ text('处理方案研判', 'Replacement investigation') }}</h3>
+        <p>{{ name(replacement.subjectId) }} · {{ observedStatus(replacement.subjectId) }}
+          <span v-if="replacement.incident === 'HYPOTHETICAL'"> · {{ text('假设性研判', 'Hypothetical') }}</span>
+        </p>
+        <p v-if="replacement.dependents.length">{{ text('直接依赖对象及实际状态', 'Direct dependents and observed state') }}</p>
+        <button v-for="id in replacement.dependents" :key="id" type="button" @click="emit('node', id)">{{ name(id) }} · {{ observedStatus(id) }}</button>
+        <p v-if="view.limits.includes('RESULT_TRUNCATED')">{{ text('查询结果不完整。', 'Search results are incomplete.') }}</p>
+        <p v-else-if="!replacement.candidates.length">{{ text('当前授权范围未找到有明确替代关系的候选。', 'No documented replacement was found in the authorized scope.') }}</p>
+        <button v-for="candidate in replacement.candidates" :key="candidate.id" type="button" @click="emit('node',candidate.id)">
+          <strong>{{ name(candidate.id) }} · {{ availabilityText(candidate.availability) }}</strong>
+          <span>{{ text('图谱记录了替代关系', 'Supported by a recorded replacement relationship') }}</span>
+        </button>
+        <p class="muted">{{ text('以上为当前图谱及快照的研判，实施效果尚未验证。', 'These findings reflect the current graph snapshot. Intervention effects have yet to be verified.') }}</p>
+      </section>
       <ul v-if="ranking" class="evidence-stats">
         <li><strong>{{ ranking.maxCount }}</strong>{{ text('最优计数', 'Best count') }}</li>
         <li><strong>{{ ranking.tieCount }}</strong>{{ text('并列最优', 'Optimal ties') }}</li>

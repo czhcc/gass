@@ -1049,7 +1049,7 @@ onBeforeUnmount(() => {
           {{ labelFor('祖先证据独立展示，请切换到当前分支时间线查看本次业务评价。', 'This evidence belongs to an ancestor. Select a position on the current branch to read its evaluation.') }}
         </p>
       </details>
-      <GraphEvidencePanel :lang="lang" :objective="info?.objective" :run-status="info?.status"
+      <GraphEvidencePanel :lang="lang" :objective="info?.objective" :run-status="info?.status" :replacement-discovery="workbench?.evaluationPolicy?.objectiveContract?.proof === 'REPLACEMENT_OPTIONS'"
         :choices="evidenceChoices" :conclusion-reference="conclusionReference" :review="publicReview?.payload.review" :review-status="publicReview?.payload.status" :verdict="reviewOutcome"
         :view="evidenceView" :selected-node="selectedEntityId" :status="evidenceStatus" :path="evidencePath" :mode="evidenceMode" :metric="evidenceMetric"
         @update:path="graphEvidence.keepSelection(); evidencePath = $event"
@@ -1105,7 +1105,7 @@ onBeforeUnmount(() => {
       </div>
     </template>
     <template #evidence>
-      <GraphEvidencePanel :lang="lang" :objective="info?.objective" :run-status="info?.status"
+      <GraphEvidencePanel :lang="lang" :objective="info?.objective" :run-status="info?.status" :replacement-discovery="workbench?.evaluationPolicy?.objectiveContract?.proof === 'REPLACEMENT_OPTIONS'"
         :choices="evidenceChoices" :conclusion-reference="conclusionReference" :review="publicReview?.payload.review" :review-status="publicReview?.payload.status" :verdict="reviewOutcome"
         :view="evidenceView" :selected-node="selectedEntityId" :status="evidenceStatus" :path="evidencePath" :mode="evidenceMode" :metric="evidenceMetric"
         @update:path="graphEvidence.keepSelection(); evidencePath = $event"

@@ -37,6 +37,8 @@ const messages: Record<string, [string, string]> = {
   PROPAGATION_SOURCE: ['请说明传播从哪个已授权对象开始。', 'Which authorized object starts the propagation?'],
   IMPACT_DEFINITION: ['请说明怎样算作受到传播影响，例如收到并转发，还是仅收到。', 'What counts as affected by propagation, receipt alone or also forwarding?'],
   DISCOVERY_SUBJECT: ['哪个对象发生了故障？只需补充它的名称。', 'Which object failed? Its name is enough.'],
+  DISCOVERY_CONDITIONS: ['先查找方案时可以移除高级设置中的成功判据。', 'Clear the advanced success criteria to investigate options first.'],
+  DISCOVERY_READER: ['当前场景没有能查询这个对象的角色。请检查读取权限。', 'No query role can read this object. Check the scenario access settings.'],
   PATH_BOUNDARY: ['请补充实际起点和分析范围，例如「从文档甲出发，在当前授权图谱内」。路径研判无需设置成功判据。', 'Supply an actual starting object and the authorized graph scope. A path investigation needs no success criterion.'],
   PATH_CONDITIONS: ['此路径研判不需要成功判据。请在高级设置中检查已填写的判据。', 'Review the success criteria already entered in advanced settings. The path investigation needs none.'],
   UNSUPPORTED_OBJECTIVE: ['暂不能可靠转换该目标。可改写目标，或使用高级业务评价配置。', 'There is no reliable structured reading yet. Revise the goal or use advanced evaluation settings.'],
@@ -53,6 +55,7 @@ const messages: Record<string, [string, string]> = {
 const message = (code: string) => messages[code] ? text(...messages[code])
   : text('草案需要进一步补充，请核对目标与场景。', 'Check the goal and scenario before continuing.');
 const kinds: Record<string, [string, string]> = {
+  ALTERNATIVE_DISCOVERY: ['查看故障状态、受影响对象和已记录的替代关系', 'Check the incident state, dependencies and recorded replacement relationships'],
   PATH: ['依据实际图谱与范围分析路径', 'Analyze paths against actual graph evidence'],
   BALANCE: ['按币种核对余额和已记录的变化', 'Review balances and recorded changes by currency'],
   STATE: ['核对对象是否达到预期状态', 'Check whether the object reaches the expected state'],
@@ -149,6 +152,7 @@ function reset() {
       </p>
       <p v-if="result.tick != null">{{ text('评价时点', 'Observation time') }} · T{{ result.tick }}</p>
       <p v-if="discoveryOnly" role="status">{{ text('还不知道替代方案也可以先创建研判场景。', 'You can create an investigation before you know the alternatives.') }}</p>
+      <p v-else-if="result.kind === 'ALTERNATIVE_DISCOVERY' && result.proofOnly">{{ text('在当前授权图谱中查找有据可查的方案，研判期间不执行干预。', 'Investigate documented options in the authorized graph without executing interventions.') }}</p>
       <p v-else-if="result.kind === 'ALTERNATIVE_DISCOVERY'">{{ text('知道故障对象即可开始，不用先填写替代方案。', 'You only need to identify what failed to get started.') }}</p>
       <p v-else-if="result.proofOnly">{{ text('以授权图谱的实际查询结果为证，不设置成功判据。', 'Use actual authorized graph results as evidence; no success criterion is added.') }}</p>
       <p v-else-if="result.mode === 'COMPARE'">{{ text('依据授权的模拟数据评价。拟比较的方案需分别实际运行。', 'Evaluation uses authorized simulation data. Alternatives must each be executed before comparison.') }}</p>

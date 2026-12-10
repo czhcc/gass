@@ -16,8 +16,13 @@ import org.springframework.stereotype.Service;
 /** Queries an explicitly supplied runtime version, never the mutable world template index. @author czhcc-trsdsj\codexsandboxoffline */
 @Service
 public class RunGraphReadService {
-    public static final Set<String> TOOLS =
-            Set.of("graph_get_entity", "graph_neighbors", "graph_subgraph", "graph_path", "graph_metrics");
+    public static final Set<String> TOOLS = Set.of(
+            "graph_get_entity",
+            "graph_neighbors",
+            "graph_subgraph",
+            "graph_path",
+            "graph_metrics",
+            ReplacementOptions.TOOL);
     private final LinkedHashMap<QueryKey, Map<String, Object>> cache = new LinkedHashMap<>(128, 0.75f, true);
 
     /** Auditable result with the exact scope used for projection and cache lookup. @author czhcc-trsdsj\codexsandboxoffline */
@@ -82,7 +87,7 @@ public class RunGraphReadService {
         normalized.put("offset", integer(args, "offset", 0, 0, 200));
         normalized.put("limit", integer(args, "limit", 50, 1, 100));
         switch (tool) {
-            case "graph_get_entity", "graph_neighbors", "graph_subgraph" ->
+            case "graph_get_entity", "graph_neighbors", "graph_subgraph", ReplacementOptions.TOOL ->
                 normalized.put("entityId", text(args, "entityId"));
             case "graph_path" -> {
                 normalized.put("from", text(args, "from"));
@@ -118,6 +123,23 @@ public class RunGraphReadService {
         result.put("scope", "AUTHORIZED_RUNTIME");
         result.put("evidence", "INFERRED");
         switch (tool) {
+            case ReplacementOptions.TOOL -> {
+                if (root.isEmpty() || offset != 0)
+                    throw new IllegalArgumentException("Replacement lookup requires an entityId and offset=0");
+                selectedEdges = ReplacementOptions.edges(edges, root);
+                var linked = new HashSet<String>();
+                linked.add(root);
+                selectedEdges.forEach(edge -> linked.add(edge.sourceId()));
+                selectedEntities = entities.stream()
+                        .filter(entity -> linked.contains(entity.id()))
+                        .toList();
+                result.put(
+                        "replacementAnalysis",
+                        ReplacementOptions.facts(
+                                selectedEntities.stream().limit(limit).toList(),
+                                selectedEdges.stream().limit(limit).toList(),
+                                root));
+            }
             case "graph_get_entity" -> {
                 if (root.isEmpty()) throw new IllegalArgumentException("entityId required");
                 selectedEntities =

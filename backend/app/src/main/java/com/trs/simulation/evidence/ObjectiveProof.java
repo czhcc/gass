@@ -15,6 +15,7 @@ import com.trs.simulation.contract.ObjectiveContract.RankingMetric;
 import com.trs.simulation.evidence.ObjectiveEvidence.CompletionCheck;
 import com.trs.simulation.evidence.ObjectiveEvidence.GoalScope;
 import com.trs.simulation.graph.KnowledgeCoverage;
+import com.trs.simulation.graph.ReplacementOptions;
 import com.trs.simulation.objective.ObjectiveContractResolver;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -135,6 +136,7 @@ public final class ObjectiveProof {
             }
         }
         if (contract.proof() == Proof.PATH_RANKING) return assessRanking(context, selected);
+        if (contract.proof() == Proof.REPLACEMENT_OPTIONS) return assessReplacements(context, selected);
         var matching = switch (contract.proof()) {
             case OBJECT_OBSERVATION ->
                 selected.stream()
@@ -143,7 +145,7 @@ public final class ObjectiveProof {
                         .toList();
             case LOCAL_RESULT -> selected;
             // The existing provider audit has no authoritative dataset/selector coverage certificate.
-            case EXTERNAL_COVERAGE, EXTERNAL_POINT, PATH_RANKING -> List.<Event>of();
+            case EXTERNAL_COVERAGE, EXTERNAL_POINT, PATH_RANKING, REPLACEMENT_OPTIONS -> List.<Event>of();
         };
         return matching.isEmpty()
                 ? rejected(CompletionCheck.EVIDENCE_UNAVAILABLE)
@@ -152,6 +154,71 @@ public final class ObjectiveProof {
 
     private static Assessment rejected(CompletionCheck check) {
         return new Assessment(check, null);
+    }
+
+    private static Assessment assessReplacements(Context context, List<Event> selected) {
+        String subject = context.contract().binding().entityId();
+        var objects = context.current().entities().stream()
+                .filter(entity -> context.visible().contains(entity.id()))
+                .toList();
+        var edges = ReplacementOptions.edges(context.current().relations(), subject).stream()
+                .filter(edge -> context.visible().contains(edge.sourceId()))
+                .toList();
+        var facts = ReplacementOptions.facts(objects, edges, subject);
+        var byId = objects.stream().collect(java.util.stream.Collectors.toMap(Entity::id, entity -> entity));
+        if (!byId.containsKey(subject)
+                || selected.stream()
+                        .noneMatch(event ->
+                                ReplacementOptions.TOOL.equals(event.payload().get("tool"))
+                                        && subject.equals(queryArguments(event).get("entityId"))
+                                        && queryArguments(event).get("offset") instanceof Number offset
+                                        && offset.intValue() == 0
+                                        && event.payload().get("scopeIds") instanceof List<?> scope
+                                        && scope.containsAll(context.visible())
+                                        && event.payload().get("result") instanceof Map<?, ?> result
+                                        && facts.equals(result.get("replacementAnalysis")))) {
+            return new Assessment(
+                    CompletionCheck.EVIDENCE_UNAVAILABLE,
+                    null,
+                    "Query replacement options for the frozen subject in the full authorized run scope.");
+        }
+        String incident = switch (facts.get("incident").toString()) {
+            case "OBSERVED_FAILURE" -> "观察到故障状态";
+            case "HYPOTHETICAL" -> "当前未观察到故障，本次为假设性研判";
+            default -> "故障状态待核实";
+        };
+        var dependents = (List<?>) facts.get("dependents");
+        var candidates = (List<?>) facts.get("candidates");
+        String affected = dependents.stream()
+                .limit(8)
+                .map(id -> {
+                    Entity object = byId.get(id);
+                    return bounded(object.name(), 42) + "（" + bounded(ReplacementOptions.status(object), 16) + "）";
+                })
+                .collect(java.util.stream.Collectors.joining("、"));
+        String options = candidates.stream()
+                .limit(12)
+                .map(item -> {
+                    var candidate = (Map<?, ?>) item;
+                    String label = switch (candidate.get("availability").toString()) {
+                        case "AVAILABLE" -> "当前可用";
+                        case "UNAVAILABLE" -> "当前不可用";
+                        default -> "可用性待核实";
+                    };
+                    return bounded(byId.get(candidate.get("id")).name(), 42) + "（" + label + "）";
+                })
+                .collect(java.util.stream.Collectors.joining("、"));
+        var conclusion = bounded(byId.get(subject).name(), 42) + "。"
+                + incident + "（" + bounded(facts.get("status").toString(), 16) + "）。"
+                + (dependents.isEmpty()
+                        ? "授权范围内未发现已记录的直接依赖。"
+                        : "直接依赖此对象的业务对象及观测状态为 " + affected + (dependents.size() > 8 ? " 等。" : "。"))
+                + (candidates.isEmpty()
+                        ? "已查询当前授权图谱，未发现有明确替代关系的候选。"
+                        : "依据明确的替代关系发现 " + candidates.size() + " 项候选。" + options
+                                + (candidates.size() > 12 ? "；完整结果见查询证据。" : "。"))
+                + "候选状态来自当前快照，尚未验证实施后的业务效果。外部图谱覆盖未核实。";
+        return new Assessment(CompletionCheck.SUPPORTED, conclusion);
     }
 
     private static boolean observesSubject(Event event, String subject) {

@@ -1,11 +1,13 @@
 package com.trs.simulation.runtime;
 
 import com.trs.simulation.SimulationTypes.AgentDefinition;
+import com.trs.simulation.SimulationTypes.AgentRuntime;
 import com.trs.simulation.SimulationTypes.Entity;
 import com.trs.simulation.SimulationTypes.EvaluationPolicy;
 import com.trs.simulation.SimulationTypes.Scenario;
 import com.trs.simulation.SimulationTypes.SchedulingPolicy;
 import com.trs.simulation.SimulationTypes.State;
+import com.trs.simulation.SimulationTypes.TeamConfig;
 import com.trs.simulation.SimulationTypes.World;
 import com.trs.simulation.common.Json;
 import com.trs.simulation.contract.ObjectiveContract;
@@ -13,6 +15,7 @@ import com.trs.simulation.evaluation.BusinessObjectiveLanguage;
 import com.trs.simulation.evaluation.BusinessObjectiveLanguage.Context;
 import com.trs.simulation.evaluation.BusinessObjectiveLanguage.Reading;
 import com.trs.simulation.evaluation.ObjectiveDraftService;
+import com.trs.simulation.graph.ReplacementOptions;
 import com.trs.simulation.objective.ObjectiveContractResolver;
 import com.trs.simulation.scenario.ScenarioProfiles;
 import com.trs.simulation.state.VisibilityPolicy;
@@ -130,7 +133,10 @@ public class BusinessObjectiveService {
         var reading = verified.reading();
         if (verified.issues().contains("MODEL_INVALID")) notice = "MODEL_INVALID";
         var ids = verified.proofOnly()
-                ? List.of(verified.proof().binding().from())
+                ? List.of(
+                        verified.proof().proof() == ObjectiveContract.Proof.REPLACEMENT_OPTIONS
+                                ? verified.proof().binding().entityId()
+                                : verified.proof().binding().from())
                 : reading.contract() == null
                         ? reading.referencedIds()
                         : reading.contract().subjectIds();
@@ -181,8 +187,13 @@ public class BusinessObjectiveService {
                                 .getBytes(StandardCharsets.UTF_8))) {
             throw new IllegalArgumentException("BUSINESS_DRAFT_CHANGED");
         }
-        var saved =
-                verified.proofOnly() ? worlds.scenario(pathScenario(scene), verified.proof()) : worlds.scenario(scene);
+        var saved = verified.proofOnly()
+                ? worlds.scenario(
+                        verified.proof().proof() == ObjectiveContract.Proof.REPLACEMENT_OPTIONS
+                                ? discoveryScenario(scene)
+                                : pathScenario(scene),
+                        verified.proof())
+                : worlds.scenario(scene);
         if (!verified.proofOnly())
             evaluations.confirm(saved.id(), verified.reading().contract());
         return saved;
@@ -321,6 +332,22 @@ public class BusinessObjectiveService {
             }
             return new Validated(reading, null, List.of("PATH_BOUNDARY"));
         }
+        if ("ALTERNATIVE_DISCOVERY".equals(reading.kind())
+                && reading.issues().equals(List.of("DISCOVERY_ONLY"))
+                && prepared.world()
+                        .relationTypes()
+                        .containsAll(Set.of(ReplacementOptions.SUBSTITUTES, ReplacementOptions.DEPENDS))) {
+            if (!scene.team().conditions().isEmpty())
+                return new Validated(reading, null, List.of("DISCOVERY_CONDITIONS"));
+            String target = reading.referencedIds().getFirst();
+            if (scene.agents().stream()
+                    .noneMatch(role ->
+                            discoveryReader(role) && role.visibleEntityIds().contains(target))) {
+                return new Validated(reading, null, List.of("DISCOVERY_READER"));
+            }
+            return new Validated(
+                    reading, ObjectiveContractResolver.replacementDiscovery(scene.objective(), target), List.of());
+        }
         var contract = reading.contract();
         if (contract != null && !evaluations.preview(scene, contract).issues().isEmpty()) {
             return new Validated(reading, null, List.of("UNSUPPORTED_MEASURE"));
@@ -364,5 +391,69 @@ public class BusinessObjectiveService {
         } catch (java.security.GeneralSecurityException failure) {
             throw new IllegalStateException("Business confirmation unavailable", failure);
         }
+    }
+
+    private static boolean discoveryReader(AgentDefinition role) {
+        return role.runtime() != null
+                && "QUERY".equals(role.runtime().role())
+                && role.visibleEntityIds() != null
+                && role.runtime().tools() != null
+                && role.runtime().tools().stream()
+                        .anyMatch(Set.of("graph_neighbors", "graph_subgraph", ReplacementOptions.TOOL)::contains);
+    }
+
+    private static Scenario discoveryScenario(Scenario scene) {
+        var readers = scene.agents().stream()
+                .filter(BusinessObjectiveService::discoveryReader)
+                .toList();
+        var agents = new java.util.ArrayList<AgentDefinition>();
+        for (var role : scene.agents()) {
+            var runtime = role.runtime();
+            if (role.id().equals(scene.team().rootAgentId())) {
+                runtime = new AgentRuntime(
+                        runtime.role(),
+                        runtime.toolName(),
+                        runtime.description(),
+                        readers.stream().map(AgentDefinition::id).toList());
+            } else if (readers.contains(role)) {
+                var tools = new java.util.LinkedHashSet<>(runtime.tools());
+                tools.add(ReplacementOptions.TOOL);
+                runtime =
+                        new AgentRuntime(runtime.role(), runtime.toolName(), runtime.description(), List.copyOf(tools));
+            } else continue;
+            agents.add(new AgentDefinition(
+                    role.id(),
+                    role.name(),
+                    role.goal(),
+                    role.modelId(),
+                    List.of(),
+                    role.visibleEntityIds(),
+                    role.maxDecisions(),
+                    runtime,
+                    role.taskScopeLimit(),
+                    role.readOnlyEntityIds()));
+        }
+        var team = new TeamConfig(
+                scene.team().rootAgentId(),
+                scene.team().maxDelegationsPerRound(),
+                scene.team().maxActionsPerRound(),
+                List.of(),
+                List.of());
+        var scheduling =
+                scene.eventDriven() ? scene.scheduling() : new SchedulingPolicy(1, "EVENT_DRIVEN", "TICK", 100);
+        var policy = new EvaluationPolicy("TEXT_ONLY", null, null, null, null, null, "OBJECTIVE", "RUN_GRAPH");
+        return new Scenario(
+                scene.id(),
+                scene.name(),
+                scene.worldId(),
+                agents,
+                scene.maxSteps(),
+                scene.maxEvents(),
+                team,
+                scene.objective(),
+                scheduling,
+                policy,
+                scene.ruleIds(),
+                null);
     }
 }

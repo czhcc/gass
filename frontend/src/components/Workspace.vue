@@ -316,7 +316,8 @@ async function run(id: string) {
   error.value = '';
   try {
     const scenario = scenarios.value.find((s) => s.id === id);
-    const proofOnly = scenario?.evaluationPolicy?.objectiveContract?.reason === 'BUSINESS_PATH_CONFIRMED';
+    const proofOnly = ['BUSINESS_PATH_CONFIRMED', 'BUSINESS_DISCOVERY_CONFIRMED']
+      .includes(scenario?.evaluationPolicy?.objectiveContract?.reason ?? '');
     const revision = scenario?.objective && !proofOnly
       ? (await api<{ contract: { revision: number } }>('/scenarios/' + id + '/business-evaluation')).contract.revision
       : 0;
