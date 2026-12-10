@@ -78,7 +78,7 @@ function addCondition() {
     </label>
     <template v-if="objective.trim()">
       <slot name="business" />
-      <details :open="!$slots.business">
+      <details :open="!$slots.business || !!objectiveScope || conditions.length > 0 || !!contract">
         <summary v-if="$slots.business">{{ text('高级目标与判定条件', 'Advanced objective and conditions') }}</summary>
       <label>{{ text('声明的目标范围', 'Declared objective scope') }}<select v-model="objectiveScope">
         <option value="">{{ text('依据目标和配置解析', 'Resolve from objective and configuration') }}</option>

@@ -61,6 +61,14 @@ class BusinessObjectiveLanguageTest {
     }
 
     @Test
+    void doesNotSubstituteBalanceForAnUnsupportedFinancialMeasure() {
+        var result =
+                BusinessObjectiveLanguage.interpret("分析账户A的资金变化和收益率。", new Context(OBJECTS, Set.of(), Set.of(), 0L));
+        assertTrue(result.issues().contains("UNSUPPORTED_MEASURE"));
+        assertNull(result.contract());
+    }
+
+    @Test
     void blocksAmbiguousOrUnknownObjectsAndUnsupportedValues() {
         var both = new java.util.ArrayList<>(OBJECTS);
         both.add(new Entity("duplicate", "ACCOUNT", "账户A", Map.of("balanceMinor", 0, "currency", "CNY")));

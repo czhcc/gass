@@ -29,6 +29,8 @@ public final class BusinessObjectiveLanguage {
     private static final Pattern FUNDS = Pattern.compile("(资金|余额|金额).{0,16}(变化|变动|余额|变化情况|核对)|"
             + "(分析|观察|核对|追踪).{0,24}(资金|余额|金额)|"
             + "(check|analy[sz]e|track|observe).{0,35}(balance|funds|cash)");
+    private static final Pattern UNSUPPORTED_FINANCE = Pattern.compile(
+            "收益率|利润率|汇率|利率|成交量|均价|手续费|最大回撤|(?i:exchange rate|return on|interest rate|profit margin|drawdown|fees)");
     private static final Pattern COMPARE_PAIR = Pattern.compile("(比较|对照).{0,34}(启用|启动|激活).{0,15}(不启用|不启动|不激活|保持待机)|"
             + "(启用|启动|激活).{0,15}(不启用|不启动|不激活|保持待机).{0,35}(比较|对照)|"
             + "compar.{0,36}(enable|activat|start).{0,18}(without|not|standby)");
@@ -107,6 +109,7 @@ public final class BusinessObjectiveLanguage {
         List<Entity> subjects = mentioned;
 
         if ("BALANCE".equals(kind)) {
+            if (UNSUPPORTED_FINANCE.matcher(objective).find()) issues.add("UNSUPPORTED_MEASURE");
             subjects = mentioned.stream()
                     .filter(e -> e.properties().get("currency") instanceof String
                             && e.properties().get("balanceMinor") instanceof Number)
