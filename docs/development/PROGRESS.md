@@ -480,3 +480,8 @@ Stage 6.1 正式独立验收 **PASSED**，负责人准入 **APPROVED**。正式�
 ### Stage 7A 实施检查点
 
 **READY_FOR_7A_OWNER_REVIEW**。实施提交 `510e0591af30883dec43965e711bd47f08946bc5`。已完成业务目标确认、指标修订、确定性聚合、影响时间、依据与工作台呈现。后端 224、前端 117、历史 110/36 项、格式、架构、构建和真实 Chromium 通过。等待负责人实际体验后决定 7B。 [实施报告](acceptance/stage-07/7a/implementation.md) · [证据索引](acceptance/stage-07/7a/evidence-index.json)
+
+
+### Stage 7A 自然语言业务目标调整
+
+**READY_FOR_7A_OWNER_REVIEW**。实施提交 `20a3f89d0218357d35ebdd10b86a19387fe82896`。原场景创建入口支持目标生成、业务澄清、确认及按修订创建运行。设备恢复、信息路径、传播干预澄清及银行分币种实测完成。高级评价配置和既有场景兼容。后端 230 项、前端 119 项、原样历史 110 项、类型化历史 36 项、Spotless、架构、生产构建及 Chromium 通过。外部真实服务费用为零。等待负责人查看 7A 界面后决定 7B。 [实施与体验说明](acceptance/stage-07/7a/natural-language-adjustment.md) · [实测证据](acceptance/stage-07/7a/natural-language-evidence-index.json)

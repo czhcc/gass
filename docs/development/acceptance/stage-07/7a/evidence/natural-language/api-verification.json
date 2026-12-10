@@ -1,0 +1,298 @@
+{
+  "bank_draft": {
+    "mode": "ANALYSIS",
+    "origin": "LOCAL_MODEL",
+    "kind": "BALANCE",
+    "subjects": [
+      {
+        "name": "账户 A",
+        "type": "BANK_ACCOUNT"
+      }
+    ],
+    "schemes": [],
+    "observations": [
+      {
+        "kind": "BALANCE",
+        "entityType": "BANK_ACCOUNT",
+        "field": "balanceMinor",
+        "expectedState": null,
+        "groupBy": "currency"
+      }
+    ],
+    "tick": 0,
+    "issues": [],
+    "notice": null,
+    "proofOnly": false,
+    "modelKind": "BALANCE"
+  },
+  "device_draft": {
+    "mode": "COMPARE",
+    "origin": "DETERMINISTIC",
+    "kind": "STATE_COMPARISON",
+    "subjects": [
+      {
+        "name": "流程C",
+        "type": "PROCESS"
+      }
+    ],
+    "schemes": [
+      "启用 备用设备D",
+      "不启用 备用设备D"
+    ],
+    "observations": [
+      {
+        "kind": "STATE",
+        "entityType": "PROCESS",
+        "field": null,
+        "expectedState": "RUNNING",
+        "groupBy": null
+      }
+    ],
+    "tick": 3,
+    "issues": [],
+    "notice": null,
+    "proofOnly": false,
+    "modelKind": null
+  },
+  "narrowed": {
+    "mode": "COMPARE",
+    "origin": "DETERMINISTIC",
+    "kind": "STATE_COMPARISON",
+    "subjects": [
+      {
+        "name": "主设备A",
+        "type": "DEVICE"
+      },
+      {
+        "name": "流程C",
+        "type": "PROCESS"
+      },
+      {
+        "name": "备用设备D",
+        "type": "DEVICE"
+      }
+    ],
+    "schemes": [],
+    "observations": [
+      {
+        "kind": "STATE_COMPARISON",
+        "entityType": null,
+        "field": null,
+        "expectedState": null,
+        "groupBy": null
+      }
+    ],
+    "tick": null,
+    "issues": [
+      "COMPARE_SCHEMES"
+    ],
+    "notice": null,
+    "proofOnly": false,
+    "modelKind": null
+  },
+  "path_draft": {
+    "mode": "ANALYSIS",
+    "origin": "DETERMINISTIC",
+    "kind": "PATH",
+    "subjects": [
+      {
+        "name": "文件 F",
+        "type": "DOCUMENT"
+      }
+    ],
+    "schemes": [],
+    "observations": [
+      {
+        "kind": "PATH",
+        "entityType": null,
+        "field": null,
+        "expectedState": null,
+        "groupBy": null
+      }
+    ],
+    "tick": null,
+    "issues": [],
+    "notice": null,
+    "proofOnly": true,
+    "modelKind": null
+  },
+  "hold": {
+    "mode": "ANALYSIS",
+    "origin": "DETERMINISTIC",
+    "kind": "PATH",
+    "subjects": [],
+    "schemes": [],
+    "observations": [
+      {
+        "kind": "PATH",
+        "entityType": null,
+        "field": null,
+        "expectedState": null,
+        "groupBy": null
+      }
+    ],
+    "tick": null,
+    "issues": [
+      "PATH_BOUNDARY"
+    ],
+    "notice": null,
+    "proofOnly": false,
+    "modelKind": null
+  },
+  "impact": {
+    "mode": "COMPARE",
+    "origin": "DETERMINISTIC",
+    "kind": "IMPACT",
+    "subjects": [],
+    "schemes": [],
+    "observations": [
+      {
+        "kind": "IMPACT",
+        "entityType": null,
+        "field": null,
+        "expectedState": null,
+        "groupBy": null
+      }
+    ],
+    "tick": null,
+    "issues": [
+      "PROPAGATION_SOURCE",
+      "IMPACT_DEFINITION",
+      "COMPARE_SCHEMES",
+      "OBSERVATION_TIME"
+    ],
+    "notice": null,
+    "proofOnly": false,
+    "modelKind": null
+  },
+  "denied": {
+    "mode": "ANALYSIS",
+    "origin": "LOCAL_MODEL",
+    "kind": "BALANCE",
+    "subjects": [],
+    "schemes": [],
+    "observations": [
+      {
+        "kind": "BALANCE",
+        "entityType": null,
+        "field": null,
+        "expectedState": null,
+        "groupBy": null
+      }
+    ],
+    "tick": null,
+    "issues": [
+      "AUTHORIZED_SCOPE"
+    ],
+    "notice": null,
+    "proofOnly": false,
+    "modelKind": "BALANCE"
+  },
+  "wrong": {
+    "mode": "ANALYSIS",
+    "origin": "DETERMINISTIC",
+    "kind": "BALANCE",
+    "subjects": [],
+    "schemes": [],
+    "observations": [
+      {
+        "kind": "BALANCE",
+        "entityType": null,
+        "field": null,
+        "expectedState": null,
+        "groupBy": null
+      }
+    ],
+    "tick": null,
+    "issues": [
+      "ACCOUNT_SUBJECT"
+    ],
+    "notice": null,
+    "proofOnly": false,
+    "modelKind": null
+  },
+  "invalid": {
+    "mode": "ANALYSIS",
+    "origin": "DETERMINISTIC",
+    "kind": "BALANCE",
+    "subjects": [
+      {
+        "name": "账户 A",
+        "type": "BANK_ACCOUNT"
+      }
+    ],
+    "schemes": [],
+    "observations": [
+      {
+        "kind": "BALANCE",
+        "entityType": "BANK_ACCOUNT",
+        "field": "balanceMinor",
+        "expectedState": null,
+        "groupBy": "currency"
+      }
+    ],
+    "tick": 0,
+    "issues": [],
+    "notice": "MODEL_INVALID",
+    "proofOnly": false,
+    "modelKind": null
+  },
+  "absent": {
+    "mode": "ANALYSIS",
+    "origin": "DETERMINISTIC",
+    "kind": "BALANCE",
+    "subjects": [
+      {
+        "name": "账户 A",
+        "type": "BANK_ACCOUNT"
+      }
+    ],
+    "schemes": [],
+    "observations": [
+      {
+        "kind": "BALANCE",
+        "entityType": "BANK_ACCOUNT",
+        "field": "balanceMinor",
+        "expectedState": null,
+        "groupBy": "currency"
+      }
+    ],
+    "tick": 0,
+    "issues": [],
+    "notice": "MODEL_NOT_AVAILABLE",
+    "proofOnly": false,
+    "modelKind": null
+  },
+  "ambiguous": {
+    "mode": "ANALYSIS",
+    "origin": "DETERMINISTIC",
+    "kind": "BALANCE",
+    "subjects": [
+      {
+        "name": "账户 A",
+        "type": "BANK_ACCOUNT"
+      },
+      {
+        "name": "账户 A",
+        "type": "BANK_ACCOUNT"
+      }
+    ],
+    "schemes": [],
+    "observations": [
+      {
+        "kind": "BALANCE",
+        "entityType": null,
+        "field": null,
+        "expectedState": null,
+        "groupBy": null
+      }
+    ],
+    "tick": null,
+    "issues": [
+      "AMBIGUOUS_SUBJECT"
+    ],
+    "notice": null,
+    "proofOnly": false,
+    "modelKind": null
+  }
+}

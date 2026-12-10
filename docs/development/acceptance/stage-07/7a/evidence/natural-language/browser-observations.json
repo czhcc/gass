@@ -1,0 +1,179 @@
+{
+  "01-device-draft": {
+    "viewport": [
+      1440,
+      900
+    ],
+    "draft": "根据上方目标和场景生成业务草案，核对后即可创建场景。\n\n使用已配置的本地模型辅助理解\n生成业务评价草案\n沿用原场景创建\n方案比较\n\n主设备A故障后，比较启用和不启用备用设备D两种方案，判断哪种方案能让流程C恢复运行。\n\n实际业务对象 · 流程C\n\n拟比较方案 · 启用 备用设备D / 不启用 备用设备D\n\n核对对象是否达到预期状态 · 运行中\n\n评价时点 · T3\n\n依据授权的模拟数据评价。拟比较的方案需分别实际运行。\n\n确认业务草案\n补充业务信息"
+  },
+  "02-device-run": {
+    "key": "device",
+    "run": "3c2cab64-2fe9-4c2b-b1ad-c2d6f4766e3a",
+    "scene": "69d833ac-db37-4a79-b5d9-b486e94e2f2f",
+    "summary": "根据上方目标和场景生成业务草案，核对后即可创建场景。\n\n使用已配置的本地模型辅助理解\n生成业务评价草案\n沿用原场景创建\n方案比较\n\n主设备A故障后，比较启用和不启用备用设备D两种方案，判断哪种方案能让流程C恢复运行。\n\n实际业务对象 · 流程C\n\n拟比较方案 · 启用 备用设备D / 不启用 备用设备D\n\n核对对象是否达到预期状态 · 运行中\n\n评价时点 · T3\n\n依据授权的模拟数据评价。拟比较的方案需分别实际运行。\n\n已确认草案\n补充业务信息",
+    "contract": {
+      "revision": 1,
+      "objective": "主设备A故障后，比较启用和不启用备用设备D两种方案，判断哪种方案能让流程C恢复运行。",
+      "mode": "COMPARE",
+      "scope": "SELECTED_OBJECTS",
+      "subjectIds": [
+        "C"
+      ],
+      "schemes": [
+        "启用 备用设备D",
+        "不启用 备用设备D"
+      ],
+      "tick": 3,
+      "definitions": [
+        {
+          "id": "observed-state",
+          "revision": 1,
+          "name": "Objects meeting the state",
+          "entityType": "PROCESS",
+          "aggregate": "COUNT",
+          "observation": "SNAPSHOT",
+          "field": null,
+          "denominatorField": null,
+          "groupBy": null,
+          "unit": "objects",
+          "filterField": "status",
+          "filterValue": "RUNNING",
+          "missingPolicy": "UNKNOWN",
+          "scale": 0,
+          "expression": null,
+          "direction": "TARGET"
+        }
+      ],
+      "criteria": [
+        {
+          "metricId": "observed-state",
+          "group": null,
+          "operator": "GE",
+          "threshold": "1"
+        }
+      ],
+      "limits": ""
+    },
+    "status": "NOT_REACHED",
+    "values": []
+  },
+  "03-path-draft": {
+    "viewport": [
+      1440,
+      900
+    ],
+    "draft": "根据上方目标和场景生成业务草案，核对后即可创建场景。\n\n使用已配置的本地模型辅助理解\n生成业务评价草案\n沿用原场景创建\n研判分析\n\n找出涉及最多人员的信息传播路径。\n\n实际业务对象 · 文件 F\n\n依据实际图谱与范围分析路径\n\n以授权图谱的实际查询结果为证，不设置成功判据。\n\n确认业务草案\n补充业务信息"
+  },
+  "04-path-run": {
+    "key": "path",
+    "run": "25754c92-67e1-4bc7-b523-3e83b2765467",
+    "scene": "1ba6bf8a-7224-4220-abc1-892b2be54e8f",
+    "summary": "根据上方目标和场景生成业务草案，核对后即可创建场景。\n\n使用已配置的本地模型辅助理解\n生成业务评价草案\n沿用原场景创建\n研判分析\n\n找出涉及最多人员的信息传播路径。\n\n实际业务对象 · 文件 F\n\n依据实际图谱与范围分析路径\n\n以授权图谱的实际查询结果为证，不设置成功判据。\n\n已确认草案\n补充业务信息",
+    "proof": {
+      "schemaVersion": 1,
+      "parserVersion": 1,
+      "objectiveSha256": "b3b97f84b77f8fef6798b3a418128276664a50e504a4a3a37469f742512fff29",
+      "resolution": "RESOLVED",
+      "scope": "RUN_GRAPH",
+      "completeness": "QUERY",
+      "proof": "PATH_RANKING",
+      "binding": {
+        "from": "document_f",
+        "rankByType": "PERSON",
+        "pathRanking": {
+          "endpointMode": "ALL_REACHABLE_ENDPOINTS",
+          "metric": "DISTINCT_OBJECT_COUNT",
+          "chooseOrigin": false,
+          "allowedTypes": [
+            "DOCUMENT",
+            "ORGANIZATION",
+            "PERSON",
+            "SYSTEM"
+          ]
+        }
+      },
+      "reason": "BUSINESS_PATH_CONFIRMED"
+    },
+    "events": [
+      "RUN_STARTED"
+    ]
+  },
+  "05-impact-clarification": {
+    "viewport": [
+      1440,
+      900
+    ],
+    "draft": "根据上方目标和场景生成业务草案，核对后即可创建场景。\n\n使用已配置的本地模型辅助理解\n生成业务评价草案\n沿用原场景创建\n方案比较\n\n控制哪一个传播节点，可以最大程度减少传播范围？\n\n统计实际传播影响的对象，定义和方案需先明确\n\n依据授权的模拟数据评价。拟比较的方案需分别实际运行。\n\n请说明传播从哪个已授权对象开始。\n请说明怎样算作受到传播影响，例如收到并转发，还是仅收到。\n请明确要对照的可执行方案。只有已获授权的操作才能作为方案。\n希望在推演的哪个模拟时点检查结果？例如 T3。\n补充业务信息"
+  },
+  "06-bank-draft": {
+    "viewport": [
+      1440,
+      900
+    ],
+    "draft": "根据上方目标和场景生成业务草案，核对后即可创建场景。\n\n使用已配置的本地模型辅助理解\n生成业务评价草案\n沿用原场景创建\n研判分析\n\n分析账户 A的资金变化情况。\n\n本地模型辅助理解，业务条件经服务端校验。\n\n实际业务对象 · 账户 A\n\n按币种核对余额和已记录的变化\n\n评价时点 · T0\n\n评价使用授权的模拟数据以及已经发生并记录的业务变化。\n\n确认业务草案\n补充业务信息"
+  },
+  "07-bank-run": {
+    "key": "bank",
+    "run": "a4d8dbc9-38a4-454d-a922-006889df8f45",
+    "scene": "3cc09743-a58d-439c-b718-0161e7218c40",
+    "summary": "根据上方目标和场景生成业务草案，核对后即可创建场景。\n\n使用已配置的本地模型辅助理解\n生成业务评价草案\n沿用原场景创建\n研判分析\n\n分析账户 A的资金变化情况。\n\n本地模型辅助理解，业务条件经服务端校验。\n\n实际业务对象 · 账户 A\n\n按币种核对余额和已记录的变化\n\n评价时点 · T0\n\n评价使用授权的模拟数据以及已经发生并记录的业务变化。\n\n已确认草案\n补充业务信息",
+    "contract": {
+      "revision": 1,
+      "objective": "分析账户 A的资金变化情况。",
+      "mode": "ANALYSIS",
+      "scope": "SELECTED_OBJECTS",
+      "subjectIds": [
+        "account_a"
+      ],
+      "schemes": [],
+      "tick": 0,
+      "definitions": [
+        {
+          "id": "balance-0",
+          "revision": 1,
+          "name": "Balance",
+          "entityType": "BANK_ACCOUNT",
+          "aggregate": "SUM",
+          "observation": "SNAPSHOT",
+          "field": "balanceMinor",
+          "denominatorField": null,
+          "groupBy": "currency",
+          "unit": "MINOR",
+          "filterField": null,
+          "filterValue": null,
+          "missingPolicy": "UNKNOWN",
+          "scale": 0,
+          "expression": null,
+          "direction": "OBSERVE"
+        }
+      ],
+      "criteria": [],
+      "limits": ""
+    },
+    "status": "PROVISIONAL",
+    "values": [
+      {
+        "metricId": "balance-0",
+        "name": "Balance",
+        "group": "CNY",
+        "unit": "MINOR",
+        "status": "VALUE",
+        "value": "1000000000",
+        "observed": 1,
+        "eligible": 1,
+        "missing": 0,
+        "importDelta": null,
+        "actionDelta": null
+      }
+    ]
+  },
+  "08-advanced": {
+    "viewport": [
+      1440,
+      900
+    ],
+    "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "revision": 1,
+    "advancedVisible": true
+  }
+}
