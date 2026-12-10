@@ -1,0 +1,154 @@
+{
+  "reference": {
+    "run": "89674ad4-1c0e-42a4-a16d-3bc2141b1c0c",
+    "source": "studio-dev.db (只读本机，不归档数据库)",
+    "objective": "设备 A 故障了，有没有别的办法？"
+  },
+  "state": {
+    "tick": 1,
+    "version": 0,
+    "objects": [
+      {
+        "id": "A",
+        "type": "DEVICE",
+        "status": "UP"
+      },
+      {
+        "id": "B",
+        "type": "SYSTEM",
+        "status": "UP"
+      },
+      {
+        "id": "C",
+        "type": "PROCESS",
+        "status": "RUNNING"
+      },
+      {
+        "id": "E",
+        "type": "DEVICE",
+        "status": "UP"
+      }
+    ]
+  },
+  "status": "COMPLETED",
+  "terminationReason": "OBJECTIVE_REVIEW_COMPLETED",
+  "events": [
+    {
+      "sequence": 9,
+      "type": "GRAPH_QUERY_RESULT",
+      "sha256": "e6f5339981e0c63f376d8a91d7d8ed7899eb930c086cf7d499881b4ec6b50cff",
+      "tool": "graph_neighbors",
+      "scopeIds": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "effectiveArguments": {
+        "limit": 50,
+        "direction": "both",
+        "offset": 0,
+        "relationType": "",
+        "entityId": "A"
+      }
+    },
+    {
+      "sequence": 10,
+      "type": "GRAPH_QUERY_RESULT",
+      "sha256": "5d4885908805ed854767f2d437cce654f362c6ab978b273847028ca88274aefc",
+      "tool": "graph_path",
+      "scopeIds": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "effectiveArguments": {
+        "limit": 50,
+        "offset": 0,
+        "to": "C",
+        "from": "B",
+        "rankByType": ""
+      }
+    },
+    {
+      "sequence": 12,
+      "type": "GRAPH_QUERY_RESULT",
+      "sha256": "2be331bd35bada9e4b02c9ddd73120237ec924489837e0daa0550455ec0ec11c",
+      "tool": "graph_neighbors",
+      "scopeIds": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "effectiveArguments": {
+        "limit": 50,
+        "direction": "both",
+        "offset": 0,
+        "relationType": "",
+        "entityId": "C"
+      }
+    },
+    {
+      "sequence": 13,
+      "type": "GRAPH_QUERY_RESULT",
+      "sha256": "1f04dafd18835b7c654c50fdd669dac01c4b7a397b4d0425d204299d8f780f0b",
+      "tool": "graph_neighbors",
+      "scopeIds": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "effectiveArguments": {
+        "limit": 50,
+        "direction": "both",
+        "offset": 0,
+        "relationType": "",
+        "entityId": "E"
+      }
+    },
+    {
+      "sequence": 17,
+      "type": "OBJECTIVE_COMPLETION_RECORDED",
+      "sha256": "d9a78736e4c3ea136cb8ca54503990231301b262b0d397201c0a37535212a9c0"
+    },
+    {
+      "sequence": 20,
+      "type": "MASTER_REVIEW",
+      "sha256": "5c730fde5fec7b1f4cda88086c3d3990f5c37151f3f332c72f9913996fdbec07"
+    },
+    {
+      "sequence": 24,
+      "type": "OBJECTIVE_REVIEWED",
+      "sha256": "6305d5a2c8a54f513bb47fa538e6211df7c444b26b27522c780345cae5969a62"
+    }
+  ],
+  "taskSummary": [
+    {
+      "task": "e2743757-2e0d-4126-959f-5e613e4857fe",
+      "parent": null,
+      "role": "lead",
+      "status": "SUCCEEDED",
+      "inputVersion": 0,
+      "outputVersion": 0
+    },
+    {
+      "task": "e2743757-2e0d-4126-959f-5e613e4857fe:chatcmpl-tool-8fd0a2b7186b29af",
+      "parent": "e2743757-2e0d-4126-959f-5e613e4857fe",
+      "role": "research",
+      "status": "SUCCEEDED",
+      "inputVersion": 0,
+      "outputVersion": 0
+    }
+  ],
+  "knowledgeOrActionEvents": [],
+  "finalReviewEvidenceSequences": [
+    9,
+    10,
+    12,
+    13
+  ],
+  "finalReviewFinding": "局部拓扑分析，并注明设备 A 故障是一个假设。原研判将局部关联作为替代方案完成依据，未查证实际替代能力。"
+}

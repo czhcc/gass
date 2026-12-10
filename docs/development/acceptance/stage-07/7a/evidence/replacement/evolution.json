@@ -1,0 +1,1114 @@
+{
+  "run": "a62accef-9088-43c7-a7d0-670ce457fb38",
+  "rule": {
+    "id": "5edf962c-7345-4977-a43f-4a153612aeb6",
+    "revision": 1,
+    "worldId": "1e41f8d8-d663-4b03-b81d-b373b806cb27",
+    "name": "故障使直接依赖的流程停机",
+    "scope": "WORLD",
+    "scopeId": null,
+    "enabled": true,
+    "priority": 10,
+    "trigger": {
+      "eventType": "PROPERTY_CHANGED",
+      "objectType": "DEVICE",
+      "property": "status"
+    },
+    "conditionExpression": "event.newValue == 'DOWN'",
+    "actions": [
+      {
+        "actionType": "STOP_DEPENDENT",
+        "targetType": "PROCESS",
+        "targetExpression": "relations.filter(r, r.enabled && r.targetId == event.objectId && r.relationType == 'DEPENDS_ON').map(r, r.sourceId)",
+        "parameterExpressions": {},
+        "delayExpression": "1"
+      }
+    ],
+    "allowedOrigins": [
+      "AGENT_ACTION",
+      "USER_INTERVENTION",
+      "SYSTEM_RULE",
+      "SIMULATION_AGENT"
+    ],
+    "grant": {
+      "visibleEntityIds": [
+        "service-main",
+        "workflow"
+      ],
+      "targetTypes": [
+        "PROCESS"
+      ],
+      "allowedActions": [
+        "STOP_DEPENDENT"
+      ]
+    }
+  },
+  "before": {
+    "runId": "a62accef-9088-43c7-a7d0-670ce457fb38",
+    "simulationTime": 0,
+    "version": 0,
+    "entities": [
+      {
+        "id": "upstream",
+        "type": "DEVICE",
+        "name": "设备 A",
+        "properties": {
+          "status": "UP"
+        }
+      },
+      {
+        "id": "service-main",
+        "type": "DEVICE",
+        "name": "设备 B",
+        "properties": {
+          "status": "UP"
+        }
+      },
+      {
+        "id": "workflow",
+        "type": "PROCESS",
+        "name": "流程 C",
+        "properties": {
+          "status": "RUNNING"
+        }
+      },
+      {
+        "id": "reserve-alpha",
+        "type": "DEVICE",
+        "name": "设备 D",
+        "properties": {
+          "status": "STANDBY"
+        }
+      },
+      {
+        "id": "unrelated",
+        "type": "DEVICE",
+        "name": "设备 E",
+        "properties": {
+          "status": "UP"
+        }
+      }
+    ],
+    "relations": [
+      {
+        "id": "upstream-link",
+        "sourceId": "service-main",
+        "targetId": "upstream",
+        "relationType": "DEPENDS_ON",
+        "properties": {},
+        "enabled": true,
+        "evidence": "SIMULATED",
+        "source": null
+      },
+      {
+        "id": "service-dependency",
+        "sourceId": "workflow",
+        "targetId": "service-main",
+        "relationType": "DEPENDS_ON",
+        "properties": {},
+        "enabled": true,
+        "evidence": "SIMULATED",
+        "source": null
+      },
+      {
+        "id": "explicit-ability",
+        "sourceId": "reserve-alpha",
+        "targetId": "service-main",
+        "relationType": "SUBSTITUTES_FOR",
+        "properties": {},
+        "enabled": true,
+        "evidence": "SIMULATED",
+        "source": null
+      }
+    ]
+  },
+  "fault": {
+    "runId": "a62accef-9088-43c7-a7d0-670ce457fb38",
+    "simulationTime": 0,
+    "version": 1,
+    "entities": [
+      {
+        "id": "upstream",
+        "type": "DEVICE",
+        "name": "设备 A",
+        "properties": {
+          "status": "UP"
+        }
+      },
+      {
+        "id": "service-main",
+        "type": "DEVICE",
+        "name": "设备 B",
+        "properties": {
+          "status": "DOWN",
+          "simulationEvidence": "SIMULATED"
+        }
+      },
+      {
+        "id": "workflow",
+        "type": "PROCESS",
+        "name": "流程 C",
+        "properties": {
+          "status": "RUNNING"
+        }
+      },
+      {
+        "id": "reserve-alpha",
+        "type": "DEVICE",
+        "name": "设备 D",
+        "properties": {
+          "status": "STANDBY"
+        }
+      },
+      {
+        "id": "unrelated",
+        "type": "DEVICE",
+        "name": "设备 E",
+        "properties": {
+          "status": "UP"
+        }
+      }
+    ],
+    "relations": [
+      {
+        "id": "upstream-link",
+        "sourceId": "service-main",
+        "targetId": "upstream",
+        "relationType": "DEPENDS_ON",
+        "properties": {},
+        "enabled": true,
+        "evidence": "SIMULATED",
+        "source": null
+      },
+      {
+        "id": "service-dependency",
+        "sourceId": "workflow",
+        "targetId": "service-main",
+        "relationType": "DEPENDS_ON",
+        "properties": {},
+        "enabled": true,
+        "evidence": "SIMULATED",
+        "source": null
+      },
+      {
+        "id": "explicit-ability",
+        "sourceId": "reserve-alpha",
+        "targetId": "service-main",
+        "relationType": "SUBSTITUTES_FOR",
+        "properties": {},
+        "enabled": true,
+        "evidence": "SIMULATED",
+        "source": null
+      }
+    ]
+  },
+  "after": {
+    "runId": "a62accef-9088-43c7-a7d0-670ce457fb38",
+    "simulationTime": 1,
+    "version": 2,
+    "entities": [
+      {
+        "id": "upstream",
+        "type": "DEVICE",
+        "name": "设备 A",
+        "properties": {
+          "status": "UP"
+        }
+      },
+      {
+        "id": "service-main",
+        "type": "DEVICE",
+        "name": "设备 B",
+        "properties": {
+          "status": "DOWN",
+          "simulationEvidence": "SIMULATED"
+        }
+      },
+      {
+        "id": "workflow",
+        "type": "PROCESS",
+        "name": "流程 C",
+        "properties": {
+          "status": "STOPPED",
+          "simulationEvidence": "SIMULATED"
+        }
+      },
+      {
+        "id": "reserve-alpha",
+        "type": "DEVICE",
+        "name": "设备 D",
+        "properties": {
+          "status": "STANDBY"
+        }
+      },
+      {
+        "id": "unrelated",
+        "type": "DEVICE",
+        "name": "设备 E",
+        "properties": {
+          "status": "UP"
+        }
+      }
+    ],
+    "relations": [
+      {
+        "id": "upstream-link",
+        "sourceId": "service-main",
+        "targetId": "upstream",
+        "relationType": "DEPENDS_ON",
+        "properties": {},
+        "enabled": true,
+        "evidence": "SIMULATED",
+        "source": null
+      },
+      {
+        "id": "service-dependency",
+        "sourceId": "workflow",
+        "targetId": "service-main",
+        "relationType": "DEPENDS_ON",
+        "properties": {},
+        "enabled": true,
+        "evidence": "SIMULATED",
+        "source": null
+      },
+      {
+        "id": "explicit-ability",
+        "sourceId": "reserve-alpha",
+        "targetId": "service-main",
+        "relationType": "SUBSTITUTES_FOR",
+        "properties": {},
+        "enabled": true,
+        "evidence": "SIMULATED",
+        "source": null
+      }
+    ]
+  },
+  "events": [
+    {
+      "runId": "a62accef-9088-43c7-a7d0-670ce457fb38",
+      "sequence": 1,
+      "eventType": "RUN_STARTED",
+      "simulationTime": 0,
+      "agentId": null,
+      "payload": {
+        "actionOrigin": "INITIALIZATION",
+        "mode": "EVENT_DRIVEN",
+        "status": "PAUSED",
+        "outputVersion": 0
+      }
+    },
+    {
+      "runId": "a62accef-9088-43c7-a7d0-670ce457fb38",
+      "sequence": 2,
+      "eventType": "USER_INTERVENTION",
+      "simulationTime": 0,
+      "agentId": "operator",
+      "payload": {
+        "runId": "a62accef-9088-43c7-a7d0-670ce457fb38",
+        "actionRunId": "30b0af71-9324-43eb-8f5f-2d9100b214d0",
+        "commandId": "fail-service-confirmed-by-fixture",
+        "actorId": "operator",
+        "actionOrigin": "USER_INTERVENTION",
+        "inputVersion": 0,
+        "outputVersion": 1,
+        "relatedIds": [
+          "service-main"
+        ],
+        "decision": {
+          "actionType": "FAIL_SERVICE",
+          "targetId": "service-main",
+          "parameters": {},
+          "reason": "独立测试注入故障",
+          "targetKind": "ENTITY"
+        },
+        "origin": "USER",
+        "evidence": "HYPOTHESIS"
+      }
+    },
+    {
+      "runId": "a62accef-9088-43c7-a7d0-670ce457fb38",
+      "sequence": 3,
+      "eventType": "ACTION_PROPOSED",
+      "simulationTime": 0,
+      "agentId": "operator",
+      "payload": {
+        "runId": "a62accef-9088-43c7-a7d0-670ce457fb38",
+        "actionRunId": "30b0af71-9324-43eb-8f5f-2d9100b214d0",
+        "commandId": "fail-service-confirmed-by-fixture",
+        "actorId": "operator",
+        "actionOrigin": "USER_INTERVENTION",
+        "inputVersion": 0,
+        "outputVersion": 1,
+        "relatedIds": [
+          "service-main"
+        ],
+        "action": {
+          "actionType": "FAIL_SERVICE",
+          "targetId": "service-main",
+          "parameters": {},
+          "reason": "独立测试注入故障",
+          "targetKind": "ENTITY"
+        }
+      }
+    },
+    {
+      "runId": "a62accef-9088-43c7-a7d0-670ce457fb38",
+      "sequence": 4,
+      "eventType": "ACTION_ACCEPTED",
+      "simulationTime": 0,
+      "agentId": "operator",
+      "payload": {
+        "runId": "a62accef-9088-43c7-a7d0-670ce457fb38",
+        "actionRunId": "30b0af71-9324-43eb-8f5f-2d9100b214d0",
+        "commandId": "fail-service-confirmed-by-fixture",
+        "actorId": "operator",
+        "actionOrigin": "USER_INTERVENTION",
+        "inputVersion": 0,
+        "outputVersion": 1,
+        "relatedIds": [
+          "service-main"
+        ],
+        "targetKind": "ENTITY",
+        "code": "ACTION_ACCEPTED",
+        "reason": "Declarative CEL action committed as SIMULATED",
+        "actionType": "FAIL_SERVICE",
+        "affectedRelationIds": [],
+        "targetId": "service-main"
+      }
+    },
+    {
+      "runId": "a62accef-9088-43c7-a7d0-670ce457fb38",
+      "sequence": 5,
+      "eventType": "WORLD_STATE_CHANGED",
+      "simulationTime": 0,
+      "agentId": "operator",
+      "payload": {
+        "runId": "a62accef-9088-43c7-a7d0-670ce457fb38",
+        "actionRunId": "30b0af71-9324-43eb-8f5f-2d9100b214d0",
+        "commandId": "fail-service-confirmed-by-fixture",
+        "actorId": "operator",
+        "actionOrigin": "USER_INTERVENTION",
+        "inputVersion": 0,
+        "outputVersion": 1,
+        "relatedIds": [
+          "service-main"
+        ],
+        "stateDiff": [
+          {
+            "kind": "ENTITY",
+            "id": "service-main",
+            "operation": "UPDATED",
+            "fields": [
+              {
+                "code": "properties.simulationEvidence",
+                "beforePresent": false,
+                "before": null,
+                "afterPresent": true,
+                "after": "SIMULATED"
+              },
+              {
+                "code": "properties.status",
+                "beforePresent": true,
+                "before": "UP",
+                "afterPresent": true,
+                "after": "DOWN"
+              }
+            ]
+          }
+        ],
+        "version": 1,
+        "evidence": "SIMULATED",
+        "before": {
+          "runId": "a62accef-9088-43c7-a7d0-670ce457fb38",
+          "simulationTime": 0,
+          "version": 0,
+          "entities": [
+            {
+              "id": "upstream",
+              "type": "DEVICE",
+              "name": "设备 A",
+              "properties": {
+                "status": "UP"
+              }
+            },
+            {
+              "id": "service-main",
+              "type": "DEVICE",
+              "name": "设备 B",
+              "properties": {
+                "status": "UP"
+              }
+            },
+            {
+              "id": "workflow",
+              "type": "PROCESS",
+              "name": "流程 C",
+              "properties": {
+                "status": "RUNNING"
+              }
+            },
+            {
+              "id": "reserve-alpha",
+              "type": "DEVICE",
+              "name": "设备 D",
+              "properties": {
+                "status": "STANDBY"
+              }
+            },
+            {
+              "id": "unrelated",
+              "type": "DEVICE",
+              "name": "设备 E",
+              "properties": {
+                "status": "UP"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "upstream-link",
+              "sourceId": "service-main",
+              "targetId": "upstream",
+              "relationType": "DEPENDS_ON",
+              "properties": {},
+              "enabled": true,
+              "evidence": "SIMULATED",
+              "source": null
+            },
+            {
+              "id": "service-dependency",
+              "sourceId": "workflow",
+              "targetId": "service-main",
+              "relationType": "DEPENDS_ON",
+              "properties": {},
+              "enabled": true,
+              "evidence": "SIMULATED",
+              "source": null
+            },
+            {
+              "id": "explicit-ability",
+              "sourceId": "reserve-alpha",
+              "targetId": "service-main",
+              "relationType": "SUBSTITUTES_FOR",
+              "properties": {},
+              "enabled": true,
+              "evidence": "SIMULATED",
+              "source": null
+            }
+          ]
+        },
+        "after": {
+          "runId": "a62accef-9088-43c7-a7d0-670ce457fb38",
+          "simulationTime": 0,
+          "version": 1,
+          "entities": [
+            {
+              "id": "upstream",
+              "type": "DEVICE",
+              "name": "设备 A",
+              "properties": {
+                "status": "UP"
+              }
+            },
+            {
+              "id": "service-main",
+              "type": "DEVICE",
+              "name": "设备 B",
+              "properties": {
+                "status": "DOWN",
+                "simulationEvidence": "SIMULATED"
+              }
+            },
+            {
+              "id": "workflow",
+              "type": "PROCESS",
+              "name": "流程 C",
+              "properties": {
+                "status": "RUNNING"
+              }
+            },
+            {
+              "id": "reserve-alpha",
+              "type": "DEVICE",
+              "name": "设备 D",
+              "properties": {
+                "status": "STANDBY"
+              }
+            },
+            {
+              "id": "unrelated",
+              "type": "DEVICE",
+              "name": "设备 E",
+              "properties": {
+                "status": "UP"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "upstream-link",
+              "sourceId": "service-main",
+              "targetId": "upstream",
+              "relationType": "DEPENDS_ON",
+              "properties": {},
+              "enabled": true,
+              "evidence": "SIMULATED",
+              "source": null
+            },
+            {
+              "id": "service-dependency",
+              "sourceId": "workflow",
+              "targetId": "service-main",
+              "relationType": "DEPENDS_ON",
+              "properties": {},
+              "enabled": true,
+              "evidence": "SIMULATED",
+              "source": null
+            },
+            {
+              "id": "explicit-ability",
+              "sourceId": "reserve-alpha",
+              "targetId": "service-main",
+              "relationType": "SUBSTITUTES_FOR",
+              "properties": {},
+              "enabled": true,
+              "evidence": "SIMULATED",
+              "source": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "runId": "a62accef-9088-43c7-a7d0-670ce457fb38",
+      "sequence": 6,
+      "eventType": "DOMAIN_EVENT_SCHEDULED",
+      "simulationTime": 0,
+      "agentId": null,
+      "payload": {
+        "priority": 0,
+        "input": {
+          "actionRunId": "30b0af71-9324-43eb-8f5f-2d9100b214d0",
+          "stateVersion": 1,
+          "sourceEventRef": {
+            "runId": "a62accef-9088-43c7-a7d0-670ce457fb38",
+            "sequence": 5
+          }
+        },
+        "dueTime": 0,
+        "scheduledEventId": "domain:30b0af71-9324-43eb-8f5f-2d9100b214d0"
+      }
+    },
+    {
+      "runId": "a62accef-9088-43c7-a7d0-670ce457fb38",
+      "sequence": 7,
+      "eventType": "RULE_MATCH_RECORDED",
+      "simulationTime": 0,
+      "agentId": "rule:5edf962c-7345-4977-a43f-4a153612aeb6",
+      "payload": {
+        "causeEventRef": {
+          "runId": "a62accef-9088-43c7-a7d0-670ce457fb38",
+          "sequence": 5
+        },
+        "code": "MATCHED",
+        "matchCount": 1,
+        "actionOrigin": "SYSTEM_RULE",
+        "ruleRevision": 1,
+        "ruleId": "5edf962c-7345-4977-a43f-4a153612aeb6"
+      }
+    },
+    {
+      "runId": "a62accef-9088-43c7-a7d0-670ce457fb38",
+      "sequence": 8,
+      "eventType": "RULE_ACTION_SCHEDULED",
+      "simulationTime": 0,
+      "agentId": null,
+      "payload": {
+        "priority": 10,
+        "input": {
+          "cause": {
+            "causeEventRef": {
+              "runId": "a62accef-9088-43c7-a7d0-670ce457fb38",
+              "sequence": 5
+            },
+            "ruleId": "5edf962c-7345-4977-a43f-4a153612aeb6",
+            "ruleRevision": 1,
+            "causeDepth": 1,
+            "correlationId": "30b0af71-9324-43eb-8f5f-2d9100b214d0"
+          },
+          "targetType": "PROCESS",
+          "decision": {
+            "actionType": "STOP_DEPENDENT",
+            "targetId": "workflow",
+            "parameters": {},
+            "reason": "Triggered by rule",
+            "targetKind": "ENTITY"
+          }
+        },
+        "dueTime": 1,
+        "scheduledEventId": "auto:d7ecda39f34c4863ed8d252ce68cdc33db9349ae30da5de0c197d419a74014a9",
+        "causeEventRef": {
+          "runId": "a62accef-9088-43c7-a7d0-670ce457fb38",
+          "sequence": 5
+        },
+        "ruleId": "5edf962c-7345-4977-a43f-4a153612aeb6",
+        "ruleRevision": 1,
+        "actionOrigin": "SYSTEM_RULE"
+      }
+    },
+    {
+      "runId": "a62accef-9088-43c7-a7d0-670ce457fb38",
+      "sequence": 9,
+      "eventType": "DOMAIN_EVENT_PROCESSED",
+      "simulationTime": 0,
+      "agentId": null,
+      "payload": {
+        "actionRunId": "30b0af71-9324-43eb-8f5f-2d9100b214d0",
+        "stateVersion": 1,
+        "sourceEventRef": {
+          "runId": "a62accef-9088-43c7-a7d0-670ce457fb38",
+          "sequence": 5
+        },
+        "scheduledEventId": "domain:30b0af71-9324-43eb-8f5f-2d9100b214d0",
+        "dueTime": 0,
+        "enqueueSequence": 1,
+        "priority": 0
+      }
+    },
+    {
+      "runId": "a62accef-9088-43c7-a7d0-670ce457fb38",
+      "sequence": 10,
+      "eventType": "SIMULATION_CLOCK_ADVANCED",
+      "simulationTime": 1,
+      "agentId": null,
+      "payload": {
+        "previousTime": 0,
+        "stateVersion": 1
+      }
+    },
+    {
+      "runId": "a62accef-9088-43c7-a7d0-670ce457fb38",
+      "sequence": 11,
+      "eventType": "RULE_ACTION_DECISION",
+      "simulationTime": 1,
+      "agentId": "rule:5edf962c-7345-4977-a43f-4a153612aeb6",
+      "payload": {
+        "runId": "a62accef-9088-43c7-a7d0-670ce457fb38",
+        "actionRunId": "6f69831c-12b6-40eb-b97a-b07b60aa32b7",
+        "commandId": "auto:d7ecda39f34c4863ed8d252ce68cdc33db9349ae30da5de0c197d419a74014a9",
+        "actorId": "rule:5edf962c-7345-4977-a43f-4a153612aeb6",
+        "actionOrigin": "SYSTEM_RULE",
+        "causeEventRef": {
+          "runId": "a62accef-9088-43c7-a7d0-670ce457fb38",
+          "sequence": 5
+        },
+        "ruleId": "5edf962c-7345-4977-a43f-4a153612aeb6",
+        "ruleRevision": 1,
+        "causeDepth": 1,
+        "correlationId": "30b0af71-9324-43eb-8f5f-2d9100b214d0",
+        "inputVersion": 1,
+        "outputVersion": 2,
+        "relatedIds": [
+          "workflow"
+        ],
+        "decision": {
+          "actionType": "STOP_DEPENDENT",
+          "targetId": "workflow",
+          "parameters": {},
+          "reason": "Triggered by rule",
+          "targetKind": "ENTITY"
+        },
+        "origin": "RULE",
+        "evidence": "HYPOTHESIS"
+      }
+    },
+    {
+      "runId": "a62accef-9088-43c7-a7d0-670ce457fb38",
+      "sequence": 12,
+      "eventType": "ACTION_PROPOSED",
+      "simulationTime": 1,
+      "agentId": "rule:5edf962c-7345-4977-a43f-4a153612aeb6",
+      "payload": {
+        "runId": "a62accef-9088-43c7-a7d0-670ce457fb38",
+        "actionRunId": "6f69831c-12b6-40eb-b97a-b07b60aa32b7",
+        "commandId": "auto:d7ecda39f34c4863ed8d252ce68cdc33db9349ae30da5de0c197d419a74014a9",
+        "actorId": "rule:5edf962c-7345-4977-a43f-4a153612aeb6",
+        "actionOrigin": "SYSTEM_RULE",
+        "causeEventRef": {
+          "runId": "a62accef-9088-43c7-a7d0-670ce457fb38",
+          "sequence": 5
+        },
+        "ruleId": "5edf962c-7345-4977-a43f-4a153612aeb6",
+        "ruleRevision": 1,
+        "causeDepth": 1,
+        "correlationId": "30b0af71-9324-43eb-8f5f-2d9100b214d0",
+        "inputVersion": 1,
+        "outputVersion": 2,
+        "relatedIds": [
+          "workflow"
+        ],
+        "action": {
+          "actionType": "STOP_DEPENDENT",
+          "targetId": "workflow",
+          "parameters": {},
+          "reason": "Triggered by rule",
+          "targetKind": "ENTITY"
+        }
+      }
+    },
+    {
+      "runId": "a62accef-9088-43c7-a7d0-670ce457fb38",
+      "sequence": 13,
+      "eventType": "ACTION_ACCEPTED",
+      "simulationTime": 1,
+      "agentId": "rule:5edf962c-7345-4977-a43f-4a153612aeb6",
+      "payload": {
+        "runId": "a62accef-9088-43c7-a7d0-670ce457fb38",
+        "actionRunId": "6f69831c-12b6-40eb-b97a-b07b60aa32b7",
+        "commandId": "auto:d7ecda39f34c4863ed8d252ce68cdc33db9349ae30da5de0c197d419a74014a9",
+        "actorId": "rule:5edf962c-7345-4977-a43f-4a153612aeb6",
+        "actionOrigin": "SYSTEM_RULE",
+        "causeEventRef": {
+          "runId": "a62accef-9088-43c7-a7d0-670ce457fb38",
+          "sequence": 5
+        },
+        "ruleId": "5edf962c-7345-4977-a43f-4a153612aeb6",
+        "ruleRevision": 1,
+        "causeDepth": 1,
+        "correlationId": "30b0af71-9324-43eb-8f5f-2d9100b214d0",
+        "inputVersion": 1,
+        "outputVersion": 2,
+        "relatedIds": [
+          "workflow"
+        ],
+        "targetKind": "ENTITY",
+        "code": "ACTION_ACCEPTED",
+        "reason": "Declarative CEL action committed as SIMULATED",
+        "actionType": "STOP_DEPENDENT",
+        "affectedRelationIds": [],
+        "targetId": "workflow"
+      }
+    },
+    {
+      "runId": "a62accef-9088-43c7-a7d0-670ce457fb38",
+      "sequence": 14,
+      "eventType": "WORLD_STATE_CHANGED",
+      "simulationTime": 1,
+      "agentId": "rule:5edf962c-7345-4977-a43f-4a153612aeb6",
+      "payload": {
+        "runId": "a62accef-9088-43c7-a7d0-670ce457fb38",
+        "actionRunId": "6f69831c-12b6-40eb-b97a-b07b60aa32b7",
+        "commandId": "auto:d7ecda39f34c4863ed8d252ce68cdc33db9349ae30da5de0c197d419a74014a9",
+        "actorId": "rule:5edf962c-7345-4977-a43f-4a153612aeb6",
+        "actionOrigin": "SYSTEM_RULE",
+        "causeEventRef": {
+          "runId": "a62accef-9088-43c7-a7d0-670ce457fb38",
+          "sequence": 5
+        },
+        "ruleId": "5edf962c-7345-4977-a43f-4a153612aeb6",
+        "ruleRevision": 1,
+        "causeDepth": 1,
+        "correlationId": "30b0af71-9324-43eb-8f5f-2d9100b214d0",
+        "inputVersion": 1,
+        "outputVersion": 2,
+        "relatedIds": [
+          "workflow"
+        ],
+        "stateDiff": [
+          {
+            "kind": "ENTITY",
+            "id": "workflow",
+            "operation": "UPDATED",
+            "fields": [
+              {
+                "code": "properties.simulationEvidence",
+                "beforePresent": false,
+                "before": null,
+                "afterPresent": true,
+                "after": "SIMULATED"
+              },
+              {
+                "code": "properties.status",
+                "beforePresent": true,
+                "before": "RUNNING",
+                "afterPresent": true,
+                "after": "STOPPED"
+              }
+            ]
+          }
+        ],
+        "version": 2,
+        "evidence": "SIMULATED",
+        "before": {
+          "runId": "a62accef-9088-43c7-a7d0-670ce457fb38",
+          "simulationTime": 1,
+          "version": 1,
+          "entities": [
+            {
+              "id": "upstream",
+              "type": "DEVICE",
+              "name": "设备 A",
+              "properties": {
+                "status": "UP"
+              }
+            },
+            {
+              "id": "service-main",
+              "type": "DEVICE",
+              "name": "设备 B",
+              "properties": {
+                "status": "DOWN",
+                "simulationEvidence": "SIMULATED"
+              }
+            },
+            {
+              "id": "workflow",
+              "type": "PROCESS",
+              "name": "流程 C",
+              "properties": {
+                "status": "RUNNING"
+              }
+            },
+            {
+              "id": "reserve-alpha",
+              "type": "DEVICE",
+              "name": "设备 D",
+              "properties": {
+                "status": "STANDBY"
+              }
+            },
+            {
+              "id": "unrelated",
+              "type": "DEVICE",
+              "name": "设备 E",
+              "properties": {
+                "status": "UP"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "upstream-link",
+              "sourceId": "service-main",
+              "targetId": "upstream",
+              "relationType": "DEPENDS_ON",
+              "properties": {},
+              "enabled": true,
+              "evidence": "SIMULATED",
+              "source": null
+            },
+            {
+              "id": "service-dependency",
+              "sourceId": "workflow",
+              "targetId": "service-main",
+              "relationType": "DEPENDS_ON",
+              "properties": {},
+              "enabled": true,
+              "evidence": "SIMULATED",
+              "source": null
+            },
+            {
+              "id": "explicit-ability",
+              "sourceId": "reserve-alpha",
+              "targetId": "service-main",
+              "relationType": "SUBSTITUTES_FOR",
+              "properties": {},
+              "enabled": true,
+              "evidence": "SIMULATED",
+              "source": null
+            }
+          ]
+        },
+        "after": {
+          "runId": "a62accef-9088-43c7-a7d0-670ce457fb38",
+          "simulationTime": 1,
+          "version": 2,
+          "entities": [
+            {
+              "id": "upstream",
+              "type": "DEVICE",
+              "name": "设备 A",
+              "properties": {
+                "status": "UP"
+              }
+            },
+            {
+              "id": "service-main",
+              "type": "DEVICE",
+              "name": "设备 B",
+              "properties": {
+                "status": "DOWN",
+                "simulationEvidence": "SIMULATED"
+              }
+            },
+            {
+              "id": "workflow",
+              "type": "PROCESS",
+              "name": "流程 C",
+              "properties": {
+                "status": "STOPPED",
+                "simulationEvidence": "SIMULATED"
+              }
+            },
+            {
+              "id": "reserve-alpha",
+              "type": "DEVICE",
+              "name": "设备 D",
+              "properties": {
+                "status": "STANDBY"
+              }
+            },
+            {
+              "id": "unrelated",
+              "type": "DEVICE",
+              "name": "设备 E",
+              "properties": {
+                "status": "UP"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "upstream-link",
+              "sourceId": "service-main",
+              "targetId": "upstream",
+              "relationType": "DEPENDS_ON",
+              "properties": {},
+              "enabled": true,
+              "evidence": "SIMULATED",
+              "source": null
+            },
+            {
+              "id": "service-dependency",
+              "sourceId": "workflow",
+              "targetId": "service-main",
+              "relationType": "DEPENDS_ON",
+              "properties": {},
+              "enabled": true,
+              "evidence": "SIMULATED",
+              "source": null
+            },
+            {
+              "id": "explicit-ability",
+              "sourceId": "reserve-alpha",
+              "targetId": "service-main",
+              "relationType": "SUBSTITUTES_FOR",
+              "properties": {},
+              "enabled": true,
+              "evidence": "SIMULATED",
+              "source": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "runId": "a62accef-9088-43c7-a7d0-670ce457fb38",
+      "sequence": 15,
+      "eventType": "DOMAIN_EVENT_SCHEDULED",
+      "simulationTime": 1,
+      "agentId": null,
+      "payload": {
+        "priority": 0,
+        "input": {
+          "actionRunId": "6f69831c-12b6-40eb-b97a-b07b60aa32b7",
+          "stateVersion": 2,
+          "sourceEventRef": {
+            "runId": "a62accef-9088-43c7-a7d0-670ce457fb38",
+            "sequence": 14
+          }
+        },
+        "dueTime": 1,
+        "scheduledEventId": "domain:6f69831c-12b6-40eb-b97a-b07b60aa32b7"
+      }
+    },
+    {
+      "runId": "a62accef-9088-43c7-a7d0-670ce457fb38",
+      "sequence": 16,
+      "eventType": "RULE_ACTION_PROCESSED",
+      "simulationTime": 1,
+      "agentId": "rule:5edf962c-7345-4977-a43f-4a153612aeb6",
+      "payload": {
+        "code": "ACTION_ACCEPTED",
+        "actionOrigin": "SYSTEM_RULE",
+        "accepted": true,
+        "ruleRevision": 1,
+        "scheduledEventId": "auto:d7ecda39f34c4863ed8d252ce68cdc33db9349ae30da5de0c197d419a74014a9",
+        "ruleId": "5edf962c-7345-4977-a43f-4a153612aeb6",
+        "causeEventRef": {
+          "runId": "a62accef-9088-43c7-a7d0-670ce457fb38",
+          "sequence": 5
+        },
+        "actionRunId": "6f69831c-12b6-40eb-b97a-b07b60aa32b7"
+      }
+    },
+    {
+      "runId": "a62accef-9088-43c7-a7d0-670ce457fb38",
+      "sequence": 17,
+      "eventType": "RULE_MATCH_RECORDED",
+      "simulationTime": 1,
+      "agentId": "rule:5edf962c-7345-4977-a43f-4a153612aeb6",
+      "payload": {
+        "causeEventRef": {
+          "runId": "a62accef-9088-43c7-a7d0-670ce457fb38",
+          "sequence": 14
+        },
+        "code": "NO_MATCH_OR_TARGET",
+        "matchCount": 0,
+        "actionOrigin": "SYSTEM_RULE",
+        "ruleRevision": 1,
+        "ruleId": "5edf962c-7345-4977-a43f-4a153612aeb6"
+      }
+    },
+    {
+      "runId": "a62accef-9088-43c7-a7d0-670ce457fb38",
+      "sequence": 18,
+      "eventType": "DOMAIN_EVENT_PROCESSED",
+      "simulationTime": 1,
+      "agentId": null,
+      "payload": {
+        "actionRunId": "6f69831c-12b6-40eb-b97a-b07b60aa32b7",
+        "stateVersion": 2,
+        "sourceEventRef": {
+          "runId": "a62accef-9088-43c7-a7d0-670ce457fb38",
+          "sequence": 14
+        },
+        "scheduledEventId": "domain:6f69831c-12b6-40eb-b97a-b07b60aa32b7",
+        "dueTime": 1,
+        "enqueueSequence": 3,
+        "priority": 0
+      }
+    },
+    {
+      "runId": "a62accef-9088-43c7-a7d0-670ce457fb38",
+      "sequence": 19,
+      "eventType": "SCENARIO_EVALUATED",
+      "simulationTime": 1,
+      "agentId": null,
+      "payload": {
+        "objectiveStatus": "UNVERIFIABLE",
+        "outcome": {
+          "result": "NO_CONDITIONS",
+          "evaluatedRound": 0,
+          "version": 2,
+          "conditions": []
+        },
+        "pendingWork": 0,
+        "queueState": "QUIESCENT"
+      }
+    },
+    {
+      "runId": "a62accef-9088-43c7-a7d0-670ce457fb38",
+      "sequence": 20,
+      "eventType": "RUN_COMPLETED",
+      "simulationTime": 1,
+      "agentId": null,
+      "payload": {
+        "objectiveStatus": "UNVERIFIABLE",
+        "pendingWork": 0,
+        "reasonCode": "QUIESCENT",
+        "queueState": "QUIESCENT"
+      }
+    }
+  ]
+}
