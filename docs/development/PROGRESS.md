@@ -485,3 +485,8 @@ Stage 6.1 正式独立验收 **PASSED**，负责人准入 **APPROVED**。正式�
 ### Stage 7A 自然语言业务目标调整
 
 **READY_FOR_7A_OWNER_REVIEW**。实施提交 `20a3f89d0218357d35ebdd10b86a19387fe82896`。原场景创建入口支持目标生成、业务澄清、确认及按修订创建运行。设备恢复、信息路径、传播干预澄清及银行分币种实测完成。高级评价配置和既有场景兼容。后端 230 项、前端 119 项、原样历史 110 项、类型化历史 36 项、Spotless、架构、生产构建及 Chromium 通过。外部真实服务费用为零。等待负责人查看 7A 界面后决定 7B。 [实施与体验说明](acceptance/stage-07/7a/natural-language-adjustment.md) · [实测证据](acceptance/stage-07/7a/natural-language-evidence-index.json)
+
+
+### Stage 7A 先研判再评价的入口调整
+
+实施提交 `4f5a789fc564fc96b1a204c985c3fc9e9d80a64e`。查找替代办法时只澄清故障对象，保留原问题和补充信息，可继续创建研判场景；已有明确方案时仍按原评价流程确认。真实 Chromium 已验证在同一表单补充故障对象并完成保存，实际评价修订为 0。后端 231 项、前端 120 项、Spotless 和生产构建通过。Stage 7A 继续等待负责人界面复核。
