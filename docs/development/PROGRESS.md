@@ -495,3 +495,6 @@ Stage 6.1 正式独立验收 **PASSED**，负责人准入 **APPROVED**。正式�
 ### Stage 7A 设备故障处理方案发现
 
 **READY_FOR_7A_OWNER_REVIEW**。实施提交 `1a8768ea5820c4b1388bfe4ffd74d80c5a641fbf`。自然语言目标只需指明故障对象，Master 与 QUERY Worker 在当前授权图谱核对状态、依赖、替代关系及候选可用性。普通关联查询的证据不足以完成目标。实际 Chromium 闭环与独立 ECA 对照已通过，后端 234 项、前端 120 项、历史原样 110 项及类型化证明 36 项通过。第七阶段业务验收标准沿用原冻结版本。 [实施说明与体验入口](acceptance/stage-07/7a/replacement-discovery.md) · [实测证据](acceptance/stage-07/7a/replacement-evidence-index.json)
+
+
+Stage 7A 界面复核补充。候选设备及关系在实际替代查询返回时才显示，历史回放按查询事件重建画布。实施提交 `9925043e56f407a5d96383ec7453fdf32e139711`。前端 121 项、生产构建与真实 Chromium 查询前后核对通过。 [截图及观测](acceptance/stage-07/7a/evidence/replacement-reveal/observations.json)

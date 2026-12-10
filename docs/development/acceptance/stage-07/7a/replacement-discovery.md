@@ -40,3 +40,8 @@
 后端 234 项、前端 120 项、历史原样 110 项、类型化历史证明 36 项通过。Spotless、架构检查、生产构建与 Chromium 通过。累计实跑涵盖旧设备业务、路径证明及银行场景。说明和回归使用合成业务数据，冻结验收清单摘要仍为 `8d849f0be40b3494882c8595958d33d44ccee6d76f75b0fc83b1772700199d37`。
 
 [实测证据索引](replacement-evidence-index.json)
+
+
+### 查询时点与候选显示
+
+工作台在替代查询返回前只显示已知对象。在查询证据 #10 返回设备 D 及替代关系后才将它们加入画布。Chromium 对同一真实运行回放 #9 和 #10，图中分别显示 4 对象和 2 关系、5 对象和 3 关系。两次观测均为 T0/v0。[查询前](evidence/replacement-reveal/04-before-replacement-query.png) · [查询后](evidence/replacement-reveal/05-after-replacement-query.png)
