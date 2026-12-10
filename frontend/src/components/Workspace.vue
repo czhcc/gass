@@ -310,21 +310,26 @@ async function deleteScenario(id: string) {
 }
 async function run(id: string) {
   busy.value = true;
+  error.value = '';
   try {
+    const scenario = scenarios.value.find((s) => s.id === id);
+    const proofOnly = scenario?.evaluationPolicy?.objectiveContract?.reason === 'BUSINESS_PATH_CONFIRMED';
+    const revision = scenario?.objective && !proofOnly
+      ? (await api<{ contract: { revision: number } }>('/scenarios/' + id + '/business-evaluation')).contract.revision
+      : 0;
     const result = await api<Pick<Run, "id" | "status">>(
-      "/scenarios/" + id + "/runs",
+      "/scenarios/" + id + "/runs" + (revision > 0 ? '?evaluationRevision=' + revision : ''),
       "POST",
     );
     createdRun.value = result.id;
-    const scenario = scenarios.value.find((s) => s.id === id);
     const world = worlds.value.find((w) => w.id === scenario?.worldId);
-    const readOnlyObjective = scenario?.evaluationPolicy?.objectiveContract?.reason === 'BUSINESS_PATH_CONFIRMED';
-    if (world && result.status !== "READ_ONLY" && !readOnlyObjective) {
+    const businessRun = proofOnly || revision > 0;
+    if (world && result.status !== "READ_ONLY" && !businessRun) {
       await api("/runs/" + result.id + "/initial-input", "POST");
     }
-    await router.push((readOnlyObjective ? "/workbench" : "/studio") + "?run=" + result.id);
+    await router.push((businessRun ? "/workbench" : "/studio") + "?run=" + result.id);
   } catch (e) {
-    error.value = String(e);
+    error.value = props.lang === 'zh' ? '未能打开暂停运行，请核对场景和已确认的评价版本。' : String(e);
   } finally {
     busy.value = false;
   }

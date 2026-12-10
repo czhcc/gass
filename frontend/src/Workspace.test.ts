@@ -64,6 +64,20 @@ it.each([['READ_ONLY', false], ['PAUSED', true]])('opens a %s run with the appro
     url === '/api/runs/inspection/initial-input' && request?.method === 'POST')).toBe(seedsInput);
 });
 
+it('opens a confirmed business objective at its current revision without seeding a template input', async () => {
+  const { card, fetcher, router, store } = await setup();
+  store.scenarios = [{ id: 's1', name: 'First scenario', worldId: 'world', objective: 'Observe the process' }];
+  const original = fetcher.getMockImplementation()!;
+  fetcher.mockImplementation(async (url, init) => {
+    if (url === '/api/scenarios/s1/business-evaluation') return { ok: true, json: async () => ({ contract: { revision: 2 } }) };
+    if (url === '/api/scenarios/s1/runs?evaluationRevision=2' && init?.method === 'POST') return { ok: true, json: async () => ({ id: 'business-run', status: 'PAUSED' }) };
+    return original(url, init);
+  });
+  await fireEvent.click(within(card).getByRole('button', { name: 'Create paused run' }));
+  await waitFor(() => expect(router.currentRoute.value.fullPath).toBe('/workbench?run=business-run'));
+  expect(fetcher.mock.calls.some(([url]) => url.endsWith('/initial-input'))).toBe(false);
+});
+
 it('explicitly grants selected custom world Actions to the primary default agent', async () => {
   const custom: World = { id: 'custom', name: 'Custom world', domainCode: 'bank', version: 1, entityTypes: ['BANK_ACCOUNT'], relationTypes: [], entities: [{ id: 'a', type: 'BANK_ACCOUNT', name: 'A', properties: {} }], relations: [], ontology: { version: 3, types: [{ targetKind: 'ENTITY', type: 'BANK_ACCOUNT', actions: [{ actionType: 'CUSTOM_SCORE', nameZh: '自定义评分', nameEn: 'Custom score', description: '', parametersSchema: {}, preconditions: [], effect: 'CUSTOM' }] }] } };
   const { fetcher, store } = await setup('en', undefined, [custom]);

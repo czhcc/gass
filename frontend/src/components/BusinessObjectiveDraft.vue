@@ -136,7 +136,8 @@ function reset() {
       </p>
       <p v-if="result.tick != null">{{ text('评价时点', 'Observation time') }} · T{{ result.tick }}</p>
       <p v-if="result.proofOnly">{{ text('以授权图谱的实际查询结果为证，不设置成功判据。', 'Use actual authorized graph results as evidence; no success criterion is added.') }}</p>
-      <p v-else>{{ text('依据授权的模拟数据评价。拟比较的方案需分别实际运行。', 'Evaluation uses authorized simulation data. Alternatives must each be executed before comparison.') }}</p>
+      <p v-else-if="result.mode === 'COMPARE'">{{ text('依据授权的模拟数据评价。拟比较的方案需分别实际运行。', 'Evaluation uses authorized simulation data. Alternatives must each be executed before comparison.') }}</p>
+      <p v-else>{{ text('评价使用授权的模拟数据以及已经发生并记录的业务变化。', 'Evaluation uses authorized simulation data and recorded business changes.') }}</p>
       <ul v-if="result.issues.length" class="space-y-1 rounded bg-amber-50 p-2 text-amber-900" role="status">
         <li v-for="issue in result.issues" :key="issue">{{ message(issue) }}</li>
       </ul>
