@@ -146,7 +146,7 @@ public final class BusinessObjectiveLanguage {
                 var options = mentioned.stream()
                         .filter(e -> context.actionTargets().contains(e.id()) && actionMention(text, e))
                         .toList();
-                if (options.size() != 1) issues.add("COMPARE_SCHEMES");
+                if (!COMPARE_PAIR.matcher(text).find() || options.size() != 1) issues.add("COMPARE_SCHEMES");
                 else {
                     var name = options.getFirst().name();
                     schemes.add("启用 " + name);

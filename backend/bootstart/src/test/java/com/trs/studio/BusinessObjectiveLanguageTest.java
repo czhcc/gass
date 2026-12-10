@@ -69,6 +69,17 @@ class BusinessObjectiveLanguageTest {
     }
 
     @Test
+    void modelCannotAddAnUnstatedComparisonAlternative() {
+        var result = BusinessObjectiveLanguage.interpret(
+                "启用备用机乙后查看生产线丙恢复运行。",
+                "",
+                new Context(OBJECTS, Set.of("RUNNING"), Set.of("backup"), 3L),
+                "STATE_COMPARISON");
+        assertTrue(result.issues().contains("COMPARE_SCHEMES"));
+        assertNull(result.contract());
+    }
+
+    @Test
     void blocksAmbiguousOrUnknownObjectsAndUnsupportedValues() {
         var both = new java.util.ArrayList<>(OBJECTS);
         both.add(new Entity("duplicate", "ACCOUNT", "账户A", Map.of("balanceMinor", 0, "currency", "CNY")));
