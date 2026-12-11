@@ -510,3 +510,7 @@ Stage 7A 界面复核补充。候选设备及关系在实际替代查询返回�
 ### Stage 7D 最终业务报告表达
 
 **READY_FOR_7D_OWNER_REVIEW**。实施提交 `b2e110e20bfb7f2d39eb4f4d80130231051e1662`。设备报告首屏展示实际措施、对照状态和干预后剩余故障，继续保留原历史候选结论。传播比较直接显示实际减少数量、比例和 C 到 D 的因果引用。路径报告回答最高人数及并列情况，银行以业务金额分币种展示两端记账核对。真实 Chromium 四景、历史回放及技术证据验证通过，后端 7 项和前端 27 项定向测试、Spotless、生产构建通过。等待负责人最终确认和正式交接授权。 [复核说明与演示入口](acceptance/stage-07/7d/final-expression/README.md) · [实际浏览器文本](acceptance/stage-07/7d/final-expression/evidence/browser-observations.json) · [证据索引](acceptance/stage-07/7d/final-expression/evidence-index.json)
+
+### Stage 7 正式独立验收交接
+
+**READY_FOR_FORMAL_REVIEW**。负责人已确认 7D 开发检查点并授权交接。正式候选 `5ddf92432a1ea10c2128a144bdf614084f45d123`，含最终表达优化及归档。在干净的候选隔离检出复跑后端 238 项、前端 129 项、原样历史 110 项和类型化证明 36 项，全部通过。锁定安装、Spotless、架构、生产构建、实际自然语言及四景业务、权限与真实 Chromium 双视口验证通过。冻结摘要及仓库外开工批准原件已核对。正式独立验收与 S7-25 负责人签认待独立 Session 执行。 [候选登记](acceptance/stage-07/candidate.json) · [交接报告](acceptance/stage-07/review-handoff.md) · [正式执行计划](acceptance/stage-07/formal-execution-plan.md) · [原始证据索引](acceptance/stage-07/final-selftest-evidence.json)
