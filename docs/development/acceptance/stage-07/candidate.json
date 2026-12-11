@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "stageId": "stage-07",
-  "reviewRound": 1,
-  "status": "READY_FOR_FORMAL_REVIEW",
-  "registeredAt": "2026-12-11T14:40:27.103425+08:00",
+  "reviewRound": 2,
+  "status": "READY_FOR_REVIEW_ATTEMPT_02",
+  "registeredAt": "2026-12-11T16:54:25.585920+08:00",
   "branch": "feat/stage-07-business-evaluation",
-  "candidateCommit": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+  "candidateCommit": "d6422a98651239c6b03b037f2f394266e0088803",
   "baselineCommit": "32ef4959c30c60f8c7fc75f493572ea2f32b118e",
   "freezeCommit": "603c171af53e11e48c733195c1ad0102de05a832",
   "stageCheckpoints": {
@@ -69,10 +69,32 @@
   },
   "developerPreflight": {
     "checkout": "CLEAN_ISOLATED_EXACT_CANDIDATE",
-    "backend": 238,
-    "frontend": 129,
-    "historicalOriginal": 110,
-    "historicalTyped": 36,
+    "counts": {
+      "backend": {
+        "tests": 238,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "frontend": {
+        "tests": 131,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "historicalOriginal": {
+        "tests": 110,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "historicalTyped": {
+        "tests": 36,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
     "chromiumViewports": [
       [
         1440,
@@ -84,17 +106,57 @@
       ]
     ],
     "evidence": {
-      "path": "final-selftest-evidence.json",
-      "sha256": "b8ff5869f4d076c4bf71152334a692a35e136873ac10a208d0e4e5338c658907",
-      "archiveRoot": "C:/Users/czhcc/AppData/Local/GASS/acceptance-archive/stage-07/5ddf92432a1ea10c2128a144bdf614084f45d123/final-developer-selftest"
+      "path": "repair-01/evidence-index.json",
+      "sha256": "1366b758401e842982580500b80da163268092d8a3018cbefa26b1e6b40d2ff7",
+      "archiveRoot": "C:/Users/czhcc/AppData/Local/GASS/acceptance-archive/stage-07/d6422a98651239c6b03b037f2f394266e0088803/stage07-001"
     },
-    "summary": "final-selftest.md"
+    "summary": "repair-01/review-handoff.md"
   },
   "independentReview": {
     "status": "PENDING",
-    "handoff": "review-handoff.md",
+    "handoff": "repair-01/review-handoff.md",
     "executionPlan": "formal-execution-plan.md",
-    "formalOwnerSignoff": "S7-25_PENDING",
+    "formalOwnerSignoff": "ATTEMPT_01_PASSED_FOR_OLD_CANDIDATE_REVERIFY_AS_DIRECTED_BY_REVIEWER",
     "ownerAdmission": "PENDING"
+  },
+  "previousReview": {
+    "reviewRound": 1,
+    "candidateCommit": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+    "status": "FAILED",
+    "originalRegistrationCommit": "94b9da19415c0a571e8d6e082dee07fa54d88ad7",
+    "finalResult": "attempt-01/supplement-01/final-confirmation/result.json",
+    "s7_25": "attempt-01/supplement-01/final-confirmation/owner-confirmation.json",
+    "developerPreflight": {
+      "checkout": "CLEAN_ISOLATED_EXACT_CANDIDATE",
+      "backend": 238,
+      "frontend": 129,
+      "historicalOriginal": 110,
+      "historicalTyped": 36,
+      "chromiumViewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          1920,
+          1080
+        ]
+      ],
+      "evidence": {
+        "path": "final-selftest-evidence.json",
+        "sha256": "b8ff5869f4d076c4bf71152334a692a35e136873ac10a208d0e4e5338c658907",
+        "archiveRoot": "C:/Users/czhcc/AppData/Local/GASS/acceptance-archive/stage-07/5ddf92432a1ea10c2128a144bdf614084f45d123/final-developer-selftest"
+      },
+      "summary": "final-selftest.md"
+    }
+  },
+  "fix": {
+    "id": "STAGE07-001",
+    "implementationCommit": "d6422a98651239c6b03b037f2f394266e0088803",
+    "affectedChecks": [
+      "G-09",
+      "S7-23"
+    ],
+    "independentDefectStatus": "OPEN_PENDING_REVIEW"
   }
 }

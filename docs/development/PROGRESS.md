@@ -514,3 +514,7 @@ Stage 7A 界面复核补充。候选设备及关系在实际替代查询返回�
 ### Stage 7 正式独立验收交接
 
 **READY_FOR_FORMAL_REVIEW**。负责人已确认 7D 开发检查点并授权交接。正式候选 `5ddf92432a1ea10c2128a144bdf614084f45d123`，含最终表达优化及归档。在干净的候选隔离检出复跑后端 238 项、前端 129 项、原样历史 110 项和类型化证明 36 项，全部通过。锁定安装、Spotless、架构、生产构建、实际自然语言及四景业务、权限与真实 Chromium 双视口验证通过。冻结摘要及仓库外开工批准原件已核对。正式独立验收与 S7-25 负责人签认待独立 Session 执行。 [候选登记](acceptance/stage-07/candidate.json) · [交接报告](acceptance/stage-07/review-handoff.md) · [正式执行计划](acceptance/stage-07/formal-execution-plan.md) · [原始证据索引](acceptance/stage-07/final-selftest-evidence.json)
+
+### Stage 7 第一次验收缺陷修复
+
+**READY_FOR_REVIEW_ATTEMPT_02**。保留首轮 BLOCKED、补充执行、最终 FAILED 和原 S7-25 签认。STAGE07-001 对应 G-09 与 S7-23，已在原候选复现。独立评价面板现按同运行授权变更作废旧指标和在途响应，并保持历史坐标。修复及第二次验收候选为 `d6422a98651239c6b03b037f2f394266e0088803`。干净候选实测后端 238 项、前端 131 项、原样历史 110 项、类型化证明 36 项通过，锁定依赖、Spotless、架构检查和生产构建通过。实际 Chromium 同页原反例、兄弟分支和报告／比较／图谱证据对照通过。等待独立 Reviewer 复核缺陷及确认后续 S7-25 复核范围。 [候选登记](acceptance/stage-07/candidate.json) · [修复与交接](acceptance/stage-07/repair-01/review-handoff.md) · [证据索引](acceptance/stage-07/repair-01/evidence-index.json)
