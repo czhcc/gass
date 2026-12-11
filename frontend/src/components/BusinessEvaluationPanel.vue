@@ -4,7 +4,7 @@ import { api } from '../api';
 import type { Lang } from '../types';
 import type { EvaluationReference, EvaluationResult } from '../businessEvaluation';
 
-const props = defineProps<{ lang: Lang; runId: string; sequence?: number; version?: number }>();
+const props = defineProps<{ lang: Lang; runId: string; sequence?: number; version?: number; authorizationEpoch?: number }>();
 const emit = defineEmits<{ evidence: [point: EvaluationReference] }>();
 const result = ref<EvaluationResult>();
 const error = ref('');
@@ -37,7 +37,7 @@ function status(value: string) {
   };
   return words[value] ? text(...words[value]) : value;
 }
-watch(() => [props.runId, props.sequence, props.version] as const, async ([run, sequence, version]) => {
+watch(() => [props.runId, props.sequence, props.version, props.authorizationEpoch] as const, async ([run, sequence, version]) => {
   read?.abort();
   const request = new AbortController();
   read = request;
@@ -51,7 +51,7 @@ watch(() => [props.runId, props.sequence, props.version] as const, async ([run, 
     const query = params.size ? '?' + params.toString() : '';
     const response = await api<EvaluationResult>('/runs/' + encodeURIComponent(run) + '/business-evaluation' + query,
       'GET', undefined, {}, request.signal);
-    if (request === read) result.value = response;
+    if (request === read && !request.signal.aborted) result.value = response;
   } catch (cause) {
     if (request === read && !request.signal.aborted) error.value = String(cause);
   } finally {

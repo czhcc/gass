@@ -90,6 +90,8 @@ const reportSequence = computed(() => !live.value ? cursor.value
   : graphEvidence.explicitView.value && evidenceView.value?.originRunId === selected.value ? evidenceView.value.eventSequence : undefined);
 const displayState = computed(() => props.workbenchMode ? evidenceView.value?.snapshot ?? state.value : state.value);
 const displayingHistory = computed(() => !live.value || !!evidenceView.value);
+const authorizationEpoch = computed(() => events.value
+  .filter(event => ["EXTERNAL_GRANT_REVOKED", "WORLD_EXPANDED"].includes(event.eventType)).at(-1)?.sequence);
 const previewLayer = computed(() => {
   const graph = displayState.value;
   if (!previewBatch.value || displayingHistory.value || !graph || viewMode.value === "compare") return;
@@ -1077,7 +1079,7 @@ onBeforeUnmount(() => {
       <BusinessReport v-if="selected && info?.id === selected"
         :lang="lang" :run-id="selected"
         :sequence="reportSequence"
-        :authorization-epoch="!displayingHistory ? events.at(-1)?.sequence : events.filter(e => ['EXTERNAL_GRANT_REVOKED','WORLD_EXPANDED'].includes(e.eventType)).at(-1)?.sequence"
+        :authorization-epoch="!displayingHistory ? events.at(-1)?.sequence : authorizationEpoch"
         @evidence="point => point.runId === selected && point.sequence === 0 ? seek(0) : (workbenchUi?.inspectEvent(), showCausalEvent(point))" />
       <details v-if="selected && info?.id === selected" class="wb-details"
         @toggle="businessEvaluationOpen = ($event.target as HTMLDetailsElement).open">
@@ -1085,7 +1087,8 @@ onBeforeUnmount(() => {
         <BusinessEvaluationPanel v-if="businessEvaluationOpen && displayState && !loadingFrame && !frameError
           && (!evidenceView || evidenceView.originRunId === selected)" :key="selected"
           :lang="lang" :run-id="selected" :sequence="inspectorSequence ?? workbench?.eventSequence"
-          :version="displayState.version" @evidence="point => point.runId === selected && point.kind === 'OBSERVATION' ? chooseTimelineEvent(point.sequence) : showCausalEvent(point)" />
+          :version="displayState.version" :authorization-epoch="authorizationEpoch"
+          @evidence="point => point.runId === selected && point.kind === 'OBSERVATION' ? chooseTimelineEvent(point.sequence) : showCausalEvent(point)" />
         <p v-else-if="businessEvaluationOpen && evidenceView && evidenceView.originRunId !== selected" class="wb-muted">
           {{ labelFor('祖先证据独立展示，请切换到当前分支时间线查看本次业务评价。', 'This evidence belongs to an ancestor. Select a position on the current branch to read its evaluation.') }}
         </p>

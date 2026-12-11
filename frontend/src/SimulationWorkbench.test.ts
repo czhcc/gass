@@ -208,3 +208,66 @@ it("reopens a closed stream at the last actual sequence and cancels retries when
   await vi.advanceTimersByTimeAsync(3000);
   expect(Stream.opened).toHaveLength(2);
 });
+
+it.each(["displayed", "pending"] as const)("refreshes %s evaluation at the same historical position after a run grant is revoked", async (initial) => {
+  const { fetcher } = fixture();
+  const defaultFetch = fetcher.getMockImplementation()!;
+  const point = "/api/runs/first/business-evaluation?sequence=1&version=0";
+  const oldSubject = "Originally visible resource";
+  let revoked = false;
+  let releaseOld: (() => void) | undefined;
+  const readOldBody = vi.fn();
+  fetcher.mockImplementation(async (url, options) => {
+    if (url !== point) return defaultFetch(url, options);
+    const data = {
+      status: "OBSERVED", legacyOutcome: "NO_CONDITIONS", tick: 0, sequence: 1, version: 0,
+      contract: { objective: "Count visible resources", scope: "AUTHORIZED_TYPES", schemes: [], criteria: [] },
+      subjects: revoked ? [] : [{ id: "external", name: oldSubject }],
+      values: [{ metricId: "resources", name: "Visible resources", value: revoked ? 5 : 9, unit: "objects", status: "VALUE" }],
+    };
+    if (!revoked && initial === "pending") {
+      return new Promise(resolve => {
+        releaseOld = () => resolve({ ok: true, json: async () => { readOldBody(); return data; } });
+      });
+    }
+    return { ok: true, json: async () => data };
+  });
+
+  render(RunStudio, { props: { lang: "en", initialId: "first", workbenchMode: true } });
+  const host = await screen.findByTestId("simulation-workbench");
+  await waitFor(() => expect(Stream.opened).toHaveLength(1));
+  await fireEvent.click(within(host).getByRole("button", { name: "Previous event" }));
+  await waitFor(() => expect(host.getAttribute("data-mode")).toBe("history"));
+  const details = (await screen.findByText("Business objective and evaluation")).closest("details")!;
+  details.open = true;
+  await fireEvent(details, new Event("toggle"));
+  await waitFor(() => expect(fetcher.mock.calls.filter(([url]) => url === point)).toHaveLength(1));
+  const originalSignal = fetcher.mock.calls.find(([url]) => url === point)?.[1]?.signal;
+  if (initial === "displayed") {
+    await screen.findByText("9 objects");
+    expect(screen.getByText(oldSubject)).toBeTruthy();
+  } else {
+    expect(releaseOld).toBeDefined();
+  }
+
+  const notice = { ...entry("first", 3), eventType: "EXTERNAL_GRANT_REVOKED", payload: { roleId: "master" } };
+  Stream.opened[0].emit({ ...notice, runId: "second" });
+  expect(originalSignal?.aborted).toBe(false);
+  revoked = true;
+  Stream.opened[0].emit(notice);
+  await screen.findByText("5 objects");
+  expect(originalSignal?.aborted).toBe(true);
+  expect(screen.queryByText(oldSubject)).toBeNull();
+  expect(screen.queryByText("9 objects")).toBeNull();
+  expect(host.getAttribute("data-sequence")).toBe("1");
+  expect(host.getAttribute("data-version")).toBe("0");
+  expect(fetcher.mock.calls.filter(([url]) => url === point)).toHaveLength(2);
+
+  if (initial === "pending") {
+    releaseOld!();
+    await waitFor(() => expect(readOldBody).toHaveBeenCalledOnce());
+    expect(screen.getByText("5 objects")).toBeTruthy();
+    expect(screen.queryByText("9 objects")).toBeNull();
+    expect(screen.queryByText(oldSubject)).toBeNull();
+  }
+});
