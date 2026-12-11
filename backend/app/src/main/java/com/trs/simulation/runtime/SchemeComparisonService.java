@@ -39,7 +39,8 @@ public class SchemeComparisonService {
             String criteria,
             List<Measure> measures,
             List<Reference> receipts,
-            Integer rank) {}
+            Integer rank,
+            long authorizationThrough) {}
 
     /** A single metric bucket and its change from the designated control. @author czhcc-trsdsj\czhcc */
     public record Measure(Value value, Value control, String direction, Delta change) {}
@@ -133,7 +134,8 @@ public class SchemeComparisonService {
                     criteria,
                     List.copyOf(measures),
                     actionRefs(sample),
-                    null));
+                    null,
+                    store.eventCount(sample.id())));
         }
         var ranks = ranking.size() > 1 ? SchemeEffects.rank(ranking, rankingDirection) : Map.<String, Integer>of();
         var ordered = results.stream()
@@ -147,7 +149,8 @@ public class SchemeComparisonService {
                         s.criteria(),
                         s.measures(),
                         s.receipts(),
-                        ranks.get(s.runId())))
+                        ranks.get(s.runId()),
+                        s.authorizationThrough()))
                 .toList();
         return new Comparison(
                 control,

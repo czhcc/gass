@@ -35,7 +35,11 @@ function inspectEvent() {
   right.value = true;
   panel.value = "evidence";
 }
-defineExpose({ inspectObject, inspectEvent });
+function inspectBusiness() {
+  right.value = true;
+  panel.value = "summary";
+}
+defineExpose({ inspectObject, inspectEvent, inspectBusiness });
 </script>
 
 <template>
@@ -54,6 +58,12 @@ defineExpose({ inspectObject, inspectEvent });
     <div class="workbench-status">
       <div class="workbench-indicators"><slot name="status" /></div>
       <div class="workbench-toggles" role="group" :aria-label="text.panels">
+        <button v-if="runId" :aria-pressed="right && panel === 'summary'" @click="inspectBusiness">
+          {{ lang === 'zh' ? '业务视角' : 'Business view' }}
+        </button>
+        <button v-if="runId" :aria-pressed="right && panel === 'evidence'" @click="inspectEvent">
+          {{ lang === 'zh' ? '技术视角' : 'Technical view' }}
+        </button>
         <button :aria-expanded="left" aria-controls="workbench-scenario" @click="left = !left">{{ text.scenario }}</button>
         <button :aria-expanded="right" aria-controls="workbench-insights" @click="right = !right">{{ text.insights }}</button>
         <button :aria-expanded="timeline" aria-controls="workbench-timeline" @click="timeline = !timeline">{{ text.timeline }}</button>

@@ -199,6 +199,9 @@ function changeLabel(item: Difference) {
       @click="advancePair">{{ advancing ? text('正在运行两支…','Running both schemes…') : text('运行两支至评价时点','Run both schemes to evaluation') }}</button>
     <p v-if="error" role="alert">{{ error }}</p>
     <p v-if="busy" role="status">{{ text("正在读取两个运行…", "Reading both runs…") }}</p>
+    <SchemeComparison v-if="left && right && left !== right" :key="businessRefresh"
+      :lang="lang" :control="left" :scheme="right" :runs="runs" :labels="labels"
+      :auto="businessRefresh > 0 || Boolean(selection)" />
     <p v-if="!result && !busy" class="comparison-note">{{ text("选择两个运行，比较服务端记录的当前快照。", "Select two runs to compare their current server snapshots.") }}</p>
     <template v-if="result">
       <div class="comparison-note">
@@ -216,9 +219,9 @@ function changeLabel(item: Difference) {
         <article v-for="item in pairings" :key="item.side + item.state.runId" :data-side="item.side" :data-run-id="item.state.runId">
           <header>
             <strong>{{ item.side === "left" ? text("左", "Left") : text("右", "Right") }} · {{ labels[item.state.runId] ?? item.state.runId }}</strong>
-            <span v-if="item.metadata.status">{{ item.metadata.status }}</span>
             <span>T{{ item.state.simulationTime }} · v{{ item.state.version }} · #{{ item.metadata.eventSequence }}</span>
-            <details><summary>{{ text("运行标识", "Run ID") }}</summary><code>{{ item.state.runId }}</code></details>
+            <details><summary>{{ text("运行详情", "Run details") }}</summary><code>{{ item.state.runId }}</code>
+              <span v-if="item.metadata.status"> · {{ item.metadata.status }}</span></details>
             <span v-if="item.metadata.coverage">{{ text("覆盖修订", "Coverage revision") }} {{ item.metadata.coverage.revision }}</span>
           </header>
           <Graph v-if="item.state.entities.length" class="comparison-canvas" workbench :world="item.world" :lang="lang"
@@ -226,9 +229,9 @@ function changeLabel(item: Difference) {
             :sync-viewport="synchronize" :highlight-id="selected[item.side]" :locate="located[item.side]"
             @select="focus(item.side, $event)" @relation="focus(item.side, $event)" @viewport="updateViewport(item.side, $event)" />
           <p v-else>{{ text("此运行图谱为空。", "This run graph is empty.") }}</p>
-          <p class="comparison-outcome">{{ text("业务评价", "Business evaluation") }} ·
+          <details class="comparison-outcome"><summary>{{ text("原引擎评价", "Legacy evaluation") }}</summary>
             {{ item.outcome?.result ?? text("当前快照暂无评价", "No evaluation for this snapshot") }}
-          </p>
+          </details>
         </article>
       </div>
       <div v-if="visibleDifferences.length" class="comparison-summary" tabindex="0" :aria-label="text('实际属性差异', 'Actual property differences')">
@@ -273,9 +276,6 @@ function changeLabel(item: Difference) {
         </div>
       </details>
     </template>
-    <SchemeComparison v-if="left && right && left !== right" :key="businessRefresh"
-      :lang="lang" :control="left" :scheme="right" :runs="runs" :labels="labels"
-      :auto="businessRefresh > 0 || Boolean(selection)" />
   </section>
 </template>
 

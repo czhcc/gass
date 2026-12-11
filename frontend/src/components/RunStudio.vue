@@ -15,6 +15,7 @@ import RunWorkbench from "./RunWorkbench.vue";
 import ObjectiveContractView from "./ObjectiveContractView.vue";
 import SimulationWorkbench from "./simulation-workbench/SimulationWorkbench.vue";
 import GraphEvidencePanel from "./simulation-workbench/GraphEvidencePanel.vue";
+import BusinessReport from "./simulation-workbench/BusinessReport.vue";
 import EvolutionTimeline from "./simulation-workbench/EvolutionTimeline.vue";
 import BranchComparison from "./simulation-workbench/BranchComparison.vue";
 import { candidateLayer, type CandidateBatch, type ScheduledWork } from "../workbenchEvolution";
@@ -85,6 +86,8 @@ const runs = ref<Run[]>([]),
   branchLabels = ref<Record<string, string>>({});
 const graphEvidence = useGraphEvidence(selected);
 const { view: evidenceView, overlay, status: evidenceStatus, path: evidencePath, mode: evidenceMode, metric: evidenceMetric } = graphEvidence;
+const reportSequence = computed(() => !live.value ? cursor.value
+  : graphEvidence.explicitView.value && evidenceView.value?.originRunId === selected.value ? evidenceView.value.eventSequence : undefined);
 const displayState = computed(() => props.workbenchMode ? evidenceView.value?.snapshot ?? state.value : state.value);
 const displayingHistory = computed(() => !live.value || !!evidenceView.value);
 const previewLayer = computed(() => {
@@ -1071,6 +1074,11 @@ onBeforeUnmount(() => {
       <div v-else class="wb-placeholder">{{ selected ? labelFor('运行状态暂不可用', 'Run state unavailable') : t.none }}</div>
     </template>
     <template #summary>
+      <BusinessReport v-if="selected && info?.id === selected"
+        :lang="lang" :run-id="selected"
+        :sequence="reportSequence"
+        :authorization-epoch="!displayingHistory ? events.at(-1)?.sequence : events.filter(e => ['EXTERNAL_GRANT_REVOKED','WORLD_EXPANDED'].includes(e.eventType)).at(-1)?.sequence"
+        @evidence="point => point.runId === selected && point.sequence === 0 ? seek(0) : (workbenchUi?.inspectEvent(), showCausalEvent(point))" />
       <details v-if="selected && info?.id === selected" class="wb-details"
         @toggle="businessEvaluationOpen = ($event.target as HTMLDetailsElement).open">
         <summary>{{ labelFor('业务目标与评价', 'Business objective and evaluation') }}</summary>
@@ -1139,6 +1147,7 @@ onBeforeUnmount(() => {
       </div>
     </template>
     <template #evidence>
+      <button type="button" @click="workbenchUi?.inspectBusiness()">{{ labelFor('返回业务报告', 'Return to the business report') }}</button>
       <GraphEvidencePanel :lang="lang" :objective="info?.objective" :run-status="info?.status" :replacement-discovery="workbench?.evaluationPolicy?.objectiveContract?.proof === 'REPLACEMENT_OPTIONS'"
         :choices="evidenceChoices" :conclusion-reference="conclusionReference" :review="publicReview?.payload.review" :review-status="publicReview?.payload.status" :verdict="reviewOutcome"
         :view="evidenceView" :selected-node="selectedEntityId" :status="evidenceStatus" :path="evidencePath" :mode="evidenceMode" :metric="evidenceMetric"

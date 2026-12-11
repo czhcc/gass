@@ -3,6 +3,8 @@ package com.trs.simulation.api;
 import com.trs.simulation.runtime.SchemeComparisonService;
 import com.trs.simulation.runtime.SchemeValidationService;
 import java.util.List;
+import org.springframework.http.CacheControl;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -43,11 +45,13 @@ public class SchemeController {
 
     /** Compares only the actual runs explicitly chosen by the caller. @author czhcc-trsdsj\czhcc */
     @GetMapping("/business-comparison")
-    public SchemeComparisonService.Comparison compare(
+    public ResponseEntity<SchemeComparisonService.Comparison> compare(
             @RequestParam String control,
             @RequestParam List<String> scheme,
             @RequestParam(required = false) String metric,
             @RequestParam(required = false) String group) {
-        return comparison.compare(control, scheme, metric, group);
+        return ResponseEntity.ok()
+                .cacheControl(CacheControl.noStore())
+                .body(comparison.compare(control, scheme, metric, group));
     }
 }

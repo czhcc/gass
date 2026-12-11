@@ -1,14 +1,14 @@
 <script setup lang="ts">
-import { onBeforeUnmount, ref, watch } from "vue";
-import { api } from "../../api";
+import { computed, onBeforeUnmount, ref, watch } from "vue";
+import { api, observeGrantChanges } from "../../api";
 import type { Lang, Run } from "../../types";
 
 type Evidence = { runId: string; sequence: number; kind: string };
 type Value = { metricId: string; name: string; value?: string; group?: string; unit: string };
 type Measure = { value: Value; direction: string; change: { difference?: string; improvement?: string; relative?: string } };
-type Report = { objective?: string; tick?: number; cut?: { parent: string; sequence: number }; schemes: {
+type Report = { objective?: string; tick?: number; metric?: string; group?: string; cut?: { parent: string; sequence: number }; schemes: {
   runId: string; name: string; runStatus: string; comparability: string; reasons: string[];
-  criteria: string; rank?: number; measures: Measure[]; receipts: Evidence[];
+  criteria: string; rank?: number; measures: Measure[]; receipts: Evidence[]; authorizationThrough?: number;
   evaluation: { tick: number; sequence: number; version: number; legacyOutcome: string; references: Evidence[];
     pendingWork?: number; contract?: { limits?: string } };
 }[] };
@@ -42,12 +42,52 @@ const labels: Record<string, [string, string]> = {
   "Restored objects": ["达到预期状态的对象","Restored objects"],
   "Ever in affected state": ["曾受影响对象","Ever in affected state"],
   "Still in affected state": ["仍受影响对象","Still in affected state"],
+  "objects": ["个对象","objects"],
+  "people": ["人","people"],
+  "Authorized simulation only. A replacement does not repair the failed source.": [
+    "结果限于授权模拟。启用替代资源后，原故障仍须单独检查。",
+    "Results apply to the authorized simulation. Check the original fault separately after a replacement."],
 };
 const label = (code: string) => labels[code] ? text(...labels[code]!) : code;
 const location = (id: string, sequence: number) => "#/workbench?run=" + encodeURIComponent(id) + "&event=" + sequence;
 const percent = (value: string) => new Intl.NumberFormat(props.lang === "zh" ? "zh-CN" : "en", {
   style: "percent", maximumFractionDigits: 2,
 }).format(Number(value));
+const metricRows = computed(() => {
+  const rows = new Map<string, { key: string; name: string; group?: string; unit: string }>();
+  for (const item of report.value?.schemes ?? []) for (const { value } of item.measures) {
+    const key = bucket(value);
+    rows.set(key, { key, name: value.name, group: value.group, unit: value.unit });
+  }
+  return [...rows.values()];
+});
+const bucket = (v: Value) => JSON.stringify([v.metricId, v.group || "", v.unit]);
+const lookup = (item: Report["schemes"][number], key: string) => item.measures.find(m => bucket(m.value) === key);
+const rankings = computed(() => report.value?.schemes
+  .filter(item => item.rank != null && item.comparability === "COMPARABLE") ?? []);
+const rankedChart = computed(() => {
+  const current = report.value;
+  if (!current?.metric) return [];
+  const chart = rankings.value.flatMap(item => {
+    const measure = item.measures.find(m => m.value.metricId === current.metric && (m.value.group || "") === (current.group || ""));
+    const value = measure?.value.value;
+    return value != null && Number.isFinite(Number(value)) && Number(value) >= 0
+      ? [{ name: item.name, value, improvement: measure?.change.relative }] : [];
+  });
+  const maximum = Math.max(0, ...chart.map(row => Number(row.value)));
+  return maximum > 0 ? chart.map(row => ({ ...row, width: Number(row.value) / maximum * 100 })) : [];
+});
+const conclusion = computed(() => {
+  const ordered = rankings.value.filter(row => row.rank === 1);
+  if (ordered.length) return text("本次已执行可比方案排名第一", "First among the executed comparable schemes")
+    + " · " + ordered.map(row => row.name).join(" / ");
+  const control = report.value?.schemes[0];
+  const outcomes = report.value?.schemes.slice(1).filter(s => s.comparability === "COMPARABLE" && s.criteria === "CRITERIA_MET");
+  if (control?.criteria === "CRITERIA_NOT_MET" && outcomes?.length) {
+    return outcomes.map(s => s.name).join(" / ") + " · " + text("达到业务条件；对照支尚未达到。","Met the business criteria; the control did not.");
+  }
+  return text("查看共同评价时点的实际结果及限制。", "Review the observed results and limits at the evaluation point.");
+});
 watch(() => [props.control, props.scheme], () => {
   request?.abort(); request = undefined; busy.value = false;
   more.value = []; report.value = undefined; error.value = "";
@@ -55,6 +95,17 @@ watch(() => [props.control, props.scheme], () => {
   if (props.auto) void compare();
 }, { immediate: true });
 onBeforeUnmount(() => request?.abort());
+watch(report, (value, _before, onCleanup) => {
+  const points = value?.schemes.flatMap(scheme => scheme.authorizationThrough == null
+    ? [] : [{runId: scheme.runId, after: scheme.authorizationThrough}]) ?? [];
+  onCleanup(observeGrantChanges(points, () => {
+    request?.abort();
+    request = undefined;
+    busy.value = false;
+    report.value = undefined;
+    void compare();
+  }));
+});
 
 async function compare() {
   if (busy.value || !props.control || !props.scheme || props.control === props.scheme) return;
@@ -79,7 +130,7 @@ async function compare() {
 </script>
 
 <template>
-  <section class="grid gap-2 min-w-0" :aria-label="text('实际业务效果','Observed business effects')">
+  <section class="scheme-effects" :aria-label="text('实际业务效果','Observed business effects')">
     <h3>{{ text('实际业务效果','Observed business effects') }}</h3>
     <form class="flex gap-2 flex-wrap items-end" @submit.prevent="compare">
       <details v-if="runs.some(run => run.id !== control && run.id !== scheme)">
@@ -105,18 +156,43 @@ async function compare() {
     <p v-if="busy" role="status">{{ text('正在读取实际观察…','Reading actual observations…') }}</p>
     <template v-if="report">
       <p v-if="report.objective">{{ report.objective }}</p>
+      <p class="scheme-conclusion">{{ conclusion }}</p>
       <p v-if="report.cut">{{ text('共同切点','Common cut') }} <a :href="location(report.cut.parent,report.cut.sequence)">#{{ report.cut.sequence }}</a>
         · {{ text('评价时点','Evaluation tick') }} T{{ report.tick ?? '—' }}</p>
-      <p>{{ text('改善与排名仅基于符合条件的已执行可比方案。','Effects and rankings apply to eligible, completed comparable schemes only.') }}</p>
-      <p v-if="report.schemes[0]?.evaluation.contract?.limits">{{ report.schemes[0].evaluation.contract.limits }}</p>
-      <div v-for="item in report.schemes" :key="item.runId" class="grid gap-1 border-t border-current/15 pt-2">
+      <div v-if="metricRows.length" class="scheme-table" tabindex="0" :aria-label="text('指标对照','Metric comparison')">
+        <table><thead><tr>
+          <th scope="col">{{ text('指标','Metric') }}</th>
+          <th v-for="item in report.schemes" :key="item.runId" scope="col">{{ item.name }}
+            <small>{{ label(item.comparability) }}<span v-if="item.rank"> · {{ text('名次','Rank') }} {{ item.rank }}</span></small></th>
+        </tr></thead><tbody><tr v-for="row in metricRows" :key="row.key">
+          <th scope="row">{{ label(row.name) }} {{ row.group }} <small>{{ label(row.unit) }}</small></th>
+          <td v-for="item in report.schemes" :key="item.runId">
+            {{ lookup(item,row.key)?.value.value ?? '—' }}
+            <small v-if="lookup(item,row.key)?.change.relative != null">
+              {{ text('相对改善','Relative improvement') }} {{ percent(lookup(item,row.key)!.change.relative!) }}
+            </small>
+          </td>
+        </tr></tbody></table>
+      </div>
+      <details v-if="rankedChart.length" class="scheme-chart">
+        <summary>{{ text('可比方案指标图','Comparable scheme chart') }}</summary>
+        <div v-for="bar in rankedChart" :key="bar.name" class="scheme-bar">
+          <span>{{ bar.name }}</span><span class="bar-track" aria-hidden="true"><i :style="{width: bar.width + '%'}"></i></span>
+          <strong>{{ bar.value }}</strong>
+        </div>
+      </details>
+      <details v-for="item in report.schemes" :key="item.runId" class="scheme-details">
+        <summary>
         <strong>{{ item.name }} · {{ label(item.comparability) }}<span v-if="item.rank"> · {{ text('名次','Rank') }} {{ item.rank }}</span></strong>
+        <span v-if="item.reasons.length"> · {{ label(item.reasons[0]!) }}</span>
+        · <a :href="location(item.runId,item.evaluation.sequence)">T{{ item.evaluation.tick }}/v{{ item.evaluation.version }} #{{ item.evaluation.sequence }}</a>
+        </summary>
         <p>{{ label(item.criteria) }} · {{ item.runStatus }} · {{ text('原引擎结果','Legacy verdict') }} {{ item.evaluation.legacyOutcome }}</p>
-        <p><a :href="location(item.runId,item.evaluation.sequence)">T{{ item.evaluation.tick }}/v{{ item.evaluation.version }} #{{ item.evaluation.sequence }}</a></p>
+        <p><a :href="location(item.runId,item.evaluation.sequence)">{{ text('查看该方案的历史报告','Open the scheme at its report observation') }}</a></p>
         <p v-if="item.evaluation.pendingWork">{{ text('评价点后仍有待执行工作','Work still pending after the observation') }} · {{ item.evaluation.pendingWork }}</p>
         <ul v-if="item.reasons.length"><li v-for="reason in item.reasons" :key="reason">{{ label(reason) }}</li></ul>
         <ul><li v-for="m in item.measures" :key="JSON.stringify([m.value.metricId,m.value.group])">
-          {{ label(m.value.name) }} {{ m.value.group }} · {{ m.value.value ?? text('未知','Unknown') }} {{ m.value.unit }}
+          {{ label(m.value.name) }} {{ m.value.group }} · {{ m.value.value ?? text('未知','Unknown') }} {{ label(m.value.unit) }}
           <span v-if="m.change.difference != null"> · {{ text('差值','Difference') }} {{ m.change.difference }}</span>
           <span v-if="m.change.relative != null"> · {{ text('相对改善','Relative improvement') }} {{ percent(m.change.relative) }}</span>
         </li></ul>
@@ -126,7 +202,24 @@ async function compare() {
             <a :href="location(ref.runId,ref.sequence)">{{ ref.kind }} #{{ ref.sequence }}</a>
           </li></ul>
         </details>
-      </div>
+      </details>
+      <p v-if="report.schemes[0]?.evaluation.contract?.limits">{{ label(report.schemes[0].evaluation.contract.limits) }}</p>
     </template>
   </section>
 </template>
+
+<style scoped>
+.scheme-effects { display:grid; gap:.35rem; min-width:0; overflow-wrap:anywhere; }
+.scheme-conclusion { font-weight:600; padding:.35rem .5rem; background:#1b2a42; border-left:3px solid #8ebcff; }
+.scheme-table { overflow:auto; max-height:10rem; border:1px solid #304158; border-radius:4px; }
+table { border-collapse:collapse; width:100%; text-align:left; font-variant-numeric:tabular-nums; }
+th, td { padding:.2rem .45rem; vertical-align:top; border-bottom:1px solid #304158; }
+thead th { position:sticky; top:0; background:#19263a; }
+th:first-child { min-width:7rem; }
+small { display:block; color:var(--work-muted); }
+.scheme-details { border-top:1px solid #304158; }
+summary { cursor:pointer; }
+.scheme-bar { display:grid; grid-template-columns:minmax(5rem,1fr) 3fr 2.2rem; align-items:center; gap:.35rem; }
+.bar-track { background:#24344e; height:.55rem; border-radius:4px; overflow:hidden; }
+.bar-track i { background:#91b9ff; height:100%; display:block; }
+</style>

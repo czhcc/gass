@@ -47,7 +47,8 @@ function readViewport(): GraphViewport | undefined {
 }
 
 function fitPadding(canvas: cytoscape.Core) {
-  return Math.min(52, Math.min(canvas.width(), canvas.height()) * 0.14);
+  const shortSide = Math.min(canvas.width(), canvas.height());
+  return props.branchDiff ? Math.min(24, shortSide * 0.08) : Math.min(52, shortSide * 0.14);
 }
 function fitGraph() {
   if (graph && graph.nodes().length) graph.fit(undefined, fitPadding(graph));

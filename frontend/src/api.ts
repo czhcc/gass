@@ -30,3 +30,19 @@ export async function api<T>(
   if (response.status === 204) return undefined as T;
   return response.json() as Promise<T>;
 }
+
+export function observeGrantChanges(points: { runId: string; after: number }[], invalidate: () => void) {
+  if (typeof EventSource === "undefined") return () => {};
+  const streams = points.map(point => {
+    const stream = new EventSource("/api/runs/" + encodeURIComponent(point.runId) + "/stream?after=" + point.after);
+    stream.addEventListener("simulation", event => {
+      try {
+        const row = JSON.parse(event.data);
+        if (row.runId === point.runId && row.sequence > point.after
+            && ["WORLD_EXPANDED", "EXTERNAL_GRANT_REVOKED"].includes(row.eventType)) invalidate();
+      } catch {}
+    });
+    return stream;
+  });
+  return () => streams.forEach(stream => stream.close());
+}

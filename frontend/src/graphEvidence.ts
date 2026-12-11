@@ -128,6 +128,7 @@ export function useGraphEvidence(runId: Ref<string>) {
   const path = ref<number | null>(0);
   const metric = ref<MetricName>("degree");
   const status = ref<"idle" | "loading" | "unavailable">("idle");
+  const explicitView = ref(false);
   let reads: AbortController | undefined;
   let manual = false;
 
@@ -139,6 +140,7 @@ export function useGraphEvidence(runId: Ref<string>) {
     reads?.abort();
     reads = undefined;
     view.value = undefined;
+    explicitView.value = false;
     status.value = "idle";
   }
 
@@ -167,6 +169,7 @@ export function useGraphEvidence(runId: Ref<string>) {
       path.value = result.paths.length ? 0 : null;
       mode.value = "HIGHLIGHT";
       metric.value = "degree";
+      explicitView.value = !automatic;
       view.value = result;
       status.value = "idle";
       return true;
@@ -182,5 +185,5 @@ export function useGraphEvidence(runId: Ref<string>) {
   }
 
   const keepSelection = () => { manual = true; };
-  return { view, overlay, status, path, mode, metric, show, clear, invalidate, keepSelection };
+  return { view, overlay, status, path, mode, metric, explicitView, show, clear, invalidate, keepSelection };
 }
