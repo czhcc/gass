@@ -6,6 +6,22 @@ import type { Run, SchemePair } from "./types";
 
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
+it("answers the ranked objective with the authoritative impact change and percentage", async () => {
+  const evaluated = (runId: string, name: string, value: string, rank: number, improvement: string, relative: string) => ({
+    runId, name, rank, comparability: "COMPARABLE", reasons: [], criteria: "OBSERVED",
+    receipts: [], evaluation: { sequence: 12, tick: 4, version: 2, references: [] },
+    measures: [{ value: { metricId: "observed", name: "Observed impact", value, unit: "objects" },
+      direction: "MIN", change: { improvement, relative } }],
+  });
+  vi.stubGlobal("fetch", vi.fn(async () => ({ ok: true, json: async () => ({
+    objective: "Which branch reduces impact?", tick: 4, metric: "observed",
+    schemes: [evaluated("base", "Control", "4", 2, "0", "0"),
+      evaluated("choice", "New barrier Ω", "1", 1, "3", "0.75")],
+  }) })));
+  render(SchemeComparison, { props: { lang: "en", control: "base", scheme: "choice", runs: [], auto: true } });
+  expect(await screen.findByText(/New barrier Ω.*3 objects.*75%/)).toBeTruthy();
+});
+
 it("displays evidence coordinates and an incompatible knowledge basis", async () => {
   vi.stubGlobal("fetch", vi.fn(async () => ({ ok: true, json: async () => ({
     objective: "How can the service recover?", tick: 3, cut: { parent: "p", sequence: 9 },

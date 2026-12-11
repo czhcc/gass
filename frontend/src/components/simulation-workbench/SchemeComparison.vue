@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, watch } from "vue";
 import { api, observeGrantChanges } from "../../api";
+import { lastRuleImpact, observationLink, type RecordedChange, type ReportPoint } from "../../reportExpression";
 import type { Lang, Run } from "../../types";
 
 type Evidence = { runId: string; sequence: number; kind: string };
@@ -10,7 +11,7 @@ type Report = { objective?: string; tick?: number; metric?: string; group?: stri
   runId: string; name: string; runStatus: string; comparability: string; reasons: string[];
   criteria: string; rank?: number; measures: Measure[]; receipts: Evidence[]; authorizationThrough?: number;
   evaluation: { tick: number; sequence: number; version: number; legacyOutcome: string; references: Evidence[];
-    pendingWork?: number; contract?: { limits?: string } };
+    pendingWork?: number; contract?: { limits?: string; definitions?: { id: string; filterField?: string; filterValue?: unknown }[] } };
 }[] };
 
 const props = defineProps<{ lang: Lang; control: string; scheme: string; runs: Run[];
@@ -21,6 +22,7 @@ const rankBy = ref("");
 const report = ref<Report>();
 const busy = ref(false);
 const error = ref("");
+const observedImpacts = ref<(NonNullable<ReturnType<typeof lastRuleImpact>> & { name: string })[]>([]);
 let request: AbortController | undefined;
 const labels: Record<string, [string, string]> = {
   COMPARABLE: ["可比","Comparable"], LIMITED: ["有限可比","Limited comparison"], NOT_COMPARABLE: ["不可比","Not comparable"],
@@ -63,13 +65,15 @@ const metricRows = computed(() => {
 });
 const bucket = (v: Value) => JSON.stringify([v.metricId, v.group || "", v.unit]);
 const lookup = (item: Report["schemes"][number], key: string) => item.measures.find(m => bucket(m.value) === key);
+const rankedMeasure = (current: Report, item: Report["schemes"][number]) => item.measures
+  .find(m => m.value.metricId === current.metric && (m.value.group || "") === (current.group || ""));
 const rankings = computed(() => report.value?.schemes
   .filter(item => item.rank != null && item.comparability === "COMPARABLE") ?? []);
 const rankedChart = computed(() => {
   const current = report.value;
   if (!current?.metric) return [];
   const chart = rankings.value.flatMap(item => {
-    const measure = item.measures.find(m => m.value.metricId === current.metric && (m.value.group || "") === (current.group || ""));
+    const measure = rankedMeasure(current, item);
     const value = measure?.value.value;
     return value != null && Number.isFinite(Number(value)) && Number(value) >= 0
       ? [{ name: item.name, value, improvement: measure?.change.relative }] : [];
@@ -78,9 +82,21 @@ const rankedChart = computed(() => {
   return maximum > 0 ? chart.map(row => ({ ...row, width: Number(row.value) / maximum * 100 })) : [];
 });
 const conclusion = computed(() => {
+  const current = report.value;
   const ordered = rankings.value.filter(row => row.rank === 1);
-  if (ordered.length) return text("本次已执行可比方案排名第一", "First among the executed comparable schemes")
-    + " · " + ordered.map(row => row.name).join(" / ");
+  if (current && ordered.length) {
+    const best = ordered.map(row => {
+      const measure = rankedMeasure(current, row);
+      if (!measure || !(Number(measure.change.improvement) > 0)) return row.name;
+      const unit = measure.value.unit ? " " + label(measure.value.unit) : "";
+      const amount = measure.change.improvement + unit;
+      const ratio = measure.change.relative != null ? " (" + percent(measure.change.relative) + ")" : "";
+      const metric = label(measure.value.name);
+      return text(row.name + "的" + metric + "较对照" + (measure.direction === "MIN" ? "减少 " : "增加 ") + amount + ratio,
+        row.name + (measure.direction === "MIN" ? " reduced " : " increased ") + metric + " by " + amount + ratio + " versus control");
+    });
+    return text("本次已执行可比方案排名第一", "First among the executed comparable schemes") + " · " + best.join(" / ");
+  }
   const control = report.value?.schemes[0];
   const outcomes = report.value?.schemes.slice(1).filter(s => s.comparability === "COMPARABLE" && s.criteria === "CRITERIA_MET");
   if (control?.criteria === "CRITERIA_NOT_MET" && outcomes?.length) {
@@ -96,16 +112,40 @@ watch(() => [props.control, props.scheme], () => {
 }, { immediate: true });
 onBeforeUnmount(() => request?.abort());
 watch(report, (value, _before, onCleanup) => {
+  observedImpacts.value = [];
+  const evidence = new AbortController();
   const points = value?.schemes.flatMap(scheme => scheme.authorizationThrough == null
     ? [] : [{runId: scheme.runId, after: scheme.authorizationThrough}]) ?? [];
-  onCleanup(observeGrantChanges(points, () => {
+  const stop = observeGrantChanges(points, () => {
     request?.abort();
     request = undefined;
     busy.value = false;
     report.value = undefined;
     void compare();
-  }));
+  });
+  onCleanup(() => { evidence.abort(); stop(); });
+  if (value?.metric) void loadObservedImpacts(value, evidence.signal);
 });
+
+async function loadObservedImpacts(current: Report, signal: AbortSignal) {
+  const ranked = current.schemes.slice(1).filter(item => item.comparability === "COMPARABLE"
+    && item.rank != null && item.rank !== 1 && Number(rankedMeasure(current, item)?.change.improvement) === 0);
+  const reports = await Promise.all(ranked.slice(0, 3).map(async item => {
+    const metric = item.evaluation.contract?.definitions?.find(d => d.id === current.metric);
+    if (!metric?.filterField || metric.filterValue == null) return;
+    const { sequence, version } = item.evaluation;
+    try {
+      const observation = await api<{ point: ReportPoint; facts: RecordedChange[] }>(
+        "/runs/" + encodeURIComponent(item.runId) + "/business-report?sequence=" + sequence + "&version=" + version,
+        "GET", undefined, {}, signal);
+      if (observation.point.runId !== item.runId || observation.point.sequence !== sequence
+          || observation.point.version !== version) return;
+      const impact = lastRuleImpact(observation.facts, metric.filterField, metric.filterValue);
+      if (impact) return { ...impact, name: item.name };
+    } catch { /* The comparison remains usable without an optional, authorized cause. */ }
+  }));
+  if (!signal.aborted && report.value === current) observedImpacts.value = reports.filter(row => row !== undefined);
+}
 
 async function compare() {
   if (busy.value || !props.control || !props.scheme || props.control === props.scheme) return;
@@ -157,6 +197,12 @@ async function compare() {
     <template v-if="report">
       <p v-if="report.objective">{{ report.objective }}</p>
       <p class="scheme-conclusion">{{ conclusion }}</p>
+      <p v-for="impact in observedImpacts" :key="impact.effect.runId + ':' + impact.effect.sequence">
+        {{ text(impact.name + '下仍记录到 ' + impact.from + ' → ' + impact.to + ' 的规则传播。',
+          impact.name + ' still recorded rule-driven propagation from ' + impact.from + ' to ' + impact.to + '.') }}
+        <a :href="observationLink(impact.cause)">{{ text('起因','Cause') }} #{{ impact.cause.sequence }}</a>
+        · <a :href="observationLink(impact.effect)">{{ text('实际影响','Observed effect') }} #{{ impact.effect.sequence }}</a>
+      </p>
       <p v-if="report.cut">{{ text('共同切点','Common cut') }} <a :href="location(report.cut.parent,report.cut.sequence)">#{{ report.cut.sequence }}</a>
         · {{ text('评价时点','Evaluation tick') }} T{{ report.tick ?? '—' }}</p>
       <div v-if="metricRows.length" class="scheme-table" tabindex="0" :aria-label="text('指标对照','Metric comparison')">

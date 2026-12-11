@@ -91,6 +91,18 @@ public class BusinessReportService {
     /** Safe objective contract metadata, without mutable bindings or generated text. @author czhcc-trsdsj\czhcc */
     public record Goal(String digest, int schemaVersion, String scope, String resolution, String proof) {}
 
+    /** A verified status contrast backed by the intervention's actual effect event. @author czhcc-trsdsj\czhcc */
+    public record ObservedStatus(String name, String control, String intervention, Point evidence) {}
+
+    /** Evidence-backed results at the compared observation points. @author czhcc-trsdsj\czhcc */
+    public record FollowupActual(
+            Action action,
+            String target,
+            Point receipt,
+            List<ObservedStatus> effects,
+            List<ObjectView> remaining,
+            List<SchemeComparisonService.Measure> metrics) {}
+
     /** Later controlled observations, deliberately distinct from the investigation report point. @author czhcc-trsdsj\czhcc */
     public record Followup(
             String control,
@@ -102,7 +114,8 @@ public class BusinessReportService {
             Point controlPoint,
             Point schemePoint,
             long controlThrough,
-            long schemeThrough) {}
+            long schemeThrough,
+            FollowupActual actual) {}
 
     /** A single read model for both business and underlying evidence navigation. @author czhcc-trsdsj\czhcc */
     public record Report(
@@ -118,7 +131,8 @@ public class BusinessReportService {
             Evaluation evaluation,
             List<ObjectView> remaining,
             List<Followup> followups,
-            Set<String> limits) {}
+            Set<String> limits,
+            Integer moneyScale) {}
 
     private record Scope(String run, long through, Set<String> visible, Map<String, Long> ancestry) {}
 
@@ -177,17 +191,9 @@ public class BusinessReportService {
         var observed = selectedEvent == null ? initialState : store.stateAtEvent(selectedEvent);
         if (version != null && version != observed.version())
             throw new NoSuchElementException("Report graph version mismatch");
-        var current = causal.authorizedScope(run);
-        var grants = new TreeSet<>(current == null ? Set.<String>of() : current);
         var historic = store.scopedScenario(run, through);
-        var root = historic.team() == null
-                ? null
-                : historic.agents().stream()
-                        .filter(a -> a.id().equals(historic.team().rootAgentId()))
-                        .findFirst()
-                        .orElse(null);
-        grants.retainAll(root == null ? Set.of() : VisibilityPolicy.readableIds(root, observed));
-        var scope = new Scope(run, through, Set.copyOf(grants), ancestors(run, through));
+        var scope = new Scope(
+                run, through, authorizedAt(historic, observed, causal.authorizedScope(run)), ancestors(run, through));
         var initial = VisibilityPolicy.project(initialState, scope.visible());
         var state = VisibilityPolicy.project(observed, scope.visible());
         var limits = new TreeSet<>(Set.of("AUTHORIZED_SIMULATION", "REAL_WORLD_CALIBRATION_NOT_ESTABLISHED"));
@@ -202,14 +208,7 @@ public class BusinessReportService {
                 : result.contract() == null ? null : result.contract().objective();
         if (!safeText(objective, head, scope.visible())) objective = null;
         if (initial.entities().size() > 24 || initial.relations().size() > 24) limits.add("INITIAL_DISPLAY_LIMIT");
-        var unresolved = state.entities().stream()
-                .filter(entity -> {
-                    var fields = entity.properties();
-                    return STATES_NEED_ATTENTION.contains(Objects.toString(fields.get("status"), ""))
-                            || RISK_FIELDS.stream().map(fields::get).anyMatch(BusinessReportService::hasRisk);
-                })
-                .map(BusinessReportService::object)
-                .toList();
+        var unresolved = remaining(state);
         if (unresolved.size() > 24) limits.add("REMAINING_DISPLAY_LIMIT");
         String runtime = sequence != null
                 ? "HISTORICAL"
@@ -233,7 +232,33 @@ public class BusinessReportService {
                 assessment,
                 unresolved.stream().limit(24).toList(),
                 sequence == null ? followups(run, scope.visible()) : List.of(),
-                Set.copyOf(limits));
+                Set.copyOf(limits),
+                // The bank Action protocol settles amounts in exact hundredths, independent of display locale.
+                "bank".equals(store.frozenWorld(run).domainCode()) ? 2 : null);
+    }
+
+    private static List<ObjectView> remaining(State state) {
+        return state.entities().stream()
+                .filter(entity -> {
+                    var fields = entity.properties();
+                    return STATES_NEED_ATTENTION.contains(Objects.toString(fields.get("status"), ""))
+                            || RISK_FIELDS.stream().map(fields::get).anyMatch(BusinessReportService::hasRisk);
+                })
+                .map(BusinessReportService::object)
+                .toList();
+    }
+
+    private static Set<String> authorizedAt(
+            com.trs.simulation.SimulationTypes.Scenario scenario, State state, Set<String> currentScope) {
+        if (currentScope == null || scenario.team() == null) return Set.of();
+        var root = scenario.agents().stream()
+                .filter(a -> a.id().equals(scenario.team().rootAgentId()))
+                .findFirst()
+                .orElse(null);
+        if (root == null) return Set.of();
+        var grants = new TreeSet<>(VisibilityPolicy.readableIds(root, state));
+        grants.retainAll(currentScope);
+        return Set.copyOf(grants);
     }
 
     private List<Fact> facts(Scope scope, Set<String> limits) {
@@ -477,9 +502,89 @@ public class BusinessReportService {
                     evaluationPoint(a),
                     evaluationPoint(b),
                     store.eventCount(control),
-                    store.eventCount(scheme)));
+                    store.eventCount(scheme),
+                    followupActual(a, b, scope)));
         }
         return List.of();
+    }
+
+    private FollowupActual followupActual(
+            SchemeComparisonService.Scheme control, SchemeComparisonService.Scheme scheme, Set<String> currentScope) {
+        if (!"COMPARABLE".equals(scheme.comparability())
+                || !"CRITERIA_MET".equals(scheme.criteria())
+                || !"CRITERIA_NOT_MET".equals(control.criteria())) return null;
+        var comparison = scheme.evaluation().contract();
+        if (comparison == null || comparison.subjectIds().isEmpty()) return null;
+        var controlState = history.stateAt(control.runId(), control.evaluation().sequence());
+        var schemeState = history.stateAt(scheme.runId(), scheme.evaluation().sequence());
+        var controlScope = authorizedAt(
+                store.scopedScenario(control.runId(), control.evaluation().sequence()), controlState, currentScope);
+        var schemeScope = authorizedAt(
+                store.scopedScenario(scheme.runId(), scheme.evaluation().sequence()), schemeState, currentScope);
+        var left = objects(VisibilityPolicy.project(controlState, controlScope));
+        var authorized = VisibilityPolicy.project(schemeState, schemeScope);
+        var right = objects(authorized);
+        var scope = new Scope(
+                scheme.runId(),
+                scheme.evaluation().sequence(),
+                schemeScope,
+                ancestors(scheme.runId(), scheme.evaluation().sequence()));
+        var journal = facts(scope, new TreeSet<>());
+        var intervention = journal.stream()
+                .filter(f -> "ACTION_ACCEPTED".equals(f.kind())
+                        && f.action() != null
+                        && "USER_INTERVENTION".equals(f.action().origin())
+                        && f.objects().size() == 1)
+                .filter(f -> text(store.event(new RuleWork.EventRef(
+                                        f.point().runId(), f.point().sequence()))
+                                .payload()
+                                .get("commandId"))
+                        .startsWith("scheme-confirmed-"))
+                .findFirst()
+                .orElse(null);
+        if (intervention == null) return null;
+        var byPoint = new HashMap<Point, Fact>();
+        journal.forEach(fact -> byPoint.put(fact.point(), fact));
+        var effects = new ArrayList<ObservedStatus>();
+        for (String id : comparison.subjectIds()) {
+            if (!left.containsKey(id) || !right.containsKey(id)) continue;
+            var l = left.get(id);
+            var r = right.get(id);
+            if (!(l.properties().get("status") instanceof String before)
+                    || !(r.properties().get("status") instanceof String after)
+                    || before.equals(after)) continue;
+            journal.reversed().stream()
+                    .filter(f -> "STATE_CHANGE".equals(f.kind())
+                            && f.changes().stream()
+                                    .anyMatch(c -> id.equals(c.object())
+                                            && "properties.status".equals(c.field())
+                                            && after.equals(c.after())))
+                    .findFirst()
+                    .filter(f -> linkedTo(f, intervention.point(), byPoint))
+                    .ifPresent(f -> effects.add(new ObservedStatus(r.name(), before, after, f.point())));
+        }
+        return effects.isEmpty()
+                ? null
+                : new FollowupActual(
+                        intervention.action(),
+                        intervention.objects().getFirst().name(),
+                        intervention.point(),
+                        List.copyOf(effects),
+                        remaining(authorized).stream().limit(24).toList(),
+                        scheme.measures());
+    }
+
+    private static boolean linkedTo(Fact effect, Point intervention, Map<Point, Fact> byPoint) {
+        var step = effect;
+        while (step != null) {
+            if (intervention.equals(step.receipt())) return true;
+            var upstream = step.cause();
+            if (upstream == null
+                    || !upstream.runId().equals(step.point().runId())
+                    || upstream.sequence() >= step.point().sequence()) return false;
+            step = byPoint.get(upstream);
+        }
+        return false;
     }
 
     private static Point evaluationPoint(SchemeComparisonService.Scheme scheme) {
