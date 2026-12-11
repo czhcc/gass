@@ -24,14 +24,10 @@ type Side = "left" | "right";
 interface Observation { state: RunState; metadata: Workbench; outcome?: BusinessOutcome }
 const result = ref<{ report: CompareResult; left: Observation; right: Observation }>();
 let request: AbortController | undefined;
-watch(() => props.runId, id => {
-  left.value = id;
-  if (right.value === id || !right.value) right.value = props.runs.find(run => run.id !== id)?.id ?? "";
-}, { immediate: true });
-watch(() => props.pair ?? props.selection, pair => {
-  if (!pair) return;
-  left.value = pair.control;
-  right.value = pair.scheme;
+watch(() => [props.runId, props.selection, props.pair] as const, ([id, selection, pair]) => {
+  const chosen = selection ?? pair;
+  left.value = chosen?.control ?? id;
+  right.value = chosen?.scheme ?? props.runs.find(run => run.id !== id)?.id ?? "";
 }, { immediate: true });
 watch([left, right], () => {
   request?.abort();

@@ -662,6 +662,7 @@ async function seek(sequence: number, stop = true) {
   }
 }
 function selectRun(id: string) {
+  activeSchemes.value = undefined;
   selected.value = id;
   emit("selectRun", id);
   void loadRun();
@@ -917,10 +918,15 @@ onMounted(async () => {
 });
 watch(() => props.initialId, (next) => {
   if (next === selected.value || (!next && !selected.value)) return;
+  activeSchemes.value = undefined;
   selected.value = next ?? (props.workbenchMode ? "" : runs.value[0]?.id ?? "");
   void loadRun();
 });
+watch(() => props.initialComparison, selection => {
+  if (props.workbenchMode && selection) viewMode.value = "compare";
+});
 watch(() => props.initialSequence, sequence => {
+  if (props.workbenchMode && sequence != null) viewMode.value = "evolution";
   if (props.workbenchMode && !loadingRun.value && props.initialId === selected.value && sequence != null)
     void chooseTimelineEvent(sequence);
 });
