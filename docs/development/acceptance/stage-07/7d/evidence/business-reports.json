@@ -1,0 +1,6313 @@
+{
+  "deviceDiscovery": {
+    "point": {
+      "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+      "sequence": 53,
+      "tick": 1,
+      "version": 3
+    },
+    "baseline": {
+      "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+      "sequence": 0,
+      "tick": 0,
+      "version": 0
+    },
+    "cut": null,
+    "objective": "设备 B 故障后，有什么处理方案？",
+    "goal": {
+      "digest": "c9f554a750c1f6ab5bf6a7a240c2472cd101159aadddb519303bf7f25632b576",
+      "schemaVersion": 1,
+      "scope": "RUN_GRAPH",
+      "resolution": "RESOLVED",
+      "proof": "REPLACEMENT_OPTIONS"
+    },
+    "runtimeStatus": "COMPLETED",
+    "initial": [
+      {
+        "id": "upstream",
+        "name": "设备 A",
+        "type": "DEVICE",
+        "properties": {
+          "status": "UP"
+        }
+      },
+      {
+        "id": "service-main",
+        "name": "设备 B",
+        "type": "DEVICE",
+        "properties": {
+          "status": "UP"
+        }
+      },
+      {
+        "id": "workflow",
+        "name": "流程 C",
+        "type": "PROCESS",
+        "properties": {
+          "status": "RUNNING"
+        }
+      },
+      {
+        "id": "reserve-alpha",
+        "name": "设备 D",
+        "type": "DEVICE",
+        "properties": {
+          "status": "STANDBY"
+        }
+      },
+      {
+        "id": "unrelated",
+        "name": "设备 E",
+        "type": "DEVICE",
+        "properties": {
+          "status": "UP"
+        }
+      }
+    ],
+    "links": [
+      {
+        "id": "upstream-link",
+        "from": "service-main",
+        "to": "upstream",
+        "type": "DEPENDS_ON",
+        "enabled": true
+      },
+      {
+        "id": "service-dependency",
+        "from": "workflow",
+        "to": "service-main",
+        "type": "DEPENDS_ON",
+        "enabled": true
+      },
+      {
+        "id": "explicit-ability",
+        "from": "reserve-alpha",
+        "to": "service-main",
+        "type": "SUBSTITUTES_FOR",
+        "enabled": true
+      }
+    ],
+    "facts": [
+      {
+        "kind": "ACTION_PROPOSED",
+        "point": {
+          "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+          "sequence": 3,
+          "tick": 0,
+          "version": 0
+        },
+        "cause": null,
+        "receipt": null,
+        "objects": [
+          {
+            "id": "upstream",
+            "name": "设备 A",
+            "type": "DEVICE",
+            "properties": {
+              "status": "UP"
+            }
+          }
+        ],
+        "changes": [],
+        "action": {
+          "code": "FAIL_SERVICE",
+          "nameZh": "FAIL_SERVICE",
+          "nameEn": "FAIL_SERVICE",
+          "origin": "USER_INTERVENTION",
+          "result": "ACTION_ACCEPTED"
+        },
+        "rule": null,
+        "discovery": null,
+        "paths": null,
+        "limits": []
+      },
+      {
+        "kind": "ACTION_ACCEPTED",
+        "point": {
+          "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+          "sequence": 4,
+          "tick": 0,
+          "version": 0
+        },
+        "cause": null,
+        "receipt": null,
+        "objects": [
+          {
+            "id": "upstream",
+            "name": "设备 A",
+            "type": "DEVICE",
+            "properties": {
+              "status": "UP"
+            }
+          }
+        ],
+        "changes": [],
+        "action": {
+          "code": "FAIL_SERVICE",
+          "nameZh": "FAIL_SERVICE",
+          "nameEn": "FAIL_SERVICE",
+          "origin": "USER_INTERVENTION",
+          "result": "ACTION_ACCEPTED"
+        },
+        "rule": null,
+        "discovery": null,
+        "paths": null,
+        "limits": []
+      },
+      {
+        "kind": "STATE_CHANGE",
+        "point": {
+          "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+          "sequence": 5,
+          "tick": 0,
+          "version": 1
+        },
+        "cause": null,
+        "receipt": {
+          "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+          "sequence": 4,
+          "tick": 0,
+          "version": 0
+        },
+        "objects": [
+          {
+            "id": "upstream",
+            "name": "设备 A",
+            "type": "DEVICE",
+            "properties": {
+              "status": "DOWN"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "object": "upstream",
+            "name": "设备 A",
+            "operation": "UPDATED",
+            "field": "properties.status",
+            "before": "UP",
+            "after": "DOWN"
+          }
+        ],
+        "action": null,
+        "rule": null,
+        "discovery": null,
+        "paths": null,
+        "limits": []
+      },
+      {
+        "kind": "RULE_ACTION_SCHEDULED",
+        "point": {
+          "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+          "sequence": 10,
+          "tick": 0,
+          "version": 1
+        },
+        "cause": {
+          "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+          "sequence": 5,
+          "tick": 0,
+          "version": 1
+        },
+        "receipt": null,
+        "objects": [],
+        "changes": [],
+        "action": null,
+        "rule": "故障传播 · DEVICE",
+        "discovery": null,
+        "paths": null,
+        "limits": []
+      },
+      {
+        "kind": "DOMAIN_EVENT_PROCESSED",
+        "point": {
+          "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+          "sequence": 11,
+          "tick": 0,
+          "version": 1
+        },
+        "cause": null,
+        "receipt": null,
+        "objects": [],
+        "changes": [],
+        "action": null,
+        "rule": null,
+        "discovery": null,
+        "paths": null,
+        "limits": []
+      },
+      {
+        "kind": "ACTION_PROPOSED",
+        "point": {
+          "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+          "sequence": 14,
+          "tick": 1,
+          "version": 1
+        },
+        "cause": {
+          "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+          "sequence": 5,
+          "tick": 0,
+          "version": 1
+        },
+        "receipt": null,
+        "objects": [
+          {
+            "id": "service-main",
+            "name": "设备 B",
+            "type": "DEVICE",
+            "properties": {
+              "status": "UP"
+            }
+          }
+        ],
+        "changes": [],
+        "action": {
+          "code": "FAIL_SERVICE",
+          "nameZh": "FAIL_SERVICE",
+          "nameEn": "FAIL_SERVICE",
+          "origin": "SYSTEM_RULE",
+          "result": "ACTION_ACCEPTED"
+        },
+        "rule": "故障传播 · DEVICE",
+        "discovery": null,
+        "paths": null,
+        "limits": []
+      },
+      {
+        "kind": "ACTION_ACCEPTED",
+        "point": {
+          "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+          "sequence": 15,
+          "tick": 1,
+          "version": 1
+        },
+        "cause": {
+          "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+          "sequence": 5,
+          "tick": 0,
+          "version": 1
+        },
+        "receipt": null,
+        "objects": [
+          {
+            "id": "service-main",
+            "name": "设备 B",
+            "type": "DEVICE",
+            "properties": {
+              "status": "UP"
+            }
+          }
+        ],
+        "changes": [],
+        "action": {
+          "code": "FAIL_SERVICE",
+          "nameZh": "FAIL_SERVICE",
+          "nameEn": "FAIL_SERVICE",
+          "origin": "SYSTEM_RULE",
+          "result": "ACTION_ACCEPTED"
+        },
+        "rule": "故障传播 · DEVICE",
+        "discovery": null,
+        "paths": null,
+        "limits": []
+      },
+      {
+        "kind": "STATE_CHANGE",
+        "point": {
+          "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+          "sequence": 16,
+          "tick": 1,
+          "version": 2
+        },
+        "cause": {
+          "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+          "sequence": 5,
+          "tick": 0,
+          "version": 1
+        },
+        "receipt": {
+          "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+          "sequence": 15,
+          "tick": 1,
+          "version": 1
+        },
+        "objects": [
+          {
+            "id": "service-main",
+            "name": "设备 B",
+            "type": "DEVICE",
+            "properties": {
+              "status": "DOWN"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "object": "service-main",
+            "name": "设备 B",
+            "operation": "UPDATED",
+            "field": "properties.status",
+            "before": "UP",
+            "after": "DOWN"
+          }
+        ],
+        "action": null,
+        "rule": "故障传播 · DEVICE",
+        "discovery": null,
+        "paths": null,
+        "limits": []
+      },
+      {
+        "kind": "RULE_ACTION_SCHEDULED",
+        "point": {
+          "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+          "sequence": 22,
+          "tick": 1,
+          "version": 2
+        },
+        "cause": {
+          "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+          "sequence": 16,
+          "tick": 1,
+          "version": 2
+        },
+        "receipt": null,
+        "objects": [],
+        "changes": [],
+        "action": null,
+        "rule": "故障传播 · PROCESS",
+        "discovery": null,
+        "paths": null,
+        "limits": []
+      },
+      {
+        "kind": "DOMAIN_EVENT_PROCESSED",
+        "point": {
+          "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+          "sequence": 23,
+          "tick": 1,
+          "version": 2
+        },
+        "cause": null,
+        "receipt": null,
+        "objects": [],
+        "changes": [],
+        "action": null,
+        "rule": null,
+        "discovery": null,
+        "paths": null,
+        "limits": []
+      },
+      {
+        "kind": "ACTION_PROPOSED",
+        "point": {
+          "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+          "sequence": 25,
+          "tick": 1,
+          "version": 2
+        },
+        "cause": {
+          "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+          "sequence": 16,
+          "tick": 1,
+          "version": 2
+        },
+        "receipt": null,
+        "objects": [
+          {
+            "id": "workflow",
+            "name": "流程 C",
+            "type": "PROCESS",
+            "properties": {
+              "status": "RUNNING"
+            }
+          }
+        ],
+        "changes": [],
+        "action": {
+          "code": "STOP_PROCESS",
+          "nameZh": "STOP_PROCESS",
+          "nameEn": "STOP_PROCESS",
+          "origin": "SYSTEM_RULE",
+          "result": "ACTION_ACCEPTED"
+        },
+        "rule": "故障传播 · PROCESS",
+        "discovery": null,
+        "paths": null,
+        "limits": []
+      },
+      {
+        "kind": "ACTION_ACCEPTED",
+        "point": {
+          "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+          "sequence": 26,
+          "tick": 1,
+          "version": 2
+        },
+        "cause": {
+          "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+          "sequence": 16,
+          "tick": 1,
+          "version": 2
+        },
+        "receipt": null,
+        "objects": [
+          {
+            "id": "workflow",
+            "name": "流程 C",
+            "type": "PROCESS",
+            "properties": {
+              "status": "RUNNING"
+            }
+          }
+        ],
+        "changes": [],
+        "action": {
+          "code": "STOP_PROCESS",
+          "nameZh": "STOP_PROCESS",
+          "nameEn": "STOP_PROCESS",
+          "origin": "SYSTEM_RULE",
+          "result": "ACTION_ACCEPTED"
+        },
+        "rule": "故障传播 · PROCESS",
+        "discovery": null,
+        "paths": null,
+        "limits": []
+      },
+      {
+        "kind": "STATE_CHANGE",
+        "point": {
+          "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+          "sequence": 27,
+          "tick": 1,
+          "version": 3
+        },
+        "cause": {
+          "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+          "sequence": 16,
+          "tick": 1,
+          "version": 2
+        },
+        "receipt": {
+          "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+          "sequence": 26,
+          "tick": 1,
+          "version": 2
+        },
+        "objects": [
+          {
+            "id": "workflow",
+            "name": "流程 C",
+            "type": "PROCESS",
+            "properties": {
+              "status": "STOPPED"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "object": "workflow",
+            "name": "流程 C",
+            "operation": "UPDATED",
+            "field": "properties.status",
+            "before": "RUNNING",
+            "after": "STOPPED"
+          }
+        ],
+        "action": null,
+        "rule": "故障传播 · PROCESS",
+        "discovery": null,
+        "paths": null,
+        "limits": []
+      },
+      {
+        "kind": "DOMAIN_EVENT_PROCESSED",
+        "point": {
+          "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+          "sequence": 33,
+          "tick": 1,
+          "version": 3
+        },
+        "cause": null,
+        "receipt": null,
+        "objects": [],
+        "changes": [],
+        "action": null,
+        "rule": null,
+        "discovery": null,
+        "paths": null,
+        "limits": []
+      },
+      {
+        "kind": "CANDIDATE",
+        "point": {
+          "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+          "sequence": 42,
+          "tick": 1,
+          "version": 3
+        },
+        "cause": null,
+        "receipt": null,
+        "objects": [
+          {
+            "id": "service-main",
+            "name": "设备 B",
+            "type": "DEVICE",
+            "properties": {
+              "status": "DOWN"
+            }
+          },
+          {
+            "id": "workflow",
+            "name": "流程 C",
+            "type": "PROCESS",
+            "properties": {
+              "status": "STOPPED"
+            }
+          },
+          {
+            "id": "reserve-alpha",
+            "name": "设备 D",
+            "type": "DEVICE",
+            "properties": {
+              "status": "STANDBY"
+            }
+          }
+        ],
+        "changes": [],
+        "action": null,
+        "rule": null,
+        "discovery": {
+          "finding": "SUPPORTED_CANDIDATES",
+          "incident": "OBSERVED_FAILURE",
+          "subject": {
+            "id": "service-main",
+            "name": "设备 B",
+            "type": "DEVICE",
+            "properties": {
+              "status": "DOWN"
+            }
+          },
+          "dependents": [
+            {
+              "id": "workflow",
+              "name": "流程 C",
+              "type": "PROCESS",
+              "properties": {
+                "status": "STOPPED"
+              }
+            }
+          ],
+          "candidates": [
+            {
+              "id": "reserve-alpha",
+              "name": "设备 D",
+              "state": "AVAILABLE"
+            }
+          ]
+        },
+        "paths": null,
+        "limits": [
+          "EXTERNAL_COVERAGE_UNPROVEN"
+        ]
+      }
+    ],
+    "evaluation": {
+      "status": "NOT_CONFIGURED",
+      "legacy": "NO_CONDITIONS",
+      "termination": "OBJECTIVE_REVIEW_COMPLETED",
+      "revision": null,
+      "metricRevisions": {},
+      "observation": {
+        "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+        "sequence": 53,
+        "tick": 1,
+        "version": 3
+      },
+      "values": [],
+      "references": [],
+      "pendingWork": 0
+    },
+    "remaining": [
+      {
+        "id": "upstream",
+        "name": "设备 A",
+        "type": "DEVICE",
+        "properties": {
+          "status": "DOWN"
+        }
+      },
+      {
+        "id": "service-main",
+        "name": "设备 B",
+        "type": "DEVICE",
+        "properties": {
+          "status": "DOWN"
+        }
+      },
+      {
+        "id": "workflow",
+        "name": "流程 C",
+        "type": "PROCESS",
+        "properties": {
+          "status": "STOPPED"
+        }
+      }
+    ],
+    "followups": [
+      {
+        "control": "5a4da4f8-300f-4cb9-b7d2-6c959a6077c6",
+        "scheme": "a3040fe8-9a90-402a-935e-230d3c97ed5f",
+        "comparability": "COMPARABLE",
+        "reasons": [],
+        "controlCriteria": "CRITERIA_NOT_MET",
+        "schemeCriteria": "CRITERIA_MET",
+        "controlPoint": {
+          "runId": "5a4da4f8-300f-4cb9-b7d2-6c959a6077c6",
+          "sequence": 10,
+          "tick": 3,
+          "version": 3
+        },
+        "schemePoint": {
+          "runId": "a3040fe8-9a90-402a-935e-230d3c97ed5f",
+          "sequence": 30,
+          "tick": 3,
+          "version": 5
+        },
+        "controlThrough": 10,
+        "schemeThrough": 30
+      }
+    ],
+    "limits": [
+      "AUTHORIZED_SIMULATION",
+      "REAL_WORLD_CALIBRATION_NOT_ESTABLISHED"
+    ]
+  },
+  "deviceHistorical": {
+    "point": {
+      "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+      "sequence": 53,
+      "tick": 1,
+      "version": 3
+    },
+    "baseline": {
+      "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+      "sequence": 0,
+      "tick": 0,
+      "version": 0
+    },
+    "cut": null,
+    "objective": "设备 B 故障后，有什么处理方案？",
+    "goal": {
+      "digest": "c9f554a750c1f6ab5bf6a7a240c2472cd101159aadddb519303bf7f25632b576",
+      "schemaVersion": 1,
+      "scope": "RUN_GRAPH",
+      "resolution": "RESOLVED",
+      "proof": "REPLACEMENT_OPTIONS"
+    },
+    "runtimeStatus": "HISTORICAL",
+    "initial": [
+      {
+        "id": "upstream",
+        "name": "设备 A",
+        "type": "DEVICE",
+        "properties": {
+          "status": "UP"
+        }
+      },
+      {
+        "id": "service-main",
+        "name": "设备 B",
+        "type": "DEVICE",
+        "properties": {
+          "status": "UP"
+        }
+      },
+      {
+        "id": "workflow",
+        "name": "流程 C",
+        "type": "PROCESS",
+        "properties": {
+          "status": "RUNNING"
+        }
+      },
+      {
+        "id": "reserve-alpha",
+        "name": "设备 D",
+        "type": "DEVICE",
+        "properties": {
+          "status": "STANDBY"
+        }
+      },
+      {
+        "id": "unrelated",
+        "name": "设备 E",
+        "type": "DEVICE",
+        "properties": {
+          "status": "UP"
+        }
+      }
+    ],
+    "links": [
+      {
+        "id": "upstream-link",
+        "from": "service-main",
+        "to": "upstream",
+        "type": "DEPENDS_ON",
+        "enabled": true
+      },
+      {
+        "id": "service-dependency",
+        "from": "workflow",
+        "to": "service-main",
+        "type": "DEPENDS_ON",
+        "enabled": true
+      },
+      {
+        "id": "explicit-ability",
+        "from": "reserve-alpha",
+        "to": "service-main",
+        "type": "SUBSTITUTES_FOR",
+        "enabled": true
+      }
+    ],
+    "facts": [
+      {
+        "kind": "ACTION_PROPOSED",
+        "point": {
+          "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+          "sequence": 3,
+          "tick": 0,
+          "version": 0
+        },
+        "cause": null,
+        "receipt": null,
+        "objects": [
+          {
+            "id": "upstream",
+            "name": "设备 A",
+            "type": "DEVICE",
+            "properties": {
+              "status": "UP"
+            }
+          }
+        ],
+        "changes": [],
+        "action": {
+          "code": "FAIL_SERVICE",
+          "nameZh": "FAIL_SERVICE",
+          "nameEn": "FAIL_SERVICE",
+          "origin": "USER_INTERVENTION",
+          "result": "ACTION_ACCEPTED"
+        },
+        "rule": null,
+        "discovery": null,
+        "paths": null,
+        "limits": []
+      },
+      {
+        "kind": "ACTION_ACCEPTED",
+        "point": {
+          "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+          "sequence": 4,
+          "tick": 0,
+          "version": 0
+        },
+        "cause": null,
+        "receipt": null,
+        "objects": [
+          {
+            "id": "upstream",
+            "name": "设备 A",
+            "type": "DEVICE",
+            "properties": {
+              "status": "UP"
+            }
+          }
+        ],
+        "changes": [],
+        "action": {
+          "code": "FAIL_SERVICE",
+          "nameZh": "FAIL_SERVICE",
+          "nameEn": "FAIL_SERVICE",
+          "origin": "USER_INTERVENTION",
+          "result": "ACTION_ACCEPTED"
+        },
+        "rule": null,
+        "discovery": null,
+        "paths": null,
+        "limits": []
+      },
+      {
+        "kind": "STATE_CHANGE",
+        "point": {
+          "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+          "sequence": 5,
+          "tick": 0,
+          "version": 1
+        },
+        "cause": null,
+        "receipt": {
+          "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+          "sequence": 4,
+          "tick": 0,
+          "version": 0
+        },
+        "objects": [
+          {
+            "id": "upstream",
+            "name": "设备 A",
+            "type": "DEVICE",
+            "properties": {
+              "status": "DOWN"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "object": "upstream",
+            "name": "设备 A",
+            "operation": "UPDATED",
+            "field": "properties.status",
+            "before": "UP",
+            "after": "DOWN"
+          }
+        ],
+        "action": null,
+        "rule": null,
+        "discovery": null,
+        "paths": null,
+        "limits": []
+      },
+      {
+        "kind": "RULE_ACTION_SCHEDULED",
+        "point": {
+          "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+          "sequence": 10,
+          "tick": 0,
+          "version": 1
+        },
+        "cause": {
+          "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+          "sequence": 5,
+          "tick": 0,
+          "version": 1
+        },
+        "receipt": null,
+        "objects": [],
+        "changes": [],
+        "action": null,
+        "rule": "故障传播 · DEVICE",
+        "discovery": null,
+        "paths": null,
+        "limits": []
+      },
+      {
+        "kind": "DOMAIN_EVENT_PROCESSED",
+        "point": {
+          "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+          "sequence": 11,
+          "tick": 0,
+          "version": 1
+        },
+        "cause": null,
+        "receipt": null,
+        "objects": [],
+        "changes": [],
+        "action": null,
+        "rule": null,
+        "discovery": null,
+        "paths": null,
+        "limits": []
+      },
+      {
+        "kind": "ACTION_PROPOSED",
+        "point": {
+          "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+          "sequence": 14,
+          "tick": 1,
+          "version": 1
+        },
+        "cause": {
+          "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+          "sequence": 5,
+          "tick": 0,
+          "version": 1
+        },
+        "receipt": null,
+        "objects": [
+          {
+            "id": "service-main",
+            "name": "设备 B",
+            "type": "DEVICE",
+            "properties": {
+              "status": "UP"
+            }
+          }
+        ],
+        "changes": [],
+        "action": {
+          "code": "FAIL_SERVICE",
+          "nameZh": "FAIL_SERVICE",
+          "nameEn": "FAIL_SERVICE",
+          "origin": "SYSTEM_RULE",
+          "result": "ACTION_ACCEPTED"
+        },
+        "rule": "故障传播 · DEVICE",
+        "discovery": null,
+        "paths": null,
+        "limits": []
+      },
+      {
+        "kind": "ACTION_ACCEPTED",
+        "point": {
+          "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+          "sequence": 15,
+          "tick": 1,
+          "version": 1
+        },
+        "cause": {
+          "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+          "sequence": 5,
+          "tick": 0,
+          "version": 1
+        },
+        "receipt": null,
+        "objects": [
+          {
+            "id": "service-main",
+            "name": "设备 B",
+            "type": "DEVICE",
+            "properties": {
+              "status": "UP"
+            }
+          }
+        ],
+        "changes": [],
+        "action": {
+          "code": "FAIL_SERVICE",
+          "nameZh": "FAIL_SERVICE",
+          "nameEn": "FAIL_SERVICE",
+          "origin": "SYSTEM_RULE",
+          "result": "ACTION_ACCEPTED"
+        },
+        "rule": "故障传播 · DEVICE",
+        "discovery": null,
+        "paths": null,
+        "limits": []
+      },
+      {
+        "kind": "STATE_CHANGE",
+        "point": {
+          "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+          "sequence": 16,
+          "tick": 1,
+          "version": 2
+        },
+        "cause": {
+          "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+          "sequence": 5,
+          "tick": 0,
+          "version": 1
+        },
+        "receipt": {
+          "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+          "sequence": 15,
+          "tick": 1,
+          "version": 1
+        },
+        "objects": [
+          {
+            "id": "service-main",
+            "name": "设备 B",
+            "type": "DEVICE",
+            "properties": {
+              "status": "DOWN"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "object": "service-main",
+            "name": "设备 B",
+            "operation": "UPDATED",
+            "field": "properties.status",
+            "before": "UP",
+            "after": "DOWN"
+          }
+        ],
+        "action": null,
+        "rule": "故障传播 · DEVICE",
+        "discovery": null,
+        "paths": null,
+        "limits": []
+      },
+      {
+        "kind": "RULE_ACTION_SCHEDULED",
+        "point": {
+          "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+          "sequence": 22,
+          "tick": 1,
+          "version": 2
+        },
+        "cause": {
+          "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+          "sequence": 16,
+          "tick": 1,
+          "version": 2
+        },
+        "receipt": null,
+        "objects": [],
+        "changes": [],
+        "action": null,
+        "rule": "故障传播 · PROCESS",
+        "discovery": null,
+        "paths": null,
+        "limits": []
+      },
+      {
+        "kind": "DOMAIN_EVENT_PROCESSED",
+        "point": {
+          "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+          "sequence": 23,
+          "tick": 1,
+          "version": 2
+        },
+        "cause": null,
+        "receipt": null,
+        "objects": [],
+        "changes": [],
+        "action": null,
+        "rule": null,
+        "discovery": null,
+        "paths": null,
+        "limits": []
+      },
+      {
+        "kind": "ACTION_PROPOSED",
+        "point": {
+          "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+          "sequence": 25,
+          "tick": 1,
+          "version": 2
+        },
+        "cause": {
+          "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+          "sequence": 16,
+          "tick": 1,
+          "version": 2
+        },
+        "receipt": null,
+        "objects": [
+          {
+            "id": "workflow",
+            "name": "流程 C",
+            "type": "PROCESS",
+            "properties": {
+              "status": "RUNNING"
+            }
+          }
+        ],
+        "changes": [],
+        "action": {
+          "code": "STOP_PROCESS",
+          "nameZh": "STOP_PROCESS",
+          "nameEn": "STOP_PROCESS",
+          "origin": "SYSTEM_RULE",
+          "result": "ACTION_ACCEPTED"
+        },
+        "rule": "故障传播 · PROCESS",
+        "discovery": null,
+        "paths": null,
+        "limits": []
+      },
+      {
+        "kind": "ACTION_ACCEPTED",
+        "point": {
+          "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+          "sequence": 26,
+          "tick": 1,
+          "version": 2
+        },
+        "cause": {
+          "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+          "sequence": 16,
+          "tick": 1,
+          "version": 2
+        },
+        "receipt": null,
+        "objects": [
+          {
+            "id": "workflow",
+            "name": "流程 C",
+            "type": "PROCESS",
+            "properties": {
+              "status": "RUNNING"
+            }
+          }
+        ],
+        "changes": [],
+        "action": {
+          "code": "STOP_PROCESS",
+          "nameZh": "STOP_PROCESS",
+          "nameEn": "STOP_PROCESS",
+          "origin": "SYSTEM_RULE",
+          "result": "ACTION_ACCEPTED"
+        },
+        "rule": "故障传播 · PROCESS",
+        "discovery": null,
+        "paths": null,
+        "limits": []
+      },
+      {
+        "kind": "STATE_CHANGE",
+        "point": {
+          "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+          "sequence": 27,
+          "tick": 1,
+          "version": 3
+        },
+        "cause": {
+          "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+          "sequence": 16,
+          "tick": 1,
+          "version": 2
+        },
+        "receipt": {
+          "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+          "sequence": 26,
+          "tick": 1,
+          "version": 2
+        },
+        "objects": [
+          {
+            "id": "workflow",
+            "name": "流程 C",
+            "type": "PROCESS",
+            "properties": {
+              "status": "STOPPED"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "object": "workflow",
+            "name": "流程 C",
+            "operation": "UPDATED",
+            "field": "properties.status",
+            "before": "RUNNING",
+            "after": "STOPPED"
+          }
+        ],
+        "action": null,
+        "rule": "故障传播 · PROCESS",
+        "discovery": null,
+        "paths": null,
+        "limits": []
+      },
+      {
+        "kind": "DOMAIN_EVENT_PROCESSED",
+        "point": {
+          "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+          "sequence": 33,
+          "tick": 1,
+          "version": 3
+        },
+        "cause": null,
+        "receipt": null,
+        "objects": [],
+        "changes": [],
+        "action": null,
+        "rule": null,
+        "discovery": null,
+        "paths": null,
+        "limits": []
+      },
+      {
+        "kind": "CANDIDATE",
+        "point": {
+          "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+          "sequence": 42,
+          "tick": 1,
+          "version": 3
+        },
+        "cause": null,
+        "receipt": null,
+        "objects": [
+          {
+            "id": "service-main",
+            "name": "设备 B",
+            "type": "DEVICE",
+            "properties": {
+              "status": "DOWN"
+            }
+          },
+          {
+            "id": "workflow",
+            "name": "流程 C",
+            "type": "PROCESS",
+            "properties": {
+              "status": "STOPPED"
+            }
+          },
+          {
+            "id": "reserve-alpha",
+            "name": "设备 D",
+            "type": "DEVICE",
+            "properties": {
+              "status": "STANDBY"
+            }
+          }
+        ],
+        "changes": [],
+        "action": null,
+        "rule": null,
+        "discovery": {
+          "finding": "SUPPORTED_CANDIDATES",
+          "incident": "OBSERVED_FAILURE",
+          "subject": {
+            "id": "service-main",
+            "name": "设备 B",
+            "type": "DEVICE",
+            "properties": {
+              "status": "DOWN"
+            }
+          },
+          "dependents": [
+            {
+              "id": "workflow",
+              "name": "流程 C",
+              "type": "PROCESS",
+              "properties": {
+                "status": "STOPPED"
+              }
+            }
+          ],
+          "candidates": [
+            {
+              "id": "reserve-alpha",
+              "name": "设备 D",
+              "state": "AVAILABLE"
+            }
+          ]
+        },
+        "paths": null,
+        "limits": [
+          "EXTERNAL_COVERAGE_UNPROVEN"
+        ]
+      }
+    ],
+    "evaluation": {
+      "status": "NOT_CONFIGURED",
+      "legacy": "NO_CONDITIONS",
+      "termination": null,
+      "revision": null,
+      "metricRevisions": {},
+      "observation": {
+        "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+        "sequence": 53,
+        "tick": 1,
+        "version": 3
+      },
+      "values": [],
+      "references": [],
+      "pendingWork": null
+    },
+    "remaining": [
+      {
+        "id": "upstream",
+        "name": "设备 A",
+        "type": "DEVICE",
+        "properties": {
+          "status": "DOWN"
+        }
+      },
+      {
+        "id": "service-main",
+        "name": "设备 B",
+        "type": "DEVICE",
+        "properties": {
+          "status": "DOWN"
+        }
+      },
+      {
+        "id": "workflow",
+        "name": "流程 C",
+        "type": "PROCESS",
+        "properties": {
+          "status": "STOPPED"
+        }
+      }
+    ],
+    "followups": [],
+    "limits": [
+      "AUTHORIZED_SIMULATION",
+      "REAL_WORLD_CALIBRATION_NOT_ESTABLISHED"
+    ]
+  },
+  "deviceControl": {
+    "point": {
+      "runId": "5a4da4f8-300f-4cb9-b7d2-6c959a6077c6",
+      "sequence": 10,
+      "tick": 3,
+      "version": 3
+    },
+    "baseline": {
+      "runId": "5a4da4f8-300f-4cb9-b7d2-6c959a6077c6",
+      "sequence": 0,
+      "tick": 1,
+      "version": 3
+    },
+    "cut": {
+      "parent": "bd57a451-02ff-40db-8882-f15e412add2f",
+      "sequence": 53
+    },
+    "objective": "设备 B 故障后，有什么处理方案？",
+    "goal": null,
+    "runtimeStatus": "COMPLETED",
+    "initial": [
+      {
+        "id": "upstream",
+        "name": "设备 A",
+        "type": "DEVICE",
+        "properties": {
+          "status": "DOWN"
+        }
+      },
+      {
+        "id": "service-main",
+        "name": "设备 B",
+        "type": "DEVICE",
+        "properties": {
+          "status": "DOWN"
+        }
+      },
+      {
+        "id": "workflow",
+        "name": "流程 C",
+        "type": "PROCESS",
+        "properties": {
+          "status": "STOPPED"
+        }
+      },
+      {
+        "id": "reserve-alpha",
+        "name": "设备 D",
+        "type": "DEVICE",
+        "properties": {
+          "status": "STANDBY"
+        }
+      },
+      {
+        "id": "unrelated",
+        "name": "设备 E",
+        "type": "DEVICE",
+        "properties": {
+          "status": "UP"
+        }
+      }
+    ],
+    "links": [
+      {
+        "id": "upstream-link",
+        "from": "service-main",
+        "to": "upstream",
+        "type": "DEPENDS_ON",
+        "enabled": true
+      },
+      {
+        "id": "service-dependency",
+        "from": "workflow",
+        "to": "service-main",
+        "type": "DEPENDS_ON",
+        "enabled": true
+      },
+      {
+        "id": "explicit-ability",
+        "from": "reserve-alpha",
+        "to": "service-main",
+        "type": "SUBSTITUTES_FOR",
+        "enabled": true
+      }
+    ],
+    "facts": [],
+    "evaluation": {
+      "status": "CRITERIA_NOT_MET",
+      "legacy": "NO_CONDITIONS",
+      "termination": "HORIZON_REACHED",
+      "revision": 1,
+      "metricRevisions": {
+        "ever-1": 1,
+        "remaining-2": 1,
+        "restored-0": 1
+      },
+      "observation": {
+        "runId": "5a4da4f8-300f-4cb9-b7d2-6c959a6077c6",
+        "sequence": 10,
+        "tick": 3,
+        "version": 3
+      },
+      "values": [
+        {
+          "metricId": "restored-0",
+          "name": "Restored objects",
+          "group": "",
+          "unit": "objects",
+          "status": "VALUE",
+          "value": "0",
+          "observed": 0,
+          "eligible": 1,
+          "missing": 0,
+          "importDelta": null,
+          "actionDelta": null
+        },
+        {
+          "metricId": "ever-1",
+          "name": "Ever in affected state",
+          "group": "",
+          "unit": "objects",
+          "status": "VALUE",
+          "value": "1",
+          "observed": 1,
+          "eligible": 1,
+          "missing": 0,
+          "importDelta": null,
+          "actionDelta": null
+        },
+        {
+          "metricId": "remaining-2",
+          "name": "Still in affected state",
+          "group": "",
+          "unit": "objects",
+          "status": "VALUE",
+          "value": "1",
+          "observed": 1,
+          "eligible": 1,
+          "missing": 0,
+          "importDelta": null,
+          "actionDelta": null
+        }
+      ],
+      "references": [
+        {
+          "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+          "sequence": 27,
+          "tick": 1,
+          "version": 3,
+          "kind": "ACTION"
+        },
+        {
+          "runId": "5a4da4f8-300f-4cb9-b7d2-6c959a6077c6",
+          "sequence": 10,
+          "tick": 3,
+          "version": 3,
+          "kind": "OBSERVATION"
+        }
+      ],
+      "pendingWork": 0
+    },
+    "remaining": [
+      {
+        "id": "upstream",
+        "name": "设备 A",
+        "type": "DEVICE",
+        "properties": {
+          "status": "DOWN"
+        }
+      },
+      {
+        "id": "service-main",
+        "name": "设备 B",
+        "type": "DEVICE",
+        "properties": {
+          "status": "DOWN"
+        }
+      },
+      {
+        "id": "workflow",
+        "name": "流程 C",
+        "type": "PROCESS",
+        "properties": {
+          "status": "STOPPED"
+        }
+      }
+    ],
+    "followups": [],
+    "limits": [
+      "AUTHORIZED_SIMULATION",
+      "REAL_WORLD_CALIBRATION_NOT_ESTABLISHED"
+    ]
+  },
+  "deviceScheme": {
+    "point": {
+      "runId": "a3040fe8-9a90-402a-935e-230d3c97ed5f",
+      "sequence": 30,
+      "tick": 3,
+      "version": 5
+    },
+    "baseline": {
+      "runId": "a3040fe8-9a90-402a-935e-230d3c97ed5f",
+      "sequence": 0,
+      "tick": 1,
+      "version": 3
+    },
+    "cut": {
+      "parent": "bd57a451-02ff-40db-8882-f15e412add2f",
+      "sequence": 53
+    },
+    "objective": "设备 B 故障后，有什么处理方案？",
+    "goal": null,
+    "runtimeStatus": "COMPLETED",
+    "initial": [
+      {
+        "id": "upstream",
+        "name": "设备 A",
+        "type": "DEVICE",
+        "properties": {
+          "status": "DOWN"
+        }
+      },
+      {
+        "id": "service-main",
+        "name": "设备 B",
+        "type": "DEVICE",
+        "properties": {
+          "status": "DOWN"
+        }
+      },
+      {
+        "id": "workflow",
+        "name": "流程 C",
+        "type": "PROCESS",
+        "properties": {
+          "status": "STOPPED"
+        }
+      },
+      {
+        "id": "reserve-alpha",
+        "name": "设备 D",
+        "type": "DEVICE",
+        "properties": {
+          "status": "STANDBY"
+        }
+      },
+      {
+        "id": "unrelated",
+        "name": "设备 E",
+        "type": "DEVICE",
+        "properties": {
+          "status": "UP"
+        }
+      }
+    ],
+    "links": [
+      {
+        "id": "upstream-link",
+        "from": "service-main",
+        "to": "upstream",
+        "type": "DEPENDS_ON",
+        "enabled": true
+      },
+      {
+        "id": "service-dependency",
+        "from": "workflow",
+        "to": "service-main",
+        "type": "DEPENDS_ON",
+        "enabled": true
+      },
+      {
+        "id": "explicit-ability",
+        "from": "reserve-alpha",
+        "to": "service-main",
+        "type": "SUBSTITUTES_FOR",
+        "enabled": true
+      }
+    ],
+    "facts": [
+      {
+        "kind": "ACTION_PROPOSED",
+        "point": {
+          "runId": "a3040fe8-9a90-402a-935e-230d3c97ed5f",
+          "sequence": 9,
+          "tick": 1,
+          "version": 3
+        },
+        "cause": null,
+        "receipt": null,
+        "objects": [
+          {
+            "id": "reserve-alpha",
+            "name": "设备 D",
+            "type": "DEVICE",
+            "properties": {
+              "status": "STANDBY"
+            }
+          }
+        ],
+        "changes": [],
+        "action": {
+          "code": "ENABLE_RESERVE",
+          "nameZh": "启用替代设备",
+          "nameEn": "Enable replacement",
+          "origin": "USER_INTERVENTION",
+          "result": "ACTION_ACCEPTED"
+        },
+        "rule": null,
+        "discovery": null,
+        "paths": null,
+        "limits": []
+      },
+      {
+        "kind": "ACTION_ACCEPTED",
+        "point": {
+          "runId": "a3040fe8-9a90-402a-935e-230d3c97ed5f",
+          "sequence": 10,
+          "tick": 1,
+          "version": 3
+        },
+        "cause": null,
+        "receipt": null,
+        "objects": [
+          {
+            "id": "reserve-alpha",
+            "name": "设备 D",
+            "type": "DEVICE",
+            "properties": {
+              "status": "STANDBY"
+            }
+          }
+        ],
+        "changes": [],
+        "action": {
+          "code": "ENABLE_RESERVE",
+          "nameZh": "启用替代设备",
+          "nameEn": "Enable replacement",
+          "origin": "USER_INTERVENTION",
+          "result": "ACTION_ACCEPTED"
+        },
+        "rule": null,
+        "discovery": null,
+        "paths": null,
+        "limits": []
+      },
+      {
+        "kind": "STATE_CHANGE",
+        "point": {
+          "runId": "a3040fe8-9a90-402a-935e-230d3c97ed5f",
+          "sequence": 11,
+          "tick": 1,
+          "version": 4
+        },
+        "cause": null,
+        "receipt": {
+          "runId": "a3040fe8-9a90-402a-935e-230d3c97ed5f",
+          "sequence": 10,
+          "tick": 1,
+          "version": 3
+        },
+        "objects": [
+          {
+            "id": "reserve-alpha",
+            "name": "设备 D",
+            "type": "DEVICE",
+            "properties": {
+              "status": "ACTIVE"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "object": "reserve-alpha",
+            "name": "设备 D",
+            "operation": "UPDATED",
+            "field": "properties.status",
+            "before": "STANDBY",
+            "after": "ACTIVE"
+          }
+        ],
+        "action": null,
+        "rule": null,
+        "discovery": null,
+        "paths": null,
+        "limits": []
+      },
+      {
+        "kind": "RULE_ACTION_SCHEDULED",
+        "point": {
+          "runId": "a3040fe8-9a90-402a-935e-230d3c97ed5f",
+          "sequence": 16,
+          "tick": 1,
+          "version": 4
+        },
+        "cause": {
+          "runId": "a3040fe8-9a90-402a-935e-230d3c97ed5f",
+          "sequence": 11,
+          "tick": 1,
+          "version": 4
+        },
+        "receipt": null,
+        "objects": [],
+        "changes": [],
+        "action": null,
+        "rule": "替代设备激活后恢复依赖流程",
+        "discovery": null,
+        "paths": null,
+        "limits": []
+      },
+      {
+        "kind": "DOMAIN_EVENT_PROCESSED",
+        "point": {
+          "runId": "a3040fe8-9a90-402a-935e-230d3c97ed5f",
+          "sequence": 17,
+          "tick": 1,
+          "version": 4
+        },
+        "cause": null,
+        "receipt": null,
+        "objects": [],
+        "changes": [],
+        "action": null,
+        "rule": null,
+        "discovery": null,
+        "paths": null,
+        "limits": []
+      },
+      {
+        "kind": "ACTION_PROPOSED",
+        "point": {
+          "runId": "a3040fe8-9a90-402a-935e-230d3c97ed5f",
+          "sequence": 20,
+          "tick": 3,
+          "version": 4
+        },
+        "cause": {
+          "runId": "a3040fe8-9a90-402a-935e-230d3c97ed5f",
+          "sequence": 11,
+          "tick": 1,
+          "version": 4
+        },
+        "receipt": null,
+        "objects": [
+          {
+            "id": "workflow",
+            "name": "流程 C",
+            "type": "PROCESS",
+            "properties": {
+              "status": "STOPPED"
+            }
+          }
+        ],
+        "changes": [],
+        "action": {
+          "code": "RESTORE_PROCESS",
+          "nameZh": "RESTORE_PROCESS",
+          "nameEn": "RESTORE_PROCESS",
+          "origin": "SYSTEM_RULE",
+          "result": "ACTION_ACCEPTED"
+        },
+        "rule": "替代设备激活后恢复依赖流程",
+        "discovery": null,
+        "paths": null,
+        "limits": []
+      },
+      {
+        "kind": "ACTION_ACCEPTED",
+        "point": {
+          "runId": "a3040fe8-9a90-402a-935e-230d3c97ed5f",
+          "sequence": 21,
+          "tick": 3,
+          "version": 4
+        },
+        "cause": {
+          "runId": "a3040fe8-9a90-402a-935e-230d3c97ed5f",
+          "sequence": 11,
+          "tick": 1,
+          "version": 4
+        },
+        "receipt": null,
+        "objects": [
+          {
+            "id": "workflow",
+            "name": "流程 C",
+            "type": "PROCESS",
+            "properties": {
+              "status": "STOPPED"
+            }
+          }
+        ],
+        "changes": [],
+        "action": {
+          "code": "RESTORE_PROCESS",
+          "nameZh": "RESTORE_PROCESS",
+          "nameEn": "RESTORE_PROCESS",
+          "origin": "SYSTEM_RULE",
+          "result": "ACTION_ACCEPTED"
+        },
+        "rule": "替代设备激活后恢复依赖流程",
+        "discovery": null,
+        "paths": null,
+        "limits": []
+      },
+      {
+        "kind": "STATE_CHANGE",
+        "point": {
+          "runId": "a3040fe8-9a90-402a-935e-230d3c97ed5f",
+          "sequence": 22,
+          "tick": 3,
+          "version": 5
+        },
+        "cause": {
+          "runId": "a3040fe8-9a90-402a-935e-230d3c97ed5f",
+          "sequence": 11,
+          "tick": 1,
+          "version": 4
+        },
+        "receipt": {
+          "runId": "a3040fe8-9a90-402a-935e-230d3c97ed5f",
+          "sequence": 21,
+          "tick": 3,
+          "version": 4
+        },
+        "objects": [
+          {
+            "id": "workflow",
+            "name": "流程 C",
+            "type": "PROCESS",
+            "properties": {
+              "status": "RUNNING"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "object": "workflow",
+            "name": "流程 C",
+            "operation": "UPDATED",
+            "field": "properties.status",
+            "before": "STOPPED",
+            "after": "RUNNING"
+          }
+        ],
+        "action": null,
+        "rule": "替代设备激活后恢复依赖流程",
+        "discovery": null,
+        "paths": null,
+        "limits": []
+      },
+      {
+        "kind": "DOMAIN_EVENT_PROCESSED",
+        "point": {
+          "runId": "a3040fe8-9a90-402a-935e-230d3c97ed5f",
+          "sequence": 28,
+          "tick": 3,
+          "version": 5
+        },
+        "cause": null,
+        "receipt": null,
+        "objects": [],
+        "changes": [],
+        "action": null,
+        "rule": null,
+        "discovery": null,
+        "paths": null,
+        "limits": []
+      }
+    ],
+    "evaluation": {
+      "status": "CRITERIA_MET",
+      "legacy": "NO_CONDITIONS",
+      "termination": "HORIZON_REACHED",
+      "revision": 1,
+      "metricRevisions": {
+        "ever-1": 1,
+        "remaining-2": 1,
+        "restored-0": 1
+      },
+      "observation": {
+        "runId": "a3040fe8-9a90-402a-935e-230d3c97ed5f",
+        "sequence": 30,
+        "tick": 3,
+        "version": 5
+      },
+      "values": [
+        {
+          "metricId": "restored-0",
+          "name": "Restored objects",
+          "group": "",
+          "unit": "objects",
+          "status": "VALUE",
+          "value": "1",
+          "observed": 1,
+          "eligible": 1,
+          "missing": 0,
+          "importDelta": null,
+          "actionDelta": null
+        },
+        {
+          "metricId": "ever-1",
+          "name": "Ever in affected state",
+          "group": "",
+          "unit": "objects",
+          "status": "VALUE",
+          "value": "1",
+          "observed": 1,
+          "eligible": 1,
+          "missing": 0,
+          "importDelta": null,
+          "actionDelta": null
+        },
+        {
+          "metricId": "remaining-2",
+          "name": "Still in affected state",
+          "group": "",
+          "unit": "objects",
+          "status": "VALUE",
+          "value": "0",
+          "observed": 0,
+          "eligible": 1,
+          "missing": 0,
+          "importDelta": null,
+          "actionDelta": null
+        }
+      ],
+      "references": [
+        {
+          "runId": "bd57a451-02ff-40db-8882-f15e412add2f",
+          "sequence": 27,
+          "tick": 1,
+          "version": 3,
+          "kind": "ACTION"
+        },
+        {
+          "runId": "a3040fe8-9a90-402a-935e-230d3c97ed5f",
+          "sequence": 22,
+          "tick": 3,
+          "version": 5,
+          "kind": "ACTION"
+        },
+        {
+          "runId": "a3040fe8-9a90-402a-935e-230d3c97ed5f",
+          "sequence": 30,
+          "tick": 3,
+          "version": 5,
+          "kind": "OBSERVATION"
+        }
+      ],
+      "pendingWork": 0
+    },
+    "remaining": [
+      {
+        "id": "upstream",
+        "name": "设备 A",
+        "type": "DEVICE",
+        "properties": {
+          "status": "DOWN"
+        }
+      },
+      {
+        "id": "service-main",
+        "name": "设备 B",
+        "type": "DEVICE",
+        "properties": {
+          "status": "DOWN"
+        }
+      }
+    ],
+    "followups": [],
+    "limits": [
+      "AUTHORIZED_SIMULATION",
+      "REAL_WORLD_CALIBRATION_NOT_ESTABLISHED"
+    ]
+  },
+  "propagation": [
+    {
+      "point": {
+        "runId": "a67e34b9-8acc-46b4-adbe-2b16a2d5e979",
+        "sequence": 47,
+        "tick": 4,
+        "version": 5
+      },
+      "baseline": {
+        "runId": "a67e34b9-8acc-46b4-adbe-2b16a2d5e979",
+        "sequence": 0,
+        "tick": 0,
+        "version": 1
+      },
+      "cut": {
+        "parent": "1fb10f1f-764f-4a92-b346-a0c980c78f5e",
+        "sequence": 6
+      },
+      "objective": "控制哪一个传播节点，可以最大程度减少传播范围？",
+      "goal": null,
+      "runtimeStatus": "COMPLETED",
+      "initial": [
+        {
+          "id": "f",
+          "name": "F",
+          "type": "PERSON",
+          "properties": {
+            "affected": "TRUE",
+            "blocked": "FALSE"
+          }
+        },
+        {
+          "id": "a",
+          "name": "A",
+          "type": "PERSON",
+          "properties": {
+            "affected": "FALSE",
+            "blocked": "FALSE"
+          }
+        },
+        {
+          "id": "b",
+          "name": "B",
+          "type": "PERSON",
+          "properties": {
+            "affected": "FALSE",
+            "blocked": "FALSE"
+          }
+        },
+        {
+          "id": "c",
+          "name": "C",
+          "type": "PERSON",
+          "properties": {
+            "affected": "FALSE",
+            "blocked": "FALSE"
+          }
+        },
+        {
+          "id": "d",
+          "name": "D",
+          "type": "PERSON",
+          "properties": {
+            "affected": "FALSE",
+            "blocked": "FALSE"
+          }
+        }
+      ],
+      "links": [
+        {
+          "id": "fa",
+          "from": "f",
+          "to": "a",
+          "type": "PROPAGATES_TO",
+          "enabled": true
+        },
+        {
+          "id": "ab",
+          "from": "a",
+          "to": "b",
+          "type": "PROPAGATES_TO",
+          "enabled": true
+        },
+        {
+          "id": "ac",
+          "from": "a",
+          "to": "c",
+          "type": "PROPAGATES_TO",
+          "enabled": true
+        },
+        {
+          "id": "bd",
+          "from": "b",
+          "to": "d",
+          "type": "PROPAGATES_TO",
+          "enabled": true
+        },
+        {
+          "id": "cd",
+          "from": "c",
+          "to": "d",
+          "type": "PROPAGATES_TO",
+          "enabled": true
+        }
+      ],
+      "facts": [
+        {
+          "kind": "RULE_ACTION_SCHEDULED",
+          "point": {
+            "runId": "a67e34b9-8acc-46b4-adbe-2b16a2d5e979",
+            "sequence": 5,
+            "tick": 0,
+            "version": 1
+          },
+          "cause": {
+            "runId": "1fb10f1f-764f-4a92-b346-a0c980c78f5e",
+            "sequence": 5,
+            "tick": 0,
+            "version": 1
+          },
+          "receipt": null,
+          "objects": [],
+          "changes": [],
+          "action": null,
+          "rule": "允许的直接传播",
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "DOMAIN_EVENT_PROCESSED",
+          "point": {
+            "runId": "a67e34b9-8acc-46b4-adbe-2b16a2d5e979",
+            "sequence": 6,
+            "tick": 0,
+            "version": 1
+          },
+          "cause": null,
+          "receipt": null,
+          "objects": [],
+          "changes": [],
+          "action": null,
+          "rule": null,
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "ACTION_PROPOSED",
+          "point": {
+            "runId": "a67e34b9-8acc-46b4-adbe-2b16a2d5e979",
+            "sequence": 9,
+            "tick": 1,
+            "version": 1
+          },
+          "cause": {
+            "runId": "1fb10f1f-764f-4a92-b346-a0c980c78f5e",
+            "sequence": 5,
+            "tick": 0,
+            "version": 1
+          },
+          "receipt": null,
+          "objects": [
+            {
+              "id": "a",
+              "name": "A",
+              "type": "PERSON",
+              "properties": {
+                "affected": "FALSE",
+                "blocked": "FALSE"
+              }
+            }
+          ],
+          "changes": [],
+          "action": {
+            "code": "EXPOSE",
+            "nameZh": "EXPOSE",
+            "nameEn": "EXPOSE",
+            "origin": "SYSTEM_RULE",
+            "result": "ACTION_ACCEPTED"
+          },
+          "rule": "允许的直接传播",
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "ACTION_ACCEPTED",
+          "point": {
+            "runId": "a67e34b9-8acc-46b4-adbe-2b16a2d5e979",
+            "sequence": 10,
+            "tick": 1,
+            "version": 1
+          },
+          "cause": {
+            "runId": "1fb10f1f-764f-4a92-b346-a0c980c78f5e",
+            "sequence": 5,
+            "tick": 0,
+            "version": 1
+          },
+          "receipt": null,
+          "objects": [
+            {
+              "id": "a",
+              "name": "A",
+              "type": "PERSON",
+              "properties": {
+                "affected": "FALSE",
+                "blocked": "FALSE"
+              }
+            }
+          ],
+          "changes": [],
+          "action": {
+            "code": "EXPOSE",
+            "nameZh": "EXPOSE",
+            "nameEn": "EXPOSE",
+            "origin": "SYSTEM_RULE",
+            "result": "ACTION_ACCEPTED"
+          },
+          "rule": "允许的直接传播",
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "STATE_CHANGE",
+          "point": {
+            "runId": "a67e34b9-8acc-46b4-adbe-2b16a2d5e979",
+            "sequence": 11,
+            "tick": 1,
+            "version": 2
+          },
+          "cause": {
+            "runId": "1fb10f1f-764f-4a92-b346-a0c980c78f5e",
+            "sequence": 5,
+            "tick": 0,
+            "version": 1
+          },
+          "receipt": {
+            "runId": "a67e34b9-8acc-46b4-adbe-2b16a2d5e979",
+            "sequence": 10,
+            "tick": 1,
+            "version": 1
+          },
+          "objects": [
+            {
+              "id": "a",
+              "name": "A",
+              "type": "PERSON",
+              "properties": {
+                "affected": "TRUE",
+                "blocked": "FALSE"
+              }
+            }
+          ],
+          "changes": [
+            {
+              "object": "a",
+              "name": "A",
+              "operation": "UPDATED",
+              "field": "properties.affected",
+              "before": "FALSE",
+              "after": "TRUE"
+            }
+          ],
+          "action": null,
+          "rule": "允许的直接传播",
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "RULE_ACTION_SCHEDULED",
+          "point": {
+            "runId": "a67e34b9-8acc-46b4-adbe-2b16a2d5e979",
+            "sequence": 15,
+            "tick": 1,
+            "version": 2
+          },
+          "cause": {
+            "runId": "a67e34b9-8acc-46b4-adbe-2b16a2d5e979",
+            "sequence": 11,
+            "tick": 1,
+            "version": 2
+          },
+          "receipt": null,
+          "objects": [],
+          "changes": [],
+          "action": null,
+          "rule": "允许的直接传播",
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "RULE_ACTION_SCHEDULED",
+          "point": {
+            "runId": "a67e34b9-8acc-46b4-adbe-2b16a2d5e979",
+            "sequence": 16,
+            "tick": 1,
+            "version": 2
+          },
+          "cause": {
+            "runId": "a67e34b9-8acc-46b4-adbe-2b16a2d5e979",
+            "sequence": 11,
+            "tick": 1,
+            "version": 2
+          },
+          "receipt": null,
+          "objects": [],
+          "changes": [],
+          "action": null,
+          "rule": "允许的直接传播",
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "DOMAIN_EVENT_PROCESSED",
+          "point": {
+            "runId": "a67e34b9-8acc-46b4-adbe-2b16a2d5e979",
+            "sequence": 17,
+            "tick": 1,
+            "version": 2
+          },
+          "cause": null,
+          "receipt": null,
+          "objects": [],
+          "changes": [],
+          "action": null,
+          "rule": null,
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "ACTION_PROPOSED",
+          "point": {
+            "runId": "a67e34b9-8acc-46b4-adbe-2b16a2d5e979",
+            "sequence": 20,
+            "tick": 2,
+            "version": 2
+          },
+          "cause": {
+            "runId": "a67e34b9-8acc-46b4-adbe-2b16a2d5e979",
+            "sequence": 11,
+            "tick": 1,
+            "version": 2
+          },
+          "receipt": null,
+          "objects": [
+            {
+              "id": "b",
+              "name": "B",
+              "type": "PERSON",
+              "properties": {
+                "affected": "FALSE",
+                "blocked": "FALSE"
+              }
+            }
+          ],
+          "changes": [],
+          "action": {
+            "code": "EXPOSE",
+            "nameZh": "EXPOSE",
+            "nameEn": "EXPOSE",
+            "origin": "SYSTEM_RULE",
+            "result": "ACTION_ACCEPTED"
+          },
+          "rule": "允许的直接传播",
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "ACTION_ACCEPTED",
+          "point": {
+            "runId": "a67e34b9-8acc-46b4-adbe-2b16a2d5e979",
+            "sequence": 21,
+            "tick": 2,
+            "version": 2
+          },
+          "cause": {
+            "runId": "a67e34b9-8acc-46b4-adbe-2b16a2d5e979",
+            "sequence": 11,
+            "tick": 1,
+            "version": 2
+          },
+          "receipt": null,
+          "objects": [
+            {
+              "id": "b",
+              "name": "B",
+              "type": "PERSON",
+              "properties": {
+                "affected": "FALSE",
+                "blocked": "FALSE"
+              }
+            }
+          ],
+          "changes": [],
+          "action": {
+            "code": "EXPOSE",
+            "nameZh": "EXPOSE",
+            "nameEn": "EXPOSE",
+            "origin": "SYSTEM_RULE",
+            "result": "ACTION_ACCEPTED"
+          },
+          "rule": "允许的直接传播",
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "STATE_CHANGE",
+          "point": {
+            "runId": "a67e34b9-8acc-46b4-adbe-2b16a2d5e979",
+            "sequence": 22,
+            "tick": 2,
+            "version": 3
+          },
+          "cause": {
+            "runId": "a67e34b9-8acc-46b4-adbe-2b16a2d5e979",
+            "sequence": 11,
+            "tick": 1,
+            "version": 2
+          },
+          "receipt": {
+            "runId": "a67e34b9-8acc-46b4-adbe-2b16a2d5e979",
+            "sequence": 21,
+            "tick": 2,
+            "version": 2
+          },
+          "objects": [
+            {
+              "id": "b",
+              "name": "B",
+              "type": "PERSON",
+              "properties": {
+                "affected": "TRUE",
+                "blocked": "FALSE"
+              }
+            }
+          ],
+          "changes": [
+            {
+              "object": "b",
+              "name": "B",
+              "operation": "UPDATED",
+              "field": "properties.affected",
+              "before": "FALSE",
+              "after": "TRUE"
+            }
+          ],
+          "action": null,
+          "rule": "允许的直接传播",
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "ACTION_PROPOSED",
+          "point": {
+            "runId": "a67e34b9-8acc-46b4-adbe-2b16a2d5e979",
+            "sequence": 26,
+            "tick": 2,
+            "version": 3
+          },
+          "cause": {
+            "runId": "a67e34b9-8acc-46b4-adbe-2b16a2d5e979",
+            "sequence": 11,
+            "tick": 1,
+            "version": 2
+          },
+          "receipt": null,
+          "objects": [
+            {
+              "id": "c",
+              "name": "C",
+              "type": "PERSON",
+              "properties": {
+                "affected": "FALSE",
+                "blocked": "FALSE"
+              }
+            }
+          ],
+          "changes": [],
+          "action": {
+            "code": "EXPOSE",
+            "nameZh": "EXPOSE",
+            "nameEn": "EXPOSE",
+            "origin": "SYSTEM_RULE",
+            "result": "ACTION_ACCEPTED"
+          },
+          "rule": "允许的直接传播",
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "ACTION_ACCEPTED",
+          "point": {
+            "runId": "a67e34b9-8acc-46b4-adbe-2b16a2d5e979",
+            "sequence": 27,
+            "tick": 2,
+            "version": 3
+          },
+          "cause": {
+            "runId": "a67e34b9-8acc-46b4-adbe-2b16a2d5e979",
+            "sequence": 11,
+            "tick": 1,
+            "version": 2
+          },
+          "receipt": null,
+          "objects": [
+            {
+              "id": "c",
+              "name": "C",
+              "type": "PERSON",
+              "properties": {
+                "affected": "FALSE",
+                "blocked": "FALSE"
+              }
+            }
+          ],
+          "changes": [],
+          "action": {
+            "code": "EXPOSE",
+            "nameZh": "EXPOSE",
+            "nameEn": "EXPOSE",
+            "origin": "SYSTEM_RULE",
+            "result": "ACTION_ACCEPTED"
+          },
+          "rule": "允许的直接传播",
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "STATE_CHANGE",
+          "point": {
+            "runId": "a67e34b9-8acc-46b4-adbe-2b16a2d5e979",
+            "sequence": 28,
+            "tick": 2,
+            "version": 4
+          },
+          "cause": {
+            "runId": "a67e34b9-8acc-46b4-adbe-2b16a2d5e979",
+            "sequence": 11,
+            "tick": 1,
+            "version": 2
+          },
+          "receipt": {
+            "runId": "a67e34b9-8acc-46b4-adbe-2b16a2d5e979",
+            "sequence": 27,
+            "tick": 2,
+            "version": 3
+          },
+          "objects": [
+            {
+              "id": "c",
+              "name": "C",
+              "type": "PERSON",
+              "properties": {
+                "affected": "TRUE",
+                "blocked": "FALSE"
+              }
+            }
+          ],
+          "changes": [
+            {
+              "object": "c",
+              "name": "C",
+              "operation": "UPDATED",
+              "field": "properties.affected",
+              "before": "FALSE",
+              "after": "TRUE"
+            }
+          ],
+          "action": null,
+          "rule": "允许的直接传播",
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "RULE_ACTION_SCHEDULED",
+          "point": {
+            "runId": "a67e34b9-8acc-46b4-adbe-2b16a2d5e979",
+            "sequence": 32,
+            "tick": 2,
+            "version": 4
+          },
+          "cause": {
+            "runId": "a67e34b9-8acc-46b4-adbe-2b16a2d5e979",
+            "sequence": 22,
+            "tick": 2,
+            "version": 3
+          },
+          "receipt": null,
+          "objects": [],
+          "changes": [],
+          "action": null,
+          "rule": "允许的直接传播",
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "DOMAIN_EVENT_PROCESSED",
+          "point": {
+            "runId": "a67e34b9-8acc-46b4-adbe-2b16a2d5e979",
+            "sequence": 33,
+            "tick": 2,
+            "version": 4
+          },
+          "cause": null,
+          "receipt": null,
+          "objects": [],
+          "changes": [],
+          "action": null,
+          "rule": null,
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "DOMAIN_EVENT_PROCESSED",
+          "point": {
+            "runId": "a67e34b9-8acc-46b4-adbe-2b16a2d5e979",
+            "sequence": 35,
+            "tick": 2,
+            "version": 4
+          },
+          "cause": null,
+          "receipt": null,
+          "objects": [],
+          "changes": [],
+          "action": null,
+          "rule": null,
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "ACTION_PROPOSED",
+          "point": {
+            "runId": "a67e34b9-8acc-46b4-adbe-2b16a2d5e979",
+            "sequence": 38,
+            "tick": 3,
+            "version": 4
+          },
+          "cause": {
+            "runId": "a67e34b9-8acc-46b4-adbe-2b16a2d5e979",
+            "sequence": 22,
+            "tick": 2,
+            "version": 3
+          },
+          "receipt": null,
+          "objects": [
+            {
+              "id": "d",
+              "name": "D",
+              "type": "PERSON",
+              "properties": {
+                "affected": "FALSE",
+                "blocked": "FALSE"
+              }
+            }
+          ],
+          "changes": [],
+          "action": {
+            "code": "EXPOSE",
+            "nameZh": "EXPOSE",
+            "nameEn": "EXPOSE",
+            "origin": "SYSTEM_RULE",
+            "result": "ACTION_ACCEPTED"
+          },
+          "rule": "允许的直接传播",
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "ACTION_ACCEPTED",
+          "point": {
+            "runId": "a67e34b9-8acc-46b4-adbe-2b16a2d5e979",
+            "sequence": 39,
+            "tick": 3,
+            "version": 4
+          },
+          "cause": {
+            "runId": "a67e34b9-8acc-46b4-adbe-2b16a2d5e979",
+            "sequence": 22,
+            "tick": 2,
+            "version": 3
+          },
+          "receipt": null,
+          "objects": [
+            {
+              "id": "d",
+              "name": "D",
+              "type": "PERSON",
+              "properties": {
+                "affected": "FALSE",
+                "blocked": "FALSE"
+              }
+            }
+          ],
+          "changes": [],
+          "action": {
+            "code": "EXPOSE",
+            "nameZh": "EXPOSE",
+            "nameEn": "EXPOSE",
+            "origin": "SYSTEM_RULE",
+            "result": "ACTION_ACCEPTED"
+          },
+          "rule": "允许的直接传播",
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "STATE_CHANGE",
+          "point": {
+            "runId": "a67e34b9-8acc-46b4-adbe-2b16a2d5e979",
+            "sequence": 40,
+            "tick": 3,
+            "version": 5
+          },
+          "cause": {
+            "runId": "a67e34b9-8acc-46b4-adbe-2b16a2d5e979",
+            "sequence": 22,
+            "tick": 2,
+            "version": 3
+          },
+          "receipt": {
+            "runId": "a67e34b9-8acc-46b4-adbe-2b16a2d5e979",
+            "sequence": 39,
+            "tick": 3,
+            "version": 4
+          },
+          "objects": [
+            {
+              "id": "d",
+              "name": "D",
+              "type": "PERSON",
+              "properties": {
+                "affected": "TRUE",
+                "blocked": "FALSE"
+              }
+            }
+          ],
+          "changes": [
+            {
+              "object": "d",
+              "name": "D",
+              "operation": "UPDATED",
+              "field": "properties.affected",
+              "before": "FALSE",
+              "after": "TRUE"
+            }
+          ],
+          "action": null,
+          "rule": "允许的直接传播",
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "DOMAIN_EVENT_PROCESSED",
+          "point": {
+            "runId": "a67e34b9-8acc-46b4-adbe-2b16a2d5e979",
+            "sequence": 44,
+            "tick": 3,
+            "version": 5
+          },
+          "cause": null,
+          "receipt": null,
+          "objects": [],
+          "changes": [],
+          "action": null,
+          "rule": null,
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        }
+      ],
+      "evaluation": {
+        "status": "CRITERIA_NOT_MET",
+        "legacy": "NO_CONDITIONS",
+        "termination": "HORIZON_REACHED",
+        "revision": 1,
+        "metricRevisions": {
+          "affected": 1
+        },
+        "observation": {
+          "runId": "a67e34b9-8acc-46b4-adbe-2b16a2d5e979",
+          "sequence": 47,
+          "tick": 4,
+          "version": 5
+        },
+        "values": [
+          {
+            "metricId": "affected",
+            "name": "实际曾受影响对象数",
+            "group": "",
+            "unit": "objects",
+            "status": "VALUE",
+            "value": "4",
+            "observed": 4,
+            "eligible": 4,
+            "missing": 0,
+            "importDelta": null,
+            "actionDelta": null
+          }
+        ],
+        "references": [
+          {
+            "runId": "a67e34b9-8acc-46b4-adbe-2b16a2d5e979",
+            "sequence": 11,
+            "tick": 1,
+            "version": 2,
+            "kind": "ACTION"
+          },
+          {
+            "runId": "a67e34b9-8acc-46b4-adbe-2b16a2d5e979",
+            "sequence": 22,
+            "tick": 2,
+            "version": 3,
+            "kind": "ACTION"
+          },
+          {
+            "runId": "a67e34b9-8acc-46b4-adbe-2b16a2d5e979",
+            "sequence": 28,
+            "tick": 2,
+            "version": 4,
+            "kind": "ACTION"
+          },
+          {
+            "runId": "a67e34b9-8acc-46b4-adbe-2b16a2d5e979",
+            "sequence": 40,
+            "tick": 3,
+            "version": 5,
+            "kind": "ACTION"
+          },
+          {
+            "runId": "a67e34b9-8acc-46b4-adbe-2b16a2d5e979",
+            "sequence": 47,
+            "tick": 4,
+            "version": 5,
+            "kind": "OBSERVATION"
+          }
+        ],
+        "pendingWork": 0
+      },
+      "remaining": [],
+      "followups": [],
+      "limits": [
+        "AUTHORIZED_SIMULATION",
+        "REAL_WORLD_CALIBRATION_NOT_ESTABLISHED"
+      ]
+    },
+    {
+      "point": {
+        "runId": "9b1ff7c5-4318-40f5-927d-2a71a0769375",
+        "sequence": 25,
+        "tick": 4,
+        "version": 3
+      },
+      "baseline": {
+        "runId": "9b1ff7c5-4318-40f5-927d-2a71a0769375",
+        "sequence": 0,
+        "tick": 0,
+        "version": 1
+      },
+      "cut": {
+        "parent": "1fb10f1f-764f-4a92-b346-a0c980c78f5e",
+        "sequence": 6
+      },
+      "objective": "控制哪一个传播节点，可以最大程度减少传播范围？",
+      "goal": null,
+      "runtimeStatus": "COMPLETED",
+      "initial": [
+        {
+          "id": "f",
+          "name": "F",
+          "type": "PERSON",
+          "properties": {
+            "affected": "TRUE",
+            "blocked": "FALSE"
+          }
+        },
+        {
+          "id": "a",
+          "name": "A",
+          "type": "PERSON",
+          "properties": {
+            "affected": "FALSE",
+            "blocked": "FALSE"
+          }
+        },
+        {
+          "id": "b",
+          "name": "B",
+          "type": "PERSON",
+          "properties": {
+            "affected": "FALSE",
+            "blocked": "FALSE"
+          }
+        },
+        {
+          "id": "c",
+          "name": "C",
+          "type": "PERSON",
+          "properties": {
+            "affected": "FALSE",
+            "blocked": "FALSE"
+          }
+        },
+        {
+          "id": "d",
+          "name": "D",
+          "type": "PERSON",
+          "properties": {
+            "affected": "FALSE",
+            "blocked": "FALSE"
+          }
+        }
+      ],
+      "links": [
+        {
+          "id": "fa",
+          "from": "f",
+          "to": "a",
+          "type": "PROPAGATES_TO",
+          "enabled": true
+        },
+        {
+          "id": "ab",
+          "from": "a",
+          "to": "b",
+          "type": "PROPAGATES_TO",
+          "enabled": true
+        },
+        {
+          "id": "ac",
+          "from": "a",
+          "to": "c",
+          "type": "PROPAGATES_TO",
+          "enabled": true
+        },
+        {
+          "id": "bd",
+          "from": "b",
+          "to": "d",
+          "type": "PROPAGATES_TO",
+          "enabled": true
+        },
+        {
+          "id": "cd",
+          "from": "c",
+          "to": "d",
+          "type": "PROPAGATES_TO",
+          "enabled": true
+        }
+      ],
+      "facts": [
+        {
+          "kind": "ACTION_PROPOSED",
+          "point": {
+            "runId": "9b1ff7c5-4318-40f5-927d-2a71a0769375",
+            "sequence": 5,
+            "tick": 0,
+            "version": 1
+          },
+          "cause": null,
+          "receipt": null,
+          "objects": [
+            {
+              "id": "a",
+              "name": "A",
+              "type": "PERSON",
+              "properties": {
+                "affected": "FALSE",
+                "blocked": "FALSE"
+              }
+            }
+          ],
+          "changes": [],
+          "action": {
+            "code": "BLOCK_FORWARDING",
+            "nameZh": "BLOCK_FORWARDING",
+            "nameEn": "BLOCK_FORWARDING",
+            "origin": "USER_INTERVENTION",
+            "result": "ACTION_ACCEPTED"
+          },
+          "rule": null,
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "ACTION_ACCEPTED",
+          "point": {
+            "runId": "9b1ff7c5-4318-40f5-927d-2a71a0769375",
+            "sequence": 6,
+            "tick": 0,
+            "version": 1
+          },
+          "cause": null,
+          "receipt": null,
+          "objects": [
+            {
+              "id": "a",
+              "name": "A",
+              "type": "PERSON",
+              "properties": {
+                "affected": "FALSE",
+                "blocked": "FALSE"
+              }
+            }
+          ],
+          "changes": [],
+          "action": {
+            "code": "BLOCK_FORWARDING",
+            "nameZh": "BLOCK_FORWARDING",
+            "nameEn": "BLOCK_FORWARDING",
+            "origin": "USER_INTERVENTION",
+            "result": "ACTION_ACCEPTED"
+          },
+          "rule": null,
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "STATE_CHANGE",
+          "point": {
+            "runId": "9b1ff7c5-4318-40f5-927d-2a71a0769375",
+            "sequence": 7,
+            "tick": 0,
+            "version": 2
+          },
+          "cause": null,
+          "receipt": {
+            "runId": "9b1ff7c5-4318-40f5-927d-2a71a0769375",
+            "sequence": 6,
+            "tick": 0,
+            "version": 1
+          },
+          "objects": [
+            {
+              "id": "a",
+              "name": "A",
+              "type": "PERSON",
+              "properties": {
+                "affected": "FALSE",
+                "blocked": "TRUE"
+              }
+            }
+          ],
+          "changes": [
+            {
+              "object": "a",
+              "name": "A",
+              "operation": "UPDATED",
+              "field": "properties.blocked",
+              "before": "FALSE",
+              "after": "TRUE"
+            }
+          ],
+          "action": null,
+          "rule": null,
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "RULE_ACTION_SCHEDULED",
+          "point": {
+            "runId": "9b1ff7c5-4318-40f5-927d-2a71a0769375",
+            "sequence": 10,
+            "tick": 0,
+            "version": 2
+          },
+          "cause": {
+            "runId": "1fb10f1f-764f-4a92-b346-a0c980c78f5e",
+            "sequence": 5,
+            "tick": 0,
+            "version": 1
+          },
+          "receipt": null,
+          "objects": [],
+          "changes": [],
+          "action": null,
+          "rule": "允许的直接传播",
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "DOMAIN_EVENT_PROCESSED",
+          "point": {
+            "runId": "9b1ff7c5-4318-40f5-927d-2a71a0769375",
+            "sequence": 11,
+            "tick": 0,
+            "version": 2
+          },
+          "cause": null,
+          "receipt": null,
+          "objects": [],
+          "changes": [],
+          "action": null,
+          "rule": null,
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "DOMAIN_EVENT_PROCESSED",
+          "point": {
+            "runId": "9b1ff7c5-4318-40f5-927d-2a71a0769375",
+            "sequence": 13,
+            "tick": 0,
+            "version": 2
+          },
+          "cause": null,
+          "receipt": null,
+          "objects": [],
+          "changes": [],
+          "action": null,
+          "rule": null,
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "ACTION_PROPOSED",
+          "point": {
+            "runId": "9b1ff7c5-4318-40f5-927d-2a71a0769375",
+            "sequence": 16,
+            "tick": 1,
+            "version": 2
+          },
+          "cause": {
+            "runId": "1fb10f1f-764f-4a92-b346-a0c980c78f5e",
+            "sequence": 5,
+            "tick": 0,
+            "version": 1
+          },
+          "receipt": null,
+          "objects": [
+            {
+              "id": "a",
+              "name": "A",
+              "type": "PERSON",
+              "properties": {
+                "affected": "FALSE",
+                "blocked": "TRUE"
+              }
+            }
+          ],
+          "changes": [],
+          "action": {
+            "code": "EXPOSE",
+            "nameZh": "EXPOSE",
+            "nameEn": "EXPOSE",
+            "origin": "SYSTEM_RULE",
+            "result": "ACTION_ACCEPTED"
+          },
+          "rule": "允许的直接传播",
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "ACTION_ACCEPTED",
+          "point": {
+            "runId": "9b1ff7c5-4318-40f5-927d-2a71a0769375",
+            "sequence": 17,
+            "tick": 1,
+            "version": 2
+          },
+          "cause": {
+            "runId": "1fb10f1f-764f-4a92-b346-a0c980c78f5e",
+            "sequence": 5,
+            "tick": 0,
+            "version": 1
+          },
+          "receipt": null,
+          "objects": [
+            {
+              "id": "a",
+              "name": "A",
+              "type": "PERSON",
+              "properties": {
+                "affected": "FALSE",
+                "blocked": "TRUE"
+              }
+            }
+          ],
+          "changes": [],
+          "action": {
+            "code": "EXPOSE",
+            "nameZh": "EXPOSE",
+            "nameEn": "EXPOSE",
+            "origin": "SYSTEM_RULE",
+            "result": "ACTION_ACCEPTED"
+          },
+          "rule": "允许的直接传播",
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "STATE_CHANGE",
+          "point": {
+            "runId": "9b1ff7c5-4318-40f5-927d-2a71a0769375",
+            "sequence": 18,
+            "tick": 1,
+            "version": 3
+          },
+          "cause": {
+            "runId": "1fb10f1f-764f-4a92-b346-a0c980c78f5e",
+            "sequence": 5,
+            "tick": 0,
+            "version": 1
+          },
+          "receipt": {
+            "runId": "9b1ff7c5-4318-40f5-927d-2a71a0769375",
+            "sequence": 17,
+            "tick": 1,
+            "version": 2
+          },
+          "objects": [
+            {
+              "id": "a",
+              "name": "A",
+              "type": "PERSON",
+              "properties": {
+                "affected": "TRUE",
+                "blocked": "TRUE"
+              }
+            }
+          ],
+          "changes": [
+            {
+              "object": "a",
+              "name": "A",
+              "operation": "UPDATED",
+              "field": "properties.affected",
+              "before": "FALSE",
+              "after": "TRUE"
+            }
+          ],
+          "action": null,
+          "rule": "允许的直接传播",
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "DOMAIN_EVENT_PROCESSED",
+          "point": {
+            "runId": "9b1ff7c5-4318-40f5-927d-2a71a0769375",
+            "sequence": 22,
+            "tick": 1,
+            "version": 3
+          },
+          "cause": null,
+          "receipt": null,
+          "objects": [],
+          "changes": [],
+          "action": null,
+          "rule": null,
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        }
+      ],
+      "evaluation": {
+        "status": "CRITERIA_MET",
+        "legacy": "NO_CONDITIONS",
+        "termination": "HORIZON_REACHED",
+        "revision": 1,
+        "metricRevisions": {
+          "affected": 1
+        },
+        "observation": {
+          "runId": "9b1ff7c5-4318-40f5-927d-2a71a0769375",
+          "sequence": 25,
+          "tick": 4,
+          "version": 3
+        },
+        "values": [
+          {
+            "metricId": "affected",
+            "name": "实际曾受影响对象数",
+            "group": "",
+            "unit": "objects",
+            "status": "VALUE",
+            "value": "1",
+            "observed": 1,
+            "eligible": 4,
+            "missing": 0,
+            "importDelta": null,
+            "actionDelta": null
+          }
+        ],
+        "references": [
+          {
+            "runId": "9b1ff7c5-4318-40f5-927d-2a71a0769375",
+            "sequence": 7,
+            "tick": 0,
+            "version": 2,
+            "kind": "ACTION"
+          },
+          {
+            "runId": "9b1ff7c5-4318-40f5-927d-2a71a0769375",
+            "sequence": 18,
+            "tick": 1,
+            "version": 3,
+            "kind": "ACTION"
+          },
+          {
+            "runId": "9b1ff7c5-4318-40f5-927d-2a71a0769375",
+            "sequence": 25,
+            "tick": 4,
+            "version": 3,
+            "kind": "OBSERVATION"
+          }
+        ],
+        "pendingWork": 0
+      },
+      "remaining": [],
+      "followups": [],
+      "limits": [
+        "AUTHORIZED_SIMULATION",
+        "REAL_WORLD_CALIBRATION_NOT_ESTABLISHED"
+      ]
+    },
+    {
+      "point": {
+        "runId": "ac6ba3c5-fe70-4684-89ae-e5de521672c5",
+        "sequence": 54,
+        "tick": 4,
+        "version": 6
+      },
+      "baseline": {
+        "runId": "ac6ba3c5-fe70-4684-89ae-e5de521672c5",
+        "sequence": 0,
+        "tick": 0,
+        "version": 1
+      },
+      "cut": {
+        "parent": "1fb10f1f-764f-4a92-b346-a0c980c78f5e",
+        "sequence": 6
+      },
+      "objective": "控制哪一个传播节点，可以最大程度减少传播范围？",
+      "goal": null,
+      "runtimeStatus": "COMPLETED",
+      "initial": [
+        {
+          "id": "f",
+          "name": "F",
+          "type": "PERSON",
+          "properties": {
+            "affected": "TRUE",
+            "blocked": "FALSE"
+          }
+        },
+        {
+          "id": "a",
+          "name": "A",
+          "type": "PERSON",
+          "properties": {
+            "affected": "FALSE",
+            "blocked": "FALSE"
+          }
+        },
+        {
+          "id": "b",
+          "name": "B",
+          "type": "PERSON",
+          "properties": {
+            "affected": "FALSE",
+            "blocked": "FALSE"
+          }
+        },
+        {
+          "id": "c",
+          "name": "C",
+          "type": "PERSON",
+          "properties": {
+            "affected": "FALSE",
+            "blocked": "FALSE"
+          }
+        },
+        {
+          "id": "d",
+          "name": "D",
+          "type": "PERSON",
+          "properties": {
+            "affected": "FALSE",
+            "blocked": "FALSE"
+          }
+        }
+      ],
+      "links": [
+        {
+          "id": "fa",
+          "from": "f",
+          "to": "a",
+          "type": "PROPAGATES_TO",
+          "enabled": true
+        },
+        {
+          "id": "ab",
+          "from": "a",
+          "to": "b",
+          "type": "PROPAGATES_TO",
+          "enabled": true
+        },
+        {
+          "id": "ac",
+          "from": "a",
+          "to": "c",
+          "type": "PROPAGATES_TO",
+          "enabled": true
+        },
+        {
+          "id": "bd",
+          "from": "b",
+          "to": "d",
+          "type": "PROPAGATES_TO",
+          "enabled": true
+        },
+        {
+          "id": "cd",
+          "from": "c",
+          "to": "d",
+          "type": "PROPAGATES_TO",
+          "enabled": true
+        }
+      ],
+      "facts": [
+        {
+          "kind": "ACTION_PROPOSED",
+          "point": {
+            "runId": "ac6ba3c5-fe70-4684-89ae-e5de521672c5",
+            "sequence": 5,
+            "tick": 0,
+            "version": 1
+          },
+          "cause": null,
+          "receipt": null,
+          "objects": [
+            {
+              "id": "b",
+              "name": "B",
+              "type": "PERSON",
+              "properties": {
+                "affected": "FALSE",
+                "blocked": "FALSE"
+              }
+            }
+          ],
+          "changes": [],
+          "action": {
+            "code": "BLOCK_FORWARDING",
+            "nameZh": "BLOCK_FORWARDING",
+            "nameEn": "BLOCK_FORWARDING",
+            "origin": "USER_INTERVENTION",
+            "result": "ACTION_ACCEPTED"
+          },
+          "rule": null,
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "ACTION_ACCEPTED",
+          "point": {
+            "runId": "ac6ba3c5-fe70-4684-89ae-e5de521672c5",
+            "sequence": 6,
+            "tick": 0,
+            "version": 1
+          },
+          "cause": null,
+          "receipt": null,
+          "objects": [
+            {
+              "id": "b",
+              "name": "B",
+              "type": "PERSON",
+              "properties": {
+                "affected": "FALSE",
+                "blocked": "FALSE"
+              }
+            }
+          ],
+          "changes": [],
+          "action": {
+            "code": "BLOCK_FORWARDING",
+            "nameZh": "BLOCK_FORWARDING",
+            "nameEn": "BLOCK_FORWARDING",
+            "origin": "USER_INTERVENTION",
+            "result": "ACTION_ACCEPTED"
+          },
+          "rule": null,
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "STATE_CHANGE",
+          "point": {
+            "runId": "ac6ba3c5-fe70-4684-89ae-e5de521672c5",
+            "sequence": 7,
+            "tick": 0,
+            "version": 2
+          },
+          "cause": null,
+          "receipt": {
+            "runId": "ac6ba3c5-fe70-4684-89ae-e5de521672c5",
+            "sequence": 6,
+            "tick": 0,
+            "version": 1
+          },
+          "objects": [
+            {
+              "id": "b",
+              "name": "B",
+              "type": "PERSON",
+              "properties": {
+                "affected": "FALSE",
+                "blocked": "TRUE"
+              }
+            }
+          ],
+          "changes": [
+            {
+              "object": "b",
+              "name": "B",
+              "operation": "UPDATED",
+              "field": "properties.blocked",
+              "before": "FALSE",
+              "after": "TRUE"
+            }
+          ],
+          "action": null,
+          "rule": null,
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "RULE_ACTION_SCHEDULED",
+          "point": {
+            "runId": "ac6ba3c5-fe70-4684-89ae-e5de521672c5",
+            "sequence": 10,
+            "tick": 0,
+            "version": 2
+          },
+          "cause": {
+            "runId": "1fb10f1f-764f-4a92-b346-a0c980c78f5e",
+            "sequence": 5,
+            "tick": 0,
+            "version": 1
+          },
+          "receipt": null,
+          "objects": [],
+          "changes": [],
+          "action": null,
+          "rule": "允许的直接传播",
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "DOMAIN_EVENT_PROCESSED",
+          "point": {
+            "runId": "ac6ba3c5-fe70-4684-89ae-e5de521672c5",
+            "sequence": 11,
+            "tick": 0,
+            "version": 2
+          },
+          "cause": null,
+          "receipt": null,
+          "objects": [],
+          "changes": [],
+          "action": null,
+          "rule": null,
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "DOMAIN_EVENT_PROCESSED",
+          "point": {
+            "runId": "ac6ba3c5-fe70-4684-89ae-e5de521672c5",
+            "sequence": 13,
+            "tick": 0,
+            "version": 2
+          },
+          "cause": null,
+          "receipt": null,
+          "objects": [],
+          "changes": [],
+          "action": null,
+          "rule": null,
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "ACTION_PROPOSED",
+          "point": {
+            "runId": "ac6ba3c5-fe70-4684-89ae-e5de521672c5",
+            "sequence": 16,
+            "tick": 1,
+            "version": 2
+          },
+          "cause": {
+            "runId": "1fb10f1f-764f-4a92-b346-a0c980c78f5e",
+            "sequence": 5,
+            "tick": 0,
+            "version": 1
+          },
+          "receipt": null,
+          "objects": [
+            {
+              "id": "a",
+              "name": "A",
+              "type": "PERSON",
+              "properties": {
+                "affected": "FALSE",
+                "blocked": "FALSE"
+              }
+            }
+          ],
+          "changes": [],
+          "action": {
+            "code": "EXPOSE",
+            "nameZh": "EXPOSE",
+            "nameEn": "EXPOSE",
+            "origin": "SYSTEM_RULE",
+            "result": "ACTION_ACCEPTED"
+          },
+          "rule": "允许的直接传播",
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "ACTION_ACCEPTED",
+          "point": {
+            "runId": "ac6ba3c5-fe70-4684-89ae-e5de521672c5",
+            "sequence": 17,
+            "tick": 1,
+            "version": 2
+          },
+          "cause": {
+            "runId": "1fb10f1f-764f-4a92-b346-a0c980c78f5e",
+            "sequence": 5,
+            "tick": 0,
+            "version": 1
+          },
+          "receipt": null,
+          "objects": [
+            {
+              "id": "a",
+              "name": "A",
+              "type": "PERSON",
+              "properties": {
+                "affected": "FALSE",
+                "blocked": "FALSE"
+              }
+            }
+          ],
+          "changes": [],
+          "action": {
+            "code": "EXPOSE",
+            "nameZh": "EXPOSE",
+            "nameEn": "EXPOSE",
+            "origin": "SYSTEM_RULE",
+            "result": "ACTION_ACCEPTED"
+          },
+          "rule": "允许的直接传播",
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "STATE_CHANGE",
+          "point": {
+            "runId": "ac6ba3c5-fe70-4684-89ae-e5de521672c5",
+            "sequence": 18,
+            "tick": 1,
+            "version": 3
+          },
+          "cause": {
+            "runId": "1fb10f1f-764f-4a92-b346-a0c980c78f5e",
+            "sequence": 5,
+            "tick": 0,
+            "version": 1
+          },
+          "receipt": {
+            "runId": "ac6ba3c5-fe70-4684-89ae-e5de521672c5",
+            "sequence": 17,
+            "tick": 1,
+            "version": 2
+          },
+          "objects": [
+            {
+              "id": "a",
+              "name": "A",
+              "type": "PERSON",
+              "properties": {
+                "affected": "TRUE",
+                "blocked": "FALSE"
+              }
+            }
+          ],
+          "changes": [
+            {
+              "object": "a",
+              "name": "A",
+              "operation": "UPDATED",
+              "field": "properties.affected",
+              "before": "FALSE",
+              "after": "TRUE"
+            }
+          ],
+          "action": null,
+          "rule": "允许的直接传播",
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "RULE_ACTION_SCHEDULED",
+          "point": {
+            "runId": "ac6ba3c5-fe70-4684-89ae-e5de521672c5",
+            "sequence": 22,
+            "tick": 1,
+            "version": 3
+          },
+          "cause": {
+            "runId": "ac6ba3c5-fe70-4684-89ae-e5de521672c5",
+            "sequence": 18,
+            "tick": 1,
+            "version": 3
+          },
+          "receipt": null,
+          "objects": [],
+          "changes": [],
+          "action": null,
+          "rule": "允许的直接传播",
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "RULE_ACTION_SCHEDULED",
+          "point": {
+            "runId": "ac6ba3c5-fe70-4684-89ae-e5de521672c5",
+            "sequence": 23,
+            "tick": 1,
+            "version": 3
+          },
+          "cause": {
+            "runId": "ac6ba3c5-fe70-4684-89ae-e5de521672c5",
+            "sequence": 18,
+            "tick": 1,
+            "version": 3
+          },
+          "receipt": null,
+          "objects": [],
+          "changes": [],
+          "action": null,
+          "rule": "允许的直接传播",
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "DOMAIN_EVENT_PROCESSED",
+          "point": {
+            "runId": "ac6ba3c5-fe70-4684-89ae-e5de521672c5",
+            "sequence": 24,
+            "tick": 1,
+            "version": 3
+          },
+          "cause": null,
+          "receipt": null,
+          "objects": [],
+          "changes": [],
+          "action": null,
+          "rule": null,
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "ACTION_PROPOSED",
+          "point": {
+            "runId": "ac6ba3c5-fe70-4684-89ae-e5de521672c5",
+            "sequence": 27,
+            "tick": 2,
+            "version": 3
+          },
+          "cause": {
+            "runId": "ac6ba3c5-fe70-4684-89ae-e5de521672c5",
+            "sequence": 18,
+            "tick": 1,
+            "version": 3
+          },
+          "receipt": null,
+          "objects": [
+            {
+              "id": "b",
+              "name": "B",
+              "type": "PERSON",
+              "properties": {
+                "affected": "FALSE",
+                "blocked": "TRUE"
+              }
+            }
+          ],
+          "changes": [],
+          "action": {
+            "code": "EXPOSE",
+            "nameZh": "EXPOSE",
+            "nameEn": "EXPOSE",
+            "origin": "SYSTEM_RULE",
+            "result": "ACTION_ACCEPTED"
+          },
+          "rule": "允许的直接传播",
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "ACTION_ACCEPTED",
+          "point": {
+            "runId": "ac6ba3c5-fe70-4684-89ae-e5de521672c5",
+            "sequence": 28,
+            "tick": 2,
+            "version": 3
+          },
+          "cause": {
+            "runId": "ac6ba3c5-fe70-4684-89ae-e5de521672c5",
+            "sequence": 18,
+            "tick": 1,
+            "version": 3
+          },
+          "receipt": null,
+          "objects": [
+            {
+              "id": "b",
+              "name": "B",
+              "type": "PERSON",
+              "properties": {
+                "affected": "FALSE",
+                "blocked": "TRUE"
+              }
+            }
+          ],
+          "changes": [],
+          "action": {
+            "code": "EXPOSE",
+            "nameZh": "EXPOSE",
+            "nameEn": "EXPOSE",
+            "origin": "SYSTEM_RULE",
+            "result": "ACTION_ACCEPTED"
+          },
+          "rule": "允许的直接传播",
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "STATE_CHANGE",
+          "point": {
+            "runId": "ac6ba3c5-fe70-4684-89ae-e5de521672c5",
+            "sequence": 29,
+            "tick": 2,
+            "version": 4
+          },
+          "cause": {
+            "runId": "ac6ba3c5-fe70-4684-89ae-e5de521672c5",
+            "sequence": 18,
+            "tick": 1,
+            "version": 3
+          },
+          "receipt": {
+            "runId": "ac6ba3c5-fe70-4684-89ae-e5de521672c5",
+            "sequence": 28,
+            "tick": 2,
+            "version": 3
+          },
+          "objects": [
+            {
+              "id": "b",
+              "name": "B",
+              "type": "PERSON",
+              "properties": {
+                "affected": "TRUE",
+                "blocked": "TRUE"
+              }
+            }
+          ],
+          "changes": [
+            {
+              "object": "b",
+              "name": "B",
+              "operation": "UPDATED",
+              "field": "properties.affected",
+              "before": "FALSE",
+              "after": "TRUE"
+            }
+          ],
+          "action": null,
+          "rule": "允许的直接传播",
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "ACTION_PROPOSED",
+          "point": {
+            "runId": "ac6ba3c5-fe70-4684-89ae-e5de521672c5",
+            "sequence": 33,
+            "tick": 2,
+            "version": 4
+          },
+          "cause": {
+            "runId": "ac6ba3c5-fe70-4684-89ae-e5de521672c5",
+            "sequence": 18,
+            "tick": 1,
+            "version": 3
+          },
+          "receipt": null,
+          "objects": [
+            {
+              "id": "c",
+              "name": "C",
+              "type": "PERSON",
+              "properties": {
+                "affected": "FALSE",
+                "blocked": "FALSE"
+              }
+            }
+          ],
+          "changes": [],
+          "action": {
+            "code": "EXPOSE",
+            "nameZh": "EXPOSE",
+            "nameEn": "EXPOSE",
+            "origin": "SYSTEM_RULE",
+            "result": "ACTION_ACCEPTED"
+          },
+          "rule": "允许的直接传播",
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "ACTION_ACCEPTED",
+          "point": {
+            "runId": "ac6ba3c5-fe70-4684-89ae-e5de521672c5",
+            "sequence": 34,
+            "tick": 2,
+            "version": 4
+          },
+          "cause": {
+            "runId": "ac6ba3c5-fe70-4684-89ae-e5de521672c5",
+            "sequence": 18,
+            "tick": 1,
+            "version": 3
+          },
+          "receipt": null,
+          "objects": [
+            {
+              "id": "c",
+              "name": "C",
+              "type": "PERSON",
+              "properties": {
+                "affected": "FALSE",
+                "blocked": "FALSE"
+              }
+            }
+          ],
+          "changes": [],
+          "action": {
+            "code": "EXPOSE",
+            "nameZh": "EXPOSE",
+            "nameEn": "EXPOSE",
+            "origin": "SYSTEM_RULE",
+            "result": "ACTION_ACCEPTED"
+          },
+          "rule": "允许的直接传播",
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "STATE_CHANGE",
+          "point": {
+            "runId": "ac6ba3c5-fe70-4684-89ae-e5de521672c5",
+            "sequence": 35,
+            "tick": 2,
+            "version": 5
+          },
+          "cause": {
+            "runId": "ac6ba3c5-fe70-4684-89ae-e5de521672c5",
+            "sequence": 18,
+            "tick": 1,
+            "version": 3
+          },
+          "receipt": {
+            "runId": "ac6ba3c5-fe70-4684-89ae-e5de521672c5",
+            "sequence": 34,
+            "tick": 2,
+            "version": 4
+          },
+          "objects": [
+            {
+              "id": "c",
+              "name": "C",
+              "type": "PERSON",
+              "properties": {
+                "affected": "TRUE",
+                "blocked": "FALSE"
+              }
+            }
+          ],
+          "changes": [
+            {
+              "object": "c",
+              "name": "C",
+              "operation": "UPDATED",
+              "field": "properties.affected",
+              "before": "FALSE",
+              "after": "TRUE"
+            }
+          ],
+          "action": null,
+          "rule": "允许的直接传播",
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "DOMAIN_EVENT_PROCESSED",
+          "point": {
+            "runId": "ac6ba3c5-fe70-4684-89ae-e5de521672c5",
+            "sequence": 39,
+            "tick": 2,
+            "version": 5
+          },
+          "cause": null,
+          "receipt": null,
+          "objects": [],
+          "changes": [],
+          "action": null,
+          "rule": null,
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "RULE_ACTION_SCHEDULED",
+          "point": {
+            "runId": "ac6ba3c5-fe70-4684-89ae-e5de521672c5",
+            "sequence": 41,
+            "tick": 2,
+            "version": 5
+          },
+          "cause": {
+            "runId": "ac6ba3c5-fe70-4684-89ae-e5de521672c5",
+            "sequence": 35,
+            "tick": 2,
+            "version": 5
+          },
+          "receipt": null,
+          "objects": [],
+          "changes": [],
+          "action": null,
+          "rule": "允许的直接传播",
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "DOMAIN_EVENT_PROCESSED",
+          "point": {
+            "runId": "ac6ba3c5-fe70-4684-89ae-e5de521672c5",
+            "sequence": 42,
+            "tick": 2,
+            "version": 5
+          },
+          "cause": null,
+          "receipt": null,
+          "objects": [],
+          "changes": [],
+          "action": null,
+          "rule": null,
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "ACTION_PROPOSED",
+          "point": {
+            "runId": "ac6ba3c5-fe70-4684-89ae-e5de521672c5",
+            "sequence": 45,
+            "tick": 3,
+            "version": 5
+          },
+          "cause": {
+            "runId": "ac6ba3c5-fe70-4684-89ae-e5de521672c5",
+            "sequence": 35,
+            "tick": 2,
+            "version": 5
+          },
+          "receipt": null,
+          "objects": [
+            {
+              "id": "d",
+              "name": "D",
+              "type": "PERSON",
+              "properties": {
+                "affected": "FALSE",
+                "blocked": "FALSE"
+              }
+            }
+          ],
+          "changes": [],
+          "action": {
+            "code": "EXPOSE",
+            "nameZh": "EXPOSE",
+            "nameEn": "EXPOSE",
+            "origin": "SYSTEM_RULE",
+            "result": "ACTION_ACCEPTED"
+          },
+          "rule": "允许的直接传播",
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "ACTION_ACCEPTED",
+          "point": {
+            "runId": "ac6ba3c5-fe70-4684-89ae-e5de521672c5",
+            "sequence": 46,
+            "tick": 3,
+            "version": 5
+          },
+          "cause": {
+            "runId": "ac6ba3c5-fe70-4684-89ae-e5de521672c5",
+            "sequence": 35,
+            "tick": 2,
+            "version": 5
+          },
+          "receipt": null,
+          "objects": [
+            {
+              "id": "d",
+              "name": "D",
+              "type": "PERSON",
+              "properties": {
+                "affected": "FALSE",
+                "blocked": "FALSE"
+              }
+            }
+          ],
+          "changes": [],
+          "action": {
+            "code": "EXPOSE",
+            "nameZh": "EXPOSE",
+            "nameEn": "EXPOSE",
+            "origin": "SYSTEM_RULE",
+            "result": "ACTION_ACCEPTED"
+          },
+          "rule": "允许的直接传播",
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "STATE_CHANGE",
+          "point": {
+            "runId": "ac6ba3c5-fe70-4684-89ae-e5de521672c5",
+            "sequence": 47,
+            "tick": 3,
+            "version": 6
+          },
+          "cause": {
+            "runId": "ac6ba3c5-fe70-4684-89ae-e5de521672c5",
+            "sequence": 35,
+            "tick": 2,
+            "version": 5
+          },
+          "receipt": {
+            "runId": "ac6ba3c5-fe70-4684-89ae-e5de521672c5",
+            "sequence": 46,
+            "tick": 3,
+            "version": 5
+          },
+          "objects": [
+            {
+              "id": "d",
+              "name": "D",
+              "type": "PERSON",
+              "properties": {
+                "affected": "TRUE",
+                "blocked": "FALSE"
+              }
+            }
+          ],
+          "changes": [
+            {
+              "object": "d",
+              "name": "D",
+              "operation": "UPDATED",
+              "field": "properties.affected",
+              "before": "FALSE",
+              "after": "TRUE"
+            }
+          ],
+          "action": null,
+          "rule": "允许的直接传播",
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "DOMAIN_EVENT_PROCESSED",
+          "point": {
+            "runId": "ac6ba3c5-fe70-4684-89ae-e5de521672c5",
+            "sequence": 51,
+            "tick": 3,
+            "version": 6
+          },
+          "cause": null,
+          "receipt": null,
+          "objects": [],
+          "changes": [],
+          "action": null,
+          "rule": null,
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        }
+      ],
+      "evaluation": {
+        "status": "CRITERIA_NOT_MET",
+        "legacy": "NO_CONDITIONS",
+        "termination": "HORIZON_REACHED",
+        "revision": 1,
+        "metricRevisions": {
+          "affected": 1
+        },
+        "observation": {
+          "runId": "ac6ba3c5-fe70-4684-89ae-e5de521672c5",
+          "sequence": 54,
+          "tick": 4,
+          "version": 6
+        },
+        "values": [
+          {
+            "metricId": "affected",
+            "name": "实际曾受影响对象数",
+            "group": "",
+            "unit": "objects",
+            "status": "VALUE",
+            "value": "4",
+            "observed": 4,
+            "eligible": 4,
+            "missing": 0,
+            "importDelta": null,
+            "actionDelta": null
+          }
+        ],
+        "references": [
+          {
+            "runId": "ac6ba3c5-fe70-4684-89ae-e5de521672c5",
+            "sequence": 7,
+            "tick": 0,
+            "version": 2,
+            "kind": "ACTION"
+          },
+          {
+            "runId": "ac6ba3c5-fe70-4684-89ae-e5de521672c5",
+            "sequence": 18,
+            "tick": 1,
+            "version": 3,
+            "kind": "ACTION"
+          },
+          {
+            "runId": "ac6ba3c5-fe70-4684-89ae-e5de521672c5",
+            "sequence": 29,
+            "tick": 2,
+            "version": 4,
+            "kind": "ACTION"
+          },
+          {
+            "runId": "ac6ba3c5-fe70-4684-89ae-e5de521672c5",
+            "sequence": 35,
+            "tick": 2,
+            "version": 5,
+            "kind": "ACTION"
+          },
+          {
+            "runId": "ac6ba3c5-fe70-4684-89ae-e5de521672c5",
+            "sequence": 47,
+            "tick": 3,
+            "version": 6,
+            "kind": "ACTION"
+          },
+          {
+            "runId": "ac6ba3c5-fe70-4684-89ae-e5de521672c5",
+            "sequence": 54,
+            "tick": 4,
+            "version": 6,
+            "kind": "OBSERVATION"
+          }
+        ],
+        "pendingWork": 0
+      },
+      "remaining": [],
+      "followups": [],
+      "limits": [
+        "AUTHORIZED_SIMULATION",
+        "REAL_WORLD_CALIBRATION_NOT_ESTABLISHED"
+      ]
+    },
+    {
+      "point": {
+        "runId": "2af22f12-7283-40d5-92f5-67cd76d9bf1b",
+        "sequence": 50,
+        "tick": 4,
+        "version": 5
+      },
+      "baseline": {
+        "runId": "2af22f12-7283-40d5-92f5-67cd76d9bf1b",
+        "sequence": 0,
+        "tick": 0,
+        "version": 1
+      },
+      "cut": {
+        "parent": "1fb10f1f-764f-4a92-b346-a0c980c78f5e",
+        "sequence": 6
+      },
+      "objective": "控制哪一个传播节点，可以最大程度减少传播范围？",
+      "goal": null,
+      "runtimeStatus": "COMPLETED",
+      "initial": [
+        {
+          "id": "f",
+          "name": "F",
+          "type": "PERSON",
+          "properties": {
+            "affected": "TRUE",
+            "blocked": "FALSE"
+          }
+        },
+        {
+          "id": "a",
+          "name": "A",
+          "type": "PERSON",
+          "properties": {
+            "affected": "FALSE",
+            "blocked": "FALSE"
+          }
+        },
+        {
+          "id": "b",
+          "name": "B",
+          "type": "PERSON",
+          "properties": {
+            "affected": "FALSE",
+            "blocked": "FALSE"
+          }
+        },
+        {
+          "id": "c",
+          "name": "C",
+          "type": "PERSON",
+          "properties": {
+            "affected": "FALSE",
+            "blocked": "FALSE"
+          }
+        },
+        {
+          "id": "d",
+          "name": "D",
+          "type": "PERSON",
+          "properties": {
+            "affected": "FALSE",
+            "blocked": "FALSE"
+          }
+        }
+      ],
+      "links": [
+        {
+          "id": "fa",
+          "from": "f",
+          "to": "a",
+          "type": "PROPAGATES_TO",
+          "enabled": true
+        },
+        {
+          "id": "ab",
+          "from": "a",
+          "to": "b",
+          "type": "PROPAGATES_TO",
+          "enabled": true
+        },
+        {
+          "id": "ac",
+          "from": "a",
+          "to": "c",
+          "type": "PROPAGATES_TO",
+          "enabled": true
+        },
+        {
+          "id": "bd",
+          "from": "b",
+          "to": "d",
+          "type": "PROPAGATES_TO",
+          "enabled": true
+        },
+        {
+          "id": "cd",
+          "from": "c",
+          "to": "d",
+          "type": "PROPAGATES_TO",
+          "enabled": true
+        }
+      ],
+      "facts": [
+        {
+          "kind": "ACTION_PROPOSED",
+          "point": {
+            "runId": "2af22f12-7283-40d5-92f5-67cd76d9bf1b",
+            "sequence": 5,
+            "tick": 0,
+            "version": 1
+          },
+          "cause": null,
+          "receipt": null,
+          "objects": [
+            {
+              "id": "f",
+              "name": "F",
+              "type": "PERSON",
+              "properties": {
+                "affected": "TRUE",
+                "blocked": "FALSE"
+              }
+            }
+          ],
+          "changes": [],
+          "action": {
+            "code": "EXPOSE",
+            "nameZh": "EXPOSE",
+            "nameEn": "EXPOSE",
+            "origin": "USER_INTERVENTION",
+            "result": "ACTION_PRECONDITION_FAILED"
+          },
+          "rule": null,
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "ACTION_REJECTED",
+          "point": {
+            "runId": "2af22f12-7283-40d5-92f5-67cd76d9bf1b",
+            "sequence": 6,
+            "tick": 0,
+            "version": 1
+          },
+          "cause": null,
+          "receipt": null,
+          "objects": [
+            {
+              "id": "f",
+              "name": "F",
+              "type": "PERSON",
+              "properties": {
+                "affected": "TRUE",
+                "blocked": "FALSE"
+              }
+            }
+          ],
+          "changes": [],
+          "action": {
+            "code": "EXPOSE",
+            "nameZh": "EXPOSE",
+            "nameEn": "EXPOSE",
+            "origin": "USER_INTERVENTION",
+            "result": "ACTION_PRECONDITION_FAILED"
+          },
+          "rule": null,
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "RULE_ACTION_SCHEDULED",
+          "point": {
+            "runId": "2af22f12-7283-40d5-92f5-67cd76d9bf1b",
+            "sequence": 8,
+            "tick": 0,
+            "version": 1
+          },
+          "cause": {
+            "runId": "1fb10f1f-764f-4a92-b346-a0c980c78f5e",
+            "sequence": 5,
+            "tick": 0,
+            "version": 1
+          },
+          "receipt": null,
+          "objects": [],
+          "changes": [],
+          "action": null,
+          "rule": "允许的直接传播",
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "DOMAIN_EVENT_PROCESSED",
+          "point": {
+            "runId": "2af22f12-7283-40d5-92f5-67cd76d9bf1b",
+            "sequence": 9,
+            "tick": 0,
+            "version": 1
+          },
+          "cause": null,
+          "receipt": null,
+          "objects": [],
+          "changes": [],
+          "action": null,
+          "rule": null,
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "ACTION_PROPOSED",
+          "point": {
+            "runId": "2af22f12-7283-40d5-92f5-67cd76d9bf1b",
+            "sequence": 12,
+            "tick": 1,
+            "version": 1
+          },
+          "cause": {
+            "runId": "1fb10f1f-764f-4a92-b346-a0c980c78f5e",
+            "sequence": 5,
+            "tick": 0,
+            "version": 1
+          },
+          "receipt": null,
+          "objects": [
+            {
+              "id": "a",
+              "name": "A",
+              "type": "PERSON",
+              "properties": {
+                "affected": "FALSE",
+                "blocked": "FALSE"
+              }
+            }
+          ],
+          "changes": [],
+          "action": {
+            "code": "EXPOSE",
+            "nameZh": "EXPOSE",
+            "nameEn": "EXPOSE",
+            "origin": "SYSTEM_RULE",
+            "result": "ACTION_ACCEPTED"
+          },
+          "rule": "允许的直接传播",
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "ACTION_ACCEPTED",
+          "point": {
+            "runId": "2af22f12-7283-40d5-92f5-67cd76d9bf1b",
+            "sequence": 13,
+            "tick": 1,
+            "version": 1
+          },
+          "cause": {
+            "runId": "1fb10f1f-764f-4a92-b346-a0c980c78f5e",
+            "sequence": 5,
+            "tick": 0,
+            "version": 1
+          },
+          "receipt": null,
+          "objects": [
+            {
+              "id": "a",
+              "name": "A",
+              "type": "PERSON",
+              "properties": {
+                "affected": "FALSE",
+                "blocked": "FALSE"
+              }
+            }
+          ],
+          "changes": [],
+          "action": {
+            "code": "EXPOSE",
+            "nameZh": "EXPOSE",
+            "nameEn": "EXPOSE",
+            "origin": "SYSTEM_RULE",
+            "result": "ACTION_ACCEPTED"
+          },
+          "rule": "允许的直接传播",
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "STATE_CHANGE",
+          "point": {
+            "runId": "2af22f12-7283-40d5-92f5-67cd76d9bf1b",
+            "sequence": 14,
+            "tick": 1,
+            "version": 2
+          },
+          "cause": {
+            "runId": "1fb10f1f-764f-4a92-b346-a0c980c78f5e",
+            "sequence": 5,
+            "tick": 0,
+            "version": 1
+          },
+          "receipt": {
+            "runId": "2af22f12-7283-40d5-92f5-67cd76d9bf1b",
+            "sequence": 13,
+            "tick": 1,
+            "version": 1
+          },
+          "objects": [
+            {
+              "id": "a",
+              "name": "A",
+              "type": "PERSON",
+              "properties": {
+                "affected": "TRUE",
+                "blocked": "FALSE"
+              }
+            }
+          ],
+          "changes": [
+            {
+              "object": "a",
+              "name": "A",
+              "operation": "UPDATED",
+              "field": "properties.affected",
+              "before": "FALSE",
+              "after": "TRUE"
+            }
+          ],
+          "action": null,
+          "rule": "允许的直接传播",
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "RULE_ACTION_SCHEDULED",
+          "point": {
+            "runId": "2af22f12-7283-40d5-92f5-67cd76d9bf1b",
+            "sequence": 18,
+            "tick": 1,
+            "version": 2
+          },
+          "cause": {
+            "runId": "2af22f12-7283-40d5-92f5-67cd76d9bf1b",
+            "sequence": 14,
+            "tick": 1,
+            "version": 2
+          },
+          "receipt": null,
+          "objects": [],
+          "changes": [],
+          "action": null,
+          "rule": "允许的直接传播",
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "RULE_ACTION_SCHEDULED",
+          "point": {
+            "runId": "2af22f12-7283-40d5-92f5-67cd76d9bf1b",
+            "sequence": 19,
+            "tick": 1,
+            "version": 2
+          },
+          "cause": {
+            "runId": "2af22f12-7283-40d5-92f5-67cd76d9bf1b",
+            "sequence": 14,
+            "tick": 1,
+            "version": 2
+          },
+          "receipt": null,
+          "objects": [],
+          "changes": [],
+          "action": null,
+          "rule": "允许的直接传播",
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "DOMAIN_EVENT_PROCESSED",
+          "point": {
+            "runId": "2af22f12-7283-40d5-92f5-67cd76d9bf1b",
+            "sequence": 20,
+            "tick": 1,
+            "version": 2
+          },
+          "cause": null,
+          "receipt": null,
+          "objects": [],
+          "changes": [],
+          "action": null,
+          "rule": null,
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "ACTION_PROPOSED",
+          "point": {
+            "runId": "2af22f12-7283-40d5-92f5-67cd76d9bf1b",
+            "sequence": 23,
+            "tick": 2,
+            "version": 2
+          },
+          "cause": {
+            "runId": "2af22f12-7283-40d5-92f5-67cd76d9bf1b",
+            "sequence": 14,
+            "tick": 1,
+            "version": 2
+          },
+          "receipt": null,
+          "objects": [
+            {
+              "id": "b",
+              "name": "B",
+              "type": "PERSON",
+              "properties": {
+                "affected": "FALSE",
+                "blocked": "FALSE"
+              }
+            }
+          ],
+          "changes": [],
+          "action": {
+            "code": "EXPOSE",
+            "nameZh": "EXPOSE",
+            "nameEn": "EXPOSE",
+            "origin": "SYSTEM_RULE",
+            "result": "ACTION_ACCEPTED"
+          },
+          "rule": "允许的直接传播",
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "ACTION_ACCEPTED",
+          "point": {
+            "runId": "2af22f12-7283-40d5-92f5-67cd76d9bf1b",
+            "sequence": 24,
+            "tick": 2,
+            "version": 2
+          },
+          "cause": {
+            "runId": "2af22f12-7283-40d5-92f5-67cd76d9bf1b",
+            "sequence": 14,
+            "tick": 1,
+            "version": 2
+          },
+          "receipt": null,
+          "objects": [
+            {
+              "id": "b",
+              "name": "B",
+              "type": "PERSON",
+              "properties": {
+                "affected": "FALSE",
+                "blocked": "FALSE"
+              }
+            }
+          ],
+          "changes": [],
+          "action": {
+            "code": "EXPOSE",
+            "nameZh": "EXPOSE",
+            "nameEn": "EXPOSE",
+            "origin": "SYSTEM_RULE",
+            "result": "ACTION_ACCEPTED"
+          },
+          "rule": "允许的直接传播",
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "STATE_CHANGE",
+          "point": {
+            "runId": "2af22f12-7283-40d5-92f5-67cd76d9bf1b",
+            "sequence": 25,
+            "tick": 2,
+            "version": 3
+          },
+          "cause": {
+            "runId": "2af22f12-7283-40d5-92f5-67cd76d9bf1b",
+            "sequence": 14,
+            "tick": 1,
+            "version": 2
+          },
+          "receipt": {
+            "runId": "2af22f12-7283-40d5-92f5-67cd76d9bf1b",
+            "sequence": 24,
+            "tick": 2,
+            "version": 2
+          },
+          "objects": [
+            {
+              "id": "b",
+              "name": "B",
+              "type": "PERSON",
+              "properties": {
+                "affected": "TRUE",
+                "blocked": "FALSE"
+              }
+            }
+          ],
+          "changes": [
+            {
+              "object": "b",
+              "name": "B",
+              "operation": "UPDATED",
+              "field": "properties.affected",
+              "before": "FALSE",
+              "after": "TRUE"
+            }
+          ],
+          "action": null,
+          "rule": "允许的直接传播",
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "ACTION_PROPOSED",
+          "point": {
+            "runId": "2af22f12-7283-40d5-92f5-67cd76d9bf1b",
+            "sequence": 29,
+            "tick": 2,
+            "version": 3
+          },
+          "cause": {
+            "runId": "2af22f12-7283-40d5-92f5-67cd76d9bf1b",
+            "sequence": 14,
+            "tick": 1,
+            "version": 2
+          },
+          "receipt": null,
+          "objects": [
+            {
+              "id": "c",
+              "name": "C",
+              "type": "PERSON",
+              "properties": {
+                "affected": "FALSE",
+                "blocked": "FALSE"
+              }
+            }
+          ],
+          "changes": [],
+          "action": {
+            "code": "EXPOSE",
+            "nameZh": "EXPOSE",
+            "nameEn": "EXPOSE",
+            "origin": "SYSTEM_RULE",
+            "result": "ACTION_ACCEPTED"
+          },
+          "rule": "允许的直接传播",
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "ACTION_ACCEPTED",
+          "point": {
+            "runId": "2af22f12-7283-40d5-92f5-67cd76d9bf1b",
+            "sequence": 30,
+            "tick": 2,
+            "version": 3
+          },
+          "cause": {
+            "runId": "2af22f12-7283-40d5-92f5-67cd76d9bf1b",
+            "sequence": 14,
+            "tick": 1,
+            "version": 2
+          },
+          "receipt": null,
+          "objects": [
+            {
+              "id": "c",
+              "name": "C",
+              "type": "PERSON",
+              "properties": {
+                "affected": "FALSE",
+                "blocked": "FALSE"
+              }
+            }
+          ],
+          "changes": [],
+          "action": {
+            "code": "EXPOSE",
+            "nameZh": "EXPOSE",
+            "nameEn": "EXPOSE",
+            "origin": "SYSTEM_RULE",
+            "result": "ACTION_ACCEPTED"
+          },
+          "rule": "允许的直接传播",
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "STATE_CHANGE",
+          "point": {
+            "runId": "2af22f12-7283-40d5-92f5-67cd76d9bf1b",
+            "sequence": 31,
+            "tick": 2,
+            "version": 4
+          },
+          "cause": {
+            "runId": "2af22f12-7283-40d5-92f5-67cd76d9bf1b",
+            "sequence": 14,
+            "tick": 1,
+            "version": 2
+          },
+          "receipt": {
+            "runId": "2af22f12-7283-40d5-92f5-67cd76d9bf1b",
+            "sequence": 30,
+            "tick": 2,
+            "version": 3
+          },
+          "objects": [
+            {
+              "id": "c",
+              "name": "C",
+              "type": "PERSON",
+              "properties": {
+                "affected": "TRUE",
+                "blocked": "FALSE"
+              }
+            }
+          ],
+          "changes": [
+            {
+              "object": "c",
+              "name": "C",
+              "operation": "UPDATED",
+              "field": "properties.affected",
+              "before": "FALSE",
+              "after": "TRUE"
+            }
+          ],
+          "action": null,
+          "rule": "允许的直接传播",
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "RULE_ACTION_SCHEDULED",
+          "point": {
+            "runId": "2af22f12-7283-40d5-92f5-67cd76d9bf1b",
+            "sequence": 35,
+            "tick": 2,
+            "version": 4
+          },
+          "cause": {
+            "runId": "2af22f12-7283-40d5-92f5-67cd76d9bf1b",
+            "sequence": 25,
+            "tick": 2,
+            "version": 3
+          },
+          "receipt": null,
+          "objects": [],
+          "changes": [],
+          "action": null,
+          "rule": "允许的直接传播",
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "DOMAIN_EVENT_PROCESSED",
+          "point": {
+            "runId": "2af22f12-7283-40d5-92f5-67cd76d9bf1b",
+            "sequence": 36,
+            "tick": 2,
+            "version": 4
+          },
+          "cause": null,
+          "receipt": null,
+          "objects": [],
+          "changes": [],
+          "action": null,
+          "rule": null,
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "DOMAIN_EVENT_PROCESSED",
+          "point": {
+            "runId": "2af22f12-7283-40d5-92f5-67cd76d9bf1b",
+            "sequence": 38,
+            "tick": 2,
+            "version": 4
+          },
+          "cause": null,
+          "receipt": null,
+          "objects": [],
+          "changes": [],
+          "action": null,
+          "rule": null,
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "ACTION_PROPOSED",
+          "point": {
+            "runId": "2af22f12-7283-40d5-92f5-67cd76d9bf1b",
+            "sequence": 41,
+            "tick": 3,
+            "version": 4
+          },
+          "cause": {
+            "runId": "2af22f12-7283-40d5-92f5-67cd76d9bf1b",
+            "sequence": 25,
+            "tick": 2,
+            "version": 3
+          },
+          "receipt": null,
+          "objects": [
+            {
+              "id": "d",
+              "name": "D",
+              "type": "PERSON",
+              "properties": {
+                "affected": "FALSE",
+                "blocked": "FALSE"
+              }
+            }
+          ],
+          "changes": [],
+          "action": {
+            "code": "EXPOSE",
+            "nameZh": "EXPOSE",
+            "nameEn": "EXPOSE",
+            "origin": "SYSTEM_RULE",
+            "result": "ACTION_ACCEPTED"
+          },
+          "rule": "允许的直接传播",
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "ACTION_ACCEPTED",
+          "point": {
+            "runId": "2af22f12-7283-40d5-92f5-67cd76d9bf1b",
+            "sequence": 42,
+            "tick": 3,
+            "version": 4
+          },
+          "cause": {
+            "runId": "2af22f12-7283-40d5-92f5-67cd76d9bf1b",
+            "sequence": 25,
+            "tick": 2,
+            "version": 3
+          },
+          "receipt": null,
+          "objects": [
+            {
+              "id": "d",
+              "name": "D",
+              "type": "PERSON",
+              "properties": {
+                "affected": "FALSE",
+                "blocked": "FALSE"
+              }
+            }
+          ],
+          "changes": [],
+          "action": {
+            "code": "EXPOSE",
+            "nameZh": "EXPOSE",
+            "nameEn": "EXPOSE",
+            "origin": "SYSTEM_RULE",
+            "result": "ACTION_ACCEPTED"
+          },
+          "rule": "允许的直接传播",
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "STATE_CHANGE",
+          "point": {
+            "runId": "2af22f12-7283-40d5-92f5-67cd76d9bf1b",
+            "sequence": 43,
+            "tick": 3,
+            "version": 5
+          },
+          "cause": {
+            "runId": "2af22f12-7283-40d5-92f5-67cd76d9bf1b",
+            "sequence": 25,
+            "tick": 2,
+            "version": 3
+          },
+          "receipt": {
+            "runId": "2af22f12-7283-40d5-92f5-67cd76d9bf1b",
+            "sequence": 42,
+            "tick": 3,
+            "version": 4
+          },
+          "objects": [
+            {
+              "id": "d",
+              "name": "D",
+              "type": "PERSON",
+              "properties": {
+                "affected": "TRUE",
+                "blocked": "FALSE"
+              }
+            }
+          ],
+          "changes": [
+            {
+              "object": "d",
+              "name": "D",
+              "operation": "UPDATED",
+              "field": "properties.affected",
+              "before": "FALSE",
+              "after": "TRUE"
+            }
+          ],
+          "action": null,
+          "rule": "允许的直接传播",
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        },
+        {
+          "kind": "DOMAIN_EVENT_PROCESSED",
+          "point": {
+            "runId": "2af22f12-7283-40d5-92f5-67cd76d9bf1b",
+            "sequence": 47,
+            "tick": 3,
+            "version": 5
+          },
+          "cause": null,
+          "receipt": null,
+          "objects": [],
+          "changes": [],
+          "action": null,
+          "rule": null,
+          "discovery": null,
+          "paths": null,
+          "limits": []
+        }
+      ],
+      "evaluation": {
+        "status": "CRITERIA_NOT_MET",
+        "legacy": "NO_CONDITIONS",
+        "termination": "HORIZON_REACHED",
+        "revision": 1,
+        "metricRevisions": {
+          "affected": 1
+        },
+        "observation": {
+          "runId": "2af22f12-7283-40d5-92f5-67cd76d9bf1b",
+          "sequence": 50,
+          "tick": 4,
+          "version": 5
+        },
+        "values": [
+          {
+            "metricId": "affected",
+            "name": "实际曾受影响对象数",
+            "group": "",
+            "unit": "objects",
+            "status": "VALUE",
+            "value": "4",
+            "observed": 4,
+            "eligible": 4,
+            "missing": 0,
+            "importDelta": null,
+            "actionDelta": null
+          }
+        ],
+        "references": [
+          {
+            "runId": "2af22f12-7283-40d5-92f5-67cd76d9bf1b",
+            "sequence": 14,
+            "tick": 1,
+            "version": 2,
+            "kind": "ACTION"
+          },
+          {
+            "runId": "2af22f12-7283-40d5-92f5-67cd76d9bf1b",
+            "sequence": 25,
+            "tick": 2,
+            "version": 3,
+            "kind": "ACTION"
+          },
+          {
+            "runId": "2af22f12-7283-40d5-92f5-67cd76d9bf1b",
+            "sequence": 31,
+            "tick": 2,
+            "version": 4,
+            "kind": "ACTION"
+          },
+          {
+            "runId": "2af22f12-7283-40d5-92f5-67cd76d9bf1b",
+            "sequence": 43,
+            "tick": 3,
+            "version": 5,
+            "kind": "ACTION"
+          },
+          {
+            "runId": "2af22f12-7283-40d5-92f5-67cd76d9bf1b",
+            "sequence": 50,
+            "tick": 4,
+            "version": 5,
+            "kind": "OBSERVATION"
+          }
+        ],
+        "pendingWork": 0
+      },
+      "remaining": [],
+      "followups": [],
+      "limits": [
+        "AUTHORIZED_SIMULATION",
+        "REAL_WORLD_CALIBRATION_NOT_ESTABLISHED"
+      ]
+    },
+    {
+      "point": {
+        "runId": "ebccb13a-4be1-43b0-8fda-e5b367d00778",
+        "sequence": 3,
+        "tick": 0,
+        "version": 1
+      },
+      "baseline": {
+        "runId": "ebccb13a-4be1-43b0-8fda-e5b367d00778",
+        "sequence": 0,
+        "tick": 0,
+        "version": 1
+      },
+      "cut": {
+        "parent": "1fb10f1f-764f-4a92-b346-a0c980c78f5e",
+        "sequence": 6
+      },
+      "objective": "控制哪一个传播节点，可以最大程度减少传播范围？",
+      "goal": null,
+      "runtimeStatus": "PAUSED",
+      "initial": [
+        {
+          "id": "f",
+          "name": "F",
+          "type": "PERSON",
+          "properties": {
+            "affected": "TRUE",
+            "blocked": "FALSE"
+          }
+        },
+        {
+          "id": "a",
+          "name": "A",
+          "type": "PERSON",
+          "properties": {
+            "affected": "FALSE",
+            "blocked": "FALSE"
+          }
+        },
+        {
+          "id": "b",
+          "name": "B",
+          "type": "PERSON",
+          "properties": {
+            "affected": "FALSE",
+            "blocked": "FALSE"
+          }
+        },
+        {
+          "id": "c",
+          "name": "C",
+          "type": "PERSON",
+          "properties": {
+            "affected": "FALSE",
+            "blocked": "FALSE"
+          }
+        },
+        {
+          "id": "d",
+          "name": "D",
+          "type": "PERSON",
+          "properties": {
+            "affected": "FALSE",
+            "blocked": "FALSE"
+          }
+        }
+      ],
+      "links": [
+        {
+          "id": "fa",
+          "from": "f",
+          "to": "a",
+          "type": "PROPAGATES_TO",
+          "enabled": true
+        },
+        {
+          "id": "ab",
+          "from": "a",
+          "to": "b",
+          "type": "PROPAGATES_TO",
+          "enabled": true
+        },
+        {
+          "id": "ac",
+          "from": "a",
+          "to": "c",
+          "type": "PROPAGATES_TO",
+          "enabled": true
+        },
+        {
+          "id": "bd",
+          "from": "b",
+          "to": "d",
+          "type": "PROPAGATES_TO",
+          "enabled": true
+        },
+        {
+          "id": "cd",
+          "from": "c",
+          "to": "d",
+          "type": "PROPAGATES_TO",
+          "enabled": true
+        }
+      ],
+      "facts": [],
+      "evaluation": {
+        "status": "NOT_REACHED",
+        "legacy": "NOT_EVALUATED",
+        "termination": null,
+        "revision": 1,
+        "metricRevisions": {
+          "affected": 1
+        },
+        "observation": {
+          "runId": "ebccb13a-4be1-43b0-8fda-e5b367d00778",
+          "sequence": 3,
+          "tick": 0,
+          "version": 1
+        },
+        "values": [],
+        "references": [],
+        "pendingWork": 1
+      },
+      "remaining": [],
+      "followups": [],
+      "limits": [
+        "AUTHORIZED_SIMULATION",
+        "REAL_WORLD_CALIBRATION_NOT_ESTABLISHED"
+      ]
+    }
+  ],
+  "path": {
+    "point": {
+      "runId": "98958565-3ea7-49c4-b65c-60b28e5b35b7",
+      "sequence": 17,
+      "tick": 1,
+      "version": 0
+    },
+    "baseline": {
+      "runId": "98958565-3ea7-49c4-b65c-60b28e5b35b7",
+      "sequence": 0,
+      "tick": 0,
+      "version": 0
+    },
+    "cut": null,
+    "objective": "Rank paths from document_f by count of PERSON within the current authorized run graph.",
+    "goal": null,
+    "runtimeStatus": "COMPLETED",
+    "initial": [
+      {
+        "id": "document_f",
+        "name": "文件 F",
+        "type": "DOCUMENT",
+        "properties": {
+          "reviewed": false
+        }
+      },
+      {
+        "id": "person_a",
+        "name": "人员 A",
+        "type": "PERSON",
+        "properties": {
+          "reviewed": false
+        }
+      },
+      {
+        "id": "person_b",
+        "name": "人员 B",
+        "type": "PERSON",
+        "properties": {
+          "reviewed": false
+        }
+      },
+      {
+        "id": "person_c",
+        "name": "人员 C",
+        "type": "PERSON",
+        "properties": {
+          "reviewed": false
+        }
+      },
+      {
+        "id": "system_s",
+        "name": "系统 S",
+        "type": "SYSTEM",
+        "properties": {
+          "reviewed": false
+        }
+      },
+      {
+        "id": "system_t",
+        "name": "系统 T",
+        "type": "SYSTEM",
+        "properties": {
+          "reviewed": false
+        }
+      },
+      {
+        "id": "organization_d",
+        "name": "机构 D",
+        "type": "ORGANIZATION",
+        "properties": {
+          "reviewed": false
+        }
+      }
+    ],
+    "links": [
+      {
+        "id": "access_a",
+        "from": "document_f",
+        "to": "person_a",
+        "type": "ACCESSED_BY",
+        "enabled": true
+      },
+      {
+        "id": "access_b",
+        "from": "document_f",
+        "to": "person_b",
+        "type": "ACCESSED_BY",
+        "enabled": true
+      },
+      {
+        "id": "stored_s",
+        "from": "document_f",
+        "to": "system_s",
+        "type": "STORED_IN",
+        "enabled": true
+      },
+      {
+        "id": "share_ac",
+        "from": "person_a",
+        "to": "person_c",
+        "type": "SHARED_WITH",
+        "enabled": true
+      },
+      {
+        "id": "sync_st",
+        "from": "system_s",
+        "to": "system_t",
+        "type": "SYNCS_TO",
+        "enabled": true
+      },
+      {
+        "id": "contact_cd",
+        "from": "person_c",
+        "to": "organization_d",
+        "type": "CONTACTS",
+        "enabled": true
+      }
+    ],
+    "facts": [
+      {
+        "kind": "PATHS",
+        "point": {
+          "runId": "98958565-3ea7-49c4-b65c-60b28e5b35b7",
+          "sequence": 8,
+          "tick": 1,
+          "version": 0
+        },
+        "cause": null,
+        "receipt": null,
+        "objects": [
+          {
+            "id": "document_f",
+            "name": "文件 F",
+            "type": "DOCUMENT",
+            "properties": {
+              "reviewed": false
+            }
+          },
+          {
+            "id": "person_a",
+            "name": "人员 A",
+            "type": "PERSON",
+            "properties": {
+              "reviewed": false
+            }
+          },
+          {
+            "id": "person_c",
+            "name": "人员 C",
+            "type": "PERSON",
+            "properties": {
+              "reviewed": false
+            }
+          },
+          {
+            "id": "organization_d",
+            "name": "机构 D",
+            "type": "ORGANIZATION",
+            "properties": {
+              "reviewed": false
+            }
+          }
+        ],
+        "changes": [],
+        "action": null,
+        "rule": null,
+        "discovery": null,
+        "paths": {
+          "maximum": 2,
+          "ties": 2,
+          "countedType": "PERSON",
+          "rows": [
+            [
+              {
+                "id": "document_f",
+                "name": "文件 F",
+                "type": "DOCUMENT",
+                "properties": {
+                  "reviewed": false
+                }
+              },
+              {
+                "id": "person_a",
+                "name": "人员 A",
+                "type": "PERSON",
+                "properties": {
+                  "reviewed": false
+                }
+              },
+              {
+                "id": "person_c",
+                "name": "人员 C",
+                "type": "PERSON",
+                "properties": {
+                  "reviewed": false
+                }
+              }
+            ],
+            [
+              {
+                "id": "document_f",
+                "name": "文件 F",
+                "type": "DOCUMENT",
+                "properties": {
+                  "reviewed": false
+                }
+              },
+              {
+                "id": "person_a",
+                "name": "人员 A",
+                "type": "PERSON",
+                "properties": {
+                  "reviewed": false
+                }
+              },
+              {
+                "id": "person_c",
+                "name": "人员 C",
+                "type": "PERSON",
+                "properties": {
+                  "reviewed": false
+                }
+              },
+              {
+                "id": "organization_d",
+                "name": "机构 D",
+                "type": "ORGANIZATION",
+                "properties": {
+                  "reviewed": false
+                }
+              }
+            ]
+          ]
+        },
+        "limits": [
+          "EXTERNAL_COVERAGE_UNPROVEN"
+        ]
+      }
+    ],
+    "evaluation": {
+      "status": "NOT_CONFIGURED",
+      "legacy": "NO_CONDITIONS",
+      "termination": "OBJECTIVE_NOT_VERIFIABLE",
+      "revision": null,
+      "metricRevisions": {},
+      "observation": {
+        "runId": "98958565-3ea7-49c4-b65c-60b28e5b35b7",
+        "sequence": 17,
+        "tick": 1,
+        "version": 0
+      },
+      "values": [],
+      "references": [],
+      "pendingWork": 0
+    },
+    "remaining": [],
+    "followups": [],
+    "limits": [
+      "AUTHORIZED_SIMULATION",
+      "REAL_WORLD_CALIBRATION_NOT_ESTABLISHED"
+    ]
+  },
+  "bank": {
+    "point": {
+      "runId": "12baf31a-8a85-4cf5-ba1f-e3f7bedfe0f2",
+      "sequence": 16,
+      "tick": 1,
+      "version": 2
+    },
+    "baseline": {
+      "runId": "12baf31a-8a85-4cf5-ba1f-e3f7bedfe0f2",
+      "sequence": 0,
+      "tick": 0,
+      "version": 0
+    },
+    "cut": null,
+    "objective": "分析模拟账户的分币种资金变化及实际转账。",
+    "goal": null,
+    "runtimeStatus": "COMPLETED",
+    "initial": [
+      {
+        "id": "account_a",
+        "name": "账户 A",
+        "type": "BANK_ACCOUNT",
+        "properties": {
+          "currency": "CNY",
+          "balanceMinor": 1000000000
+        }
+      },
+      {
+        "id": "account_b",
+        "name": "账户 B",
+        "type": "BANK_ACCOUNT",
+        "properties": {
+          "currency": "CNY",
+          "balanceMinor": 200000000
+        }
+      },
+      {
+        "id": "account_a_usd",
+        "name": "账户 A · USD",
+        "type": "BANK_ACCOUNT",
+        "properties": {
+          "currency": "USD",
+          "balanceMinor": 1000000000
+        }
+      },
+      {
+        "id": "account_b_usd",
+        "name": "账户 B · USD",
+        "type": "BANK_ACCOUNT",
+        "properties": {
+          "currency": "USD",
+          "balanceMinor": 200000000
+        }
+      }
+    ],
+    "links": [],
+    "facts": [
+      {
+        "kind": "ACTION_PROPOSED",
+        "point": {
+          "runId": "12baf31a-8a85-4cf5-ba1f-e3f7bedfe0f2",
+          "sequence": 3,
+          "tick": 0,
+          "version": 0
+        },
+        "cause": null,
+        "receipt": null,
+        "objects": [
+          {
+            "id": "account_b",
+            "name": "账户 B",
+            "type": "BANK_ACCOUNT",
+            "properties": {
+              "currency": "CNY",
+              "balanceMinor": 200000000
+            }
+          }
+        ],
+        "changes": [],
+        "action": {
+          "code": "TRANSFER",
+          "nameZh": "模拟转账",
+          "nameEn": "Simulated transfer",
+          "origin": "USER_INTERVENTION",
+          "result": "ACTION_ACCEPTED"
+        },
+        "rule": null,
+        "discovery": null,
+        "paths": null,
+        "limits": []
+      },
+      {
+        "kind": "ACTION_ACCEPTED",
+        "point": {
+          "runId": "12baf31a-8a85-4cf5-ba1f-e3f7bedfe0f2",
+          "sequence": 4,
+          "tick": 0,
+          "version": 0
+        },
+        "cause": null,
+        "receipt": null,
+        "objects": [
+          {
+            "id": "account_b",
+            "name": "账户 B",
+            "type": "BANK_ACCOUNT",
+            "properties": {
+              "currency": "CNY",
+              "balanceMinor": 200000000
+            }
+          }
+        ],
+        "changes": [],
+        "action": {
+          "code": "TRANSFER",
+          "nameZh": "模拟转账",
+          "nameEn": "Simulated transfer",
+          "origin": "USER_INTERVENTION",
+          "result": "ACTION_ACCEPTED"
+        },
+        "rule": null,
+        "discovery": null,
+        "paths": null,
+        "limits": []
+      },
+      {
+        "kind": "STATE_CHANGE",
+        "point": {
+          "runId": "12baf31a-8a85-4cf5-ba1f-e3f7bedfe0f2",
+          "sequence": 5,
+          "tick": 0,
+          "version": 1
+        },
+        "cause": null,
+        "receipt": {
+          "runId": "12baf31a-8a85-4cf5-ba1f-e3f7bedfe0f2",
+          "sequence": 4,
+          "tick": 0,
+          "version": 0
+        },
+        "objects": [
+          {
+            "id": "account_a",
+            "name": "账户 A",
+            "type": "BANK_ACCOUNT",
+            "properties": {
+              "currency": "CNY",
+              "balanceMinor": 999999999,
+              "balanceEvidence": "SIMULATED"
+            }
+          },
+          {
+            "id": "account_b",
+            "name": "账户 B",
+            "type": "BANK_ACCOUNT",
+            "properties": {
+              "currency": "CNY",
+              "balanceMinor": 200000001,
+              "balanceEvidence": "SIMULATED"
+            }
+          },
+          {
+            "id": "transaction_1",
+            "name": "模拟转账 / Simulated transfer",
+            "type": "TRANSACTION",
+            "properties": {
+              "evidence": "SIMULATED",
+              "amountMinor": 1,
+              "currency": "CNY",
+              "sourceId": "account_a",
+              "targetId": "account_b"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "object": "account_a",
+            "name": "账户 A",
+            "operation": "UPDATED",
+            "field": "properties.balanceEvidence",
+            "before": null,
+            "after": "SIMULATED"
+          },
+          {
+            "object": "account_a",
+            "name": "账户 A",
+            "operation": "UPDATED",
+            "field": "properties.balanceMinor",
+            "before": 1000000000,
+            "after": 999999999
+          },
+          {
+            "object": "account_b",
+            "name": "账户 B",
+            "operation": "UPDATED",
+            "field": "properties.balanceEvidence",
+            "before": null,
+            "after": "SIMULATED"
+          },
+          {
+            "object": "account_b",
+            "name": "账户 B",
+            "operation": "UPDATED",
+            "field": "properties.balanceMinor",
+            "before": 200000000,
+            "after": 200000001
+          },
+          {
+            "object": "transaction_1",
+            "name": "模拟转账 / Simulated transfer",
+            "operation": "CREATED",
+            "field": "properties.amountMinor",
+            "before": null,
+            "after": 1
+          },
+          {
+            "object": "transaction_1",
+            "name": "模拟转账 / Simulated transfer",
+            "operation": "CREATED",
+            "field": "properties.currency",
+            "before": null,
+            "after": "CNY"
+          },
+          {
+            "object": "transaction_1",
+            "name": "模拟转账 / Simulated transfer",
+            "operation": "CREATED",
+            "field": "properties.evidence",
+            "before": null,
+            "after": "SIMULATED"
+          },
+          {
+            "object": "transaction_1",
+            "name": "模拟转账 / Simulated transfer",
+            "operation": "CREATED",
+            "field": "properties.sourceId",
+            "before": null,
+            "after": "account_a"
+          },
+          {
+            "object": "transaction_1",
+            "name": "模拟转账 / Simulated transfer",
+            "operation": "CREATED",
+            "field": "properties.targetId",
+            "before": null,
+            "after": "account_b"
+          }
+        ],
+        "action": null,
+        "rule": null,
+        "discovery": null,
+        "paths": null,
+        "limits": []
+      },
+      {
+        "kind": "ACTION_PROPOSED",
+        "point": {
+          "runId": "12baf31a-8a85-4cf5-ba1f-e3f7bedfe0f2",
+          "sequence": 8,
+          "tick": 0,
+          "version": 1
+        },
+        "cause": null,
+        "receipt": null,
+        "objects": [
+          {
+            "id": "account_b_usd",
+            "name": "账户 B · USD",
+            "type": "BANK_ACCOUNT",
+            "properties": {
+              "currency": "USD",
+              "balanceMinor": 200000000
+            }
+          }
+        ],
+        "changes": [],
+        "action": {
+          "code": "TRANSFER",
+          "nameZh": "模拟转账",
+          "nameEn": "Simulated transfer",
+          "origin": "USER_INTERVENTION",
+          "result": "ACTION_ACCEPTED"
+        },
+        "rule": null,
+        "discovery": null,
+        "paths": null,
+        "limits": []
+      },
+      {
+        "kind": "ACTION_ACCEPTED",
+        "point": {
+          "runId": "12baf31a-8a85-4cf5-ba1f-e3f7bedfe0f2",
+          "sequence": 9,
+          "tick": 0,
+          "version": 1
+        },
+        "cause": null,
+        "receipt": null,
+        "objects": [
+          {
+            "id": "account_b_usd",
+            "name": "账户 B · USD",
+            "type": "BANK_ACCOUNT",
+            "properties": {
+              "currency": "USD",
+              "balanceMinor": 200000000
+            }
+          }
+        ],
+        "changes": [],
+        "action": {
+          "code": "TRANSFER",
+          "nameZh": "模拟转账",
+          "nameEn": "Simulated transfer",
+          "origin": "USER_INTERVENTION",
+          "result": "ACTION_ACCEPTED"
+        },
+        "rule": null,
+        "discovery": null,
+        "paths": null,
+        "limits": []
+      },
+      {
+        "kind": "STATE_CHANGE",
+        "point": {
+          "runId": "12baf31a-8a85-4cf5-ba1f-e3f7bedfe0f2",
+          "sequence": 10,
+          "tick": 0,
+          "version": 2
+        },
+        "cause": null,
+        "receipt": {
+          "runId": "12baf31a-8a85-4cf5-ba1f-e3f7bedfe0f2",
+          "sequence": 9,
+          "tick": 0,
+          "version": 1
+        },
+        "objects": [
+          {
+            "id": "account_a_usd",
+            "name": "账户 A · USD",
+            "type": "BANK_ACCOUNT",
+            "properties": {
+              "currency": "USD",
+              "balanceMinor": 999999775,
+              "balanceEvidence": "SIMULATED"
+            }
+          },
+          {
+            "id": "account_b_usd",
+            "name": "账户 B · USD",
+            "type": "BANK_ACCOUNT",
+            "properties": {
+              "currency": "USD",
+              "balanceMinor": 200000225,
+              "balanceEvidence": "SIMULATED"
+            }
+          },
+          {
+            "id": "transaction_2",
+            "name": "模拟转账 / Simulated transfer",
+            "type": "TRANSACTION",
+            "properties": {
+              "evidence": "SIMULATED",
+              "amountMinor": 225,
+              "currency": "USD",
+              "sourceId": "account_a_usd",
+              "targetId": "account_b_usd"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "object": "account_a_usd",
+            "name": "账户 A · USD",
+            "operation": "UPDATED",
+            "field": "properties.balanceEvidence",
+            "before": null,
+            "after": "SIMULATED"
+          },
+          {
+            "object": "account_a_usd",
+            "name": "账户 A · USD",
+            "operation": "UPDATED",
+            "field": "properties.balanceMinor",
+            "before": 1000000000,
+            "after": 999999775
+          },
+          {
+            "object": "account_b_usd",
+            "name": "账户 B · USD",
+            "operation": "UPDATED",
+            "field": "properties.balanceEvidence",
+            "before": null,
+            "after": "SIMULATED"
+          },
+          {
+            "object": "account_b_usd",
+            "name": "账户 B · USD",
+            "operation": "UPDATED",
+            "field": "properties.balanceMinor",
+            "before": 200000000,
+            "after": 200000225
+          },
+          {
+            "object": "transaction_2",
+            "name": "模拟转账 / Simulated transfer",
+            "operation": "CREATED",
+            "field": "properties.amountMinor",
+            "before": null,
+            "after": 225
+          },
+          {
+            "object": "transaction_2",
+            "name": "模拟转账 / Simulated transfer",
+            "operation": "CREATED",
+            "field": "properties.currency",
+            "before": null,
+            "after": "USD"
+          },
+          {
+            "object": "transaction_2",
+            "name": "模拟转账 / Simulated transfer",
+            "operation": "CREATED",
+            "field": "properties.evidence",
+            "before": null,
+            "after": "SIMULATED"
+          },
+          {
+            "object": "transaction_2",
+            "name": "模拟转账 / Simulated transfer",
+            "operation": "CREATED",
+            "field": "properties.sourceId",
+            "before": null,
+            "after": "account_a_usd"
+          },
+          {
+            "object": "transaction_2",
+            "name": "模拟转账 / Simulated transfer",
+            "operation": "CREATED",
+            "field": "properties.targetId",
+            "before": null,
+            "after": "account_b_usd"
+          }
+        ],
+        "action": null,
+        "rule": null,
+        "discovery": null,
+        "paths": null,
+        "limits": []
+      },
+      {
+        "kind": "DOMAIN_EVENT_PROCESSED",
+        "point": {
+          "runId": "12baf31a-8a85-4cf5-ba1f-e3f7bedfe0f2",
+          "sequence": 12,
+          "tick": 0,
+          "version": 2
+        },
+        "cause": null,
+        "receipt": null,
+        "objects": [],
+        "changes": [],
+        "action": null,
+        "rule": null,
+        "discovery": null,
+        "paths": null,
+        "limits": []
+      },
+      {
+        "kind": "DOMAIN_EVENT_PROCESSED",
+        "point": {
+          "runId": "12baf31a-8a85-4cf5-ba1f-e3f7bedfe0f2",
+          "sequence": 13,
+          "tick": 0,
+          "version": 2
+        },
+        "cause": null,
+        "receipt": null,
+        "objects": [],
+        "changes": [],
+        "action": null,
+        "rule": null,
+        "discovery": null,
+        "paths": null,
+        "limits": []
+      }
+    ],
+    "evaluation": {
+      "status": "OBSERVED",
+      "legacy": "NO_CONDITIONS",
+      "termination": "HORIZON_REACHED",
+      "revision": 1,
+      "metricRevisions": {
+        "balance": 1
+      },
+      "observation": {
+        "runId": "12baf31a-8a85-4cf5-ba1f-e3f7bedfe0f2",
+        "sequence": 16,
+        "tick": 1,
+        "version": 2
+      },
+      "values": [
+        {
+          "metricId": "balance",
+          "name": "分币种余额总额",
+          "group": "CNY",
+          "unit": "MINOR",
+          "status": "VALUE",
+          "value": "1200000000",
+          "observed": 2,
+          "eligible": 2,
+          "missing": 0,
+          "importDelta": "0",
+          "actionDelta": "0"
+        },
+        {
+          "metricId": "balance",
+          "name": "分币种余额总额",
+          "group": "USD",
+          "unit": "MINOR",
+          "status": "VALUE",
+          "value": "1200000000",
+          "observed": 2,
+          "eligible": 2,
+          "missing": 0,
+          "importDelta": "0",
+          "actionDelta": "0"
+        }
+      ],
+      "references": [
+        {
+          "runId": "12baf31a-8a85-4cf5-ba1f-e3f7bedfe0f2",
+          "sequence": 5,
+          "tick": 0,
+          "version": 1,
+          "kind": "ACTION"
+        },
+        {
+          "runId": "12baf31a-8a85-4cf5-ba1f-e3f7bedfe0f2",
+          "sequence": 10,
+          "tick": 0,
+          "version": 2,
+          "kind": "ACTION"
+        },
+        {
+          "runId": "12baf31a-8a85-4cf5-ba1f-e3f7bedfe0f2",
+          "sequence": 16,
+          "tick": 1,
+          "version": 2,
+          "kind": "OBSERVATION"
+        }
+      ],
+      "pendingWork": 0
+    },
+    "remaining": [],
+    "followups": [],
+    "limits": [
+      "AUTHORIZED_SIMULATION",
+      "REAL_WORLD_CALIBRATION_NOT_ESTABLISHED"
+    ]
+  },
+  "pathLocalProtocol": [
+    {
+      "run": "98958565-3ea7-49c4-b65c-60b28e5b35b7",
+      "phase": "paths",
+      "name": "reader",
+      "arguments": {
+        "goal": "Rank paths from document_f by count of PERSON within the current authorized run graph."
+      }
+    },
+    {
+      "run": "98958565-3ea7-49c4-b65c-60b28e5b35b7",
+      "phase": "paths",
+      "name": "graph_query",
+      "arguments": {
+        "tool": "graph_path",
+        "arguments": {
+          "from": "document_f",
+          "rankByType": "PERSON",
+          "maxDepth": 6,
+          "limit": 10
+        }
+      }
+    },
+    {
+      "run": "98958565-3ea7-49c4-b65c-60b28e5b35b7",
+      "phase": "paths",
+      "name": null,
+      "arguments": null
+    },
+    {
+      "run": "98958565-3ea7-49c4-b65c-60b28e5b35b7",
+      "phase": "paths",
+      "name": "generate_response",
+      "arguments": {
+        "response": {
+          "summary": "Recorded query.",
+          "findings": [],
+          "nextTasks": []
+        }
+      }
+    },
+    {
+      "run": "98958565-3ea7-49c4-b65c-60b28e5b35b7",
+      "phase": "paths",
+      "name": "generate_response",
+      "arguments": {
+        "response": {
+          "conclusion": "The persisted, authorized graph query supports this analysis.",
+          "history": "Read the persisted graph query.",
+          "finalState": "No simulated state was changed.",
+          "evidenceSequences": [
+            8
+          ],
+          "limitations": "Only the current authorized simulation graph."
+        }
+      }
+    }
+  ],
+  "independentBalances": {
+    "CNY": 1200000000,
+    "USD": 1200000000
+  }
+}

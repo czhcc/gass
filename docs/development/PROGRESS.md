@@ -502,3 +502,7 @@ Stage 7A 界面复核补充。候选设备及关系在实际替代查询返回�
 ### Stage 7B 实施检查点
 
 **READY_FOR_7B_OWNER_REVIEW**。7A 检查点经负责人确认后，7B 已完成候选证据核验、人工确认建支、真实干预和同基线确定性比较。实施提交 `7dd1430aa4e629824502127007fbce9b54fa2227`。设备共同 T1/v3 后在 T3 观察，干预支流程 C 恢复，对照支仍停机。传播 T4 的对照、控制 A、控制 B 实测影响对象数为 4、1、4。失败、未执行及知识、规则、契约、时点和授权不一致的方案排除在效果排名之外。设备实测跨双 JVM 同库重试保持唯一干预。后端 236 项、前端 123 项、原样历史 110 项及类型化证明 36 项通过，Spotless、架构、构建及真实 Chromium 通过。等待负责人界面确认后再进入 7D。 [实施报告与体验入口](acceptance/stage-07/7b/implementation.md) · [证据索引](acceptance/stage-07/7b/evidence-index.json)
+
+### Stage 7D 实施检查点
+
+**READY_FOR_7D_OWNER_REVIEW**。负责人已确认 7B，并授权实施 7D。实施提交 `c9b698e4ce0e725149fdad99c895c011a3c2e900`。工作台支持权威业务事实、确定性报告、业务和技术视角、横向指标表及可定位的历史证据。设备、传播、路径、银行四景使用实际 GASS 运行验证。设备父运行在 T1 的原研判与后续分支 T3 的已验证结果分别保留。撤权、兄弟分支权限、实际 SSE 与 SQLite 对账、迟到响应、无业务写入通过开发验证。后端 238 项、前端 125 项、原样历史 110 项及类型化证明 36 项通过，Spotless、架构、生产构建和两种视口真实 Chromium 通过。采用确定性报告，真实服务联调和 S7-25 正式签认仍按原批准办理。 [实施及操作](acceptance/stage-07/7d/implementation.md) · [四景报告摘录](acceptance/stage-07/7d/business-examples.md) · [证据索引](acceptance/stage-07/7d/evidence-index.json)
