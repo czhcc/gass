@@ -117,8 +117,7 @@ public class SchemeComparisonService {
                         : new Delta(null, null, null);
                 measures.add(new Measure(value, reference, goal, delta));
             }
-            if ("COMPARABLE".equals(classification)
-                    && List.of("OBSERVED", "CRITERIA_MET").contains(criteria)) {
+            if ("COMPARABLE".equals(classification)) {
                 var value = bucket(sample.evaluation(), metric, group);
                 if (SchemeEffects.usable(value) && SchemeEffects.usable(bucket(baseline.evaluation(), metric, group))) {
                     ranking.put(sample.id(), value.value());
