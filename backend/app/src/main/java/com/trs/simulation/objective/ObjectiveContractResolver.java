@@ -107,6 +107,11 @@ public final class ObjectiveContractResolver {
 
     /** Freezes a named investigation within the authorized run graph. @author czhcc-trsdsj\czhcc */
     public static ObjectiveContract replacementDiscovery(String original, String subjectId) {
+        return replacementDiscovery(original, subjectId, null);
+    }
+
+    /** Binds the inquiry to an explicitly configured observation tick, when supplied. @author czhcc-trsdsj\czhcc */
+    public static ObjectiveContract replacementDiscovery(String original, String subjectId, Long observationTick) {
         return contract(
                 original,
                 Resolution.RESOLVED,
@@ -114,7 +119,7 @@ public final class ObjectiveContractResolver {
                 Completeness.QUERY,
                 Proof.REPLACEMENT_OPTIONS,
                 new Binding(subjectId, null, null, null, null, null),
-                null,
+                observationTick == null || observationTick == 0 ? null : new Timing(observationTick, observationTick),
                 "BUSINESS_DISCOVERY_CONFIRMED");
     }
 

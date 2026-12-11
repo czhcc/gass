@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, ref, watch } from "vue";
 import type { GraphEvidenceView, MetricName } from "../../graphEvidence";
-import type { EventCoordinate, Lang } from "../../types";
+import type { EventCoordinate, Lang, SchemePair } from "../../types";
+import SchemeValidation from "./SchemeValidation.vue";
 
 const props = defineProps<{
   lang: Lang;
@@ -10,6 +11,7 @@ const props = defineProps<{
   review?: unknown;
   reviewStatus?: unknown;
   replacementDiscovery?: boolean;
+  validationRun?: string;
   conclusionReference?: number;
   verdict?: unknown;
   choices: { sequence: number; label: string }[];
@@ -25,12 +27,15 @@ const emit = defineEmits<{
   coordinate: [coordinate: EventCoordinate];
   node: [id: string];
   clear: [];
+  compare: [pair: SchemePair];
   'update:path': [path: number | null];
   'update:metric': [metric: MetricName];
   'update:mode': [mode: "HIGHLIGHT" | "SUBGRAPH"];
 }>();
 
 const text = (zh: string, en: string) => props.lang === "zh" ? zh : en;
+const validating = ref("");
+watch(() => [props.view?.eventSequence, props.validationRun], () => { validating.value = ""; });
 const names = computed(() => new Map(props.view?.snapshot.entities.map(object => [object.id, object.name]) ?? []));
 const observedObjects = computed(() => new Map(props.view?.snapshot.entities.map(object => [object.id, object]) ?? []));
 const name = (id: string) => names.value.get(id) ?? id;
@@ -98,10 +103,18 @@ const verdictFields = computed(() => props.verdict as { result?: string; version
     <button v-for="id in replacement.dependents" :key="id" type="button" @click="emit('node', id)">{{ name(id) }} · {{ observedStatus(id) }}</button>
     <p v-if="view.limits.includes('RESULT_TRUNCATED')">{{ text('查询结果不完整。', 'Search results are incomplete.') }}</p>
     <p v-else-if="!replacement.candidates.length">{{ text('当前授权范围未找到有明确替代关系的候选。', 'No documented replacement was found in the authorized scope.') }}</p>
-    <button v-for="candidate in replacement.candidates" :key="candidate.id" type="button" @click="emit('node',candidate.id)">
-      <strong>{{ name(candidate.id) }} · {{ availabilityText(candidate.availability) }}</strong>
-      <span>{{ text('图谱记录了替代关系', 'Supported by a recorded replacement relationship') }}</span>
-    </button>
+    <div v-for="candidate in replacement.candidates" :key="candidate.id" class="grid gap-1">
+      <button type="button" @click="emit('node',candidate.id)">
+        <strong>{{ name(candidate.id) }} · {{ availabilityText(candidate.availability) }}</strong>
+        <span>{{ text('图谱记录了替代关系', 'Supported by a recorded replacement relationship') }}</span>
+      </button>
+      <button v-if="validationRun && runStatus === 'COMPLETED' && view.originRunId === validationRun
+        && replacement.incident === 'OBSERVED_FAILURE' && candidate.availability === 'AVAILABLE'
+        && !view.limits.includes('RESULT_TRUNCATED')"
+        type="button" @click="validating = candidate.id">{{ text('验证此方案', 'Validate this scheme') }}</button>
+      <SchemeValidation v-if="validationRun && validating === candidate.id" :lang="lang" :run="validationRun"
+        :candidate="candidate.id" :sequence="view.eventSequence" @close="validating = ''" @compare="emit('compare',$event)" />
+    </div>
     <p class="muted">{{ text('以上为当前图谱及快照的研判，实施效果尚未验证。', 'These findings reflect the current graph snapshot. Intervention effects have yet to be verified.') }}</p>
   </section>
     <button v-if="conclusionReference" type="button" @click="emit('locate',conclusionReference)">

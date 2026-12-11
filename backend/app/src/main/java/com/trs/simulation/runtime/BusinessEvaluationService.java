@@ -485,7 +485,7 @@ public class BusinessEvaluationService {
                 .toList();
     }
 
-    private static String engineStatus(EvaluationContract contract, List<Value> values) {
+    static String engineStatus(EvaluationContract contract, List<Value> values) {
         if (values.stream()
                 .anyMatch(
                         v -> List.of("UNKNOWN", "ERROR", "UNDEFINED", "PARTIAL").contains(v.status())))

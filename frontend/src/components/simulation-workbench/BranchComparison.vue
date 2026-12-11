@@ -1,17 +1,21 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, onBeforeUnmount, ref, watch } from "vue";
 import { api } from "../../api";
-import type { BusinessOutcome, CompareResult, Difference, Lang, Run, RunState, Workbench } from "../../types";
+import type { BusinessOutcome, CompareResult, Difference, Lang, Run, RunState, SchemePair, Workbench } from "../../types";
 import { branchOverlay, type GraphViewport } from "../../workbenchEvolution";
 import { businessState, comparisonFields } from "../../workbenchPresentation";
+import SchemeComparison from "./SchemeComparison.vue";
 
 const Graph = defineAsyncComponent(() => import("../Graph.vue"));
-const props = defineProps<{ lang: Lang; runId: string; runs: Run[]; labels: Record<string, string>; branches: { run_id: string; parent_run_id?: string; parent_sequence?: number }[] }>();
+const props = defineProps<{ lang: Lang; runId: string; runs: Run[]; labels: Record<string, string>; branches: { run_id: string; parent_run_id?: string; parent_sequence?: number }[];
+  pair?: SchemePair; selection?: Pick<SchemePair, "control" | "scheme"> }>();
 const text = (zh: string, en: string) => props.lang === "zh" ? zh : en;
 const left = ref("");
 const right = ref("");
 const busy = ref(false);
 const error = ref("");
+const advancing = ref(false);
+const businessRefresh = ref(0);
 const synchronize = ref(true);
 const viewports = ref<{ left?: GraphViewport; right?: GraphViewport }>({});
 const selected = ref({ left: "", right: "" });
@@ -24,6 +28,11 @@ watch(() => props.runId, id => {
   left.value = id;
   if (right.value === id || !right.value) right.value = props.runs.find(run => run.id !== id)?.id ?? "";
 }, { immediate: true });
+watch(() => props.pair ?? props.selection, pair => {
+  if (!pair) return;
+  left.value = pair.control;
+  right.value = pair.scheme;
+}, { immediate: true });
 watch([left, right], () => {
   request?.abort();
   result.value = undefined;
@@ -31,6 +40,30 @@ watch([left, right], () => {
   error.value = "";
 });
 onBeforeUnmount(() => request?.abort());
+
+async function advancePair() {
+  if (!props.pair || advancing.value) return;
+  advancing.value = true;
+  error.value = "";
+  const ids = [props.pair.control, props.pair.scheme];
+  try {
+    for (const id of ids) {
+      const path = "/runs/" + encodeURIComponent(id);
+      if ((await api<Run>(path)).status === "PAUSED") await api(path + "/resume", "POST");
+    }
+    for (let attempt = 0; attempt < 25; attempt++) {
+      if ((await Promise.all(ids.map(id => api<Run>("/runs/" + encodeURIComponent(id)))))
+        .every(run => !["PAUSED", "RUNNING"].includes(run.status))) break;
+      await new Promise(resolve => setTimeout(resolve, 400));
+    }
+    await compare();
+    businessRefresh.value++;
+  } catch {
+    error.value = text("无法启动所选模拟分支。", "Unable to start the selected simulation branches.");
+  } finally {
+    advancing.value = false;
+  }
+}
 
 async function compare() {
   if (!left.value || !right.value || left.value === right.value) return;
@@ -166,6 +199,8 @@ function changeLabel(item: Difference) {
       <button class="workbench-emphasis" :disabled="busy || !left || !right || left === right">{{ text("比较当前状态", "Compare current states") }}</button>
       <label><input type="checkbox" v-model="synchronize" /> {{ text("同步视图", "Sync views") }}</label>
     </form>
+    <button v-if="pair && left === pair.control && right === pair.scheme" type="button" :disabled="advancing"
+      @click="advancePair">{{ advancing ? text('正在运行两支…','Running both schemes…') : text('运行两支至评价时点','Run both schemes to evaluation') }}</button>
     <p v-if="error" role="alert">{{ error }}</p>
     <p v-if="busy" role="status">{{ text("正在读取两个运行…", "Reading both runs…") }}</p>
     <p v-if="!result && !busy" class="comparison-note">{{ text("选择两个运行，比较服务端记录的当前快照。", "Select two runs to compare their current server snapshots.") }}</p>
@@ -242,6 +277,9 @@ function changeLabel(item: Difference) {
         </div>
       </details>
     </template>
+    <SchemeComparison v-if="left && right && left !== right" :key="businessRefresh"
+      :lang="lang" :control="left" :scheme="right" :runs="runs" :labels="labels"
+      :auto="businessRefresh > 0 || Boolean(selection)" />
   </section>
 </template>
 

@@ -24,6 +24,15 @@ const { worlds, models, scenarios } = storeToRefs(workspace);
 const props = defineProps<{ lang: Lang }>();
 const tab = computed(() => String(route.params.tab || "worlds"));
 const runId = computed(() => typeof route.query.run === "string" ? route.query.run : undefined);
+const runSequence = computed(() => {
+  const value = route.query.event;
+  return typeof value === "string" && /^\d+$/.test(value) && Number.isSafeInteger(Number(value)) ? Number(value) : undefined;
+});
+const requestedComparison = computed(() => {
+  const { control, scheme } = route.query;
+  return typeof control === "string" && typeof scheme === "string" && control && scheme && control !== scheme
+    ? { control, scheme } : undefined;
+});
 const navigationCollapsed = ref(false);
 const isRunTab = (item: string) => item === "studio" || item === "workbench";
 function runNavigation(run: string) {
@@ -407,6 +416,8 @@ async function demo(domain: string) {
       :key="tab"
       :lang="lang"
       :initial-id="runId"
+      :initial-sequence="runSequence"
+      :initial-comparison="requestedComparison"
       :workbench-mode="tab === 'workbench'"
       :scenarios="scenarios"
       @select-run="runNavigation"

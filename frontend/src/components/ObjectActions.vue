@@ -3,7 +3,7 @@ import { computed, ref, watch } from "vue";
 import type { ActionCapability, ActionCatalog, Agent, Lang, ObjectActionInput } from "../types";
 import { agentDisplayName } from '../agentPresentation';
 
-const props = defineProps<{ catalog: ActionCatalog; agents: Agent[]; lang: Lang; busy: boolean; targetId?: string; targetKind?: "ENTITY" | "RELATION"; scoped?: boolean }>();
+const props = defineProps<{ catalog: ActionCatalog; agents: Agent[]; lang: Lang; busy: boolean; targetId?: string; targetKind?: "ENTITY" | "RELATION"; scoped?: boolean; submitLabel?: string }>();
 const emit = defineEmits<{ submit: [input: ObjectActionInput] }>();
 const agentId = ref(""), target = ref(""), actionId = ref("");
 const parameterValues = ref<Record<string, string>>({});
@@ -125,7 +125,7 @@ function submit(end = false) {
       </details>
     </template>
     <div class="flex gap-3">
-      <button class="primary" :disabled="busy || !canSubmit">{{ t.submit }}</button>
+      <button class="primary" :disabled="busy || !canSubmit">{{ submitLabel ?? t.submit }}</button>
       <button v-if="canEnd" type="button" class="secondary" :disabled="busy" @click="submit(true)">{{ t.end }}</button>
     </div>
   </form>

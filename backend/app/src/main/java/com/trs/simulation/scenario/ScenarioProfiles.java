@@ -113,7 +113,7 @@ public class ScenarioProfiles {
             require(
                     r != null
                             && r.role() != null
-                            && Set.of("MASTER", "QUERY", "ACTION").contains(r.role()),
+                            && Set.of("MASTER", "QUERY", "ACTION", "MANUAL").contains(r.role()),
                     "Unknown hierarchy role");
             require(
                     r.toolName() != null
@@ -130,7 +130,8 @@ public class ScenarioProfiles {
                         "Master may delegate but cannot execute business Actions");
             else {
                 require(!r.role().equals("MASTER"), "Only one master is allowed");
-                ids.add(a.id());
+                if (!"MANUAL".equals(r.role())) ids.add(a.id());
+                else require(r.tools().isEmpty() && scenario.eventDriven(), "Manual roles are not agent tools");
                 require(RunGraphReadService.TOOLS.containsAll(r.tools()), "Unknown query tool permission");
                 require(
                         root.visibleEntityIds().containsAll(a.visibleEntityIds()),
@@ -146,7 +147,14 @@ public class ScenarioProfiles {
                 "Master delegates must reference every child agent exactly once");
         require(
                 team.conditions() != null
-                        && (!team.conditions().isEmpty() || scenario.objective() != null)
+                        && (!team.conditions().isEmpty()
+                                || scenario.objective() != null
+                                || scenario.eventDriven()
+                                        && scenario.evaluationPolicy() != null
+                                        && "HORIZON"
+                                                .equals(scenario.evaluationPolicy()
+                                                        .completionMode())
+                                        && scenario.evaluationPolicy().horizonSimulationTime() != null)
                         && team.mockRules() != null
                         && team.mockRules().size() <= 30,
                 "Outcome conditions and bounded mock rules required");

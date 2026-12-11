@@ -71,6 +71,12 @@ export interface ObjectActionInput {
   expectedVersion: number;
   decision: { actionType: string; targetId: string; targetKind: string; parameters: Record<string, unknown>; reason: string };
 }
+export interface SchemePair {
+  control: string;
+  scheme: string;
+  cut: number;
+  interventionAccepted: boolean;
+}
 export interface Model {
   id: string;
   name: string;
@@ -140,7 +146,7 @@ export interface Agent {
   allowedActions: string[];
   visibleEntityIds?: string[];
   maxDecisions?: number;
-  runtime?: {role: 'MASTER' | 'QUERY' | 'ACTION'; toolName: string; description: string; tools: string[]};
+  runtime?: {role: 'MASTER' | 'QUERY' | 'ACTION' | 'MANUAL'; toolName: string; description: string; tools: string[]};
 }
 export interface TeamConfig {
   rootAgentId:string; maxDelegationsPerRound:number; maxActionsPerRound:number;

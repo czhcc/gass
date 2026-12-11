@@ -42,14 +42,17 @@ import type {
   Scenario,
   TaskRecord,
   Workbench, ReasoningRequest, EventCoordinate,
+  SchemePair,
 } from "../types";
 const Graph = defineAsyncComponent(() => import("./Graph.vue"));
 const Comparison = defineAsyncComponent(() => import("./Comparison.vue"));
-const props = defineProps<{ lang: Lang; initialId?: string; workbenchMode?: boolean; scenarios?: Scenario[] }>();
+const props = defineProps<{ lang: Lang; initialId?: string; initialSequence?: number;
+  initialComparison?: Pick<SchemePair, "control" | "scheme">; workbenchMode?: boolean; scenarios?: Scenario[] }>();
 const emit = defineEmits<{ selectRun: [runId: string] }>();
 const labelFor = (zh: string, en: string) => props.lang === "zh" ? zh : en;
 const workbenchUi = ref<InstanceType<typeof SimulationWorkbench>>();
-const viewMode = ref<"analysis" | "evolution" | "compare">("analysis");
+const viewMode = ref<"analysis" | "evolution" | "compare">(props.initialComparison ? "compare" : "analysis");
+const activeSchemes = ref<SchemePair>();
 const queuedWork = ref<ScheduledWork[]>([]);
 const previewBatch = ref<CandidateBatch>();
 const latestState = ref<RunState>();
@@ -544,6 +547,8 @@ async function loadRun() {
       intervention.value.actionType = previousAgent?.allowedActions[0] ?? "";
     readLive();
     refreshLive = backfill;
+    if (props.workbenchMode && runId === props.initialId && props.initialSequence != null)
+      void chooseTimelineEvent(props.initialSequence);
     function connectStream() {
       if (!active() || typeof EventSource === 'undefined') return;
       if (props.workbenchMode && navigator.onLine === false) { markReconnecting(); return; }
@@ -660,6 +665,15 @@ function selectRun(id: string) {
   selected.value = id;
   emit("selectRun", id);
   void loadRun();
+}
+async function showConfirmedSchemes(pair: SchemePair) {
+  try {
+    await listRuns();
+    activeSchemes.value = pair;
+    viewMode.value = "compare";
+  } catch (cause) {
+    error.value = String(cause);
+  }
 }
 async function chooseTimelineEvent(sequence: number) {
   const id = selected.value;
@@ -906,6 +920,10 @@ watch(() => props.initialId, (next) => {
   selected.value = next ?? (props.workbenchMode ? "" : runs.value[0]?.id ?? "");
   void loadRun();
 });
+watch(() => props.initialSequence, sequence => {
+  if (props.workbenchMode && !loadingRun.value && props.initialId === selected.value && sequence != null)
+    void chooseTimelineEvent(sequence);
+});
 onBeforeUnmount(() => {
   disposed = true;
   revision++;
@@ -1017,7 +1035,8 @@ onBeforeUnmount(() => {
       <a v-else href="#/scenarios">{{ labelFor('打开场景配置', 'Open scenarios') }}</a>
     </template>
     <template #comparison>
-      <BranchComparison :lang="lang" :run-id="selected" :runs="runs" :labels="branchLabels" :branches="branchRows" />
+      <BranchComparison :lang="lang" :run-id="selected" :runs="runs" :labels="branchLabels" :branches="branchRows"
+        :pair="activeSchemes" :selection="initialComparison" />
     </template>
     <template #canvas>
       <div class="wb-canvas-title">
@@ -1058,6 +1077,7 @@ onBeforeUnmount(() => {
         </p>
       </details>
       <GraphEvidencePanel :lang="lang" :objective="info?.objective" :run-status="info?.status" :replacement-discovery="workbench?.evaluationPolicy?.objectiveContract?.proof === 'REPLACEMENT_OPTIONS'"
+        :validation-run="selected" @compare="showConfirmedSchemes"
         :choices="evidenceChoices" :conclusion-reference="conclusionReference" :review="publicReview?.payload.review" :review-status="publicReview?.payload.status" :verdict="reviewOutcome"
         :view="evidenceView" :selected-node="selectedEntityId" :status="evidenceStatus" :path="evidencePath" :mode="evidenceMode" :metric="evidenceMetric"
         @update:path="graphEvidence.keepSelection(); evidencePath = $event"

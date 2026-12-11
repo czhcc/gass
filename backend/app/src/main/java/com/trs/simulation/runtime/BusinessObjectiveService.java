@@ -190,7 +190,7 @@ public class BusinessObjectiveService {
         var saved = verified.proofOnly()
                 ? worlds.scenario(
                         verified.proof().proof() == ObjectiveContract.Proof.REPLACEMENT_OPTIONS
-                                ? discoveryScenario(scene)
+                                ? discoveryScenario(scene, prepared.world())
                                 : pathScenario(scene),
                         verified.proof())
                 : worlds.scenario(scene);
@@ -345,8 +345,13 @@ public class BusinessObjectiveService {
                             discoveryReader(role) && role.visibleEntityIds().contains(target))) {
                 return new Validated(reading, null, List.of("DISCOVERY_READER"));
             }
+            Long observation = scene.evaluationPolicy() == null
+                    ? null
+                    : scene.evaluationPolicy().earliestSimulationTime();
             return new Validated(
-                    reading, ObjectiveContractResolver.replacementDiscovery(scene.objective(), target), List.of());
+                    reading,
+                    ObjectiveContractResolver.replacementDiscovery(scene.objective(), target, observation),
+                    List.of());
         }
         var contract = reading.contract();
         if (contract != null && !evaluations.preview(scene, contract).issues().isEmpty()) {
@@ -402,13 +407,18 @@ public class BusinessObjectiveService {
                         .anyMatch(Set.of("graph_neighbors", "graph_subgraph", ReplacementOptions.TOOL)::contains);
     }
 
-    private static Scenario discoveryScenario(Scenario scene) {
+    private static Scenario discoveryScenario(Scenario scene, World world) {
         var readers = scene.agents().stream()
                 .filter(BusinessObjectiveService::discoveryReader)
                 .toList();
         var agents = new java.util.ArrayList<AgentDefinition>();
+        var declared = world.ontology().types().stream()
+                .flatMap(type -> type.actions().stream())
+                .map(action -> action.actionType())
+                .collect(Collectors.toSet());
         for (var role : scene.agents()) {
             var runtime = role.runtime();
+            List<String> actions = List.of();
             if (role.id().equals(scene.team().rootAgentId())) {
                 runtime = new AgentRuntime(
                         runtime.role(),
@@ -420,13 +430,19 @@ public class BusinessObjectiveService {
                 tools.add(ReplacementOptions.TOOL);
                 runtime =
                         new AgentRuntime(runtime.role(), runtime.toolName(), runtime.description(), List.copyOf(tools));
+            } else if (runtime != null && "ACTION".equals(runtime.role())) {
+                actions = role.allowedActions().stream()
+                        .filter(declared::contains)
+                        .toList();
+                if (actions.isEmpty()) continue;
+                runtime = new AgentRuntime("MANUAL", runtime.toolName(), runtime.description(), List.of());
             } else continue;
             agents.add(new AgentDefinition(
                     role.id(),
                     role.name(),
                     role.goal(),
                     role.modelId(),
-                    List.of(),
+                    actions,
                     role.visibleEntityIds(),
                     role.maxDecisions(),
                     runtime,
