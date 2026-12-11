@@ -1,0 +1,336 @@
+{
+  "import": {
+    "runId": "d2be58b9-1b84-4c0a-83f4-0031d50e90b2",
+    "name": "Post-import comparison",
+    "runStatus": "PAUSED",
+    "comparability": "NOT_COMPARABLE",
+    "reasons": [
+      "DIFFERENT_PARENT_CUT",
+      "DIFFERENT_KNOWLEDGE",
+      "DIFFERENT_AUTHORITY",
+      "RUN_NOT_COMPLETED",
+      "OBSERVATION_INSUFFICIENT",
+      "METRIC_PARTIAL_OR_UNKNOWN"
+    ],
+    "evaluation": {
+      "status": "NOT_REACHED",
+      "contract": {
+        "revision": 1,
+        "objective": "Compare business recovery within the run.",
+        "mode": "COMPARE",
+        "scope": "SELECTED_OBJECTS",
+        "subjectIds": [
+          "C"
+        ],
+        "schemes": [
+          "Before import",
+          "After import"
+        ],
+        "tick": 3,
+        "definitions": [
+          {
+            "id": "restored",
+            "revision": 1,
+            "name": "Recovered business processes",
+            "entityType": "PROCESS",
+            "aggregate": "COUNT",
+            "observation": "FINAL",
+            "field": null,
+            "denominatorField": null,
+            "groupBy": null,
+            "unit": "objects",
+            "filterField": "status",
+            "filterValue": "RUNNING",
+            "missingPolicy": "UNKNOWN",
+            "scale": 0,
+            "expression": null,
+            "direction": "MAX"
+          }
+        ],
+        "criteria": [
+          {
+            "metricId": "restored",
+            "group": null,
+            "operator": "GE",
+            "threshold": "1"
+          }
+        ],
+        "limits": null
+      },
+      "subjects": [
+        {
+          "id": "C",
+          "name": "流程 C",
+          "type": "PROCESS",
+          "fields": [
+            "status"
+          ]
+        }
+      ],
+      "tick": 1,
+      "version": 3,
+      "sequence": 7,
+      "coverageRevision": -1,
+      "legacyOutcome": "NOT_EVALUATED",
+      "terminationReason": null,
+      "pendingWork": 2,
+      "values": [],
+      "references": []
+    },
+    "criteria": "EVIDENCE_INSUFFICIENT",
+    "measures": [],
+    "receipts": [],
+    "rank": null
+  },
+  "parent": "d95f930f-dd53-450d-9051-567efc2e39ba",
+  "preImportRun": "7256e12e-ba7e-40f6-b13d-2d63065cf755",
+  "postImportRun": "d2be58b9-1b84-4c0a-83f4-0031d50e90b2",
+  "preImportCut": 52,
+  "importedCut": 54,
+  "faultInjectedControls": {
+    "rules": {
+      "runId": "8ea392ca-a5be-4ff1-a887-14a1ba24f807",
+      "name": "One factor: rules",
+      "runStatus": "PAUSED",
+      "comparability": "NOT_COMPARABLE",
+      "reasons": [
+        "DIFFERENT_FROZEN_CONFIGURATION",
+        "RUN_NOT_COMPLETED",
+        "OBSERVATION_INSUFFICIENT",
+        "METRIC_PARTIAL_OR_UNKNOWN"
+      ],
+      "evaluation": {
+        "status": "NOT_REACHED",
+        "contract": {
+          "revision": 1,
+          "objective": "Compare business recovery within the run.",
+          "mode": "COMPARE",
+          "scope": "SELECTED_OBJECTS",
+          "subjectIds": [
+            "C"
+          ],
+          "schemes": [
+            "Before import",
+            "After import"
+          ],
+          "tick": 3,
+          "definitions": [
+            {
+              "id": "restored",
+              "revision": 1,
+              "name": "Recovered business processes",
+              "entityType": "PROCESS",
+              "aggregate": "COUNT",
+              "observation": "FINAL",
+              "field": null,
+              "denominatorField": null,
+              "groupBy": null,
+              "unit": "objects",
+              "filterField": "status",
+              "filterValue": "RUNNING",
+              "missingPolicy": "UNKNOWN",
+              "scale": 0,
+              "expression": null,
+              "direction": "MAX"
+            }
+          ],
+          "criteria": [
+            {
+              "metricId": "restored",
+              "group": null,
+              "operator": "GE",
+              "threshold": "1"
+            }
+          ],
+          "limits": null
+        },
+        "subjects": [
+          {
+            "id": "C",
+            "name": "流程 C",
+            "type": "PROCESS",
+            "fields": [
+              "status"
+            ]
+          }
+        ],
+        "tick": 1,
+        "version": 3,
+        "sequence": 7,
+        "coverageRevision": -1,
+        "legacyOutcome": "NOT_EVALUATED",
+        "terminationReason": null,
+        "pendingWork": 2,
+        "values": [],
+        "references": []
+      },
+      "criteria": "EVIDENCE_INSUFFICIENT",
+      "measures": [],
+      "receipts": [],
+      "rank": null
+    },
+    "contract": {
+      "runId": "16ccc709-ceeb-41c5-9bb7-5400321819a5",
+      "name": "One factor: contract",
+      "runStatus": "PAUSED",
+      "comparability": "NOT_COMPARABLE",
+      "reasons": [
+        "DIFFERENT_EVALUATION_CONTRACT",
+        "RUN_NOT_COMPLETED",
+        "OBSERVATION_INSUFFICIENT",
+        "METRIC_PARTIAL_OR_UNKNOWN"
+      ],
+      "evaluation": {
+        "status": "NOT_REACHED",
+        "contract": {
+          "revision": 1,
+          "objective": "Compare business recovery within the run.",
+          "mode": "COMPARE",
+          "scope": "SELECTED_OBJECTS",
+          "subjectIds": [
+            "C"
+          ],
+          "schemes": [
+            "Before import",
+            "After import"
+          ],
+          "tick": 3,
+          "definitions": [
+            {
+              "id": "restored",
+              "revision": 1,
+              "name": "Recovered business processes",
+              "entityType": "PROCESS",
+              "aggregate": "COUNT",
+              "observation": "FINAL",
+              "field": null,
+              "denominatorField": null,
+              "groupBy": null,
+              "unit": "objects",
+              "filterField": "status",
+              "filterValue": "RUNNING",
+              "missingPolicy": "UNKNOWN",
+              "scale": 0,
+              "expression": null,
+              "direction": "MAX"
+            }
+          ],
+          "criteria": [
+            {
+              "metricId": "restored",
+              "group": null,
+              "operator": "GE",
+              "threshold": "2"
+            }
+          ],
+          "limits": null
+        },
+        "subjects": [
+          {
+            "id": "C",
+            "name": "流程 C",
+            "type": "PROCESS",
+            "fields": [
+              "status"
+            ]
+          }
+        ],
+        "tick": 1,
+        "version": 3,
+        "sequence": 7,
+        "coverageRevision": -1,
+        "legacyOutcome": "NOT_EVALUATED",
+        "terminationReason": null,
+        "pendingWork": 2,
+        "values": [],
+        "references": []
+      },
+      "criteria": "EVIDENCE_INSUFFICIENT",
+      "measures": [],
+      "receipts": [],
+      "rank": null
+    },
+    "authorization": {
+      "runId": "b82cf68e-c214-47c2-a342-d055c0d13ed2",
+      "name": "One factor: authorization",
+      "runStatus": "PAUSED",
+      "comparability": "NOT_COMPARABLE",
+      "reasons": [
+        "DIFFERENT_FROZEN_CONFIGURATION",
+        "DIFFERENT_AUTHORITY",
+        "RUN_NOT_COMPLETED",
+        "OBSERVATION_INSUFFICIENT",
+        "METRIC_PARTIAL_OR_UNKNOWN"
+      ],
+      "evaluation": {
+        "status": "NOT_REACHED",
+        "contract": {
+          "revision": 1,
+          "objective": "Compare business recovery within the run.",
+          "mode": "COMPARE",
+          "scope": "SELECTED_OBJECTS",
+          "subjectIds": [
+            "C"
+          ],
+          "schemes": [
+            "Before import",
+            "After import"
+          ],
+          "tick": 3,
+          "definitions": [
+            {
+              "id": "restored",
+              "revision": 1,
+              "name": "Recovered business processes",
+              "entityType": "PROCESS",
+              "aggregate": "COUNT",
+              "observation": "FINAL",
+              "field": null,
+              "denominatorField": null,
+              "groupBy": null,
+              "unit": "objects",
+              "filterField": "status",
+              "filterValue": "RUNNING",
+              "missingPolicy": "UNKNOWN",
+              "scale": 0,
+              "expression": null,
+              "direction": "MAX"
+            }
+          ],
+          "criteria": [
+            {
+              "metricId": "restored",
+              "group": null,
+              "operator": "GE",
+              "threshold": "1"
+            }
+          ],
+          "limits": null
+        },
+        "subjects": [
+          {
+            "id": "C",
+            "name": "流程 C",
+            "type": "PROCESS",
+            "fields": [
+              "status"
+            ]
+          }
+        ],
+        "tick": 1,
+        "version": 3,
+        "sequence": 7,
+        "coverageRevision": -1,
+        "legacyOutcome": "NOT_EVALUATED",
+        "terminationReason": null,
+        "pendingWork": 2,
+        "values": [],
+        "references": []
+      },
+      "criteria": "EVIDENCE_INSUFFICIENT",
+      "measures": [],
+      "receipts": [],
+      "rank": null
+    }
+  }
+}
