@@ -1,0 +1,88 @@
+{
+  "stage": "7D",
+  "status": "READY_FOR_7D_OWNER_REVIEW",
+  "implementationSha": "b2e110e20bfb7f2d39eb4f4d80130231051e1662",
+  "backendArtifactSha256": "0ef1f50f9e54184eddfdb8e011e198e06e5b0b8944639f0cc117175c48c2f02c",
+  "runtime": "isolated GASS and SQLite, Chromium, local deterministic protocol",
+  "externalLlmCalls": 0,
+  "files": [
+    {
+      "path": "evidence/01-device-business.png",
+      "bytes": 197773,
+      "sha256": "a57dfb2d552f884adfe210676e344cb7cab1bf6eff3ed0d14e61c33685798920"
+    },
+    {
+      "path": "evidence/02-device-historical.png",
+      "bytes": 192437,
+      "sha256": "c92c1c18740f0774b9cb556b46e5191d2f2d27cc1ea1a10cfac24d21b752fe08"
+    },
+    {
+      "path": "evidence/03-technical-evidence.png",
+      "bytes": 193419,
+      "sha256": "b79ad6608fcfbc280688ff6753d395d27491dfdc464159defa893678f813cda5"
+    },
+    {
+      "path": "evidence/04-propagation-business.png",
+      "bytes": 189860,
+      "sha256": "0edd385306a4bbf9e9d1b64409f76713e88271bfc71a4954c936ab3b084f48d0"
+    },
+    {
+      "path": "evidence/05-path-business.png",
+      "bytes": 187313,
+      "sha256": "d3faacdbd9cce22be0e061da1a578e0755afa836d32d4c327e6a4de564663675"
+    },
+    {
+      "path": "evidence/06-bank-business.png",
+      "bytes": 170408,
+      "sha256": "0e3c45963603a5b688c39c396bc963f25bcef76b306af1585eecf28ac29cf44c"
+    },
+    {
+      "path": "evidence/browser-observations.json",
+      "bytes": 6878,
+      "sha256": "f5f836815ca1aba5aca04dcb19961386258e20c46e87fbd81099a6a75ce471e7"
+    },
+    {
+      "path": "evidence/source-checks.json",
+      "bytes": 132412,
+      "sha256": "7d692e79dfe6f0c8ed00844bea9b88e73630d2dbd17a31439dddb70691a50174"
+    },
+    {
+      "path": "fixtures/browser.ps1",
+      "bytes": 6155,
+      "sha256": "5f1831292759a32d9dbd91920fc532c59ceb7f2f81ca073a7cb3633ab1488649"
+    },
+    {
+      "path": "fixtures/preview.py",
+      "bytes": 329,
+      "sha256": "0f3a37a934a896888d66b1904543d3a89b6351792a1d8de26b634384a4be3605"
+    }
+  ],
+  "checks": [
+    {
+      "name": "Affected Maven suite and Spotless",
+      "tests": 7,
+      "exitCode": 0,
+      "localLog": "backend/target/7d-expression-backend.log",
+      "logSha256": "0a37007f1ad734864afe62f489ea9ed1bd9eb5bf6a4921ede32b1a4d280f6aae"
+    },
+    {
+      "name": "Affected Vitest suite",
+      "tests": 27,
+      "exitCode": 0,
+      "localLog": "backend/target/7d-expression-front.log",
+      "logSha256": "8c57c71fbdd1fbd37be5d51bd74f043c88ae136a579849e7f229f4d15bb18fe0"
+    },
+    {
+      "name": "Production build",
+      "tests": null,
+      "exitCode": 0,
+      "localLog": "backend/target/7d-expression-build.log",
+      "logSha256": "dac5c2f3bfd55ebe656c1849690306d54e7ecf3147a534919eed4f91e9ff28e0"
+    },
+    {
+      "name": "Chromium current and historical reports",
+      "observations": 6,
+      "exitCode": 0
+    }
+  ]
+}

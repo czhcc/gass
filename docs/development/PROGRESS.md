@@ -506,3 +506,7 @@ Stage 7A 界面复核补充。候选设备及关系在实际替代查询返回�
 ### Stage 7D 实施检查点
 
 **READY_FOR_7D_OWNER_REVIEW**。负责人已确认 7B，并授权实施 7D。实施提交 `c9b698e4ce0e725149fdad99c895c011a3c2e900`。工作台支持权威业务事实、确定性报告、业务和技术视角、横向指标表及可定位的历史证据。设备、传播、路径、银行四景使用实际 GASS 运行验证。设备父运行在 T1 的原研判与后续分支 T3 的已验证结果分别保留。撤权、兄弟分支权限、实际 SSE 与 SQLite 对账、迟到响应、无业务写入通过开发验证。后端 238 项、前端 125 项、原样历史 110 项及类型化证明 36 项通过，Spotless、架构、生产构建和两种视口真实 Chromium 通过。采用确定性报告，真实服务联调和 S7-25 正式签认仍按原批准办理。 [实施及操作](acceptance/stage-07/7d/implementation.md) · [四景报告摘录](acceptance/stage-07/7d/business-examples.md) · [证据索引](acceptance/stage-07/7d/evidence-index.json)
+
+### Stage 7D 最终业务报告表达
+
+**READY_FOR_7D_OWNER_REVIEW**。实施提交 `b2e110e20bfb7f2d39eb4f4d80130231051e1662`。设备报告首屏展示实际措施、对照状态和干预后剩余故障，继续保留原历史候选结论。传播比较直接显示实际减少数量、比例和 C 到 D 的因果引用。路径报告回答最高人数及并列情况，银行以业务金额分币种展示两端记账核对。真实 Chromium 四景、历史回放及技术证据验证通过，后端 7 项和前端 27 项定向测试、Spotless、生产构建通过。等待负责人最终确认和正式交接授权。 [复核说明与演示入口](acceptance/stage-07/7d/final-expression/README.md) · [实际浏览器文本](acceptance/stage-07/7d/final-expression/evidence/browser-observations.json) · [证据索引](acceptance/stage-07/7d/final-expression/evidence-index.json)
