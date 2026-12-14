@@ -28,6 +28,7 @@ public final class HierarchyMockModel implements Model {
     private final List<AgentDefinition> children;
     private final boolean master;
     private final TaskRequest task;
+    private HierarchyHost.Advice advice;
     private int calls;
     private int actionTasks;
     private int delegations;
@@ -57,6 +58,29 @@ public final class HierarchyMockModel implements Model {
                     delegations++;
                     return tool(reader.get().runtime().toolName(), Map.of("goal", "查询当前关联对象和图分析证据，向主 Agent 汇报"));
                 }
+            }
+            if (calls == 2) advice = host.advice();
+            if (advice != null) {
+                if (calls == 2
+                        && advice.decision() != null
+                        && delegations < host.scenario().team().maxDelegationsPerRound()) {
+                    var operator = children.stream()
+                            .filter(a -> a.id().equals(advice.worker()))
+                            .findFirst()
+                            .orElseThrow();
+                    return tool(
+                            operator.runtime().toolName(),
+                            Map.of(
+                                    "goal",
+                                    advice.summary(),
+                                    "allowedActions",
+                                    List.of(advice.decision().actionType())));
+                }
+                return tool(
+                        "generate_response",
+                        Map.of(
+                                "response",
+                                new RoundReport(advice.summary(), advice.findings(), List.of("以实际收据和业务评价为准"))));
             }
             if (delegations < host.scenario().team().maxDelegationsPerRound()
                     && actionTasks < host.scenario().team().maxActionsPerRound()) {
@@ -96,7 +120,17 @@ public final class HierarchyMockModel implements Model {
         if (agent.runtime().role().equals("ACTION")) {
             if (calls == 1) return tool("action_capabilities", Map.of());
             if (calls == 2) {
-                var next = candidate(agent, task);
+                var proposal = host.advice();
+                var next = proposal == null
+                        ? candidate(agent, task)
+                        : proposal.decision() != null
+                                        && agent.id().equals(proposal.worker())
+                                        && agent.allowedActions()
+                                                .contains(proposal.decision().actionType())
+                                        && task.allowedActions()
+                                                .contains(proposal.decision().actionType())
+                                ? new Candidate(proposal.decision(), null)
+                                : null;
                 if (next != null) {
                     var decision = next.decision();
                     var arguments = new LinkedHashMap<String, Object>(Map.of(

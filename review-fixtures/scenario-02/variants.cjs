@@ -76,6 +76,8 @@ function save(id, data) {
     };
     const template = await read("/setups/template/dispatch");
     const draft = JSON.parse(JSON.stringify(template).replaceAll("D2", "West"));
+    draft.search.policy.mode="MANUAL";
+    draft.evaluation.mode="COMPARE";
     draft.world.entities.reverse();
     draft.world.relations.reverse();
     draft.world.name = "跨厂转供";

@@ -1084,6 +1084,8 @@ onBeforeUnmount(() => {
       <div v-if="setup" class="wb-stack">
         <strong>{{setup.name}} · T{{setup.tick}}</strong>
         <p>{{setup.objective}}</p>
+        <strong v-if="setup.decisionMode==='AUTO' && !terminal">{{labelFor('智能体自主决策 · 继续计算即可自动执行','Autonomous agents · Resume to run')}}</strong>
+        <strong v-if="setup.decisionMode==='OBSERVE'">{{labelFor('自然演化','Observe only')}}</strong>
         <details><summary>{{labelFor('冻结修订','Frozen revisions')}} · v{{setup.layout.version}}</summary>
         <p v-for="(v,k) in setup.revisions" :key="k" class="break-all">{{k}} · {{v}}</p></details>
         <a v-if="!('restricted' in setup)" class="text-sky-300" :href="'#/setup?copy='+selected">{{labelFor('复制初始配置重跑','Copy initial setup')}}</a>
@@ -1221,7 +1223,7 @@ onBeforeUnmount(() => {
         <p v-if="evidenceTaskCursor < 0" class="wb-muted">{{ labelFor('当前快照来自祖先运行', 'This snapshot belongs to an ancestor run') }}</p>
         <HierarchyTrace v-else :tasks="tasks" :events="events" :agents="agents" :cursor="evidenceTaskCursor" :lang="lang"
           locate-tasks :entities="displayState?.entities ?? []" :relations="displayState?.relations ?? []" :catalog="!displayingHistory ? actionCatalog : undefined"
-          :hide-outcome="!!info?.objective" @evidence="showObjectiveEvidence" />
+          :hide-outcome="!!info?.objective || !!setup" @evidence="showObjectiveEvidence" />
         <details v-if="workbench" class="wb-details">
           <summary>{{ labelFor('研判请求与运行元数据', 'Reasoning requests and run metadata') }}</summary>
           <RunWorkbench :metadata="workbench" :requests="requests" :lang="lang" :live="!displayingHistory" :sequence="Math.max(0,evidenceTaskCursor)" @event="showObjectiveEvidence" />
@@ -1257,7 +1259,7 @@ onBeforeUnmount(() => {
           <ObjectProvenance v-if="!setup && (!evidenceView || evidenceView.originRunId === selected)" :run-id="selected" :object-id="'relation:' + selectedRelation.id" :lang="lang"
             :sequence="inspectorSequence" :refresh="!displayingHistory ? workbench?.eventSequence : undefined" />
         </template>
-        <ObjectActions v-if="viewMode !== 'compare' && !displayingHistory && info?.status === 'PAUSED' && actionCatalog?.agents && actionCatalog.version === displayState.version && (selectedEntity || selectedRelation)"
+        <ObjectActions v-if="(!setup || setup.decisionMode==='MANUAL' || (!setup.decisionMode && !('restricted' in setup))) && viewMode !== 'compare' && !displayingHistory && info?.status === 'PAUSED' && actionCatalog?.agents && actionCatalog.version === displayState.version && (selectedEntity || selectedRelation)"
           :key="selectedEntityId || selectedRelationId" scoped :allow-attempt="!!setup" :catalog="actionCatalog" :agents="manualAgents" :lang="lang" :busy="busy"
           :target-id="selectedEntityId || selectedRelationId" :target-kind="selectedEntity ? 'ENTITY' : 'RELATION'" @submit="executeObjectAction" />
       </div>

@@ -1630,8 +1630,8 @@
     }
   ],
   "evaluation": {
-    "objective": "比较不干预与调配资源，哪些方案能按时在预算内恢复？核对实际停机分钟、调配费用、综合损失及剩余故障。",
-    "mode": "COMPARE",
+    "objective": "生产中断时，在预算和恢复时限内恢复流程，核对停机时长、实际费用、综合损失及剩余故障。方案比较时对照不干预与调配资源。",
+    "mode": "EVOLUTION",
     "scope": "SELECTED_OBJECTS",
     "subjectIds": [
       "A",
@@ -2113,6 +2113,7 @@
     ],
     "unit": "CNY",
     "rateObject": "C",
-    "rateField": "hourRate"
+    "rateField": "hourRate",
+    "policy": {"mode":"AUTO","priority":"TOTAL","field":"status","trigger":"STOPPED","success":"RUNNING"}
   }
 }

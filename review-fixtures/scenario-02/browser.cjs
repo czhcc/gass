@@ -63,6 +63,7 @@ function save(id, data) {
     await click("登录");
     await p.locator(".setup nav").waitFor();
     await click("跨区域调配 V3.0");
+    await tab(4); await p.getByLabel("决策模式").selectOption("MANUAL");
     await tab(5);
     await click("解析目标草案");
     await shot("goal");

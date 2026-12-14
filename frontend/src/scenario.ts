@@ -40,6 +40,7 @@ export interface RendererProps {
   zoom?: number;
 }
 export interface Summary {
+  decisionMode?: string;
   name: string;
   objective: string;
   tick: number;
@@ -60,6 +61,7 @@ export type TypeDef = {
   actions: ActionDefinition[];
 };
 export type Draft = {
+  search?: {policy?: {mode:string;priority:string;field:string;trigger:string;success:string};rateObject:string};
   world: Omit<World, "ontology"> & {
     ontology: { version: number; types: TypeDef[] };
   };

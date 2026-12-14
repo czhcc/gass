@@ -1196,6 +1196,28 @@ function importDraft(event: Event) {
       </div>
       <div v-else-if="step === 3" class="split narrow">
         <article>
+          <fieldset v-if="draft.search?.policy">
+            <legend>{{ tr("运行决策", "Run decisions") }}</legend>
+            <label>{{tr("决策模式","Decision mode")}}
+              <select v-model="draft.search.policy.mode" @change="draft.evaluation.mode = draft.search.policy.mode === 'MANUAL' ? 'COMPARE' : 'EVOLUTION'">
+                <option value="AUTO">{{tr("智能体自主决策","Autonomous agents")}}</option>
+                <option value="MANUAL">{{tr("人工干预","Manual intervention")}}</option>
+                <option value="OBSERVE">{{tr("自然演化","Observe only")}}</option>
+              </select>
+            </label>
+            <template v-if="draft.search.policy.mode==='AUTO'">
+              <label>{{tr("决策目标","Decision priority")}}
+                <select v-model="draft.search.policy.priority">
+                  <option value="TOTAL">{{tr("综合损失最低","Lowest total loss")}}</option>
+                  <option value="TIME">{{tr("恢复最快","Fastest recovery")}}</option>
+                  <option value="PRICE">{{tr("直接费用最低","Lowest direct cost")}}</option>
+                </select>
+              </label>
+              <p>{{draft.search.rateObject}} · {{draft.search.policy.field}} = {{draft.search.policy.trigger}} {{tr("时，按上述目标选择可行候选并执行一次。按实际状态核验","triggers a single feasible choice. Verify against")}} {{draft.search.policy.success}}。</p>
+              <p>{{tr("本地确定性模型按所选目标排序。推演目标文本用于评价说明。","The local model uses this ranking. Objective text describes evaluation.")}}</p>
+            </template>
+            <p v-else>{{draft.search.policy.mode==='MANUAL'?tr("停机后可创建分支并手动执行行动。","Create branches and act manually."):tr("仅运行初始事件及规则，不接受干预。","Initial event and rules only.")}}</p>
+          </fieldset>
           <h3>{{ tr("执行角色", "Roles") }}</h3>
           <button
             class="secondary"

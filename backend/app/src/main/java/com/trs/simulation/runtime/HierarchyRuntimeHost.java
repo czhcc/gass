@@ -68,6 +68,70 @@ final class HierarchyRuntimeHost implements HierarchyHost {
         this.reviewOnly = reviewOnly;
     }
 
+    /** 从本轮图查询及当前授权状态生成确定性候选；提交仍须通过子任务工具。 @author agent */
+    @Override
+    public Advice advice() {
+        synchronized (runs) {
+            check();
+            var d = ScenarioSetup.readDraft(db, id);
+            if (reviewOnly || lease.request != null || !"AUTO".equals(ScenarioSetup.mode(d))) return null;
+            var reader = ScenarioSetup.role(d, "QUERY");
+            var worker = ScenarioSetup.role(d, "ACTION");
+            var frame = state();
+            var search = d.search();
+            var policy = search.policy();
+            var missing = new Advice("", null, "查询证据或授权不足，未提交行动", List.of());
+            if (!ScenarioSetup.revoked(db, id).isEmpty()) return missing;
+            var query = history().stream()
+                    .filter(e -> "GRAPH_QUERY_RESULT".equals(e.eventType())
+                            && reader.id().equals(e.agentId())
+                            && e.simulationTime() == frame.simulationTime()
+                            && "graph_subgraph".equals(e.payload().get("tool")))
+                    .reduce((a, b) -> b);
+            if (query.isEmpty() || !(query.get().payload().get("scopeIds") instanceof List<?> scope)) return missing;
+            var ids = new java.util.HashSet<>(visibleIds(worker));
+            ids.retainAll(scope);
+            ids.retainAll(visibleIds(ScenarioSetup.role(d, "MASTER")));
+            if (!ids.contains(search.rateObject())) return missing;
+            var projected = VisibilityPolicy.project(frame, ids);
+            if (ScenarioSetup.matches(d, projected, true))
+                return new Advice(
+                        "",
+                        null,
+                        "已核实 " + search.rateObject() + " · " + policy.field() + " = " + policy.success() + "，T"
+                                + frame.simulationTime() + "。实际费用及达标情况见业务评价。",
+                        List.of("图查询 #" + query.get().sequence() + " · v" + frame.version()));
+            if (!ScenarioSetup.matches(d, projected, false)
+                    || history().stream().anyMatch(e -> "AGENT_DECISION".equals(e.eventType())))
+                return new Advice("", null, "本次不重复提交行动", List.of());
+            var options = ScenarioSetup.options(d, projected, worker);
+            var findings = options.stream()
+                    .map(o -> o.id() + " · "
+                            + (o.accepted() && o.forecast() != null
+                                    ? o.minutes() + " 分钟，预计直接费用 " + o.estimate() + "，综合 " + o.forecast() + " "
+                                            + o.unit()
+                                    : o.accepted() ? "预测数据不足" : o.message()))
+                    .toList();
+            var best = options.stream()
+                    .filter(o -> o.accepted() && o.forecast() != null)
+                    .min(java.util.Comparator.comparing((ScenarioSetup.Option o) -> switch (policy.priority()) {
+                                case "TIME" -> o.minutes();
+                                case "PRICE" -> o.estimate();
+                                default -> o.forecast();
+                            })
+                            .thenComparing(ScenarioSetup.Option::id));
+            if (best.isEmpty()) return new Advice("", null, "没有满足条件的候选，未提交行动", findings);
+            var o = best.get();
+            var reason = switch (policy.priority()) {
+                case "TIME" -> "预计耗时最短";
+                case "PRICE" -> "预计直接费用最低";
+                default -> "预计综合损失最低";
+            };
+            String summary = reason + "，选择 " + o.id() + "，依据图查询 #" + query.get().sequence() + " · v" + frame.version();
+            return new Advice(
+                    worker.id(), new Decision(o.action(), o.id(), Map.of(), summary, "ENTITY"), summary, findings);
+        }
+    }
     /** Frozen configuration. @author czhcc-trsdsj\codexsandboxoffline */
     @Override
     public Scenario scenario() {

@@ -192,3 +192,16 @@ it("shows revision differences and routes a failed preflight to the relevant ste
   expect(await v.findByLabelText("推演目标")).toBeTruthy();
   expect(v.getByRole("alert").textContent).toContain("Invalid observation tick");
 });
+it("defaults to autonomous dispatch and allows manual comparison", async()=>{
+ const d=JSON.parse(readFileSync("../backend/app/src/main/resources/templates/dispatch.json","utf8"));
+ const v=await editor(d);
+ await fireEvent.click(v.getByText(/4 · 智能体/));
+ expect((v.getByLabelText("决策模式") as HTMLSelectElement).value).toBe("AUTO");
+ await fireEvent.update(v.getByLabelText("决策目标"),"TIME");
+ expect(d.search.policy.priority).toBe("TIME");
+ await fireEvent.update(v.getByLabelText("决策模式"),"MANUAL");
+ expect(d.search.policy.mode).toBe("MANUAL");
+ expect(d.evaluation.mode).toBe("COMPARE");
+ await fireEvent.update(v.getByLabelText("决策模式"),"AUTO");
+ expect(d.evaluation.mode).toBe("EVOLUTION");
+});

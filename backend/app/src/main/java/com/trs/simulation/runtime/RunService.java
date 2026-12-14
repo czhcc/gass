@@ -841,8 +841,14 @@ public class RunService {
                                 && reasoning.priorLegacyRounds(id, a.id(), nextRound) < a.maxDecisions());
         Long nextRequest = requests.nextDue(id);
         boolean ruleRequest = !slice.interrupted() && nextRequest != null && nextRequest <= time;
+        var configuration = ScenarioSetup.readDraft(db, id);
+        boolean auto = "AUTO".equals(ScenarioSetup.mode(configuration))
+                && run.step() < 2
+                && ScenarioSetup.revoked(db, id).isEmpty()
+                && ScenarioSetup.matches(configuration, state(id), run.step() == 1);
         boolean needsRound = !slice.interrupted()
-                && (plainInput
+                && (auto
+                        || plainInput
                         || ruleRequest
                         || eventClock.awaitingAction(id) > 0
                         || eventPolicy.needsObjectiveRound(run, scene, state(id)));
@@ -1111,6 +1117,8 @@ public class RunService {
                         key)
                 > 0) return state(id);
         var run = get(id);
+        if (!"MANUAL".equals(ScenarioSetup.mode(ScenarioSetup.readDraft(db, id))))
+            throw new IllegalStateException("This run does not allow manual intervention");
         if (!run.status().equals("PAUSED")) throw new IllegalStateException("Interventions require a paused run");
         if (invocations.containsKey(id))
             throw new IllegalStateException("Wait for the active round to finish cancelling");

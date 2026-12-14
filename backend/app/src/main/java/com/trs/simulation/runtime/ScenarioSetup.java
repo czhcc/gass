@@ -93,7 +93,11 @@ public class ScenarioSetup {
             List<String> delays,
             String unit,
             String rateObject,
-            String rateField)
+            String rateField,
+            Policy policy)
+            implements StrictLayout {}
+    /** 绑定评价对象的状态字段和一次本地决策的优化目标。 @author agent */
+    public record Policy(String mode, String priority, String field, String trigger, String success)
             implements StrictLayout {}
     /** 试算不提交业务状态。 @author agent */
     public record Option(
@@ -154,6 +158,28 @@ public class ScenarioSetup {
                         && s.reference() != null
                         && s.binding() != null,
                 "Invalid candidate query");
+        var p = s.policy();
+        if (p != null) {
+            require(
+                    List.of("AUTO", "MANUAL", "OBSERVE").contains(p.mode())
+                            && List.of("TIME", "PRICE", "TOTAL").contains(p.priority())
+                            && p.field() != null
+                            && objects.get(s.rateObject()).properties().containsKey(p.field())
+                            && p.success() != null
+                            && p.trigger() != null
+                            && !p.trigger().equals(p.success()),
+                    "Invalid decision policy");
+            if ("AUTO".equals(p.mode())) {
+                var root = role(draft, "MASTER");
+                var worker = role(draft, "ACTION");
+                var reader = role(draft, "QUERY");
+                require(
+                        root.runtime().tools().containsAll(List.of(worker.id(), reader.id()))
+                                && reader.runtime().tools().contains("graph_subgraph")
+                                && worker.allowedActions().contains(s.action()),
+                        "Autonomous policy requires query and authorized action workers");
+            }
+        }
         for (var keys : List.of(s.prices(), s.delays()))
             require(
                     !keys.isEmpty() && keys.size() <= 16 && keys.size() == new HashSet<>(keys).size(),
@@ -206,46 +232,54 @@ public class ScenarioSetup {
                             && a.runtime().tools() != null
                             && a.runtime().tools().contains("graph_subgraph"))) return List.of();
             var state = com.trs.simulation.state.VisibilityPolicy.project(frame, ids);
-            var rate = state.entities().stream()
-                    .filter(x -> x.id().equals(s.rateObject()))
-                    .map(x -> sum(x.properties(), List.of(s.rateField())))
-                    .filter(java.util.Objects::nonNull)
-                    .findFirst()
-                    .orElse(null);
-            var options = new ArrayList<Option>();
-            for (var r : state.relations()) {
-                if (!r.enabled() || !s.relation().equals(r.relationType())) continue;
-                var e = state.entities().stream()
-                        .filter(x -> x.id().equals(r.sourceId()))
-                        .findFirst()
-                        .orElseThrow();
-                var trial = new DeclarativeActionEngine()
-                        .execute(
-                                d.world(),
-                                actor(d, d.actor()),
-                                new Decision(s.action(), e.id(), Map.of(), "preview", "ENTITY"),
-                                state);
-                var price = sum(e.properties(), s.prices());
-                var minutes = sum(e.properties(), s.delays());
-                var forecast = rate != null && minutes != null && price != null && trial.accepted()
-                        ? price.add(rate.multiply(minutes)
-                                .divide(java.math.BigDecimal.valueOf(60), 2, java.math.RoundingMode.HALF_UP))
-                        : null;
-                options.add(new Option(
-                        e.id(),
-                        r.id(),
-                        r.targetId(),
-                        s.action(),
-                        trial.accepted(),
-                        trial.message(),
-                        price,
-                        s.unit(),
-                        minutes,
-                        forecast,
-                        state.version()));
-            }
-            return options;
+            return options(d, state, actor(d, d.actor()));
         }
+    }
+
+    static AgentDefinition role(Draft d, String role) {
+        return d.agents().stream()
+                .filter(a -> role.equals(a.runtime().role()))
+                .findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("Missing role " + role));
+    }
+
+    static List<Option> options(Draft d, State state, AgentDefinition worker) {
+        var s = d.search();
+        var rate = state.entities().stream()
+                .filter(x -> x.id().equals(s.rateObject()))
+                .map(x -> sum(x.properties(), List.of(s.rateField())))
+                .filter(java.util.Objects::nonNull)
+                .findFirst()
+                .orElse(null);
+        var options = new ArrayList<Option>();
+        for (var r : state.relations()) {
+            if (!r.enabled() || !s.relation().equals(r.relationType())) continue;
+            var e = state.entities().stream()
+                    .filter(x -> x.id().equals(r.sourceId()))
+                    .findFirst()
+                    .orElseThrow();
+            var trial = new DeclarativeActionEngine()
+                    .execute(d.world(), worker, new Decision(s.action(), e.id(), Map.of(), "preview", "ENTITY"), state);
+            var price = sum(e.properties(), s.prices());
+            var minutes = sum(e.properties(), s.delays());
+            var forecast = rate != null && minutes != null && price != null && trial.accepted()
+                    ? price.add(rate.multiply(minutes)
+                            .divide(java.math.BigDecimal.valueOf(60), 2, java.math.RoundingMode.HALF_UP))
+                    : null;
+            options.add(new Option(
+                    e.id(),
+                    r.id(),
+                    r.targetId(),
+                    s.action(),
+                    trial.accepted(),
+                    trial.message(),
+                    price,
+                    s.unit(),
+                    minutes,
+                    forecast,
+                    state.version()));
+        }
+        return options;
     }
     /** 布局版本随运行冻结。 @author agent */
     public record Layout(
@@ -290,7 +324,21 @@ public class ScenarioSetup {
         }
     }
 
-    private static Draft readDraft(JdbcTemplate db, String id) {
+    static String mode(Draft d) {
+        return d == null || d.search() == null || d.search().policy() == null
+                ? "MANUAL"
+                : d.search().policy().mode();
+    }
+
+    static boolean matches(Draft d, State state, boolean recovery) {
+        var p = d.search().policy();
+        return state.entities().stream()
+                .anyMatch(e -> e.id().equals(d.search().rateObject())
+                        && (recovery ? p.success() : p.trigger())
+                                .equals(e.properties().get(p.field())));
+    }
+
+    static Draft readDraft(JdbcTemplate db, String id) {
         var rows = db.queryForList("SELECT draft_json FROM simulation_setup WHERE run_id=?", String.class, id);
         if (rows.isEmpty()) return null;
         return Json.read(rows.getFirst(), Draft.class);
@@ -302,7 +350,7 @@ public class ScenarioSetup {
         }
     }
 
-    private static java.util.Set<String> revoked(JdbcTemplate db, String id) {
+    static java.util.Set<String> revoked(JdbcTemplate db, String id) {
         return new HashSet<>(db.queryForList("""
                 SELECT object_id FROM simulation_knowledge_revocation r
                 JOIN simulation_run s ON s.id=r.run_id
@@ -344,6 +392,8 @@ public class ScenarioSetup {
                     Map.of());
         }
         return Map.of(
+                "decisionMode",
+                mode(draft),
                 "layout",
                 draft.layout(),
                 "objective",

@@ -17,6 +17,12 @@ import reactor.core.publisher.Mono;
 
 /** Explicit invocation context: SDK callbacks never receive persistence or raw mutation access. @author czhcc-trsdsj\codexsandboxoffline */
 public interface HierarchyHost {
+    /** 限定于当前授权和版本的本地建议，不包含写操作。 @author agent */
+    record Advice(String worker, Decision decision, String summary, List<String> findings) {}
+    /** 未绑定策略的运行沿用其原有决策规则。 @author agent */
+    default Advice advice() {
+        return null;
+    }
     /** Frozen scene. @author czhcc-trsdsj\codexsandboxoffline */
     Scenario scenario();
     /** Returns the current rule-triggered task, when this invocation was causally scheduled. @author czhcc-trsdsj\codexsandboxoffline */

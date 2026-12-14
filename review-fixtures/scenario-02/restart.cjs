@@ -74,12 +74,18 @@ function save(id, data) {
       );
       return r.json();
     };
+    const auto = process.env.AUTONOMOUS === "1";
     const file = out + "/transport.json";
     if (!fs.existsSync(file)) {
       const draft = await read("/setups/template/dispatch");
+      if (!auto) {
+        draft.search.policy.mode = "MANUAL";
+        draft.evaluation.mode = "COMPARE";
+      }
       const run = (await post("/setups", draft)).id;
       const path = "/runs/" + run;
-      for (let i = 0; i < 3; i++) await post(path + "/step");
+      const key = crypto.randomUUID();
+      for (let i = 0; i < 3; i++) await post(path + "/step", undefined, i===2 && auto ? key : crypto.randomUUID());
       const version = (await read(path + "/state")).version;
       const data = {
         agentId: "manual",
@@ -92,9 +98,8 @@ function save(id, data) {
           targetKind: "ENTITY",
         },
       };
-      const key = crypto.randomUUID();
-      await post(path + "/actions", data, key);
-      const state = await post(path + "/step");
+      if (!auto) await post(path + "/actions", data, key);
+      const state = auto ? await read(path + "/state") : await post(path + "/step");
       await post(path + "/pause");
       assert.equal(
         state.entities.find((e) => e.id === "J3").properties.freight,
@@ -112,14 +117,15 @@ function save(id, data) {
       const { run, data, key, state } = JSON.parse(fs.readFileSync(file));
       const path = "/runs/" + run;
       assert.deepEqual(await read(path + "/state"), state);
-      await post(path + "/actions", data, key);
+      if (auto) await post(path + "/step", undefined, key);
+      else await post(path + "/actions", data, key);
       assert.deepEqual(await read(path + "/state"), state);
       const events = await read(path + "/events");
       const child = await post(path + "/fork", {
         sequence: events.at(-1).sequence,
         label: "运输途中",
       });
-      await post(path + "/actions", {
+      if (!auto) await post(path + "/actions", {
         ...data,
         expectedVersion: state.version,
       });
@@ -162,6 +168,11 @@ function save(id, data) {
           ).length,
           id === run ? 1 : 0,
         );
+        if (auto) {
+          assert.equal(evaluation.status,"CRITERIA_MET");
+          assert.equal(events.filter(e=>e.eventType==="AGENT_DECISION").length,id===run?1:0);
+          assert(events.some(e=>e.eventType==="MASTER_REVIEW" && e.simulationTime===242));
+        }
         console.log("resumed", id);
       }
     }

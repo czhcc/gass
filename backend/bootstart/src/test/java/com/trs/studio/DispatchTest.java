@@ -50,8 +50,8 @@ class DispatchTest {
     void invalid(String expr) {
         assertThrows(
                 IllegalArgumentException.class,
-                () -> service.validate(Json.read(
-                        Json.write(service.template("dispatch")).replace("ADD cost loss", expr), Draft.class)));
+                () -> service.validate(
+                        Json.read(Json.write(manualDraft()).replace("ADD cost loss", expr), Draft.class)));
     }
 
     @Autowired
@@ -59,7 +59,7 @@ class DispatchTest {
 
     @Test
     void dispatch() {
-        var draft = service.template("dispatch");
+        var draft = manualDraft();
         assertEquals("flow", service.template().layout().defaultCanvas());
         var root = service.create(draft, "shared").id();
         for (int i = 0; i < 3; i++) runs.step(root, "step" + i);
@@ -157,7 +157,7 @@ class DispatchTest {
         "1000,4000,240,NONE"
     })
     void limits(int rate, int budget, int minutes, String best) {
-        var json = Json.write(service.template("dispatch"))
+        var json = Json.write(manualDraft())
                 .replace("\"hourRate\":1000", "\"hourRate\":" + rate)
                 .replace("\"budget\":10000", "\"budget\":" + budget)
                 .replace("\"maxMinutes\":480", "\"maxMinutes\":" + minutes);
@@ -189,7 +189,7 @@ class DispatchTest {
         "91,30,1,121,9002.02"
     })
     void times(int travel, int install, int rate, int minutes, String expected) {
-        var id = stopped(Json.write(service.template("dispatch"))
+        var id = stopped(Json.write(manualDraft())
                 .replace("\"travelMinutes\":90", "\"travelMinutes\":" + travel)
                 .replace("\"installMinutes\":30", "\"installMinutes\":" + install)
                 .replace("\"hourRate\":1000", "\"hourRate\":" + rate));
@@ -202,7 +202,7 @@ class DispatchTest {
     @org.junit.jupiter.params.provider.ValueSource(
             strings = {"compatible", "available", "occupied", "capacityUnit", "availableCapacity", "disabled"})
     void rejected(String field) {
-        var draft = service.template("dispatch");
+        var draft = manualDraft();
         var props = draft.world().entities().stream()
                 .filter(e -> "D2".equals(e.id()))
                 .findFirst()
@@ -229,8 +229,7 @@ class DispatchTest {
 
     @Test
     void equality() {
-        var id = stopped(Json.write(service.template("dispatch"))
-                .replace("\"availableCapacity\":80", "\"availableCapacity\":100"));
+        var id = stopped(Json.write(manualDraft()).replace("\"availableCapacity\":80", "\"availableCapacity\":100"));
         intervene(id, "RESERVE", "D1");
         assertEquals("1000", finish(id, "cost"));
         assertEquals("60", finish(id, "downtime"));
@@ -252,7 +251,7 @@ class DispatchTest {
 
     @Test
     void validation() {
-        var d = service.template("dispatch");
+        var d = manualDraft();
         var src = Json.write(d);
         for (var bad : java.util.List.of(
                 src.replace("grid-v1", "https://invalid.example"),
@@ -269,7 +268,7 @@ class DispatchTest {
 
     @Test
     void executionAndRecoveryAreSeparate() {
-        var draft = service.template("dispatch");
+        var draft = manualDraft();
         var rules = new java.util.ArrayList<>(draft.rules());
         rules.removeLast();
         draft = new Draft(
@@ -311,5 +310,79 @@ class DispatchTest {
                 java.util.List.of("alpha", "beta", "zeta"),
                 java.util.List.copyOf(receipt.changedFields().get("e")));
         assertEquals(Json.write(receipt), Json.write(Json.read(Json.write(receipt), receipt.getClass())));
+    }
+
+    private Draft manualDraft() {
+        return Json.read(
+                Json.write(service.template("dispatch"))
+                        .replace("\"mode\":\"AUTO\"", "\"mode\":\"MANUAL\"")
+                        .replace("\"EVOLUTION\"", "\"COMPARE\""),
+                Draft.class);
+    }
+
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.CsvSource({
+        "TOTAL,1000,10000,D3,9000",
+        "TIME,1000,10000,D2,11000",
+        "PRICE,1000,10000,D4,12000",
+        "TOTAL,3000,10000,D2,15000",
+        "TOTAL,1000,3000,NONE,10000"
+    })
+    void autonomous(String goal, int rate, int budget, String expected, String amount) {
+        String json = Json.write(service.template("dispatch"));
+        var id = stopped(json.replace("\"priority\":\"TOTAL\"", "\"priority\":\"" + goal + "\"")
+                .replace("\"hourRate\":1000", "\"hourRate\":" + rate)
+                .replace("\"budget\":10000", "\"budget\":" + budget));
+        runs.step(id, "init2");
+        assertEquals(amount, finish(id, "total"));
+        boolean feasible = !expected.equals("NONE");
+        assertEquals(feasible ? "RUNNING" : "STOPPED", status(id, "C"));
+        assertEquals(
+                feasible ? "CRITERIA_MET" : "CRITERIA_NOT_MET",
+                evaluation.read(id, null, null).status());
+        if (feasible) assertEquals("ACTIVE", status(id, expected));
+        assertEquals("DOWN", status(id, "B"));
+        assertEquals(
+                feasible ? 1L : 0L,
+                runs.events(id, 0).stream()
+                        .filter(e -> e.eventType().equals("AGENT_DECISION"))
+                        .count());
+        assertEquals(feasible ? 2 : 1, runs.get(id).step());
+    }
+
+    @Test
+    void observeOnly() {
+        var id = stopped(Json.write(service.template("dispatch")).replace("\"mode\":\"AUTO\"", "\"mode\":\"OBSERVE\""));
+        assertThrows(IllegalStateException.class, () -> intervene(id, "RESERVE", "D2"));
+        assertEquals("600", finish(id, "downtime"));
+    }
+
+    @Test
+    void occupiedAndUnavailable() {
+        var draft = service.template("dispatch");
+        draft.world().entities().stream()
+                .filter(e -> "D3".equals(e.id()))
+                .findFirst()
+                .orElseThrow()
+                .properties()
+                .put("occupied", true);
+        var id = stopped(Json.write(draft));
+        assertEquals("11000", finish(id, "total"));
+        assertEquals("ACTIVE", status(id, "D2"));
+        var revoked = Json.write(draft).replace("\"allowedActions\":[\"RESERVE\"]", "\"allowedActions\":[]");
+        assertThrows(IllegalArgumentException.class, () -> service.validate(Json.read(revoked, Draft.class)));
+    }
+
+    @Test
+    void noRestorationNoSuccess() {
+        var d = service.template("dispatch");
+        var rules = new java.util.ArrayList<>(d.rules());
+        rules.removeLast();
+        var id = stopped(Json.write(new Draft(
+                d.world(), d.agents(), rules, d.evaluation(), d.layout(), d.initial(), d.actor(), d.search())));
+        assertEquals("600", finish(id, "downtime"));
+        assertEquals("ACTIVE", status(id, "D3"));
+        assertEquals("STOPPED", status(id, "C"));
+        assertEquals(1, runs.get(id).step());
     }
 }
