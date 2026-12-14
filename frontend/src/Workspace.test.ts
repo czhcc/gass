@@ -243,7 +243,7 @@ it('keeps all legacy destinations, adds the workbench before the studio, and con
   const { router } = await setup();
   const navigation = screen.getByRole('navigation', { name: 'Workspace navigation' });
   expect(within(navigation).getAllByRole('link').map(link => link.getAttribute('href')))
-    .toEqual(['/worlds', '/actions', '/rules', '/models', '/scenarios', '/workbench', '/studio', '/demos']);
+    .toEqual(['/worlds', '/actions', '/rules', '/models', '/scenarios', '/setup', '/workbench', '/studio', '/demos']);
   expect(within(navigation).getByRole('link', { name: 'Rules' }).getAttribute('href')).toBe('/rules');
   expect(within(navigation).getByRole('link', { name: 'Scenarios' }).getAttribute('aria-current')).toBe('page');
   expect(screen.queryByLabelText('Demo world')).toBeNull();
