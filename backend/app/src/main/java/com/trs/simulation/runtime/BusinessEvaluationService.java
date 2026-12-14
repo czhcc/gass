@@ -205,8 +205,10 @@ public class BusinessEvaluationService {
                     run);
         }
         // Use the selected frame for evaluation, even when the UI has moved to a later position.
-        var at = frame(observation, contract, currentScope);
-        if (!at.entities().stream().map(Entity::id).collect(Collectors.toSet()).containsAll(contract.subjectIds())) {
+        // 授权覆盖整个选择范围，指标只统计其声明类型。二者必须分开判定。
+        var observed = authorizedFrame(observation, contract, currentScope);
+        var at = observed.metrics();
+        if (!observed.allowed().containsAll(contract.subjectIds())) {
             return restricted(observation, through, tail, run);
         }
         var lineage = lineage(id, observation.sequence());
@@ -538,14 +540,21 @@ public class BusinessEvaluationService {
         return first.tick() == tick ? first : null;
     }
 
+    private record AuthorizedFrame(Frame metrics, Set<String> allowed) {}
+
     private Frame frame(Snapshot coordinate, EvaluationContract contract, Set<String> currentScope) {
+        return authorizedFrame(coordinate, contract, currentScope).metrics();
+    }
+
+    private AuthorizedFrame authorizedFrame(
+            Snapshot coordinate, EvaluationContract contract, Set<String> currentScope) {
         var state = parseState(db.queryForObject("""
                 SELECT state_json FROM simulation_snapshot WHERE run_id=? AND version=?
                 """, String.class, coordinate.runId(), coordinate.version()));
         var role = root(store.scopedScenario(coordinate.runId(), coordinate.sequence()));
         var allowed = role == null ? Set.<String>of() : new HashSet<>(VisibilityPolicy.readableIds(role, state));
         if (role != null) allowed.retainAll(currentScope);
-        return new Frame(coordinate.tick(), visible(state, contract, allowed));
+        return new AuthorizedFrame(new Frame(coordinate.tick(), visible(state, contract, allowed)), allowed);
     }
 
     private static State parseState(String json) {

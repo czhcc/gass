@@ -1,6 +1,7 @@
 package com.trs.studio;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -46,6 +47,70 @@ class ScenarioSetupTest {
                 .properties()
                 .get("status")
                 .toString();
+    }
+
+    @Test
+    void revokedMappingCannotBeRecoveredFromSetupEndpoints() {
+        var d = service.template();
+        var id = service.create(d, "revoked-mapping").id();
+        var sibling = history.fork(id, 0, "parallel", "separate");
+        String root = d.agents().stream()
+                .filter(a -> "MASTER".equals(a.runtime().role()))
+                .findFirst()
+                .orElseThrow()
+                .id();
+        db.update("INSERT INTO simulation_knowledge_revocation VALUES (?,?,?,?)", id, root, "D", 1);
+        assertThrows(IllegalStateException.class, () -> service.copy(id));
+        var summary = service.summary(id);
+        assertEquals(true, summary.get("restricted"));
+        assertTrue(!Json.write(summary).contains("\"D\""));
+        assertTrue(!Json.write(summary).contains("\"DB\""));
+        assertEquals(summary, runs.workbench(id).get("setup"));
+        assertEquals(d.layout(), service.copy(sibling.id()).layout());
+    }
+
+    @Autowired
+    org.springframework.web.context.WebApplicationContext context;
+
+    @Test
+    void rejectUnboundMarkupInTransportAndOverlappingGeometry() throws Exception {
+        var http = org.springframework.test.web.servlet.setup.MockMvcBuilders.webAppContextSetup(context)
+                .build();
+        String template = Json.write(service.template());
+        int before = db.queryForObject("SELECT COUNT(*) FROM simulation_run", Integer.class);
+        for (var marker : java.util.List.of("layout", "nodes", "edges", "overlap")) {
+            String anchor = marker.equals("layout") ? "\"layout\":{" : "\"" + marker + "\":[{";
+            String bad = marker.equals("overlap")
+                    ? template.replace("\"x\":125", "\"x\":420")
+                    : template.replace(anchor, anchor + "\"svg\":\"<svg onload='alert(1)'/>\",");
+            assertTrue(!bad.equals(template));
+            http.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post("/api/setups")
+                            .sessionAttr("username", "admin")
+                            .header("Idempotency-Key", UUID.randomUUID().toString())
+                            .contentType("application/json")
+                            .content(bad))
+                    .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status()
+                            .isBadRequest());
+        }
+        assertEquals(before, db.queryForObject("SELECT COUNT(*) FROM simulation_run", Integer.class));
+    }
+
+    @Test
+    void configuredSchemeNamesProduceASuggestionButVagueQuestionsDoNot() {
+        var template = service.template();
+        var proposed = service.propose(template);
+        assertEquals("COMPARE", proposed.mode());
+        assertTrue(proposed.issues().isEmpty());
+        assertEquals(template.evaluation().schemes(), proposed.schemes());
+        assertEquals(4, proposed.observations().size());
+        var sentence = "A 故障导致 C 停机后，比较保持 D 待机和启用 D，判断 C 能否在 T3 恢复运行，并查看停机时长和剩余故障。";
+        var example =
+                Json.read(Json.write(template).replace(template.evaluation().objective(), sentence), Draft.class);
+        assertEquals(proposed, service.propose(example));
+        var conflict = Json.read(Json.write(example).replace("T3", "T8"), Draft.class);
+        assertNotEquals("CONFIGURED", service.propose(conflict).origin());
+        var vague = Json.read(Json.write(template).replace(template.evaluation().objective(), "请做得更好"), Draft.class);
+        assertTrue(!service.propose(vague).issues().isEmpty());
     }
 
     @Test
@@ -149,6 +214,23 @@ class ScenarioSetupTest {
                     new ScenarioSetup.Trial(d, "manual", new Decision("ENABLE", "D", Map.of(), "preview", "ENTITY")));
             assertTrue(!trial.accepted(), condition);
         }
+    }
+
+    @Test
+    void selectedSubjectsIncludeAuthorizedObjectsOutsideMetricType() throws java.io.IOException {
+        String fixture = new org.springframework.core.io.ClassPathResource("fulfillment.json")
+                .getContentAsString(java.nio.charset.StandardCharsets.UTF_8);
+        var draft = Json.read(
+                fixture.replace("AUTHORIZED_TYPES", "SELECTED_OBJECTS")
+                        .replace("\"subjectIds\": []", "\"subjectIds\": [\"sale_91\",\"sh_72\",\"sh_88\"]"),
+                Draft.class);
+        var id = service.create(draft, "mixed-types").id();
+        runs.step(id, "pay");
+        runs.step(id, "ship");
+        var result = evaluation.read(id, null, null);
+        assertEquals("CRITERIA_MET", result.status());
+        assertEquals(1, result.values().getFirst().value().intValue());
+        assertEquals(2, result.values().getFirst().eligible());
     }
 
     @Test

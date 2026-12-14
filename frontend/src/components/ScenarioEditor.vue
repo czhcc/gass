@@ -3,7 +3,16 @@ import { computed, onMounted, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { api } from "../api";
 import { useWorkspaceStore } from "../stores/workspace";
-import type { Draft, LayoutNode } from "../scenario";
+import {
+  editableDraft,
+  freePosition,
+  validPositions,
+  starterDraft,
+  validCode,
+  type ParameterSchema,
+  type Draft,
+  type LayoutNode,
+} from "../scenario";
 import type { Lang, Run } from "../types";
 import FlowCanvas from "./FlowCanvas.vue";
 import Graph from "./Graph.vue";
@@ -67,13 +76,246 @@ const visibleWorld = computed(() => {
     ),
   };
 });
+const objectType = ref(""),
+  relationType = ref(""),
+  parameter = ref(""),
+  parameterType = ref("string");
+const schema = computed(
+  () => action.value?.parametersSchema as ParameterSchema | undefined,
+);
+const initialActions = computed(() => {
+  const d = draft.value;
+  const target = d?.world.entities.find((e) => e.id === d.initial.targetId);
+  return (
+    d?.world.ontology.types.find((t) => t.type === target?.type)?.actions ?? []
+  );
+});
+function canReplace() {
+  return (
+    !draft.value ||
+    JSON.stringify(original.value) === JSON.stringify(draft.value) ||
+    window.confirm(
+      tr("将丢弃当前草稿的未保存修改，是否继续？", "Discard unsaved changes?"),
+    )
+  );
+}
+function start() {
+  if (!canReplace()) return;
+  load(starterDraft(props.lang));
+  source.value = "new";
+}
+function addType(kind: "entity" | "relation") {
+  const d = draft.value!;
+  const input = kind === "entity" ? objectType : relationType;
+  const code = input.value.trim();
+  if (
+    !validCode(code) ||
+    [...d.world.entityTypes, ...d.world.relationTypes].includes(code)
+  ) {
+    error.value = tr("类型编码无效或重复", "Invalid or duplicate type code");
+    return;
+  }
+  if (kind === "entity") {
+    d.world.entityTypes.push(code);
+    d.world.ontology.types.push({
+      type: code,
+      targetKind: "ENTITY",
+      properties: [],
+      actions: [],
+    });
+    createObject(code);
+  } else d.world.relationTypes.push(code);
+  input.value = "";
+}
+function switchType(event: Event) {
+  const select = event.target as HTMLSelectElement;
+  const e = entity.value!;
+  if (
+    Object.keys(e.properties).length &&
+    !window.confirm(
+      tr(
+        "切换类型会清空当前属性与字段绑定，请重新核对初始事件和规则。继续？",
+        "Switching clears fields and bindings. Review the initial event and rules. Continue?",
+      ),
+    )
+  ) {
+    select.value = e.type;
+    return;
+  }
+  e.properties = {};
+  e.type = select.value;
+  if (binding.value)
+    Object.assign(binding.value, {
+      stateField: "",
+      labelField: "",
+      unitField: "",
+      colors: {},
+    });
+  actionIndex.value = 0;
+}
+function removeRelation(id: string) {
+  const d = draft.value!;
+  d.world.relations = d.world.relations.filter((r) => r.id !== id);
+  d.layout.edges = d.layout.edges.filter((r) => r.id !== id);
+}
+function removeObject() {
+  const d = draft.value!,
+    id = selected.value;
+  if (d.world.entities.length <= 1 || id === d.initial.targetId) {
+    error.value = tr(
+      "至少保留一个对象。删除初始事件目标前，请先在事件与规则中更换目标。",
+      "Keep one object and reassign the initial target before deleting it.",
+    );
+    return;
+  }
+  const omit = (ids: string[]) => ids.filter((x) => x !== id);
+  d.world.entities = d.world.entities.filter((x) => x.id !== id);
+  for (const r of d.world.relations)
+    if (r.sourceId === id || r.targetId === id) removeRelation(r.id);
+  for (const a of d.agents) a.visibleEntityIds = omit(a.visibleEntityIds!);
+  for (const r of d.rules) {
+    r.grant.visibleEntityIds = omit(r.grant.visibleEntityIds);
+    if (r.agentRequest) r.agentRequest.scopeIds = omit(r.agentRequest.scopeIds);
+  }
+  d.evaluation.subjectIds = omit(d.evaluation.subjectIds);
+  d.layout.nodes = d.layout.nodes.filter((x) => x.id !== id);
+  if (!d.layout.nodes.length) d.layout.defaultCanvas = "graph";
+  pick(d.world.entities[0].id);
+  notice.value = tr(
+    "已同步移除关联关系、授权、评价范围和布局引用，请核对表达式并校验配置。",
+    "Removed links, grants, evaluation and layout references. Review expressions and validate.",
+  );
+}
+function addParameter() {
+  const s = schema.value!,
+    code = parameter.value.trim();
+  if (
+    !validCode(code) ||
+    code.length > 50 ||
+    code in s.properties ||
+    Object.keys(s.properties).length >= 10
+  ) {
+    error.value = tr(
+      "参数编码无效、重复或超过 10 项",
+      "Invalid name, duplicate or more than 10 parameters",
+    );
+    return;
+  }
+  s.properties[code] = { type: parameterType.value };
+  s.required ??= [];
+  parameter.value = "";
+}
+function removeParameter(k: string) {
+  const s = schema.value!;
+  delete s.properties[k];
+  s.required = s.required?.filter((x) => x !== k) ?? [];
+  delete action.value!.program!.parameterOptions[k];
+  notice.value = tr(
+    "请核对条件、效果和事件中的参数引用。",
+    "Review parameter references in conditions, effects and events.",
+  );
+}
+function addRule() {
+  const d = draft.value!,
+    a = action.value?.actionType ?? "";
+  d.rules.push({
+    name: tr("新规则", "New rule") + " " + (d.rules.length + 1),
+    scope: "WORLD",
+    priority: 1,
+    enabled: false,
+    trigger: {
+      eventType: "PROPERTY_CHANGED",
+      objectType: entity.value!.type,
+      property: type.value?.properties[0]?.code ?? "",
+    },
+    conditionExpression: "true",
+    grant: {
+      visibleEntityIds: [selected.value],
+      allowedActions: a ? [a] : [],
+      targetTypes: [entity.value!.type],
+    },
+    actions: [
+      {
+        actionType: a,
+        targetType: entity.value!.type,
+        targetExpression: "[event.objectId]",
+        delayExpression: "1",
+        parameterExpressions: {},
+      },
+    ],
+  });
+  ruleIndex.value = d.rules.length - 1;
+}
+function addRole() {
+  const d = draft.value!,
+    id = "role_" + newId().slice(0, 8);
+  const name = tr("新角色", "New role");
+  d.agents.push({
+    id,
+    name,
+    goal: d.evaluation.objective,
+    modelId: "local",
+    maxDecisions: 3,
+    visibleEntityIds: [],
+    allowedActions: [],
+    runtime: { toolName: id, description: name, role: "ACTION", tools: [] },
+  });
+  agentIndex.value = d.agents.length - 1;
+}
+function addMetric() {
+  const e = draft.value!.evaluation;
+  e.definitions.push({
+    id: "metric_" + newId().slice(0, 8),
+    revision: 0,
+    name: tr("新指标", "New metric") + " " + (e.definitions.length + 1),
+    entityType: entity.value!.type,
+    aggregate: "COUNT",
+    observation: "SNAPSHOT",
+    filterField: "",
+    filterValue: "",
+    direction: "MAX",
+    unit: "objects",
+    scale: 0,
+    missingPolicy: "UNKNOWN",
+  });
+}
+function removeMetric(id: string) {
+  const e = draft.value!.evaluation;
+  e.definitions = e.definitions.filter((m) => m.id !== id);
+  e.criteria = e.criteria.filter((c) => c.metricId !== id);
+}
+function setParams(target: Record<string, unknown>, event: Event) {
+  const input = event.target as HTMLInputElement;
+  try {
+    const obj = JSON.parse(input.value);
+    if (
+      !obj ||
+      typeof obj !== "object" ||
+      Array.isArray(obj) ||
+      Object.keys(obj).some((k) => !validCode(k))
+    )
+      throw Error();
+    for (const k of Object.keys(target)) delete target[k];
+    Object.assign(target, obj);
+    error.value = "";
+  } catch {
+    input.value = JSON.stringify(target);
+    error.value = tr(
+      "参数必须是 JSON 对象，已恢复原值",
+      "Expected a JSON object. Previous parameters restored.",
+    );
+  }
+}
+
 function addRelation() {
   const d = draft.value;
   if (!d) return;
   const edge = {
     id: newId(),
     sourceId: selected.value,
-    targetId: d.world.entities[0].id,
+    targetId:
+      d.world.entities.find((e) => e.id !== selected.value)?.id ??
+      selected.value,
     relationType: d.world.relationTypes[0],
     enabled: true,
     evidence: "FACT",
@@ -104,6 +346,8 @@ function propose() {
   return perform(async () => {
     const plan = await api<{
       issues: string[];
+      origin: string;
+      schemes: string[];
       subjects: { name: string }[];
       tick?: number;
       observations: { kind: string; expectedState?: string }[];
@@ -113,10 +357,19 @@ function propose() {
         " · " +
         plan.issues.join(" / ")
       : [
+          plan.origin === "CONFIGURED"
+            ? tr(
+                "根据已配置方案及指标建议，请核对",
+                "Suggested from configured schemes and metrics. Please review.",
+              )
+            : "",
+          plan.schemes?.join(" · "),
           plan.subjects.map((x) => x.name).join(" · "),
           plan.tick != null ? "T" + plan.tick : "",
           plan.observations.map((m) => m.expectedState || m.kind).join(" · "),
-        ].join(" / ");
+        ]
+          .filter(Boolean)
+          .join(" / ");
   });
 }
 const entity = computed(() =>
@@ -166,38 +419,17 @@ function pick(id: string) {
   selected.value = id;
 }
 function load(data: Draft) {
-  if (
-    !data?.world?.entities?.length ||
-    !data.layout ||
-    !data.evaluation ||
-    !data.agents ||
-    !data.rules
-  )
-    throw new Error(tr("草稿结构不完整", "Incomplete draft"));
-  if (
-    !data.world.ontology?.types?.length ||
-    !data.world.ontology.types.every(
-      (t) => Array.isArray(t.properties) && Array.isArray(t.actions),
-    ) ||
-    !data.layout.nodes?.every(
-      (n) =>
-        n.colors &&
-        Object.values(n.colors).every((c) => /^#[0-9a-f]{6}$/i.test(c)),
-    ) ||
-    !data.layout.edges ||
-    !["flow", "graph"].includes(data.layout.defaultCanvas) ||
-    Object.keys(data.layout).some(
-      (k) =>
-        ![
-          "defaultCanvas",
-          "singleCanvas",
-          "version",
-          "nodes",
-          "edges",
-        ].includes(k),
-    )
-  )
-    throw Error(tr("无效或不安全的配置", "Invalid or unsafe configuration"));
+  if (!editableDraft(data))
+    throw Error(
+      tr(
+        "无效或不安全的配置，请检查草稿结构",
+        "Invalid or unsafe configuration",
+      ),
+    );
+  trialParams.value = "{}";
+  eventValue.value = "";
+  preview.value = false;
+  field.value = objectType.value = relationType.value = parameter.value = "";
   trialActor.value = data.actor;
   original.value = JSON.parse(JSON.stringify(data));
   draft.value = data;
@@ -217,6 +449,7 @@ async function perform(fn: () => Promise<void>) {
   }
 }
 function reset() {
+  if (!canReplace()) return;
   return perform(async () => {
     load(await api<Draft>("/setups/template"));
     source.value = "template";
@@ -257,14 +490,14 @@ function addField() {
         : 0;
   field.value = "";
 }
-function addObject() {
+function createObject(code: string) {
   const d = draft.value;
   if (!d || !type.value) return;
   const id = "item_" + crypto.randomUUID().slice(0, 8);
   d.world.entities.push({
     id,
     name: id,
-    type: type.value.type,
+    type: code,
     properties: {},
   });
   d.agents
@@ -332,7 +565,57 @@ function trial() {
       : tr("试算拒绝 · ", "Preview rejected · ") + result.message;
   });
 }
+const stateKey = ref("");
+function addColor() {
+  const name = stateKey.value.trim();
+  if (
+    !binding.value ||
+    !name ||
+    name in binding.value.colors ||
+    Object.keys(binding.value.colors).length >= 64
+  ) {
+    error.value = tr(
+      "请填写不重复的状态值，最多 64 项",
+      "Enter a unique state, up to 64 values.",
+    );
+    return;
+  }
+  binding.value.colors[name] = "#2563eb";
+  stateKey.value = "";
+}
+function unbind() {
+  const d = draft.value!;
+  d.layout.nodes = d.layout.nodes.filter((n) => n.id !== selected.value);
+  const ids = new Set(
+    d.world.relations
+      .filter((r) => [r.sourceId, r.targetId].includes(selected.value))
+      .map((r) => r.id),
+  );
+  d.layout.edges = d.layout.edges.filter((e) => !ids.has(e.id));
+  if (!d.layout.nodes.length) d.layout.defaultCanvas = "graph";
+}
+function locateIssue() {
+  if (!draft.value) return true;
+  if (!validPositions(draft.value.layout.nodes)) {
+    step.value = 5;
+    return true;
+  }
+  if (
+    !initialActions.value.some(
+      (a) => a.actionType === draft.value?.initial.actionType,
+    )
+  ) {
+    step.value = 2;
+    error.value = tr(
+      "请为初始事件选择目标对象已绑定的动作。",
+      "Choose an initial action bound to the target.",
+    );
+    return true;
+  }
+  return false;
+}
 function validate() {
+  if (locateIssue()) return;
   return perform(async () => {
     await api("/setups/validate", "POST", draft.value);
     notice.value = tr(
@@ -342,6 +625,7 @@ function validate() {
   });
 }
 function create() {
+  if (locateIssue()) return;
   return perform(async () => {
     const run = await api<Run>("/setups", "POST", draft.value, {
       "Idempotency-Key": key,
@@ -353,10 +637,17 @@ function create() {
 function bind() {
   const d = draft.value;
   if (!d || binding.value) return;
+  const pos = freePosition(d.layout.nodes);
+  if (!pos) {
+    error.value = tr(
+      "没有足够空位，请调整已有图元位置",
+      "No free space. Reposition existing nodes.",
+    );
+    return;
+  }
   const n: LayoutNode = {
     id: selected.value,
-    x: 700,
-    y: 340,
+    ...pos,
     stateField: type.value?.properties[0]?.code ?? "",
     colors: {},
   };
@@ -384,7 +675,7 @@ function download() {
 }
 function importDraft(event: Event) {
   const file = (event.target as HTMLInputElement).files?.[0];
-  if (file)
+  if (file && canReplace())
     void perform(async () => {
       if (file.size > 500000) throw Error("500 KB");
       load(JSON.parse(await file.text()));
@@ -402,6 +693,9 @@ function importDraft(event: Event) {
         }}</small>
       </div>
       <div class="row">
+        <button class="secondary" :disabled="busy" @click="start">
+          {{ tr("新建通用场景", "New scenario") }}
+        </button>
         <button class="secondary" :disabled="busy" @click="reset">
           {{ tr("使用设备故障模板", "Use continuity template") }}
         </button>
@@ -460,9 +754,34 @@ function importDraft(event: Event) {
           />
           <details>
             <summary>{{ tr("对象及关系", "Objects and relations") }}</summary>
-            <button class="secondary" @click="addObject">
+            <button class="secondary" @click="createObject(entity!.type)">
               ＋ {{ tr("同类型对象", "Object of this type") }}
             </button>
+            <button class="secondary" @click="removeObject">
+              {{ tr("删除对象", "Delete object") }}
+            </button>
+            <small>{{
+              tr(
+                "删除时同步移除关联关系、授权及图元。",
+                "Deletion also removes incident links, access and layout bindings.",
+              )
+            }}</small>
+            <div class="row">
+              <label
+                >{{ tr("新对象类型", "New object type")
+                }}<input v-model="objectType" /></label
+              ><button class="secondary" @click="addType('entity')">
+                {{ tr("新增类型并创建对象", "Create type and object") }}
+              </button>
+            </div>
+            <div class="row">
+              <label
+                >{{ tr("新关系类型", "New relation type")
+                }}<input v-model="relationType" /></label
+              ><button class="secondary" @click="addType('relation')">
+                {{ tr("新增关系类型", "Add relation type") }}
+              </button>
+            </div>
             <div class="row" v-for="r in draft.world.relations" :key="r.id">
               <input type="checkbox" v-model="r.enabled" :aria-label="r.id" />
               <select v-model="r.sourceId" aria-label="Source">
@@ -478,8 +797,15 @@ function importDraft(event: Event) {
                   {{ e.name }}
                 </option>
               </select>
+              <button class="secondary" @click="removeRelation(r.id)">
+                {{ tr("删除关系", "Delete relation") }}
+              </button>
             </div>
-            <button class="secondary" @click="addRelation">
+            <button
+              class="secondary"
+              :disabled="!draft.world.relationTypes.length"
+              @click="addRelation"
+            >
               ＋ {{ tr("关系", "Relation") }}
             </button>
           </details>
@@ -489,6 +815,14 @@ function importDraft(event: Event) {
           <label
             >{{ tr("对象名称", "Object name") }}<input v-model="entity.name"
           /></label>
+          <label
+            >{{ tr("对象类型", "Object type")
+            }}<select :value="entity.type" @change="switchType">
+              <option v-for="t in draft.world.ontology.types">
+                {{ t.type }}
+              </option>
+            </select></label
+          >
           <div v-for="p in type.properties" :key="p.code">
             <label
               >{{ p.code }} <small>{{ p.dataType }}</small>
@@ -522,7 +856,25 @@ function importDraft(event: Event) {
                   {{ v }}
                 </option>
               </select>
+              <label
+                ><input type="checkbox" v-model="p.required" />{{
+                  tr("必填", "Required")
+                }}</label
+              >
+              <label
+                ><input type="checkbox" v-model="p.mutable" />{{
+                  tr("可变", "Mutable")
+                }}</label
+              >
               <label>CEL<input v-model="p.constraintExpression" /></label>
+              <small
+                v-if="
+                  draft.layout.nodes.some((n) =>
+                    [n.stateField, n.unitField, n.labelField].includes(p.code),
+                  )
+                "
+                >{{ tr("布局引用", "Layout binding") }} ·
+              </small>
               <small>{{
                 [
                   ...draft.world.ontology.types.flatMap((t) => t.actions),
@@ -572,10 +924,60 @@ function importDraft(event: Event) {
               v-else
               v-model="action.nameEn"
           /></label>
+          <details v-if="schema">
+            <summary>{{ tr("参数定义", "Parameters") }}</summary>
+            <div v-for="(p, k) in schema.properties" :key="k">
+              <div class="row">
+                <strong>{{ k }} · {{ p.type }}</strong
+                ><label
+                  ><input
+                    type="checkbox"
+                    :checked="schema.required?.includes(k)"
+                    @change="
+                      schema.required = ($event.target as HTMLInputElement)
+                        .checked
+                        ? [...(schema.required ?? []), k]
+                        : schema.required?.filter((x) => x !== k)
+                    "
+                  />{{ tr("必填", "Required") }} {{ k }}</label
+                >
+                <button class="secondary" @click="removeParameter(k)">
+                  {{ tr("删除参数", "Delete parameter") }}
+                </button>
+              </div>
+              <label
+                >{{ tr("参数说明", "Description")
+                }}<input v-model="p.description"
+              /></label>
+            </div>
+            <div class="row">
+              <label
+                >{{ tr("参数编码", "Parameter code")
+                }}<input v-model="parameter"
+              /></label>
+              <label
+                >{{ tr("参数类型", "Parameter type")
+                }}<select v-model="parameterType">
+                  <option
+                    v-for="t in ['string', 'boolean', 'integer', 'number']"
+                  >
+                    {{ t }}
+                  </option>
+                </select></label
+              >
+              <button class="secondary" @click="addParameter">
+                {{ tr("新增参数", "Add parameter") }}
+              </button>
+            </div>
+          </details>
           <label v-for="c in action.program.conditions"
             >{{ tr("执行条件", "Condition") }} · CEL<textarea
               v-model="c.expression" /><input
-              v-model="c.messageEn"
+              :value="lang === 'zh' ? c.messageZh : c.messageEn"
+              @input="
+                c.messageZh = c.messageEn =
+                  ($event.target as HTMLInputElement).value
+              "
               :aria-label="tr('拒绝原因', 'Rejection reason')"
           /></label>
           <button
@@ -625,9 +1027,40 @@ function importDraft(event: Event) {
           >
           <label
             >Action<select v-model="draft.initial.actionType">
-              <option v-for="a in actions">{{ a }}</option>
+              <option v-for="a in initialActions" :value="a.actionType">
+                {{ a.actionType }}
+              </option>
             </select></label
           >
+          <label
+            >{{ tr("初始执行人", "Initial actor")
+            }}<select v-model="draft.actor">
+              <option
+                v-for="a in draft.agents.filter(
+                  (a) => a.runtime?.role === 'MANUAL',
+                )"
+                :value="a.id"
+              >
+                {{ a.name }}
+              </option>
+            </select></label
+          >
+          <label
+            >{{ tr("初始事件参数", "Initial parameters") }} · JSON<input
+              :value="JSON.stringify(draft.initial.parameters)"
+              @change="setParams(draft.initial.parameters, $event)"
+          /></label>
+          <label
+            >{{ tr("事件原因", "Reason")
+            }}<input v-model="draft.initial.reason"
+          /></label>
+          <button
+            class="secondary"
+            :disabled="draft.rules.length >= 16"
+            @click="addRule"
+          >
+            {{ tr("新增规则", "Add rule") }}
+          </button>
           <button
             v-for="(r, i) in draft.rules"
             :aria-pressed="ruleIndex === i"
@@ -646,6 +1079,31 @@ function importDraft(event: Event) {
               tr("启用", "Enabled")
             }}</label
           >
+          <button
+            class="secondary"
+            @click="
+              draft.rules.splice(ruleIndex, 1);
+              ruleIndex = 0;
+            "
+          >
+            {{ tr("删除规则", "Delete rule") }}
+          </button>
+          <label
+            >{{ tr("优先级", "Priority")
+            }}<input type="number" v-model.number="rule.priority"
+          /></label>
+          <label
+            >{{ tr("授权目标类型", "Allowed target types")
+            }}<select multiple v-model="rule.grant.targetTypes">
+              <option v-for="t in draft.world.entityTypes">{{ t }}</option>
+            </select></label
+          >
+          <label
+            >{{ tr("授权动作", "Allowed actions")
+            }}<select multiple v-model="rule.grant.allowedActions">
+              <option v-for="a in actions">{{ a }}</option>
+            </select></label
+          >
           <label
             >{{ tr("触发对象类型", "Trigger type")
             }}<select v-model="rule.trigger.objectType">
@@ -660,6 +1118,17 @@ function importDraft(event: Event) {
             }}<textarea v-model="rule.conditionExpression" />
           </label>
           <div v-for="a in rule.actions">
+            <label
+              >{{ tr("目标类型", "Target type")
+              }}<select v-model="a.targetType">
+                <option v-for="t in draft.world.entityTypes">{{ t }}</option>
+              </select></label
+            >
+            <label v-if="a.parameterExpressions"
+              >{{ tr("动作参数表达式", "Parameter expressions") }} · JSON<input
+                :value="JSON.stringify(a.parameterExpressions)"
+                @change="setParams(a.parameterExpressions, $event)"
+            /></label>
             <label
               >Action<select v-model="a.actionType">
                 <option v-for="v in actions">{{ v }}</option>
@@ -701,6 +1170,13 @@ function importDraft(event: Event) {
         <article>
           <h3>{{ tr("执行角色", "Roles") }}</h3>
           <button
+            class="secondary"
+            :disabled="draft.agents.length >= 20"
+            @click="addRole"
+          >
+            {{ tr("新增角色", "Add role") }}
+          </button>
+          <button
             v-for="(a, i) in draft.agents"
             :aria-pressed="agentIndex === i"
             @click="agentIndex = i"
@@ -709,6 +1185,37 @@ function importDraft(event: Event) {
           </button>
         </article>
         <article v-if="agent?.runtime">
+          <label
+            >{{ tr("角色名称", "Role name") }}<input v-model="agent.name"
+          /></label>
+          <label
+            >{{ tr("角色类型", "Role type")
+            }}<select v-model="agent.runtime.role">
+              <option v-for="r in ['MASTER', 'QUERY', 'ACTION', 'MANUAL']">
+                {{ r }}
+              </option>
+            </select></label
+          >
+          <label
+            >{{ tr("工具名称", "Tool name")
+            }}<input v-model="agent.runtime.toolName"
+          /></label>
+          <label
+            >{{ tr("职责说明", "Description")
+            }}<input v-model="agent.runtime.description"
+          /></label>
+          <button
+            class="secondary"
+            :disabled="
+              agent.id === draft.actor || agent.runtime.role === 'MASTER'
+            "
+            @click="
+              draft.agents.splice(agentIndex, 1);
+              agentIndex = 0;
+            "
+          >
+            {{ tr("删除角色", "Delete role") }}
+          </button>
           <label
             >{{ tr("本地模型", "Local model")
             }}<select v-model="agent.modelId">
@@ -778,10 +1285,49 @@ function importDraft(event: Event) {
           ><button class="secondary" @click="propose">
             {{ tr("解析目标草案", "Interpret objective") }}
           </button>
-          <label v-for="(_, i) in draft.evaluation.schemes"
-            >{{ tr("方案", "Scheme") }} {{ i + 1
-            }}<input v-model="draft.evaluation.schemes[i]"
-          /></label>
+          <label
+            >{{ tr("评价模式", "Evaluation mode")
+            }}<select v-model="draft.evaluation.mode">
+              <option value="COMPARE">{{ tr("方案比较", "Compare") }}</option>
+              <option value="EVOLUTION">
+                {{ tr("演化推演", "Evolution") }}
+              </option>
+              <option value="ANALYSIS">{{ tr("研判分析", "Analysis") }}</option>
+            </select></label
+          >
+          <label
+            >{{ tr("范围选择", "Scope selection")
+            }}<select
+              v-model="draft.evaluation.scope"
+              @change="draft.evaluation.subjectIds = []"
+            >
+              <option value="SELECTED_OBJECTS">
+                {{ tr("指定对象", "Selected objects") }}
+              </option>
+              <option value="AUTHORIZED_TYPES">
+                {{ tr("授权类型", "Authorized types") }}
+              </option>
+            </select></label
+          >
+          <div v-if="draft.evaluation.mode === 'COMPARE'">
+            <label v-for="(_, i) in draft.evaluation.schemes"
+              >{{ tr("方案", "Scheme") }} {{ i + 1
+              }}<input v-model="draft.evaluation.schemes[i]" />
+              <button
+                class="secondary"
+                @click="draft.evaluation.schemes.splice(i, 1)"
+              >
+                {{ tr("删除方案", "Remove scheme") }}
+              </button></label
+            >
+            <button
+              class="secondary"
+              :disabled="draft.evaluation.schemes.length >= 8"
+              @click="draft.evaluation.schemes.push('')"
+            >
+              {{ tr("新增方案", "Add scheme") }}
+            </button>
+          </div>
           <label
             >{{ tr("观察时点", "Observation tick")
             }}<input
@@ -791,7 +1337,11 @@ function importDraft(event: Event) {
           /></label>
           <label
             >{{ tr("评价范围", "Scope")
-            }}<select multiple v-model="draft.evaluation.subjectIds">
+            }}<select
+              multiple
+              :disabled="draft.evaluation.scope !== 'SELECTED_OBJECTS'"
+              v-model="draft.evaluation.subjectIds"
+            >
               <option v-for="e in draft.world.entities" :value="e.id">
                 {{ e.name }}
               </option>
@@ -800,19 +1350,176 @@ function importDraft(event: Event) {
         </article>
         <article>
           <h3>{{ tr("评价契约", "Evaluation contract") }}</h3>
-          <div v-for="m in draft.evaluation.definitions">
+          <div
+            v-for="(m, i) in draft.evaluation.definitions"
+            :key="m.id"
+            class="metric"
+          >
             <strong>{{ m.name }} · {{ m.observation }}</strong>
             <div class="row">
-              <input v-model="m.filterField" aria-label="Field" /><input
-                v-model="m.filterValue"
-                aria-label="Value"
-              />
+              <label
+                >{{ tr("指标名称", "Metric name") }}<input v-model="m.name"
+              /></label>
+              <label
+                >{{ tr("统计类型", "Subject type")
+                }}<select v-model="m.entityType">
+                  <option v-for="t in draft.world.entityTypes">{{ t }}</option>
+                </select></label
+              >
+              <label>{{ tr("单位", "Unit") }}<input v-model="m.unit" /></label>
             </div>
+            <div class="row">
+              <label
+                >{{ tr("观察方式", "Observation")
+                }}<select v-model="m.observation">
+                  <option
+                    v-for="v in ['SNAPSHOT', 'EVER', 'FINAL', 'DURATION']"
+                  >
+                    {{ v }}
+                  </option>
+                </select></label
+              >
+              <label
+                >{{ tr("聚合方式", "Aggregate")
+                }}<select v-model="m.aggregate">
+                  <option v-for="v in ['COUNT', 'SUM', 'AVG', 'MAX', 'RATIO']">
+                    {{ v }}
+                  </option>
+                </select></label
+              >
+              <label
+                >{{ tr("评价方向", "Direction")
+                }}<select v-model="m.direction">
+                  <option v-for="v in ['MAX', 'MIN', 'OBSERVE', 'TARGET']">
+                    {{ v }}
+                  </option>
+                </select></label
+              >
+            </div>
+            <small v-if="m.observation !== 'SNAPSHOT'">{{
+              tr(
+                "时序指标需使用 COUNT 并填写筛选字段和值。",
+                "Temporal metrics require COUNT and a filter.",
+              )
+            }}</small>
+            <div class="row">
+              <label
+                >{{ tr("筛选字段", "Filter field")
+                }}<input
+                  v-model="m.filterField"
+                  :list="'fields-' + i"
+                  aria-label="Field"
+              /></label>
+              <label
+                >{{ tr("筛选值", "Filter value")
+                }}<input v-model="m.filterValue" aria-label="Value"
+              /></label>
+            </div>
+            <datalist :id="'fields-' + i">
+              <option
+                v-for="p in draft.world.ontology.types.find(
+                  (t) => t.type === m.entityType,
+                )?.properties"
+                :value="p.code"
+              />
+            </datalist>
+            <div v-if="m.aggregate !== 'COUNT' || m.expression" class="row">
+              <label
+                >{{ tr("数值字段", "Numeric field")
+                }}<input v-model="m.field" :list="'fields-' + i"
+              /></label>
+              <label
+                >{{ tr("或数值表达式", "Or numeric expression")
+                }}<input v-model="m.expression"
+              /></label>
+              <label v-if="m.aggregate === 'RATIO'"
+                >{{ tr("分母字段", "Denominator")
+                }}<input v-model="m.denominatorField" :list="'fields-' + i"
+              /></label>
+            </div>
+            <details>
+              <summary>
+                {{
+                  tr(
+                    "分组、精度与缺失处理",
+                    "Grouping, precision and missing data",
+                  )
+                }}
+              </summary>
+              <label
+                >{{ tr("分组字段", "Group by")
+                }}<input v-model="m.groupBy" :list="'fields-' + i"
+              /></label>
+              <label
+                >{{ tr("小数位数", "Decimal places")
+                }}<input
+                  type="number"
+                  min="0"
+                  max="12"
+                  v-model.number="m.scale"
+              /></label>
+              <label
+                >{{ tr("缺失处理", "Missing values")
+                }}<select v-model="m.missingPolicy">
+                  <option>UNKNOWN</option>
+                  <option>SKIP_WITH_COVERAGE</option>
+                </select></label
+              >
+            </details>
+            <button class="secondary" @click="removeMetric(m.id)">
+              {{ tr("删除指标和关联条件", "Remove metric and its criteria") }}
+            </button>
           </div>
-          <label v-for="c in draft.evaluation.criteria"
-            >{{ c.metricId }} · {{ c.operator
-            }}<input type="number" v-model.number="c.threshold"
-          /></label>
+          <button
+            class="secondary"
+            :disabled="draft.evaluation.definitions.length >= 20"
+            @click="addMetric"
+          >
+            {{ tr("新增指标", "Add metric") }}
+          </button>
+          <h3>{{ tr("判定条件（全部满足）", "Criteria (all must hold)") }}</h3>
+          <div v-for="(c, i) in draft.evaluation.criteria" class="row">
+            <label
+              >{{ tr("指标", "Metric")
+              }}<select v-model="c.metricId">
+                <option v-for="m in draft.evaluation.definitions" :value="m.id">
+                  {{ m.name }}
+                </option>
+              </select></label
+            >
+            <label>{{ tr("分组", "Group") }}<input v-model="c.group" /></label>
+            <label
+              >{{ tr("比较运算符", "Comparator")
+              }}<select v-model="c.operator">
+                <option value="GE">≥</option>
+                <option value="EQ">=</option>
+                <option value="LE">≤</option>
+              </select></label
+            >
+            <label
+              >{{ tr("阈值", "Threshold")
+              }}<input inputmode="decimal" v-model="c.threshold"
+            /></label>
+            <button
+              class="secondary"
+              @click="draft.evaluation.criteria.splice(i, 1)"
+            >
+              {{ tr("删除条件", "Delete criterion") }}
+            </button>
+          </div>
+          <button
+            class="secondary"
+            :disabled="!draft.evaluation.definitions.length"
+            @click="
+              draft.evaluation.criteria.push({
+                metricId: draft.evaluation.definitions.at(-1)!.id,
+                operator: 'GE',
+                threshold: '1',
+              })
+            "
+          >
+            {{ tr("新增判定条件", "Add criterion") }}
+          </button>
         </article>
       </div>
       <div v-else-if="step === 5" class="split narrow">
@@ -841,6 +1548,18 @@ function importDraft(event: Event) {
               min="1"
               v-model.number="draft.layout.version"
           /></label>
+          <p
+            v-if="!validPositions(draft.layout.nodes)"
+            role="alert"
+            class="failure"
+          >
+            {{
+              tr(
+                "图元越界或重叠。X 为 90–750，Y 为 55–425，横向至少间隔 172 或纵向至少间隔 96。",
+                "Out of bounds or overlap. Use X 90–750 and Y 55–425, with horizontal spacing ≥172 or vertical spacing ≥96.",
+              )
+            }}
+          </p>
           <template v-if="binding"
             ><div class="row">
               <label>X<input type="number" v-model.number="binding.x" /></label
@@ -858,9 +1577,27 @@ function importDraft(event: Event) {
             >
             <div class="row">
               <label v-for="(_, key) in binding.colors"
-                >{{ key }}<input type="color" v-model="binding.colors[key]"
-              /></label></div
-          ></template>
+                >{{ key
+                }}<input type="color" v-model="binding.colors[key]" /><button
+                  class="secondary"
+                  @click.prevent="delete binding.colors[key]"
+                >
+                  {{ tr("移除", "Remove") }}
+                </button></label
+              >
+            </div>
+            <div class="row">
+              <label
+                >{{ tr("状态值", "State value")
+                }}<input v-model="stateKey" /></label
+              ><button class="secondary" @click="addColor">
+                {{ tr("新增颜色", "Add color") }}
+              </button>
+            </div>
+            <button class="secondary" @click="unbind">
+              {{ tr("解除图元绑定", "Unbind node") }}
+            </button></template
+          >
           <button v-else class="secondary" @click="bind">
             {{ tr("绑定图元", "Bind node") }}
           </button>
@@ -874,10 +1611,15 @@ function importDraft(event: Event) {
               ＋ {{ r.id }}
             </button></label
           >
-          <label v-for="edge in draft.layout.edges"
+          <label v-for="(edge, i) in draft.layout.edges"
             >{{ edge.id }} <input type="checkbox" v-model="edge.reverse" />{{
               tr("反向显示", "Reverse display")
-            }}</label
+            }}<button
+              class="secondary"
+              @click.prevent="draft.layout.edges.splice(i, 1)"
+            >
+              {{ tr("解除连线绑定", "Unbind edge") }}
+            </button></label
           >
         </article>
         <article>
@@ -905,7 +1647,39 @@ function importDraft(event: Event) {
       </div>
       <article v-else>
         <h3>{{ draft.world.name }} · T0 → T{{ draft.evaluation.tick }}</h3>
-        <p>{{ draft.evaluation.objective }}</p>
+        <p>
+          {{ draft.evaluation.objective }} · {{ draft.evaluation.mode }} ·
+          {{ draft.evaluation.schemes.join(" / ") }}
+        </p>
+        <p>
+          {{
+            tr("时间单位为逻辑刻，观察时点", "Logical ticks, observation at")
+          }}
+          T{{ draft.evaluation.tick }} · {{ draft.evaluation.scope }}
+          {{ draft.evaluation.subjectIds.join(", ") }}
+        </p>
+        <p v-for="m in draft.evaluation.definitions">
+          {{ m.name }} · {{ m.entityType }} · {{ m.observation }} ·
+          {{ m.aggregate }} {{ m.field }} {{ m.filterField }}
+          {{ m.filterValue }} · {{ m.unit }}
+          <span
+            v-for="c in draft.evaluation.criteria.filter(
+              (c) => c.metricId === m.id,
+            )"
+          >
+            · {{ c.group }} {{ c.operator }} {{ c.threshold }}</span
+          >
+        </p>
+        <p>
+          {{ tr("本体版本", "Ontology version") }}
+          {{ draft.world.ontology.version }} ·
+          {{
+            tr(
+              "创建时发布并冻结动作、规则和评价修订",
+              "Action, rule and evaluation revisions freeze on creation",
+            )
+          }}
+        </p>
         <p>
           T0 · {{ draft.initial.targetId }} → {{ draft.initial.actionType }} ·
           {{ draft.actor }}
@@ -1122,7 +1896,10 @@ textarea {
   display: none !important;
 }
 .preview {
-  height: 440px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: auto;
   min-height: 300px;
 }
 footer {
@@ -1151,6 +1928,10 @@ summary {
 .code {
   font: 13px monospace;
   height: 400px;
+}
+.metric {
+  border-top: 1px solid #dce5f0;
+  padding: 14px 0;
 }
 article > p {
   padding: 12px 0;

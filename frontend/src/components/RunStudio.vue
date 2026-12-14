@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { availableCanvases } from '../scenario';
+import { mapFrame, retainVisible, type TemporaryLayout } from '../temporaryLayout';
 import FlowCanvas from './FlowCanvas.vue';
 import BusinessEvaluationPanel from './BusinessEvaluationPanel.vue';
 import {
@@ -91,13 +92,20 @@ const { view: evidenceView, overlay, status: evidenceStatus, path: evidencePath,
 const reportSequence = computed(() => !live.value ? cursor.value
   : graphEvidence.explicitView.value && evidenceView.value?.originRunId === selected.value ? evidenceView.value.eventSequence : undefined);
 const rawFrame = computed(() => props.workbenchMode ? evidenceView.value?.snapshot ?? state.value : state.value);
+const canvasFrame = ref<RunState>();
 const displayState = computed(() => {
   const frame=rawFrame.value, meta=workbench.value;
   if(!frame || !props.workbenchMode)return frame;
+  if ((temporary.value || authorizationEpoch.value) && (!meta?.canvasScope || meta.runId !== selected.value)) return undefined;
   if(meta?.canvasScope && meta.runId===selected.value){
     if((authorizationEpoch.value??0)>meta.eventSequence)return undefined;
-    const ids=new Set(meta.canvasScope);
-    return {...frame,entities:frame.entities.filter(e=>ids.has(e.id)),relations:frame.relations.filter(r=>ids.has(r.sourceId)&&ids.has(r.targetId))};
+    const safe=canvasFrame.value;
+    if (!safe || safe.runId!==frame.runId || safe.version!==frame.version) return undefined;
+    const ids = new Set(meta.canvasScope);
+    const shown = new Set(frame.entities.map(e=>e.id).filter(id=>ids.has(id)));
+    const edges = new Set(frame.relations.map(r=>r.id));
+    return {...safe,simulationTime:frame.simulationTime,entities:safe.entities.filter(e=>shown.has(e.id)),
+      relations:safe.relations.filter(r=>edges.has(r.id)&&shown.has(r.sourceId)&&shown.has(r.targetId))};
   }
   return frame;
 });
@@ -295,6 +303,46 @@ const graphWorld = computed(() => {
     : frame;
   return { ...graph, id: selected.value, name: t.value.title, domainCode: "" };
 });
+const temporary = ref<TemporaryLayout>();
+const mappedField = ref('');
+const activeLayout = computed(() => setup.value?.layout ?? temporary.value);
+// 画布始终读取当前授权下的指定版本。通用审计日志中的原始快照不作为授权数据源。
+const canvasKey = computed(() => {
+  const meta=workbench.value, frame=rawFrame.value;
+  if (!props.workbenchMode || !meta?.canvasScope || !frame || meta.runId!==selected.value ||
+    (authorizationEpoch.value??0)>meta.eventSequence) return "";
+  return JSON.stringify([selected.value,frame.runId,frame.version,authorizationEpoch.value,meta.canvasScope]);
+});
+watch(canvasKey, async (key,_,onCleanup) => {
+  canvasFrame.value=undefined;
+  const frame=rawFrame.value;
+  if(!key || !frame) return;
+  const controller=new AbortController();
+  onCleanup(()=>controller.abort());
+  try {
+    const snapshot=await api<RunState>('/runs/'+encodeURIComponent(frame.runId)+'/state?version='+frame.version+'&canvas=true',
+      'GET',undefined,{},controller.signal);
+    if (!controller.signal.aborted && key===canvasKey.value && snapshot.runId===frame.runId && snapshot.version===frame.version)
+      canvasFrame.value=snapshot;
+  } catch(cause) {
+    if(!controller.signal.aborted) error.value=String(cause);
+  }
+},{flush:'sync'});
+const fieldOptions = computed(() => Array.from(new Set(graphWorld.value?.entities.flatMap(e =>
+  Object.keys(e.properties).filter(k => ['string','number','boolean'].includes(typeof e.properties[k]))) ?? [])));
+function mapVisibleFrame() {
+  if (!graphWorld.value || setup.value || !workbench.value?.canvasScope) return;
+  temporary.value = mapFrame(graphWorld.value, mappedField.value);
+  canvas.value = 'flow';
+}
+watch(selected, () => {
+  temporary.value = undefined;
+  mappedField.value = '';
+  canvas.value = 'graph';
+}, {flush:'sync'});
+watch(() => workbench.value?.canvasScope, scope => {
+  if (temporary.value && scope) temporary.value = retainVisible(temporary.value,scope);
+}, {flush:'sync'});
 const scenario = computed(() => props.scenarios?.find(item => item.id === info.value?.scenarioId));
 const branchFamily = computed(() => {
   const current = branchRows.value.find(item => item.run_id === selected.value);
@@ -668,7 +716,7 @@ async function seek(sequence: number, stop = true) {
   cursor.value = Math.max(0, Math.min(maxSequence.value, sequence));
   try {
     const s = await api<RunState>(
-      "/runs/" + encodeURIComponent(id) + "/replay?sequence=" + cursor.value,
+      "/runs/" + encodeURIComponent(id) + "/replay?sequence=" + cursor.value + (workbench.value?.canvasScope ? "&canvas=true" : ""),
       "GET", undefined, {}, replayRead.signal,
     );
     if (ticket === seekRevision && id === selected.value && !disposed) {
@@ -1019,7 +1067,7 @@ onBeforeUnmount(() => {
         <p>{{setup.objective}}</p>
         <details><summary>{{labelFor('冻结修订','Frozen revisions')}} · v{{setup.layout.version}}</summary>
         <p v-for="(v,k) in setup.revisions" :key="k" class="break-all">{{k}} · {{v}}</p></details>
-        <a class="text-sky-300" :href="'#/setup?copy='+selected">{{labelFor('复制初始配置重跑','Copy initial setup')}}</a>
+        <a v-if="!('restricted' in setup)" class="text-sky-300" :href="'#/setup?copy='+selected">{{labelFor('复制初始配置重跑','Copy initial setup')}}</a>
       </div>
       <div v-if="info" class="wb-stack">
         <div>
@@ -1078,8 +1126,15 @@ onBeforeUnmount(() => {
     </template>
     <template #canvas>
       <div class="wb-canvas-title">
-        <select v-if="setup && availableCanvases(setup.layout).length>1" v-model="canvas" :aria-label="labelFor('画布','Canvas')"><option value="flow">{{labelFor('流程布局图','Process layout')}}</option><option value="graph">{{labelFor('关联图','Graph')}}</option></select>
+        <select v-if="activeLayout && availableCanvases(activeLayout).length>1" v-model="canvas" :aria-label="labelFor('画布','Canvas')"><option value="flow">{{labelFor('流程布局图','Process layout')}}</option><option value="graph">{{labelFor('关联图','Graph')}}</option></select>
         <h3 v-else>{{ labelFor('运行图谱', 'Run graph') }}</h3>
+        <template v-if="!setup && workbench?.canvasScope && graphWorld && graphWorld.entities.length>0 && graphWorld.entities.length<=12">
+          <select v-model="mappedField" :aria-label="labelFor('临时显示字段','Temporary field')">
+            <option value="">{{labelFor('仅对象名','Names only')}}</option>
+            <option v-for="field in fieldOptions" :key="field">{{ field }}</option>
+          </select>
+          <button type="button" @click="mapVisibleFrame">{{labelFor('临时映射可见对象','Map visible objects temporarily')}}</button>
+        </template>
         <span v-if="evidenceView" class="wb-status wb-attention">
           {{ labelFor('证据快照', 'Evidence snapshot') }} #{{ evidenceView.eventSequence }} · T{{ evidenceView.simulationTime }} · v{{ evidenceView.stateVersion }}
         </span>
@@ -1098,7 +1153,7 @@ onBeforeUnmount(() => {
       <div v-else-if="graphWorld && !graphWorld.entities.length && !graphWorld.relations.length && !previewLayer" class="wb-placeholder">
         {{ labelFor('图谱中暂无对象或关系。', 'This graph has no objects or relationships.') }}
       </div>
-      <FlowCanvas v-else-if="setup && graphWorld && canvas==='flow'" class="wb-graph-fill" :layout="setup.layout" :state="graphWorld" :lang="lang" :selected="selectedEntityId||selectedRelationId" @select="selectEntity" @relation="selectRelation"/>
+      <FlowCanvas v-else-if="activeLayout && graphWorld && canvas==='flow'" class="wb-graph-fill" :layout="activeLayout" :temporary="!!temporary" :state="graphWorld" :lang="lang" :selected="selectedEntityId||selectedRelationId" @select="selectEntity" @relation="selectRelation"/>
       <Graph v-else-if="graphWorld" :key="selected" class="wb-graph-fill" workbench :world="graphWorld" :evidence="overlay" :candidate="previewLayer" :lang="lang"
         :highlight-id="selectedEntityId || selectedRelationId" :baseline-ids="baselineIds"
         @select="selectEntity" @relation="selectRelation" />
@@ -1113,10 +1168,10 @@ onBeforeUnmount(() => {
       <details v-if="selected && info?.id === selected" class="wb-details"
         @toggle="businessEvaluationOpen = ($event.target as HTMLDetailsElement).open">
         <summary>{{ labelFor('业务目标与评价', 'Business objective and evaluation') }}</summary>
-        <BusinessEvaluationPanel v-if="businessEvaluationOpen && displayState && !loadingFrame && !frameError
+        <BusinessEvaluationPanel v-if="businessEvaluationOpen && rawFrame && !loadingFrame && !frameError
           && (!evidenceView || evidenceView.originRunId === selected)" :key="selected"
           :lang="lang" :run-id="selected" :sequence="inspectorSequence ?? workbench?.eventSequence"
-          :version="displayState.version" :authorization-epoch="authorizationEpoch"
+          :version="rawFrame.version" :authorization-epoch="authorizationEpoch"
           @evidence="point => point.runId === selected && point.kind === 'OBSERVATION' ? chooseTimelineEvent(point.sequence) : showCausalEvent(point)" />
         <p v-else-if="businessEvaluationOpen && evidenceView && evidenceView.originRunId !== selected" class="wb-muted">
           {{ labelFor('祖先证据独立展示，请切换到当前分支时间线查看本次业务评价。', 'This evidence belongs to an ancestor. Select a position on the current branch to read its evaluation.') }}

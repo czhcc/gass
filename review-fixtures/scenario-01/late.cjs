@@ -37,6 +37,21 @@ const { SESSION, RUN, SEQ, ROLE, OBJECT, URL } = process.env;
     });
     await p.goto(URL + "/#/workbench?run=" + RUN + "&event=" + SEQ);
     await p.waitForTimeout(1600);
+    const projection = async () => {
+      const r = await p.request.get(
+        URL + url + "/replay?sequence=" + SEQ + "&canvas=true",
+      );
+      assert(r.ok());
+      return r.json();
+    };
+    const initial = await projection();
+    const name = initial.entities.find((e) => e.id === OBJECT).name;
+    await p.getByLabel("临时显示字段").selectOption("status");
+    await p.getByRole("button", { name: "临时映射可见对象" }).click();
+    const flow = p.locator(".flow-surface");
+    await flow.getByText(name, { exact: true }).first().waitFor();
+    assert((await flow.innerText()).includes("STANDBY"));
+    await p.screenshot({ path: process.env.OUTPUT + "/mapped-before.png" });
     await p.getByText("业务视角", { exact: true }).first().click();
     await p.getByText("业务目标与评价", { exact: true }).first().click();
     const data = await Promise.race([seen, p.waitForTimeout(15000)]);
@@ -68,6 +83,27 @@ const { SESSION, RUN, SEQ, ROLE, OBJECT, URL } = process.env;
     const ids = await scope();
     console.log("scope after", ids);
     assert(!ids.includes(OBJECT));
+    const narrowed = await projection();
+    assert(!narrowed.entities.some((e) => e.id === OBJECT));
+    assert(
+      !narrowed.relations.some((e) =>
+        [e.sourceId, e.targetId].includes(OBJECT),
+      ),
+    );
+    assert.equal(narrowed.version, initial.version);
+    await flow.waitFor();
+    assert(!(await flow.innerHTML()).includes(name));
+    assert(!(await flow.innerText()).includes("STANDBY"));
+    assert.equal(await flow.locator("rect").count(), narrowed.entities.length);
+    console.log(
+      "mapped nodes",
+      initial.entities.length,
+      narrowed.entities.length,
+    );
+    await p.getByLabel("画布", { exact: true }).selectOption("graph");
+    await p.getByLabel("画布", { exact: true }).selectOption("flow");
+    await flow.waitFor();
+    assert(!(await flow.innerHTML()).includes(name));
     for (let [width, height] of [
       [1440, 900],
       [1920, 1080],

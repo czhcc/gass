@@ -26,6 +26,8 @@ import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
@@ -64,19 +66,23 @@ public class ScenarioSetup {
         this.db = db;
         this.tx = tx;
     }
+
+    private interface StrictLayout {
+        @com.fasterxml.jackson.annotation.JsonAnySetter
+        default void unknownField(String field, Object value) {
+            throw new IllegalArgumentException("Unsupported layout field");
+        }
+    }
+
     /** 受控矩形图元与字段绑定，不接收 SVG 源码。 @author agent */
     public record Node(
-            String id,
-            int x,
-            int y,
-            String stateField,
-            String labelField,
-            String unitField,
-            Map<String, String> colors) {}
+            String id, int x, int y, String stateField, String labelField, String unitField, Map<String, String> colors)
+            implements StrictLayout {}
     /** 展示方向不修改关系方向。 @author agent */
-    public record Edge(String id, boolean reverse) {}
+    public record Edge(String id, boolean reverse) implements StrictLayout {}
     /** 布局版本随运行冻结。 @author agent */
-    public record Layout(String defaultCanvas, int version, List<Node> nodes, List<Edge> edges, Boolean singleCanvas) {}
+    public record Layout(String defaultCanvas, int version, List<Node> nodes, List<Edge> edges, Boolean singleCanvas)
+            implements StrictLayout {}
     /** 仅含模型引用，禁止把密钥写入运行配置。 @author agent */
     public record Draft(
             World world,
@@ -101,7 +107,10 @@ public class ScenarioSetup {
 
     /** 仅复制冻结的初始数据，不读取最新世界。 @author agent */
     public Draft copy(String id) {
-        return readDraft(db, id);
+        synchronized (runs) {
+            if (!revoked(db, id).isEmpty()) throw new IllegalStateException("Cannot copy a restricted setup");
+            return readDraft(db, id);
+        }
     }
 
     private static Draft readDraft(JdbcTemplate db, String id) {
@@ -111,12 +120,52 @@ public class ScenarioSetup {
     }
     /** 返回不可变的版本索引。 @author agent */
     public Map<String, Object> summary(String id) {
-        return summary(db, id);
+        synchronized (runs) {
+            return summary(db, id);
+        }
+    }
+
+    private static java.util.Set<String> revoked(JdbcTemplate db, String id) {
+        return new HashSet<>(db.queryForList("""
+                SELECT object_id FROM simulation_knowledge_revocation r
+                JOIN simulation_run s ON s.id=r.run_id
+                WHERE r.run_id=? AND r.role_id=json_extract(s.scenario_json,'$.team.rootAgentId')
+                """, String.class, id));
     }
 
     static Map<String, Object> summary(JdbcTemplate db, String id) {
         var draft = readDraft(db, id);
         if (draft == null) return Map.of();
+        var hidden = revoked(db, id);
+        if (!hidden.isEmpty()) {
+            // 文本目标和修订名称也可能包含受限身份。仅保留当前可见对象和连线的布局。
+            var source = draft.layout();
+            var nodes = source.nodes().stream()
+                    .filter(n -> !hidden.contains(n.id()))
+                    .toList();
+            var valid = new HashSet<String>();
+            for (var edge : draft.world().relations()) {
+                if (!hidden.contains(edge.id())
+                        && !hidden.contains(edge.sourceId())
+                        && !hidden.contains(edge.targetId())) valid.add(edge.id());
+            }
+            var edges =
+                    source.edges().stream().filter(e -> valid.contains(e.id())).toList();
+            var projected = new Layout(source.defaultCanvas(), source.version(), nodes, edges, source.singleCanvas());
+            return Map.of(
+                    "restricted",
+                    true,
+                    "layout",
+                    projected,
+                    "objective",
+                    "",
+                    "tick",
+                    draft.evaluation().tick(),
+                    "name",
+                    "",
+                    "revisions",
+                    Map.of());
+        }
         return Map.of(
                 "layout",
                 draft.layout(),
@@ -149,6 +198,13 @@ public class ScenarioSetup {
                 "Invalid canvas or layout size");
         var mapped = new HashSet<String>();
         for (var node : layout.nodes()) {
+            require(node != null && node.id() != null, "Invalid node");
+            for (var other : layout.nodes()) {
+                if (other == null || other == node) continue;
+                require(
+                        Math.abs((long) node.x() - other.x()) >= 172 || Math.abs((long) node.y() - other.y()) >= 96,
+                        "Overlapping layout nodes: " + node.id() + ", " + other.id());
+            }
             var entity = w.entities().stream()
                     .filter(e -> e.id().equals(node.id()))
                     .findFirst()
@@ -173,7 +229,9 @@ public class ScenarioSetup {
         var links = new HashSet<String>();
         for (var edge : layout.edges())
             require(
-                    links.add(edge.id())
+                    edge != null
+                            && edge.id() != null
+                            && links.add(edge.id())
                             && w.relations().stream()
                                     .anyMatch(r -> r.id().equals(edge.id())
                                             && mapped.contains(r.sourceId())
@@ -259,7 +317,61 @@ public class ScenarioSetup {
                     new EvaluationPolicy("TEXT_ONLY", 0, 0L, d.evaluation().tick(), null, true, "HORIZON"),
                     List.of(),
                     null);
-            return objectives.preview(new BusinessObjectiveService.Request(scene, "", null, false));
+            var parsed = objectives.preview(new BusinessObjectiveService.Request(scene, "", null, false));
+            var contract = d.evaluation();
+            var text = contract.objective();
+            // 对明确列出所有方案名称的比较问题，用当前授权契约补充草案，不替代最终确认。
+            if (!"COMPARE".equals(contract.mode())
+                    || !text.matches("(?is).*(比较|对照|compare).*")
+                    || contract.schemes().size() < 2) return parsed;
+            var checked = evaluation.preview(scene, contract);
+            if (!checked.issues().isEmpty()) return parsed;
+            var ticks = Pattern.compile("(?i)(?<![a-z0-9_])T([0-9]+)").matcher(text);
+            while (ticks.find()) if (!ticks.group(1).equals(String.valueOf(contract.tick()))) return parsed;
+            String compact = text;
+            String expanded = text;
+            for (var item : checked.subjects()) {
+                if (!item.name().endsWith(" " + item.id())) continue;
+                var id = Pattern.compile("(?<![a-zA-Z0-9_])" + Pattern.quote(item.id()) + "(?![a-zA-Z0-9_])");
+                var label = item.name()
+                        .substring(0, item.name().length() - item.id().length())
+                        .strip();
+                compact = id.matcher(compact).replaceAll("");
+                expanded = id.matcher(expanded).replaceAll(Matcher.quoteReplacement(label));
+            }
+            for (var name : contract.schemes()) {
+                var phrase = name.replaceAll("\\s+", "");
+                if (phrase.isBlank()
+                        || !(text.contains(name)
+                                || compact.replaceAll("\\s+", "").contains(phrase)
+                                || expanded.replaceAll("\\s+", "").contains(phrase))) return parsed;
+            }
+            var subjects = checked.subjects().stream()
+                    .filter(subject -> contract.subjectIds().isEmpty()
+                            || contract.subjectIds().contains(subject.id()))
+                    .map(subject -> new BusinessObjectiveService.Subject(subject.name(), subject.type()))
+                    .toList();
+            var observations = contract.definitions().stream()
+                    .map(metric -> new BusinessObjectiveService.Observation(
+                            metric.observation(),
+                            metric.entityType(),
+                            metric.filterField(),
+                            metric.filterValue(),
+                            metric.groupBy()))
+                    .toList();
+            return new BusinessObjectiveService.Proposal(
+                    contract.mode(),
+                    "CONFIGURED",
+                    "SCHEME_COMPARISON",
+                    subjects,
+                    contract.schemes(),
+                    observations,
+                    contract.tick(),
+                    List.of(),
+                    "REVIEW_CONFIGURED_METRICS",
+                    false,
+                    null,
+                    null);
         });
     }
     /** 试建完整配置，并回滚所有发布、绑定及暂停运行。 @author agent */

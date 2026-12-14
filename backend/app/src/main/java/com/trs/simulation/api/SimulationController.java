@@ -73,7 +73,7 @@ public class SimulationController {
     /** Lists scoped target capabilities against the run's current state. @author czhcc-trsdsj\codexsandboxoffline */
     @GetMapping("/runs/{id}/action-capabilities")
     public ActionCatalog actionCapabilities(@PathVariable String id) {
-        return runs.actionCapabilities(id);
+        return runs.workbenchCapabilities(id);
     }
 
     /** Returns domain evaluation with explicit fact/inference/simulation labels. @author agent */
@@ -292,8 +292,12 @@ public class SimulationController {
 
     /** Gets the current state or an exact committed version. @author agent */
     @GetMapping({"/runs/{id}/state", "/runs/{id}/graph"})
-    public State state(@PathVariable String id, @RequestParam(required = false) Long version) {
-        return version == null ? runs.state(id) : runs.replay(id, version);
+    public State state(
+            @PathVariable String id,
+            @RequestParam(required = false) Long version,
+            @RequestParam(defaultValue = "false") boolean canvas) {
+        var frame = version == null ? runs.state(id) : runs.replay(id, version);
+        return runs.canvasSnapshot(frame, canvas);
     }
 
     /** Reads the frozen clock selection and current work status. @author czhcc-trsdsj\codexsandboxoffline */

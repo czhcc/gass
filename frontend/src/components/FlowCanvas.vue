@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, useId } from "vue";
 import type { RendererProps } from "../scenario";
-const props = defineProps<RendererProps>();
+const props = defineProps<RendererProps & { temporary?: boolean }>();
 defineEmits<{ select: [string]; relation: [string] }>();
 const marker = "arrow-" + useId();
 const nodes = computed(() =>
@@ -19,9 +19,13 @@ const nodes = computed(() =>
         ...n,
         name: e.name,
         color: known ? color : "#94a3b8",
-        status: known
-          ? String(raw)
-          : unknown + (raw == null ? "" : " · " + String(raw)),
+        status: props.temporary
+          ? n.stateField
+            ? String(raw ?? unknown)
+            : ""
+          : known
+            ? String(raw)
+            : unknown + (raw == null ? "" : " · " + String(raw)),
         label: n.labelField
           ? value == null || unit == null
             ? unknown

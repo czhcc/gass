@@ -32,6 +32,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.ConcurrentHashMap;
@@ -383,14 +384,26 @@ public class RunService {
 
     /** Lists current object capabilities for manual decisions without invoking a model. @author czhcc-trsdsj\codexsandboxoffline */
     public ActionCatalog actionCapabilities(String id) {
+        return actionCapabilities(id, false);
+    }
+
+    /** 工作台撤权后连同操作目标和参数候选一并收窄，不改变执行角色授权。 @author agent */
+    public synchronized ActionCatalog workbenchCapabilities(String id) {
+        return actionCapabilities(id, true);
+    }
+
+    private ActionCatalog actionCapabilities(String id, boolean workbench) {
         return tx.execute(transaction -> {
             var world = store.frozenWorld(id);
             var state = state(id);
             var plugin = domains.get(world.domainCode());
+            var scene = store.scopedScenario(id);
+            var scope = workbench && masterRevoked(id, scene) ? canvasScope(id, scene, state) : null;
             return new ActionCatalog(
                     world.domainCode(),
                     state.version(),
-                    store.scopedScenario(id).agents().stream()
+                    scene.agents().stream()
+                            .map(agent -> scope == null ? agent : VisibilityPolicy.restrict(agent, scope))
                             .map(agent -> {
                                 boolean ended = store.hasEnded(id, agent.id());
                                 return new AgentCapabilities(
@@ -487,6 +500,34 @@ public class RunService {
         return tx.execute(status -> new GraphEvidenceReader(db, store).read(id, origin, sequence, expectedVersion));
     }
 
+    /** 动态扩展运行的历史画布也按当前分支主任务权限投影，保留原始坐标。 @author agent */
+    public synchronized State canvasSnapshot(State frame, boolean canvas) {
+        var id = frame.runId();
+        var scene = store.storedScenario(id);
+        if (scene.expansionPolicy() == null || scene.team() == null || (!canvas && !masterRevoked(id, scene))) {
+            return frame;
+        }
+        return VisibilityPolicy.project(frame, canvasScope(id, scene, state(id)));
+    }
+
+    private boolean masterRevoked(String id, Scenario scene) {
+        return scene.expansionPolicy() != null
+                && scene.team() != null
+                && Boolean.TRUE.equals(db.queryForObject(
+                        "SELECT EXISTS(SELECT 1 FROM simulation_knowledge_revocation WHERE run_id=? AND role_id=?)",
+                        Boolean.class,
+                        id,
+                        scene.team().rootAgentId()));
+    }
+
+    private Set<String> canvasScope(String id, Scenario scene, State current) {
+        var root = store.scopedScenario(id).agents().stream()
+                .filter(agent -> agent.id().equals(scene.team().rootAgentId()))
+                .findFirst()
+                .orElseThrow();
+        return VisibilityPolicy.readableIds(root, current);
+    }
+
     /** Reads persisted state, work counts and the frozen objective without executing business logic. @author czhcc-trsdsj\codexsandboxoffline */
     public synchronized Map<String, Object> workbench(String id) {
         var run = get(id);
@@ -502,11 +543,7 @@ public class RunService {
         result.put("terminationReason", run.terminationReason());
         result.put("coverage", store.knowledgeCoverage(id));
         if (scene.expansionPolicy() != null && scene.team() != null) {
-            var root = store.scopedScenario(id).agents().stream()
-                    .filter(a -> a.id().equals(scene.team().rootAgentId()))
-                    .findFirst()
-                    .orElseThrow();
-            result.put("canvasScope", com.trs.simulation.state.VisibilityPolicy.readableIds(root, current));
+            result.put("canvasScope", canvasScope(id, scene, current));
         }
         var setup = ScenarioSetup.summary(db, id);
         if (!setup.isEmpty()) result.put("setup", setup);

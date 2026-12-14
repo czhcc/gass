@@ -1,14 +1,22 @@
 package com.trs.studio;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.trs.simulation.SimulationTypes.AgentDefinition;
+import com.trs.simulation.SimulationTypes.AgentRuntime;
 import com.trs.simulation.SimulationTypes.Decision;
+import com.trs.simulation.SimulationTypes.GoalCondition;
 import com.trs.simulation.SimulationTypes.Scenario;
 import com.trs.simulation.SimulationTypes.SchedulingPolicy;
+import com.trs.simulation.SimulationTypes.State;
 import com.trs.simulation.SimulationTypes.TaskRequest;
+import com.trs.simulation.SimulationTypes.TeamConfig;
+import com.trs.simulation.common.Json;
 import com.trs.simulation.domain.examples.Examples;
 import com.trs.simulation.history.HistoryService;
 import com.trs.simulation.knowledge.ExpansionPolicy;
@@ -42,6 +50,9 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Import;
 import org.springframework.dao.DataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+import org.springframework.web.context.WebApplicationContext;
 
 /** 通过运行服务验证事务后仍可在无源路径按序号回放和分支。 @author czhcc-trsdsj\codexsandboxoffline */
 @SpringBootTest(
@@ -394,7 +405,59 @@ class KnowledgeRuntimeTest {
         assertEquals(expected, imports.provenance(leaf, OPERATOR, imported));
     }
 
+    @Test
+    void canvasUsesCurrentMasterGrantsForHistoricalFramesWithoutChangingAuditOrSibling(
+            @Autowired WebApplicationContext context) throws Exception {
+        var http = MockMvcBuilders.webAppContextSetup(context).build();
+        var run = createRun(true);
+        var baseline = runs.state(run);
+        var receipt = imports.commit(
+                run, OPERATOR, imports.query(run, OPERATOR, PROVIDER, LINK).id());
+        var eventPath = "/replay?sequence=" + receipt.eventSequence();
+        var frame = history.stateAt(run, receipt.eventSequence());
+        var id = frame.entities().stream()
+                .filter(e -> e.name().equals("External C"))
+                .findFirst()
+                .orElseThrow()
+                .id();
+        var sibling =
+                history.fork(run, receipt.eventSequence(), "sibling", "fork").id();
+        var path = "/api/runs/" + run;
+        assertEquals(frame, canvas(http, path + eventPath + "&canvas=true"));
+        assertTrue(read(http, path + "/action-capabilities").contains(id));
+        imports.revoke(run, OPERATOR, "agent", id);
+        var projected =
+                new State(run, frame.simulationTime(), frame.version(), baseline.entities(), baseline.relations());
+        assertEquals(projected, canvas(http, path + "/state?canvas=false"));
+        assertEquals(projected, canvas(http, path + "/state"));
+        assertEquals(projected, canvas(http, path + "/graph?version=" + frame.version()));
+        assertEquals(projected, canvas(http, path + eventPath));
+        assertTrue(canvas(http, "/api/runs/" + sibling + "/state").entities().stream()
+                .anyMatch(entity -> entity.id().equals(id)));
+        assertFalse(read(http, path + "/action-capabilities").contains(id));
+        assertEquals(frame, history.stateAt(run, receipt.eventSequence()));
+        assertTrue(runs.actionCapabilities(run).agents().stream()
+                .flatMap(role -> role.capabilities().stream())
+                .anyMatch(capability -> id.equals(capability.targetId())));
+    }
+
+    private State canvas(MockMvc http, String path) throws Exception {
+        return Json.read(read(http, path), State.class);
+    }
+
+    private String read(MockMvc http, String path) throws Exception {
+        return http.perform(get(path).sessionAttr("username", OPERATOR))
+                .andExpect(status().isOk())
+                .andReturn()
+                .getResponse()
+                .getContentAsString(java.nio.charset.StandardCharsets.UTF_8);
+    }
+
     private String createRun() {
+        return createRun(false);
+    }
+
+    private String createRun(boolean hierarchical) {
         var world = worlds.create(Examples.bankTransfer());
         var mapping = new OntologyMapping(
                 PROVIDER,
@@ -416,7 +479,11 @@ class KnowledgeRuntimeTest {
                         new ExpansionPolicy.Source(
                                 mapping,
                                 new Identities(Map.of("local", "account_a", "unrelated", "account_b"), Map.of()),
-                                Map.of("C", Set.of("reader", "writer")),
+                                Map.of(
+                                        "C",
+                                        hierarchical
+                                                ? Set.of("agent", "reader", "writer")
+                                                : Set.of("reader", "writer")),
                                 Map.of("C", Set.of("writer")))),
                 5,
                 2,
@@ -435,28 +502,65 @@ class KnowledgeRuntimeTest {
                 null,
                 "Expansion fixture",
                 world.id(),
-                List.of(
-                        agent,
-                        new AgentDefinition(
-                                "reader",
-                                "Reader",
-                                "Test",
-                                agent.modelId(),
-                                List.of("TRANSFER"),
-                                List.of("account_a"),
-                                3),
-                        new AgentDefinition(
-                                "writer",
-                                "Writer",
-                                "Test",
-                                agent.modelId(),
-                                List.of("FLAG_RISK", "TRANSFER"),
-                                List.of("account_a"),
-                                3)),
+                hierarchical
+                        ? List.of(
+                                new AgentDefinition(
+                                        "agent",
+                                        "Master",
+                                        "Test",
+                                        agent.modelId(),
+                                        List.of(),
+                                        agent.visibleEntityIds(),
+                                        3,
+                                        new AgentRuntime(
+                                                "MASTER", "coordinate", "Coordinate", List.of("reader", "writer"))),
+                                new AgentDefinition(
+                                        "reader",
+                                        "Reader",
+                                        "Test",
+                                        agent.modelId(),
+                                        List.of(),
+                                        agent.visibleEntityIds(),
+                                        3,
+                                        new AgentRuntime("QUERY", "query", "Inspect", List.of("graph_metrics"))),
+                                new AgentDefinition(
+                                        "writer",
+                                        "Writer",
+                                        "Test",
+                                        agent.modelId(),
+                                        List.of("FLAG_RISK"),
+                                        agent.visibleEntityIds(),
+                                        3,
+                                        new AgentRuntime("ACTION", "act", "Operate", List.of("graph_metrics"))))
+                        : List.of(
+                                agent,
+                                new AgentDefinition(
+                                        "reader",
+                                        "Reader",
+                                        "Test",
+                                        agent.modelId(),
+                                        List.of("TRANSFER"),
+                                        List.of("account_a"),
+                                        3),
+                                new AgentDefinition(
+                                        "writer",
+                                        "Writer",
+                                        "Test",
+                                        agent.modelId(),
+                                        List.of("FLAG_RISK", "TRANSFER"),
+                                        List.of("account_a"),
+                                        3)),
                 5,
                 200,
-                null,
-                null,
+                hierarchical
+                        ? new TeamConfig(
+                                "agent",
+                                5,
+                                4,
+                                List.of(),
+                                List.of(new GoalCondition("never", "条件", "Condition", "false")))
+                        : null,
+                hierarchical ? "Observe accounts" : null,
                 new SchedulingPolicy(1, "EVENT_DRIVEN", "TICK", 20),
                 null,
                 null,

@@ -93,6 +93,10 @@ async function compare() {
       throw new Error(text("读取时运行已变化，请重试。", "The run changed during the read. Please retry."));
     const evaluation=metadata.setup ? await read<EvaluationResult>(uri+'/business-evaluation?sequence='+metadata.eventSequence+'&version='+state.version) : undefined
     if(metadata.canvasScope){
+      const projection=await read<RunState>(uri+'/state?version='+state.version+'&canvas=true')
+      if(projection.runId!==id||projection.version!==state.version) throw new Error(text("授权快照失效","Stale authorized snapshot"))
+      state.entities=projection.entities
+      state.relations=projection.relations
       const ids=new Set(metadata.canvasScope)
       state.entities=state.entities.filter(e=>ids.has(e.id))
       state.relations=state.relations.filter(r=>ids.has(r.sourceId)&&ids.has(r.targetId))

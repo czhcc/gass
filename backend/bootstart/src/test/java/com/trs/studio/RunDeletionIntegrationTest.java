@@ -24,6 +24,9 @@ import org.springframework.jdbc.core.JdbcTemplate;
 /** Verifies isolated deletion and branch lineage protection.
  * @author czhcc-trsdsj\codexsandboxoffline
  */
+// 此测试断言整个分支表为空，必须从独立的内存数据库开始。
+@org.springframework.test.annotation.DirtiesContext(
+        classMode = org.springframework.test.annotation.DirtiesContext.ClassMode.BEFORE_CLASS)
 @SpringBootTest(
         webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
         properties = {"spring.datasource.url=jdbc:sqlite::memory:", "spring.datasource.hikari.maximum-pool-size=1"})

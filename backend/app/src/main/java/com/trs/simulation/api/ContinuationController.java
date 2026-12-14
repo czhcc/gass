@@ -85,8 +85,12 @@ public class ContinuationController {
 
     /** Replays the exact event position without models or world actions. @author agent */
     @GetMapping("/runs/{id}/replay")
-    public State replay(@PathVariable String id, @RequestParam long sequence) {
-        return history.stateAt(id, sequence);
+    public State replay(
+            @PathVariable String id,
+            @RequestParam long sequence,
+            @RequestParam(defaultValue = "false") boolean canvas) {
+        var frame = history.stateAt(id, sequence);
+        return runs.canvasSnapshot(frame, canvas);
     }
 
     /** Returns the run's frozen agents for trace and intervention UI. @author agent */
