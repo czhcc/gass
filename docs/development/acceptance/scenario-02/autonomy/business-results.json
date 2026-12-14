@@ -1,0 +1,675 @@
+{
+  "product": "4686f18c3ee6e40754f58ddc6a709bc37a45ea51",
+  "runs": [
+    {
+      "label": "AUTO",
+      "run": "4c7b486d-9057-41e3-97cf-2566c4413be7",
+      "values": {
+        "running": "1",
+        "downtime": "240",
+        "stopped": "1",
+        "faults": "2",
+        "freight": "2000",
+        "setupFee": "1000",
+        "usageFee": "2000",
+        "rate": "1000",
+        "cost": "5000.00",
+        "loss": "4000.00",
+        "total": "9000.00",
+        "budget": "10000",
+        "budgetLeft": "5000.00",
+        "maxMinutes": "480",
+        "maxMinutesLeft": "240.00"
+      },
+      "review": [
+        {
+          "runId": "4c7b486d-9057-41e3-97cf-2566c4413be7",
+          "sequence": 74,
+          "eventType": "MASTER_REVIEW",
+          "simulationTime": 2,
+          "agentId": "master",
+          "payload": {
+            "version": 4,
+            "report": {
+              "summary": "预计综合损失最低，选择 D3，依据图查询 #56 · v3",
+              "findings": [
+                "D1 · 可用容量 80，低于流程要求 100",
+                "D2 · 120 分钟，预计直接费用 9000，综合 11000.00 CNY",
+                "D3 · 240 分钟，预计直接费用 5000，综合 9000.00 CNY",
+                "D4 · 480 分钟，预计直接费用 4000，综合 12000.00 CNY"
+              ],
+              "nextTasks": [
+                "以实际收据和业务评价为准"
+              ]
+            },
+            "taskId": "bfed60cc-9079-42ca-9793-7a5c460f8b71",
+            "scopeIds": [
+              "A",
+              "B",
+              "C",
+              "D1",
+              "D2",
+              "D3",
+              "D4",
+              "E",
+              "J1",
+              "J2",
+              "J3",
+              "J4",
+              "S1",
+              "S2",
+              "S3",
+              "S4"
+            ],
+            "reportSource": "MODEL"
+          }
+        },
+        {
+          "runId": "4c7b486d-9057-41e3-97cf-2566c4413be7",
+          "sequence": 174,
+          "eventType": "MASTER_REVIEW",
+          "simulationTime": 242,
+          "agentId": "master",
+          "payload": {
+            "version": 9,
+            "report": {
+              "summary": "已核实 C · status = RUNNING，T242。实际费用及达标情况见业务评价。",
+              "findings": [
+                "图查询 #169 · v9"
+              ],
+              "nextTasks": [
+                "以实际收据和业务评价为准"
+              ]
+            },
+            "taskId": "89c46b39-1f8b-42b6-890a-7beea6d6faee",
+            "scopeIds": [
+              "A",
+              "B",
+              "C",
+              "D1",
+              "D2",
+              "D3",
+              "D4",
+              "E",
+              "J1",
+              "J2",
+              "J3",
+              "J4",
+              "S1",
+              "S2",
+              "S3",
+              "S4"
+            ],
+            "reportSource": "MODEL"
+          }
+        }
+      ],
+      "receipts": [
+        {
+          "actionRunId": "d15265f7-3627-45ea-9b57-f4839a0802b2",
+          "actionType": "FAIL"
+        },
+        {
+          "actionRunId": "7282b4bb-da6a-49b6-9648-7c5990686963",
+          "actionType": "FAIL"
+        },
+        {
+          "actionRunId": "367658e1-f842-48e1-9114-028ba34ba375",
+          "actionType": "STOP"
+        },
+        {
+          "actionRunId": "4c1ebfad-3354-4ad1-b8ce-27a3d1408aeb",
+          "actionType": "RESERVE"
+        },
+        {
+          "actionRunId": "eada4ddd-4ddb-40e5-ae0d-79f69535e6db",
+          "actionType": "SHIP"
+        },
+        {
+          "actionRunId": "fd0b2ce7-092d-4e38-95b2-537359fac491",
+          "actionType": "ARRIVE"
+        },
+        {
+          "actionRunId": "58aea3be-1fe8-416f-aa01-00e69a098b4c",
+          "actionType": "INSTALL"
+        },
+        {
+          "actionRunId": "dc773f3e-062f-4cb4-a3e7-f4526bcfbd9f",
+          "actionType": "ENABLE"
+        },
+        {
+          "actionRunId": "97436dee-6338-473c-a6ce-24178e4494a7",
+          "actionType": "RESTORE"
+        }
+      ]
+    },
+    {
+      "label": "对照",
+      "point": {
+        "runId": "5b0d9a42-de75-47d8-90e4-961a4ec2bb9b",
+        "sequence": 16,
+        "tick": 602,
+        "version": 3
+      },
+      "cut": {
+        "parent": "ed5b4443-75fc-46aa-b3a5-82cb82456199",
+        "sequence": 36
+      },
+      "values": {
+        "running": "0",
+        "downtime": "600",
+        "stopped": "1",
+        "faults": "2",
+        "freight": "0",
+        "setupFee": "0",
+        "usageFee": "0",
+        "rate": "1000",
+        "cost": "0.00",
+        "loss": "10000.00",
+        "total": "10000.00",
+        "budget": "10000",
+        "budgetLeft": "10000.00",
+        "maxMinutes": "480",
+        "maxMinutesLeft": "-120.00"
+      },
+      "actions": [],
+      "sequenceTickActualCny": []
+    },
+    {
+      "label": "D1",
+      "point": {
+        "runId": "c999720c-f7d8-45f9-9c39-e151d1121235",
+        "sequence": 19,
+        "tick": 602,
+        "version": 3
+      },
+      "cut": {
+        "parent": "ed5b4443-75fc-46aa-b3a5-82cb82456199",
+        "sequence": 36
+      },
+      "values": {
+        "running": "0",
+        "downtime": "600",
+        "stopped": "1",
+        "faults": "2",
+        "freight": "0",
+        "setupFee": "0",
+        "usageFee": "0",
+        "rate": "1000",
+        "cost": "0.00",
+        "loss": "10000.00",
+        "total": "10000.00",
+        "budget": "10000",
+        "budgetLeft": "10000.00",
+        "maxMinutes": "480",
+        "maxMinutesLeft": "-120.00"
+      },
+      "actions": [
+        {
+          "actionRunId": "34070f77-582b-4e22-8183-5167def354c8",
+          "commandId": "b6d0d85a-4e06-4432-bbe9-6ce308ccce9f",
+          "actionType": "RESERVE",
+          "reason": "可用容量 80，低于流程要求 100",
+          "tick": 2,
+          "sequence": 8
+        }
+      ],
+      "sequenceTickActualCny": []
+    },
+    {
+      "label": "D2",
+      "point": {
+        "runId": "8d16f5e1-862b-408a-a816-5ecf0b6c81dc",
+        "sequence": 106,
+        "tick": 602,
+        "version": 9
+      },
+      "cut": {
+        "parent": "ed5b4443-75fc-46aa-b3a5-82cb82456199",
+        "sequence": 36
+      },
+      "values": {
+        "running": "1",
+        "downtime": "120",
+        "stopped": "1",
+        "faults": "2",
+        "freight": "1500",
+        "setupFee": "1000",
+        "usageFee": "6500",
+        "rate": "1000",
+        "cost": "9000.00",
+        "loss": "2000.00",
+        "total": "11000.00",
+        "budget": "10000",
+        "budgetLeft": "1000.00",
+        "maxMinutes": "480",
+        "maxMinutesLeft": "360.00"
+      },
+      "actions": [
+        {
+          "actionRunId": "5577b40e-45e4-4beb-bd37-c693c3ce6bcd",
+          "commandId": "6f7f91ca-d66f-4c5f-a53a-d076185755e9",
+          "actionType": "RESERVE",
+          "reason": "Declarative CEL action committed as SIMULATED",
+          "tick": 2,
+          "sequence": 8
+        },
+        {
+          "actionRunId": "5a2cc304-cb67-4e38-8bc6-ce8186c64ee0",
+          "commandId": "auto:8368518a3aa39fac8bf75e2e72c3b3874ec08fabb779db1e267b58f245304f51",
+          "actionType": "SHIP",
+          "reason": "Declarative CEL action committed as SIMULATED",
+          "tick": 2,
+          "sequence": 30
+        },
+        {
+          "actionRunId": "28894b28-11c5-4638-a0b8-b4980ec77247",
+          "commandId": "auto:21ae6d73c833f6812afbb0188a33f5c36630cb6687e5b4ebf46abe4bc105ed21",
+          "actionType": "ARRIVE",
+          "reason": "Declarative CEL action committed as SIMULATED",
+          "tick": 92,
+          "sequence": 46
+        },
+        {
+          "actionRunId": "295c4899-d854-4239-bed6-203d0623606d",
+          "commandId": "auto:5043e9f91c1e78f5b13cb29783540f6fc57054f016098675ca910137e4c1b4ec",
+          "actionType": "INSTALL",
+          "reason": "Declarative CEL action committed as SIMULATED",
+          "tick": 92,
+          "sequence": 61
+        },
+        {
+          "actionRunId": "56aeec7e-daf9-4f40-8798-c96385d2c4e7",
+          "commandId": "auto:08997bd6bc104bfc4a1fb00c07a38303d9aab8cf297d5d1463f269a88832c4cf",
+          "actionType": "ENABLE",
+          "reason": "Declarative CEL action committed as SIMULATED",
+          "tick": 122,
+          "sequence": 77
+        },
+        {
+          "actionRunId": "5c2986a8-6874-4411-abc2-424b57611bdb",
+          "commandId": "auto:df97bfc2fb3e5ee2522f0d9adf7b633be7462b52c8c2145906d896884bd8bc7e",
+          "actionType": "RESTORE",
+          "reason": "Declarative CEL action committed as SIMULATED",
+          "tick": 122,
+          "sequence": 92
+        }
+      ],
+      "sequenceTickActualCny": [
+        [
+          9,
+          2,
+          0
+        ],
+        [
+          31,
+          2,
+          1500
+        ],
+        [
+          47,
+          92,
+          1500
+        ],
+        [
+          62,
+          92,
+          2500
+        ],
+        [
+          78,
+          122,
+          9000
+        ],
+        [
+          93,
+          122,
+          9000
+        ]
+      ]
+    },
+    {
+      "label": "D3",
+      "point": {
+        "runId": "86d65e40-531b-46ef-a580-b866655a5115",
+        "sequence": 106,
+        "tick": 602,
+        "version": 9
+      },
+      "cut": {
+        "parent": "ed5b4443-75fc-46aa-b3a5-82cb82456199",
+        "sequence": 36
+      },
+      "values": {
+        "running": "1",
+        "downtime": "240",
+        "stopped": "1",
+        "faults": "2",
+        "freight": "2000",
+        "setupFee": "1000",
+        "usageFee": "2000",
+        "rate": "1000",
+        "cost": "5000.00",
+        "loss": "4000.00",
+        "total": "9000.00",
+        "budget": "10000",
+        "budgetLeft": "5000.00",
+        "maxMinutes": "480",
+        "maxMinutesLeft": "240.00"
+      },
+      "actions": [
+        {
+          "actionRunId": "d51be864-616b-4879-bef5-7ea0d1cdddeb",
+          "commandId": "2b986b0a-1d88-4ceb-9d83-5f665339e5ef",
+          "actionType": "RESERVE",
+          "reason": "Declarative CEL action committed as SIMULATED",
+          "tick": 2,
+          "sequence": 8
+        },
+        {
+          "actionRunId": "8a9671ce-dd78-4f55-8722-062c10745bf2",
+          "commandId": "auto:d5b637a4c96f8106282177adc1e2a09a9ef80eaebfcc561d3caf5851de83595c",
+          "actionType": "SHIP",
+          "reason": "Declarative CEL action committed as SIMULATED",
+          "tick": 2,
+          "sequence": 30
+        },
+        {
+          "actionRunId": "8ac8f41d-535b-4644-b98b-2d6a555149ff",
+          "commandId": "auto:7153326537588dcff417c006db2722983266cad6e38fd9220ce3740b16e27472",
+          "actionType": "ARRIVE",
+          "reason": "Declarative CEL action committed as SIMULATED",
+          "tick": 182,
+          "sequence": 46
+        },
+        {
+          "actionRunId": "45627677-7cc0-4660-9b6f-7a52d1fc1f50",
+          "commandId": "auto:6280e77df456becbf5ba3e422a9d510682b7dfdf233ae729e2b8747c9baa62d6",
+          "actionType": "INSTALL",
+          "reason": "Declarative CEL action committed as SIMULATED",
+          "tick": 182,
+          "sequence": 61
+        },
+        {
+          "actionRunId": "5a700cea-4a4e-435c-90d8-345cb44d12a3",
+          "commandId": "auto:6e83058e4b6757dd6827b1626d4e42ccdc38a0331da32fe215e11a9725cb3dd5",
+          "actionType": "ENABLE",
+          "reason": "Declarative CEL action committed as SIMULATED",
+          "tick": 242,
+          "sequence": 77
+        },
+        {
+          "actionRunId": "2f368d0d-9a2c-4d4e-9c24-1a55ac761e8c",
+          "commandId": "auto:f7dc88922d1ce92684cc0a7d1ca470df85a2bf9ade82aa0c5ee6e2ec62b506ee",
+          "actionType": "RESTORE",
+          "reason": "Declarative CEL action committed as SIMULATED",
+          "tick": 242,
+          "sequence": 92
+        }
+      ],
+      "sequenceTickActualCny": [
+        [
+          9,
+          2,
+          0
+        ],
+        [
+          31,
+          2,
+          2000
+        ],
+        [
+          47,
+          182,
+          2000
+        ],
+        [
+          62,
+          182,
+          3000
+        ],
+        [
+          78,
+          242,
+          5000
+        ],
+        [
+          93,
+          242,
+          5000
+        ]
+      ]
+    },
+    {
+      "label": "D4",
+      "point": {
+        "runId": "0e323b08-8f2b-4710-8962-cf3ed8080eec",
+        "sequence": 106,
+        "tick": 602,
+        "version": 9
+      },
+      "cut": {
+        "parent": "ed5b4443-75fc-46aa-b3a5-82cb82456199",
+        "sequence": 36
+      },
+      "values": {
+        "running": "1",
+        "downtime": "480",
+        "stopped": "1",
+        "faults": "2",
+        "freight": "2500",
+        "setupFee": "1000",
+        "usageFee": "500",
+        "rate": "1000",
+        "cost": "4000.00",
+        "loss": "8000.00",
+        "total": "12000.00",
+        "budget": "10000",
+        "budgetLeft": "6000.00",
+        "maxMinutes": "480",
+        "maxMinutesLeft": "0.00"
+      },
+      "actions": [
+        {
+          "actionRunId": "e6ca2778-dd6e-4f2f-818c-1982b305ecdf",
+          "commandId": "27e1ba9b-2b64-4b03-b401-7033a5f5a4a1",
+          "actionType": "RESERVE",
+          "reason": "Declarative CEL action committed as SIMULATED",
+          "tick": 2,
+          "sequence": 8
+        },
+        {
+          "actionRunId": "7ad6a3d2-a4a1-4707-9a55-9eb1fe9f241d",
+          "commandId": "auto:1837b870e03175a1d30a28366f07c1968f621b0f9c71faabe68cd19c06736046",
+          "actionType": "SHIP",
+          "reason": "Declarative CEL action committed as SIMULATED",
+          "tick": 2,
+          "sequence": 30
+        },
+        {
+          "actionRunId": "05d63755-6f56-4e97-b94a-c199b31b8566",
+          "commandId": "auto:defa001ba766115eaa37b5efb3655a952353df2570dc8a917f97812a3fb8aabb",
+          "actionType": "ARRIVE",
+          "reason": "Declarative CEL action committed as SIMULATED",
+          "tick": 422,
+          "sequence": 46
+        },
+        {
+          "actionRunId": "458cf9fa-8357-4f08-a1dd-51328dd4575b",
+          "commandId": "auto:1d40d892e9209177b60c3304d115d0db0bb702f82cf85ed0141c527f5e8d5036",
+          "actionType": "INSTALL",
+          "reason": "Declarative CEL action committed as SIMULATED",
+          "tick": 422,
+          "sequence": 61
+        },
+        {
+          "actionRunId": "0bb95a35-1245-4e3a-8f21-48da3222d985",
+          "commandId": "auto:b286731961f35520728bb75235cafdc9d0bb99d582acf71e659e802e9a28d903",
+          "actionType": "ENABLE",
+          "reason": "Declarative CEL action committed as SIMULATED",
+          "tick": 482,
+          "sequence": 77
+        },
+        {
+          "actionRunId": "69fc2f7d-704d-45d3-a3ec-fb6b3875cc8d",
+          "commandId": "auto:8d8b1787af46e4894d945426cdc6b3596896677ecabf0567c240ad7981a06fbd",
+          "actionType": "RESTORE",
+          "reason": "Declarative CEL action committed as SIMULATED",
+          "tick": 482,
+          "sequence": 92
+        }
+      ],
+      "sequenceTickActualCny": [
+        [
+          9,
+          2,
+          0
+        ],
+        [
+          31,
+          2,
+          2500
+        ],
+        [
+          47,
+          422,
+          2500
+        ],
+        [
+          62,
+          422,
+          3500
+        ],
+        [
+          78,
+          482,
+          4000
+        ],
+        [
+          93,
+          482,
+          4000
+        ]
+      ]
+    }
+  ],
+  "ranking": {
+    "total": [
+      {
+        "runId": "5b0d9a42-de75-47d8-90e4-961a4ec2bb9b",
+        "rank": null,
+        "criteria": "CRITERIA_NOT_MET",
+        "comparability": "COMPARABLE",
+        "reasons": []
+      },
+      {
+        "runId": "c999720c-f7d8-45f9-9c39-e151d1121235",
+        "rank": null,
+        "criteria": "CRITERIA_NOT_MET",
+        "comparability": "LIMITED",
+        "reasons": [
+          "EXECUTION_FAILED_OR_UNCONTROLLED"
+        ]
+      },
+      {
+        "runId": "8d16f5e1-862b-408a-a816-5ecf0b6c81dc",
+        "rank": 2,
+        "criteria": "CRITERIA_MET",
+        "comparability": "COMPARABLE",
+        "reasons": []
+      },
+      {
+        "runId": "86d65e40-531b-46ef-a580-b866655a5115",
+        "rank": 1,
+        "criteria": "CRITERIA_MET",
+        "comparability": "COMPARABLE",
+        "reasons": []
+      },
+      {
+        "runId": "0e323b08-8f2b-4710-8962-cf3ed8080eec",
+        "rank": 3,
+        "criteria": "CRITERIA_MET",
+        "comparability": "COMPARABLE",
+        "reasons": []
+      }
+    ],
+    "downtime": [
+      {
+        "runId": "5b0d9a42-de75-47d8-90e4-961a4ec2bb9b",
+        "rank": null,
+        "criteria": "CRITERIA_NOT_MET",
+        "comparability": "COMPARABLE",
+        "reasons": []
+      },
+      {
+        "runId": "c999720c-f7d8-45f9-9c39-e151d1121235",
+        "rank": null,
+        "criteria": "CRITERIA_NOT_MET",
+        "comparability": "LIMITED",
+        "reasons": [
+          "EXECUTION_FAILED_OR_UNCONTROLLED"
+        ]
+      },
+      {
+        "runId": "8d16f5e1-862b-408a-a816-5ecf0b6c81dc",
+        "rank": 1,
+        "criteria": "CRITERIA_MET",
+        "comparability": "COMPARABLE",
+        "reasons": []
+      },
+      {
+        "runId": "86d65e40-531b-46ef-a580-b866655a5115",
+        "rank": 2,
+        "criteria": "CRITERIA_MET",
+        "comparability": "COMPARABLE",
+        "reasons": []
+      },
+      {
+        "runId": "0e323b08-8f2b-4710-8962-cf3ed8080eec",
+        "rank": 3,
+        "criteria": "CRITERIA_MET",
+        "comparability": "COMPARABLE",
+        "reasons": []
+      }
+    ],
+    "cost": [
+      {
+        "runId": "5b0d9a42-de75-47d8-90e4-961a4ec2bb9b",
+        "rank": null,
+        "criteria": "CRITERIA_NOT_MET",
+        "comparability": "COMPARABLE",
+        "reasons": []
+      },
+      {
+        "runId": "c999720c-f7d8-45f9-9c39-e151d1121235",
+        "rank": null,
+        "criteria": "CRITERIA_NOT_MET",
+        "comparability": "LIMITED",
+        "reasons": [
+          "EXECUTION_FAILED_OR_UNCONTROLLED"
+        ]
+      },
+      {
+        "runId": "8d16f5e1-862b-408a-a816-5ecf0b6c81dc",
+        "rank": 3,
+        "criteria": "CRITERIA_MET",
+        "comparability": "COMPARABLE",
+        "reasons": []
+      },
+      {
+        "runId": "86d65e40-531b-46ef-a580-b866655a5115",
+        "rank": 2,
+        "criteria": "CRITERIA_MET",
+        "comparability": "COMPARABLE",
+        "reasons": []
+      },
+      {
+        "runId": "0e323b08-8f2b-4710-8962-cf3ed8080eec",
+        "rank": 1,
+        "criteria": "CRITERIA_MET",
+        "comparability": "COMPARABLE",
+        "reasons": []
+      }
+    ]
+  }
+}

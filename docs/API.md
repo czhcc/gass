@@ -297,3 +297,12 @@ Draft 包含 world、agents、rules、initial、actor、evaluation、layout。�
 - 可选 `search` 声明 relation、action、reference、binding、prices、delays、unit、rateObject、rateField。关系方向为候选至目标，引用绑定方向为任务至候选。金额为 CNY，时间为分钟。GET `/api/setups/{runId}/candidates` 只读实时授权投影，返回对象、关系、目标、动作、条件结果、版本、计划报价、预计分钟和不含额外等待的预测合计。受限或未启用时返回空集合。试算成功不产生收据。实际分支仍使用 fork 和带版本的 actions。
 - 新增 DERIVED 聚合，SNAPSHOT、UNKNOWN、未分组。expression 按空格分隔。ADD 和 SUB 依次叠加或扣减同单位指标。HOURLY 接受单对象 DURATION 的 object-ticks 与同币种小时费率，1 刻为 1 分钟。仅引用在前标量，最多 17 个输入。含派生指标的比较契约只对可比且 CRITERIA_MET 的结果排名。旧契约原样计算。
 - layout.geo 支持 base=grid-v1、lon、lat、scale、sites、routes。坐标取授权对象字段除以正整数 scale，采用 WGS84。sites 将显示对象 ID 映射为地点对象 ID，routes 为已有关系 ID 数组。有效地理配置开放 map，有节点时开放 flow，保留 graph 和 singleCanvas。比较要求配置一致。无可用几何时显示提示，图层不参与计算。无外部资源请求。
+
+### 场景 02 补充 · 决策模式
+
+`GET /api/setups/template/dispatch` 默认在 `search.policy` 中返回 `{"mode":"AUTO","priority":"TOTAL","field":"status","trigger":"STOPPED","success":"RUNNING"}`。配置随草稿提交、随运行冻结。缺少策略的旧配置继续采用原人工模式，获取运行配置摘要时可见 `decisionMode`，权限收窄时沿用受限摘要。
+
+- `AUTO` 以 `search.rateObject` 的 field 值为触发及复核依据。主智能体须能委派具备 graph_subgraph 的查询角色和允许指定 Action 的操作角色。按当前授权对象与关系试算，先过滤拒绝或缺少预测值的候选，再按 priority 升序、对象 ID 升序确定一个建议。TOTAL 为预计直接费加时损，TIME 为预计分钟数，PRICE 为预计直接费。自然语言描述不能覆盖结构化目标、授权和 Action 条件。
+- `MANUAL` 允许暂停时人工干预。切换到人工模式时编辑器默认使用 COMPARE，可从同一停机切点创建对照及干预支。切回自主或自然演化时默认使用 EVOLUTION。允许在下一步单独修改评价契约。
+- `OBSERVE` 运行初始输入和规则，不自动择优。AUTO、OBSERVE 禁止通过人工干预接口另行提交 Action。模板中初始故障仍按创建时确认的初始输入执行。
+- 启动只需沿用已有 resume。候选查询接口保持只读。通过运行 events 的 GRAPH_QUERY_RESULT、AGENT_DECISION、ACTION_ACCEPTED / ACTION_REJECTED 和 MASTER_REVIEW 以及 tasks 核对依据。最终使用 business-evaluation 与 business-report 查看实际值。模型建议、操作收据和业务达标是不同事实。

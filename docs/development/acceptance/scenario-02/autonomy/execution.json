@@ -1,0 +1,382 @@
+{
+  "candidate": "4686f18c3ee6e40754f58ddc6a709bc37a45ea51",
+  "local": "7b0c3d94b88947ce893a03946615067e84f7839b",
+  "sourceForEngineering": "7b0c3d94b88947ce893a03946615067e84f7839b",
+  "githubSource": "4686f18c3ee6e40754f58ddc6a709bc37a45ea51",
+  "productTree": "fbbfb3ce73e9d946fc90199065985e7aef73744e",
+  "trees": {
+    "backend": "8fccdd4e7552b48e8e8286c0715f01f8f36b890a",
+    "frontend": "34c5cf452438ae3bf639f8beb32ad421ee690b48",
+    "review-fixtures": "0ae4749368014eee95990270271cbbfba84ddd08"
+  },
+  "files": [
+    "M\tbackend/app/src/main/java/com/trs/simulation/agent/HierarchyHost.java",
+    "M\tbackend/app/src/main/java/com/trs/simulation/agent/HierarchyMockModel.java",
+    "M\tbackend/app/src/main/java/com/trs/simulation/runtime/HierarchyRuntimeHost.java",
+    "M\tbackend/app/src/main/java/com/trs/simulation/runtime/RunService.java",
+    "M\tbackend/app/src/main/java/com/trs/simulation/runtime/ScenarioSetup.java",
+    "M\tbackend/app/src/main/resources/templates/dispatch.json",
+    "M\tbackend/bootstart/src/test/java/com/trs/studio/DispatchTest.java",
+    "A\tdocs/development/acceptance/scenario-02/autonomy/check-manifest.json",
+    "A\tdocs/development/acceptance/scenario-02/autonomy/check-manifest.sha256",
+    "M\tfrontend/src/ScenarioEditor.test.ts",
+    "M\tfrontend/src/components/RunStudio.vue",
+    "M\tfrontend/src/components/ScenarioEditor.vue",
+    "M\tfrontend/src/scenario.ts",
+    "A\treview-fixtures/scenario-02/autonomy.cjs",
+    "M\treview-fixtures/scenario-02/browser.cjs",
+    "M\treview-fixtures/scenario-02/restart.cjs",
+    "M\treview-fixtures/scenario-02/variants.cjs"
+  ],
+  "jarSha256": "c47bcfaadb49f9a0083ad8737dccbc66484b94b396d2c4dd634dcf59111067b0",
+  "screens": {
+    "1920x1080": 36,
+    "1142x516": 1,
+    "1142x577": 1,
+    "1440x900": 101
+  },
+  "commands": [
+    {
+      "id": "verify",
+      "cwd": "backend",
+      "command": "mvn -o -B -ntp -DargLine=-javaagent:$MOCKITO verify",
+      "exitCode": 0,
+      "rawLogSha256": "de1a3a958ab9af6dc13b5e02e7b123b3044258c110d970a521eaab7c1f77f037"
+    },
+    {
+      "id": "reverse",
+      "cwd": "backend",
+      "command": "mvn -o -B -ntp -DargLine=-javaagent:$MOCKITO -Dsurefire.runOrder=reversealphabetical verify",
+      "exitCode": 0,
+      "rawLogSha256": "46f7b22a2752b8f0a2bd5de4545bf8afc1a2c4afdc75386ab086e427494650cb"
+    },
+    {
+      "id": "spotless",
+      "cwd": "backend",
+      "command": "mvn -o -B -ntp spotless:check",
+      "exitCode": 0,
+      "rawLogSha256": "82e51ca85ce0ae41dd8ac5e2a5b997fa9da3fb0fd29ae13a34a45dc4ac4dc2e2"
+    },
+    {
+      "id": "architecture",
+      "cwd": ".",
+      "command": "python -B docs/development/acceptance/stage-06/resolution-evidence/architecture.py",
+      "exitCode": 0,
+      "rawLogSha256": "5977754e42054da767957ed2c3cd832a35b4c6b84623bbb61fe2fca635a54d74"
+    },
+    {
+      "id": "install",
+      "cwd": "frontend",
+      "command": "pnpm install --offline --frozen-lockfile",
+      "exitCode": 0,
+      "rawLogSha256": "3f96669a7e2568f7acc1fc4d82076becfa7e0dea9aa5adb450755f470ca964b3"
+    },
+    {
+      "id": "vitest",
+      "cwd": "frontend",
+      "command": "pnpm test --maxWorkers=3 --minWorkers=1",
+      "exitCode": 0,
+      "rawLogSha256": "ee59ea5b92663cb76ee530734c6edf6cb2d9384ce4f420e76f6d9f7b9d34fc91"
+    },
+    {
+      "id": "build",
+      "cwd": "frontend",
+      "command": "pnpm build",
+      "exitCode": 0,
+      "rawLogSha256": "132fca88159f4045253d25804d6a3d9c49cffb9005d1ef56e7d9844503b1b780"
+    },
+    {
+      "id": "history",
+      "cwd": ".",
+      "command": "python -B review-fixtures/stage-06/run-historical-proof.py --output \"$PWD/../finalau/history\"",
+      "exitCode": 0,
+      "rawLogSha256": "6efdf9062bfd4d27e46ce66d75f621389bb571b99f1f4f88f5b79a6869d0b7cc"
+    },
+    {
+      "id": "replacement-discovery",
+      "cwd": ".",
+      "command": "GASS_7A_REPLACEMENT_RUN=far7a python -B docs/development/acceptance/stage-07/7a/fixtures/replacement-discovery.py",
+      "exitCode": 0,
+      "rawLogSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "scheme-comparability",
+      "cwd": ".",
+      "command": "GASS_7B_COMPARABILITY_RUN=far7b python -B docs/development/acceptance/stage-07/7b/fixtures/scheme-comparability.py",
+      "exitCode": 0,
+      "rawLogSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "preview",
+      "cwd": ".",
+      "command": "GASS_7D_REPORT_RUN=far7d python -B docs/development/acceptance/stage-07/7d/final-expression/fixtures/preview.py",
+      "exitCode": 0,
+      "rawLogSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "report-authorization",
+      "cwd": ".",
+      "command": "GASS_7D_AUTH_RUN=farauth python -B docs/development/acceptance/stage-07/7d/fixtures/report-authorization.py",
+      "exitCode": 0,
+      "rawLogSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "late",
+      "cwd": ".",
+      "command": "GASS_7B_COMPARABILITY_RUN=finalautest OUTPUT=\"$PWD/../finalau/late\" NODE_PATH=/tmp/browser/node_modules python -B review-fixtures/scenario-01/revocation.py",
+      "exitCode": 0,
+      "rawLogSha256": "223d02b53bca0a9ee53a331e9cc3582a2d2cf049e4550cac4a5c2b1256c33674"
+    },
+    {
+      "id": "geo12",
+      "cwd": ".",
+      "command": "bash /tmp/faurclate 12",
+      "exitCode": 0,
+      "rawLogSha256": "bbc7aaa5c2a013f12ddbfbe349ad79d9a0ca111b02bb0fd6f0d3e94685cb08a8"
+    },
+    {
+      "id": "geo13",
+      "cwd": ".",
+      "command": "bash /tmp/faurcshown 13",
+      "exitCode": 0,
+      "rawLogSha256": "bbc7aaa5c2a013f12ddbfbe349ad79d9a0ca111b02bb0fd6f0d3e94685cb08a8"
+    },
+    {
+      "id": "session",
+      "cwd": ".",
+      "command": "GASS_61C_PREVIEW_RUN=finalau61 timeout 210 python -B ../rc02/session.py",
+      "exitCode": 0,
+      "rawLogSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "ext",
+      "cwd": "../finalau/ext/variants",
+      "command": "python -B ext.py",
+      "exitCode": 0,
+      "rawLogSha256": "058be81d6cb41e67d898912eb8f9f3b1f20f192bd62806acfd0f4ef300fb34b3"
+    },
+    {
+      "id": "copy",
+      "cwd": "../finalau/ext/variants",
+      "command": "python -B isolate.py",
+      "exitCode": 0,
+      "rawLogSha256": "8b1a22ac3d64db7b90d7ac22bba228c54c1cb9e9ce1fad7ffcffb20e8e5f42ce"
+    },
+    {
+      "id": "summarize",
+      "cwd": "../finalau/ext/variants",
+      "command": "python -B summarize.py",
+      "exitCode": 0,
+      "rawLogSha256": "d37aa54af78df04996b7bc886c61c6bcdbe4b1648e03b3090db51c43aef98266"
+    },
+    {
+      "id": "assert-ext",
+      "cwd": "../finalau/ext/variants",
+      "command": "python -B assert-ext.py",
+      "exitCode": 0,
+      "rawLogSha256": "27c735c0d21039278500b99d0f93f6b372687e958241e3fee7f9a9f41f9128ca"
+    },
+    {
+      "id": "checkcold",
+      "cwd": "../finalau/ext/variants",
+      "command": "python -B checkcold.py",
+      "exitCode": 0,
+      "rawLogSha256": "b995d0809d60b24468f587d0621aa2e93f3b595047e6e12f0925104193ae5ab0"
+    },
+    {
+      "id": "cold",
+      "cwd": "../finalau/ext/variants",
+      "command": "node ui.cjs",
+      "exitCode": 0,
+      "rawLogSha256": "0811ab5f6b6b55e188ebd5e4c4b9d396e9fca70dc753c39953d11bc7fd017c2a"
+    },
+    {
+      "id": "scoped",
+      "cwd": "../finalau/ext/variants/scoped",
+      "command": "node ui.cjs",
+      "exitCode": 0,
+      "rawLogSha256": "76ec73160dbd973223d0f9925e606cdd0022c3b3d5043cd153b465eefd08e3e9"
+    },
+    {
+      "id": "run",
+      "cwd": "frontend",
+      "command": "node /tmp/browser/run315.cjs",
+      "exitCode": 0,
+      "rawLogSha256": "96607d2c102bab93334e0a6e45b7319c99cc2a75651ae2076dedce8571560a2c"
+    },
+    {
+      "id": "report",
+      "cwd": "frontend",
+      "command": "node /tmp/browser/report315.cjs",
+      "exitCode": 0,
+      "rawLogSha256": "d481d6e44b8e47e8a989ca1a3b1b842b7fc73f40c024657583112b2d380934c8"
+    },
+    {
+      "id": "graph",
+      "cwd": "frontend",
+      "command": "node /tmp/browser/graph315.cjs",
+      "exitCode": 0,
+      "rawLogSha256": "1a4c7961e94d63ae103659fe5dec7f3ac7129330d8f3e51361f2b57397d829c1"
+    },
+    {
+      "id": "invalid",
+      "cwd": "frontend",
+      "command": "node /tmp/browser/invalid315.cjs",
+      "exitCode": 0,
+      "rawLogSha256": "960d915e3d10c84400c31315c55c0d474077f735383237a5a46401f271056b13"
+    },
+    {
+      "id": "browser314",
+      "cwd": "frontend",
+      "command": "node /tmp/browser/browser314.cjs",
+      "exitCode": 1,
+      "rawLogSha256": "bea385dc9595591e27d949b7df190d8d1fb7029667d126fbd41a5544660c4f6c"
+    },
+    {
+      "id": "print314",
+      "cwd": "frontend",
+      "command": "node /tmp/browser/print314.cjs",
+      "exitCode": 0,
+      "rawLogSha256": "e38f9101e5f18f5405d49b317bd3e8c04fb93d6b1c1ded1ecfd08a35f474ea78"
+    },
+    {
+      "id": "print316",
+      "cwd": ".",
+      "command": "GASS_STAGE6_BROWSER=/tmp/au-browser node /tmp/browser/print316.cjs",
+      "exitCode": 0,
+      "rawLogSha256": "edd390d6051ea3dfb311837b69dcf738de0cc3fb3101beba6d3f4e19ad8734e6"
+    },
+    {
+      "id": "restart314",
+      "cwd": "frontend",
+      "command": "node /tmp/browser/restart314.cjs",
+      "exitCode": 0,
+      "rawLogSha256": "1de5227b3ccc350d8a074019f56d6aee5ae81bfd1d211ce065153b1955fa4244"
+    },
+    {
+      "id": "resume314",
+      "cwd": "frontend",
+      "command": "node /tmp/browser/resume314.cjs",
+      "exitCode": 0,
+      "rawLogSha256": "2880ec6ddfa43c91fc2f6b57f8148efbe97ca04bbc81706fee443ab6e430137e"
+    },
+    {
+      "id": "rank31",
+      "cwd": "frontend",
+      "command": "node /tmp/browser/rank31.cjs",
+      "exitCode": 0,
+      "rawLogSha256": "97a555ee150b72b54404427822ef8f5ddd9647bc1900e116ff884c8952cf77e3"
+    },
+    {
+      "id": "variants317",
+      "cwd": "frontend",
+      "command": "node /tmp/browser/variants317.cjs",
+      "exitCode": 0,
+      "rawLogSha256": "6dae6e92a9ed6be00007fc3a0a4571804aa39d9f689c12ccf680bb7dc0037e29"
+    },
+    {
+      "id": "variants318",
+      "cwd": "frontend",
+      "command": "node /tmp/browser/variants318.cjs",
+      "exitCode": 0,
+      "rawLogSha256": "1d66cdd61a5bb3f29bcde6736858f3225fe6b9c02a5442b37b034627be26291b"
+    },
+    {
+      "id": "stream31",
+      "cwd": "frontend",
+      "command": "node /tmp/browser/stream31.cjs",
+      "exitCode": 0,
+      "rawLogSha256": "02c12bf6746dc86ba64a620e6d626a9394dfa5ba54ea4f39261761da0eb97b5a"
+    },
+    {
+      "id": "autonomy314",
+      "cwd": "frontend",
+      "command": "node /tmp/browser/autonomy314.cjs",
+      "exitCode": 0,
+      "rawLogSha256": "75cccafb08f4bbeae2c48afbeb30d19b8888168096108746280abd057a559a99"
+    },
+    {
+      "id": "browser321",
+      "cwd": ".",
+      "command": "GASS_STAGE6_BROWSER=/tmp/au-browser node /tmp/browser/browser321.cjs",
+      "exitCode": 1,
+      "rawLogSha256": "33108d18cbaca433adf211cd1b8f06c23553abc0b209abed431f3082722785fb"
+    },
+    {
+      "id": "browser322",
+      "cwd": "frontend",
+      "command": "node /tmp/browser/browser322.cjs",
+      "exitCode": 0,
+      "rawLogSha256": "55eda165c84d1e8412299abcb5bdbc6425301e2ede0664120877f802cb16b323"
+    },
+    {
+      "id": "restart319",
+      "cwd": ".",
+      "command": "AUTONOMOUS=1 node /tmp/browser/restart319.cjs",
+      "exitCode": 0,
+      "rawLogSha256": "8aa85a721f23d6b9b1064f5c4667e4303e21e85bb1c7ef2fe0a9db2a64771b85"
+    },
+    {
+      "id": "resume319",
+      "cwd": ".",
+      "command": "AUTONOMOUS=1 node /tmp/browser/resume319.cjs",
+      "exitCode": 0,
+      "rawLogSha256": "e4f36e9f14b36e851b5304a67b7e7574aa211a078eff450c8220dbe87729bbfe"
+    }
+  ],
+  "previousRuns": {
+    "autobase": {
+      "spotless": 0,
+      "vitest": 0,
+      "install": 0,
+      "history": 0,
+      "architecture": 0,
+      "build": 0,
+      "verify": 0
+    },
+    "autorun": {
+      "preview": 0,
+      "ext": 0,
+      "variants218": 1,
+      "report-authorization": 0,
+      "scheme-comparability": 0,
+      "spotless": 0,
+      "run": 1,
+      "variants217": 1,
+      "geo11": 0,
+      "vitest": 0,
+      "assert-ext": 0,
+      "session": 0,
+      "geo10": 0,
+      "resume214": 0,
+      "copy": 0,
+      "scoped": 0,
+      "cold": 1,
+      "late": 0,
+      "invalid": 0,
+      "restart214": 0,
+      "graph": 1,
+      "install": 0,
+      "summarize": 0,
+      "report": 1,
+      "print214": 1,
+      "history": 0,
+      "autonomy214": 0,
+      "architecture": 0,
+      "rank21": 1,
+      "checkcold": 1,
+      "build": 0,
+      "verify": 0,
+      "browser214": 1,
+      "replacement-discovery": 0
+    },
+    "targeted": {
+      "baselineAutonomous": 1,
+      "baselineEditor": 1,
+      "autonomousWithObserve": 0,
+      "editor": 0
+    },
+    "note": "autobase 基线。autorun 为改用单支演化评价前的中间版本，含并发页面崩溃、后续依赖缺失和变体读取500。最终命令按 commands 核对。"
+  },
+  "evidenceSha256": "ee23e2f3bcc3dc030aa31249df94f4a8aa028e0103eb40871ad1f82c3193a6e0"
+}
