@@ -250,7 +250,7 @@ function changeLabel(item: Difference) {
       </div>
       <div v-if="!ready" class="comparison-note">{{text('待评价 · 尚未到达共同评价时点或证据不足','Pending · observation time or evidence unavailable')}}</div>
       <div v-if="commonLayout" class="comparison-toolbar">
-        <select v-model="comparisonCanvas" :aria-label="text('比较画布','Comparison canvas')"><option value="flow">{{text('双流程布局图','Process layouts')}}</option><option value="graph">{{text('双关联图','Graphs')}}</option></select>
+        <select v-if="!commonLayout.singleCanvas" v-model="comparisonCanvas" :aria-label="text('比较画布','Comparison canvas')"><option value="flow">{{text('双流程布局图','Process layouts')}}</option><option value="graph">{{text('双关联图','Graphs')}}</option></select>
         <label v-if="comparisonCanvas==='flow'">{{text('共同尺度','Shared zoom')}}<input type="range" min="1" max="2" step="0.1" v-model.number="zoom"></label>
       </div>
       <div v-else-if="result.left.metadata.setup || result.right.metadata.setup">{{text('布局或观察时点不一致，使用关联图','Different layouts or ticks · graph fallback')}}</div>

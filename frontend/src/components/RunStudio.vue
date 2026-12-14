@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { availableCanvases } from '../scenario';
 import FlowCanvas from './FlowCanvas.vue';
 import BusinessEvaluationPanel from './BusinessEvaluationPanel.vue';
 import {
@@ -1077,7 +1078,7 @@ onBeforeUnmount(() => {
     </template>
     <template #canvas>
       <div class="wb-canvas-title">
-        <select v-if="setup?.layout.nodes.length" v-model="canvas" :aria-label="labelFor('画布','Canvas')"><option value="flow">{{labelFor('流程布局图','Process layout')}}</option><option value="graph">{{labelFor('关联图','Graph')}}</option></select>
+        <select v-if="setup && availableCanvases(setup.layout).length>1" v-model="canvas" :aria-label="labelFor('画布','Canvas')"><option value="flow">{{labelFor('流程布局图','Process layout')}}</option><option value="graph">{{labelFor('关联图','Graph')}}</option></select>
         <h3 v-else>{{ labelFor('运行图谱', 'Run graph') }}</h3>
         <span v-if="evidenceView" class="wb-status wb-attention">
           {{ labelFor('证据快照', 'Evidence snapshot') }} #{{ evidenceView.eventSequence }} · T{{ evidenceView.simulationTime }} · v{{ evidenceView.stateVersion }}

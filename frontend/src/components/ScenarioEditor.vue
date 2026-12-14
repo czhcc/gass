@@ -187,7 +187,14 @@ function load(data: Draft) {
     !data.layout.edges ||
     !["flow", "graph"].includes(data.layout.defaultCanvas) ||
     Object.keys(data.layout).some(
-      (k) => !["defaultCanvas", "version", "nodes", "edges"].includes(k),
+      (k) =>
+        ![
+          "defaultCanvas",
+          "singleCanvas",
+          "version",
+          "nodes",
+          "edges",
+        ].includes(k),
     )
   )
     throw Error(tr("无效或不安全的配置", "Invalid or unsafe configuration"));
@@ -551,8 +558,11 @@ function importDraft(event: Event) {
             :aria-pressed="i === actionIndex"
             @click="actionIndex = i"
           >
-            {{ lang === "zh" ? a.nameZh : a.nameEn }}</button
-          ><button @click="addAction">＋ Action</button>
+            {{ lang === "zh" ? a.nameZh : a.nameEn }}</button><button
+            @click="addAction"
+          >
+            ＋ Action
+          </button>
         </article>
         <article v-if="action?.program">
           <h3>{{ action.actionType }}</h3>
@@ -817,6 +827,14 @@ function importDraft(event: Event) {
             </select></label
           >
           <label
+            ><input type="checkbox" v-model="draft.layout.singleCanvas" />{{
+              tr(
+                "运行时仅使用默认画布",
+                "Use only the default canvas during runs",
+              )
+            }}</label
+          >
+          <label
             >{{ tr("布局版本", "Layout version")
             }}<input
               type="number"
@@ -935,8 +953,10 @@ function importDraft(event: Event) {
       <p v-if="notice" role="status" class="notice">{{ notice }}</p>
       <footer>
         <button :disabled="step === 0" class="secondary" @click="step--">
-          {{ tr("上一步", "Back") }}</button
-        ><button class="secondary" @click="validate">
+          {{ tr("上一步", "Back") }}</button><button
+          class="secondary"
+          @click="validate"
+        >
           {{ tr("校验配置", "Validate") }}</button
         ><button v-if="step < 6" class="primary" @click="step++">
           {{ tr("下一步", "Next") }} · {{ steps[step + 1] }}</button

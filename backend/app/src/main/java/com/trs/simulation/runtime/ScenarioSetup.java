@@ -76,7 +76,7 @@ public class ScenarioSetup {
     /** 展示方向不修改关系方向。 @author agent */
     public record Edge(String id, boolean reverse) {}
     /** 布局版本随运行冻结。 @author agent */
-    public record Layout(String defaultCanvas, int version, List<Node> nodes, List<Edge> edges) {}
+    public record Layout(String defaultCanvas, int version, List<Node> nodes, List<Edge> edges, Boolean singleCanvas) {}
     /** 仅含模型引用，禁止把密钥写入运行配置。 @author agent */
     public record Draft(
             World world,
@@ -168,6 +168,8 @@ public class ScenarioSetup {
                             && node.colors().values().stream().allMatch(c -> c != null && c.matches("#[0-9a-fA-F]{6}")),
                     "Unsafe style");
         }
+        if (Boolean.TRUE.equals(layout.singleCanvas()) && "flow".equals(layout.defaultCanvas()))
+            require(mapped.size() == w.entities().size(), "Flow-only layouts must map every initial object");
         var links = new HashSet<String>();
         for (var edge : layout.edges())
             require(

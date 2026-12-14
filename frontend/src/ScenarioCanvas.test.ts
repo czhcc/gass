@@ -66,3 +66,14 @@ it("renders unknown values without applying arbitrary paint servers", () => {
   expect(view.container.innerHTML).not.toContain("invalid.test");
   expect(view.container.textContent).toContain("未知");
 });
+it("uses only the default canvas when switching is disabled", async () => {
+  const { availableCanvases } = await import("./scenario");
+  const layout = { defaultCanvas: "flow" as const, nodes: [{}] };
+  expect(availableCanvases(layout)).toEqual(["flow", "graph"]);
+  expect(availableCanvases({ ...layout, singleCanvas: true })).toEqual([
+    "flow",
+  ]);
+  expect(
+    availableCanvases({ ...layout, nodes: [], defaultCanvas: "graph" }),
+  ).toEqual(["graph"]);
+});

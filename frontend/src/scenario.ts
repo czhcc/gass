@@ -18,6 +18,7 @@ export type LayoutNode = {
 };
 export type Layout = {
   defaultCanvas: Canvas;
+  singleCanvas?: boolean | null;
   version: number;
   nodes: LayoutNode[];
   edges: { id: string; reverse: boolean }[];
@@ -104,3 +105,10 @@ export type Draft = {
   };
   layout: Layout;
 };
+
+export function availableCanvases(
+  layout: Pick<Layout, "defaultCanvas" | "singleCanvas"> & { nodes: unknown[] },
+): Canvas[] {
+  if (!layout.nodes.length) return ["graph"];
+  return layout.singleCanvas ? [layout.defaultCanvas] : ["flow", "graph"];
+}
