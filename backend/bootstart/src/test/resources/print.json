@@ -523,7 +523,8 @@
           ]
         }
       ]
-    }
+    },
+    "version": 0
   },
   "agents": [
     {
@@ -658,7 +659,9 @@
           "parameterExpressions": {},
           "delayExpression": "0"
         }
-      ]
+      ],
+      "revision": 0,
+      "enabled": true
     },
     {
       "name": "校版",
@@ -693,7 +696,9 @@
           "parameterExpressions": {},
           "delayExpression": "entities.filter(x,x.id==event.objectId)[0].properties.move"
         }
-      ]
+      ],
+      "revision": 0,
+      "enabled": true
     },
     {
       "name": "开机",
@@ -728,7 +733,9 @@
           "parameterExpressions": {},
           "delayExpression": "entities.filter(x,x.id==event.objectId)[0].properties.proof"
         }
-      ]
+      ],
+      "revision": 0,
+      "enabled": true
     },
     {
       "name": "开印",
@@ -763,7 +770,9 @@
           "parameterExpressions": {},
           "delayExpression": "0"
         }
-      ]
+      ],
+      "revision": 0,
+      "enabled": true
     }
   ],
   "evaluation": {
@@ -794,7 +803,8 @@
         "filterValue": "PRINTING",
         "missingPolicy": "UNKNOWN",
         "scale": 0,
-        "direction": "MAX"
+        "direction": "MAX",
+        "revision": 0
       },
       {
         "id": "downtime",
@@ -807,7 +817,8 @@
         "filterValue": "BACKLOG",
         "missingPolicy": "UNKNOWN",
         "scale": 0,
-        "direction": "MIN"
+        "direction": "MIN",
+        "revision": 0
       },
       {
         "id": "sent",
@@ -820,7 +831,8 @@
         "expression": null,
         "missingPolicy": "UNKNOWN",
         "scale": 2,
-        "direction": "OBSERVE"
+        "direction": "OBSERVE",
+        "revision": 0
       },
       {
         "id": "checked",
@@ -833,7 +845,8 @@
         "expression": null,
         "missingPolicy": "UNKNOWN",
         "scale": 2,
-        "direction": "OBSERVE"
+        "direction": "OBSERVE",
+        "revision": 0
       },
       {
         "id": "opened",
@@ -846,7 +859,8 @@
         "expression": null,
         "missingPolicy": "UNKNOWN",
         "scale": 2,
-        "direction": "OBSERVE"
+        "direction": "OBSERVE",
+        "revision": 0
       },
       {
         "id": "rate",
@@ -859,7 +873,8 @@
         "expression": null,
         "missingPolicy": "UNKNOWN",
         "scale": 2,
-        "direction": "OBSERVE"
+        "direction": "OBSERVE",
+        "revision": 0
       },
       {
         "id": "direct",
@@ -872,7 +887,8 @@
         "expression": "ADD sent checked opened",
         "missingPolicy": "UNKNOWN",
         "scale": 2,
-        "direction": "MIN"
+        "direction": "MIN",
+        "revision": 0
       },
       {
         "id": "delay",
@@ -885,7 +901,8 @@
         "expression": "HOURLY downtime rate",
         "missingPolicy": "UNKNOWN",
         "scale": 2,
-        "direction": "MIN"
+        "direction": "MIN",
+        "revision": 0
       },
       {
         "id": "total",
@@ -898,7 +915,8 @@
         "expression": "ADD direct delay",
         "missingPolicy": "UNKNOWN",
         "scale": 2,
-        "direction": "MIN"
+        "direction": "MIN",
+        "revision": 0
       }
     ],
     "criteria": [
@@ -907,7 +925,8 @@
         "operator": "GE",
         "threshold": 1
       }
-    ]
+    ],
+    "revision": 0
   },
   "layout": {
     "defaultCanvas": "map",

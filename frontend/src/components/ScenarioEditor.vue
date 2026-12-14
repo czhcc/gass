@@ -14,6 +14,7 @@ import {
   type LayoutNode,
 } from "../scenario";
 import type { Lang, Run } from "../types";
+import MapCanvas from "./MapCanvas.vue";
 import FlowCanvas from "./FlowCanvas.vue";
 import Graph from "./Graph.vue";
 const props = defineProps<{ lang: Lang }>();
@@ -157,6 +158,7 @@ function removeRelation(id: string) {
   const d = draft.value!;
   d.world.relations = d.world.relations.filter((r) => r.id !== id);
   d.layout.edges = d.layout.edges.filter((r) => r.id !== id);
+  if(d.layout.geo)d.layout.geo.routes=d.layout.geo.routes.filter(x=>x!==id);
 }
 function removeObject() {
   const d = draft.value!,
@@ -178,6 +180,7 @@ function removeObject() {
     if (r.agentRequest) r.agentRequest.scopeIds = omit(r.agentRequest.scopeIds);
   }
   d.evaluation.subjectIds = omit(d.evaluation.subjectIds);
+  if(d.layout.geo)for(const [key,value] of Object.entries(d.layout.geo.sites))if(key===id||value===id)delete d.layout.geo.sites[key];
   d.layout.nodes = d.layout.nodes.filter((x) => x.id !== id);
   if (!d.layout.nodes.length) d.layout.defaultCanvas = "graph";
   pick(d.world.entities[0].id);
@@ -449,10 +452,10 @@ async function perform(fn: () => Promise<void>) {
     busy.value = false;
   }
 }
-function reset() {
+function reset(key="") {
   if (!canReplace()) return;
   return perform(async () => {
-    load(await api<Draft>("/setups/template"));
+    load(await api<Draft>("/setups/template"+key));
     source.value = "template";
   });
 }
@@ -718,9 +721,10 @@ function importDraft(event: Event) {
         <button class="secondary" :disabled="busy" @click="start">
           {{ tr("新建通用场景", "New scenario") }}
         </button>
-        <button class="secondary" :disabled="busy" @click="reset">
+        <button class="secondary" :disabled="busy" @click="reset()">
           {{ tr("使用设备故障模板", "Use continuity template") }}
         </button>
+        <button class="secondary" :disabled="busy" @click="reset('/dispatch')">{{tr('跨区域调配 V3.0','Regional dispatch V3.0')}}</button>
         <label class="secondary file"
           >{{ tr("导入草稿", "Import draft")
           }}<input type="file" accept=".json" @change="importDraft"
@@ -1406,7 +1410,7 @@ function importDraft(event: Event) {
               <label
                 >{{ tr("聚合方式", "Aggregate")
                 }}<select v-model="m.aggregate">
-                  <option v-for="v in ['COUNT', 'SUM', 'AVG', 'MAX', 'RATIO']">
+                  <option v-for="v in ['COUNT', 'SUM', 'AVG', 'MAX', 'RATIO', 'DERIVED']">
                     {{ v }}
                   </option>
                 </select></label
@@ -1447,6 +1451,7 @@ function importDraft(event: Event) {
                 :value="p.code"
               />
             </datalist>
+            <small v-if="m.aggregate==='DERIVED'">引用前序未分组指标。ADD / SUB 用于同单位加减，HOURLY 依次填写单对象分钟数和小时费率的指标 ID，以空格分隔。</small>
             <div v-if="m.aggregate !== 'COUNT' || m.expression" class="row">
               <label
                 >{{ tr("数值字段", "Numeric field")
@@ -1551,7 +1556,7 @@ function importDraft(event: Event) {
           <label
             >{{ tr("默认画布", "Default canvas")
             }}<select v-model="draft.layout.defaultCanvas">
-              <option value="flow">
+              <option v-if="draft.layout.geo" value="map">{{tr("地理地图","Map")}}</option><option v-if="draft.layout.nodes.length" value="flow">
                 {{ tr("流程布局图", "Process layout") }}
               </option>
               <option value="graph">{{ tr("关联图", "Graph") }}</option>
@@ -1647,13 +1652,22 @@ function importDraft(event: Event) {
           >
         </article>
         <article>
-          <h3>{{ tr("授权数据预览", "Authorized preview") }}</h3>
+          <fieldset v-if="draft.layout.geo"><legend>WGS84 · grid-v1</legend>
+<label>经度字段<input v-model="draft.layout.geo.lon"></label><label>纬度字段<input v-model="draft.layout.geo.lat"></label>
+<label>坐标除数<input type="number" min="1" v-model.number="draft.layout.geo.scale"></label>
+<label v-if="selected">定位 {{selected}}<select v-model="draft.layout.geo.sites[selected]"><option v-for="e in draft.world.entities" :value="e.id">{{e.name}}</option></select></label>
+<button v-if="selected" @click="delete draft.layout.geo.sites[selected]">移除定位</button>
+<details><summary>模拟连线</summary><label v-for="r in draft.world.relations"><input type="checkbox" v-model="draft.layout.geo.routes" :value="r.id">{{r.id}} · {{r.sourceId}} → {{r.targetId}}</label></details>
+<button @click="draft.layout.geo=null;draft.layout.defaultCanvas='graph'">移除地图</button></fieldset>
+<button v-else @click="draft.layout.geo={base:'grid-v1',lon:'',lat:'',scale:1,sites:{},routes:[]}">添加地图</button>
+<h3>{{ tr("授权数据预览", "Authorized preview") }}</h3>
           <button class="secondary" @click="preview = !preview">
             {{ tr("切换预览", "Switch preview") }}
           </button>
           <div v-if="visibleWorld" class="preview">
+            <MapCanvas v-if="draft.layout.defaultCanvas==='map'&&!preview" :layout="draft.layout" :state="visibleWorld" :lang="lang" :selected="selected" @select="pick"/>
             <FlowCanvas
-              v-if="(draft.layout.defaultCanvas === 'flow') !== preview"
+              v-else-if="(draft.layout.defaultCanvas === 'flow') !== preview"
               :layout="draft.layout"
               :state="visibleWorld"
               :lang="lang"
@@ -1684,7 +1698,7 @@ function importDraft(event: Event) {
         </p>
         <p v-for="m in draft.evaluation.definitions">
           {{ m.name }} · {{ m.entityType }} · {{ m.observation }} ·
-          {{ m.aggregate }} {{ m.field }} {{ m.filterField }}
+          {{ m.aggregate }} {{ m.field }} {{m.expression}} {{ m.filterField }}
           {{ m.filterValue }} · {{ m.unit }}
           <span
             v-for="c in draft.evaluation.criteria.filter(

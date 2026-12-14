@@ -287,4 +287,29 @@ class DispatchTest {
         assertEquals("ACTIVE", status(id, "D2"));
         assertEquals("STOPPED", status(id, "C"));
     }
+
+    @Test
+    void importReceiptOrder() {
+        var fields = new java.util.LinkedHashSet<>(java.util.List.of("zeta", "alpha", "beta"));
+        var receipt = new com.trs.simulation.runtime.KnowledgeExpansionService.Receipt(
+                "r",
+                "provider",
+                "v",
+                "t",
+                1,
+                2,
+                3,
+                4,
+                true,
+                null,
+                Map.of("e", fields),
+                java.util.List.of(),
+                Map.of(),
+                Map.of("e", fields),
+                Map.of());
+        assertEquals(
+                java.util.List.of("alpha", "beta", "zeta"),
+                java.util.List.copyOf(receipt.changedFields().get("e")));
+        assertEquals(Json.write(receipt), Json.write(Json.read(Json.write(receipt), receipt.getClass())));
+    }
 }

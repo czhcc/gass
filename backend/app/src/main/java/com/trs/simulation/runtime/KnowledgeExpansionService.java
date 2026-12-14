@@ -158,8 +158,17 @@ public class KnowledgeExpansionService {
             Map<String, Set<String>> actionRoles) {
         /** 历史收据可能没有附加读者。 @author czhcc-trsdsj\codexsandboxoffline */
         public Receipt {
-            readers = readers == null ? Map.of() : Map.copyOf(readers);
-            actionRoles = actionRoles == null ? Map.of() : Map.copyOf(actionRoles);
+            changedFields = ordered(changedFields);
+            readers = ordered(readers);
+            actionRoles = ordered(actionRoles);
+        }
+
+        // 首次写入和持久化重读时 Set 实现可能不同，收据中的数组按字段或角色排序。
+        private static Map<String, Set<String>> ordered(Map<String, Set<String>> input) {
+            if (input == null) return Map.of();
+            var result = new java.util.TreeMap<String, Set<String>>();
+            input.forEach((k, v) -> result.put(k, java.util.Collections.unmodifiableSet(new java.util.TreeSet<>(v))));
+            return java.util.Collections.unmodifiableMap(result);
         }
     }
 

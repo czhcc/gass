@@ -11,7 +11,7 @@ type Report = { objective?: string; tick?: number; metric?: string; group?: stri
   runId: string; name: string; runStatus: string; comparability: string; reasons: string[];
   criteria: string; rank?: number; measures: Measure[]; receipts: Evidence[]; authorizationThrough?: number;
   evaluation: { tick: number; sequence: number; version: number; legacyOutcome: string; references: Evidence[];
-    pendingWork?: number; contract?: { limits?: string; definitions?: { id: string; filterField?: string; filterValue?: unknown }[] } };
+    pendingWork?: number; contract?: { limits?: string; definitions?: { id: string; aggregate?:string; filterField?: string; filterValue?: unknown }[] } };
 }[] };
 
 const props = defineProps<{ lang: Lang; control: string; scheme: string; runs: Run[];
@@ -99,6 +99,8 @@ const conclusion = computed(() => {
   }
   const control = report.value?.schemes[0];
   const outcomes = report.value?.schemes.slice(1).filter(s => s.comparability === "COMPARABLE" && s.criteria === "CRITERIA_MET");
+  if(control?.evaluation.contract?.definitions?.some(d=>d.aggregate==="DERIVED")&&!outcomes?.length)
+    return text("尚无可比且满足全部约束的干预方案。请核对各支收据及限制。","No comparable intervention meets all criteria. Review receipts and limitations.")
   if (control?.criteria === "CRITERIA_NOT_MET" && outcomes?.length) {
     return outcomes.map(s => s.name).join(" / ") + " · " + text("达到业务条件；对照支尚未达到。","Met the business criteria; the control did not.");
   }
@@ -209,7 +211,7 @@ async function compare() {
         <table><thead><tr>
           <th scope="col">{{ text('指标','Metric') }}</th>
           <th v-for="item in report.schemes" :key="item.runId" scope="col">{{ item.name }}
-            <small>{{ label(item.comparability) }}<span v-if="item.rank"> · {{ text('名次','Rank') }} {{ item.rank }}</span></small></th>
+            <small>{{ label(item.comparability) }} · {{label(item.criteria)}}<span v-if="item.rank"> · {{ text('名次','Rank') }} {{ item.rank }}</span></small></th>
         </tr></thead><tbody><tr v-for="row in metricRows" :key="row.key">
           <th scope="row">{{ label(row.name) }} {{ row.group }} <small>{{ label(row.unit) }}</small></th>
           <td v-for="item in report.schemes" :key="item.runId">

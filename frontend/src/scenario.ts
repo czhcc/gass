@@ -6,7 +6,15 @@ import type {
   ActionDefinition,
   Lang,
 } from "./types";
-export type Canvas = "graph" | "flow";
+export type Canvas = "graph" | "flow" | "map";
+export type Geography = {
+  base: string;
+  lon: string;
+  lat: string;
+  scale: number;
+  sites: Record<string, string>;
+  routes: string[];
+};
 export type LayoutNode = {
   id: string;
   x: number;
@@ -17,6 +25,7 @@ export type LayoutNode = {
   colors: Record<string, string>;
 };
 export type Layout = {
+  geo?: Geography | null;
   defaultCanvas: Canvas;
   singleCanvas?: boolean | null;
   version: number;
@@ -128,8 +137,16 @@ export type Draft = {
 };
 
 export function availableCanvases(
-  layout: Pick<Layout, "defaultCanvas" | "singleCanvas"> & { nodes: unknown[] },
+  layout: Pick<Layout, "defaultCanvas" | "singleCanvas" | "geo"> & {
+    nodes: unknown[];
+  },
 ): Canvas[] {
+  if (layout.geo?.base === "grid-v1")
+    return layout.singleCanvas
+      ? [layout.defaultCanvas]
+      : layout.nodes.length
+        ? ["map", "flow", "graph"]
+        : ["map", "graph"];
   if (!layout.nodes.length) return ["graph"];
   return layout.singleCanvas ? [layout.defaultCanvas] : ["flow", "graph"];
 }
@@ -292,11 +309,18 @@ export function editableDraft(d: Draft): boolean {
       (m) => string(m.id) && string(m.name) && string(m.entityType),
     ) &&
     list(e.criteria, (c) => string(c.metricId) && string(c.operator)) &&
-    ["graph", "flow"].includes(l.defaultCanvas) &&
+    (!l.geo ||
+      (record(l.geo) && record(l.geo.sites) && strings(l.geo.routes))) &&
+    ["map", "graph", "flow"].includes(l.defaultCanvas) &&
     Object.keys(l).every((k) =>
-      ["defaultCanvas", "singleCanvas", "version", "nodes", "edges"].includes(
-        k,
-      ),
+      [
+        "geo",
+        "defaultCanvas",
+        "singleCanvas",
+        "version",
+        "nodes",
+        "edges",
+      ].includes(k),
     ) &&
     list(
       l.nodes,

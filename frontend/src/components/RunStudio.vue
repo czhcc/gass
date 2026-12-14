@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { availableCanvases } from '../scenario';
 import { mapFrame, retainVisible, type TemporaryLayout } from '../temporaryLayout';
+import MapCanvas from "./MapCanvas.vue";
 import FlowCanvas from './FlowCanvas.vue';
 import BusinessEvaluationPanel from './BusinessEvaluationPanel.vue';
 import {
@@ -134,10 +135,22 @@ const dialog = ref<HTMLElement>(), cancelButton = ref<HTMLButtonElement>(), runS
 let deletionTrigger: HTMLElement | undefined;
 const workbench = ref<Workbench>();
 const setup=computed(()=>workbench.value?.runId===selected.value ? workbench.value?.setup : undefined);
-const canvas=ref<'flow'|'graph'>('graph');
+const canvas=ref<'flow'|'graph'|'map'>('graph');
 watch(()=>[selected.value,setup.value?.layout.defaultCanvas] as const,([,kind],old)=>{
- if(!old||old[0]!==selected.value||old[1]!==kind)canvas.value=kind==='flow'?'flow':'graph'
+ if(!old||old[0]!==selected.value||old[1]!==kind)canvas.value=kind??'graph'
 },{immediate:true});
+type Choice={id:string;edge:string;target:string;action:string;accepted:boolean;message:string;forecast:string|null;estimate:string|null;unit:string;minutes:string|null;version:number}
+const choices=ref<Choice[]>()
+const choiceKey=computed(()=>JSON.stringify([selected.value,displayState.value?.version,displayingHistory.value,workbench.value?.eventSequence,authorizationEpoch.value]))
+let lookup=0
+watch(choiceKey,()=>{lookup++;choices.value=undefined},{flush:'sync'})
+async function discover(){
+ const token=++lookup
+ try{
+ const data=await api<Choice[]>('/setups/'+encodeURIComponent(selected.value)+'/candidates')
+ if(token===lookup)choices.value=data.filter(x=>x.version===displayState.value?.version && displayState.value?.entities.some(e=>e.id===x.id))
+ }catch(e){if(token===lookup)error.value=String(e)}
+}
 const manualAgents=computed(()=>setup.value?agents.value.filter(a=>a.runtime?.role==='MANUAL'):agents.value);
 const lastDecision=computed(()=>[...events.value].reverse().find(e=>e.payload.actionOrigin==='USER_INTERVENTION'&&['ACTION_ACCEPTED','ACTION_REJECTED'].includes(e.eventType)));
 const requests = ref<ReasoningRequest[]>([]);
@@ -330,16 +343,22 @@ watch(canvasKey, async (key,_,onCleanup) => {
 },{flush:'sync'});
 const fieldOptions = computed(() => Array.from(new Set(graphWorld.value?.entities.flatMap(e =>
   Object.keys(e.properties).filter(k => ['string','number','boolean'].includes(typeof e.properties[k]))) ?? [])));
+const longitude=ref(""),latitude=ref("")
 function mapVisibleFrame() {
   if (!graphWorld.value || setup.value || !workbench.value?.canvasScope) return;
   temporary.value = mapFrame(graphWorld.value, mappedField.value);
-  canvas.value = 'flow';
+  if(longitude.value && latitude.value){
+   const t=temporary.value
+   t.geo={base:"grid-v1",lon:longitude.value,lat:latitude.value,scale:1,sites:Object.fromEntries(t.nodes.map(n=>[n.id,n.id])),routes:t.edges.map(e=>e.id)}
+   canvas.value='map'
+ }else canvas.value = 'flow';
 }
 watch(selected, () => {
   temporary.value = undefined;
-  mappedField.value = '';
+  mappedField.value = '';longitude.value='';latitude.value='';
   canvas.value = 'graph';
 }, {flush:'sync'});
+watch(authorizationEpoch,()=>{longitude.value="";latitude.value=""},{flush:"sync"})
 watch(() => workbench.value?.canvasScope, scope => {
   if (temporary.value && scope) temporary.value = retainVisible(temporary.value,scope);
 }, {flush:'sync'});
@@ -1126,13 +1145,21 @@ onBeforeUnmount(() => {
     </template>
     <template #canvas>
       <div class="wb-canvas-title">
-        <select v-if="activeLayout && availableCanvases(activeLayout).length>1" v-model="canvas" :aria-label="labelFor('画布','Canvas')"><option value="flow">{{labelFor('流程布局图','Process layout')}}</option><option value="graph">{{labelFor('关联图','Graph')}}</option></select>
+        <select v-if="activeLayout && availableCanvases(activeLayout).length>1" v-model="canvas" :aria-label="labelFor('画布','Canvas')"><option v-if="activeLayout.geo" value="map">{{labelFor('地理地图','Map')}}</option><option v-if="activeLayout.nodes.length" value="flow">{{labelFor('流程布局图','Process layout')}}</option><option value="graph">{{labelFor('关联图','Graph')}}</option></select>
         <h3 v-else>{{ labelFor('运行图谱', 'Run graph') }}</h3>
+        <button v-if="setup && !displayingHistory && displayState" @click="discover">查询候选</button>
+        <dialog v-if="choices" open style="z-index:9;margin:auto;top:15%;max-width:90%;background:#142c40;color:#e4eef5;border:1px solid #597488;border-radius:8px">
+        <button style="float:right" @click="choices=undefined">关闭</button>
+        <h3>授权关系与动作试算 · {{choices.length}}</h3><p>预测按立即执行、无额外等待估算，以实际收据和评价为准。请从同一历史事件创建分支，选中对象后确认实际干预。</p>
+        <p v-for="x in choices" :key="x.edge"><button @click="selectEntity(x.id);choices=undefined">{{x.id}} → {{x.target}}</button>
+         {{x.edge}} · {{x.action}} · 报价 {{x.estimate??'未知'}} {{x.unit}} · {{x.minutes??'未知'}} min · 预测合计 {{x.forecast??'—'}} · {{x.accepted?'满足条件':x.message}}</p></dialog>
         <template v-if="!setup && workbench?.canvasScope && graphWorld && graphWorld.entities.length>0 && graphWorld.entities.length<=12">
           <select v-model="mappedField" :aria-label="labelFor('临时显示字段','Temporary field')">
             <option value="">{{labelFor('仅对象名','Names only')}}</option>
             <option v-for="field in fieldOptions" :key="field">{{ field }}</option>
           </select>
+          <select aria-label="经度" v-model="longitude"><option value="">经度</option><option v-for="k in fieldOptions">{{k}}</option></select>
+          <select aria-label="纬度" v-model="latitude"><option value="">纬度</option><option v-for="k in fieldOptions">{{k}}</option></select>
           <button type="button" @click="mapVisibleFrame">{{labelFor('临时映射可见对象','Map visible objects temporarily')}}</button>
         </template>
         <span v-if="evidenceView" class="wb-status wb-attention">
@@ -1153,6 +1180,7 @@ onBeforeUnmount(() => {
       <div v-else-if="graphWorld && !graphWorld.entities.length && !graphWorld.relations.length && !previewLayer" class="wb-placeholder">
         {{ labelFor('图谱中暂无对象或关系。', 'This graph has no objects or relationships.') }}
       </div>
+      <MapCanvas v-else-if="activeLayout && graphWorld && canvas==='map'" class="wb-graph-fill" :layout="activeLayout" :state="graphWorld" :lang="lang" :selected="selectedEntityId||selectedRelationId" @select="selectEntity" @relation="selectRelation"/>
       <FlowCanvas v-else-if="activeLayout && graphWorld && canvas==='flow'" class="wb-graph-fill" :layout="activeLayout" :temporary="!!temporary" :state="graphWorld" :lang="lang" :selected="selectedEntityId||selectedRelationId" @select="selectEntity" @relation="selectRelation"/>
       <Graph v-else-if="graphWorld" :key="selected" class="wb-graph-fill" workbench :world="graphWorld" :evidence="overlay" :candidate="previewLayer" :lang="lang"
         :highlight-id="selectedEntityId || selectedRelationId" :baseline-ids="baselineIds"

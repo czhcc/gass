@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, onBeforeUnmount, ref, watch } from "vue";
+import MapCanvas from "../MapCanvas.vue"
 import FlowCanvas from '../FlowCanvas.vue'
 import type { EvaluationResult } from '../../businessEvaluation'
 import { api, observeGrantChanges } from "../../api";
@@ -25,11 +26,11 @@ const located = ref<{ left?: {id: string}; right?: {id: string} }>({});
 type Side = "left" | "right";
 interface Observation { evaluation?:EvaluationResult; state: RunState; metadata: Workbench; outcome?: BusinessOutcome }
 const result = ref<{ report: CompareResult; left: Observation; right: Observation }>();
-const comparisonCanvas=ref<'flow'|'graph'>('graph')
+const comparisonCanvas=ref<'flow'|'graph'|'map'>('graph')
 const zoom=ref(1)
 const commonLayout=computed(()=>{
  const a=result.value?.left.metadata.setup, b=result.value?.right.metadata.setup
- if(a&&b&&a.tick===b.tick&&a.layout.nodes.length&&JSON.stringify(a.layout)===JSON.stringify(b.layout))return a.layout
+ if(a&&b&&a.tick===b.tick&&(a.layout.nodes.length||a.layout.geo)&&JSON.stringify(a.layout)===JSON.stringify(b.layout))return a.layout
 })
 const ready=computed(()=>pairings.value.every(item=>!item.metadata.setup||
  (item.state.simulationTime===item.metadata.setup.tick&&item.evaluation?.tick===item.metadata.setup.tick
@@ -254,8 +255,8 @@ function changeLabel(item: Difference) {
       </div>
       <div v-if="!ready" class="comparison-note">{{text('待评价 · 尚未到达共同评价时点或证据不足','Pending · observation time or evidence unavailable')}}</div>
       <div v-if="commonLayout" class="comparison-toolbar">
-        <select v-if="!commonLayout.singleCanvas" v-model="comparisonCanvas" :aria-label="text('比较画布','Comparison canvas')"><option value="flow">{{text('双流程布局图','Process layouts')}}</option><option value="graph">{{text('双关联图','Graphs')}}</option></select>
-        <label v-if="comparisonCanvas==='flow'">{{text('共同尺度','Shared zoom')}}<input type="range" min="1" max="2" step="0.1" v-model.number="zoom"></label>
+        <select v-if="!commonLayout.singleCanvas" v-model="comparisonCanvas" :aria-label="text('比较画布','Comparison canvas')"><option v-if="commonLayout.geo" value="map">双地图</option><option v-if="commonLayout.nodes.length" value="flow">{{text('双流程布局图','Process layouts')}}</option><option value="graph">{{text('双关联图','Graphs')}}</option></select>
+        <label v-if="comparisonCanvas!=='graph'">{{text('共同尺度','Shared zoom')}}<input type="range" min="1" max="2" step="0.1" v-model.number="zoom"></label>
       </div>
       <div v-else-if="result.left.metadata.setup || result.right.metadata.setup">{{text('布局或观察时点不一致，使用关联图','Different layouts or ticks · graph fallback')}}</div>
       <div class="comparison-graphs">
@@ -268,7 +269,8 @@ function changeLabel(item: Difference) {
             <span v-if="item.metadata.coverage">{{ text("覆盖修订", "Coverage revision") }} {{ item.metadata.coverage.revision }}</span>
           </header>
           <div v-if="item.evaluation && ready" class="observation-values"><span v-for="m in item.evaluation.values" :key="m.metricId">{{m.name}} <b>{{m.value??'—'}}</b> </span></div>
-          <FlowCanvas v-if="commonLayout && comparisonCanvas==='flow'" :layout="commonLayout" :state="item.state" :lang="lang" :zoom="zoom" :selected="selected[item.side]" @select="focus(item.side,$event)" @relation="focus(item.side,$event)" />
+          <MapCanvas v-if="commonLayout && comparisonCanvas==='map'" :layout="commonLayout" :state="item.state" :lang="lang" :zoom="zoom" :selected="selected[item.side]" @select="focus(item.side,$event)" @relation="focus(item.side,$event)"/>
+          <FlowCanvas v-else-if="commonLayout && comparisonCanvas==='flow'" :layout="commonLayout" :state="item.state" :lang="lang" :zoom="zoom" :selected="selected[item.side]" @select="focus(item.side,$event)" @relation="focus(item.side,$event)" />
           <Graph v-else-if="item.state.entities.length" class="comparison-canvas" workbench :world="item.world" :lang="lang"
             :branch-diff="item.overlay" :positions="positions" :viewport="viewports[item.side]"
             :sync-viewport="synchronize" :highlight-id="selected[item.side]" :locate="located[item.side]"

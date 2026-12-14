@@ -41,6 +41,21 @@ export function retainVisible(
   const ids = new Set(scope);
   return {
     ...layout,
+    ...(layout.geo
+      ? {
+          geo: {
+            ...layout.geo,
+            sites: Object.fromEntries(
+              Object.entries(layout.geo.sites).filter(
+                ([k, v]) => ids.has(k) && ids.has(v),
+              ),
+            ),
+            routes: layout.edges
+              .filter((e) => ids.has(e.sourceId) && ids.has(e.targetId))
+              .map((e) => e.id),
+          },
+        }
+      : {}),
     nodes: layout.nodes.filter((n) => ids.has(n.id)),
     edges: layout.edges.filter(
       (e) => ids.has(e.sourceId) && ids.has(e.targetId),
