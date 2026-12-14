@@ -1,0 +1,57 @@
+{
+  "candidate": "d6422a98651239c6b03b037f2f394266e0088803",
+  "oldCandidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+  "oldConfirmation": "../../attempt-01/supplement-01/final-confirmation/owner-confirmation.json",
+  "originalRecordedTime": "2026-12-11T16:21:11.336+08:00",
+  "originalSha256": "a02671503bdf208611a5dd427ee6409438365b3390b88340e3245fe8053fae81",
+  "status": "AWAITING_LOCALIZED_OWNER_CONFIRMATION",
+  "applies": [
+    "S7-25",
+    "S61-G03"
+  ],
+  "binding": {
+    "jarSha256": "8f144daeeccd344247ecc1f0c7a796b5f63fa533dc633d6c9f07ea7c918f61f8",
+    "serviceJvm": 64432,
+    "frontend": "http://127.0.0.1:30761",
+    "fixtureRun": "59ee2a6a-3411-4d80-8ad8-123e03b2059a",
+    "fixtureSibling": "09cb05c2-da72-459c-9b2c-ae82416f21b3"
+  },
+  "rule": {
+    "path": "docs/development/acceptance/stage-07/formal-execution-plan.md",
+    "sha256": "86c52f8e3767b9396d7ed13466cedb1522a23572ac1612c951b47170d1f7ce4d",
+    "actualRequirement": "S7-25 时由负责人对准确候选亲自操作",
+    "determination": "原四景范围和签认记录保留。候选新增已打开评价面板收到授权变化时自动失效并刷新，实际交互在旧候选签认时不同，因此需要仅就该交互补签。"
+  },
+  "addresses": {
+    "historical": "http://127.0.0.1:30761/#/workbench?run=59ee2a6a-3411-4d80-8ad8-123e03b2059a&event=54",
+    "liveControl": "http://127.0.0.1:30761/#/workbench?run=59ee2a6a-3411-4d80-8ad8-123e03b2059a",
+    "sibling": "http://127.0.0.1:30761/#/workbench?run=09cb05c2-da72-459c-9b2c-ae82416f21b3"
+  },
+  "scope": "历史工作台「业务目标与评价」同坐标授权收窄与正常读取，保持原四景签认实际范围。",
+  "screenshots": [
+    {
+      "source": "../target/new-original-ordinary/01-undelayed-authorized-panel.png",
+      "path": "before-revoke.png",
+      "sha256": "23566e716daebb19356c5eb1dee615d47a7e5193e44dfe9bf50f0d00cf4f0276",
+      "bytes": 145379
+    },
+    {
+      "source": "../target/new-original-ordinary/02-revoke-without-delay-or-interception.png",
+      "path": "after-revoke.png",
+      "sha256": "b680d8072e0b7ce12e0582ea806201ba6b4e3fac8ca08351024d2fc702e25c45",
+      "bytes": 142296
+    },
+    {
+      "source": "../target/new-original-late/03-deliver-real-metric-body.png",
+      "path": "after-original-late-response.png",
+      "sha256": "1c7cc22f9d46b8a47e8244bab49edb8ca8a05705106be0ae53b9053c269a3efe",
+      "bytes": 142361
+    },
+    {
+      "source": "../target/branch-switch-late/02-switch-before-release.png",
+      "path": "sibling-preserved.png",
+      "sha256": "5a23cfa2cf354de19ee4c7d00db8db2eab92321302fb6b3f849798476470c67e",
+      "bytes": 136069
+    }
+  ]
+}

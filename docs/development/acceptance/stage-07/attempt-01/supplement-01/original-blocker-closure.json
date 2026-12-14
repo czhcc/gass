@@ -1,0 +1,329 @@
+{
+  "stage": 7,
+  "attempt": 1,
+  "supplement": 1,
+  "candidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+  "closures": [
+    {
+      "id": "G-11",
+      "first": "BLOCKED",
+      "now": "PASSED",
+      "reason": "按原样业务断言补齐所有历史窗口。6个包装器拒绝带真实 run 参数的旧导航格式，通过独立网络和SQLite对账核实原命令实际退出0。",
+      "evidence": [
+        "target/original-windows-reconciliation.json",
+        "cumulative-regression-coverage.json"
+      ]
+    },
+    {
+      "id": "S7-23",
+      "first": "BLOCKED",
+      "now": "FAILED",
+      "reason": "真实浏览器同页迟到交付已观测。独立业务评价面板恢复旧授权派生指标，实际缺陷 STAGE07-001。",
+      "evidence": [
+        "target/browser-business-evaluation-panel/01-open-panel-and-capture-native-old.json",
+        "target/browser-business-evaluation-panel/02-revoke-and-record-current-panel.json",
+        "target/browser-business-evaluation-panel/03-deliver-real-metric-body.json",
+        "target/browser-business-evaluation-panel/03-deliver-real-metric-body.png",
+        "target/browser-business-evaluation-panel/network-sse.json",
+        "target/browser-business-evaluation-panel/identity.json",
+        "target/evaluation-panel-defect-assertions.json",
+        "target/evaluation-panel-defect-sqlite.json",
+        "target/metrics-frozen-input.json",
+        "target/evaluation-panel-service/review-metrics-input.json",
+        "target/browser-business-evaluation-normal-stable/01-undelayed-authorized-panel.json",
+        "target/browser-business-evaluation-normal-stable/02-revoke-without-delay-or-interception.json",
+        "target/browser-business-evaluation-normal-stable/02-revoke-without-delay-or-interception.png",
+        "target/browser-business-evaluation-normal-stable/03-positive-reopen-after-revocation.json",
+        "target/browser-business-evaluation-normal-stable/network-sse.json",
+        "target/evaluation-panel-source-observation.json"
+      ]
+    },
+    {
+      "id": "S7-25",
+      "first": "BLOCKED",
+      "now": "BLOCKED",
+      "reason": "负责人签认仍待取得。",
+      "evidence": [
+        "owner-confirmation-index.json"
+      ]
+    },
+    {
+      "id": "G-09",
+      "first": "PASSED",
+      "now": "FAILED",
+      "reason": "新证据反证通用冻结条件「推导值也不泄漏」。与 S7-23 共用一个确定缺陷。",
+      "evidence": [
+        "target/evaluation-panel-defect-assertions.json",
+        "target/browser-business-evaluation-normal-stable/01-undelayed-authorized-panel.json",
+        "target/browser-business-evaluation-normal-stable/02-revoke-without-delay-or-interception.json",
+        "target/browser-business-evaluation-normal-stable/02-revoke-without-delay-or-interception.png",
+        "target/browser-business-evaluation-normal-stable/03-positive-reopen-after-revocation.json",
+        "target/browser-business-evaluation-normal-stable/network-sse.json",
+        "target/evaluation-panel-source-observation.json"
+      ]
+    },
+    {
+      "id": "E2E-I",
+      "kind": "HISTORICAL_CHECK",
+      "first": "BLOCKED",
+      "now": "PASSED",
+      "assertions": [
+        "e2e-i-observed"
+      ],
+      "evidence": [
+        "cumulative-regression-coverage.json",
+        "target/original-windows-reconciliation.json"
+      ]
+    },
+    {
+      "id": "S6-04",
+      "kind": "HISTORICAL_CHECK",
+      "first": "BLOCKED",
+      "now": "PASSED",
+      "assertions": [
+        "s6-04-observed"
+      ],
+      "evidence": [
+        "cumulative-regression-coverage.json",
+        "target/original-windows-reconciliation.json"
+      ]
+    },
+    {
+      "id": "S6-06",
+      "kind": "HISTORICAL_CHECK",
+      "first": "BLOCKED",
+      "now": "PASSED",
+      "assertions": [
+        "s6-06-observed"
+      ],
+      "evidence": [
+        "cumulative-regression-coverage.json",
+        "target/original-windows-reconciliation.json"
+      ]
+    },
+    {
+      "id": "S6-07",
+      "kind": "HISTORICAL_CHECK",
+      "first": "BLOCKED",
+      "now": "PASSED",
+      "assertions": [
+        "s6-07-observed"
+      ],
+      "evidence": [
+        "cumulative-regression-coverage.json",
+        "target/original-windows-reconciliation.json"
+      ]
+    },
+    {
+      "id": "S6-09",
+      "kind": "HISTORICAL_CHECK",
+      "first": "BLOCKED",
+      "now": "PASSED",
+      "assertions": [
+        "s6-09-observed"
+      ],
+      "evidence": [
+        "cumulative-regression-coverage.json",
+        "target/original-windows-reconciliation.json"
+      ]
+    },
+    {
+      "id": "S6-10",
+      "kind": "HISTORICAL_CHECK",
+      "first": "BLOCKED",
+      "now": "PASSED",
+      "assertions": [
+        "s6-10-observed"
+      ],
+      "evidence": [
+        "cumulative-regression-coverage.json",
+        "target/original-windows-reconciliation.json"
+      ]
+    },
+    {
+      "id": "S6-27",
+      "kind": "HISTORICAL_CHECK",
+      "first": "BLOCKED",
+      "now": "PASSED",
+      "assertions": [
+        "s6-27-observed",
+        "s6-27-provider-timeout"
+      ],
+      "evidence": [
+        "cumulative-regression-coverage.json",
+        "target/original-windows-reconciliation.json"
+      ]
+    },
+    {
+      "id": "S6-28",
+      "kind": "HISTORICAL_CHECK",
+      "first": "BLOCKED",
+      "now": "PASSED",
+      "assertions": [
+        "s6-28-observed",
+        "s6-28-duplicate"
+      ],
+      "evidence": [
+        "cumulative-regression-coverage.json",
+        "target/original-windows-reconciliation.json"
+      ]
+    },
+    {
+      "id": "S6-29",
+      "kind": "HISTORICAL_CHECK",
+      "first": "BLOCKED",
+      "now": "PASSED",
+      "assertions": [
+        "s6-29-observed",
+        "s6-29-grant"
+      ],
+      "evidence": [
+        "cumulative-regression-coverage.json",
+        "target/original-windows-reconciliation.json"
+      ]
+    },
+    {
+      "id": "S6-30",
+      "kind": "HISTORICAL_CHECK",
+      "first": "BLOCKED",
+      "now": "PASSED",
+      "assertions": [
+        "s6-30-observed"
+      ],
+      "evidence": [
+        "cumulative-regression-coverage.json",
+        "target/original-windows-reconciliation.json"
+      ]
+    },
+    {
+      "id": "S6-31",
+      "kind": "HISTORICAL_CHECK",
+      "first": "BLOCKED",
+      "now": "PASSED",
+      "assertions": [
+        "s6-31-depth-and-page"
+      ],
+      "evidence": [
+        "cumulative-regression-coverage.json",
+        "target/original-windows-reconciliation.json"
+      ]
+    },
+    {
+      "id": "S6-32",
+      "kind": "HISTORICAL_CHECK",
+      "first": "BLOCKED",
+      "now": "PASSED",
+      "assertions": [
+        "s6-32-observed"
+      ],
+      "evidence": [
+        "cumulative-regression-coverage.json",
+        "target/original-windows-reconciliation.json"
+      ]
+    },
+    {
+      "id": "S6-33",
+      "kind": "HISTORICAL_CHECK",
+      "first": "BLOCKED",
+      "now": "PASSED",
+      "assertions": [
+        "s6-33-observed"
+      ],
+      "evidence": [
+        "cumulative-regression-coverage.json",
+        "target/original-windows-reconciliation.json"
+      ]
+    },
+    {
+      "id": "s6-27-provider-timeout",
+      "kind": "FROZEN_VARIANT",
+      "first": "BLOCKED",
+      "now": "PASSED",
+      "evidence": [
+        "../target/historical-browser-raw-commands/w32.json",
+        "../target/historical-browser-raw-commands/w32.log",
+        "target/original-windows/w32/invocation.json",
+        "target/original-windows/w32/runtime.json",
+        "target/original-windows/w32/cycle-1/browser-business.json",
+        "target/original-windows/w32/cycle-1/devtools/windows.json",
+        "target/original-windows/w32/cycle-1/workbench-windows/s6-27-provider-timeout.png",
+        "target/original-windows-reconciliation.json"
+      ]
+    },
+    {
+      "id": "s6-28-duplicate",
+      "kind": "FROZEN_VARIANT",
+      "first": "BLOCKED",
+      "now": "PASSED",
+      "evidence": [
+        "../target/historical-browser-raw-commands/w36.json",
+        "../target/historical-browser-raw-commands/w36.log",
+        "target/original-windows/w36/invocation.json",
+        "target/original-windows/w36/runtime.json",
+        "target/original-windows/w36/cycle-1/browser-business.json",
+        "target/original-windows/w36/cycle-1/devtools/windows.json",
+        "target/original-windows/w36/cycle-1/workbench-windows/s6-28-duplicate.png",
+        "target/original-windows-reconciliation.json"
+      ]
+    },
+    {
+      "id": "s6-29-grant",
+      "kind": "FROZEN_VARIANT",
+      "first": "BLOCKED",
+      "now": "PASSED",
+      "evidence": [
+        "../target/historical-browser-raw-commands/w38.json",
+        "../target/historical-browser-raw-commands/w38.log",
+        "target/original-windows/w38/invocation.json",
+        "target/original-windows/w38/runtime.json",
+        "target/original-windows/w38/cycle-1/browser-business.json",
+        "target/original-windows/w38/cycle-1/devtools/windows.json",
+        "target/original-windows/w38/cycle-1/workbench-windows/s6-29-grant.png",
+        "target/original-windows-reconciliation.json"
+      ]
+    },
+    {
+      "id": "s6-31-depth-and-page",
+      "kind": "FROZEN_VARIANT",
+      "first": "BLOCKED",
+      "now": "PASSED",
+      "evidence": [
+        "../target/historical-browser-raw-commands/w44.json",
+        "../target/historical-browser-raw-commands/w44.log",
+        "target/original-windows/w44/invocation.json",
+        "target/original-windows/w44/runtime.json",
+        "target/original-windows/w44/cycle-1/browser-business.json",
+        "target/original-windows/w44/cycle-1/devtools/windows.json",
+        "target/original-windows/w44/cycle-1/workbench-windows/s6-31-depth-and-page.png",
+        "target/original-windows-reconciliation.json"
+      ]
+    },
+    {
+      "id": "S61-B05",
+      "first": "BLOCKED",
+      "now": "PASSED",
+      "evidence": [
+        "target/stage61-history-two-versions/judgements.json",
+        "target/stage61-history-two-versions/version-observe-while-live-event.json"
+      ]
+    },
+    {
+      "id": "S61-R03",
+      "first": "BLOCKED",
+      "now": "PASSED",
+      "evidence": [
+        "cumulative-regression-coverage.json",
+        "target/first-attempt-preservation.json"
+      ]
+    },
+    {
+      "id": "S61-G03",
+      "first": "BLOCKED",
+      "now": "BLOCKED",
+      "reason": "原 Stage 6.1 签认保持。候选新的交互由同一项 S7-25 负责人决定。",
+      "evidence": [
+        "owner-confirmation-index.json"
+      ]
+    }
+  ]
+}

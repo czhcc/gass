@@ -1,0 +1,301 @@
+{
+  "candidate": "d6422a98651239c6b03b037f2f394266e0088803",
+  "failedCandidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+  "defect": "STAGE07-001",
+  "severity": "MAJOR",
+  "status": "CLOSED",
+  "lanes": [
+    {
+      "lane": "new-original-late",
+      "candidate": "d6422a98651239c6b03b037f2f394266e0088803",
+      "backendSha256": "8f144daeeccd344247ecc1f0c7a796b5f63fa533dc633d6c9f07ea7c918f61f8",
+      "originalPlanSha256": "20b51208f96098253e284d43a452d30e47c25cd5076bdabd25305f15b6f73067",
+      "originalPlanUnchanged": true,
+      "adjustedPrerequisite": "只等待历史坐标与报告页入口就绪",
+      "coordinate": {
+        "tick": 1,
+        "version": 3,
+        "sequence": 54
+      },
+      "authorisedBefore": {
+        "devices": 3,
+        "standby": 1
+      },
+      "actualFreshService": {
+        "devices": 2,
+        "standby": 0
+      },
+      "actualUiAfter": {
+        "devices": 2,
+        "standby": 0
+      },
+      "productExpectationPassed": true,
+      "observedOriginalDefect": false,
+      "lateOriginalRequestAborted": true,
+      "narrowedBeforeLateRelease": true,
+      "jvm": 60544,
+      "historySseSqlite": {
+        "front": "http://127.0.0.1:30691",
+        "sse": 70,
+        "sqlite": 70
+      },
+      "trace": {
+        "oldSent": 1796979923778,
+        "oldReceived": 1796979923792,
+        "revokeAt": 1796979923971,
+        "release": 1796979924271,
+        "delivered": 1796979924271
+      },
+      "evidence": [
+        "target/new-original-late/01-open-panel-and-capture-native-old.json",
+        "target/new-original-late/02-revoke-and-record-current-panel.json",
+        "target/new-original-late/03-deliver-real-metric-body.json",
+        "target/new-original-late/runtime-identity.json",
+        "target/new-original-late/network-sse.json",
+        "target/new-original-late/sqlite-observation.json"
+      ],
+      "sqliteActionReceiptCounts": [
+        {
+          "run": "b19186b6-1d3b-4a5e-aeea-19c16211cc80",
+          "receipts": 2
+        },
+        {
+          "run": "f21d9a2f-69b5-49af-b578-3b2544a86b77",
+          "receipts": 0
+        }
+      ]
+    },
+    {
+      "lane": "new-original-ordinary",
+      "candidate": "d6422a98651239c6b03b037f2f394266e0088803",
+      "backendSha256": "8f144daeeccd344247ecc1f0c7a796b5f63fa533dc633d6c9f07ea7c918f61f8",
+      "originalPlanSha256": "366c1e55ce201b015885a89114bf9f4c9f2c01de312408e618413b2f485e77de",
+      "originalPlanUnchanged": true,
+      "adjustedPrerequisite": "只等待历史坐标与报告页入口就绪",
+      "coordinate": {
+        "tick": 1,
+        "version": 3,
+        "sequence": 54
+      },
+      "authorisedBefore": {
+        "devices": 3,
+        "standby": 1
+      },
+      "actualFreshService": {
+        "devices": 2,
+        "standby": 0
+      },
+      "actualUiAfter": {
+        "devices": 2,
+        "standby": 0
+      },
+      "productExpectationPassed": true,
+      "observedOriginalDefect": false,
+      "lateOriginalRequestAborted": null,
+      "narrowedBeforeLateRelease": null,
+      "jvm": 67076,
+      "historySseSqlite": {
+        "front": "http://127.0.0.1:30692",
+        "sse": 70,
+        "sqlite": 70
+      },
+      "trace": null,
+      "evidence": [
+        "target/new-original-ordinary/01-undelayed-authorized-panel.json",
+        "target/new-original-ordinary/02-revoke-without-delay-or-interception.json",
+        "target/new-original-ordinary/03-positive-reopen-after-revocation.json",
+        "target/new-original-ordinary/runtime-identity.json",
+        "target/new-original-ordinary/network-sse.json",
+        "target/new-original-ordinary/sqlite-observation.json"
+      ],
+      "sqliteActionReceiptCounts": [
+        {
+          "run": "61fd9f99-1a0d-4e19-a0ca-97de617e2117",
+          "receipts": 2
+        },
+        {
+          "run": "64c0e73a-13ce-4200-b435-87cd688f6287",
+          "receipts": 0
+        }
+      ]
+    },
+    {
+      "lane": "old-original-late",
+      "candidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+      "backendSha256": "1040154784de4c6d38f27187b05db51a382864136ef608977f168260db12e659",
+      "originalPlanSha256": "20b51208f96098253e284d43a452d30e47c25cd5076bdabd25305f15b6f73067",
+      "originalPlanUnchanged": true,
+      "adjustedPrerequisite": "只等待历史坐标与报告页入口就绪",
+      "coordinate": {
+        "tick": 1,
+        "version": 3,
+        "sequence": 54
+      },
+      "authorisedBefore": {
+        "devices": 3,
+        "standby": 1
+      },
+      "actualFreshService": {
+        "devices": 2,
+        "standby": 0
+      },
+      "actualUiAfter": {
+        "devices": 3,
+        "standby": 1
+      },
+      "productExpectationPassed": false,
+      "observedOriginalDefect": true,
+      "lateOriginalRequestAborted": false,
+      "narrowedBeforeLateRelease": false,
+      "jvm": 52372,
+      "historySseSqlite": {
+        "front": "http://127.0.0.1:30693",
+        "sse": 70,
+        "sqlite": 70
+      },
+      "trace": {
+        "oldSent": 1796979924743,
+        "oldReceived": 1796979924751,
+        "revokeAt": 1796979924913,
+        "release": 1796979927449,
+        "delivered": 1796979927449
+      },
+      "evidence": [
+        "target/old-original-late/01-open-panel-and-capture-native-old.json",
+        "target/old-original-late/02-revoke-and-record-current-panel.json",
+        "target/old-original-late/03-deliver-real-metric-body.json",
+        "target/old-original-late/runtime-identity.json",
+        "target/old-original-late/network-sse.json",
+        "target/old-original-late/sqlite-observation.json"
+      ],
+      "sqliteActionReceiptCounts": [
+        {
+          "run": "18d86943-9ad2-4926-9790-ef28796f5fa1",
+          "receipts": 2
+        },
+        {
+          "run": "b67f90ad-5339-4671-950a-8f9c85bef027",
+          "receipts": 0
+        }
+      ]
+    },
+    {
+      "lane": "old-original-ordinary",
+      "candidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+      "backendSha256": "1040154784de4c6d38f27187b05db51a382864136ef608977f168260db12e659",
+      "originalPlanSha256": "366c1e55ce201b015885a89114bf9f4c9f2c01de312408e618413b2f485e77de",
+      "originalPlanUnchanged": true,
+      "adjustedPrerequisite": "只等待历史坐标与报告页入口就绪",
+      "coordinate": {
+        "tick": 1,
+        "version": 3,
+        "sequence": 54
+      },
+      "authorisedBefore": {
+        "devices": 3,
+        "standby": 1
+      },
+      "actualFreshService": {
+        "devices": 2,
+        "standby": 0
+      },
+      "actualUiAfter": {
+        "devices": 3,
+        "standby": 1
+      },
+      "productExpectationPassed": false,
+      "observedOriginalDefect": true,
+      "lateOriginalRequestAborted": null,
+      "narrowedBeforeLateRelease": null,
+      "jvm": 63788,
+      "historySseSqlite": {
+        "front": "http://127.0.0.1:30694",
+        "sse": 70,
+        "sqlite": 70
+      },
+      "trace": null,
+      "evidence": [
+        "target/old-original-ordinary/01-undelayed-authorized-panel.json",
+        "target/old-original-ordinary/02-revoke-without-delay-or-interception.json",
+        "target/old-original-ordinary/03-positive-reopen-after-revocation.json",
+        "target/old-original-ordinary/runtime-identity.json",
+        "target/old-original-ordinary/network-sse.json",
+        "target/old-original-ordinary/sqlite-observation.json"
+      ],
+      "sqliteActionReceiptCounts": [
+        {
+          "run": "f94b9862-b281-404d-81ef-c73d9a0198cd",
+          "receipts": 2
+        },
+        {
+          "run": "66fc600c-1b8e-44b1-b66c-0e4d36ecb0bf",
+          "receipts": 0
+        }
+      ]
+    }
+  ],
+  "extras": [
+    {
+      "name": "report-late",
+      "status": "PASSED",
+      "candidate": "d6422a98651239c6b03b037f2f394266e0088803",
+      "evidence": "target/report-late/judgements.json",
+      "nativeHttpAndSse": "target/report-late/network-sse.json",
+      "sqlite": "target/report-late/sqlite-observation.json"
+    },
+    {
+      "name": "metrics-report-late",
+      "status": "PASSED",
+      "candidate": "d6422a98651239c6b03b037f2f394266e0088803",
+      "evidence": "target/metrics-report-late/judgements.json",
+      "nativeHttpAndSse": "target/metrics-report-late/network-sse.json",
+      "sqlite": "target/metrics-report-late/sqlite-observation.json"
+    },
+    {
+      "name": "graph-evidence-late",
+      "status": "PASSED",
+      "candidate": "d6422a98651239c6b03b037f2f394266e0088803",
+      "evidence": "target/graph-evidence-late/judgements.json",
+      "nativeHttpAndSse": "target/graph-evidence-late/network-sse.json",
+      "sqlite": "target/graph-evidence-late/sqlite-observation.json"
+    },
+    {
+      "name": "comparison-late",
+      "status": "PASSED",
+      "candidate": "d6422a98651239c6b03b037f2f394266e0088803",
+      "evidence": "target/comparison-late/judgements.json",
+      "nativeHttpAndSse": "target/comparison-late/network-sse.json",
+      "sqlite": "target/comparison-late/sqlite-observation.json"
+    },
+    {
+      "name": "branch-switch-late",
+      "status": "PASSED",
+      "candidate": "d6422a98651239c6b03b037f2f394266e0088803",
+      "evidence": "target/branch-switch-late/judgements.json",
+      "nativeHttpAndSse": "target/branch-switch-late/network-sse.json",
+      "sqlite": "target/branch-switch-late/sqlite-observation.json"
+    },
+    {
+      "name": "stage61-history-two-versions",
+      "status": "PASSED",
+      "candidate": "d6422a98651239c6b03b037f2f394266e0088803",
+      "evidence": "target/stage61-history-two-versions/judgements.json",
+      "nativeHttpAndSse": "target/stage61-history-two-versions/network-sse.json",
+      "sqlite": "target/stage61-history-two-versions/sqlite-observation.json"
+    }
+  ],
+  "branchIsolation": {
+    "before": {
+      "devices": 3,
+      "standby": 1
+    },
+    "parentAfter": {
+      "devices": 2,
+      "standby": 0
+    },
+    "newCoordinate": "T1 · v3 · #7",
+    "oldRequestAborted": true,
+    "stableCoordinates": true
+  },
+  "checkedOriginalSignoff": "2026-12-11T16:21:11.336+08:00"
+}

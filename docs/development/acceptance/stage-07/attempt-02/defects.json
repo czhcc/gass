@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "stage": 7,
+  "attempt": 2,
+  "candidate": "d6422a98651239c6b03b037f2f394266e0088803",
+  "openMajor": 0,
+  "openOther": 0,
+  "confirmedNewDefects": [],
+  "defects": [
+    {
+      "id": "STAGE07-001",
+      "originalSeverity": "MAJOR",
+      "status": "CLOSED",
+      "affected": [
+        "G-09",
+        "S7-23"
+      ],
+      "oldCandidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+      "verifiedOn": "d6422a98651239c6b03b037f2f394266e0088803",
+      "reason": "旧候选原样复现两种失败。新候选原样通过普通撤权、真实迟到交付、历史坐标和兄弟分支，相关读取面均通过同根因复验。",
+      "evidence": [
+        "STAGE07-001-verification.json",
+        "target/new-original-ordinary/sqlite-observation.json",
+        "target/new-original-late/sqlite-observation.json",
+        "target/branch-switch-late/02-switch-before-release.json"
+      ],
+      "originalDefect": {
+        "candidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+        "checkId": "STAGE07-001",
+        "path": "../attempt-01/supplement-01/final-confirmation/defects.json",
+        "sha256": "ad1e91d9680b2f9a361fea7ddc6997534b473b42bfacc330fc83804b482d43a6",
+        "bytes": 6051,
+        "originalIndexedIn": "docs/development/acceptance/stage-07/attempt-01/supplement-01/final-confirmation/evidence-index.json",
+        "verification": "MATCHED_ORIGINAL_INDEX"
+      }
+    }
+  ],
+  "remainingOwnerConfirmation": {
+    "status": "PENDING",
+    "check": "S7-25",
+    "linkedStage61": "S61-G03",
+    "evidence": "owner-confirmation/README.md"
+  }
+}

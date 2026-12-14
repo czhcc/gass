@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "candidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+  "recordedAt": "2026-12-11T07:32:53.040Z",
+  "defects": [],
+  "openMajor": 0,
+  "reviewBlockers": [
+    {
+      "id": "S7-REVIEW-B01",
+      "checks": [
+        "G-11",
+        "S61-B05",
+        "S61-R03",
+        "HIST:E2E-I",
+        "HIST:S6-04",
+        "HIST:S6-06",
+        "HIST:S6-07",
+        "HIST:S6-09",
+        "HIST:S6-10",
+        "HIST:S6-27",
+        "HIST:S6-28",
+        "HIST:S6-29",
+        "HIST:S6-30",
+        "HIST:S6-31",
+        "HIST:S6-32",
+        "HIST:S6-33"
+      ],
+      "status": "BLOCKED",
+      "category": "HISTORICAL_BROWSER_AND_EVIDENCE",
+      "reproduction": "按冻结累计映射逐条回放候选历史浏览器窗口，并核对成功窗口的原始断言。",
+      "expected": "每条受影响历史关联及变体在正式候选上有相同业务观察。",
+      "actual": "多个旧浏览器窗口在同源转发、路由定位或本机辅助证据阶段退出。能复核的独立业务观测单独登记。剩余项缺同一冻结窗口的证据。",
+      "evidence": [
+        "cumulative-regression-coverage.json",
+        "target/raw-historical-window-index.json",
+        "target/historical-browser-raw.log",
+        "target/historical-device-retry.log",
+        "target/stage61-device/judgements.json",
+        "target/device-comparison-independent/judgements.json"
+      ],
+      "closureNotes": [
+        "S61-C06 已完成真实两画布、差异定位、缩放、兼容旧引擎与账本无写入。"
+      ]
+    },
+    {
+      "id": "S7-REVIEW-B02",
+      "checks": [
+        "S7-23"
+      ],
+      "status": "BLOCKED",
+      "category": "REAL_BROWSER_EVIDENCE",
+      "reproduction": "隔离 Chromium 历史报告，持有服务端实际返回的已授权报告。在相同运行撤销授权后重新读取，并释放此前的真实响应。",
+      "expected": "旧授权报告的对象、属性、关系及高亮始终不会重现，子支合法范围保持。",
+      "actual": "授权前实际 HTTP 200 与响应内容已捕获，服务端撤销后同点返回已收窄，SQLite 和 SSE 对账成立。浏览器辅助脚本未稳定取到同一页面中迟到交付后的可见报告断言，尚无法判定该项。",
+      "evidence": [
+        "target/product/authorization/report-authorization.json",
+        "target/report-authority-controlled/01-report-authorized-and-held.json",
+        "target/report-authority-controlled/judgements.json",
+        "target/report-browser-crosscheck/judgements.json"
+      ]
+    },
+    {
+      "id": "S7-REVIEW-B03",
+      "checks": [
+        "S7-25",
+        "S61-G03"
+      ],
+      "status": "BLOCKED",
+      "category": "OWNER_CONFIRMATION",
+      "expected": "负责人亲自在正式候选核对双视口、关键界面、报告及七个业务问题并签认。",
+      "actual": "已交付实际本地运行和两视口确认材料。负责人本人签认仍待取得。",
+      "evidence": [
+        "owner-confirmation/README.md",
+        "owner-confirmation/session.json"
+      ]
+    }
+  ]
+}

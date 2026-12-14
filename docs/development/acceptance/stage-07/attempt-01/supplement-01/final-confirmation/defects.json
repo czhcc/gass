@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "stage": 7,
+  "attempt": 1,
+  "supplement": 1,
+  "candidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+  "confirmedDefects": [
+    {
+      "id": "STAGE07-001",
+      "severity": "MAJOR",
+      "status": "OPEN",
+      "finding": "撤权后独立业务评价面板仍可显示旧授权派生指标",
+      "class": "AUTHORIZATION_AND_STALE_RESPONSE",
+      "checks": [
+        "G-09",
+        "S7-23"
+      ],
+      "affectedRoute": "#/workbench?run={run}&event={sequence} → 业务视角 → 业务目标与评价",
+      "environment": {
+        "candidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+        "browser": "isolated actual Chromium",
+        "viewport": [
+          1440,
+          900
+        ],
+        "runtime": "../target/evaluation-panel-service/seed.json",
+        "method": "真实 API 与已批准的本地设备输入。实际持有原 HTTP 200 响应的原始字节，撤权后再交付。"
+      },
+      "steps": [
+        "在同一历史 T1/v3 #54 加载「业务目标与评价」。检查当前合法的设备数 3、待机设备数 1。",
+        "在授权仍有效时关闭并重开同一评价面板，使其发出新的业务评价 GET。截获真实服务器 HTTP 200 并暂缓原响应交付。",
+        "实际撤销该运行 s6-master 对已导入备用资源的读权。核对 SQLite 持久化、Chromium SSE 和相同坐标的新 GET 值 2、0。",
+        "在不改变浏览器页面或历史游标的情况下交付原响应，读取实际评价面板和服务端结果。"
+      ],
+      "expected": "撤权后作废待处理的旧授权读取并收窄状态。相同坐标显示 2 和 0，任何迟到旧响应均不得恢复被撤权内容或旧派生计数。合法数据及其他运行保持。",
+      "actual": "SQLite 和 SSE 的真实授权撤销已经生效，同一历史坐标的服务端业务评价为 2 和 0。独立面板的旧请求仍未中止，旧响应到达后实际 DOM 显示 3 和 1。这些值包含已撤权对象的派生贡献。 正常读取对照中没有启用响应拦截。撤权后，已经打开的面板继续显示 3 和 1。关闭后再正常打开，面板显示 2 和 0。",
+      "scope": "业务报告、方案比较、图谱证据使用各自实际迟到对照并保持正确。独立评价面板呈现失效聚合值。兄弟分支自身授权和值保持。",
+      "sourceObservation": [
+        {
+          "path": "frontend/src/components/BusinessEvaluationPanel.vue",
+          "note": "评价读取的 watcher 使用 runId、sequence、version。"
+        },
+        {
+          "path": "frontend/src/components/RunStudio.vue",
+          "note": "业务报告获得 authorizationEpoch，独立评价面板挂载处未传同类授权版本。源码与实际候选结果相符。"
+        }
+      ],
+      "evidence": [
+        "../target/browser-business-evaluation-panel/01-open-panel-and-capture-native-old.json",
+        "../target/browser-business-evaluation-panel/02-revoke-and-record-current-panel.json",
+        "../target/browser-business-evaluation-panel/03-deliver-real-metric-body.json",
+        "../target/browser-business-evaluation-panel/03-deliver-real-metric-body.png",
+        "../target/browser-business-evaluation-panel/network-sse.json",
+        "../target/browser-business-evaluation-panel/identity.json",
+        "../target/evaluation-panel-defect-assertions.json",
+        "../target/evaluation-panel-defect-sqlite.json",
+        "../target/metrics-frozen-input.json",
+        "../target/evaluation-panel-service/review-metrics-input.json",
+        "../target/browser-business-evaluation-normal-stable/01-undelayed-authorized-panel.json",
+        "../target/browser-business-evaluation-normal-stable/02-revoke-without-delay-or-interception.json",
+        "../target/browser-business-evaluation-normal-stable/02-revoke-without-delay-or-interception.png",
+        "../target/browser-business-evaluation-normal-stable/03-positive-reopen-after-revocation.json",
+        "../target/browser-business-evaluation-normal-stable/network-sse.json",
+        "../target/evaluation-panel-source-observation.json"
+      ],
+      "counterControls": [
+        "../target/authorization-sqlite-reconciliation.json",
+        "../target/authorization-metrics-sqlite-reconciliation.json",
+        "../target/browser-report-actual-delivery/judgements.json",
+        "../target/browser-scope-metrics-delivery/judgements.json",
+        "../target/browser-late-comparison/judgements.json",
+        "../target/browser-graph-evidence-delay/judgements.json",
+        "../target/browser-graph-evidence-delay/revoke-after-old-delivery.json",
+        "../target/browser-scope-metrics-delivery/04-render-real-metrics-and-comparison.json"
+      ],
+      "counterControlRun": {
+        "inputs": [
+          54,
+          3
+        ],
+        "oldUiRetainedWithoutInterception": true,
+        "legitimateReloadValues": [
+          [
+            "Authorized devices",
+            "2 个"
+          ],
+          [
+            "Authorized standby devices",
+            "0 个"
+          ]
+        ],
+        "steps": [
+          "../target/browser-business-evaluation-normal-stable/01-undelayed-authorized-panel.json",
+          "../target/browser-business-evaluation-normal-stable/02-revoke-without-delay-or-interception.json",
+          "../target/browser-business-evaluation-normal-stable/02-revoke-without-delay-or-interception.png",
+          "../target/browser-business-evaluation-normal-stable/03-positive-reopen-after-revocation.json",
+          "../target/browser-business-evaluation-normal-stable/network-sse.json",
+          "../target/evaluation-panel-source-observation.json"
+        ]
+      }
+    }
+  ],
+  "openMajor": 1,
+  "openBlockers": [],
+  "unconfirmedProductDefects": [],
+  "closedOwnerBlockers": [
+    {
+      "check": "S7-25",
+      "alias": [
+        "S61-G03"
+      ],
+      "status": "PASSED",
+      "evidence": [
+        "owner-confirmation.json"
+      ]
+    }
+  ],
+  "previousSupplement": "../defects.json"
+}

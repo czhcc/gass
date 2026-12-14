@@ -518,3 +518,7 @@ Stage 7A 界面复核补充。候选设备及关系在实际替代查询返回�
 ### Stage 7 第一次验收缺陷修复
 
 **READY_FOR_REVIEW_ATTEMPT_02**。保留首轮 BLOCKED、补充执行、最终 FAILED 和原 S7-25 签认。STAGE07-001 对应 G-09 与 S7-23，已在原候选复现。独立评价面板现按同运行授权变更作废旧指标和在途响应，并保持历史坐标。修复及第二次验收候选为 `d6422a98651239c6b03b037f2f394266e0088803`。干净候选实测后端 238 项、前端 131 项、原样历史 110 项、类型化证明 36 项通过，锁定依赖、Spotless、架构检查和生产构建通过。实际 Chromium 同页原反例、兄弟分支和报告／比较／图谱证据对照通过。等待独立 Reviewer 复核缺陷及确认后续 S7-25 复核范围。 [候选登记](acceptance/stage-07/candidate.json) · [修复与交接](acceptance/stage-07/repair-01/review-handoff.md) · [证据索引](acceptance/stage-07/repair-01/evidence-index.json)
+
+### Stage 7 正式准入与结项
+
+**APPROVED**。第二次正式独立验收通过候选 `d6422a98651239c6b03b037f2f394266e0088803`。38/38 项适用必验、151/151 项累计适用检查、355/355 条适用历史关联、65 个冻结变体及 Stage 6.1 回归 27/27 通过。6 项 7C 条件检查及 3 项历史条件检查按原批准不适用。STAGE07-001 正式关闭，S7-25 和 S61-G03 负责人签认通过。7A、7B、7D 正式完成，后续开工未授权。 [结项报告](review/stage-07/closeout/README.md) · [准入记录](review/stage-07/closeout/owner-admission.json) · [证据归档](review/stage-07/closeout/archive-index.json)

@@ -1,0 +1,2336 @@
+{
+  "schemaVersion": 1,
+  "stage": 7,
+  "stageId": "stage-07",
+  "attempt": 1,
+  "governance": "V4.0 independent review and owner admission",
+  "candidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+  "baseline": "32ef4959c30c60f8c7fc75f493572ea2f32b118e",
+  "freezeCommit": "603c171af53e11e48c733195c1ad0102de05a832",
+  "frozenManifestSha256": "8d849f0be40b3494882c8595958d33d44ccee6d76f75b0fc83b1772700199d37",
+  "handoffCommit": "94b9da19415c0a571e8d6e082dee07fa54d88ad7",
+  "recordedAt": "2026-12-11T07:32:53.040Z",
+  "status": "BLOCKED",
+  "admissionRecommended": false,
+  "ownerDecision": "PENDING",
+  "checks": [
+    {
+      "id": "G-01",
+      "candidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+      "status": "PASSED",
+      "classification": "A",
+      "required": true,
+      "frozenPointer": "/checks/0",
+      "title": "输入一致",
+      "scenarioIds": [],
+      "independentInput": "冻结清单、负责人原件、批准与冻结时间、前置准入及实际候选",
+      "independentExpected": "同一阶段、基线及 SHA 可从独立来源核对，冻结早于业务实现，候选检出干净。",
+      "frozenPassCriteria": "完整 SHA、阶段、冻结计划和前置阶段记录一致；无未纳入候选的业务修改",
+      "minimumEvidence": [
+        "Git 输出、计划哈希",
+        "Git、批准原件、文件摘要"
+      ],
+      "method": "逐 Git 对象及 SHA-256 核对。",
+      "actual": "指定候选独立检出，基线和冻结均是祖先，仓外批准原件与登记摘要一致。候选至交接只涉及 6 个交接与进度文件。阶段6、6.1的正式准入已核对。",
+      "evidence": [
+        "target/input-audit.json"
+      ],
+      "actualEnvironment": "Windows 11，独立候选检出。命令、执行目录、退出码、浏览器与 JVM 身份见所列证据。",
+      "limitation": null,
+      "evidenceSha256": [
+        {
+          "path": "target/input-audit.json",
+          "sha256": "30eacc260d781bb7548511db7cc2e4d07ff5ff0347948af5c94fd6be8e5fc115",
+          "bytes": 16984
+        }
+      ]
+    },
+    {
+      "id": "G-02",
+      "candidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+      "status": "PASSED",
+      "classification": "A",
+      "required": true,
+      "frozenPointer": "/checks/1",
+      "title": "需求与范围",
+      "scenarioIds": [],
+      "independentInput": "检查7A/B/D的源码、API、映射及7C/8/9范围",
+      "independentExpected": "所有需求有实现和测试关系，未批准的7C、阶段8/9、自动门禁和外部调用均未进入产品。",
+      "frozenPassCriteria": "每项需求映射实现和测试；无提前实施后续阶段或未批准偏差",
+      "minimumEvidence": [
+        "追踪矩阵、diff",
+        "追踪矩阵及源码 diff"
+      ],
+      "method": "静态差异审查和范围反查。",
+      "actual": "源差异、实施范围及命令与 7A、7B、7D 对齐。7C 延期，真实外部 LLM／MCP 本轮调用 0。",
+      "evidence": [
+        "target/source-scope.txt",
+        "target/input-audit.json",
+        "target/product/objective/protocol-operations.json"
+      ],
+      "actualEnvironment": "Windows 11，独立候选检出。命令、执行目录、退出码、浏览器与 JVM 身份见所列证据。",
+      "limitation": null,
+      "evidenceSha256": [
+        {
+          "path": "target/source-scope.txt",
+          "sha256": "e8b682e719f3f361eb1985bb5934691000d61f7537993ebcaa22fd8ee409a93d",
+          "bytes": 4210
+        },
+        {
+          "path": "target/input-audit.json",
+          "sha256": "30eacc260d781bb7548511db7cc2e4d07ff5ff0347948af5c94fd6be8e5fc115",
+          "bytes": 16984
+        },
+        {
+          "path": "target/product/objective/protocol-operations.json",
+          "sha256": "f29dd8a0b21d0b70a99d9dbd2365b0198067f66f9c81d01c40318d0c1a771706",
+          "bytes": 10328
+        }
+      ]
+    },
+    {
+      "id": "G-03",
+      "candidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+      "status": "PASSED",
+      "classification": "A",
+      "required": true,
+      "frozenPointer": "/checks/2",
+      "title": "架构与技术栈",
+      "scenarioIds": [],
+      "independentInput": "依赖树、锁文件、已构建类及模块图",
+      "independentExpected": "锁定技术可构建，模块依赖 bootstart→app→common，无循环、无新增未批准框架。",
+      "frozenPassCriteria": "保持 JDK21/Spring Boot4/Maven、AgentScope、CEL、SQLite/Flyway、Vue3 等锁定技术；模块 `bootstart → app → common`；无未经批准新框架及循环依赖",
+      "minimumEvidence": [
+        "POM/依赖检查、源码",
+        "POM、锁文件、架构命令输出"
+      ],
+      "method": "用实际编译产物运行既有架构检查。",
+      "actual": "架构脚本实际退出0。原 JDK21、Spring Boot、AgentScope、CEL、Flyway、SQLite、Vue3 及模块依赖保持。",
+      "evidence": [
+        "target/architecture.json",
+        "target/architecture.log",
+        "target/history/assertions.json",
+        "target/maven-verify.log"
+      ],
+      "actualEnvironment": "Windows 11，独立候选检出。命令、执行目录、退出码、浏览器与 JVM 身份见所列证据。",
+      "limitation": null,
+      "evidenceSha256": [
+        {
+          "path": "target/architecture.json",
+          "sha256": "32545c5463078ea5bb1d25aa5df65e1cefbebaa79979b5ec7db614afef46b471",
+          "bytes": 412
+        },
+        {
+          "path": "target/architecture.log",
+          "sha256": "ebaaa600dfce768cd2e1c5da4180c11428bf121c8c8a897f376472a69184446a",
+          "bytes": 160
+        },
+        {
+          "path": "target/history/assertions.json",
+          "sha256": "ea25a72fcfd4968e2960f16bcb78983d9e2f6b371401965d0a50a87225bead00",
+          "bytes": 399
+        },
+        {
+          "path": "target/maven-verify.log",
+          "sha256": "5babaefbc43410c55e17df1c1da0436cd3d2aff68d10fbdb893cf96062db262f",
+          "bytes": 285800
+        }
+      ]
+    },
+    {
+      "id": "G-04",
+      "candidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+      "status": "PASSED",
+      "classification": "A",
+      "required": true,
+      "frozenPointer": "/checks/3",
+      "title": "测试完整性",
+      "scenarioIds": [],
+      "independentInput": "原测试、反例清单及新旧测试源码",
+      "independentExpected": "原断言、冻结夹具和安全边界保持；移除或跳过任一冻结负例都不能作为通过。",
+      "frozenPassCriteria": "原有断言不被削弱；新增测试验证负例、边界与实际业务效果",
+      "minimumEvidence": [
+        "测试 diff、报告",
+        "diff、失败对照、JUnit/Vitest"
+      ],
+      "method": "审查测试变化与实际正反例。",
+      "actual": "审查了基线到候选的测试差异。新场景设计了负例和边界。原样110及类型化36均实跑通过。",
+      "evidence": [
+        "target/test-diff.patch",
+        "target/maven-verify.log",
+        "target/actual-history/original/original-junit.log",
+        "target/typed-proof-current/junit.xml",
+        "target/product/replacement-controls/reverse-cases.json"
+      ],
+      "actualEnvironment": "Windows 11，独立候选检出。命令、执行目录、退出码、浏览器与 JVM 身份见所列证据。",
+      "limitation": null,
+      "evidenceSha256": [
+        {
+          "path": "target/test-diff.patch",
+          "sha256": "09d71c2eaca597e8f99e67664131dc097578cc2efc1b979900eb0ccf08d7c2eb",
+          "bytes": 54321
+        },
+        {
+          "path": "target/maven-verify.log",
+          "sha256": "5babaefbc43410c55e17df1c1da0436cd3d2aff68d10fbdb893cf96062db262f",
+          "bytes": 285800
+        },
+        {
+          "path": "target/actual-history/original/original-junit.log",
+          "sha256": "6c7fa378b91ddff56bee06b25a26847f0b7072d20c1ef51c932f2b92b2b836b6",
+          "bytes": 151285
+        },
+        {
+          "path": "target/typed-proof-current/junit.xml",
+          "sha256": "04a25666084f6661412fcdc91b6fe0455112e8eb54b8af42f3664d9fae290df4",
+          "bytes": 98263
+        },
+        {
+          "path": "target/product/replacement-controls/reverse-cases.json",
+          "sha256": "90e5193ee00037d2ed8bdd52b2e8561bbd885738cfb3915134dca7c7d28c9924",
+          "bytes": 164360
+        }
+      ]
+    },
+    {
+      "id": "G-05",
+      "candidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+      "status": "PASSED",
+      "classification": "A",
+      "required": true,
+      "frozenPointer": "/checks/4",
+      "title": "后端测试",
+      "scenarioIds": [],
+      "independentInput": "干净候选，JDK21与锁定 Maven",
+      "independentExpected": "全量 Maven verify、Spotless 真正退出0，逐方法无失败、错误及未批准跳过。",
+      "frozenPassCriteria": "全量 Maven 测试实际退出 0；无未经批准失败、跳过或未运行强制套件",
+      "minimumEvidence": [
+        "命令日志、XML",
+        "Maven日志、Surefire XML"
+      ],
+      "method": "执行实际 Maven verify。",
+      "actual": "JDK21 Maven verify 退出0。全量238项，失败、错误和跳过均0。",
+      "evidence": [
+        "target/maven-verify.json",
+        "target/maven-verify.log",
+        "target/maven-final-inventory.log"
+      ],
+      "actualEnvironment": "Windows 11，独立候选检出。命令、执行目录、退出码、浏览器与 JVM 身份见所列证据。",
+      "limitation": null,
+      "evidenceSha256": [
+        {
+          "path": "target/maven-verify.json",
+          "sha256": "71bba1cd56d7450c30ade762c34e413c13b9bfa36a0e6071c6b4c82c83198a64",
+          "bytes": 342
+        },
+        {
+          "path": "target/maven-verify.log",
+          "sha256": "5babaefbc43410c55e17df1c1da0436cd3d2aff68d10fbdb893cf96062db262f",
+          "bytes": 285800
+        },
+        {
+          "path": "target/maven-final-inventory.log",
+          "sha256": "950601ed2bbe6d6e820462504ea5cbd9ed70e14909dbd492c78a376c46c29647",
+          "bytes": 281087
+        }
+      ]
+    },
+    {
+      "id": "G-06",
+      "candidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+      "status": "PASSED",
+      "classification": "A+B",
+      "required": true,
+      "frozenPointer": "/checks/5",
+      "title": "前端测试及构建",
+      "scenarioIds": [],
+      "independentInput": "锁定前端依赖，旧导航和实测运行",
+      "independentExpected": "锁定安装、全量 Vitest、构建退出0。旧入口和运行行为通过真实页面回归。",
+      "frozenPassCriteria": "pnpm 全量测试及生产构建退出 0，保留既有页面行为",
+      "minimumEvidence": [
+        "命令日志、报告",
+        "命令、Vitest报告、Chromium截图"
+      ],
+      "method": "锁定安装后全测/build并回归旧页。",
+      "actual": "按候选 packageManager 使用 pnpm 11.25.0 和原锁文件离线安装，完整性与锁文件一致。129项测试和生产构建实跑退出0，旧浏览器入口实测。",
+      "evidence": [
+        "target/frontend-steps.json",
+        "target/install.log",
+        "target/vitest.xml",
+        "target/build.log",
+        "target/business-ux/judgements.json"
+      ],
+      "actualEnvironment": "Windows 11，独立候选检出。命令、执行目录、退出码、浏览器与 JVM 身份见所列证据。",
+      "limitation": null,
+      "evidenceSha256": [
+        {
+          "path": "target/frontend-steps.json",
+          "sha256": "1d8168c1a924e79bd64794c1459d11a6ee57ba5f8adf530f8e1408a769cb4fa2",
+          "bytes": 1473
+        },
+        {
+          "path": "target/install.log",
+          "sha256": "000459da2f6f689612bf14f0a2ea3e8aac503224b71a80f08c7165af4e94dbb5",
+          "bytes": 1119
+        },
+        {
+          "path": "target/vitest.xml",
+          "sha256": "d6aa2d7b60bb7a1a4af7c4cac59bb76ac1b78dd08f4089e178b9eec28f7d4a8f",
+          "bytes": 28849
+        },
+        {
+          "path": "target/build.log",
+          "sha256": "208e4a6a58244a1ffec40d918850df5914a891e29515a4ff30b4f81a4154e3a1",
+          "bytes": 1720
+        },
+        {
+          "path": "target/business-ux/judgements.json",
+          "sha256": "1ab1bcec05942609119f1041f2220e1376f8fdff1821abdca97e5de3aa143be9",
+          "bytes": 212
+        }
+      ]
+    },
+    {
+      "id": "G-07",
+      "candidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+      "status": "PASSED",
+      "classification": "A+B",
+      "required": true,
+      "frozenPointer": "/checks/6",
+      "title": "数据兼容",
+      "scenarioIds": [],
+      "independentInput": "空库、冻结 V16 旧库副本、失去指标定义或新字段的旧分支",
+      "independentExpected": "已有 V1～V16 不改，新增迁移顺序正确，历史仍可读和 fork，缺新增数据有明确状态。",
+      "frozenPassCriteria": "已执行 Flyway 不修改；空库、旧库升级与历史运行读取通过；阶段1不新增迁移",
+      "minimumEvidence": [
+        "迁移 diff、集成测试",
+        "迁移摘要、启动/升级、SQLite对账"
+      ],
+      "method": "使用空库和历史只读兼容夹具检验。",
+      "actual": "未修改历史迁移，新增 V17/V18。实际后端测试从空库迁移，历史 SQLite 样例重开及旧运行读取，原有历史来源和状态保留。",
+      "evidence": [
+        "target/source-scope.txt",
+        "target/legacy-compare/reopen-sqlite.log",
+        "target/typed-proof-current/state.json",
+        "target/product/four/device-7b.json"
+      ],
+      "actualEnvironment": "Windows 11，独立候选检出。命令、执行目录、退出码、浏览器与 JVM 身份见所列证据。",
+      "limitation": null,
+      "evidenceSha256": [
+        {
+          "path": "target/source-scope.txt",
+          "sha256": "e8b682e719f3f361eb1985bb5934691000d61f7537993ebcaa22fd8ee409a93d",
+          "bytes": 4210
+        },
+        {
+          "path": "target/legacy-compare/reopen-sqlite.log",
+          "sha256": "876225944dd246c26fd6f52fe14ce99f137a9f71af6e233d1ea2eefbd2c23d1c",
+          "bytes": 78
+        },
+        {
+          "path": "target/typed-proof-current/state.json",
+          "sha256": "46095c6eef2de763a78ebbca6b8ae3c8a98ee76d1548e92b15fffd17d486104d",
+          "bytes": 82564
+        },
+        {
+          "path": "target/product/four/device-7b.json",
+          "sha256": "2fb06c3a50241d8380fdc783abd0f43b646a478176b1f33a6c9df1be2de7ff8b",
+          "bytes": 84548
+        }
+      ]
+    },
+    {
+      "id": "G-08",
+      "candidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+      "status": "PASSED",
+      "classification": "A+B",
+      "required": true,
+      "frozenPointer": "/checks/7",
+      "title": "API 兼容",
+      "scenarioIds": [],
+      "independentInput": "旧客户端请求、旧冻结 JSON、事件、兼容新增字段及坏请求",
+      "independentExpected": "旧契约同义，错误码不漂移，新只读 API 不变更历史结果或数据。",
+      "frozenPassCriteria": "旧请求、响应、错误码、冻结 JSON、事件读取保持兼容或明确批准兼容扩展",
+      "minimumEvidence": [
+        "契约测试、API diff",
+        "契约测试、HTTP及输入输出"
+      ],
+      "method": "原 API 对照与新接口负例。",
+      "actual": "旧场景 HTTP 原样调用，基线与候选的兼容投影无差异。旧浏览器入口、错误响应及历史 SSE 继续可用。",
+      "evidence": [
+        "target/legacy-compare/commands.json",
+        "target/legacy-compare/comparison.json",
+        "target/legacy-browser-retry/commands.json",
+        "target/business-ux/judgements.json"
+      ],
+      "actualEnvironment": "Windows 11，独立候选检出。命令、执行目录、退出码、浏览器与 JVM 身份见所列证据。",
+      "limitation": null,
+      "evidenceSha256": [
+        {
+          "path": "target/legacy-compare/commands.json",
+          "sha256": "498c05a6f32c0eceb09fd2bd143d35d345749908eb499399185eb065f2720fb2",
+          "bytes": 1098
+        },
+        {
+          "path": "target/legacy-compare/comparison.json",
+          "sha256": "27d7cf2996a38e239de2a4742e1eb357761a95e0f9d9fe415f09b4b6397aab8d",
+          "bytes": 7836
+        },
+        {
+          "path": "target/legacy-browser-retry/commands.json",
+          "sha256": "14047a9c27df3604b79fb8a602955b171f54fce80f35c367ea60b1cbc0b39c4a",
+          "bytes": 347
+        },
+        {
+          "path": "target/business-ux/judgements.json",
+          "sha256": "1ab1bcec05942609119f1041f2220e1376f8fdff1821abdca97e5de3aa143be9",
+          "bytes": 212
+        }
+      ]
+    },
+    {
+      "id": "G-09",
+      "candidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+      "status": "PASSED",
+      "classification": "A+B",
+      "required": true,
+      "frozenPointer": "/checks/8",
+      "title": "权限与安全",
+      "scenarioIds": [],
+      "independentInput": "未授权/撤权的对象、错误角色、恶意模型表达、外部写和无效密钥配置",
+      "independentExpected": "读与写、系统与任务权限分离，推导值也不泄漏，无直接 SQL/脚本/外部写/秘密日志。",
+      "frozenPassCriteria": "模型无直接 DB/任意脚本/真实写接口；读、Action、系统执行权限独立；日志无密钥",
+      "minimumEvidence": [
+        "静态审查、越权测试",
+        "真实HTTP/SSE、前后态、日志扫描"
+      ],
+      "method": "复用权限/迟到 Action 夹具及模型输入负例。",
+      "actual": "本地 AgentScope/MCP 的工具协议实际经过候选。有／无授权、查询范围和目标证明对照，跨运行状态保留，密钥配置未入报告。",
+      "evidence": [
+        "target/product/objective/protocol-operations.json",
+        "target/product/replacement-controls/reverse-cases.json",
+        "target/sequential-history/rerun-authority/assertions.json",
+        "target/product/authorization/report-authorization.json"
+      ],
+      "actualEnvironment": "Windows 11，独立候选检出。命令、执行目录、退出码、浏览器与 JVM 身份见所列证据。",
+      "limitation": null,
+      "evidenceSha256": [
+        {
+          "path": "target/product/objective/protocol-operations.json",
+          "sha256": "f29dd8a0b21d0b70a99d9dbd2365b0198067f66f9c81d01c40318d0c1a771706",
+          "bytes": 10328
+        },
+        {
+          "path": "target/product/replacement-controls/reverse-cases.json",
+          "sha256": "90e5193ee00037d2ed8bdd52b2e8561bbd885738cfb3915134dca7c7d28c9924",
+          "bytes": 164360
+        },
+        {
+          "path": "target/sequential-history/rerun-authority/assertions.json",
+          "sha256": "2ba575a6668dc1d7b32cb8e1392608ebf6853f43565a6980a4d6abb4f035da31",
+          "bytes": 1361
+        },
+        {
+          "path": "target/product/authorization/report-authorization.json",
+          "sha256": "d2d333d48d1b9a643f2f35361b378c3c3db73e7194c0199c03a9907e1305de52",
+          "bytes": 27309
+        }
+      ]
+    },
+    {
+      "id": "G-10",
+      "candidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+      "status": "PASSED",
+      "classification": "A+B",
+      "required": true,
+      "frozenPointer": "/checks/9",
+      "title": "状态一致",
+      "scenarioIds": [],
+      "independentInput": "同一幂等键重试、错版本、事务中断、回放/重启",
+      "independentExpected": "状态、事件、收据和版本原子一致；拒绝不写、只读不触发推演，恢复不二次提交。",
+      "frozenPassCriteria": "原子提交、拒绝不改状态、版本冲突及幂等；回放无副作用",
+      "minimumEvidence": [
+        "集成测试、状态/事件对比",
+        "事件、SQLite、Action收据"
+      ],
+      "method": "跑事务恢复及历史只读对照。",
+      "actual": "实际授权提交、旧版本／重复／越权拒绝、SQLite 跨 JVM 态、历史查询净零写入，以收据和事件逐项核对。",
+      "evidence": [
+        "target/independent-four-reconciliation.json",
+        "target/product/four/device-7b.json",
+        "target/stage6-late-action.log",
+        "target/product/authorization/report-authorization.json"
+      ],
+      "actualEnvironment": "Windows 11，独立候选检出。命令、执行目录、退出码、浏览器与 JVM 身份见所列证据。",
+      "limitation": null,
+      "evidenceSha256": [
+        {
+          "path": "target/independent-four-reconciliation.json",
+          "sha256": "86a3b91e90ebb719af83b38d193233863897cc8e55c909d92abe1df54af48937",
+          "bytes": 430193
+        },
+        {
+          "path": "target/product/four/device-7b.json",
+          "sha256": "2fb06c3a50241d8380fdc783abd0f43b646a478176b1f33a6c9df1be2de7ff8b",
+          "bytes": 84548
+        },
+        {
+          "path": "target/stage6-late-action.log",
+          "sha256": "5520fbc0e9e6b431104ea3614d720ca1e3489660263800ceb69370f37f0ae7ef",
+          "bytes": 15881
+        },
+        {
+          "path": "target/product/authorization/report-authorization.json",
+          "sha256": "d2d333d48d1b9a643f2f35361b378c3c3db73e7194c0199c03a9907e1305de52",
+          "bytes": 27309
+        }
+      ]
+    },
+    {
+      "id": "G-11",
+      "candidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+      "status": "BLOCKED",
+      "classification": "A+B",
+      "required": true,
+      "frozenPointer": "/checks/10",
+      "title": "现有业务回归",
+      "scenarioIds": [],
+      "independentInput": "原银行、信息、设备、分支、控制和 SSE 夹具",
+      "independentExpected": "原业务结果、权限、资金、终止和界面保持，历史原样/类型化和受影响正反例实跑。",
+      "frozenPassCriteria": "银行与信息场景、人工干预、停止恢复、分支、目标报告和 SSE 保持应有行为",
+      "minimumEvidence": [
+        "固定 fixture、测试输出",
+        "历史报告、业务收据和浏览器"
+      ],
+      "method": "原样夹具、定向业务及工作台回归。",
+      "actual": "银行、路径、人工干预、分支、恢复和 SSE 已有候选实跑。按原冻结映射仍有历史关联或变体未取得充足证据。",
+      "evidence": [
+        "target/maven-verify.log",
+        "target/independent-four-reconciliation.json",
+        "target/historical-browser-raw.log",
+        "target/stage61-restore/restart-crosscheck.json"
+      ],
+      "actualEnvironment": "Windows 11，独立候选检出。命令、执行目录、退出码、浏览器与 JVM 身份见所列证据。",
+      "limitation": "按累计明细，有13条历史关联、4个冻结变体未获得对应冻结断言充分证据。",
+      "evidenceSha256": [
+        {
+          "path": "target/maven-verify.log",
+          "sha256": "5babaefbc43410c55e17df1c1da0436cd3d2aff68d10fbdb893cf96062db262f",
+          "bytes": 285800
+        },
+        {
+          "path": "target/independent-four-reconciliation.json",
+          "sha256": "86a3b91e90ebb719af83b38d193233863897cc8e55c909d92abe1df54af48937",
+          "bytes": 430193
+        },
+        {
+          "path": "target/historical-browser-raw.log",
+          "sha256": "4e03587f4f951f995eff83daafdd5528ed00e7e285c16b31f425fbfd5004821a",
+          "bytes": 584
+        },
+        {
+          "path": "target/stage61-restore/restart-crosscheck.json",
+          "sha256": "4b041140e9db47a5e7df4c0e4fa61fb5307d64c6f43d1aaab692415676dbfad2",
+          "bytes": 127082
+        }
+      ]
+    },
+    {
+      "id": "G-12",
+      "candidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+      "status": "PASSED",
+      "classification": "A+B",
+      "required": true,
+      "frozenPointer": "/checks/11",
+      "title": "工程规范",
+      "scenarioIds": [],
+      "independentInput": "变更源码及两视口、中英和键盘实际工作台",
+      "independentExpected": "符合现有规范、正确错误状态、业务和技术视角一致。",
+      "frozenPassCriteria": "注释、@author、命名、SQL、双语、错误反馈符合 AGENTS.md 和编码规范",
+      "minimumEvidence": [
+        "diff、UI 检查",
+        "源码 diff、真实操作与截图"
+      ],
+      "method": "静态规范审查和真实 Chromium。",
+      "actual": "Spotless 退出0。抽查新增 Java、迁移、界面文案，双语及异常恢复经实际 Chromium 验证。",
+      "evidence": [
+        "target/spotless.json",
+        "target/spotless.log",
+        "target/source-scope.txt",
+        "target/business-ux/judgements.json"
+      ],
+      "actualEnvironment": "Windows 11，独立候选检出。命令、执行目录、退出码、浏览器与 JVM 身份见所列证据。",
+      "limitation": null,
+      "evidenceSha256": [
+        {
+          "path": "target/spotless.json",
+          "sha256": "8e64503cf55b9870e65214e3bc80ef3d47aaec75b3e6c6b9bb9c70773b237765",
+          "bytes": 346
+        },
+        {
+          "path": "target/spotless.log",
+          "sha256": "84ae9571f288171c38b49b99284fe46a2f51860eaf022ad562a7729c2ae76a3d",
+          "bytes": 3433
+        },
+        {
+          "path": "target/source-scope.txt",
+          "sha256": "e8b682e719f3f361eb1985bb5934691000d61f7537993ebcaa22fd8ee409a93d",
+          "bytes": 4210
+        },
+        {
+          "path": "target/business-ux/judgements.json",
+          "sha256": "1ab1bcec05942609119f1041f2220e1376f8fdff1821abdca97e5de3aa143be9",
+          "bytes": 212
+        }
+      ]
+    },
+    {
+      "id": "G-13",
+      "candidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+      "status": "PASSED",
+      "classification": "A",
+      "required": true,
+      "frozenPointer": "/checks/12",
+      "title": "交付与可追溯",
+      "scenarioIds": [],
+      "independentInput": "实际候选、清册、映射、证据索引及未执行项",
+      "independentExpected": "范围、限制、回滚点、SHA和结果对应，私有敏感证据不上库，无未说明生成文件。",
+      "frozenPassCriteria": "文档、变更、限制、回滚点、测试和候选 SHA 一致；无敏感或生成文件提交",
+      "minimumEvidence": [
+        "文档、git 状态、证据索引",
+        "候选、复现计划、证据摘要"
+      ],
+      "method": "逐路径和 SHA 校验可追溯性。",
+      "actual": "冻结、回退基线、登记与工作树身份可追溯。候选与交接差异和独立证据索引保存在本轮。",
+      "evidence": [
+        "target/input-audit.json",
+        "target/source-scope.txt",
+        "target/historical-source-audit.json"
+      ],
+      "actualEnvironment": "Windows 11，独立候选检出。命令、执行目录、退出码、浏览器与 JVM 身份见所列证据。",
+      "limitation": null,
+      "evidenceSha256": [
+        {
+          "path": "target/input-audit.json",
+          "sha256": "30eacc260d781bb7548511db7cc2e4d07ff5ff0347948af5c94fd6be8e5fc115",
+          "bytes": 16984
+        },
+        {
+          "path": "target/source-scope.txt",
+          "sha256": "e8b682e719f3f361eb1985bb5934691000d61f7537993ebcaa22fd8ee409a93d",
+          "bytes": 4210
+        },
+        {
+          "path": "target/historical-source-audit.json",
+          "sha256": "e36df7e35c55c3d7c22440e8fd3d676958ef89f8b213a5a85106fee66fee65b3",
+          "bytes": 2014
+        }
+      ]
+    },
+    {
+      "id": "S7-01",
+      "candidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+      "status": "PASSED",
+      "classification": "A",
+      "required": true,
+      "frozenPointer": "/checks/13",
+      "title": null,
+      "scenarioIds": [
+        "CEL"
+      ],
+      "independentInput": {
+        "guideIndependentTest": "CEL 条件全部满足、部分不满足、非法表达式、空条件",
+        "supplementalIndependentInput": "将条件分别校验为全真、一真一假、非法、空条件；同一图状态重复读取。"
+      },
+      "independentExpected": "分别为 SUCCEEDED、FAILED、ERROR、NO_CONDITIONS；运行终了和文字证明状态仍可不同。",
+      "frozenPassCriteria": "分别输出 SUCCEEDED/FAILED/ERROR/NO_CONDITIONS 或兼容等价码；与运行状态、文字回答分开",
+      "minimumEvidence": [
+        "Surefire与实测旧outcome",
+        "Candidate-bound artifacts that demonstrate every independent input and frozen criterion."
+      ],
+      "method": "Independent automated or static verification with numeric and negative controls.",
+      "actual": "旧 CEL/Outcome 与文字证明独立。原样的成功、失败、错误、无条件控制，与无条件设备两支的实际 Outcome 交叉核对。",
+      "evidence": [
+        "target/original-junit/TEST-com.trs.studio.ReviewerStage3EvaluationTest.xml",
+        "target/junit/bootstart/TEST-com.trs.studio.Stage7EvaluationIntegrationTest.xml",
+        "target/product/four/device-7b.json"
+      ],
+      "actualEnvironment": "Windows 11，独立候选检出。命令、执行目录、退出码、浏览器与 JVM 身份见所列证据。",
+      "limitation": null,
+      "evidenceSha256": [
+        {
+          "path": "target/original-junit/TEST-com.trs.studio.ReviewerStage3EvaluationTest.xml",
+          "sha256": "8b7a6968180f95efb8f03c8717604992911806200995f439b89fa603425f5521",
+          "bytes": 43355
+        },
+        {
+          "path": "target/junit/bootstart/TEST-com.trs.studio.Stage7EvaluationIntegrationTest.xml",
+          "sha256": "1c1c8afc544a7775a474d5afae87acf44f832f470f9a3fb77975600adc1f719a",
+          "bytes": 42795
+        },
+        {
+          "path": "target/product/four/device-7b.json",
+          "sha256": "2fb06c3a50241d8380fdc783abd0f43b646a478176b1f33a6c9df1be2de7ff8b",
+          "bytes": 84548
+        }
+      ]
+    },
+    {
+      "id": "S7-02",
+      "candidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+      "status": "PASSED",
+      "classification": "A+B",
+      "required": true,
+      "frozenPointer": "/checks/14",
+      "title": null,
+      "scenarioIds": [
+        "BANK"
+      ],
+      "independentInput": {
+        "guideIndependentTest": "两个同币种账户与一个不同币种账户；独立复算余额与守恒",
+        "supplementalIndependentInput": "CNY 10001/19999 和 USD 5000 最小单位；合法 CNY 从甲到乙一分；尝试异币种。"
+      },
+      "independentExpected": "CNY 10000/20000、总30000，USD 5000不变；异币种不写，收据唯一，风险评分不混加。",
+      "frozenPassCriteria": "按币种分组，不将异币种金额或风险评分直接相加",
+      "minimumEvidence": [
+        "前后余额、DB、实际Action收据",
+        "Candidate-bound artifacts that demonstrate every independent input and frozen criterion."
+      ],
+      "method": "Independent assertions plus real GASS isolated runtime and applicable Chromium/HTTP interaction, cross-checked with persisted original events, state or receipts.",
+      "actual": "SQLite 独立按币种及最小货币单位对账。CNY 转 1 分，USD 转 225 个最小单位，两组资金分别守恒，实际 Action 收据可追溯。",
+      "evidence": [
+        "target/product/four/business-reports.json",
+        "target/independent-four-reconciliation.json",
+        "target/four-1440/06-bank-business.json"
+      ],
+      "actualEnvironment": "Windows 11，独立候选检出。命令、执行目录、退出码、浏览器与 JVM 身份见所列证据。",
+      "limitation": null,
+      "evidenceSha256": [
+        {
+          "path": "target/product/four/business-reports.json",
+          "sha256": "f69a7f8873d38406430e7e957700127fe698017223a57fbf7791c953b66b2f4c",
+          "bytes": 170998
+        },
+        {
+          "path": "target/independent-four-reconciliation.json",
+          "sha256": "86a3b91e90ebb719af83b38d193233863897cc8e55c909d92abe1df54af48937",
+          "bytes": 430193
+        },
+        {
+          "path": "target/four-1440/06-bank-business.json",
+          "sha256": "f6acb2a715105542fdf2b0d5919c88ef1418ea3824485a0dbb7c41ee293538a5",
+          "bytes": 821
+        }
+      ]
+    },
+    {
+      "id": "S7-03",
+      "candidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+      "status": "PASSED",
+      "classification": "A",
+      "required": true,
+      "frozenPointer": "/checks/15",
+      "title": null,
+      "scenarioIds": [
+        "AGG"
+      ],
+      "independentInput": {
+        "guideIndependentTest": "固定数据测试 COUNT/SUM/AVG/MAX/RATIO，缺值与零分母",
+        "supplementalIndependentInput": "以 [2,4,6] 测全聚合，独立测缺值、零分母、非法表达式。"
+      },
+      "independentExpected": "COUNT 3，SUM 12，AVG 4，MAX 6，RATIO 2/6 按批准精度 0.3333；缺失 UNKNOWN，零除 UNDEFINED，非法 ERROR。",
+      "frozenPassCriteria": "指标、单位、聚合及缺失策略与定义一致；不把未知当0；非法表达式有错误",
+      "minimumEvidence": [
+        "独立数值表、JUnit、单位",
+        "Candidate-bound artifacts that demonstrate every independent input and frozen criterion."
+      ],
+      "method": "Independent automated or static verification with numeric and negative controls.",
+      "actual": "实际聚合和异常条件测试按定义核对数值、单位、缺失及表达式。金额保留十进制定点精度。",
+      "evidence": [
+        "target/junit/bootstart/TEST-com.trs.studio.Stage7MetricTest.xml",
+        "target/metric-independent-recompute.json",
+        "target/independent-four-reconciliation.json"
+      ],
+      "actualEnvironment": "Windows 11，独立候选检出。命令、执行目录、退出码、浏览器与 JVM 身份见所列证据。",
+      "limitation": null,
+      "evidenceSha256": [
+        {
+          "path": "target/junit/bootstart/TEST-com.trs.studio.Stage7MetricTest.xml",
+          "sha256": "31588686414583f4aac4092797b8b68aa894c8d5f3e50cf785f84a2fbec9a28d",
+          "bytes": 43040
+        },
+        {
+          "path": "target/metric-independent-recompute.json",
+          "sha256": "8ca0d5ea9cb97f20a99739c369d403b007c23eec6dd42c8ae36f6389f5294f0f",
+          "bytes": 1121
+        },
+        {
+          "path": "target/independent-four-reconciliation.json",
+          "sha256": "86a3b91e90ebb719af83b38d193233863897cc8e55c909d92abe1df54af48937",
+          "bytes": 430193
+        }
+      ]
+    },
+    {
+      "id": "S7-04",
+      "candidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+      "status": "PASSED",
+      "classification": "A+B",
+      "required": true,
+      "frozenPointer": "/checks/16",
+      "title": null,
+      "scenarioIds": [
+        "IMPORT",
+        "DEVICE"
+      ],
+      "independentInput": {
+        "guideIndependentTest": "使用阶段5固定导入 fixture，并追加合法 Action",
+        "supplementalIndependentInput": "复用阶段5保护夹具并追加合法Action。以可比的可加指标校验 100→150(导入)→140(业务)。"
+      },
+      "independentExpected": "importDelta +50，actionDelta -10；领域守恒和新增范围独立，潜在可达不进入已影响。非线性或原因无法证实时不硬拆。",
+      "frozenPassCriteria": "importDelta/actionDelta 分开，守恒与范围扩展独立；潜在关联不计为实际模拟影响",
+      "minimumEvidence": [
+        "来源、前后态、版本和收据",
+        "Candidate-bound artifacts that demonstrate every independent input and frozen criterion."
+      ],
+      "method": "Independent assertions plus real GASS isolated runtime and applicable Chromium/HTTP interaction, cross-checked with persisted original events, state or receipts.",
+      "actual": "导入与实际 Action 的版本、来源及收据分别记录。原场景拒绝覆盖 SIMULATED，潜在关联没有计作传播。",
+      "evidence": [
+        "target/typed-proof-current/state.json",
+        "target/product/stage61-runtime/device-http-sqlite.json",
+        "target/independent-four-reconciliation.json",
+        "target/junit/bootstart/TEST-com.trs.studio.Stage7MetricTest.xml"
+      ],
+      "actualEnvironment": "Windows 11，独立候选检出。命令、执行目录、退出码、浏览器与 JVM 身份见所列证据。",
+      "limitation": null,
+      "evidenceSha256": [
+        {
+          "path": "target/typed-proof-current/state.json",
+          "sha256": "46095c6eef2de763a78ebbca6b8ae3c8a98ee76d1548e92b15fffd17d486104d",
+          "bytes": 82564
+        },
+        {
+          "path": "target/product/stage61-runtime/device-http-sqlite.json",
+          "sha256": "80feb9c4be8cdb761e1342f61516fff5c9c96c85e6e1c48eb95112be6246a7c4",
+          "bytes": 272343
+        },
+        {
+          "path": "target/independent-four-reconciliation.json",
+          "sha256": "86a3b91e90ebb719af83b38d193233863897cc8e55c909d92abe1df54af48937",
+          "bytes": 430193
+        },
+        {
+          "path": "target/junit/bootstart/TEST-com.trs.studio.Stage7MetricTest.xml",
+          "sha256": "31588686414583f4aac4092797b8b68aa894c8d5f3e50cf785f84a2fbec9a28d",
+          "bytes": 43040
+        }
+      ]
+    },
+    {
+      "id": "S7-05",
+      "candidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+      "status": "PASSED",
+      "classification": "A+B",
+      "required": true,
+      "frozenPointer": "/checks/17",
+      "title": null,
+      "scenarioIds": [
+        "DEVICE"
+      ],
+      "independentInput": {
+        "guideIndependentTest": "同冻结基线，设备有备用与无备用两个干预分支",
+        "supplementalIndependentInput": "选择共同 T1/v3 切点与 T3，唯一批准激活 D 的分支对照未激活。"
+      },
+      "independentExpected": "对照 C 停机、干预 C 恢复，A/B 仍故障、E 不变。报告列模型假设、实际直接/衍生因果及相同评价点。",
+      "frozenPassCriteria": "可独立复算直接/衍生影响及差异；报告注明模型假设与评价范围",
+      "minimumEvidence": [
+        "双历史、收据和比较接口",
+        "Candidate-bound artifacts that demonstrate every independent input and frozen criterion."
+      ],
+      "method": "Independent assertions plus real GASS isolated runtime and applicable Chromium/HTTP interaction, cross-checked with persisted original events, state or receipts.",
+      "actual": "真实共同切点设备双支的唯一收据、状态和因果关系已对账。流程C恢复与切点存量影响分开，报告带评价范围及适用限制。",
+      "evidence": [
+        "target/product/four/device-7b.json",
+        "target/independent-four-reconciliation.json",
+        "target/four-1920/judgements.json",
+        "target/device-comparison-locate/02-locate-zoom-and-readonly.json"
+      ],
+      "actualEnvironment": "Windows 11，独立候选检出。命令、执行目录、退出码、浏览器与 JVM 身份见所列证据。",
+      "limitation": null,
+      "evidenceSha256": [
+        {
+          "path": "target/product/four/device-7b.json",
+          "sha256": "2fb06c3a50241d8380fdc783abd0f43b646a478176b1f33a6c9df1be2de7ff8b",
+          "bytes": 84548
+        },
+        {
+          "path": "target/independent-four-reconciliation.json",
+          "sha256": "86a3b91e90ebb719af83b38d193233863897cc8e55c909d92abe1df54af48937",
+          "bytes": 430193
+        },
+        {
+          "path": "target/four-1920/judgements.json",
+          "sha256": "6ff090c593141bf44c1c14c0daddd6393b25788a7f50652fd5637f95d5452c2c",
+          "bytes": 332
+        },
+        {
+          "path": "target/device-comparison-locate/02-locate-zoom-and-readonly.json",
+          "sha256": "ad0dab624ced2946241ca454686d6f990b49e5089338da68ef800359652593cc",
+          "bytes": 283
+        }
+      ]
+    },
+    {
+      "id": "S7-06",
+      "candidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+      "status": "PASSED",
+      "classification": "A+B",
+      "required": true,
+      "frozenPointer": "/checks/18",
+      "title": null,
+      "scenarioIds": [
+        "DEVICE",
+        "COMPARABLE"
+      ],
+      "independentInput": {
+        "guideIndependentTest": "两分支引入不同外部数据或冻结规则版本不一致",
+        "supplementalIndependentInput": "比较已导入与 pre-import 分支；只改冻结规则版本做第二负例。"
+      },
+      "independentExpected": "明确列外部知识或规则不一致。只读可展示现有对照值，不能生成纯干预改善或比例。",
+      "frozenPassCriteria": "明确不可比或要求统一基线；不输出无依据干预改善百分比",
+      "minimumEvidence": [
+        "两侧坐标、修订、覆盖和比较UI",
+        "Candidate-bound artifacts that demonstrate every independent input and frozen criterion."
+      ],
+      "method": "Independent assertions plus real GASS isolated runtime and applicable Chromium/HTTP interaction, cross-checked with persisted original events, state or receipts.",
+      "actual": "真业务双支对比，另构造知识、权限、规则和时点对照。不可比结果不返回无依据改善量。旧无条件不代表成功。",
+      "evidence": [
+        "target/product/comparison/comparison-controls.json",
+        "target/junit/bootstart/TEST-com.trs.studio.SchemeEffectsTest.xml",
+        "target/four-1440/judgements.json"
+      ],
+      "actualEnvironment": "Windows 11，独立候选检出。命令、执行目录、退出码、浏览器与 JVM 身份见所列证据。",
+      "limitation": null,
+      "evidenceSha256": [
+        {
+          "path": "target/product/comparison/comparison-controls.json",
+          "sha256": "566c076d083bc0678768bac0e05bc1b59943fc56429634c8d1f3419001e18b18",
+          "bytes": 9454
+        },
+        {
+          "path": "target/junit/bootstart/TEST-com.trs.studio.SchemeEffectsTest.xml",
+          "sha256": "22b1ca97e99ec19f19d2bb5ef1ca0e9fee20d07d1b2453ac38f6fc8c66c9d75e",
+          "bytes": 42879
+        },
+        {
+          "path": "target/four-1440/judgements.json",
+          "sha256": "6ff090c593141bf44c1c14c0daddd6393b25788a7f50652fd5637f95d5452c2c",
+          "bytes": 332
+        }
+      ]
+    },
+    {
+      "id": "S7-07",
+      "candidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+      "status": "PASSED",
+      "classification": "A+B",
+      "required": true,
+      "frozenPointer": "/checks/19",
+      "title": null,
+      "scenarioIds": [
+        "STOP"
+      ],
+      "independentInput": {
+        "guideIndependentTest": "终止于预算、horizon、队列静止、未完成目标等情形",
+        "supplementalIndependentInput": "预算已耗尽、到 horizon、队列静止、目标未完成及评价点未到。"
+      },
+      "independentExpected": "每个停止理由独立可查；保留未处理事件与限制，未到评价点 NOT_REACHED，业务结果不以 COMPLETED 代替。",
+      "frozenPassCriteria": "指标报告说明终止原因、未处理事件、评价时点和覆盖限制",
+      "minimumEvidence": [
+        "实际运行状态、队列、时间和评估",
+        "Candidate-bound artifacts that demonstrate every independent input and frozen criterion."
+      ],
+      "method": "Independent assertions plus real GASS isolated runtime and applicable Chromium/HTTP interaction, cross-checked with persisted original events, state or receipts.",
+      "actual": "冻结评价时点、运行状态、未处理事件和中止／不足覆盖由实际队列、停止恢复和业务报告测试核对。",
+      "evidence": [
+        "target/product/four/propagation-7b.json",
+        "target/product/stage61-control-auth/controls-done.json",
+        "target/junit/bootstart/TEST-com.trs.studio.Stage7BusinessReportTest.xml",
+        "target/original-junit/TEST-com.trs.studio.ReviewerStage3TerminationFlowTest.xml"
+      ],
+      "actualEnvironment": "Windows 11，独立候选检出。命令、执行目录、退出码、浏览器与 JVM 身份见所列证据。",
+      "limitation": null,
+      "evidenceSha256": [
+        {
+          "path": "target/product/four/propagation-7b.json",
+          "sha256": "23991870bffe6c9b3c6b7d5d5fa1cde6b0464806e97ad6b983fcbdcc129769af",
+          "bytes": 301067
+        },
+        {
+          "path": "target/product/stage61-control-auth/controls-done.json",
+          "sha256": "f18d7bba38559fe5c37e41905206ef9ccc0a5edb3c37983296b2f5bb1a71c377",
+          "bytes": 37278
+        },
+        {
+          "path": "target/junit/bootstart/TEST-com.trs.studio.Stage7BusinessReportTest.xml",
+          "sha256": "242b276c38a735ea8f1d32569445915cad740aaef0b09580e9331ce9c4c97843",
+          "bytes": 42932
+        },
+        {
+          "path": "target/original-junit/TEST-com.trs.studio.ReviewerStage3TerminationFlowTest.xml",
+          "sha256": "bbb751a6f089de97b70fcf8d17a9225a22ccfa75fbb5514fe81a599f45889904",
+          "bytes": 43310
+        }
+      ]
+    },
+    {
+      "id": "S7-08",
+      "candidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+      "status": "PASSED",
+      "classification": "A+B",
+      "required": true,
+      "frozenPointer": "/checks/20",
+      "title": null,
+      "scenarioIds": [
+        "PROPAGATION"
+      ],
+      "independentInput": {
+        "guideIndependentTest": "相同冻结输入及已记录行动序列执行两次；离线回放",
+        "supplementalIndependentInput": "固定冻结输入和记录的行动序列独立执行两次及离线回放。"
+      },
+      "independentExpected": "相同业务/时间/指标结果；随机身份不参与业务相等比较。离线不调用模型、Provider或Action，不声称外部模型重跑可重现。",
+      "frozenPassCriteria": "确定性机制结果一致；回放不调用 LLM/外部源；真实 LLM 重新运行不承诺复现",
+      "minimumEvidence": [
+        "双事件账本、独立值、调用计数",
+        "Candidate-bound artifacts that demonstrate every independent input and frozen criterion."
+      ],
+      "method": "Independent assertions plus real GASS isolated runtime and applicable Chromium/HTTP interaction, cross-checked with persisted original events, state or receipts.",
+      "actual": "真实传播对照及回放保留确定性状态和账本。历史读取前后事件、Action 及模型/Provider 调用对照为零副作用。没有声称真实外部模型可复现。",
+      "evidence": [
+        "target/product/four/propagation-7b.json",
+        "target/product/authorization/report-authorization.json",
+        "target/independent-four-reconciliation.json"
+      ],
+      "actualEnvironment": "Windows 11，独立候选检出。命令、执行目录、退出码、浏览器与 JVM 身份见所列证据。",
+      "limitation": null,
+      "evidenceSha256": [
+        {
+          "path": "target/product/four/propagation-7b.json",
+          "sha256": "23991870bffe6c9b3c6b7d5d5fa1cde6b0464806e97ad6b983fcbdcc129769af",
+          "bytes": 301067
+        },
+        {
+          "path": "target/product/authorization/report-authorization.json",
+          "sha256": "d2d333d48d1b9a643f2f35361b378c3c3db73e7194c0199c03a9907e1305de52",
+          "bytes": 27309
+        },
+        {
+          "path": "target/independent-four-reconciliation.json",
+          "sha256": "86a3b91e90ebb719af83b38d193233863897cc8e55c909d92abe1df54af48937",
+          "bytes": 430193
+        }
+      ]
+    },
+    {
+      "id": "S7-09",
+      "candidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+      "status": "PASSED",
+      "classification": "A+B",
+      "required": true,
+      "frozenPointer": "/checks/21",
+      "title": null,
+      "scenarioIds": [
+        "REVISIONS"
+      ],
+      "independentInput": {
+        "guideIndependentTest": "修改目标条件、指标定义或模型配置后查看旧运行",
+        "supplementalIndependentInput": "保存原运行，然后修订目标条件、指标或模型，执行新运行并重启。"
+      },
+      "independentExpected": "历史仍显示原输入和定义版本、来源与评价。缺旧定义明确不足，禁止用新定义静默改写。",
+      "frozenPassCriteria": "冻结定义与来源正确，原评价/证据不被新配置覆盖",
+      "minimumEvidence": [
+        "冻结JSON、重启前后和报告",
+        "Candidate-bound artifacts that demonstrate every independent input and frozen criterion."
+      ],
+      "method": "Independent assertions plus real GASS isolated runtime and applicable Chromium/HTTP interaction, cross-checked with persisted original events, state or receipts.",
+      "actual": "实际冻结指标、旧定义与历史快照在候选测试和真实双 JVM 同库重开后可读，原记录保留。",
+      "evidence": [
+        "target/junit/bootstart/TEST-com.trs.studio.Stage7EvaluationIntegrationTest.xml",
+        "target/product/four/device-7b.json",
+        "target/stage61-restore/restart-crosscheck.json"
+      ],
+      "actualEnvironment": "Windows 11，独立候选检出。命令、执行目录、退出码、浏览器与 JVM 身份见所列证据。",
+      "limitation": null,
+      "evidenceSha256": [
+        {
+          "path": "target/junit/bootstart/TEST-com.trs.studio.Stage7EvaluationIntegrationTest.xml",
+          "sha256": "1c1c8afc544a7775a474d5afae87acf44f832f470f9a3fb77975600adc1f719a",
+          "bytes": 42795
+        },
+        {
+          "path": "target/product/four/device-7b.json",
+          "sha256": "2fb06c3a50241d8380fdc783abd0f43b646a478176b1f33a6c9df1be2de7ff8b",
+          "bytes": 84548
+        },
+        {
+          "path": "target/stage61-restore/restart-crosscheck.json",
+          "sha256": "4b041140e9db47a5e7df4c0e4fa61fb5307d64c6f43d1aaab692415676dbfad2",
+          "bytes": 127082
+        }
+      ]
+    },
+    {
+      "id": "S7-10",
+      "candidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+      "status": "PASSED",
+      "classification": "A+B",
+      "required": true,
+      "frozenPointer": "/checks/22",
+      "title": null,
+      "scenarioIds": [
+        "PATH",
+        "CEL"
+      ],
+      "independentInput": {
+        "guideIndependentTest": "固定目标契约，合法但与目标无关证据、UNKNOWN覆盖、过期观测时间；独立复算指标",
+        "supplementalIndependentInput": "交叉提交与目标无关证据、UNKNOWN全图、过期时点，独立复算合法指标。"
+      },
+      "independentExpected": "原 ObjectiveProof 拒绝不足证据且不产生完成事件；CEL/指标结果及位置分别显示，未知不计0，授权局部任务可正常完成。",
+      "frozenPassCriteria": "文字证明与 CEL/指标评价分别处理；结论、范围、单位、来源、时点可核查；未知不当0",
+      "minimumEvidence": [
+        "原反例、证明、事件、快照",
+        "Candidate-bound artifacts that demonstrate every independent input and frozen criterion."
+      ],
+      "method": "Independent assertions plus real GASS isolated runtime and applicable Chromium/HTTP interaction, cross-checked with persisted original events, state or receipts.",
+      "actual": "真实路径研判无需业务成功判据，实际查询的 ObjectiveProof、起止域、深度与范围核对。旧 CEL 结果和未知指标分别处理。",
+      "evidence": [
+        "target/browser-language/judgements.json",
+        "target/four-1920/judgements.json",
+        "target/typed-proof-current/state.json",
+        "target/metric-independent-recompute.json"
+      ],
+      "actualEnvironment": "Windows 11，独立候选检出。命令、执行目录、退出码、浏览器与 JVM 身份见所列证据。",
+      "limitation": null,
+      "evidenceSha256": [
+        {
+          "path": "target/browser-language/judgements.json",
+          "sha256": "c0e97c318a0e9ca554f83a1769031887a9270d2956878657f35828d0659118aa",
+          "bytes": 392
+        },
+        {
+          "path": "target/four-1920/judgements.json",
+          "sha256": "6ff090c593141bf44c1c14c0daddd6393b25788a7f50652fd5637f95d5452c2c",
+          "bytes": 332
+        },
+        {
+          "path": "target/typed-proof-current/state.json",
+          "sha256": "46095c6eef2de763a78ebbca6b8ae3c8a98ee76d1548e92b15fffd17d486104d",
+          "bytes": 82564
+        },
+        {
+          "path": "target/metric-independent-recompute.json",
+          "sha256": "8ca0d5ea9cb97f20a99739c369d403b007c23eec6dd42c8ae36f6389f5294f0f",
+          "bytes": 1121
+        }
+      ]
+    },
+    {
+      "id": "S7-11",
+      "candidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+      "status": "PASSED",
+      "classification": "A+B",
+      "required": true,
+      "frozenPointer": "/checks/23",
+      "title": null,
+      "scenarioIds": [
+        "COMPARABLE"
+      ],
+      "independentInput": {
+        "guideIndependentTest": "比较契约/规则/覆盖或评价时点不同的分支及同冻结基线正向对照",
+        "supplementalIndependentInput": "同一父切点正例，对契约、规则、覆盖、权限、时点分别构造反例。"
+      },
+      "independentExpected": "正例与独立手算相符；负例理由可查，无无依据收益或因果断言。不同图谱版本可在同真实评价点比较。",
+      "frozenPassCriteria": "不可比原因可查，不宣称无依据的干预改善；相同基线计算结果与独立复算一致",
+      "minimumEvidence": [
+        "冻结指纹、两侧真实快照",
+        "Candidate-bound artifacts that demonstrate every independent input and frozen criterion."
+      ],
+      "method": "Independent assertions plus real GASS isolated runtime and applicable Chromium/HTTP interaction, cross-checked with persisted original events, state or receipts.",
+      "actual": "实际共享切点方案与权限／覆盖／规则／目标／时点不一致对照。指标按原始快照独立复算，错误比较不产生可比改善。",
+      "evidence": [
+        "target/product/comparison/comparison-controls.json",
+        "target/product/four/device-7b.json",
+        "target/independent-four-reconciliation.json",
+        "target/junit/bootstart/TEST-com.trs.studio.SchemeEffectsTest.xml"
+      ],
+      "actualEnvironment": "Windows 11，独立候选检出。命令、执行目录、退出码、浏览器与 JVM 身份见所列证据。",
+      "limitation": null,
+      "evidenceSha256": [
+        {
+          "path": "target/product/comparison/comparison-controls.json",
+          "sha256": "566c076d083bc0678768bac0e05bc1b59943fc56429634c8d1f3419001e18b18",
+          "bytes": 9454
+        },
+        {
+          "path": "target/product/four/device-7b.json",
+          "sha256": "2fb06c3a50241d8380fdc783abd0f43b646a478176b1f33a6c9df1be2de7ff8b",
+          "bytes": 84548
+        },
+        {
+          "path": "target/independent-four-reconciliation.json",
+          "sha256": "86a3b91e90ebb719af83b38d193233863897cc8e55c909d92abe1df54af48937",
+          "bytes": 430193
+        },
+        {
+          "path": "target/junit/bootstart/TEST-com.trs.studio.SchemeEffectsTest.xml",
+          "sha256": "22b1ca97e99ec19f19d2bb5ef1ca0e9fee20d07d1b2453ac38f6fc8c66c9d75e",
+          "bytes": 42879
+        }
+      ]
+    },
+    {
+      "id": "S7-12",
+      "candidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+      "status": "PASSED",
+      "classification": "A+B",
+      "required": true,
+      "frozenPointer": "/checks/24",
+      "title": null,
+      "scenarioIds": [
+        "SERVICES"
+      ],
+      "independentInput": {
+        "guideIndependentTest": "检查真实业务验证里程碑、领域假设/参数及有无校准证据",
+        "supplementalIndependentInput": "登记 Mock/SDK/本地MCP证据和领域假设；仅在获批后执行真实外部服务或校准。"
+      },
+      "independentExpected": "报告区分真实已执行、未执行、限制、程序验证和未校准，按冻结要求检查额外准入，无现实预测准确率宣称。",
+      "frozenPassCriteria": "实际执行、未执行及限制分开记录；若该里程碑经批准为额外准入，依批准核查；未校准不宣称现实预测准确",
+      "minimumEvidence": [
+        "实际协议和限制、批准范围",
+        "Candidate-bound artifacts that demonstrate every independent input and frozen criterion."
+      ],
+      "method": "Independent assertions plus real GASS isolated runtime and applicable Chromium/HTTP interaction, cross-checked with persisted original events, state or receipts.",
+      "actual": "独立核查受控批准及零外部成本与调用。真实本地 AgentScope 和本地 MCP 协议可核对。报告标明模型及样本限制。",
+      "evidence": [
+        "target/input-audit.json",
+        "target/product/objective/protocol-operations.json",
+        "target/actual-history/measured/device/device-observations.json",
+        "target/four-1440/judgements.json"
+      ],
+      "actualEnvironment": "Windows 11，独立候选检出。命令、执行目录、退出码、浏览器与 JVM 身份见所列证据。",
+      "limitation": null,
+      "evidenceSha256": [
+        {
+          "path": "target/input-audit.json",
+          "sha256": "30eacc260d781bb7548511db7cc2e4d07ff5ff0347948af5c94fd6be8e5fc115",
+          "bytes": 16984
+        },
+        {
+          "path": "target/product/objective/protocol-operations.json",
+          "sha256": "f29dd8a0b21d0b70a99d9dbd2365b0198067f66f9c81d01c40318d0c1a771706",
+          "bytes": 10328
+        },
+        {
+          "path": "target/actual-history/measured/device/device-observations.json",
+          "sha256": "061125c82a5126ba145caf6fc9e0c2fc477e9d7cc352e8996c51ad9b954ca9dc",
+          "bytes": 785269
+        },
+        {
+          "path": "target/four-1440/judgements.json",
+          "sha256": "6ff090c593141bf44c1c14c0daddd6393b25788a7f50652fd5637f95d5452c2c",
+          "bytes": 332
+        }
+      ]
+    },
+    {
+      "id": "S7-13",
+      "candidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+      "status": "PASSED",
+      "classification": "A+B",
+      "required": true,
+      "frozenPointer": "/checks/25",
+      "title": null,
+      "scenarioIds": [
+        "REPORT",
+        "STOP"
+      ],
+      "independentInput": {
+        "guideIndependentTest": "确定性评价与可选真实模型/实验数据的结果报告，含失败、中断、未知及无校准状态",
+        "supplementalIndependentInput": "确定性报告对照正常、失败、中断、未知、无校准状态；条件实验有批准才纳入。"
+      },
+      "independentExpected": "完成运行不等同目标满足；报告清楚分母、实际样本边界与可信限制，不伪造干预统计或实验。",
+      "frozenPassCriteria": "报告不把运行结束当目标满足；不伪造统计/实验，样本与结论边界明确；可选实验仅按冻结批准执行",
+      "minimumEvidence": [
+        "事实对账、报告、多状态原始输出",
+        "Candidate-bound artifacts that demonstrate every independent input and frozen criterion."
+      ],
+      "method": "Independent assertions plus real GASS isolated runtime and applicable Chromium/HTTP interaction, cross-checked with persisted original events, state or receipts.",
+      "actual": "保留普通结束、未知、缺数据、失败及不可比结果，不把运行结束或 NO_CONDITIONS 当作事实上的目标通过。确定性报告不声称遍历未验证方案。",
+      "evidence": [
+        "target/product/four/business-reports.json",
+        "target/product/four/propagation-7b.json",
+        "target/junit/bootstart/TEST-com.trs.studio.Stage7BusinessReportTest.xml"
+      ],
+      "actualEnvironment": "Windows 11，独立候选检出。命令、执行目录、退出码、浏览器与 JVM 身份见所列证据。",
+      "limitation": null,
+      "evidenceSha256": [
+        {
+          "path": "target/product/four/business-reports.json",
+          "sha256": "f69a7f8873d38406430e7e957700127fe698017223a57fbf7791c953b66b2f4c",
+          "bytes": 170998
+        },
+        {
+          "path": "target/product/four/propagation-7b.json",
+          "sha256": "23991870bffe6c9b3c6b7d5d5fa1cde6b0464806e97ad6b983fcbdcc129769af",
+          "bytes": 301067
+        },
+        {
+          "path": "target/junit/bootstart/TEST-com.trs.studio.Stage7BusinessReportTest.xml",
+          "sha256": "242b276c38a735ea8f1d32569445915cad740aaef0b09580e9331ce9c4c97843",
+          "bytes": 42932
+        }
+      ]
+    },
+    {
+      "id": "S7-14",
+      "candidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+      "status": "PASSED",
+      "classification": "A+B",
+      "required": true,
+      "frozenPointer": "/checks/26",
+      "title": null,
+      "scenarioIds": [
+        "DEVICE",
+        "PATH"
+      ],
+      "independentInput": "真实录入设备比较和信息路径自然语言，加入同名、未知对象、权限冲突。",
+      "independentExpected": "保留原文，确认前明确主体、域、观察时点、参考方案/指标和歧义，确认后版本冻结。无自动跳过澄清或篡改旧证明。",
+      "frozenPassCriteria": "自然业务目标（设备比较、信息研判）；保存原文，草案明确目标域/对象/评价时点/方案/指标/约束；同名、歧义、冲突、未知项不能误完成；人工确认/版本冻结，旧 ObjectiveProof 不变",
+      "minimumEvidence": [
+        "草案/确认、正反例、冻结契约、真实UI",
+        "草案HTTP、冻结JSON、正反UI"
+      ],
+      "method": "Independent assertions plus real GASS isolated runtime and applicable Chromium/HTTP interaction, cross-checked with persisted original events, state or receipts.",
+      "actual": "实际 Chromium 建立自然语言草案，原文、设备绑定、路径纯研判、澄清、版本确认及高级入口实测。同名、无模型、错误输出及权限不足有真实负例。",
+      "evidence": [
+        "target/browser-language/judgements.json",
+        "target/browser-language/network-sse.json",
+        "target/product/language/api-verification.json",
+        "target/product/language/model-observations.json",
+        "target/browser-objective/judgements.json",
+        "target/product/replacement-controls/reverse-cases.json"
+      ],
+      "actualEnvironment": "Windows 11，独立候选检出。命令、执行目录、退出码、浏览器与 JVM 身份见所列证据。",
+      "limitation": null,
+      "evidenceSha256": [
+        {
+          "path": "target/browser-language/judgements.json",
+          "sha256": "c0e97c318a0e9ca554f83a1769031887a9270d2956878657f35828d0659118aa",
+          "bytes": 392
+        },
+        {
+          "path": "target/browser-language/network-sse.json",
+          "sha256": "bd0a9d5228b334b72e1e25dbf9513b3cbb10fbe89a81b5977e2bf23bf65c139f",
+          "bytes": 32738
+        },
+        {
+          "path": "target/product/language/api-verification.json",
+          "sha256": "14f78dc0665177987195d1889f66a269f1b2e4e3db26da7b3ed7c18fb56cdb59",
+          "bytes": 6101
+        },
+        {
+          "path": "target/product/language/model-observations.json",
+          "sha256": "f56a69709e9a6b7417c741c9b7f3e75ef7a904ded409b17ba51efd03b2088ecd",
+          "bytes": 5421
+        },
+        {
+          "path": "target/browser-objective/judgements.json",
+          "sha256": "25ea3e5ca59cfd990971b1ca9e0a9b64fc306c3e84df6aefc2bf0f820c28091c",
+          "bytes": 102
+        },
+        {
+          "path": "target/product/replacement-controls/reverse-cases.json",
+          "sha256": "90e5193ee00037d2ed8bdd52b2e8561bbd885738cfb3915134dca7c7d28c9924",
+          "bytes": 164360
+        }
+      ]
+    },
+    {
+      "id": "S7-15",
+      "candidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+      "status": "PASSED",
+      "classification": "A",
+      "required": true,
+      "frozenPointer": "/checks/27",
+      "title": null,
+      "scenarioIds": [
+        "AGG",
+        "BANK",
+        "REVISIONS"
+      ],
+      "independentInput": "多个聚合、币种和单位；交叉加入非法CEL、越权选择、舍入和旧修订。",
+      "independentExpected": "精度及舍入明确，未知和未定义分别返回；保留旧CEL变量；修订后读取旧契约仍可复算。",
+      "frozenPassCriteria": "固定数据及手算 COUNT/SUM/AVG/MAX/RATIO、币种/单位、缺值、零分母、精度/舍入；指标修订、历史读取、表达式非法/越权拒绝；保留旧CEL变量及条件判定",
+      "minimumEvidence": [
+        "JUnit、独立数值表、旧新对照、快照",
+        "JUnit独立手算及旧新快照"
+      ],
+      "method": "Independent automated or static verification with numeric and negative controls.",
+      "actual": "独立复算 COUNT/SUM/AVG/MAX/RATIO、币种及舍入。实际 JUnit 覆盖缺失、零分母、修订和表达式范围限制，旧 CEL 对照保持。",
+      "evidence": [
+        "target/metric-independent-recompute.json",
+        "target/junit/bootstart/TEST-com.trs.studio.Stage7MetricTest.xml",
+        "target/junit/bootstart/TEST-com.trs.studio.Stage7EvaluationIntegrationTest.xml",
+        "target/original-junit/TEST-com.trs.studio.ReviewerStage3EvaluationTest.xml"
+      ],
+      "actualEnvironment": "Windows 11，独立候选检出。命令、执行目录、退出码、浏览器与 JVM 身份见所列证据。",
+      "limitation": null,
+      "evidenceSha256": [
+        {
+          "path": "target/metric-independent-recompute.json",
+          "sha256": "8ca0d5ea9cb97f20a99739c369d403b007c23eec6dd42c8ae36f6389f5294f0f",
+          "bytes": 1121
+        },
+        {
+          "path": "target/junit/bootstart/TEST-com.trs.studio.Stage7MetricTest.xml",
+          "sha256": "31588686414583f4aac4092797b8b68aa894c8d5f3e50cf785f84a2fbec9a28d",
+          "bytes": 43040
+        },
+        {
+          "path": "target/junit/bootstart/TEST-com.trs.studio.Stage7EvaluationIntegrationTest.xml",
+          "sha256": "1c1c8afc544a7775a474d5afae87acf44f832f470f9a3fb77975600adc1f719a",
+          "bytes": 42795
+        },
+        {
+          "path": "target/original-junit/TEST-com.trs.studio.ReviewerStage3EvaluationTest.xml",
+          "sha256": "8b7a6968180f95efb8f03c8717604992911806200995f439b89fa603425f5521",
+          "bytes": 43355
+        }
+      ]
+    },
+    {
+      "id": "S7-16",
+      "candidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+      "status": "PASSED",
+      "classification": "A+B",
+      "required": true,
+      "frozenPointer": "/checks/28",
+      "title": null,
+      "scenarioIds": [
+        "IMPACT",
+        "IMPORT"
+      ],
+      "independentInput": "同对象多次停止/恢复及同tick相继事件，输入知识导入、Action及未达时点。",
+      "independentExpected": "终态计数、曾影响 distinct、事件数、时长、可达与真实传播分别正确。导入与Action分离，不能归因 UNKNOWN。",
+      "frozenPassCriteria": "同一对象重复受影响/恢复、同tick多事件、未达评价点、导入与Action分离；曾受影响数、终态数、逻辑时长和实际传播/潜在可达分别正确；不能归因时UNKNOWN",
+      "minimumEvidence": [
+        "事件、前后态、指标独立计算、UI",
+        "原事件、因果、前后态与UI"
+      ],
+      "method": "Independent assertions plus real GASS isolated runtime and applicable Chromium/HTTP interaction, cross-checked with persisted original events, state or receipts.",
+      "actual": "实际传播事件、受影响对象和最终状态分开复算。JUnit 验证同 tick、时长、未达评价点以及导入与 Action 分离。",
+      "evidence": [
+        "target/independent-four-reconciliation.json",
+        "target/product/four/propagation-7b.json",
+        "target/junit/bootstart/TEST-com.trs.studio.Stage7MetricTest.xml",
+        "target/four-1440/judgements.json"
+      ],
+      "actualEnvironment": "Windows 11，独立候选检出。命令、执行目录、退出码、浏览器与 JVM 身份见所列证据。",
+      "limitation": null,
+      "evidenceSha256": [
+        {
+          "path": "target/independent-four-reconciliation.json",
+          "sha256": "86a3b91e90ebb719af83b38d193233863897cc8e55c909d92abe1df54af48937",
+          "bytes": 430193
+        },
+        {
+          "path": "target/product/four/propagation-7b.json",
+          "sha256": "23991870bffe6c9b3c6b7d5d5fa1cde6b0464806e97ad6b983fcbdcc129769af",
+          "bytes": 301067
+        },
+        {
+          "path": "target/junit/bootstart/TEST-com.trs.studio.Stage7MetricTest.xml",
+          "sha256": "31588686414583f4aac4092797b8b68aa894c8d5f3e50cf785f84a2fbec9a28d",
+          "bytes": 43040
+        },
+        {
+          "path": "target/four-1440/judgements.json",
+          "sha256": "6ff090c593141bf44c1c14c0daddd6393b25788a7f50652fd5637f95d5452c2c",
+          "bytes": 332
+        }
+      ]
+    },
+    {
+      "id": "S7-17",
+      "candidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+      "status": "PASSED",
+      "classification": "A+B",
+      "required": true,
+      "frozenPointer": "/checks/29",
+      "title": null,
+      "scenarioIds": [
+        "COMPARABLE",
+        "PROPAGATION"
+      ],
+      "independentInput": "比较同一父切点，反向指标方向及零基线；改变知识/规则/目标/授权/时点。",
+      "independentExpected": "P−B和方向改善遵循冻结定义，单位相同，基线为0无百分比。不同状态提交版本但同评价时间有效，范围/权限不可比时不得暗示因果。",
+      "frozenPassCriteria": "同一父切点两分支，实际时点/版本及冻结参数对齐，正确指标差值/分母/单位/方向；不同知识、规则、权限、目标或时点拒绝无依据因果结论，零基线无百分比",
+      "minimumEvidence": [
+        "两侧真实坐标、冻结配置、独立复算及比较UI",
+        "两侧坐标、定义、手算与比较UI"
+      ],
+      "method": "Independent assertions plus real GASS isolated runtime and applicable Chromium/HTTP interaction, cross-checked with persisted original events, state or receipts.",
+      "actual": "真实共同历史切点和评价 T3，按实际定义、权限、知识与时点比较，独立计算差值与分母，零基线和不相容对照保留。",
+      "evidence": [
+        "target/independent-four-reconciliation.json",
+        "target/product/comparison/comparison-controls.json",
+        "target/junit/bootstart/TEST-com.trs.studio.SchemeEffectsTest.xml",
+        "target/four-1920/judgements.json",
+        "target/device-comparison-locate/02-locate-zoom-and-readonly.json"
+      ],
+      "actualEnvironment": "Windows 11，独立候选检出。命令、执行目录、退出码、浏览器与 JVM 身份见所列证据。",
+      "limitation": null,
+      "evidenceSha256": [
+        {
+          "path": "target/independent-four-reconciliation.json",
+          "sha256": "86a3b91e90ebb719af83b38d193233863897cc8e55c909d92abe1df54af48937",
+          "bytes": 430193
+        },
+        {
+          "path": "target/product/comparison/comparison-controls.json",
+          "sha256": "566c076d083bc0678768bac0e05bc1b59943fc56429634c8d1f3419001e18b18",
+          "bytes": 9454
+        },
+        {
+          "path": "target/junit/bootstart/TEST-com.trs.studio.SchemeEffectsTest.xml",
+          "sha256": "22b1ca97e99ec19f19d2bb5ef1ca0e9fee20d07d1b2453ac38f6fc8c66c9d75e",
+          "bytes": 42879
+        },
+        {
+          "path": "target/four-1920/judgements.json",
+          "sha256": "6ff090c593141bf44c1c14c0daddd6393b25788a7f50652fd5637f95d5452c2c",
+          "bytes": 332
+        },
+        {
+          "path": "target/device-comparison-locate/02-locate-zoom-and-readonly.json",
+          "sha256": "ad0dab624ced2946241ca454686d6f990b49e5089338da68ef800359652593cc",
+          "bytes": 283
+        }
+      ]
+    },
+    {
+      "id": "S7-18",
+      "candidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+      "status": "PASSED",
+      "classification": "B",
+      "required": true,
+      "frozenPointer": "/checks/30",
+      "title": null,
+      "scenarioIds": [
+        "DEVICE"
+      ],
+      "independentInput": "共同 T1/v3 后真实 T3；对两支的历史和最终证据独立核验。",
+      "independentExpected": "两支均曾停机；未激活 D 时 C 停机，激活后 C 运行；A/B 故障、E 保持；旧 NO_CONDITIONS 与证据支持的比较结论分开。",
+      "frozenPassCriteria": "设备业务目标原文及真实T3比较，验证两支曾停机、D待机时C仍停止、D启用后C恢复、A/B仍故障、E不变（各事实以冻结输入及实际证据为准）。业务比较判定与旧NO_CONDITIONS分开，不硬编码设备结果",
+      "minimumEvidence": [
+        "双运行历史/终态、Action收据、业务报告和跳转",
+        "两支HTTP、原事件/收据、报告跳转"
+      ],
+      "method": "Independent actual product interaction with real GASS and where applicable Chromium, against the precomputed inputs and expected results.",
+      "actual": "用户未指定D的研判先返回候选，再经实际确认和授权操作形成 T1/v3 双支。T3 时 C 恢复／仍停机，A/B 保持故障、E不变，唯一收据与 JVM 重启后账本一致。",
+      "evidence": [
+        "target/product/objective/positive.json",
+        "target/product/replacement-controls/reverse-cases.json",
+        "target/scheme-ui/01-confirmation-proposal.json",
+        "target/product/four/device-7b.json",
+        "target/independent-four-reconciliation.json",
+        "target/four-1920/judgements.json",
+        "target/device-comparison-locate/02-locate-zoom-and-readonly.json"
+      ],
+      "actualEnvironment": "Windows 11，独立候选检出。命令、执行目录、退出码、浏览器与 JVM 身份见所列证据。",
+      "limitation": null,
+      "evidenceSha256": [
+        {
+          "path": "target/product/objective/positive.json",
+          "sha256": "c886bd97b262a365cfead71c3e1c7ee62e9c55306909365768ac029bec981eac",
+          "bytes": 15200
+        },
+        {
+          "path": "target/product/replacement-controls/reverse-cases.json",
+          "sha256": "90e5193ee00037d2ed8bdd52b2e8561bbd885738cfb3915134dca7c7d28c9924",
+          "bytes": 164360
+        },
+        {
+          "path": "target/scheme-ui/01-confirmation-proposal.json",
+          "sha256": "67b268929e20ef449828baee0360264d8f43d7c6c7e9b63e3f4445ff2278b8af",
+          "bytes": 756
+        },
+        {
+          "path": "target/product/four/device-7b.json",
+          "sha256": "2fb06c3a50241d8380fdc783abd0f43b646a478176b1f33a6c9df1be2de7ff8b",
+          "bytes": 84548
+        },
+        {
+          "path": "target/independent-four-reconciliation.json",
+          "sha256": "86a3b91e90ebb719af83b38d193233863897cc8e55c909d92abe1df54af48937",
+          "bytes": 430193
+        },
+        {
+          "path": "target/four-1920/judgements.json",
+          "sha256": "6ff090c593141bf44c1c14c0daddd6393b25788a7f50652fd5637f95d5452c2c",
+          "bytes": 332
+        },
+        {
+          "path": "target/device-comparison-locate/02-locate-zoom-and-readonly.json",
+          "sha256": "ad0dab624ced2946241ca454686d6f990b49e5089338da68ef800359652593cc",
+          "bytes": 283
+        }
+      ]
+    },
+    {
+      "id": "S7-19",
+      "candidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+      "status": "PASSED",
+      "classification": "B",
+      "required": true,
+      "frozenPointer": "/checks/31",
+      "title": null,
+      "scenarioIds": [
+        "PROPAGATION"
+      ],
+      "independentInput": "从共同切点独立执行控制 A、控制 B 和无干预，另列失败/未执行/不可比项。",
+      "independentExpected": "T4 输出 1、4、4 及替代路径；控制A减少3/4；保留同指标并列、成本限制及实际收据；失败/未执行无结果排名。",
+      "frozenPassCriteria": "传播干预对照：指定无干预及至少两种合法干预方案，按独立影响指标/时间/成本范围排序或明确不可比，保留并列和失败；中心性不冒充实际效果，仅对已验证方案集下结论；7C未批准不自动批跑",
+      "minimumEvidence": [
+        "冻结输入、各运行收据/状态、手算与报告",
+        "各运行、队列/收据、影响独立复算和报告"
+      ],
+      "method": "Independent actual product interaction with real GASS and where applicable Chromium, against the precomputed inputs and expected results.",
+      "actual": "不干预、控制A、控制B各实际运行。复算影响 4、1、4，减少3个，改善75%，名次1、并列2。未执行与失败不参与排名，无法推出全局最优。",
+      "evidence": [
+        "target/product/four/propagation-7b.json",
+        "target/independent-four-reconciliation.json",
+        "target/four-1440/judgements.json"
+      ],
+      "actualEnvironment": "Windows 11，独立候选检出。命令、执行目录、退出码、浏览器与 JVM 身份见所列证据。",
+      "limitation": null,
+      "evidenceSha256": [
+        {
+          "path": "target/product/four/propagation-7b.json",
+          "sha256": "23991870bffe6c9b3c6b7d5d5fa1cde6b0464806e97ad6b983fcbdcc129769af",
+          "bytes": 301067
+        },
+        {
+          "path": "target/independent-four-reconciliation.json",
+          "sha256": "86a3b91e90ebb719af83b38d193233863897cc8e55c909d92abe1df54af48937",
+          "bytes": 430193
+        },
+        {
+          "path": "target/four-1440/judgements.json",
+          "sha256": "6ff090c593141bf44c1c14c0daddd6393b25788a7f50652fd5637f95d5452c2c",
+          "bytes": 332
+        }
+      ]
+    },
+    {
+      "id": "S7-20",
+      "candidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+      "status": "PASSED",
+      "classification": "A+B",
+      "required": true,
+      "frozenPointer": "/checks/32",
+      "title": null,
+      "scenarioIds": [
+        "IMPACT",
+        "DEVICE"
+      ],
+      "independentInput": "混合提案、拒绝、真实提交、同tick并发审计未知事件、跨分支引用。",
+      "independentExpected": "业务里程碑按已记录序号与逻辑时点；派生影响仅在有明确因果时生成，未知事件保留中性限制，不借旁支事件编造过程。",
+      "frozenPassCriteria": "业务过程事实投影区分提案、拒绝、执行、实际状态、因果与关联；同一时点多事件、未知审计事件及跨分支引用不会编造顺序或影响；事实引用正确",
+      "minimumEvidence": [
+        "原始事件/因果/状态、事实清册、UI",
+        "真实事件、因果链接、状态、事实及UI"
+      ],
+      "method": "Independent assertions plus real GASS isolated runtime and applicable Chromium/HTTP interaction, cross-checked with persisted original events, state or receipts.",
+      "actual": "原事件、因果引用、快照和收据对账。提案和事实、替代路径和结构可达性、拒绝／已执行有清楚区分，跨分支及未知情况经独立反向验证。",
+      "evidence": [
+        "target/product/four/business-reports.json",
+        "target/independent-four-reconciliation.json",
+        "target/product/authorization/report-authorization.json",
+        "target/junit/bootstart/TEST-com.trs.studio.Stage7BusinessReportTest.xml",
+        "target/four-1440/judgements.json"
+      ],
+      "actualEnvironment": "Windows 11，独立候选检出。命令、执行目录、退出码、浏览器与 JVM 身份见所列证据。",
+      "limitation": null,
+      "evidenceSha256": [
+        {
+          "path": "target/product/four/business-reports.json",
+          "sha256": "f69a7f8873d38406430e7e957700127fe698017223a57fbf7791c953b66b2f4c",
+          "bytes": 170998
+        },
+        {
+          "path": "target/independent-four-reconciliation.json",
+          "sha256": "86a3b91e90ebb719af83b38d193233863897cc8e55c909d92abe1df54af48937",
+          "bytes": 430193
+        },
+        {
+          "path": "target/product/authorization/report-authorization.json",
+          "sha256": "d2d333d48d1b9a643f2f35361b378c3c3db73e7194c0199c03a9907e1305de52",
+          "bytes": 27309
+        },
+        {
+          "path": "target/junit/bootstart/TEST-com.trs.studio.Stage7BusinessReportTest.xml",
+          "sha256": "242b276c38a735ea8f1d32569445915cad740aaef0b09580e9331ce9c4c97843",
+          "bytes": 42932
+        },
+        {
+          "path": "target/four-1440/judgements.json",
+          "sha256": "6ff090c593141bf44c1c14c0daddd6393b25788a7f50652fd5637f95d5452c2c",
+          "bytes": 332
+        }
+      ]
+    },
+    {
+      "id": "S7-21",
+      "candidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+      "status": "PASSED",
+      "classification": "A+B",
+      "required": true,
+      "frozenPointer": "/checks/33",
+      "title": null,
+      "scenarioIds": [
+        "REPORT",
+        "DEVICE",
+        "PATH",
+        "PROPAGATION",
+        "BANK"
+      ],
+      "independentInput": "四种业务目标输入、名称对换、单运行和无行动案例。",
+      "independentExpected": "同一机制报告适用目标、过程、发现、措施、效果、剩余风险和证据限制。纯研判无虚构干预，单运行无虚构对照，两视角一致。",
+      "frozenPassCriteria": "确定性业务报告覆盖目标/过程/发现/措施/效果/剩余风险/证据限制；路径研判不虚构行动、单运行不虚构对照；设备、信息、银行共享机制（实际数据与不同名称/状态反例）；业务/技术视角一致",
+      "minimumEvidence": [
+        "多场景报告、独立事实核对、浏览器",
+        "四个实际报告、事实核对、浏览器"
+      ],
+      "method": "Independent assertions plus real GASS isolated runtime and applicable Chromium/HTTP interaction, cross-checked with persisted original events, state or receipts.",
+      "actual": "四景通过同一报告机制并在两个实际视口验证。按 SQLite、事件和收据逐项复算。设备残存故障、传播因果及并列、信息路径2人两条并列、银行币种和金额均匹配。",
+      "evidence": [
+        "target/product/four/business-reports.json",
+        "target/independent-four-reconciliation.json",
+        "target/four-1440/judgements.json",
+        "target/four-1920/judgements.json",
+        "target/junit/bootstart/TEST-com.trs.studio.Stage7BusinessReportTest.xml"
+      ],
+      "actualEnvironment": "Windows 11，独立候选检出。命令、执行目录、退出码、浏览器与 JVM 身份见所列证据。",
+      "limitation": null,
+      "evidenceSha256": [
+        {
+          "path": "target/product/four/business-reports.json",
+          "sha256": "f69a7f8873d38406430e7e957700127fe698017223a57fbf7791c953b66b2f4c",
+          "bytes": 170998
+        },
+        {
+          "path": "target/independent-four-reconciliation.json",
+          "sha256": "86a3b91e90ebb719af83b38d193233863897cc8e55c909d92abe1df54af48937",
+          "bytes": 430193
+        },
+        {
+          "path": "target/four-1440/judgements.json",
+          "sha256": "6ff090c593141bf44c1c14c0daddd6393b25788a7f50652fd5637f95d5452c2c",
+          "bytes": 332
+        },
+        {
+          "path": "target/four-1920/judgements.json",
+          "sha256": "6ff090c593141bf44c1c14c0daddd6393b25788a7f50652fd5637f95d5452c2c",
+          "bytes": 332
+        },
+        {
+          "path": "target/junit/bootstart/TEST-com.trs.studio.Stage7BusinessReportTest.xml",
+          "sha256": "242b276c38a735ea8f1d32569445915cad740aaef0b09580e9331ce9c4c97843",
+          "bytes": 42932
+        }
+      ]
+    },
+    {
+      "id": "S7-22",
+      "candidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+      "status": "PASSED",
+      "classification": "A+B",
+      "required": true,
+      "frozenPointer": "/checks/34",
+      "title": null,
+      "scenarioIds": [
+        "REPORT",
+        "MODEL"
+      ],
+      "independentInput": "注入篡改人数/假成功、反向因果、伪造证据及恶意用户内容；可选表达关闭对照。",
+      "independentExpected": "限定授权事实，任何不合结构或无依据主张被拒绝或回退。无模型能完整输出，状态、指标、授权和评价均不变。",
+      "frozenPassCriteria": "模型表达若启用，仅基于真实授权事实；注入错误人数、反向因果、假成功、虚构证据、恶意输入等被拒绝/回退，不改变评价及状态。未启用模型表达仍可完整生成确定性报告",
+      "minimumEvidence": [
+        "实际生成/拒绝记录、对照数据、无副作用证明",
+        "实际支持的模型提案、拒绝/fallback、前后态"
+      ],
+      "method": "Independent assertions plus real GASS isolated runtime and applicable Chromium/HTTP interaction, cross-checked with persisted original events, state or receipts.",
+      "actual": "候选实际采用确定性报告模板。多景、错误、未知、不可比及无副作用均核对。可选模型报告表达未启用，本轮不增加真实外部调用。",
+      "evidence": [
+        "target/product/four/business-reports.json",
+        "target/product/authorization/report-authorization.json",
+        "target/junit/bootstart/TEST-com.trs.studio.Stage7BusinessReportTest.xml",
+        "target/input-audit.json"
+      ],
+      "actualEnvironment": "Windows 11，独立候选检出。命令、执行目录、退出码、浏览器与 JVM 身份见所列证据。",
+      "limitation": null,
+      "evidenceSha256": [
+        {
+          "path": "target/product/four/business-reports.json",
+          "sha256": "f69a7f8873d38406430e7e957700127fe698017223a57fbf7791c953b66b2f4c",
+          "bytes": 170998
+        },
+        {
+          "path": "target/product/authorization/report-authorization.json",
+          "sha256": "d2d333d48d1b9a643f2f35361b378c3c3db73e7194c0199c03a9907e1305de52",
+          "bytes": 27309
+        },
+        {
+          "path": "target/junit/bootstart/TEST-com.trs.studio.Stage7BusinessReportTest.xml",
+          "sha256": "242b276c38a735ea8f1d32569445915cad740aaef0b09580e9331ce9c4c97843",
+          "bytes": 42932
+        },
+        {
+          "path": "target/input-audit.json",
+          "sha256": "30eacc260d781bb7548511db7cc2e4d07ff5ff0347948af5c94fd6be8e5fc115",
+          "bytes": 16984
+        }
+      ]
+    },
+    {
+      "id": "S7-23",
+      "candidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+      "status": "BLOCKED",
+      "classification": "A+B",
+      "required": true,
+      "frozenPointer": "/checks/35",
+      "title": null,
+      "scenarioIds": [
+        "REPORT",
+        "AUTH"
+      ],
+      "independentInput": "运行内查询、授权撤销迟到、历史fork引用父未来、跨运行缓存命中尝试。",
+      "independentExpected": "报告/指标/排序及其缓存与定义/证据坐标和当前授权一致。撤权后不泄漏采样大小或摘要，回放零模型/外部源/Action。",
+      "frozenPassCriteria": "报告/指标/缓存与运行、快照、定义版本、作用域及当前权限绑定；越权、撤权迟到响应、历史Fork和父未来引用不能泄漏，未知/缺证据安全降级；回放不调用模型/Provider或Action",
+      "minimumEvidence": [
+        "授权与撤权真实HTTP/SSE、DB、历史证据及负例",
+        "HTTP/SSE、父子快照、SQLite和调用计数"
+      ],
+      "method": "Independent assertions plus real GASS isolated runtime and applicable Chromium/HTTP interaction, cross-checked with persisted original events, state or receipts.",
+      "actual": "真实 HTTP/SSE、历史父子运行、兄弟分支及授权撤销前后 SQLite 状态已核对。还须验证带原授权内容的实际网络响应迟到交付后的 DOM。",
+      "evidence": [
+        "target/product/authorization/report-authorization.json",
+        "target/report-authority-controlled/judgements.json",
+        "target/report-authority-controlled/network-sse.json",
+        "target/junit/bootstart/TEST-com.trs.studio.Stage7BusinessReportTest.xml"
+      ],
+      "actualEnvironment": "Windows 11，独立候选检出。命令、执行目录、退出码、浏览器与 JVM 身份见所列证据。",
+      "limitation": "现有真实授权、撤销、同坐标 GET、SSE 和只读 SQLite 通过。控制真实旧响应的窗口没有可靠完成同一可见 DOM 的最终断言。",
+      "evidenceSha256": [
+        {
+          "path": "target/product/authorization/report-authorization.json",
+          "sha256": "d2d333d48d1b9a643f2f35361b378c3c3db73e7194c0199c03a9907e1305de52",
+          "bytes": 27309
+        },
+        {
+          "path": "target/report-authority-controlled/judgements.json",
+          "sha256": "8f73a16885c52e4c5294ba1a76741ee23ce1c4cd7d5a71763682e9e70b6fcafe",
+          "bytes": 244
+        },
+        {
+          "path": "target/report-authority-controlled/network-sse.json",
+          "sha256": "69f811c4a63a43bd5f63d744ddaa3490ebbc130936186bb9ea7bc806e091c067",
+          "bytes": 27439
+        },
+        {
+          "path": "target/junit/bootstart/TEST-com.trs.studio.Stage7BusinessReportTest.xml",
+          "sha256": "242b276c38a735ea8f1d32569445915cad740aaef0b09580e9331ce9c4c97843",
+          "bytes": 42932
+        }
+      ]
+    },
+    {
+      "id": "S7-24",
+      "candidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+      "status": "PASSED",
+      "classification": "B",
+      "required": true,
+      "frozenPointer": "/checks/36",
+      "title": null,
+      "scenarioIds": [
+        "UX"
+      ],
+      "independentInput": "三视图、旧入口，两桌面视口，中英、键盘、长文字和错误/未知/不可比/无条件。",
+      "independentExpected": "业务视角默认可读，点击证据定位匹配图谱，技术视角保持完整，同一状态对账。五区正常可操作。",
+      "frozenPassCriteria": "新工作台业务视角默认可读，技术详情及原始证据可展开、定位实际GraphEvidenceView；三视图、旧/#/studio、中英文、键盘、1440×900/1920×1080、错误/未知/不可比/无条件反馈",
+      "minimumEvidence": [
+        "实际Chromium操作、截图、HTTP/SSE/状态对账",
+        "实际Chrome双视口、键盘、网络和快照"
+      ],
+      "method": "Independent actual product interaction with real GASS and where applicable Chromium, against the precomputed inputs and expected results.",
+      "actual": "两个实际 Chromium 视口提供网络、DOM、截图与服务器对账。三种工作台视图、旧 Studio 路由、键盘、双语、报告/技术定位和异常恢复均操作。",
+      "evidence": [
+        "target/four-1440/judgements.json",
+        "target/four-1920/judgements.json",
+        "target/business-ux/judgements.json",
+        "target/stage61-layout/judgements.json",
+        "target/scheme-ui/04-readonly-reference.json",
+        "target/device-comparison-locate/02-locate-zoom-and-readonly.json"
+      ],
+      "actualEnvironment": "Windows 11，独立候选检出。命令、执行目录、退出码、浏览器与 JVM 身份见所列证据。",
+      "limitation": null,
+      "evidenceSha256": [
+        {
+          "path": "target/four-1440/judgements.json",
+          "sha256": "6ff090c593141bf44c1c14c0daddd6393b25788a7f50652fd5637f95d5452c2c",
+          "bytes": 332
+        },
+        {
+          "path": "target/four-1920/judgements.json",
+          "sha256": "6ff090c593141bf44c1c14c0daddd6393b25788a7f50652fd5637f95d5452c2c",
+          "bytes": 332
+        },
+        {
+          "path": "target/business-ux/judgements.json",
+          "sha256": "1ab1bcec05942609119f1041f2220e1376f8fdff1821abdca97e5de3aa143be9",
+          "bytes": 212
+        },
+        {
+          "path": "target/stage61-layout/judgements.json",
+          "sha256": "56561182d5451ab4851bd2f532e8303237368e39984c00f472f1e718a85fdcf1",
+          "bytes": 345
+        },
+        {
+          "path": "target/scheme-ui/04-readonly-reference.json",
+          "sha256": "df1b0b79ec430ae872d56370aa7558349a3c0091494925c687793168667b292f",
+          "bytes": 3828
+        },
+        {
+          "path": "target/device-comparison-locate/02-locate-zoom-and-readonly.json",
+          "sha256": "ad0dab624ced2946241ca454686d6f990b49e5089338da68ef800359652593cc",
+          "bytes": 283
+        }
+      ]
+    },
+    {
+      "id": "S7-25",
+      "candidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+      "status": "BLOCKED",
+      "classification": "B",
+      "required": true,
+      "frozenPointer": "/checks/37",
+      "title": null,
+      "scenarioIds": [
+        "UX",
+        "REPORT"
+      ],
+      "independentInput": "负责人实际操作设备目标/过程/结论、路径、传播比较和技术证据。",
+      "independentExpected": "能回答目标、过程、发现、方案、效果、剩余风险、依据限制七问。签认正式候选和报告质量，与独立技术结论分开。",
+      "frozenPassCriteria": "负责人在实际正式候选检查设备业务目标/过程/结论、路径研判、传播方案比较及技术证据；能回答七个业务问题且不依赖理解内部事件名；签认真实界面及报告质量，不能代替技术验收",
+      "minimumEvidence": [
+        "候选四态/报告实际材料、操作及负责人独立记录",
+        "四个场景界面/报告、操作、仓外负责人签认"
+      ],
+      "method": "Independent actual product interaction with real GASS and where applicable Chromium, against the precomputed inputs and expected results.",
+      "actual": "已提供候选四景、双视口、真实运行直达和操作说明。负责人尚未提交签认。",
+      "evidence": [
+        "owner-confirmation/README.md",
+        "owner-confirmation/session.json"
+      ],
+      "actualEnvironment": "Windows 11，独立候选检出。命令、执行目录、退出码、浏览器与 JVM 身份见所列证据。",
+      "limitation": "包已准备。等待负责人独立界面交互与报告质量签认。",
+      "evidenceSha256": [
+        {
+          "path": "owner-confirmation/README.md",
+          "sha256": "17b90e75ab90379d4c049073240c4ad883b84d929e73d4e042e6053b93355158",
+          "bytes": 3031
+        },
+        {
+          "path": "owner-confirmation/session.json",
+          "sha256": "1565dda578db95a500e2aa05008bbdfe0bae93c427da3442197ebc2a014fa590",
+          "bytes": 2004
+        }
+      ]
+    },
+    {
+      "id": "S7-C01",
+      "candidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+      "status": "NOT_APPLICABLE",
+      "classification": "A+B",
+      "required": false,
+      "frozenPointer": "/checks/38",
+      "title": null,
+      "scenarioIds": [],
+      "independentInput": "多次独立运行基线/干预，复用固定种子与行动记录。",
+      "independentExpected": "逐样本绑定冻结版本、种子和决策/终止，确定性可重现。",
+      "frozenPassCriteria": "每次关联冻结世界、Action/规则/策略/模型版本、种子、决策及停止原因；确定性策略可重现",
+      "minimumEvidence": [
+        "运行清册、实际决策与停止记录。"
+      ],
+      "method": "Independent experiment fixture over real runs, events, and retained outcomes; automatic and real observations as specified.",
+      "actual": "负责人原开工批准确认7C延期。本项不适用。",
+      "evidence": [
+        "target/input-audit.json"
+      ],
+      "actualEnvironment": "Windows 11，独立候选检出。命令、执行目录、退出码、浏览器与 JVM 身份见所列证据。",
+      "limitation": null,
+      "evidenceSha256": [
+        {
+          "path": "target/input-audit.json",
+          "sha256": "30eacc260d781bb7548511db7cc2e4d07ff5ff0347948af5c94fd6be8e5fc115",
+          "bytes": 16984
+        }
+      ]
+    },
+    {
+      "id": "S7-C02",
+      "candidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+      "status": "NOT_APPLICABLE",
+      "classification": "A+B",
+      "required": false,
+      "frozenPointer": "/checks/39",
+      "title": null,
+      "scenarioIds": [],
+      "independentInput": "有效 [2,4,6]，另失败、中断各1个。",
+      "independentExpected": "有效样本 n=3 均值4，失败与中断进入相应计数及分母，不填0。",
+      "frozenPassCriteria": "n=3、均值4；按定义报告分布和失败比例；不丢弃失败样本或误当成功样本",
+      "minimumEvidence": [
+        "统计手算、原始样本和报告。"
+      ],
+      "method": "Independent experiment fixture over real runs, events, and retained outcomes; automatic and real observations as specified.",
+      "actual": "负责人原开工批准确认7C延期。本项不适用。",
+      "evidence": [
+        "target/input-audit.json"
+      ],
+      "actualEnvironment": "Windows 11，独立候选检出。命令、执行目录、退出码、浏览器与 JVM 身份见所列证据。",
+      "limitation": null,
+      "evidenceSha256": [
+        {
+          "path": "target/input-audit.json",
+          "sha256": "30eacc260d781bb7548511db7cc2e4d07ff5ff0347948af5c94fd6be8e5fc115",
+          "bytes": 16984
+        }
+      ]
+    },
+    {
+      "id": "S7-C03",
+      "candidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+      "status": "NOT_APPLICABLE",
+      "classification": "A+B",
+      "required": false,
+      "frozenPointer": "/checks/40",
+      "title": null,
+      "scenarioIds": [],
+      "independentInput": "分别制造运行次数、请求、时间或 Token 耗尽，再暂停和取消。",
+      "independentExpected": "资源有上限，失败和停止保留实际状态，未获授权的真实调用数为0。",
+      "frozenPassCriteria": "资源受控，实验记录完整；不擅自调用真实模型消耗资源",
+      "minimumEvidence": [
+        "配置、用量收据和状态履历。"
+      ],
+      "method": "Independent experiment fixture over real runs, events, and retained outcomes; automatic and real observations as specified.",
+      "actual": "负责人原开工批准确认7C延期。本项不适用。",
+      "evidence": [
+        "target/input-audit.json"
+      ],
+      "actualEnvironment": "Windows 11，独立候选检出。命令、执行目录、退出码、浏览器与 JVM 身份见所列证据。",
+      "limitation": null,
+      "evidenceSha256": [
+        {
+          "path": "target/input-audit.json",
+          "sha256": "30eacc260d781bb7548511db7cc2e4d07ff5ff0347948af5c94fd6be8e5fc115",
+          "bytes": 16984
+        }
+      ]
+    },
+    {
+      "id": "S7-C04",
+      "candidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+      "status": "NOT_APPLICABLE",
+      "classification": "A+B",
+      "required": false,
+      "frozenPointer": "/checks/41",
+      "title": null,
+      "scenarioIds": [],
+      "independentInput": "只改变一个冻结领域参数，其余不变。",
+      "independentExpected": "敏感性与变化参数对应，程序验证、业务模型确认与实际校准分开。",
+      "frozenPassCriteria": "敏感性结果有参数依据；区分程序验证、业务模型确认与真实数据校准；无校准不得声称现实预测准确",
+      "minimumEvidence": [
+        "冻结差异、原始结果与报告。"
+      ],
+      "method": "Independent experiment fixture over real runs, events, and retained outcomes; automatic and real observations as specified.",
+      "actual": "负责人原开工批准确认7C延期。本项不适用。",
+      "evidence": [
+        "target/input-audit.json"
+      ],
+      "actualEnvironment": "Windows 11，独立候选检出。命令、执行目录、退出码、浏览器与 JVM 身份见所列证据。",
+      "limitation": null,
+      "evidenceSha256": [
+        {
+          "path": "target/input-audit.json",
+          "sha256": "30eacc260d781bb7548511db7cc2e4d07ff5ff0347948af5c94fd6be8e5fc115",
+          "bytes": 16984
+        }
+      ]
+    },
+    {
+      "id": "S7-C05",
+      "candidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+      "status": "NOT_APPLICABLE",
+      "classification": "A+B",
+      "required": false,
+      "frozenPointer": "/checks/42",
+      "title": null,
+      "scenarioIds": [],
+      "independentInput": "案例集合包含并列、失败、不可比、未执行以及预算先耗尽。",
+      "independentExpected": "只排已执行且合格方案，有限集合与原因齐全，不称全局最优。",
+      "frozenPassCriteria": "独立复算各方案、可比集合与排序；排名不冒充全局最优，失败/未运行保留；运行ID、预算及完整清册",
+      "minimumEvidence": [
+        "各运行ID、冻结候选、预算及独立手算。"
+      ],
+      "method": "Independent experiment fixture over real runs, events, and retained outcomes; automatic and real observations as specified.",
+      "actual": "负责人原开工批准确认7C延期。本项不适用。",
+      "evidence": [
+        "target/input-audit.json"
+      ],
+      "actualEnvironment": "Windows 11，独立候选检出。命令、执行目录、退出码、浏览器与 JVM 身份见所列证据。",
+      "limitation": null,
+      "evidenceSha256": [
+        {
+          "path": "target/input-audit.json",
+          "sha256": "30eacc260d781bb7548511db7cc2e4d07ff5ff0347948af5c94fd6be8e5fc115",
+          "bytes": 16984
+        }
+      ]
+    },
+    {
+      "id": "S7-C06",
+      "candidate": "5ddf92432a1ea10c2128a144bdf614084f45d123",
+      "status": "NOT_APPLICABLE",
+      "classification": "A+B",
+      "required": false,
+      "frozenPointer": "/checks/43",
+      "title": null,
+      "scenarioIds": [],
+      "independentInput": "持久实验获批后，真实JVM同SQLite中断、重复请求和取消。",
+      "independentExpected": "完成业务效果不重复，样本持久可核，回放外部调用为0；若不含持久实验则依单独批准处理此子条件。",
+      "frozenPassCriteria": "不重复执行已完成业务效果，样本及状态可追溯，回放无外部请求；实际DB/收据/事件及故障证据",
+      "minimumEvidence": [
+        "JVM/数据库/收据及重启前后证据。"
+      ],
+      "method": "Independent experiment fixture over real runs, events, and retained outcomes; automatic and real observations as specified.",
+      "actual": "负责人原开工批准确认7C延期。本项不适用。",
+      "evidence": [
+        "target/input-audit.json"
+      ],
+      "actualEnvironment": "Windows 11，独立候选检出。命令、执行目录、退出码、浏览器与 JVM 身份见所列证据。",
+      "limitation": null,
+      "evidenceSha256": [
+        {
+          "path": "target/input-audit.json",
+          "sha256": "30eacc260d781bb7548511db7cc2e4d07ff5ff0347948af5c94fd6be8e5fc115",
+          "bytes": 16984
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "mandatory": {
+      "PASSED": 35,
+      "FAILED": 0,
+      "BLOCKED": 3,
+      "NOT_APPLICABLE": 0
+    },
+    "conditional": {
+      "PASSED": 0,
+      "FAILED": 0,
+      "BLOCKED": 0,
+      "NOT_APPLICABLE": 6
+    },
+    "cumulative": {
+      "historicalChecks": {
+        "PASSED": 138,
+        "FAILED": 0,
+        "BLOCKED": 13,
+        "NOT_APPLICABLE": 3
+      },
+      "verificationLinks": {
+        "PASSED": 342,
+        "FAILED": 0,
+        "BLOCKED": 13,
+        "NOT_APPLICABLE": 3
+      },
+      "frozenScenarioVariants": {
+        "PASSED": 61,
+        "FAILED": 0,
+        "BLOCKED": 4,
+        "NOT_APPLICABLE": 0
+      },
+      "stage61Checks": {
+        "PASSED": 24,
+        "FAILED": 0,
+        "BLOCKED": 3,
+        "NOT_APPLICABLE": 0
+      }
+    }
+  },
+  "engineering": {
+    "backend": {
+      "tests": 238,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "evidence": [
+        "target/maven-verify.json",
+        "target/maven-verify.log",
+        "target/junit"
+      ]
+    },
+    "spotless": {
+      "exitCode": 0,
+      "evidence": [
+        "target/spotless.json",
+        "target/spotless.log"
+      ]
+    },
+    "architecture": {
+      "exitCode": 0,
+      "evidence": [
+        "target/architecture.json",
+        "target/history/assertions.json"
+      ]
+    },
+    "frontendLockedInstall": {
+      "version": "11.25.0",
+      "lockfile": true,
+      "offlineIntegrity": true,
+      "exitCode": 0,
+      "evidence": [
+        "target/frontend-steps.json",
+        "target/install.log"
+      ]
+    },
+    "frontendTests": {
+      "tests": 129,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "evidence": [
+        "target/vitest.xml",
+        "target/frontend-steps.json"
+      ]
+    },
+    "frontendBuild": {
+      "exitCode": 0,
+      "evidence": [
+        "target/frontend-steps.json",
+        "target/build.log"
+      ]
+    },
+    "historicalOriginal": {
+      "tests": 110,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "evidence": [
+        "target/actual-history/original/original-junit.log",
+        "target/original-junit"
+      ]
+    },
+    "historicalTyped": {
+      "tests": 36,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "evidence": [
+        "target/typed-private-runtime.json",
+        "target/typed-proof-current/junit.xml",
+        "target/typed-proof-current/state.json"
+      ]
+    },
+    "originalRequestControl": {
+      "methods": 16,
+      "controls": 11,
+      "exitCode": 0,
+      "evidence": [
+        "target/request-private/rerun-requests.exit",
+        "target/request-private/rerun-requests/assertions.json",
+        "target/request-private/rerun-requests.log"
+      ]
+    },
+    "originalGateUnit": {
+      "tests": 111,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "evidence": [
+        "target/original-gate-capture.json",
+        "target/original-gate-capture.log"
+      ]
+    },
+    "historicalIndependentLateAction": {
+      "exitCode": 0,
+      "evidence": [
+        "target/stage6-late-action.json",
+        "target/stage6-late-action.log"
+      ]
+    },
+    "chapters": {
+      "allFourScenarios": true,
+      "chromiumViewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          1920,
+          1080
+        ]
+      ],
+      "allBusinessObservationsTwoViewports": true,
+      "evidence": [
+        "target/four-1440/judgements.json",
+        "target/four-1920/judgements.json",
+        "target/product/four/business-reports.json",
+        "target/independent-four-reconciliation.json"
+      ]
+    }
+  },
+  "ownerConfirmation": {
+    "status": "PENDING",
+    "check": "S7-25",
+    "materials": "owner-confirmation/README.md",
+    "session": "owner-confirmation/session.json"
+  },
+  "blockers": [
+    "S7-REVIEW-B01",
+    "S7-REVIEW-B02",
+    "S7-REVIEW-B03"
+  ],
+  "confirmedDefects": 0,
+  "openConfirmedMajorDefects": 0,
+  "stage6HistoricOriginalAutomaticGate": {
+    "status": "BLOCKED",
+    "exitCode": 2,
+    "nextStageAllowed": false,
+    "evidence": "target/historical-stage6-original-gate.json"
+  },
+  "currentStageGate": "NOT_APPLICABLE_UNDER_V4",
+  "evidenceIndex": "evidence-index.json",
+  "cumulativeRegressionCoverage": "cumulative-regression-coverage.json",
+  "defects": "defects.json",
+  "realExternalCalls": {
+    "llm": 0,
+    "mcp": 0
+  },
+  "candidateArtifactBinding": "target/artifact-binding.json"
+}
