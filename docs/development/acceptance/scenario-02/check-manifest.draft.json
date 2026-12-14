@@ -1,0 +1,648 @@
+{
+  "special": "scenario-02",
+  "baseline": "f841efe7d9de3751f74a0f3961f3a30e0ac10699",
+  "branch": "feat/scenario-02-resource-dispatch",
+  "design": "docs/设备故障演示方案/设备故障跨区域资源调度开发实施步骤.md",
+  "designSha256": "d24dae31fe6c76974479cf9373187b79eb96de3b89a4cfd7b47fda6515da56a0",
+  "scope": "只实施 V3.0 步骤1～6，独立模板。保留 V2、原 API 和历史准入。遵循本次负责人任务、方案第3至8节及 GEN-01～15。当前文件作为业务输入，批准后原样冻结。",
+  "approval": "批准对象为本清单及摘要绑定的累计映射。冻结实际时间、批准原文与摘要另记。开发自测交付即止。独立验收由另一 Work 完成；全部适用必验通过、无开放重大缺陷、负责人实际视觉、交互和报告签认及正式准入后，另行合并回归并非强制推送 main。",
+  "applicability": "以下33项全部必验，另加工程、累计回归和交付条件。GEN-06 采用本地确定性实际图谱查询，GEN-15 扩至三画布。真实外部 LLM/MCP、路线及付费地图、实际付款/设备操作、7C、V4/V5、阶段8/9和3D不适用。",
+  "initial": {
+    "chain": "广州 A T0故障、B T1故障、流程C T2停机。E正常。所有备用资源初始兼容可用、未占用，替代B。每候选一个未选槽位，实际费用初值明确为0。",
+    "demand": 100,
+    "unit": "件/分",
+    "minutesPerTick": 1,
+    "cut": "C停机已提交、任何预留前的同一 T2 事件及版本；先完成必要研判，人工确认有限候选；T2预留及发运。",
+    "horizon": 602,
+    "currency": "CNY",
+    "precision": "整数分或精确十进制。实际调配费仅含已实际提交的阶段费用。停机损失按实际停机分钟×冻结每小时损失率÷60，最终一次 HALF_UP 至分。预算和停机上限均含等号。",
+    "resources": [
+      {
+        "id": "D1",
+        "city": "广州",
+        "capacity": 80,
+        "travelMinutes": 45,
+        "installMinutes": 15,
+        "transportCny": 200,
+        "installationCny": 300,
+        "usageCny": 500,
+        "quoteCny": 1000
+      },
+      {
+        "id": "D2",
+        "city": "佛山",
+        "capacity": 120,
+        "travelMinutes": 90,
+        "installMinutes": 30,
+        "transportCny": 1500,
+        "installationCny": 1000,
+        "usageCny": 6500,
+        "quoteCny": 9000
+      },
+      {
+        "id": "D3",
+        "city": "深圳",
+        "capacity": 140,
+        "travelMinutes": 180,
+        "installMinutes": 60,
+        "transportCny": 2000,
+        "installationCny": 1000,
+        "usageCny": 2000,
+        "quoteCny": 5000
+      },
+      {
+        "id": "D4",
+        "city": "长沙",
+        "capacity": 180,
+        "travelMinutes": 420,
+        "installMinutes": 60,
+        "transportCny": 2500,
+        "installationCny": 1000,
+        "usageCny": 500,
+        "quoteCny": 4000
+      }
+    ]
+  },
+  "independentExpected": "首组为基准。各组独立重新配置并实跑，组内对照与授权候选同切点。D1 默认拒绝、未发运直接费为0，至 T602 与对照均停机600分钟且仍在持续。只有实际恢复、已执行、可比且满足所有约束者参与排名。表为输入精算预期，不是已测结果。",
+  "decisionCases": [
+    {
+      "cnyPerHour": 1000,
+      "dispatchBudgetCny": 10000,
+      "maxDowntimeMinutes": 480,
+      "feasible": {
+        "D2": {
+          "arrival": 92,
+          "recovery": 122,
+          "minutes": 120,
+          "dispatch": 9000,
+          "downtimeLoss": "2000.00",
+          "combined": "11000.00"
+        },
+        "D3": {
+          "arrival": 182,
+          "recovery": 242,
+          "minutes": 240,
+          "dispatch": 5000,
+          "downtimeLoss": "4000.00",
+          "combined": "9000.00"
+        },
+        "D4": {
+          "arrival": 422,
+          "recovery": 482,
+          "minutes": 480,
+          "dispatch": 4000,
+          "downtimeLoss": "8000.00",
+          "combined": "12000.00"
+        }
+      },
+      "best": [
+        "D3"
+      ],
+      "unrecoveredControlCnyThroughT602": 10000
+    },
+    {
+      "cnyPerHour": 0,
+      "dispatchBudgetCny": 10000,
+      "maxDowntimeMinutes": 480,
+      "feasible": {
+        "D2": {
+          "arrival": 92,
+          "recovery": 122,
+          "minutes": 120,
+          "dispatch": 9000,
+          "downtimeLoss": "0.00",
+          "combined": "9000.00"
+        },
+        "D3": {
+          "arrival": 182,
+          "recovery": 242,
+          "minutes": 240,
+          "dispatch": 5000,
+          "downtimeLoss": "0.00",
+          "combined": "5000.00"
+        },
+        "D4": {
+          "arrival": 422,
+          "recovery": 482,
+          "minutes": 480,
+          "dispatch": 4000,
+          "downtimeLoss": "0.00",
+          "combined": "4000.00"
+        }
+      },
+      "best": [
+        "D4"
+      ],
+      "unrecoveredControlCnyThroughT602": 0
+    },
+    {
+      "cnyPerHour": 3000,
+      "dispatchBudgetCny": 10000,
+      "maxDowntimeMinutes": 480,
+      "feasible": {
+        "D2": {
+          "arrival": 92,
+          "recovery": 122,
+          "minutes": 120,
+          "dispatch": 9000,
+          "downtimeLoss": "6000.00",
+          "combined": "15000.00"
+        },
+        "D3": {
+          "arrival": 182,
+          "recovery": 242,
+          "minutes": 240,
+          "dispatch": 5000,
+          "downtimeLoss": "12000.00",
+          "combined": "17000.00"
+        },
+        "D4": {
+          "arrival": 422,
+          "recovery": 482,
+          "minutes": 480,
+          "dispatch": 4000,
+          "downtimeLoss": "24000.00",
+          "combined": "28000.00"
+        }
+      },
+      "best": [
+        "D2"
+      ],
+      "unrecoveredControlCnyThroughT602": 30000
+    },
+    {
+      "cnyPerHour": 1000,
+      "dispatchBudgetCny": 6000,
+      "maxDowntimeMinutes": 240,
+      "feasible": {
+        "D3": {
+          "arrival": 182,
+          "recovery": 242,
+          "minutes": 240,
+          "dispatch": 5000,
+          "downtimeLoss": "4000.00",
+          "combined": "9000.00"
+        }
+      },
+      "best": [
+        "D3"
+      ],
+      "unrecoveredControlCnyThroughT602": 10000
+    },
+    {
+      "cnyPerHour": 1000,
+      "dispatchBudgetCny": 4000,
+      "maxDowntimeMinutes": 240,
+      "feasible": {},
+      "best": [],
+      "unrecoveredControlCnyThroughT602": 10000
+    },
+    {
+      "cnyPerHour": 250,
+      "dispatchBudgetCny": 10000,
+      "maxDowntimeMinutes": 480,
+      "feasible": {
+        "D2": {
+          "arrival": 92,
+          "recovery": 122,
+          "minutes": 120,
+          "dispatch": 9000,
+          "downtimeLoss": "500.00",
+          "combined": "9500.00"
+        },
+        "D3": {
+          "arrival": 182,
+          "recovery": 242,
+          "minutes": 240,
+          "dispatch": 5000,
+          "downtimeLoss": "1000.00",
+          "combined": "6000.00"
+        },
+        "D4": {
+          "arrival": 422,
+          "recovery": 482,
+          "minutes": 480,
+          "dispatch": 4000,
+          "downtimeLoss": "2000.00",
+          "combined": "6000.00"
+        }
+      },
+      "best": [
+        "D3",
+        "D4"
+      ],
+      "unrecoveredControlCnyThroughT602": 2500
+    }
+  ],
+  "checks": [
+    {
+      "id": "RD-01",
+      "step": 1,
+      "input": "原 V2.0 与新模板分别运行",
+      "expected": "旧 T3 与容量拒绝保持；新配置不改旧运行",
+      "additionalAssertions": "V2 默认 flow，T3 对照0、干预1，80拒绝。V3 默认 map，独立复制重跑。负值、重复和悬空绑定拒绝。",
+      "minimumEvidence": [
+        "配置",
+        "执行"
+      ]
+    },
+    {
+      "id": "RD-02",
+      "step": 4,
+      "input": "默认四候选、C需求100",
+      "expected": "实际关系发现全部授权候选；D1容量不足，其他按配置判断",
+      "additionalAssertions": "不在问题中点名候选，真实返回授权范围的关系路径、条件和证据。调换 ID 及顺序，删边或撤权后结果收窄。",
+      "minimumEvidence": [
+        "候选"
+      ]
+    },
+    {
+      "id": "RD-03",
+      "step": 2,
+      "input": "D2、D3、D4分别真实分支",
+      "expected": "启运、到达、安装、启用、恢复的实际时间及状态符合第3节",
+      "additionalAssertions": "T2 先预留后发运；实际到达 T92/182/422，恢复 T122/242/482。启用与恢复分开记录，同刻可按事件序号回放，A/B 仍故障，E 正常。",
+      "minimumEvidence": [
+        "执行",
+        "评价"
+      ]
+    },
+    {
+      "id": "RD-04",
+      "step": 2,
+      "input": "D1实际预留/启用尝试；容量100边界",
+      "expected": "不足拒绝且无后续成功；等号且其他条件满足时允许",
+      "additionalAssertions": "D1 80<100 实际预留拒绝，禁止越级启用，状态与费用不变。只改容量至100，发运后 T47 到达、T62 恢复，费用1000。",
+      "minimumEvidence": [
+        "候选",
+        "执行"
+      ]
+    },
+    {
+      "id": "RD-05",
+      "step": 2,
+      "input": "兼容不符、占用、关系禁用、缺容量、单位冲突",
+      "expected": "拒绝或证据不足；不能虚构候选可用性",
+      "additionalAssertions": "逐项单因子试验，另将可用改为不可用。试算通过后收窄授权或改变服务条件，实际执行重验且不得错误恢复。",
+      "minimumEvidence": [
+        "候选",
+        "执行"
+      ]
+    },
+    {
+      "id": "RD-06",
+      "step": 2,
+      "input": "修改运输、安装时长或实际确认时间",
+      "expected": "恢复时点及停机时长随实际执行变化，不套用预计值",
+      "additionalAssertions": "D2 只将运输改为107分钟，T109到达、T139恢复、停机137分钟，总损失11283.33；只改安装为40分钟，T132恢复、停机130分钟。",
+      "minimumEvidence": [
+        "执行",
+        "评价"
+      ]
+    },
+    {
+      "id": "RD-07",
+      "step": 2,
+      "input": "暂停、重启、重复同命令、运输中 Fork",
+      "expected": "队列、状态、费用和收据一致，单分支不重复计费，分支隔离",
+      "additionalAssertions": "D3 在发运后暂停、同库重启、重复相同命令和另键重复占用，运输中分支。各支已发运2000，安装后3000，启用后5000，无双扣、无重复事件、无跨支写入。",
+      "minimumEvidence": [
+        "执行",
+        "权限"
+      ]
+    },
+    {
+      "id": "RD-08",
+      "step": 3,
+      "input": "计划价与各实际费用发生阶段",
+      "expected": "未预留/未发运不计实际费用；已发生金额和收据可定位；拒绝无虚假费用",
+      "additionalAssertions": "D2 预留0、发运1500、到达未安装仍1500、安装2500、启用9000。计划与预测单列，失败不追加后续费用。",
+      "minimumEvidence": [
+        "执行",
+        "评价"
+      ]
+    },
+    {
+      "id": "RD-09",
+      "step": 3,
+      "input": "T602 观察与每小时1000元",
+      "expected": "11000/9000/12000元实际综合损失对账，未恢复对照10小时仍持续",
+      "additionalAssertions": "对照、D1 拒绝支亦推进 T602。确认空队列到时，不按分钟驱动模型；未恢复金额仅为截至时点下界。",
+      "minimumEvidence": [
+        "执行",
+        "评价"
+      ]
+    },
+    {
+      "id": "RD-10",
+      "step": 4,
+      "input": "损失率0、3000，预算6000/4000、时限4小时",
+      "expected": "D4/D2/D3/无可行解分别成立；按新配置重跑和评价",
+      "additionalAssertions": "每组以新冻结参数重跑，按本组共同切点评价，不跨输入排名。超预算或预测超时须在预留时拒绝，实际超限亦不入选。",
+      "minimumEvidence": [
+        "候选",
+        "比较",
+        "评价"
+      ]
+    },
+    {
+      "id": "RD-11",
+      "step": 3,
+      "input": "金额缺失、不可比币种、非法派生引用、除零、并列",
+      "expected": "真实限制或校验失败，不用0替代未知；并列结果不造优先级",
+      "additionalAssertions": "另测不可见、循环、错分组和量纲、超限、负费率。D2 运输91、安装30、费率1元/小时，121分钟损失2.02。费率250时D3与D4均6000并列最低。",
+      "minimumEvidence": [
+        "配置",
+        "评价",
+        "比较"
+      ]
+    },
+    {
+      "id": "RD-12",
+      "step": 4,
+      "input": "共同切点不同、规则/授权/评价窗口不同、未完成分支",
+      "expected": "现有可比性限制继续有效；不把对照或拒绝支当成最优",
+      "additionalAssertions": "按一因子改变切点、规则、范围或窗口，保留原拒绝/受限语义；增加已启用但未恢复场次、确认后未执行场次。",
+      "minimumEvidence": [
+        "比较",
+        "权限"
+      ]
+    },
+    {
+      "id": "RD-13",
+      "step": 5,
+      "input": "同运行切换地图/flow/graph及点击对象",
+      "expected": "同坐标、同合法对象、同证据；事件/状态/收据不改变",
+      "additionalAssertions": "实时暂停与历史两种坐标，点击地点、资源、路线，三画布共用授权 Action，人工执行才产生新事件。",
+      "minimumEvidence": [
+        "画布",
+        "执行"
+      ]
+    },
+    {
+      "id": "RD-14",
+      "step": 5,
+      "input": "双地图/流程对照、历史回放",
+      "expected": "各自真实快照；共同空间范围、尺度、图例及时点；历史只读",
+      "additionalAssertions": "D2/D3 同历史点及 T602 检验底图版本、坐标系、范围、图例、图层和尺度。布局不兼容提示回退。",
+      "minimumEvidence": [
+        "画布",
+        "比较"
+      ]
+    },
+    {
+      "id": "RD-15",
+      "step": 5,
+      "input": "改地图坐标、映射、图层、无效资源、未配置旧运行",
+      "expected": "数据驱动展示、缺失提示、可信回退；原冻结运行不变",
+      "additionalAssertions": "测试坐标越界、缺几何、未映射对象、资源缺失、未声明字段、脚本和外链。无路线仅示意，不伪造位置，不向外发送数据。",
+      "minimumEvidence": [
+        "配置",
+        "画布"
+      ]
+    },
+    {
+      "id": "RD-16",
+      "step": 5,
+      "input": "动态撤权、同版本迟到响应及兄弟分支",
+      "expected": "三画布、费用派生信息、证据和缓存一致收窄；不恢复旧内容",
+      "additionalAssertions": "同版本历史评价先显示/延迟两组，撤权后检查 API、SSE、三画布、双向比较、费用派生、报告、聚合数量、提示和几何。仅用合法授权路径，不能只注入数据库或模拟组件。",
+      "minimumEvidence": [
+        "权限",
+        "画布",
+        "评价"
+      ]
+    },
+    {
+      "id": "RD-17",
+      "step": 6,
+      "input": "未预置跨地点业务配置（不同编码）",
+      "expected": "通过同一通用调配机制、费用/指标及地图真实运行；不新增行业专用核心",
+      "additionalAssertions": "使用未预置的印务订单跨厂转产。按材料规格、可接单页数和厂区关系选择产线；订单由积压转为开印，印版转运25分钟、校版15分钟，运费75、校版25、开机50，小时损失90，确认无等待，停机40分钟，合计210元。另测纸张规格不符拒绝。不同本体、关系、字段、状态、单位和地理映射，移除设备模板仍可运行。",
+      "minimumEvidence": [
+        "配置",
+        "执行",
+        "评价",
+        "画布"
+      ]
+    },
+    {
+      "id": "RD-18",
+      "step": 4,
+      "input": "最快、最低调配费用、综合损失、预算时限业务问题",
+      "expected": "指标与约束契约经确认；实际报告回答目标、引用真实方案和剩余风险",
+      "additionalAssertions": "先确认目标再运行；同一组默认分支分别回答最快D2、直接费最低D4、综合最低D3。对照未恢复、残余故障和限制须可追溯，无可行解不推荐。",
+      "minimumEvidence": [
+        "候选",
+        "比较",
+        "评价"
+      ]
+    },
+    {
+      "id": "GEN-01",
+      "step": 6,
+      "subject": "通用核心不依赖案例身份",
+      "inputAndPassCriteria": "检查新增及受影响代码；变更案例名、对象 ID 或对象顺序，不影响基于同等配置的执行",
+      "minimumEvidence": [
+        "工程",
+        "执行"
+      ]
+    },
+    {
+      "id": "GEN-02",
+      "step": 6,
+      "subject": "通用配置界面数据驱动",
+      "inputAndPassCriteria": "切换不同本体，页面实际显示对应字段、Action、规则和单位，不固定渲染设备字段",
+      "minimumEvidence": [
+        "配置",
+        "画布"
+      ]
+    },
+    {
+      "id": "GEN-03",
+      "step": 6,
+      "subject": "动态本体及语义可配置",
+      "inputAndPassCriteria": "在真实配置中修改类型、字段、关系或状态编码，合法约束生效；无有效语义绑定时明确提示",
+      "minimumEvidence": [
+        "配置",
+        "执行"
+      ]
+    },
+    {
+      "id": "GEN-04",
+      "step": 6,
+      "subject": "Action 由声明式条件驱动",
+      "inputAndPassCriteria": "修改实际业务属性及条件，试算和运行判定随之变化；保留成功、拒绝、未知或条件不足证据",
+      "minimumEvidence": [
+        "候选",
+        "执行"
+      ]
+    },
+    {
+      "id": "GEN-05",
+      "step": 6,
+      "subject": "事件演化由规则驱动",
+      "inputAndPassCriteria": "修改规则条件、延迟或目标，实际事件、状态和因果链发生对应变化；不以预设事件脚本冒充运行",
+      "minimumEvidence": [
+        "执行"
+      ]
+    },
+    {
+      "id": "GEN-06",
+      "step": 6,
+      "subject": "智能体依赖当前知识及授权工具",
+      "inputAndPassCriteria": "未指定候选对象时通过实际查询发现候选，权限不足或证据不足时不能虚构；明确真实模型与确定性模型验证区别",
+      "minimumEvidence": [
+        "候选",
+        "权限"
+      ]
+    },
+    {
+      "id": "GEN-07",
+      "step": 6,
+      "subject": "指标和评价来自契约",
+      "inputAndPassCriteria": "切换对象范围、状态条件、评价时点或指标定义，实际计算随之变化，未观察值不当0",
+      "minimumEvidence": [
+        "评价"
+      ]
+    },
+    {
+      "id": "GEN-08",
+      "step": 6,
+      "subject": "报告基于实际事实",
+      "inputAndPassCriteria": "成功和失败变体形成不同结论，引用真实事件、收据及指标，不预置答案或跨历史快照混用",
+      "minimumEvidence": [
+        "评价",
+        "执行"
+      ]
+    },
+    {
+      "id": "GEN-09",
+      "step": 6,
+      "subject": "模板与平台解耦",
+      "inputAndPassCriteria": "在隔离环境不加载设备故障模板，通用配置入口、合法已有场景和创建新场景仍可用",
+      "minimumEvidence": [
+        "配置",
+        "工程"
+      ]
+    },
+    {
+      "id": "GEN-10",
+      "step": 6,
+      "subject": "跨领域可复用",
+      "inputAndPassCriteria": "至少一个此前未预置的轻量业务场景通过本体、Action、规则、授权和目标配置完成真实运行，复用被验证的通用能力",
+      "minimumEvidence": [
+        "配置",
+        "执行",
+        "画布",
+        "评价"
+      ]
+    },
+    {
+      "id": "GEN-11",
+      "step": 6,
+      "subject": "推演内核与渲染器解耦",
+      "inputAndPassCriteria": "同一运行切换画布，状态、时钟、事件及收据不因展示操作变化；渲染器不可用不影响计算",
+      "minimumEvidence": [
+        "画布",
+        "执行"
+      ]
+    },
+    {
+      "id": "GEN-12",
+      "step": 6,
+      "subject": "画布和映射由场景配置决定",
+      "inputAndPassCriteria": "修改默认画布、类型/字段/图元映射或样式后展示随之变化，不写死设备或道路编码；缺映射有提示",
+      "minimumEvidence": [
+        "配置",
+        "画布"
+      ]
+    },
+    {
+      "id": "GEN-13",
+      "step": 6,
+      "subject": "共享实际运行、历史及证据",
+      "inputAndPassCriteria": "同一实时或历史坐标切换画布，合法选中对象、状态、证据一致；比较两支独立快照并对齐时点",
+      "minimumEvidence": [
+        "画布",
+        "比较"
+      ]
+    },
+    {
+      "id": "GEN-14",
+      "step": 6,
+      "subject": "渲染器不计算或改写权威业务状态",
+      "inputAndPassCriteria": "状态、指标及恢复/传播事实来自内核；渲染只做展示，未知不当正常；实际干预仍通过统一 Action",
+      "minimumEvidence": [
+        "画布",
+        "评价"
+      ]
+    },
+    {
+      "id": "GEN-15",
+      "step": 6,
+      "subject": "统一交互、权限及 Action 边界",
+      "inputAndPassCriteria": "两种画布点击同一合法对象打开相同详情和 Action；回放只读；撤权及迟到响应后不恢复旧图元和派生信息，兄弟分支不受影响",
+      "minimumEvidence": [
+        "画布",
+        "权限"
+      ]
+    }
+  ],
+  "evidence": {
+    "配置": "模板/草稿、校验返回、修订、冻结副本及新旧运行差异",
+    "候选": "授权查询及返回的对象关系、条件试算、用户确认、实际提交与拒绝原因",
+    "执行": "队列、阶段前后快照、事件与因果、实际收据及状态版本，重试前后按命令核对",
+    "评价": "分项金额、单位、独立精算、指标来源、评价和报告证据坐标",
+    "比较": "共同切点、分支输入、可比性、硬约束、排除原因及含并列的排序",
+    "画布": "两种尺寸实际操作截图、HTTP/SSE、选择和坐标、切换前后事件/收据/模型调用差分",
+    "权限": "撤权前后授权投影、迟到响应时序、缓存及兄弟支对照，核对原始响应与画面",
+    "工程": "Git 差异、版本、实际命令、退出码、完整结果、脱敏日志和摘要"
+  },
+  "criteria": "每项满足独立输入预期及所有补充断言。运行证据包含候选完整 SHA、配置及冻结修订、运行和分支 ID、命令及退出码、模拟时间/版本/事件序号、授权上下文、原始 API/SSE、SQLite 状态、收据及报告交叉对账，按适用项脱敏保留。涉及界面的步骤用实际后端及 Chromium，1440×900 和1920×1080，截图附操作与数据。未知或不可见不可作零；缺证据 BLOCKED，真缺陷 FAILED，修复后新候选重测。不得弱化既有断言。",
+  "engineering": "JDK21 Maven 全量 verify、Spotless、架构、锁定 pnpm 安装、Vitest 全量、生产构建、增量迁移与旧库/旧 API、历史原样与类型化、专项01及阶段七四组实跑。沿用阶段七 G-01～13 强制标准，另含中英文和可用性、跨域与模板移除、源码和差异审查。",
+  "regression": {
+    "path": "cumulative-regression-map.json",
+    "sha256": "a27111c2de8a68e4d8659b7e03db39b746059be525841d56b7219c5896ccf0d0"
+  },
+  "budgets": {
+    "externalCalls": 0,
+    "externalSpendCny": 0,
+    "automaticSearchRuns": 0,
+    "localPerRun": {
+      "runModelRequests": 50,
+      "modelOutputTokensPerRequest": 4096,
+      "totalReservedOutputTokens": 100000,
+      "activeRunSeconds": 600,
+      "reasoningRequestsPerRun": 20,
+      "delegationsPerReasoning": 5,
+      "failedRequestRetries": 2,
+      "successfulActionsPerRun": 40,
+      "successfulActionsPerReasoning": 4,
+      "localMcpCallsPerRun": 24,
+      "localMcpTimeoutSeconds": 3,
+      "localMcpResponseBytes": 262144,
+      "responseObjects": 50,
+      "responseRelations": 100
+    },
+    "report": {
+      "maxVisibleObjectsOrCausalContributions": 10000,
+      "maxEventsPerRequest": 50000,
+      "softDeadlineSeconds": 3,
+      "limitsAreExplicitIncompletenessNeverAFullCoverageProof": true
+    },
+    "comparison": "每组一个对照及至多8个用户明确选择的方案，默认三个干预，非法尝试单列。禁止自动组合。",
+    "configuration": "沿用现有默认限制 10 步、600 事件、16 条规则、20 个智能体、20 项指标。先以实际事件跳时验证 T602。确需改变预算另报批准，不放宽旧场景。",
+    "derived": "派生项计入20项指标，按有向无环依赖求值，单项最多16个算术节点，禁止任意脚本。",
+    "rework": "同类连续两次不通过加强根因对照，第三次仍失败停止盲修并报告；超预算另批。"
+  },
+  "checkpoints": [
+    "1 配置与冻结隔离",
+    "2 调度、阶段费用、重启和分支",
+    "3 精确评价、报告和证据",
+    "4 候选与可行性排序",
+    "5 三画布及授权",
+    "6 通用场景、累计回归、候选与交接"
+  ],
+  "handoff": "洁净提交、文件清单、完整模板、实测截图、逐项结果、命令退出码、证据索引、限制、候选 SHA、开发报告和另一个 Work 的独立验收说明。仅推送开发分支，回读远端提交并核对 Git Tree。"
+}

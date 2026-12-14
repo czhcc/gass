@@ -1,0 +1,270 @@
+{
+  "asOf": "2026-12-14",
+  "branch": "feat/scenario-02-resource-dispatch",
+  "main": "f841efe7d9de3751f74a0f3961f3a30e0ac10699",
+  "reviewBaseline": "1006d4115c0a0e2df858f3094ea5313cb3f12f05",
+  "onlyAdded": "docs/设备故障演示方案/设备故障跨区域资源调度开发实施步骤.md",
+  "previous": "专项01 第三轮 PASSED，负责人 APPROVED。原始候选 c0274e8d4591f8e61bf37a6657053d9fbec444c0 对应 GitHub 45a6113adc84e3f55cc636725a05232a91424b7e。",
+  "cleanBeforePreparation": true,
+  "unchangedSubtrees": {
+    "backend": "caddfd28eb4567acdd961e431b15f7252ecca79f",
+    "frontend": "b32c03fc67fefa246a347875b33b805691c6dafa",
+    "review-fixtures": "827956da9d66d688343f3b67d0edbc2ce1f13d1b",
+    "scripts": "7cd85fffc9a2ed62e0a0fa687af4ea5f7a04dd40",
+    "docker": "9d2472c0ee6df68c1e3b0620299ef5f2db60b774"
+  },
+  "sourceSha256": {
+    "AGENTS.md": "95fff05776d2c3ce498361644515b98777f5c62f3e76eeeabbe8f9ef3a18cad5",
+    "backend/AGENTS.md": "f218337e234c1758d87ce7ce62c454fec04944dd56d9bc1b0fbf165791096476",
+    "docs/GASS_场景驱动开发通用性设计原则.md": "774d76b2a23f79becd93751abbf95c5b0ba5b732e1123e910d78dd495a5e4868",
+    "docs/设备故障演示方案/设备故障演示方案.md": "040cc23be4c2e04be9ed37ccacdc4c720057a637638df4ae80722aead6947bca",
+    "docs/设备故障演示方案/设备故障跨区域资源调度开发实施步骤.md": "d24dae31fe6c76974479cf9373187b79eb96de3b89a4cfd7b47fda6515da56a0",
+    "docs/GASS_前七阶段建设成果与总体架构评审报告.md": "856d455c24d09e96af00f2ee2ab032a2ae46be17bdd4469fb7ea8fa92dc561d3",
+    "docs/GASS_AI开发实施指南.md": "627ad6657c5d0b9cac262462f2a41a85b1144c90f7db50169a374e9ff94a24da",
+    "docs/GASS_AI独立验收指南.md": "7fc501aef6e67377504c8bbedf4d22ad678d4d624fdf99c6036292fdcd593f33",
+    "docs/development/review/scenario-01/closeout/README.md": "1e474286130120f471de2153666c492f27e85b88fc3173ec3f3ad1d8de3ec038",
+    "docs/development/acceptance/scenario-01/repair-report.md": "52a1503594914cae33a072a7744d766fc2060a335a3af41ebf5110fe4a52c562",
+    "docs/development/PROGRESS.md": "1d555159672f251ff68f84cf4b01d64c0a40b4727d62c0d2624cc1b170e96ff2",
+    "docs/API.md": "6bfbb2508b1fe67573f7add48236de674d95ffb478940f21c89244724c058867",
+    "docs/ARCHITECTURE.md": "8112dce5dc088c01b885238da35c92258419f61c75645acf17943e0eceb41ede",
+    "docs/CODING_STANDARDS.md": "a97843a7828a9c68b62c2a85d3a8510b9ab81ea77c5f40f506068bb791bbab9a"
+  },
+  "versions": {
+    "jdk": "Corretto 21.0.13.1",
+    "maven": "3.9.11",
+    "node": "24.24.0",
+    "pnpm": "11.25.0",
+    "chromium": "158.0.8127.0",
+    "playwrightCore": "1.66.0",
+    "guide": "开发和独立验收 V4.0，通用性 V1.1，专项01 V2.0，本次 V3.0"
+  },
+  "runtime": "本地确定性服务，隔离 SQLite，依赖缓存离线。MOCKITO 为本地 Mockito agent 路径。STAGE6_SOURCE_SHA 为开工 SHA。7A 与 7D 预览按原夹具在 inputs.json 生成后发送 stop-preview。",
+  "jarSHA256": "ee7cb117eaa228266da4d1e1dc8127e7221f997872434a3fd528bd22cf11f05f",
+  "commands": [
+    {
+      "id": "verify",
+      "directory": "backend",
+      "command": "mvn -o -B -ntp -DargLine=-javaagent:$MOCKITO verify",
+      "exitCode": 0,
+      "logSha256": "b3c65b9ab7db2558ddc3ed07f31095d15fbb8b3149b3ed66f3cc16b6fd0b8f71"
+    },
+    {
+      "id": "spotless",
+      "directory": "backend",
+      "command": "mvn -o -B -ntp spotless:check",
+      "exitCode": 0,
+      "logSha256": "cad0d51672ad0629a21f5ab18617d9d90fc15b5101b3725d4e987048f83f8849"
+    },
+    {
+      "id": "architecture",
+      "directory": ".",
+      "command": "python -B docs/development/acceptance/stage-06/resolution-evidence/architecture.py",
+      "exitCode": 0,
+      "logSha256": "4bb9b87b166c8d3bf08f98e8b8491017342dc5c4cb54eb8eb1918aaabdad92f5"
+    },
+    {
+      "id": "install",
+      "directory": "frontend",
+      "command": "pnpm install --offline --frozen-lockfile",
+      "exitCode": 0,
+      "logSha256": "c1b96730d067459d5840bbbd9ffc6b01c7dfb87bd990de364e2114389fbdec8c"
+    },
+    {
+      "id": "vitest",
+      "directory": "frontend",
+      "command": "pnpm test --maxWorkers=3 --minWorkers=1",
+      "exitCode": 0,
+      "logSha256": "b1f4669a5b9de59c2ecda23df24f952445011308b499908fa34ec2f0caf11785"
+    },
+    {
+      "id": "build",
+      "directory": "frontend",
+      "command": "pnpm build",
+      "exitCode": 0,
+      "logSha256": "18ba61305e9dbdf129f1bc68376680a283cc03a6b06b7990047ca3fa6a51a73b"
+    },
+    {
+      "id": "history",
+      "directory": ".",
+      "command": "python -B review-fixtures/stage-06/run-historical-proof.py --output \"$PWD/../sc02logs/history\"",
+      "exitCode": 1,
+      "logSha256": "175f644bf42d2ed7f02daa72aa30a1b43c30fb9d1bebf916745ce07c07b7a5bc"
+    },
+    {
+      "id": "remeasure",
+      "directory": ".",
+      "command": "python -B ../sc02logs/resume.py",
+      "exitCode": 0,
+      "logSha256": "5df35a20362e863b5c83745386d344681d67cf6262c61f2d4062dc535744a5ad"
+    },
+    {
+      "id": "replacement-discovery",
+      "directory": ".",
+      "command": "GASS_7A_REPLACEMENT_RUN=s02b7a python -B docs/development/acceptance/stage-07/7a/fixtures/replacement-discovery.py",
+      "exitCode": 0,
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "scheme-comparability",
+      "directory": ".",
+      "command": "GASS_7B_COMPARABILITY_RUN=s02b7b python -B docs/development/acceptance/stage-07/7b/fixtures/scheme-comparability.py",
+      "exitCode": 0,
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "preview",
+      "directory": ".",
+      "command": "GASS_7D_REPORT_RUN=s02b7d python -B docs/development/acceptance/stage-07/7d/final-expression/fixtures/preview.py",
+      "exitCode": 0,
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "report-authorization",
+      "directory": ".",
+      "command": "GASS_7D_AUTH_RUN=s02bauth python -B docs/development/acceptance/stage-07/7d/fixtures/report-authorization.py",
+      "exitCode": 0,
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "late",
+      "directory": ".",
+      "command": "GASS_7B_COMPARABILITY_RUN=sc02base OUTPUT=\"$PWD/../sc02logs/late\" NODE_PATH=/tmp/browser/node_modules python -B review-fixtures/scenario-01/revocation.py",
+      "exitCode": 0,
+      "logSha256": "223d02b53bca0a9ee53a331e9cc3582a2d2cf049e4550cac4a5c2b1256c33674"
+    },
+    {
+      "id": "run",
+      "directory": "frontend",
+      "command": "node /tmp/browser/run102.cjs",
+      "exitCode": 0,
+      "logSha256": "632fee8ca690980df984d8417465b7b4f5e4ffddaa7e43b788bf96b9ef22b564"
+    },
+    {
+      "id": "report",
+      "directory": "frontend",
+      "command": "node /tmp/browser/report102.cjs",
+      "exitCode": 0,
+      "logSha256": "ee8b023acf63895047325b02972038d145eab357bd0a2f868c29261cfd41bb8f"
+    },
+    {
+      "id": "graph",
+      "directory": "frontend",
+      "command": "node /tmp/browser/graph102.cjs",
+      "exitCode": 0,
+      "logSha256": "0bc397e0428d7a4ca29bc967758b5e5b5e97ced17c4644ffedad7ed3a1e96409"
+    },
+    {
+      "id": "invalid",
+      "directory": "frontend",
+      "command": "node /tmp/browser/invalid102.cjs",
+      "exitCode": 0,
+      "logSha256": "960d915e3d10c84400c31315c55c0d474077f735383237a5a46401f271056b13"
+    }
+  ],
+  "engineering": "Maven verify 252 项无失败、错误或跳过。前端 30 文件 147 项，构建有大分块提示。Spotless、架构、四组阶段七及专项01关键浏览器脚本通过。",
+  "history": "首次总命令退出 1。原样110和补充4已成功，随后工作台浏览器等待 pending external candidate 超时。保留首次日志，使用同一基线本轮生成的原始观测与构建目录，独立新输出目录重新运行仓库原有 measure 全部采集，再执行原 run_typed，36/36。取消请求期间本地 HTTP 记录 BrokenPipe，保留记录。未改断言或断言超时。",
+  "resumePython": [
+    "import sys,runpy",
+    "from pathlib import Path",
+    "fixtures=Path('review-fixtures/stage-06').resolve()",
+    "sys.path.insert(0,str(fixtures))",
+    "proof=runpy.run_path(str(fixtures/'run-historical-proof.py'))",
+    "from historical_projections import measure",
+    "h=Path(__file__).resolve().parent/'history'",
+    "out=h.parent/'remeasure'",
+    "out.mkdir()",
+    "values=measure(h/'backend',h/'original',out)",
+    "proof['emit'](out/'measurements.json',values)",
+    "sys.exit(proof['run_typed'](h/'backend',out))"
+  ],
+  "browser": "新库运行 bootstart 可执行包及 Vite preview，127.0.0.1:8080/5173。四个临时包装器设置测试输出、登录环境变量后分别调用 review-fixtures/scenario-01 的 browser、report、graph、invalid 脚本，凭证不入库。",
+  "parentRun": "2f9c7940-a513-4a7b-bf46-664232c46d43",
+  "forkSequence": 48,
+  "reports": [
+    {
+      "point": {
+        "runId": "21cd06a9-dc82-4917-a78c-4eae041fa126",
+        "sequence": 37,
+        "tick": 3,
+        "version": 5
+      },
+      "metrics": {
+        "running": "1",
+        "downtime": "1",
+        "stopped": "1",
+        "faults": "2"
+      },
+      "sha256": "e8d01d4f19d022275d4450cb4c13ea7c4a030ac5009734e8480c5fc78aaa200b"
+    },
+    {
+      "point": {
+        "runId": "3b08b882-b037-47a0-8739-dbdb695134c2",
+        "sequence": 80,
+        "tick": 4,
+        "version": 5
+      },
+      "metrics": {
+        "running": "1",
+        "downtime": "2",
+        "stopped": "1",
+        "faults": "2"
+      },
+      "sha256": "38229867266838b6b1b78b3dd13d164eb11604800623b8b821af0f07fafa0c0c"
+    },
+    {
+      "point": {
+        "runId": "920cc2df-70af-4c15-aa63-2987e050147a",
+        "sequence": 15,
+        "tick": 3,
+        "version": 3
+      },
+      "metrics": {
+        "running": "0",
+        "downtime": "1",
+        "stopped": "1",
+        "faults": "2"
+      },
+      "sha256": "b32fed6b77cf1317b50fd2210e297b955f8bcbfb93be73d80e5cb1e423d5f00a"
+    },
+    {
+      "point": {
+        "runId": "ba5f5c56-2520-430f-af8a-e847f0a76056",
+        "sequence": 61,
+        "tick": 3,
+        "version": 3
+      },
+      "metrics": {
+        "running": "0",
+        "downtime": "1",
+        "stopped": "1",
+        "faults": "2"
+      },
+      "sha256": "2afb8d3e791f286bfc563f137fd44c4441e8e180950d269643480ac2f3137711"
+    }
+  ],
+  "rejection": {
+    "runId": "ba5f5c56-2520-430f-af8a-e847f0a76056",
+    "actionRunId": "f70df1e1-9875-4fd3-add2-a31daeb11cca",
+    "commandId": "eb3a244b-cce2-474c-99f2-6fe91d3ae456",
+    "actorId": "manual",
+    "actionOrigin": "USER_INTERVENTION",
+    "inputVersion": 3,
+    "outputVersion": 3,
+    "relatedIds": [
+      "D"
+    ],
+    "reason": "可用容量 80，低于流程要求 100",
+    "code": "ACTION_PRECONDITION_FAILED",
+    "targetKind": "ENTITY",
+    "targetId": "D",
+    "affectedRelationIds": [],
+    "actionType": "ENABLE"
+  },
+  "late": "历史同版本撤权，节点 5→4，评价 3/1→2/0，兄弟支 3/1，迟到响应未回填。",
+  "note": "全部观测只针对 f841efe7 基线，不代表专项02产品或独立验收结果。",
+  "screens": {
+    "1440x900": 15,
+    "1920x1080": 19
+  },
+  "privateArchiveSha256": "b9aa5fb94fae010638da8c0abbe3c515f7c4d4253b37ddb710cbdbe87206a7e9"
+}
