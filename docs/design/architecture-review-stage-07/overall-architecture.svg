@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 1120" role="img" aria-labelledby="title desc">
+<title id="title">GASS 前七阶段总体逻辑架构</title><desc id="desc">三种工作台视图共享运行内核，主任务智能体与查询、行动子智能体配合，ECA负责确定性事件传播，外部图谱通过审批导入，统一状态提交和SQLite保存状态、快照与事件；实际证据用于确定性评价与业务报告。</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#64748b"/></marker><marker id="greenArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#0d9488"/></marker></defs>
+<rect x="0" y="0" width="1100" height="1120" rx="14" fill="#ffffff"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="550" y="32" text-anchor="middle" font-size="22" font-weight="700" fill="#172033">GASS 前七阶段总体逻辑架构</text>
+<rect x="40" y="48" width="1020" height="107" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="550" y="74" text-anchor="middle" font-size="18" font-weight="600" fill="#172033">业务交互及可视化层</text>
+<rect x="64" y="86" width="318" height="35" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/><text x="223" y="108.5" text-anchor="middle" font-size="17" font-weight="600" fill="#172033">研判分析</text><rect x="390" y="86" width="318" height="35" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/><text x="549" y="108.5" text-anchor="middle" font-size="17" font-weight="600" fill="#172033">演化推演</text><rect x="716" y="86" width="318" height="35" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/><text x="875" y="108.5" text-anchor="middle" font-size="17" font-weight="600" fill="#172033">方案比较</text>
+<text x="550" y="142" font-size="12" fill="#475569" text-anchor="middle">自然语言目标 · 业务报告 · 图谱 · 多轨时间线 · 业务/技术视角</text>
+<path d="M550 155 V177" fill="none" stroke="#64748b" stroke-width="1.8"  marker-end="url(#arrow)"/>
+<rect x="40" y="178" width="1020" height="44" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/><text x="550" y="205" text-anchor="middle" font-size="17" font-weight="600" fill="#172033">REST / SSE / 运行会话</text>
+<path d="M550 222 V244" fill="none" stroke="#64748b" stroke-width="1.8"  marker-end="url(#arrow)"/>
+<rect x="40" y="245" width="1020" height="58" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/><text x="550" y="269" text-anchor="middle" font-size="17" font-weight="600" fill="#172033">业务目标理解及契约</text><text x="550" y="288" text-anchor="middle" font-size="13" fill="#475569">ObjectiveContract · EvaluationContract</text>
+<path d="M550 303 V322 H350 V352" fill="none" stroke="#64748b" stroke-width="1.8"  marker-end="url(#arrow)"/>
+<rect x="40" y="330" width="630" height="166" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+<text x="59" y="350" font-size="13" fill="#2563eb" font-weight="600">Agent-driven</text>
+<rect x="185" y="358" width="330" height="58" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/><text x="350" y="382" text-anchor="middle" font-size="17" font-weight="600" fill="#172033">Master Task Agent</text><text x="350" y="401" text-anchor="middle" font-size="13" fill="#475569">研判与任务委派</text>
+<path d="M350 416 V430 H199 V443" fill="none" stroke="#64748b" stroke-width="1.8"  marker-end="url(#arrow)"/>
+<path d="M350 416 V430 H511 V443" fill="none" stroke="#64748b" stroke-width="1.8"  marker-end="url(#arrow)"/>
+<rect x="64" y="444" width="270" height="40" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/><text x="199" y="469" text-anchor="middle" font-size="17" font-weight="600" fill="#172033">QUERY Worker · 图谱研判</text>
+<rect x="376" y="444" width="270" height="40" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/><text x="511" y="469" text-anchor="middle" font-size="17" font-weight="600" fill="#172033">ACTION Worker · 受控行动</text>
+<rect x="710" y="330" width="350" height="166" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+<text x="885" y="352" text-anchor="middle" font-size="13" font-weight="600" fill="#d97706">Event-driven</text>
+<text x="885" y="380" text-anchor="middle" font-size="18" font-weight="600" fill="#172033">ECA 规则引擎</text>
+<text x="885" y="407" font-size="12" fill="#475569" text-anchor="middle">事件匹配 · 确定性传播</text>
+<text x="885" y="432" font-size="12" fill="#475569" text-anchor="middle">持久化研判请求</text>
+<text x="885" y="457" font-size="12" fill="#475569" text-anchor="middle">非 LLM 智能体</text>
+<path d="M710 390 H515" fill="none" stroke="#0d9488" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#greenArrow)"/>
+<text x="615" y="382" font-size="12" fill="#475569" text-anchor="middle">事件触发</text>
+<path d="M199 484 V523" fill="none" stroke="#64748b" stroke-width="1.8"  marker-end="url(#arrow)"/>
+<path d="M511 484 V510 H697 V523" fill="none" stroke="#64748b" stroke-width="1.8"  marker-end="url(#arrow)"/>
+<path d="M885 496 V523" fill="none" stroke="#64748b" stroke-width="1.8"  marker-end="url(#arrow)"/>
+<rect x="40" y="524" width="318" height="64" rx="10" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.8"/><text x="199" y="548" text-anchor="middle" font-size="17" font-weight="600" fill="#172033">授权图谱查询</text><text x="199" y="567" text-anchor="middle" font-size="13" fill="#475569">图算法 · 目标证明</text>
+<rect x="396" y="524" width="664" height="64" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/><text x="728" y="548" text-anchor="middle" font-size="17" font-weight="600" fill="#172033">声明式对象 Action 引擎</text><text x="728" y="567" text-anchor="middle" font-size="13" fill="#475569">本体约束 · CEL · 权限 · 幂等</text>
+<path d="M728 588 V625" fill="none" stroke="#64748b" stroke-width="1.8"  marker-end="url(#arrow)"/>
+<rect x="396" y="626" width="664" height="62" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/><text x="728" y="650" text-anchor="middle" font-size="17" font-weight="600" fill="#172033">统一状态提交及持久化调度</text><text x="728" y="669" text-anchor="middle" font-size="13" fill="#475569">事务 · 状态差异 · 收据 · 后续工作</text>
+<path d="M199 588 V625" fill="none" stroke="#0d9488" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#greenArrow)"/>
+<text x="240" y="609" font-size="12" fill="#475569" text-anchor="middle">按需只读查询</text>
+<rect x="40" y="626" width="318" height="62" rx="10" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.8" stroke-dasharray="7 5"/><text x="199" y="650" text-anchor="middle" font-size="17" font-weight="600" fill="#172033">外部知识图谱 / MCP</text><text x="199" y="669" text-anchor="middle" font-size="13" fill="#475569">候选预览 · 审批 · 数据来源</text>
+<path d="M358 657 H396" fill="none" stroke="#0d9488" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#greenArrow)"/>
+<path d="M728 688 V738" fill="none" stroke="#64748b" stroke-width="1.8"  marker-end="url(#arrow)"/>
+<path d="M40 556 H22 V768 H40" fill="none" stroke="#64748b" stroke-width="1.8"  marker-end="url(#arrow)"/>
+<text x="744" y="715" font-size="12" fill="#475569" text-anchor="middle">实际模拟状态提交</text>
+<rect x="40" y="739" width="1020" height="64" rx="10" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.8"/><text x="550" y="763" text-anchor="middle" font-size="17" font-weight="600" fill="#172033">虚拟知识图谱与 SQLite 运行存储</text><text x="550" y="782" text-anchor="middle" font-size="13" fill="#475569">状态快照 · 事件 · 收据 · 持久化队列 · 历史分支</text>
+<path d="M550 803 V835" fill="none" stroke="#64748b" stroke-width="1.8"  marker-end="url(#arrow)"/>
+<rect x="40" y="836" width="1020" height="62" rx="10" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.8"/><text x="550" y="860" text-anchor="middle" font-size="17" font-weight="600" fill="#172033">实际业务指标、方案评价、因果与证据</text><text x="550" y="879" text-anchor="middle" font-size="13" fill="#475569">确定性计算 · 目标证明 · 有限可比方案 · 历史证据</text>
+<path d="M550 898 V930" fill="none" stroke="#64748b" stroke-width="1.8"  marker-end="url(#arrow)"/>
+<rect x="40" y="931" width="1020" height="62" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/><text x="550" y="955" text-anchor="middle" font-size="17" font-weight="600" fill="#172033">确定性业务报告及决策支持</text><text x="550" y="974" text-anchor="middle" font-size="13" fill="#475569">原始业务目标 · 实际过程 · 方案效果 · 剩余风险 · 证据定位</text>
+<text x="550" y="1021" font-size="12" fill="#475569" text-anchor="middle">报告与技术证据回到共享工作台；真实知识图谱只读，不回写。</text>
+<line x1="40" y1="1042" x2="1060" y2="1042" stroke="#cbd5e1"/>
+<text x="40" y="1066" font-size="13" fill="#475569">固定评审基线：c6313f39d425fce95fd3e80adfb095e80981a16b</text>
+<text x="40" y="1090" font-size="12" fill="#475569">逻辑职责示意，非微服务部署拓扑；7C、阶段8、阶段9及真实外部服务专项联调不属于已交付成果。</text>
+</g></svg>
