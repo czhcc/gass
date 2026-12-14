@@ -1,0 +1,315 @@
+{
+  "candidate": "ac94599052d81ff94d8416ed9b45df8ab77e4ad9",
+  "local": "9f50b93077af0f7b1d2d03321cfdef4c812c2dfe",
+  "sourceForEngineering": "8117e7b8e6ceff956e2b4a8d8d5649549fc192e7",
+  "githubSource": "b14e39d8ff723b7d812ced4f19a6893f29b91dcd",
+  "productTree": "c96d846f34a54c599109f41c55af2fef6083e2fb",
+  "trees": {
+    "backend": "bdd3b0c88059b0156cda5985bb1397c409cd9ebb",
+    "frontend": "6b29372975387ba98e6d1cb9d9e6ecad6db7122a",
+    "review-fixtures": "e7a8b638fffbadb9fa1724344d71db98cb8276d5"
+  },
+  "files": [
+    "M\tbackend/app/src/main/java/com/trs/simulation/api/ScenarioSetupController.java",
+    "A\tbackend/app/src/main/java/com/trs/simulation/evaluation/DerivedMetric.java",
+    "M\tbackend/app/src/main/java/com/trs/simulation/evaluation/EvaluationMetrics.java",
+    "M\tbackend/app/src/main/java/com/trs/simulation/runtime/BusinessEvaluationService.java",
+    "M\tbackend/app/src/main/java/com/trs/simulation/runtime/KnowledgeExpansionService.java",
+    "M\tbackend/app/src/main/java/com/trs/simulation/runtime/ScenarioSetup.java",
+    "M\tbackend/app/src/main/java/com/trs/simulation/runtime/SchemeComparisonService.java",
+    "A\tbackend/app/src/main/resources/templates/dispatch.json",
+    "A\tbackend/bootstart/src/test/java/com/trs/studio/DispatchTest.java",
+    "A\tbackend/bootstart/src/test/resources/print.json",
+    "A\tdocs/development/acceptance/scenario-02/baseline.json",
+    "A\tdocs/development/acceptance/scenario-02/check-manifest.draft.json",
+    "A\tdocs/development/acceptance/scenario-02/check-manifest.json",
+    "A\tdocs/development/acceptance/scenario-02/check-manifest.sha256",
+    "A\tdocs/development/acceptance/scenario-02/cumulative-regression-map.json",
+    "A\tdocs/development/acceptance/scenario-02/kickoff-plan.md",
+    "A\tdocs/development/acceptance/scenario-02/owner-approval.json",
+    "A\tfrontend/src/Geography.test.ts",
+    "A\tfrontend/src/components/MapCanvas.vue",
+    "M\tfrontend/src/components/RunStudio.vue",
+    "M\tfrontend/src/components/ScenarioEditor.vue",
+    "M\tfrontend/src/components/simulation-workbench/BranchComparison.vue",
+    "M\tfrontend/src/components/simulation-workbench/SchemeComparison.vue",
+    "M\tfrontend/src/scenario.ts",
+    "M\tfrontend/src/temporaryLayout.ts",
+    "A\treview-fixtures/scenario-02/browser.cjs",
+    "A\treview-fixtures/scenario-02/late.cjs",
+    "A\treview-fixtures/scenario-02/print.cjs",
+    "A\treview-fixtures/scenario-02/ranking.cjs",
+    "A\treview-fixtures/scenario-02/restart.cjs",
+    "A\treview-fixtures/scenario-02/revocation.py",
+    "A\treview-fixtures/scenario-02/variants.cjs"
+  ],
+  "jarSha256": "7fe4c9c152866853c5c2c918d96e661f8c67ec40eb9b307c7b6354b92379e91f",
+  "screens": {
+    "1920x1080": 35,
+    "1142x516": 1,
+    "1142x577": 1,
+    "1440x900": 77
+  },
+  "commands": [
+    {
+      "id": "verify",
+      "cwd": "backend",
+      "command": "mvn -o -B -ntp -DargLine=-javaagent:$MOCKITO verify",
+      "exitCode": 0,
+      "rawLogSha256": "77387fdf3abd6d3515c9872bfefbff342e4cd2cb2b6aaf97c7d539e344fab5ae"
+    },
+    {
+      "id": "reverse",
+      "cwd": "backend",
+      "command": "mvn -o -B -ntp -DargLine=-javaagent:$MOCKITO -Dsurefire.runOrder=reversealphabetical verify",
+      "exitCode": 0,
+      "rawLogSha256": "05be9aa55c670b7d413e91d1857e7b528eee29f673c35c936cd6ac6afc269330"
+    },
+    {
+      "id": "spotless",
+      "cwd": "backend",
+      "command": "mvn -o -B -ntp spotless:check",
+      "exitCode": 0,
+      "rawLogSha256": "94d081857c3a81fcee5bf357cb5a852787fe20e7f96aa173cace0e812c118125"
+    },
+    {
+      "id": "architecture",
+      "cwd": ".",
+      "command": "python -B docs/development/acceptance/stage-06/resolution-evidence/architecture.py",
+      "exitCode": 0,
+      "rawLogSha256": "ff29d0b0bc1e408e2fe974ca80593198f5f04a6dc50c951763a75f203fd377c9"
+    },
+    {
+      "id": "install",
+      "cwd": "frontend",
+      "command": "pnpm install --offline --frozen-lockfile",
+      "exitCode": 0,
+      "rawLogSha256": "8ae964c9e9266823506fccd57c49c5a4ea5eb6d0b51e93d78b89a64751a02b62"
+    },
+    {
+      "id": "vitest",
+      "cwd": "frontend",
+      "command": "pnpm test --maxWorkers=3 --minWorkers=1",
+      "exitCode": 0,
+      "rawLogSha256": "01cd8bc8244ef8beece78540578f421cc95ec5441794d378c93629353c6632be"
+    },
+    {
+      "id": "build",
+      "cwd": "frontend",
+      "command": "pnpm build",
+      "exitCode": 0,
+      "rawLogSha256": "c9a41a740dfbc08f41a7990a19819b9f38b105188c64506a7d13c69cc0bb70e5"
+    },
+    {
+      "id": "history",
+      "cwd": ".",
+      "command": "python -B review-fixtures/stage-06/run-historical-proof.py --output \"$PWD/../rc02/history\"",
+      "exitCode": 0,
+      "rawLogSha256": "0c12657b58c1a62f347863806ea53c10745d9954cf47b7f7df2ab345b7494793"
+    },
+    {
+      "id": "replacement-discovery",
+      "cwd": ".",
+      "command": "GASS_7A_REPLACEMENT_RUN=s02r7a python -B docs/development/acceptance/stage-07/7a/fixtures/replacement-discovery.py",
+      "exitCode": 0,
+      "rawLogSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "scheme-comparability",
+      "cwd": ".",
+      "command": "GASS_7B_COMPARABILITY_RUN=s02r7b python -B docs/development/acceptance/stage-07/7b/fixtures/scheme-comparability.py",
+      "exitCode": 0,
+      "rawLogSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "preview",
+      "cwd": ".",
+      "command": "GASS_7D_REPORT_RUN=s02r7d python -B docs/development/acceptance/stage-07/7d/final-expression/fixtures/preview.py",
+      "exitCode": 0,
+      "rawLogSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "report-authorization",
+      "cwd": ".",
+      "command": "GASS_7D_AUTH_RUN=s02rauth python -B docs/development/acceptance/stage-07/7d/fixtures/report-authorization.py",
+      "exitCode": 0,
+      "rawLogSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "late",
+      "cwd": ".",
+      "command": "GASS_7B_COMPARABILITY_RUN=rc02 OUTPUT=\"$PWD/../rc02/late\" NODE_PATH=/tmp/browser/node_modules python -B review-fixtures/scenario-01/revocation.py",
+      "exitCode": 0,
+      "rawLogSha256": "223d02b53bca0a9ee53a331e9cc3582a2d2cf049e4550cac4a5c2b1256c33674"
+    },
+    {
+      "id": "geo5",
+      "cwd": ".",
+      "command": "bash /tmp/rclate 5",
+      "exitCode": 0,
+      "rawLogSha256": "bbc7aaa5c2a013f12ddbfbe349ad79d9a0ca111b02bb0fd6f0d3e94685cb08a8"
+    },
+    {
+      "id": "geo6",
+      "cwd": ".",
+      "command": "bash /tmp/rcshown 6",
+      "exitCode": 0,
+      "rawLogSha256": "bbc7aaa5c2a013f12ddbfbe349ad79d9a0ca111b02bb0fd6f0d3e94685cb08a8"
+    },
+    {
+      "id": "session",
+      "cwd": ".",
+      "command": "GASS_61C_PREVIEW_RUN=scope02 timeout 130 python -B ../rc02/session.py",
+      "exitCode": 0,
+      "rawLogSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "ext",
+      "cwd": "../rc02/ext/variants",
+      "command": "python -B ext.py",
+      "exitCode": 0,
+      "rawLogSha256": "f7f5fb0fc6bcfbfc4f012b68517fec37e235c91e019d01fa32971b8166546d7f"
+    },
+    {
+      "id": "copy",
+      "cwd": "../rc02/ext/variants",
+      "command": "python -B isolate.py",
+      "exitCode": 0,
+      "rawLogSha256": "bd9a6e64b3a26d66e1705bdbccaa012cde7d328f9a230aa3f1175b8f00fe789e"
+    },
+    {
+      "id": "summarize",
+      "cwd": "../rc02/ext/variants",
+      "command": "python -B summarize.py",
+      "exitCode": 0,
+      "rawLogSha256": "d37aa54af78df04996b7bc886c61c6bcdbe4b1648e03b3090db51c43aef98266"
+    },
+    {
+      "id": "assert-ext",
+      "cwd": "../rc02/ext/variants",
+      "command": "python -B assert-ext.py",
+      "exitCode": 0,
+      "rawLogSha256": "394eab5967d7ebe62c5dc0a7312d309242616b97cca7212b8553a9f68e203a2d"
+    },
+    {
+      "id": "checkcold",
+      "cwd": "../rc02/ext/variants",
+      "command": "python -B checkcold.py",
+      "exitCode": 0,
+      "rawLogSha256": "1283bfa2deb200e9e4fe41cae05d52e61595e344cc546c53b8351daaf8c58749"
+    },
+    {
+      "id": "cold",
+      "cwd": "../rc02/ext/variants",
+      "command": "node ui.cjs",
+      "exitCode": 0,
+      "rawLogSha256": "f9cbfafdf6f8eeae6d422a3492fbad2cbf65c33f27ead1379d017e10bdd41635"
+    },
+    {
+      "id": "scoped",
+      "cwd": "../rc02/ext/variants/scoped",
+      "command": "node ui.cjs",
+      "exitCode": 0,
+      "rawLogSha256": "5506424df7234bf97ef2f8c0dcb11fbf93ba3a872c3daa70cc776ee4d8285986"
+    },
+    {
+      "id": "run",
+      "cwd": "frontend",
+      "command": "node /tmp/browser/run115.cjs",
+      "exitCode": 0,
+      "rawLogSha256": "466c07f0331ada07d797613151c164d435c25c39e4f8864502b4bd0c44ef6921"
+    },
+    {
+      "id": "report",
+      "cwd": "frontend",
+      "command": "node /tmp/browser/report115.cjs",
+      "exitCode": 0,
+      "rawLogSha256": "00e65eb84a6ab1be2232c38119940b33432fcac7c06d79a1dba4caed0c435d0c"
+    },
+    {
+      "id": "graph",
+      "cwd": "frontend",
+      "command": "node /tmp/browser/graph115.cjs",
+      "exitCode": 0,
+      "rawLogSha256": "71ac400209018f787937dcc59d147a530ddebb30e131e2d4808dc93e3670d540"
+    },
+    {
+      "id": "invalid",
+      "cwd": "frontend",
+      "command": "node /tmp/browser/invalid115.cjs",
+      "exitCode": 0,
+      "rawLogSha256": "960d915e3d10c84400c31315c55c0d474077f735383237a5a46401f271056b13"
+    },
+    {
+      "id": "browser114",
+      "cwd": "frontend",
+      "command": "node /tmp/browser/browser114.cjs",
+      "exitCode": 0,
+      "rawLogSha256": "6487b7bff9470c68fe7c6adc0c235f53a860fb203ffd345eaa411e94bca61cc2"
+    },
+    {
+      "id": "print114",
+      "cwd": "frontend",
+      "command": "node /tmp/browser/print114.cjs",
+      "exitCode": 0,
+      "rawLogSha256": "c273d7570afb5729560e5d1bdb26280d41bd69f735fca2e62b05667e7b88677d"
+    },
+    {
+      "id": "print116",
+      "cwd": "frontend",
+      "command": "node /tmp/browser/print116.cjs",
+      "exitCode": 0,
+      "rawLogSha256": "a6a2909e37f173272976f819db9d0cdca59805f522ead5a98c5d4bd01374e459"
+    },
+    {
+      "id": "restart114",
+      "cwd": "frontend",
+      "command": "node /tmp/browser/restart114.cjs",
+      "exitCode": 0,
+      "rawLogSha256": "27a0639b24b6cf3a16c3dccaf4b1ef03468c05b68fe01f3e7074b02bb9f59d73"
+    },
+    {
+      "id": "resume114",
+      "cwd": "frontend",
+      "command": "node /tmp/browser/resume114.cjs",
+      "exitCode": 0,
+      "rawLogSha256": "078936262d1cd491efa2024c8db065bd3844d873d13e46dae882f92991099b9b"
+    },
+    {
+      "id": "rank1",
+      "cwd": "frontend",
+      "command": "node /tmp/browser/rank1.cjs",
+      "exitCode": 0,
+      "rawLogSha256": "97a555ee150b72b54404427822ef8f5ddd9647bc1900e116ff884c8952cf77e3"
+    },
+    {
+      "id": "variants117",
+      "cwd": "frontend",
+      "command": "node /tmp/browser/variants117.cjs",
+      "exitCode": 0,
+      "rawLogSha256": "08246f1551d162783791d854a1e0958220495f8667077e34f3a76bccf2000ae1"
+    },
+    {
+      "id": "variants118",
+      "cwd": "frontend",
+      "command": "node /tmp/browser/variants118.cjs",
+      "exitCode": 0,
+      "rawLogSha256": "1583a83986c38fd8864c86f46dd99388416a0a97523254f83dce126fe162563d"
+    },
+    {
+      "id": "stream1",
+      "cwd": "frontend",
+      "command": "node /tmp/browser/stream1.cjs",
+      "exitCode": 1,
+      "rawLogSha256": "c6ce439b6b95f460d2bbc0df0954b943c9ffb1342b7d0e037b29edcfcf7edc76"
+    },
+    {
+      "id": "stream2",
+      "cwd": "frontend",
+      "command": "node /tmp/browser/stream2.cjs",
+      "exitCode": 0,
+      "rawLogSha256": "2404073708544875260a67e16e2c0c5c1004620fe472907b7fe2a67bc588d530"
+    }
+  ],
+  "evidenceSha256": "94eaad9ad827bcd6c1e761ff9ae39830538e97bb6c6f82d609a6ec97985932eb"
+}

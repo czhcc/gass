@@ -290,3 +290,10 @@ Draft 包含 world、agents、rules、initial、actor、evaluation、layout。�
 - 布局、图元、连线禁止未声明的属性。图元中心至少满足横向间距 172 或纵向间距 96。没有冻结布局的动态授权运行保留默认关联图，操作员可以在工作台显式选择临时映射当前 1 至 12 个可见对象，临时布局不写回场景。撤权清除图元和绑定，新对象不会自动添加。
 - 目标解释器无法解读、但用户问题明确要求比较且包含全部已配置方案名称时，返回基于当前契约的 CONFIGURED 建议，需核对方案和指标。任意模糊目标不据此自动确认。
 - 分支比较逐侧应用当前授权投影，单步和人工干预返回的状态采用相同约束。事件列表和 SSE 的撤权通知保留事件类型、序号与时点，省略审批人、角色和对象标识，内部持久日志仍保留完整审计字段。
+
+## 专项 02 的场景配置扩展
+
+- GET `/api/setups/template` 保留原配置。GET `/api/setups/template/dispatch` 读取单独的扩展模板。可用键只取 templates 目录内的小写标识，前端继续支持导入草稿。
+- 可选 `search` 声明 relation、action、reference、binding、prices、delays、unit、rateObject、rateField。关系方向为候选至目标，引用绑定方向为任务至候选。金额为 CNY，时间为分钟。GET `/api/setups/{runId}/candidates` 只读实时授权投影，返回对象、关系、目标、动作、条件结果、版本、计划报价、预计分钟和不含额外等待的预测合计。受限或未启用时返回空集合。试算成功不产生收据。实际分支仍使用 fork 和带版本的 actions。
+- 新增 DERIVED 聚合，SNAPSHOT、UNKNOWN、未分组。expression 按空格分隔。ADD 和 SUB 依次叠加或扣减同单位指标。HOURLY 接受单对象 DURATION 的 object-ticks 与同币种小时费率，1 刻为 1 分钟。仅引用在前标量，最多 17 个输入。含派生指标的比较契约只对可比且 CRITERIA_MET 的结果排名。旧契约原样计算。
+- layout.geo 支持 base=grid-v1、lon、lat、scale、sites、routes。坐标取授权对象字段除以正整数 scale，采用 WGS84。sites 将显示对象 ID 映射为地点对象 ID，routes 为已有关系 ID 数组。有效地理配置开放 map，有节点时开放 flow，保留 graph 和 singleCanvas。比较要求配置一致。无可用几何时显示提示，图层不参与计算。无外部资源请求。
