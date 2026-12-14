@@ -1016,7 +1016,7 @@ onBeforeUnmount(() => {
 </script>
 <template>
 <SimulationWorkbench v-if="workbenchMode" ref="workbenchUi" v-model:view="viewMode" :lang="lang" :run-id="info?.id"
-    :version="loadingFrame || frameError ? undefined : displayState?.version"
+    :version="loadingFrame || frameError ? undefined : rawFrame?.version"
     :sequence="evidenceView?.eventSequence ?? cursor" :live="!displayingHistory">
     <template #controls>
       <select :aria-label="t.run" :value="selected" :disabled="busy" @change="selectRun(($event.target as HTMLSelectElement).value)">
@@ -1046,8 +1046,8 @@ onBeforeUnmount(() => {
         {{ labelFor('证据快照', 'Evidence snapshot') }} T{{ evidenceView.simulationTime }} · v{{ evidenceView.stateVersion }}
         · #{{ evidenceView.eventSequence }}<template v-if="evidenceView.originRunId !== selected"> · {{ evidenceView.originRunId }}</template>
       </span>
-      <span v-if="!displayingHistory" class="wb-status" :title="t.time">T{{ loadingFrame || frameError ? '—' : displayState?.simulationTime ?? '—' }}</span>
-      <span v-if="!displayingHistory" class="wb-status" :title="t.version">v{{ loadingFrame || frameError ? '—' : displayState?.version ?? '—' }}</span>
+      <span v-if="!displayingHistory" class="wb-status" :title="t.time">T{{ loadingFrame || frameError ? '—' : rawFrame?.simulationTime ?? '—' }}</span>
+      <span v-if="!displayingHistory" class="wb-status" :title="t.version">v{{ loadingFrame || frameError ? '—' : rawFrame?.version ?? '—' }}</span>
       <span class="wb-status">{{ labelFor('轮次', 'Round') }} {{ shownRound ?? '—' }}</span>
       <span v-if="!displayingHistory" class="wb-status">{{ labelFor('事件', 'Event') }} #{{ evidenceView?.eventSequence ?? cursor }}</span>
       <span v-if="!displayingHistory && workbench?.queueState" class="wb-status" :title="labelFor('待处理事件 / 规则 / 研判', 'Pending events / rules / reasoning')">
