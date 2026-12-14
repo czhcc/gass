@@ -141,7 +141,8 @@ public class ContinuationController {
             @PathVariable String id, @RequestHeader("Idempotency-Key") String key, @RequestBody Intervention input) {
         if ("SYSTEM_RULE".equals(input.actionOrigin()))
             throw new IllegalArgumentException("Rule Action provenance is assigned by the scheduler");
-        return runs.intervene(id, key, input.agentId(), input.decision(), input.expectedVersion());
+        return runs.canvasSnapshot(
+                runs.intervene(id, key, input.agentId(), input.decision(), input.expectedVersion()), false);
     }
 
     /** Streams persisted events, supporting standard Last-Event-ID recovery. @author agent */

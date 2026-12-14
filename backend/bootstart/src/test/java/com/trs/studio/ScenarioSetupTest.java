@@ -7,11 +7,13 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.trs.simulation.SimulationTypes.Decision;
 import com.trs.simulation.common.Json;
+import com.trs.simulation.config.WorldCatalogInitializer;
 import com.trs.simulation.history.HistoryService;
 import com.trs.simulation.runtime.BusinessEvaluationService;
 import com.trs.simulation.runtime.RunService;
 import com.trs.simulation.runtime.ScenarioSetup;
 import com.trs.simulation.runtime.ScenarioSetup.Draft;
+import com.trs.simulation.world.WorldService;
 import java.util.Map;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
@@ -38,6 +40,18 @@ class ScenarioSetupTest {
 
     @Autowired
     JdbcTemplate db;
+
+    @Test
+    void seedCatalogBeforeHttpRequestsCanHoldTheSingleConnection(
+            @Autowired WorldCatalogInitializer initializer, @Autowired WorldService catalog) {
+        var initial = catalog.list();
+        assertTrue(initial.stream().anyMatch(world -> "demo-bank".equals(world.id())));
+        var first = db.queryForObject("SELECT COUNT(*) FROM simulation_run", Integer.class);
+        initializer.afterSingletonsInstantiated();
+        assertEquals(initial, catalog.list());
+        service.validate(service.template());
+        assertEquals(first, db.queryForObject("SELECT COUNT(*) FROM simulation_run", Integer.class));
+    }
 
     private String status(String id, String object) {
         return runs.state(id).entities().stream()

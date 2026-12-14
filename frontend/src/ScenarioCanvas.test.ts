@@ -77,3 +77,13 @@ it("uses only the default canvas when switching is disabled", async () => {
     availableCanvases({ ...layout, nodes: [], defaultCanvas: "graph" }),
   ).toEqual(["graph"]);
 });
+it.each([[172,0],[0,96]])("keeps an edge at minimum spacing %i,%i", (dx,dy) => {
+  const nodes = ["x","y"].map((id,i) => ({id,x:100+i*dx,y:100+i*dy,stateField:"s",colors:{}}));
+  const layout = {nodes,edges:[{id:"r",reverse:false}]};
+  const state = {
+    entities: nodes.map(({id})=>({id,name:id,type:"T",properties:{}})),
+    relations:[{id:"r",sourceId:"x",targetId:"y",relationType:"next",enabled:true,evidence:""}],
+  };
+  const view = render(FlowCanvas,{props:{layout,state,lang:"zh"}});
+  expect(view.container.querySelector('g[aria-label="next"] line')).toBeTruthy();
+});

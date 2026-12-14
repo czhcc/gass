@@ -48,7 +48,7 @@ const links = computed(() =>
     if (!a || !z) return [];
     const dx = z.x - a.x,
       dy = z.y - a.y,
-      span = Math.max(Math.abs(dx) / 86, Math.abs(dy) / 48);
+      span = Math.max(Math.abs(dx) / 82, Math.abs(dy) / 44);
     if (span <= 2) return [];
     return [
       {

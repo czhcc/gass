@@ -428,6 +428,16 @@ class KnowledgeRuntimeTest {
         imports.revoke(run, OPERATOR, "agent", id);
         var projected =
                 new State(run, frame.simulationTime(), frame.version(), baseline.entities(), baseline.relations());
+        var before = history.fork(run, receipt.eventSequence() - 1, "before", "before-import")
+                .id();
+        var diff = history.compare(run, before);
+        assertTrue(diff.entityDifferences().isEmpty());
+        assertTrue(diff.relationDifferences().isEmpty());
+        assertFalse(history.compare(sibling, before).entityDifferences().isEmpty());
+        assertTrue(runs.events(run, 0).getLast().payload().containsKey("objectId"));
+        assertTrue(runs.publicEvents(run, 0).getLast().payload().isEmpty());
+        assertFalse(
+                read(http, path + "/events?after=" + receipt.eventSequence()).contains(id));
         assertEquals(projected, canvas(http, path + "/state?canvas=false"));
         assertEquals(projected, canvas(http, path + "/state"));
         assertEquals(projected, canvas(http, path + "/graph?version=" + frame.version()));

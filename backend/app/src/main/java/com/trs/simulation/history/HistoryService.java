@@ -339,8 +339,8 @@ public class HistoryService {
      * Compares real current state objects and plugin metrics across compatible worlds. @author agent
      */
     public Comparison compare(String left, String right) {
-        var a = runs.state(left);
-        var b = runs.state(right);
+        var a = runs.canvasSnapshot(runs.state(left), false);
+        var b = runs.canvasSnapshot(runs.state(right), false);
         String
                 worldA =
                         Json.read(

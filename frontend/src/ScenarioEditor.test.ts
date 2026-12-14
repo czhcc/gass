@@ -181,3 +181,14 @@ it("attributes configured suggestions and shows both schemes", async () => {
     /根据已配置方案及指标建议，请核对.*甲.*乙/,
   );
 });
+it("shows revision differences and routes a failed preflight to the relevant step", async () => {
+  const v = await editor();
+  await fireEvent.click(v.getByText(/2 · 对象/));
+  await fireEvent.update(v.getByLabelText("动作说明"), "验证换批");
+  await fireEvent.click(v.getByText(/7 · 确认/));
+  expect(v.getByText(/已修改.*description/)).toBeTruthy();
+  vi.mocked(api).mockRejectedValueOnce(Error("Invalid observation tick"));
+  await fireEvent.click(v.getByText("校验配置"));
+  expect(await v.findByLabelText("推演目标")).toBeTruthy();
+  expect(v.getByRole("alert").textContent).toContain("Invalid observation tick");
+});

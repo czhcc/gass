@@ -444,6 +444,7 @@ async function perform(fn: () => Promise<void>) {
     await fn();
   } catch (e) {
     error.value = String(e);
+    if (step.value === 6 || fn === preflight) step.value = issueStep(error.value);
   } finally {
     busy.value = false;
   }
@@ -594,6 +595,26 @@ function unbind() {
   d.layout.edges = d.layout.edges.filter((e) => !ids.has(e.id));
   if (!d.layout.nodes.length) d.layout.defaultCanvas = "graph";
 }
+// 创建事务分配修订 ID，提交前仅比较已载入的基准与待发布定义。
+function revisionDelta(before: unknown, after: object) {
+  if (!before) return tr("新增", "New");
+  const fields = Object.keys(after).filter(k =>
+    JSON.stringify(Reflect.get(before as object, k)) !== JSON.stringify(Reflect.get(after, k)));
+  return fields.length ? tr("已修改", "Modified") + " · " + fields.join(", ") : tr("定义未变", "Unchanged");
+}
+function actionDelta(owner: string, a: Draft["world"]["ontology"]["types"][number]["actions"][number]) {
+  return revisionDelta(original.value?.world.ontology.types.find(t => t.type === owner)
+    ?.actions.find(x => x.actionType === a.actionType), a);
+}
+function issueStep(message: string) {
+  if (/layout|node|edge|geometry|flow.only|canvas|color|图元|画布/i.test(message)) return 5;
+  if (/initial|trigger|delay|rule|规则|事件/i.test(message)) return 2;
+  if (/agent|model|role|master|grant|authoriz|visibility|permission|智能体|授权/i.test(message)) return 3;
+  if (/tick|evaluation|contract|criterion|criteria|scheme|metric|objective|observation|subject|评价|指标/i.test(message)) return 4;
+  if (/action|precondition|parameter|effect|program|动作/i.test(message)) return 1;
+  if (/ontology|property|world|entity|relation|type|对象|本体|属性/i.test(message)) return 0;
+  return step.value;
+}
 function locateIssue() {
   if (!draft.value) return true;
   if (!validPositions(draft.value.layout.nodes)) {
@@ -616,13 +637,14 @@ function locateIssue() {
 }
 function validate() {
   if (locateIssue()) return;
-  return perform(async () => {
+  return perform(preflight);
+}
+async function preflight() {
     await api("/setups/validate", "POST", draft.value);
     notice.value = tr(
       "校验通过，未写入运行。",
       "Validated without persisting a run.",
     );
-  });
 }
 function create() {
   if (locateIssue()) return;
@@ -924,6 +946,8 @@ function importDraft(event: Event) {
               v-else
               v-model="action.nameEn"
           /></label>
+          <label>{{ tr("动作说明", "Action description") }}<textarea v-model="action.description" /></label>
+          <small v-if="type">{{ tr("修订草稿", "Draft revision") }} · {{ actionDelta(type.type, action) }}</small>
           <details v-if="schema">
             <summary>{{ tr("参数定义", "Parameters") }}</summary>
             <div v-for="(p, k) in schema.properties" :key="k">
@@ -1684,7 +1708,13 @@ function importDraft(event: Event) {
           T0 · {{ draft.initial.targetId }} → {{ draft.initial.actionType }} ·
           {{ draft.actor }}
         </p>
-        <p>{{ actions.join(" · ") }}</p>
+        <h4>{{ tr("待发布修订（创建后在工作台查看修订 ID）", "Pending revisions · IDs available after creation") }}</h4>
+        <template v-for="t in draft.world.ontology.types" :key="t.type">
+          <p v-for="a in t.actions" :key="a.actionType">{{ t.type }} · {{ a.actionType }} · {{ actionDelta(t.type, a) }}</p>
+        </template>
+        <p v-for="(r,i) in draft.rules" :key="i">R{{ i + 1 }} · {{ r.name }} · {{ revisionDelta(original?.rules[i], r) }}</p>
+        <p>{{ tr("评价配置", "Evaluation") }} · {{ revisionDelta(original?.evaluation, draft.evaluation) }}</p>
+        <p>{{ tr("图元绑定", "Layout bindings") }} · {{ draft.layout.nodes.map(n => n.id + " → " + n.stateField).join(" / ") }}</p>
         <p>
           {{
             draft.rules

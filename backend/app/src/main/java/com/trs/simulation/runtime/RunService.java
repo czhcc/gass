@@ -455,6 +455,15 @@ public class RunService {
         return store.events(id, after);
     }
 
+    /** 对外只发送撤权通知及坐标。原始审批字段仅保留在审计日志中。 @author agent */
+    public List<Event> publicEvents(String id, long after) {
+        return events(id, after).stream()
+                .map(event -> "EXTERNAL_GRANT_REVOKED".equals(event.eventType())
+                        ? new Event(id, event.sequence(), event.eventType(), event.simulationTime(), null, Map.of())
+                        : event)
+                .toList();
+    }
+
     /** Identifies an event in its own durable run log. @author czhcc-trsdsj\codexsandboxoffline */
     public record EventCoordinate(String runId, long sequence) {}
 

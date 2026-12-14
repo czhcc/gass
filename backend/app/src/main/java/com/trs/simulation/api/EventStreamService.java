@@ -46,7 +46,7 @@ public class EventStreamService {
         future.set(polling.scheduleWithFixedDelay(
                 () -> {
                     try {
-                        for (var event : runs.events(id, cursor.get())) {
+                        for (var event : runs.publicEvents(id, cursor.get())) {
                             emitter.send(SseEmitter.event()
                                     .id(Long.toString(event.sequence()))
                                     .name("simulation")

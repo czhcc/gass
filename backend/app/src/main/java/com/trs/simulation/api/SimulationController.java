@@ -309,7 +309,7 @@ public class SimulationController {
     /** Returns durable event history. @author agent */
     @GetMapping("/runs/{id}/events")
     public List<Event> events(@PathVariable String id, @RequestParam(defaultValue = "0") long after) {
-        return runs.events(id, after);
+        return runs.publicEvents(id, after);
     }
 
     /** Schedules a bounded event input, with a client idempotency key. @author agent */
@@ -323,7 +323,7 @@ public class SimulationController {
     /** Advances one idempotent round. @author agent */
     @PostMapping("/runs/{id}/step")
     public State step(@PathVariable String id, @RequestHeader("Idempotency-Key") String key) {
-        return runs.step(id, key);
+        return runs.canvasSnapshot(runs.step(id, key), false);
     }
 
     /** Pauses automatic advancement. @author agent */
