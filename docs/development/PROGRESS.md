@@ -522,3 +522,7 @@ Stage 7A 界面复核补充。候选设备及关系在实际替代查询返回�
 ### Stage 7 正式准入与结项
 
 **APPROVED**。第二次正式独立验收通过候选 `d6422a98651239c6b03b037f2f394266e0088803`。38/38 项适用必验、151/151 项累计适用检查、355/355 条适用历史关联、65 个冻结变体及 Stage 6.1 回归 27/27 通过。6 项 7C 条件检查及 3 项历史条件检查按原批准不适用。STAGE07-001 正式关闭，S7-25 和 S61-G03 负责人签认通过。7A、7B、7D 正式完成，后续开工未授权。 [结项报告](review/stage-07/closeout/README.md) · [准入记录](review/stage-07/closeout/owner-admission.json) · [证据归档](review/stage-07/closeout/archive-index.json)
+
+## 2026-12-14 设备故障首批场景专项
+
+产品候选 `1fc773b82eb5c56de1bee20663f442bc41ccd779`，基线 `02ef7a901acd876e41ec67010b878b8bdd80aa02`。已实施独立推演配置、冻结初态、业务连续性模板和多画布，完成开发自测。见 [开发报告](acceptance/scenario-01/development-report.md) 和 [复测命令](acceptance/scenario-01/commands.md)。动态授权与 SVG 测试覆盖边界见报告。等待另一会话独立验收及负责人签认，未获正式准入，未发布。

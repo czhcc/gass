@@ -263,3 +263,22 @@ V7 仅新增计时与原因字段，不清理数据、不改写历史事件。�
 严格事件调度的场景可以在 `team.inputActions` 中用空数组声明一个仅供观察的输入类型。通过现有 `POST /api/runs/{id}/inject` 提交该类型时，调度器持久化输入并在指定逻辑时点完成投递。该输入没有对应的 Action 待办，也不会单独创建研判。场景的冻结目标评价可在同一逻辑时点照常执行。
 
 发布规则的 `grant.externalIds` 可按数据源填写需要观察的外部身份。场景绑定时检查冻结源策略及该身份的已声明授权。运行读取范围从已审批的导入收据与当前快照解析。动态对象仅用于触发条件与关系推导，实际 Action 仍受规则原有对象范围约束。
+
+## 推演配置与运行初态
+
+登录后使用 `/#/setup`，所有写操作使用当前会话。接口以前缀 `/api/setups` 提供。
+
+| 方法 | 路径 | 输入及语义 |
+| --- | --- | --- |
+| GET | /template | 每次反序列化一份案例。该响应和测试资源 fulfillment.json 都是完整草稿示例 |
+| POST | /validate | 接受 Draft，在回滚事务内复用正式创建校验 |
+| POST | /trial | draft、actor、decision，按可见对象试算，不提交事件 |
+| POST | /rule-preview | draft、index、event，在初态解析规则计划 |
+| POST | /objective | Draft，返回原有自然语言解释器的建议，最终以人工确认的契约为准 |
+| POST | 根路径 | Draft 和请求头 Idempotency-Key。相同键及相同草稿复用运行，换参拒绝。返回暂停的 Run |
+| GET | /{runId} | 冻结的布局、观察刻及版本索引 |
+| GET | /{runId}/copy | 从创建时的草稿复制，不以当前世界状态覆盖初态。旧运行无副本 |
+
+Draft 包含 world、agents、rules、initial、actor、evaluation、layout。初始输入是一次授权人工 Action，在首次计算时处理。模型只允许本地模拟。布局使用 graph 或 flow，singleCanvas 为 true 时仅开放默认画布。节点和边绑定实体和关系 ID，颜色只接受十六进制 RGB。禁止上传 SVG 源码。复制的入口为 `/#/setup?copy=<runId>`。
+
+原工作台、时间线、报告和分支接口继续使用 /api/runs。业务状态、证据和拒绝原因以服务端实际记录为准。
