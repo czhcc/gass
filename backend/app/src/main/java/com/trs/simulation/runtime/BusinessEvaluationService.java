@@ -8,6 +8,7 @@ import com.trs.simulation.SimulationTypes.Scenario;
 import com.trs.simulation.SimulationTypes.State;
 import com.trs.simulation.SimulationTypes.World;
 import com.trs.simulation.common.Json;
+import com.trs.simulation.evaluation.DerivedMetric;
 import com.trs.simulation.evaluation.EvaluationContract;
 import com.trs.simulation.evaluation.EvaluationMetrics;
 import com.trs.simulation.evaluation.EvaluationMetrics.Change;
@@ -239,7 +240,8 @@ public class BusinessEvaluationService {
         var values = new ArrayList<Value>();
         for (var definition : contract.definitions()) {
             if (System.nanoTime() > deadline) return limited(contract, at, observation, through, tail, run);
-            values.addAll(EvaluationMetrics.evaluate(definition, initial, history, at));
+            if ("DERIVED".equals(definition.aggregate())) values.add(DerivedMetric.calculate(definition, values));
+            else values.addAll(EvaluationMetrics.evaluate(definition, initial, history, at));
             if (System.nanoTime() > deadline) return limited(contract, at, observation, through, tail, run);
         }
         references.add(ref(observation));
@@ -360,6 +362,7 @@ public class BusinessEvaluationService {
         for (var definition : contract.definitions()) {
             try {
                 EvaluationMetrics.validate(definition);
+                DerivedMetric.validate(definition, contract.definitions());
                 if (!metricIds.add(definition.id()))
                     throw new IllegalArgumentException("Metric identifiers must be unique.");
                 var properties = input.fields().get(definition.entityType());

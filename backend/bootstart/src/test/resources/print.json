@@ -1,0 +1,999 @@
+{
+  "world": {
+    "name": "出版订单 · 跨厂转印",
+    "domainCode": "information",
+    "entityTypes": [
+      "PLANT",
+      "PLATE",
+      "ORDER",
+      "PRESS"
+    ],
+    "relationTypes": [
+      "CAN_PRINT",
+      "ORDERED_AT",
+      "WORKS_AT",
+      "ASSIGNED"
+    ],
+    "entities": [
+      {
+        "id": "job",
+        "name": "季刊专版",
+        "type": "ORDER",
+        "properties": {
+          "phase": "NEW",
+          "paper": "A3",
+          "pages": 320,
+          "ratePerHour": 90
+        }
+      },
+      {
+        "id": "east",
+        "name": "东厂",
+        "type": "PLANT",
+        "properties": {
+          "east": 121467,
+          "north": 31230
+        }
+      },
+      {
+        "id": "west",
+        "name": "西厂",
+        "type": "PLANT",
+        "properties": {
+          "east": 120155,
+          "north": 30274
+        }
+      },
+      {
+        "id": "press",
+        "name": "西厂四色线",
+        "type": "PRESS",
+        "properties": {
+          "work": "FREE",
+          "stock": "A3",
+          "quota": 480,
+          "ticket": "batch",
+          "move": 25,
+          "proof": 15,
+          "courier": 75,
+          "tuning": 25,
+          "startup": 50
+        }
+      },
+      {
+        "id": "batch",
+        "name": "印版批次",
+        "type": "PLATE",
+        "properties": {
+          "sent": 0,
+          "checked": 0,
+          "opened": 0
+        }
+      }
+    ],
+    "relations": [
+      {
+        "id": "candidate",
+        "sourceId": "press",
+        "targetId": "job",
+        "relationType": "CAN_PRINT",
+        "enabled": true,
+        "evidence": "FACT",
+        "properties": {}
+      },
+      {
+        "id": "origin",
+        "sourceId": "job",
+        "targetId": "east",
+        "relationType": "ORDERED_AT",
+        "enabled": true,
+        "evidence": "FACT",
+        "properties": {}
+      },
+      {
+        "id": "plant",
+        "sourceId": "press",
+        "targetId": "west",
+        "relationType": "WORKS_AT",
+        "enabled": true,
+        "evidence": "FACT",
+        "properties": {}
+      },
+      {
+        "id": "plate",
+        "sourceId": "batch",
+        "targetId": "press",
+        "relationType": "ASSIGNED",
+        "enabled": true,
+        "evidence": "FACT",
+        "properties": {}
+      }
+    ],
+    "ontology": {
+      "version": 3,
+      "types": [
+        {
+          "type": "PLANT",
+          "targetKind": "ENTITY",
+          "properties": [
+            {
+              "code": "east",
+              "dataType": "INTEGER",
+              "required": true,
+              "mutable": true,
+              "constraintExpression": "value >= 0"
+            },
+            {
+              "code": "north",
+              "dataType": "INTEGER",
+              "required": true,
+              "mutable": true,
+              "constraintExpression": "value >= 0"
+            }
+          ],
+          "actions": []
+        },
+        {
+          "type": "PLATE",
+          "targetKind": "ENTITY",
+          "properties": [
+            {
+              "code": "sent",
+              "dataType": "INTEGER",
+              "required": true,
+              "mutable": true,
+              "constraintExpression": "value >= 0"
+            },
+            {
+              "code": "checked",
+              "dataType": "INTEGER",
+              "required": true,
+              "mutable": true,
+              "constraintExpression": "value >= 0"
+            },
+            {
+              "code": "opened",
+              "dataType": "INTEGER",
+              "required": true,
+              "mutable": true,
+              "constraintExpression": "value >= 0"
+            }
+          ],
+          "actions": []
+        },
+        {
+          "type": "ORDER",
+          "targetKind": "ENTITY",
+          "properties": [
+            {
+              "code": "phase",
+              "dataType": "STRING",
+              "required": true,
+              "mutable": true,
+              "constraintExpression": null
+            },
+            {
+              "code": "paper",
+              "dataType": "STRING",
+              "required": true,
+              "mutable": true,
+              "constraintExpression": null
+            },
+            {
+              "code": "pages",
+              "dataType": "INTEGER",
+              "required": true,
+              "mutable": true,
+              "constraintExpression": "value >= 0"
+            },
+            {
+              "code": "ratePerHour",
+              "dataType": "INTEGER",
+              "required": true,
+              "mutable": true,
+              "constraintExpression": "value >= 0"
+            }
+          ],
+          "actions": [
+            {
+              "actionType": "HOLD",
+              "nameZh": "标记积压",
+              "nameEn": "HOLD",
+              "description": "标记积压",
+              "parametersSchema": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              },
+              "preconditions": [],
+              "effect": "CUSTOM",
+              "program": {
+                "version": 1,
+                "conditions": [
+                  {
+                    "expression": "target.properties.phase=='NEW'",
+                    "messageZh": "已处理",
+                    "messageEn": "已处理"
+                  }
+                ],
+                "operations": [
+                  {
+                    "op": "SET_PROPERTY",
+                    "arguments": {
+                      "object": "target.id",
+                      "property": "'phase'",
+                      "value": "'BACKLOG'"
+                    }
+                  }
+                ],
+                "parameterOptions": {}
+              }
+            },
+            {
+              "actionType": "PRINT",
+              "nameZh": "订单开印",
+              "nameEn": "PRINT",
+              "description": "订单开印",
+              "parametersSchema": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              },
+              "preconditions": [],
+              "effect": "CUSTOM",
+              "program": {
+                "version": 1,
+                "conditions": [
+                  {
+                    "expression": "target.properties.phase=='BACKLOG' && entities.exists(p,p.type=='PRESS' && p.properties.work=='READY' && p.properties.stock==target.properties.paper && p.properties.quota>=target.properties.pages && relations.exists(r,r.enabled && r.relationType=='CAN_PRINT' && r.sourceId==p.id && r.targetId==target.id))",
+                    "messageZh": "印版未就绪",
+                    "messageEn": "印版未就绪"
+                  }
+                ],
+                "operations": [
+                  {
+                    "op": "SET_PROPERTY",
+                    "arguments": {
+                      "object": "target.id",
+                      "property": "'phase'",
+                      "value": "'PRINTING'"
+                    }
+                  }
+                ],
+                "parameterOptions": {}
+              }
+            }
+          ]
+        },
+        {
+          "type": "PRESS",
+          "targetKind": "ENTITY",
+          "properties": [
+            {
+              "code": "work",
+              "dataType": "STRING",
+              "required": true,
+              "mutable": true,
+              "constraintExpression": null
+            },
+            {
+              "code": "stock",
+              "dataType": "STRING",
+              "required": true,
+              "mutable": true,
+              "constraintExpression": null
+            },
+            {
+              "code": "ticket",
+              "dataType": "STRING",
+              "required": true,
+              "mutable": true,
+              "constraintExpression": null
+            },
+            {
+              "code": "quota",
+              "dataType": "INTEGER",
+              "required": true,
+              "mutable": true,
+              "constraintExpression": "value >= 0"
+            },
+            {
+              "code": "move",
+              "dataType": "INTEGER",
+              "required": true,
+              "mutable": true,
+              "constraintExpression": "value >= 0"
+            },
+            {
+              "code": "proof",
+              "dataType": "INTEGER",
+              "required": true,
+              "mutable": true,
+              "constraintExpression": "value >= 0"
+            },
+            {
+              "code": "courier",
+              "dataType": "INTEGER",
+              "required": true,
+              "mutable": true,
+              "constraintExpression": "value >= 0"
+            },
+            {
+              "code": "tuning",
+              "dataType": "INTEGER",
+              "required": true,
+              "mutable": true,
+              "constraintExpression": "value >= 0"
+            },
+            {
+              "code": "startup",
+              "dataType": "INTEGER",
+              "required": true,
+              "mutable": true,
+              "constraintExpression": "value >= 0"
+            }
+          ],
+          "actions": [
+            {
+              "actionType": "BOOK",
+              "nameZh": "接单",
+              "nameEn": "BOOK",
+              "description": "接单",
+              "parametersSchema": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              },
+              "preconditions": [],
+              "effect": "CUSTOM",
+              "program": {
+                "version": 1,
+                "conditions": [
+                  {
+                    "expression": "target.properties.work=='FREE'",
+                    "messageZh": "阶段不符",
+                    "messageEn": "阶段不符"
+                  },
+                  {
+                    "expression": "entities.exists(j,j.type=='ORDER' && j.properties.phase=='BACKLOG' && j.properties.paper==target.properties.stock && j.properties.pages<=target.properties.quota && relations.exists(r,r.enabled && r.relationType=='CAN_PRINT' && r.targetId==j.id && r.sourceId==target.id))",
+                    "messageZh": "纸张或页数不符",
+                    "messageEn": "纸张或页数不符"
+                  }
+                ],
+                "operations": [
+                  {
+                    "op": "SET_PROPERTY",
+                    "arguments": {
+                      "object": "target.id",
+                      "property": "'work'",
+                      "value": "'BOOKED'"
+                    }
+                  }
+                ],
+                "parameterOptions": {}
+              }
+            },
+            {
+              "actionType": "SEND",
+              "nameZh": "转印版",
+              "nameEn": "SEND",
+              "description": "转印版",
+              "parametersSchema": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              },
+              "preconditions": [],
+              "effect": "CUSTOM",
+              "program": {
+                "version": 1,
+                "conditions": [
+                  {
+                    "expression": "target.properties.work=='BOOKED'",
+                    "messageZh": "阶段不符",
+                    "messageEn": "阶段不符"
+                  },
+                  {
+                    "expression": "entities.exists(j,j.type=='ORDER' && j.properties.phase=='BACKLOG' && j.properties.paper==target.properties.stock && j.properties.pages<=target.properties.quota && relations.exists(r,r.enabled && r.relationType=='CAN_PRINT' && r.targetId==j.id && r.sourceId==target.id))",
+                    "messageZh": "纸张或页数不符",
+                    "messageEn": "纸张或页数不符"
+                  }
+                ],
+                "operations": [
+                  {
+                    "op": "SET_PROPERTY",
+                    "arguments": {
+                      "object": "target.id",
+                      "property": "'work'",
+                      "value": "'SENT'"
+                    }
+                  },
+                  {
+                    "op": "SET_PROPERTY",
+                    "arguments": {
+                      "object": "target.properties.ticket",
+                      "property": "'sent'",
+                      "value": "target.properties.courier"
+                    }
+                  }
+                ],
+                "parameterOptions": {}
+              }
+            },
+            {
+              "actionType": "PROOF",
+              "nameZh": "校版",
+              "nameEn": "PROOF",
+              "description": "校版",
+              "parametersSchema": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              },
+              "preconditions": [],
+              "effect": "CUSTOM",
+              "program": {
+                "version": 1,
+                "conditions": [
+                  {
+                    "expression": "target.properties.work=='SENT'",
+                    "messageZh": "阶段不符",
+                    "messageEn": "阶段不符"
+                  },
+                  {
+                    "expression": "entities.exists(j,j.type=='ORDER' && j.properties.phase=='BACKLOG' && j.properties.paper==target.properties.stock && j.properties.pages<=target.properties.quota && relations.exists(r,r.enabled && r.relationType=='CAN_PRINT' && r.targetId==j.id && r.sourceId==target.id))",
+                    "messageZh": "纸张或页数不符",
+                    "messageEn": "纸张或页数不符"
+                  }
+                ],
+                "operations": [
+                  {
+                    "op": "SET_PROPERTY",
+                    "arguments": {
+                      "object": "target.id",
+                      "property": "'work'",
+                      "value": "'CHECK'"
+                    }
+                  },
+                  {
+                    "op": "SET_PROPERTY",
+                    "arguments": {
+                      "object": "target.properties.ticket",
+                      "property": "'checked'",
+                      "value": "target.properties.tuning"
+                    }
+                  }
+                ],
+                "parameterOptions": {}
+              }
+            },
+            {
+              "actionType": "START",
+              "nameZh": "开机",
+              "nameEn": "START",
+              "description": "开机",
+              "parametersSchema": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              },
+              "preconditions": [],
+              "effect": "CUSTOM",
+              "program": {
+                "version": 1,
+                "conditions": [
+                  {
+                    "expression": "target.properties.work=='CHECK'",
+                    "messageZh": "阶段不符",
+                    "messageEn": "阶段不符"
+                  },
+                  {
+                    "expression": "entities.exists(j,j.type=='ORDER' && j.properties.phase=='BACKLOG' && j.properties.paper==target.properties.stock && j.properties.pages<=target.properties.quota && relations.exists(r,r.enabled && r.relationType=='CAN_PRINT' && r.targetId==j.id && r.sourceId==target.id))",
+                    "messageZh": "纸张或页数不符",
+                    "messageEn": "纸张或页数不符"
+                  }
+                ],
+                "operations": [
+                  {
+                    "op": "SET_PROPERTY",
+                    "arguments": {
+                      "object": "target.id",
+                      "property": "'work'",
+                      "value": "'READY'"
+                    }
+                  },
+                  {
+                    "op": "SET_PROPERTY",
+                    "arguments": {
+                      "object": "target.properties.ticket",
+                      "property": "'opened'",
+                      "value": "target.properties.startup"
+                    }
+                  }
+                ],
+                "parameterOptions": {}
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "agents": [
+    {
+      "id": "master",
+      "name": "主智能体",
+      "goal": "研判受影响范围，核实处置证据",
+      "modelId": "local",
+      "allowedActions": [],
+      "visibleEntityIds": [
+        "job",
+        "east",
+        "west",
+        "press",
+        "batch"
+      ],
+      "maxDecisions": 8,
+      "runtime": {
+        "role": "MASTER",
+        "toolName": "role_master",
+        "description": "研判受影响范围，核实处置证据",
+        "tools": [
+          "query",
+          "action"
+        ]
+      }
+    },
+    {
+      "id": "query",
+      "name": "查询智能体",
+      "goal": "核查依赖关系及可用资源",
+      "modelId": "local",
+      "allowedActions": [],
+      "visibleEntityIds": [
+        "job",
+        "east",
+        "west",
+        "press",
+        "batch"
+      ],
+      "maxDecisions": 8,
+      "runtime": {
+        "role": "QUERY",
+        "toolName": "role_query",
+        "description": "核查依赖关系及可用资源",
+        "tools": [
+          "graph_get_entity",
+          "graph_subgraph"
+        ]
+      }
+    },
+    {
+      "id": "action",
+      "name": "操作智能体",
+      "goal": "执行授权的处置动作",
+      "modelId": "local",
+      "allowedActions": [
+        "BOOK"
+      ],
+      "visibleEntityIds": [
+        "job",
+        "east",
+        "west",
+        "press",
+        "batch"
+      ],
+      "maxDecisions": 8,
+      "runtime": {
+        "role": "ACTION",
+        "toolName": "role_action",
+        "description": "执行授权的处置动作",
+        "tools": [
+          "graph_get_entity"
+        ]
+      }
+    },
+    {
+      "id": "manual",
+      "name": "人工干预",
+      "goal": "由操作员提交模拟干预",
+      "modelId": "local",
+      "allowedActions": [
+        "BOOK",
+        "HOLD"
+      ],
+      "visibleEntityIds": [
+        "job",
+        "east",
+        "west",
+        "press",
+        "batch"
+      ],
+      "maxDecisions": 8,
+      "runtime": {
+        "role": "MANUAL",
+        "toolName": "role_manual",
+        "description": "由操作员提交模拟干预",
+        "tools": []
+      }
+    }
+  ],
+  "rules": [
+    {
+      "name": "转印版",
+      "scope": "WORLD",
+      "priority": 10,
+      "trigger": {
+        "eventType": "PROPERTY_CHANGED",
+        "objectType": "PRESS",
+        "property": "work"
+      },
+      "conditionExpression": "event.newValue == 'BOOKED'",
+      "grant": {
+        "visibleEntityIds": [
+          "job",
+          "east",
+          "west",
+          "press",
+          "batch"
+        ],
+        "targetTypes": [
+          "PRESS"
+        ],
+        "allowedActions": [
+          "SEND"
+        ]
+      },
+      "actions": [
+        {
+          "actionType": "SEND",
+          "targetType": "PRESS",
+          "targetExpression": "[event.objectId]",
+          "parameterExpressions": {},
+          "delayExpression": "0"
+        }
+      ]
+    },
+    {
+      "name": "校版",
+      "scope": "WORLD",
+      "priority": 10,
+      "trigger": {
+        "eventType": "PROPERTY_CHANGED",
+        "objectType": "PRESS",
+        "property": "work"
+      },
+      "conditionExpression": "event.newValue == 'SENT'",
+      "grant": {
+        "visibleEntityIds": [
+          "job",
+          "east",
+          "west",
+          "press",
+          "batch"
+        ],
+        "targetTypes": [
+          "PRESS"
+        ],
+        "allowedActions": [
+          "PROOF"
+        ]
+      },
+      "actions": [
+        {
+          "actionType": "PROOF",
+          "targetType": "PRESS",
+          "targetExpression": "[event.objectId]",
+          "parameterExpressions": {},
+          "delayExpression": "entities.filter(x,x.id==event.objectId)[0].properties.move"
+        }
+      ]
+    },
+    {
+      "name": "开机",
+      "scope": "WORLD",
+      "priority": 10,
+      "trigger": {
+        "eventType": "PROPERTY_CHANGED",
+        "objectType": "PRESS",
+        "property": "work"
+      },
+      "conditionExpression": "event.newValue == 'CHECK'",
+      "grant": {
+        "visibleEntityIds": [
+          "job",
+          "east",
+          "west",
+          "press",
+          "batch"
+        ],
+        "targetTypes": [
+          "PRESS"
+        ],
+        "allowedActions": [
+          "START"
+        ]
+      },
+      "actions": [
+        {
+          "actionType": "START",
+          "targetType": "PRESS",
+          "targetExpression": "[event.objectId]",
+          "parameterExpressions": {},
+          "delayExpression": "entities.filter(x,x.id==event.objectId)[0].properties.proof"
+        }
+      ]
+    },
+    {
+      "name": "开印",
+      "scope": "WORLD",
+      "priority": 10,
+      "trigger": {
+        "eventType": "PROPERTY_CHANGED",
+        "objectType": "PRESS",
+        "property": "work"
+      },
+      "conditionExpression": "event.newValue == 'READY'",
+      "grant": {
+        "visibleEntityIds": [
+          "job",
+          "east",
+          "west",
+          "press",
+          "batch"
+        ],
+        "targetTypes": [
+          "ORDER"
+        ],
+        "allowedActions": [
+          "PRINT"
+        ]
+      },
+      "actions": [
+        {
+          "actionType": "PRINT",
+          "targetType": "ORDER",
+          "targetExpression": "relations.filter(r,r.enabled && r.relationType=='CAN_PRINT' && r.sourceId==event.objectId).map(r,r.targetId)",
+          "parameterExpressions": {},
+          "delayExpression": "0"
+        }
+      ]
+    }
+  ],
+  "evaluation": {
+    "objective": "比较积压与转印，能否开印，综合损失是多少？",
+    "mode": "COMPARE",
+    "scope": "SELECTED_OBJECTS",
+    "subjectIds": [
+      "job",
+      "east",
+      "west",
+      "press",
+      "batch"
+    ],
+    "schemes": [
+      "积压",
+      "转印"
+    ],
+    "tick": 100,
+    "definitions": [
+      {
+        "id": "running",
+        "name": "开印单数",
+        "entityType": "ORDER",
+        "aggregate": "COUNT",
+        "observation": "SNAPSHOT",
+        "unit": "objects",
+        "filterField": "phase",
+        "filterValue": "PRINTING",
+        "missingPolicy": "UNKNOWN",
+        "scale": 0,
+        "direction": "MAX"
+      },
+      {
+        "id": "downtime",
+        "name": "积压分钟",
+        "entityType": "ORDER",
+        "aggregate": "COUNT",
+        "observation": "DURATION",
+        "unit": "object-ticks",
+        "filterField": "phase",
+        "filterValue": "BACKLOG",
+        "missingPolicy": "UNKNOWN",
+        "scale": 0,
+        "direction": "MIN"
+      },
+      {
+        "id": "sent",
+        "name": "sent",
+        "entityType": "PLATE",
+        "aggregate": "SUM",
+        "observation": "SNAPSHOT",
+        "unit": "CNY",
+        "field": "sent",
+        "expression": null,
+        "missingPolicy": "UNKNOWN",
+        "scale": 2,
+        "direction": "OBSERVE"
+      },
+      {
+        "id": "checked",
+        "name": "checked",
+        "entityType": "PLATE",
+        "aggregate": "SUM",
+        "observation": "SNAPSHOT",
+        "unit": "CNY",
+        "field": "checked",
+        "expression": null,
+        "missingPolicy": "UNKNOWN",
+        "scale": 2,
+        "direction": "OBSERVE"
+      },
+      {
+        "id": "opened",
+        "name": "opened",
+        "entityType": "PLATE",
+        "aggregate": "SUM",
+        "observation": "SNAPSHOT",
+        "unit": "CNY",
+        "field": "opened",
+        "expression": null,
+        "missingPolicy": "UNKNOWN",
+        "scale": 2,
+        "direction": "OBSERVE"
+      },
+      {
+        "id": "rate",
+        "name": "每小时损失",
+        "entityType": "ORDER",
+        "aggregate": "SUM",
+        "observation": "SNAPSHOT",
+        "unit": "CNY/hour",
+        "field": "ratePerHour",
+        "expression": null,
+        "missingPolicy": "UNKNOWN",
+        "scale": 2,
+        "direction": "OBSERVE"
+      },
+      {
+        "id": "direct",
+        "name": "转印成本",
+        "entityType": "ORDER",
+        "aggregate": "DERIVED",
+        "observation": "SNAPSHOT",
+        "unit": "CNY",
+        "field": null,
+        "expression": "ADD sent checked opened",
+        "missingPolicy": "UNKNOWN",
+        "scale": 2,
+        "direction": "MIN"
+      },
+      {
+        "id": "delay",
+        "name": "积压损失",
+        "entityType": "ORDER",
+        "aggregate": "DERIVED",
+        "observation": "SNAPSHOT",
+        "unit": "CNY",
+        "field": null,
+        "expression": "HOURLY downtime rate",
+        "missingPolicy": "UNKNOWN",
+        "scale": 2,
+        "direction": "MIN"
+      },
+      {
+        "id": "total",
+        "name": "综合损失",
+        "entityType": "ORDER",
+        "aggregate": "DERIVED",
+        "observation": "SNAPSHOT",
+        "unit": "CNY",
+        "field": null,
+        "expression": "ADD direct delay",
+        "missingPolicy": "UNKNOWN",
+        "scale": 2,
+        "direction": "MIN"
+      }
+    ],
+    "criteria": [
+      {
+        "metricId": "running",
+        "operator": "GE",
+        "threshold": 1
+      }
+    ]
+  },
+  "layout": {
+    "defaultCanvas": "map",
+    "version": 1,
+    "nodes": [
+      {
+        "id": "job",
+        "x": 155,
+        "y": 180,
+        "stateField": "phase",
+        "labelField": "pages",
+        "colors": {
+          "NEW": "#119999",
+          "BACKLOG": "#cc4400",
+          "PRINTING": "#009933",
+          "FREE": "#658bee",
+          "BOOKED": "#ef9922",
+          "SENT": "#11aaaa",
+          "CHECK": "#3366ee",
+          "READY": "#00aa66"
+        }
+      },
+      {
+        "id": "press",
+        "x": 565,
+        "y": 180,
+        "stateField": "work",
+        "labelField": "quota",
+        "colors": {
+          "NEW": "#119999",
+          "BACKLOG": "#cc4400",
+          "PRINTING": "#009933",
+          "FREE": "#658bee",
+          "BOOKED": "#ef9922",
+          "SENT": "#11aaaa",
+          "CHECK": "#3366ee",
+          "READY": "#00aa66"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "candidate",
+        "reverse": true
+      }
+    ],
+    "geo": {
+      "base": "grid-v1",
+      "lon": "east",
+      "lat": "north",
+      "scale": 1000,
+      "sites": {
+        "east": "east",
+        "west": "west",
+        "job": "east",
+        "press": "west"
+      },
+      "routes": [
+        "candidate"
+      ]
+    }
+  },
+  "initial": {
+    "actionType": "HOLD",
+    "targetId": "job",
+    "targetKind": "ENTITY",
+    "reason": "配置的初始事件",
+    "parameters": {}
+  },
+  "actor": "manual",
+  "search": {
+    "relation": "CAN_PRINT",
+    "action": "BOOK",
+    "reference": "ticket",
+    "binding": "ASSIGNED",
+    "prices": [
+      "courier",
+      "tuning",
+      "startup"
+    ],
+    "delays": [
+      "move",
+      "proof"
+    ],
+    "unit": "CNY",
+    "rateObject": "job",
+    "rateField": "ratePerHour"
+  }
+}

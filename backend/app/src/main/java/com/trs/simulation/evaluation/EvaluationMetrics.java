@@ -79,7 +79,7 @@ public final class EvaluationMetrics {
         }
     }
 
-    private static final List<String> AGGREGATES = List.of("COUNT", "SUM", "AVG", "MAX", "RATIO");
+    private static final List<String> AGGREGATES = List.of("COUNT", "SUM", "AVG", "MAX", "RATIO", "DERIVED");
     private static final List<String> OBSERVATIONS = List.of("SNAPSHOT", "FINAL", "EVER", "DURATION");
     private static final BigDecimal ZERO = BigDecimal.ZERO;
     private static final int MAX_SAMPLES = 10_000;
@@ -115,7 +115,7 @@ public final class EvaluationMetrics {
         if ("MINOR".equals(d.unit()) && !"currency".equals(d.groupBy())) {
             throw new IllegalArgumentException("Amounts in minor units must be grouped by currency");
         }
-        if (!blank(d.expression())) CelExpressions.validateMetric(d.expression());
+        if (!"DERIVED".equals(d.aggregate()) && !blank(d.expression())) CelExpressions.validateMetric(d.expression());
     }
 
     /** Computes one metric; an unknown or unobserved sample does not become zero. @author czhcc-trsdsj\czhcc */

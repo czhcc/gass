@@ -1,0 +1,2118 @@
+{
+  "world": {
+    "name": "设备故障 V3.0 · 跨区域调配",
+    "domainCode": "information",
+    "entityTypes": [
+      "DEVICE",
+      "PROCESS",
+      "SITE",
+      "SLOT"
+    ],
+    "relationTypes": [
+      "DEPENDS_ON",
+      "SUBSTITUTES_FOR",
+      "LOCATED_AT",
+      "USES",
+      "DELIVERS_TO"
+    ],
+    "entities": [
+      {
+        "id": "A",
+        "name": "主设备 A",
+        "type": "DEVICE",
+        "properties": {
+          "status": "UP"
+        }
+      },
+      {
+        "id": "B",
+        "name": "设备 B",
+        "type": "DEVICE",
+        "properties": {
+          "status": "UP"
+        }
+      },
+      {
+        "id": "C",
+        "name": "流程 C",
+        "type": "PROCESS",
+        "properties": {
+          "status": "RUNNING",
+          "requiredCapacity": 100,
+          "capacityUnit": "件/分",
+          "budget": 10000,
+          "maxMinutes": 480,
+          "hourRate": 1000
+        }
+      },
+      {
+        "id": "E",
+        "name": "无关设备 E",
+        "type": "DEVICE",
+        "properties": {
+          "status": "UP"
+        }
+      },
+      {
+        "id": "S1",
+        "name": "广州基地",
+        "type": "SITE",
+        "properties": {
+          "lonE6": 113264400,
+          "latE6": 23129100,
+          "status": "OPEN"
+        }
+      },
+      {
+        "id": "D1",
+        "name": "广州 D1",
+        "type": "DEVICE",
+        "properties": {
+          "status": "STANDBY",
+          "availableCapacity": 80,
+          "capacityUnit": "件/分",
+          "available": true,
+          "occupied": false,
+          "compatible": true,
+          "slot": "J1",
+          "travelMinutes": 45,
+          "installMinutes": 15,
+          "freight": 200,
+          "setupFee": 300,
+          "usageFee": 500
+        }
+      },
+      {
+        "id": "J1",
+        "name": "调配 D1",
+        "type": "SLOT",
+        "properties": {
+          "status": "IDLE",
+          "freight": 0,
+          "setupFee": 0,
+          "usageFee": 0
+        }
+      },
+      {
+        "id": "S2",
+        "name": "佛山基地",
+        "type": "SITE",
+        "properties": {
+          "lonE6": 113121400,
+          "latE6": 23021400,
+          "status": "OPEN"
+        }
+      },
+      {
+        "id": "D2",
+        "name": "佛山 D2",
+        "type": "DEVICE",
+        "properties": {
+          "status": "STANDBY",
+          "availableCapacity": 120,
+          "capacityUnit": "件/分",
+          "available": true,
+          "occupied": false,
+          "compatible": true,
+          "slot": "J2",
+          "travelMinutes": 90,
+          "installMinutes": 30,
+          "freight": 1500,
+          "setupFee": 1000,
+          "usageFee": 6500
+        }
+      },
+      {
+        "id": "J2",
+        "name": "调配 D2",
+        "type": "SLOT",
+        "properties": {
+          "status": "IDLE",
+          "freight": 0,
+          "setupFee": 0,
+          "usageFee": 0
+        }
+      },
+      {
+        "id": "S3",
+        "name": "深圳基地",
+        "type": "SITE",
+        "properties": {
+          "lonE6": 114057900,
+          "latE6": 22543100,
+          "status": "OPEN"
+        }
+      },
+      {
+        "id": "D3",
+        "name": "深圳 D3",
+        "type": "DEVICE",
+        "properties": {
+          "status": "STANDBY",
+          "availableCapacity": 140,
+          "capacityUnit": "件/分",
+          "available": true,
+          "occupied": false,
+          "compatible": true,
+          "slot": "J3",
+          "travelMinutes": 180,
+          "installMinutes": 60,
+          "freight": 2000,
+          "setupFee": 1000,
+          "usageFee": 2000
+        }
+      },
+      {
+        "id": "J3",
+        "name": "调配 D3",
+        "type": "SLOT",
+        "properties": {
+          "status": "IDLE",
+          "freight": 0,
+          "setupFee": 0,
+          "usageFee": 0
+        }
+      },
+      {
+        "id": "S4",
+        "name": "长沙基地",
+        "type": "SITE",
+        "properties": {
+          "lonE6": 112938800,
+          "latE6": 28228200,
+          "status": "OPEN"
+        }
+      },
+      {
+        "id": "D4",
+        "name": "长沙 D4",
+        "type": "DEVICE",
+        "properties": {
+          "status": "STANDBY",
+          "availableCapacity": 180,
+          "capacityUnit": "件/分",
+          "available": true,
+          "occupied": false,
+          "compatible": true,
+          "slot": "J4",
+          "travelMinutes": 420,
+          "installMinutes": 60,
+          "freight": 2500,
+          "setupFee": 1000,
+          "usageFee": 500
+        }
+      },
+      {
+        "id": "J4",
+        "name": "调配 D4",
+        "type": "SLOT",
+        "properties": {
+          "status": "IDLE",
+          "freight": 0,
+          "setupFee": 0,
+          "usageFee": 0
+        }
+      }
+    ],
+    "relations": [
+      {
+        "id": "BA",
+        "sourceId": "B",
+        "targetId": "A",
+        "relationType": "DEPENDS_ON",
+        "enabled": true,
+        "evidence": "FACT",
+        "properties": {}
+      },
+      {
+        "id": "CB",
+        "sourceId": "C",
+        "targetId": "B",
+        "relationType": "DEPENDS_ON",
+        "enabled": true,
+        "evidence": "FACT",
+        "properties": {}
+      },
+      {
+        "id": "D1B",
+        "sourceId": "D1",
+        "targetId": "B",
+        "relationType": "SUBSTITUTES_FOR",
+        "enabled": true,
+        "evidence": "FACT",
+        "properties": {}
+      },
+      {
+        "id": "L1",
+        "sourceId": "D1",
+        "targetId": "S1",
+        "relationType": "LOCATED_AT",
+        "enabled": true,
+        "evidence": "FACT",
+        "properties": {}
+      },
+      {
+        "id": "R1",
+        "sourceId": "J1",
+        "targetId": "D1",
+        "relationType": "USES",
+        "enabled": true,
+        "evidence": "FACT",
+        "properties": {}
+      },
+      {
+        "id": "T1",
+        "sourceId": "J1",
+        "targetId": "S1",
+        "relationType": "DELIVERS_TO",
+        "enabled": true,
+        "evidence": "FACT",
+        "properties": {}
+      },
+      {
+        "id": "D2B",
+        "sourceId": "D2",
+        "targetId": "B",
+        "relationType": "SUBSTITUTES_FOR",
+        "enabled": true,
+        "evidence": "FACT",
+        "properties": {}
+      },
+      {
+        "id": "L2",
+        "sourceId": "D2",
+        "targetId": "S2",
+        "relationType": "LOCATED_AT",
+        "enabled": true,
+        "evidence": "FACT",
+        "properties": {}
+      },
+      {
+        "id": "R2",
+        "sourceId": "J2",
+        "targetId": "D2",
+        "relationType": "USES",
+        "enabled": true,
+        "evidence": "FACT",
+        "properties": {}
+      },
+      {
+        "id": "T2",
+        "sourceId": "J2",
+        "targetId": "S1",
+        "relationType": "DELIVERS_TO",
+        "enabled": true,
+        "evidence": "FACT",
+        "properties": {}
+      },
+      {
+        "id": "D3B",
+        "sourceId": "D3",
+        "targetId": "B",
+        "relationType": "SUBSTITUTES_FOR",
+        "enabled": true,
+        "evidence": "FACT",
+        "properties": {}
+      },
+      {
+        "id": "L3",
+        "sourceId": "D3",
+        "targetId": "S3",
+        "relationType": "LOCATED_AT",
+        "enabled": true,
+        "evidence": "FACT",
+        "properties": {}
+      },
+      {
+        "id": "R3",
+        "sourceId": "J3",
+        "targetId": "D3",
+        "relationType": "USES",
+        "enabled": true,
+        "evidence": "FACT",
+        "properties": {}
+      },
+      {
+        "id": "T3",
+        "sourceId": "J3",
+        "targetId": "S1",
+        "relationType": "DELIVERS_TO",
+        "enabled": true,
+        "evidence": "FACT",
+        "properties": {}
+      },
+      {
+        "id": "D4B",
+        "sourceId": "D4",
+        "targetId": "B",
+        "relationType": "SUBSTITUTES_FOR",
+        "enabled": true,
+        "evidence": "FACT",
+        "properties": {}
+      },
+      {
+        "id": "L4",
+        "sourceId": "D4",
+        "targetId": "S4",
+        "relationType": "LOCATED_AT",
+        "enabled": true,
+        "evidence": "FACT",
+        "properties": {}
+      },
+      {
+        "id": "R4",
+        "sourceId": "J4",
+        "targetId": "D4",
+        "relationType": "USES",
+        "enabled": true,
+        "evidence": "FACT",
+        "properties": {}
+      },
+      {
+        "id": "T4",
+        "sourceId": "J4",
+        "targetId": "S1",
+        "relationType": "DELIVERS_TO",
+        "enabled": true,
+        "evidence": "FACT",
+        "properties": {}
+      },
+      {
+        "id": "LA",
+        "sourceId": "A",
+        "targetId": "S1",
+        "relationType": "LOCATED_AT",
+        "enabled": true,
+        "evidence": "FACT",
+        "properties": {}
+      },
+      {
+        "id": "LB",
+        "sourceId": "B",
+        "targetId": "S1",
+        "relationType": "LOCATED_AT",
+        "enabled": true,
+        "evidence": "FACT",
+        "properties": {}
+      },
+      {
+        "id": "LC",
+        "sourceId": "C",
+        "targetId": "S1",
+        "relationType": "LOCATED_AT",
+        "enabled": true,
+        "evidence": "FACT",
+        "properties": {}
+      },
+      {
+        "id": "LE",
+        "sourceId": "E",
+        "targetId": "S1",
+        "relationType": "LOCATED_AT",
+        "enabled": true,
+        "evidence": "FACT",
+        "properties": {}
+      }
+    ],
+    "ontology": {
+      "version": 3,
+      "types": [
+        {
+          "type": "DEVICE",
+          "targetKind": "ENTITY",
+          "properties": [
+            {
+              "code": "status",
+              "dataType": "STRING",
+              "required": true,
+              "mutable": true,
+              "constraintExpression": "value in ['UP','DOWN','STANDBY','RESERVED','IN_TRANSIT','ARRIVED','INSTALLING','ACTIVE']"
+            },
+            {
+              "code": "availableCapacity",
+              "dataType": "INTEGER",
+              "required": false,
+              "mutable": true,
+              "constraintExpression": "value >= 0"
+            },
+            {
+              "code": "capacityUnit",
+              "dataType": "STRING",
+              "required": false,
+              "mutable": true,
+              "constraintExpression": null
+            },
+            {
+              "code": "freight",
+              "dataType": "INTEGER",
+              "required": false,
+              "mutable": true,
+              "constraintExpression": "value >= 0"
+            },
+            {
+              "code": "setupFee",
+              "dataType": "INTEGER",
+              "required": false,
+              "mutable": true,
+              "constraintExpression": "value >= 0"
+            },
+            {
+              "code": "usageFee",
+              "dataType": "INTEGER",
+              "required": false,
+              "mutable": true,
+              "constraintExpression": "value >= 0"
+            },
+            {
+              "code": "travelMinutes",
+              "dataType": "INTEGER",
+              "required": false,
+              "mutable": true,
+              "constraintExpression": "value >= 0"
+            },
+            {
+              "code": "installMinutes",
+              "dataType": "INTEGER",
+              "required": false,
+              "mutable": true,
+              "constraintExpression": "value >= 0"
+            },
+            {
+              "code": "compatible",
+              "dataType": "BOOLEAN",
+              "required": false,
+              "mutable": true,
+              "constraintExpression": null
+            },
+            {
+              "code": "available",
+              "dataType": "BOOLEAN",
+              "required": false,
+              "mutable": true,
+              "constraintExpression": null
+            },
+            {
+              "code": "occupied",
+              "dataType": "BOOLEAN",
+              "required": false,
+              "mutable": true,
+              "constraintExpression": null
+            },
+            {
+              "code": "slot",
+              "dataType": "STRING",
+              "required": false,
+              "mutable": true,
+              "constraintExpression": null
+            }
+          ],
+          "actions": [
+            {
+              "actionType": "FAIL",
+              "nameZh": "设备故障",
+              "nameEn": "Fail",
+              "description": "设备故障",
+              "parametersSchema": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              },
+              "preconditions": [],
+              "effect": "CUSTOM",
+              "program": {
+                "version": 1,
+                "conditions": [
+                  {
+                    "expression": "target.properties.status == 'UP'",
+                    "messageZh": "状态不适用 / Invalid state",
+                    "messageEn": "状态不适用 / Invalid state"
+                  }
+                ],
+                "operations": [
+                  {
+                    "op": "SET_PROPERTY",
+                    "arguments": {
+                      "object": "target.id",
+                      "property": "'status'",
+                      "value": "'DOWN'"
+                    }
+                  }
+                ],
+                "parameterOptions": {}
+              }
+            },
+            {
+              "actionType": "RESERVE",
+              "nameZh": "预留资源",
+              "nameEn": "RESERVE",
+              "description": "预留资源",
+              "parametersSchema": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              },
+              "preconditions": [],
+              "effect": "CUSTOM",
+              "program": {
+                "version": 1,
+                "conditions": [
+                  {
+                    "expression": "target.properties.status=='STANDBY'",
+                    "messageZh": "阶段不匹配",
+                    "messageEn": "阶段不匹配"
+                  },
+                  {
+                    "expression": "entities.filter(c,c.type=='PROCESS' && entities.exists(b,relations.exists(s,s.enabled && s.relationType=='SUBSTITUTES_FOR' && s.sourceId==target.id && s.targetId==b.id) && relations.exists(r,r.enabled && r.relationType=='DEPENDS_ON' && r.sourceId==c.id && r.targetId==b.id))).size()==1 && entities.filter(c,c.type=='PROCESS' && entities.exists(b,b.properties.status=='DOWN' && relations.exists(s,s.enabled && s.relationType=='SUBSTITUTES_FOR' && s.sourceId==target.id && s.targetId==b.id) && relations.exists(r,r.enabled && r.relationType=='DEPENDS_ON' && r.sourceId==c.id && r.targetId==b.id))).exists(c,c.properties.status=='STOPPED')",
+                    "messageZh": "缺少唯一停机替代路径",
+                    "messageEn": "缺少唯一停机替代路径"
+                  },
+                  {
+                    "expression": "entities.filter(c,c.type=='PROCESS' && entities.exists(b,relations.exists(s,s.enabled && s.relationType=='SUBSTITUTES_FOR' && s.sourceId==target.id && s.targetId==b.id) && relations.exists(r,r.enabled && r.relationType=='DEPENDS_ON' && r.sourceId==c.id && r.targetId==b.id))).all(c,has(target.properties.availableCapacity) && has(c.properties.requiredCapacity) && has(target.properties.capacityUnit) && has(c.properties.capacityUnit) && target.properties.capacityUnit!='' && target.properties.capacityUnit==c.properties.capacityUnit)",
+                    "messageZh": "容量缺失或单位不可比 / Missing or incompatible units",
+                    "messageEn": "容量缺失或单位不可比 / Missing or incompatible units"
+                  },
+                  {
+                    "expression": "entities.filter(c,c.type=='PROCESS' && entities.exists(b,relations.exists(s,s.enabled && s.relationType=='SUBSTITUTES_FOR' && s.sourceId==target.id && s.targetId==b.id) && relations.exists(r,r.enabled && r.relationType=='DEPENDS_ON' && r.sourceId==c.id && r.targetId==b.id))).all(c,target.properties.availableCapacity>=c.properties.requiredCapacity)",
+                    "messageZh": "可用容量 {{target.properties.availableCapacity}}，低于流程要求 {{entities.filter(c,c.type=='PROCESS' && entities.exists(b,relations.exists(s,s.enabled && s.relationType=='SUBSTITUTES_FOR' && s.sourceId==target.id && s.targetId==b.id) && relations.exists(r,r.enabled && r.relationType=='DEPENDS_ON' && r.sourceId==c.id && r.targetId==b.id)))[0].properties.requiredCapacity}}",
+                    "messageEn": "可用容量 {{target.properties.availableCapacity}}，低于流程要求 {{entities.filter(c,c.type=='PROCESS' && entities.exists(b,relations.exists(s,s.enabled && s.relationType=='SUBSTITUTES_FOR' && s.sourceId==target.id && s.targetId==b.id) && relations.exists(r,r.enabled && r.relationType=='DEPENDS_ON' && r.sourceId==c.id && r.targetId==b.id)))[0].properties.requiredCapacity}}"
+                  },
+                  {
+                    "expression": "target.properties.compatible && target.properties.available && !target.properties.occupied && !entities.exists(j,j.type=='SLOT' && j.properties.status!='IDLE')",
+                    "messageZh": "不可用、不兼容或占用状态不符",
+                    "messageEn": "不可用、不兼容或占用状态不符"
+                  },
+                  {
+                    "expression": "entities.filter(c,c.type=='PROCESS' && entities.exists(b,b.properties.status=='DOWN' && relations.exists(s,s.enabled && s.relationType=='SUBSTITUTES_FOR' && s.sourceId==target.id && s.targetId==b.id) && relations.exists(r,r.enabled && r.relationType=='DEPENDS_ON' && r.sourceId==c.id && r.targetId==b.id))).all(c,target.properties.freight+target.properties.setupFee+target.properties.usageFee<=c.properties.budget)",
+                    "messageZh": "超出调配预算",
+                    "messageEn": "超出调配预算"
+                  },
+                  {
+                    "expression": "entities.filter(c,c.type=='PROCESS' && entities.exists(b,b.properties.status=='DOWN' && relations.exists(s,s.enabled && s.relationType=='SUBSTITUTES_FOR' && s.sourceId==target.id && s.targetId==b.id) && relations.exists(r,r.enabled && r.relationType=='DEPENDS_ON' && r.sourceId==c.id && r.targetId==b.id))).all(c,target.properties.travelMinutes+target.properties.installMinutes<=c.properties.maxMinutes)",
+                    "messageZh": "预计超过恢复时限",
+                    "messageEn": "预计超过恢复时限"
+                  },
+                  {
+                    "expression": "entities.exists(j,j.id==target.properties.slot && j.type=='SLOT' && j.properties.status=='IDLE' && relations.exists(r,r.enabled && r.relationType=='USES' && r.sourceId==j.id && r.targetId==target.id))",
+                    "messageZh": "任务绑定错误",
+                    "messageEn": "任务绑定错误"
+                  }
+                ],
+                "operations": [
+                  {
+                    "op": "SET_PROPERTY",
+                    "arguments": {
+                      "object": "target.id",
+                      "property": "'status'",
+                      "value": "'RESERVED'"
+                    }
+                  },
+                  {
+                    "op": "SET_PROPERTY",
+                    "arguments": {
+                      "object": "target.properties.slot",
+                      "property": "'status'",
+                      "value": "'RESERVED'"
+                    }
+                  },
+                  {
+                    "op": "SET_PROPERTY",
+                    "arguments": {
+                      "object": "target.id",
+                      "property": "'occupied'",
+                      "value": "true"
+                    }
+                  }
+                ],
+                "parameterOptions": {}
+              }
+            },
+            {
+              "actionType": "SHIP",
+              "nameZh": "发运",
+              "nameEn": "SHIP",
+              "description": "发运",
+              "parametersSchema": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              },
+              "preconditions": [],
+              "effect": "CUSTOM",
+              "program": {
+                "version": 1,
+                "conditions": [
+                  {
+                    "expression": "target.properties.status=='RESERVED'",
+                    "messageZh": "阶段不匹配",
+                    "messageEn": "阶段不匹配"
+                  },
+                  {
+                    "expression": "entities.filter(c,c.type=='PROCESS' && entities.exists(b,relations.exists(s,s.enabled && s.relationType=='SUBSTITUTES_FOR' && s.sourceId==target.id && s.targetId==b.id) && relations.exists(r,r.enabled && r.relationType=='DEPENDS_ON' && r.sourceId==c.id && r.targetId==b.id))).size()==1 && entities.filter(c,c.type=='PROCESS' && entities.exists(b,b.properties.status=='DOWN' && relations.exists(s,s.enabled && s.relationType=='SUBSTITUTES_FOR' && s.sourceId==target.id && s.targetId==b.id) && relations.exists(r,r.enabled && r.relationType=='DEPENDS_ON' && r.sourceId==c.id && r.targetId==b.id))).exists(c,c.properties.status=='STOPPED')",
+                    "messageZh": "缺少唯一停机替代路径",
+                    "messageEn": "缺少唯一停机替代路径"
+                  },
+                  {
+                    "expression": "entities.filter(c,c.type=='PROCESS' && entities.exists(b,relations.exists(s,s.enabled && s.relationType=='SUBSTITUTES_FOR' && s.sourceId==target.id && s.targetId==b.id) && relations.exists(r,r.enabled && r.relationType=='DEPENDS_ON' && r.sourceId==c.id && r.targetId==b.id))).all(c,has(target.properties.availableCapacity) && has(c.properties.requiredCapacity) && has(target.properties.capacityUnit) && has(c.properties.capacityUnit) && target.properties.capacityUnit!='' && target.properties.capacityUnit==c.properties.capacityUnit)",
+                    "messageZh": "容量缺失或单位不可比 / Missing or incompatible units",
+                    "messageEn": "容量缺失或单位不可比 / Missing or incompatible units"
+                  },
+                  {
+                    "expression": "entities.filter(c,c.type=='PROCESS' && entities.exists(b,relations.exists(s,s.enabled && s.relationType=='SUBSTITUTES_FOR' && s.sourceId==target.id && s.targetId==b.id) && relations.exists(r,r.enabled && r.relationType=='DEPENDS_ON' && r.sourceId==c.id && r.targetId==b.id))).all(c,target.properties.availableCapacity>=c.properties.requiredCapacity)",
+                    "messageZh": "可用容量 {{target.properties.availableCapacity}}，低于流程要求 {{entities.filter(c,c.type=='PROCESS' && entities.exists(b,relations.exists(s,s.enabled && s.relationType=='SUBSTITUTES_FOR' && s.sourceId==target.id && s.targetId==b.id) && relations.exists(r,r.enabled && r.relationType=='DEPENDS_ON' && r.sourceId==c.id && r.targetId==b.id)))[0].properties.requiredCapacity}}",
+                    "messageEn": "可用容量 {{target.properties.availableCapacity}}，低于流程要求 {{entities.filter(c,c.type=='PROCESS' && entities.exists(b,relations.exists(s,s.enabled && s.relationType=='SUBSTITUTES_FOR' && s.sourceId==target.id && s.targetId==b.id) && relations.exists(r,r.enabled && r.relationType=='DEPENDS_ON' && r.sourceId==c.id && r.targetId==b.id)))[0].properties.requiredCapacity}}"
+                  },
+                  {
+                    "expression": "target.properties.compatible && target.properties.available && target.properties.occupied",
+                    "messageZh": "不可用、不兼容或占用状态不符",
+                    "messageEn": "不可用、不兼容或占用状态不符"
+                  },
+                  {
+                    "expression": "entities.filter(c,c.type=='PROCESS' && entities.exists(b,b.properties.status=='DOWN' && relations.exists(s,s.enabled && s.relationType=='SUBSTITUTES_FOR' && s.sourceId==target.id && s.targetId==b.id) && relations.exists(r,r.enabled && r.relationType=='DEPENDS_ON' && r.sourceId==c.id && r.targetId==b.id))).all(c,target.properties.freight+target.properties.setupFee+target.properties.usageFee<=c.properties.budget)",
+                    "messageZh": "超出调配预算",
+                    "messageEn": "超出调配预算"
+                  },
+                  {
+                    "expression": "entities.filter(c,c.type=='PROCESS' && entities.exists(b,b.properties.status=='DOWN' && relations.exists(s,s.enabled && s.relationType=='SUBSTITUTES_FOR' && s.sourceId==target.id && s.targetId==b.id) && relations.exists(r,r.enabled && r.relationType=='DEPENDS_ON' && r.sourceId==c.id && r.targetId==b.id))).all(c,target.properties.travelMinutes+target.properties.installMinutes<=c.properties.maxMinutes)",
+                    "messageZh": "预计超过恢复时限",
+                    "messageEn": "预计超过恢复时限"
+                  },
+                  {
+                    "expression": "entities.exists(j,j.id==target.properties.slot && j.type=='SLOT' && j.properties.status=='RESERVED' && relations.exists(r,r.enabled && r.relationType=='USES' && r.sourceId==j.id && r.targetId==target.id))",
+                    "messageZh": "任务绑定错误",
+                    "messageEn": "任务绑定错误"
+                  }
+                ],
+                "operations": [
+                  {
+                    "op": "SET_PROPERTY",
+                    "arguments": {
+                      "object": "target.id",
+                      "property": "'status'",
+                      "value": "'IN_TRANSIT'"
+                    }
+                  },
+                  {
+                    "op": "SET_PROPERTY",
+                    "arguments": {
+                      "object": "target.properties.slot",
+                      "property": "'status'",
+                      "value": "'IN_TRANSIT'"
+                    }
+                  },
+                  {
+                    "op": "SET_PROPERTY",
+                    "arguments": {
+                      "object": "target.properties.slot",
+                      "property": "'freight'",
+                      "value": "target.properties.freight"
+                    }
+                  }
+                ],
+                "parameterOptions": {}
+              }
+            },
+            {
+              "actionType": "ARRIVE",
+              "nameZh": "到达",
+              "nameEn": "ARRIVE",
+              "description": "到达",
+              "parametersSchema": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              },
+              "preconditions": [],
+              "effect": "CUSTOM",
+              "program": {
+                "version": 1,
+                "conditions": [
+                  {
+                    "expression": "target.properties.status=='IN_TRANSIT'",
+                    "messageZh": "阶段不匹配",
+                    "messageEn": "阶段不匹配"
+                  },
+                  {
+                    "expression": "entities.filter(c,c.type=='PROCESS' && entities.exists(b,relations.exists(s,s.enabled && s.relationType=='SUBSTITUTES_FOR' && s.sourceId==target.id && s.targetId==b.id) && relations.exists(r,r.enabled && r.relationType=='DEPENDS_ON' && r.sourceId==c.id && r.targetId==b.id))).size()==1 && entities.filter(c,c.type=='PROCESS' && entities.exists(b,b.properties.status=='DOWN' && relations.exists(s,s.enabled && s.relationType=='SUBSTITUTES_FOR' && s.sourceId==target.id && s.targetId==b.id) && relations.exists(r,r.enabled && r.relationType=='DEPENDS_ON' && r.sourceId==c.id && r.targetId==b.id))).exists(c,c.properties.status=='STOPPED')",
+                    "messageZh": "缺少唯一停机替代路径",
+                    "messageEn": "缺少唯一停机替代路径"
+                  },
+                  {
+                    "expression": "entities.filter(c,c.type=='PROCESS' && entities.exists(b,relations.exists(s,s.enabled && s.relationType=='SUBSTITUTES_FOR' && s.sourceId==target.id && s.targetId==b.id) && relations.exists(r,r.enabled && r.relationType=='DEPENDS_ON' && r.sourceId==c.id && r.targetId==b.id))).all(c,has(target.properties.availableCapacity) && has(c.properties.requiredCapacity) && has(target.properties.capacityUnit) && has(c.properties.capacityUnit) && target.properties.capacityUnit!='' && target.properties.capacityUnit==c.properties.capacityUnit)",
+                    "messageZh": "容量缺失或单位不可比 / Missing or incompatible units",
+                    "messageEn": "容量缺失或单位不可比 / Missing or incompatible units"
+                  },
+                  {
+                    "expression": "entities.filter(c,c.type=='PROCESS' && entities.exists(b,relations.exists(s,s.enabled && s.relationType=='SUBSTITUTES_FOR' && s.sourceId==target.id && s.targetId==b.id) && relations.exists(r,r.enabled && r.relationType=='DEPENDS_ON' && r.sourceId==c.id && r.targetId==b.id))).all(c,target.properties.availableCapacity>=c.properties.requiredCapacity)",
+                    "messageZh": "可用容量 {{target.properties.availableCapacity}}，低于流程要求 {{entities.filter(c,c.type=='PROCESS' && entities.exists(b,relations.exists(s,s.enabled && s.relationType=='SUBSTITUTES_FOR' && s.sourceId==target.id && s.targetId==b.id) && relations.exists(r,r.enabled && r.relationType=='DEPENDS_ON' && r.sourceId==c.id && r.targetId==b.id)))[0].properties.requiredCapacity}}",
+                    "messageEn": "可用容量 {{target.properties.availableCapacity}}，低于流程要求 {{entities.filter(c,c.type=='PROCESS' && entities.exists(b,relations.exists(s,s.enabled && s.relationType=='SUBSTITUTES_FOR' && s.sourceId==target.id && s.targetId==b.id) && relations.exists(r,r.enabled && r.relationType=='DEPENDS_ON' && r.sourceId==c.id && r.targetId==b.id)))[0].properties.requiredCapacity}}"
+                  },
+                  {
+                    "expression": "target.properties.compatible && target.properties.available && target.properties.occupied",
+                    "messageZh": "不可用、不兼容或占用状态不符",
+                    "messageEn": "不可用、不兼容或占用状态不符"
+                  },
+                  {
+                    "expression": "entities.filter(c,c.type=='PROCESS' && entities.exists(b,b.properties.status=='DOWN' && relations.exists(s,s.enabled && s.relationType=='SUBSTITUTES_FOR' && s.sourceId==target.id && s.targetId==b.id) && relations.exists(r,r.enabled && r.relationType=='DEPENDS_ON' && r.sourceId==c.id && r.targetId==b.id))).all(c,target.properties.freight+target.properties.setupFee+target.properties.usageFee<=c.properties.budget)",
+                    "messageZh": "超出调配预算",
+                    "messageEn": "超出调配预算"
+                  },
+                  {
+                    "expression": "entities.filter(c,c.type=='PROCESS' && entities.exists(b,b.properties.status=='DOWN' && relations.exists(s,s.enabled && s.relationType=='SUBSTITUTES_FOR' && s.sourceId==target.id && s.targetId==b.id) && relations.exists(r,r.enabled && r.relationType=='DEPENDS_ON' && r.sourceId==c.id && r.targetId==b.id))).all(c,target.properties.travelMinutes+target.properties.installMinutes<=c.properties.maxMinutes)",
+                    "messageZh": "预计超过恢复时限",
+                    "messageEn": "预计超过恢复时限"
+                  },
+                  {
+                    "expression": "entities.exists(j,j.id==target.properties.slot && j.type=='SLOT' && j.properties.status=='IN_TRANSIT' && relations.exists(r,r.enabled && r.relationType=='USES' && r.sourceId==j.id && r.targetId==target.id))",
+                    "messageZh": "任务绑定错误",
+                    "messageEn": "任务绑定错误"
+                  }
+                ],
+                "operations": [
+                  {
+                    "op": "SET_PROPERTY",
+                    "arguments": {
+                      "object": "target.id",
+                      "property": "'status'",
+                      "value": "'ARRIVED'"
+                    }
+                  },
+                  {
+                    "op": "SET_PROPERTY",
+                    "arguments": {
+                      "object": "target.properties.slot",
+                      "property": "'status'",
+                      "value": "'ARRIVED'"
+                    }
+                  }
+                ],
+                "parameterOptions": {}
+              }
+            },
+            {
+              "actionType": "INSTALL",
+              "nameZh": "安装调试",
+              "nameEn": "INSTALL",
+              "description": "安装调试",
+              "parametersSchema": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              },
+              "preconditions": [],
+              "effect": "CUSTOM",
+              "program": {
+                "version": 1,
+                "conditions": [
+                  {
+                    "expression": "target.properties.status=='ARRIVED'",
+                    "messageZh": "阶段不匹配",
+                    "messageEn": "阶段不匹配"
+                  },
+                  {
+                    "expression": "entities.filter(c,c.type=='PROCESS' && entities.exists(b,relations.exists(s,s.enabled && s.relationType=='SUBSTITUTES_FOR' && s.sourceId==target.id && s.targetId==b.id) && relations.exists(r,r.enabled && r.relationType=='DEPENDS_ON' && r.sourceId==c.id && r.targetId==b.id))).size()==1 && entities.filter(c,c.type=='PROCESS' && entities.exists(b,b.properties.status=='DOWN' && relations.exists(s,s.enabled && s.relationType=='SUBSTITUTES_FOR' && s.sourceId==target.id && s.targetId==b.id) && relations.exists(r,r.enabled && r.relationType=='DEPENDS_ON' && r.sourceId==c.id && r.targetId==b.id))).exists(c,c.properties.status=='STOPPED')",
+                    "messageZh": "缺少唯一停机替代路径",
+                    "messageEn": "缺少唯一停机替代路径"
+                  },
+                  {
+                    "expression": "entities.filter(c,c.type=='PROCESS' && entities.exists(b,relations.exists(s,s.enabled && s.relationType=='SUBSTITUTES_FOR' && s.sourceId==target.id && s.targetId==b.id) && relations.exists(r,r.enabled && r.relationType=='DEPENDS_ON' && r.sourceId==c.id && r.targetId==b.id))).all(c,has(target.properties.availableCapacity) && has(c.properties.requiredCapacity) && has(target.properties.capacityUnit) && has(c.properties.capacityUnit) && target.properties.capacityUnit!='' && target.properties.capacityUnit==c.properties.capacityUnit)",
+                    "messageZh": "容量缺失或单位不可比 / Missing or incompatible units",
+                    "messageEn": "容量缺失或单位不可比 / Missing or incompatible units"
+                  },
+                  {
+                    "expression": "entities.filter(c,c.type=='PROCESS' && entities.exists(b,relations.exists(s,s.enabled && s.relationType=='SUBSTITUTES_FOR' && s.sourceId==target.id && s.targetId==b.id) && relations.exists(r,r.enabled && r.relationType=='DEPENDS_ON' && r.sourceId==c.id && r.targetId==b.id))).all(c,target.properties.availableCapacity>=c.properties.requiredCapacity)",
+                    "messageZh": "可用容量 {{target.properties.availableCapacity}}，低于流程要求 {{entities.filter(c,c.type=='PROCESS' && entities.exists(b,relations.exists(s,s.enabled && s.relationType=='SUBSTITUTES_FOR' && s.sourceId==target.id && s.targetId==b.id) && relations.exists(r,r.enabled && r.relationType=='DEPENDS_ON' && r.sourceId==c.id && r.targetId==b.id)))[0].properties.requiredCapacity}}",
+                    "messageEn": "可用容量 {{target.properties.availableCapacity}}，低于流程要求 {{entities.filter(c,c.type=='PROCESS' && entities.exists(b,relations.exists(s,s.enabled && s.relationType=='SUBSTITUTES_FOR' && s.sourceId==target.id && s.targetId==b.id) && relations.exists(r,r.enabled && r.relationType=='DEPENDS_ON' && r.sourceId==c.id && r.targetId==b.id)))[0].properties.requiredCapacity}}"
+                  },
+                  {
+                    "expression": "target.properties.compatible && target.properties.available && target.properties.occupied",
+                    "messageZh": "不可用、不兼容或占用状态不符",
+                    "messageEn": "不可用、不兼容或占用状态不符"
+                  },
+                  {
+                    "expression": "entities.filter(c,c.type=='PROCESS' && entities.exists(b,b.properties.status=='DOWN' && relations.exists(s,s.enabled && s.relationType=='SUBSTITUTES_FOR' && s.sourceId==target.id && s.targetId==b.id) && relations.exists(r,r.enabled && r.relationType=='DEPENDS_ON' && r.sourceId==c.id && r.targetId==b.id))).all(c,target.properties.freight+target.properties.setupFee+target.properties.usageFee<=c.properties.budget)",
+                    "messageZh": "超出调配预算",
+                    "messageEn": "超出调配预算"
+                  },
+                  {
+                    "expression": "entities.filter(c,c.type=='PROCESS' && entities.exists(b,b.properties.status=='DOWN' && relations.exists(s,s.enabled && s.relationType=='SUBSTITUTES_FOR' && s.sourceId==target.id && s.targetId==b.id) && relations.exists(r,r.enabled && r.relationType=='DEPENDS_ON' && r.sourceId==c.id && r.targetId==b.id))).all(c,target.properties.travelMinutes+target.properties.installMinutes<=c.properties.maxMinutes)",
+                    "messageZh": "预计超过恢复时限",
+                    "messageEn": "预计超过恢复时限"
+                  },
+                  {
+                    "expression": "entities.exists(j,j.id==target.properties.slot && j.type=='SLOT' && j.properties.status=='ARRIVED' && relations.exists(r,r.enabled && r.relationType=='USES' && r.sourceId==j.id && r.targetId==target.id))",
+                    "messageZh": "任务绑定错误",
+                    "messageEn": "任务绑定错误"
+                  }
+                ],
+                "operations": [
+                  {
+                    "op": "SET_PROPERTY",
+                    "arguments": {
+                      "object": "target.id",
+                      "property": "'status'",
+                      "value": "'INSTALLING'"
+                    }
+                  },
+                  {
+                    "op": "SET_PROPERTY",
+                    "arguments": {
+                      "object": "target.properties.slot",
+                      "property": "'status'",
+                      "value": "'INSTALLING'"
+                    }
+                  },
+                  {
+                    "op": "SET_PROPERTY",
+                    "arguments": {
+                      "object": "target.properties.slot",
+                      "property": "'setupFee'",
+                      "value": "target.properties.setupFee"
+                    }
+                  }
+                ],
+                "parameterOptions": {}
+              }
+            },
+            {
+              "actionType": "ENABLE",
+              "nameZh": "启用",
+              "nameEn": "ENABLE",
+              "description": "启用",
+              "parametersSchema": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              },
+              "preconditions": [],
+              "effect": "CUSTOM",
+              "program": {
+                "version": 1,
+                "conditions": [
+                  {
+                    "expression": "target.properties.status=='INSTALLING'",
+                    "messageZh": "阶段不匹配",
+                    "messageEn": "阶段不匹配"
+                  },
+                  {
+                    "expression": "entities.filter(c,c.type=='PROCESS' && entities.exists(b,relations.exists(s,s.enabled && s.relationType=='SUBSTITUTES_FOR' && s.sourceId==target.id && s.targetId==b.id) && relations.exists(r,r.enabled && r.relationType=='DEPENDS_ON' && r.sourceId==c.id && r.targetId==b.id))).size()==1 && entities.filter(c,c.type=='PROCESS' && entities.exists(b,b.properties.status=='DOWN' && relations.exists(s,s.enabled && s.relationType=='SUBSTITUTES_FOR' && s.sourceId==target.id && s.targetId==b.id) && relations.exists(r,r.enabled && r.relationType=='DEPENDS_ON' && r.sourceId==c.id && r.targetId==b.id))).exists(c,c.properties.status=='STOPPED')",
+                    "messageZh": "缺少唯一停机替代路径",
+                    "messageEn": "缺少唯一停机替代路径"
+                  },
+                  {
+                    "expression": "entities.filter(c,c.type=='PROCESS' && entities.exists(b,relations.exists(s,s.enabled && s.relationType=='SUBSTITUTES_FOR' && s.sourceId==target.id && s.targetId==b.id) && relations.exists(r,r.enabled && r.relationType=='DEPENDS_ON' && r.sourceId==c.id && r.targetId==b.id))).all(c,has(target.properties.availableCapacity) && has(c.properties.requiredCapacity) && has(target.properties.capacityUnit) && has(c.properties.capacityUnit) && target.properties.capacityUnit!='' && target.properties.capacityUnit==c.properties.capacityUnit)",
+                    "messageZh": "容量缺失或单位不可比 / Missing or incompatible units",
+                    "messageEn": "容量缺失或单位不可比 / Missing or incompatible units"
+                  },
+                  {
+                    "expression": "entities.filter(c,c.type=='PROCESS' && entities.exists(b,relations.exists(s,s.enabled && s.relationType=='SUBSTITUTES_FOR' && s.sourceId==target.id && s.targetId==b.id) && relations.exists(r,r.enabled && r.relationType=='DEPENDS_ON' && r.sourceId==c.id && r.targetId==b.id))).all(c,target.properties.availableCapacity>=c.properties.requiredCapacity)",
+                    "messageZh": "可用容量 {{target.properties.availableCapacity}}，低于流程要求 {{entities.filter(c,c.type=='PROCESS' && entities.exists(b,relations.exists(s,s.enabled && s.relationType=='SUBSTITUTES_FOR' && s.sourceId==target.id && s.targetId==b.id) && relations.exists(r,r.enabled && r.relationType=='DEPENDS_ON' && r.sourceId==c.id && r.targetId==b.id)))[0].properties.requiredCapacity}}",
+                    "messageEn": "可用容量 {{target.properties.availableCapacity}}，低于流程要求 {{entities.filter(c,c.type=='PROCESS' && entities.exists(b,relations.exists(s,s.enabled && s.relationType=='SUBSTITUTES_FOR' && s.sourceId==target.id && s.targetId==b.id) && relations.exists(r,r.enabled && r.relationType=='DEPENDS_ON' && r.sourceId==c.id && r.targetId==b.id)))[0].properties.requiredCapacity}}"
+                  },
+                  {
+                    "expression": "target.properties.compatible && target.properties.available && target.properties.occupied",
+                    "messageZh": "不可用、不兼容或占用状态不符",
+                    "messageEn": "不可用、不兼容或占用状态不符"
+                  },
+                  {
+                    "expression": "entities.filter(c,c.type=='PROCESS' && entities.exists(b,b.properties.status=='DOWN' && relations.exists(s,s.enabled && s.relationType=='SUBSTITUTES_FOR' && s.sourceId==target.id && s.targetId==b.id) && relations.exists(r,r.enabled && r.relationType=='DEPENDS_ON' && r.sourceId==c.id && r.targetId==b.id))).all(c,target.properties.freight+target.properties.setupFee+target.properties.usageFee<=c.properties.budget)",
+                    "messageZh": "超出调配预算",
+                    "messageEn": "超出调配预算"
+                  },
+                  {
+                    "expression": "entities.filter(c,c.type=='PROCESS' && entities.exists(b,b.properties.status=='DOWN' && relations.exists(s,s.enabled && s.relationType=='SUBSTITUTES_FOR' && s.sourceId==target.id && s.targetId==b.id) && relations.exists(r,r.enabled && r.relationType=='DEPENDS_ON' && r.sourceId==c.id && r.targetId==b.id))).all(c,target.properties.travelMinutes+target.properties.installMinutes<=c.properties.maxMinutes)",
+                    "messageZh": "预计超过恢复时限",
+                    "messageEn": "预计超过恢复时限"
+                  },
+                  {
+                    "expression": "entities.exists(j,j.id==target.properties.slot && j.type=='SLOT' && j.properties.status=='INSTALLING' && relations.exists(r,r.enabled && r.relationType=='USES' && r.sourceId==j.id && r.targetId==target.id))",
+                    "messageZh": "任务绑定错误",
+                    "messageEn": "任务绑定错误"
+                  }
+                ],
+                "operations": [
+                  {
+                    "op": "SET_PROPERTY",
+                    "arguments": {
+                      "object": "target.id",
+                      "property": "'status'",
+                      "value": "'ACTIVE'"
+                    }
+                  },
+                  {
+                    "op": "SET_PROPERTY",
+                    "arguments": {
+                      "object": "target.properties.slot",
+                      "property": "'status'",
+                      "value": "'ACTIVE'"
+                    }
+                  },
+                  {
+                    "op": "SET_PROPERTY",
+                    "arguments": {
+                      "object": "target.properties.slot",
+                      "property": "'usageFee'",
+                      "value": "target.properties.usageFee"
+                    }
+                  }
+                ],
+                "parameterOptions": {}
+              }
+            }
+          ]
+        },
+        {
+          "type": "PROCESS",
+          "targetKind": "ENTITY",
+          "properties": [
+            {
+              "code": "status",
+              "dataType": "STRING",
+              "required": true,
+              "mutable": true,
+              "constraintExpression": "value in ['RUNNING','STOPPED']"
+            },
+            {
+              "code": "requiredCapacity",
+              "dataType": "INTEGER",
+              "required": false,
+              "mutable": true,
+              "constraintExpression": "value >= 0"
+            },
+            {
+              "code": "capacityUnit",
+              "dataType": "STRING",
+              "required": false,
+              "mutable": true,
+              "constraintExpression": null
+            },
+            {
+              "code": "budget",
+              "dataType": "INTEGER",
+              "required": true,
+              "mutable": true,
+              "constraintExpression": "value >= 0"
+            },
+            {
+              "code": "maxMinutes",
+              "dataType": "INTEGER",
+              "required": true,
+              "mutable": true,
+              "constraintExpression": "value >= 0"
+            },
+            {
+              "code": "hourRate",
+              "dataType": "INTEGER",
+              "required": true,
+              "mutable": true,
+              "constraintExpression": "value >= 0"
+            }
+          ],
+          "actions": [
+            {
+              "actionType": "STOP",
+              "nameZh": "停止流程",
+              "nameEn": "Stop",
+              "description": "停止流程",
+              "parametersSchema": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              },
+              "preconditions": [],
+              "effect": "CUSTOM",
+              "program": {
+                "version": 1,
+                "conditions": [
+                  {
+                    "expression": "target.properties.status == 'RUNNING'",
+                    "messageZh": "状态不适用 / Invalid state",
+                    "messageEn": "状态不适用 / Invalid state"
+                  },
+                  {
+                    "expression": "!entities.exists(d,d.type=='DEVICE' && d.properties.status=='ACTIVE' && d.properties.compatible && d.properties.available && d.properties.occupied && entities.exists(b,b.properties.status=='DOWN' && relations.exists(s,s.enabled && s.relationType=='SUBSTITUTES_FOR' && s.sourceId==d.id && s.targetId==b.id) && relations.exists(r,r.enabled && r.relationType=='DEPENDS_ON' && r.sourceId==target.id && r.targetId==b.id)) && has(d.properties.availableCapacity) && has(target.properties.requiredCapacity) && has(d.properties.capacityUnit) && has(target.properties.capacityUnit) && d.properties.capacityUnit!='' && d.properties.capacityUnit==target.properties.capacityUnit && d.properties.availableCapacity>=target.properties.requiredCapacity)",
+                    "messageZh": "有效替代供给 / Already served",
+                    "messageEn": "有效替代供给 / Already served"
+                  }
+                ],
+                "operations": [
+                  {
+                    "op": "SET_PROPERTY",
+                    "arguments": {
+                      "object": "target.id",
+                      "property": "'status'",
+                      "value": "'STOPPED'"
+                    }
+                  }
+                ],
+                "parameterOptions": {}
+              }
+            },
+            {
+              "actionType": "RESTORE",
+              "nameZh": "恢复流程",
+              "nameEn": "Restore",
+              "description": "恢复流程",
+              "parametersSchema": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              },
+              "preconditions": [],
+              "effect": "CUSTOM",
+              "program": {
+                "version": 1,
+                "conditions": [
+                  {
+                    "expression": "target.properties.status == 'STOPPED'",
+                    "messageZh": "状态不适用 / Invalid state",
+                    "messageEn": "状态不适用 / Invalid state"
+                  },
+                  {
+                    "expression": "entities.exists(d,d.type=='DEVICE' && d.properties.status=='ACTIVE' && d.properties.compatible && d.properties.available && d.properties.occupied && entities.exists(b,b.properties.status=='DOWN' && relations.exists(s,s.enabled && s.relationType=='SUBSTITUTES_FOR' && s.sourceId==d.id && s.targetId==b.id) && relations.exists(r,r.enabled && r.relationType=='DEPENDS_ON' && r.sourceId==target.id && r.targetId==b.id)) && has(d.properties.availableCapacity) && has(target.properties.requiredCapacity) && has(d.properties.capacityUnit) && has(target.properties.capacityUnit) && d.properties.capacityUnit!='' && d.properties.capacityUnit==target.properties.capacityUnit && d.properties.availableCapacity>=target.properties.requiredCapacity)",
+                    "messageZh": "无有效供给 / Supply unavailable",
+                    "messageEn": "无有效供给 / Supply unavailable"
+                  }
+                ],
+                "operations": [
+                  {
+                    "op": "SET_PROPERTY",
+                    "arguments": {
+                      "object": "target.id",
+                      "property": "'status'",
+                      "value": "'RUNNING'"
+                    }
+                  }
+                ],
+                "parameterOptions": {}
+              }
+            }
+          ]
+        },
+        {
+          "type": "SITE",
+          "targetKind": "ENTITY",
+          "properties": [
+            {
+              "code": "lonE6",
+              "dataType": "INTEGER",
+              "required": true,
+              "mutable": true,
+              "constraintExpression": "value >= 0"
+            },
+            {
+              "code": "latE6",
+              "dataType": "INTEGER",
+              "required": true,
+              "mutable": true,
+              "constraintExpression": "value >= 0"
+            },
+            {
+              "code": "status",
+              "dataType": "STRING",
+              "required": true,
+              "mutable": true,
+              "constraintExpression": null
+            }
+          ],
+          "actions": []
+        },
+        {
+          "type": "SLOT",
+          "targetKind": "ENTITY",
+          "properties": [
+            {
+              "code": "status",
+              "dataType": "STRING",
+              "required": true,
+              "mutable": true,
+              "constraintExpression": null
+            },
+            {
+              "code": "freight",
+              "dataType": "INTEGER",
+              "required": true,
+              "mutable": true,
+              "constraintExpression": "value >= 0"
+            },
+            {
+              "code": "setupFee",
+              "dataType": "INTEGER",
+              "required": true,
+              "mutable": true,
+              "constraintExpression": "value >= 0"
+            },
+            {
+              "code": "usageFee",
+              "dataType": "INTEGER",
+              "required": true,
+              "mutable": true,
+              "constraintExpression": "value >= 0"
+            }
+          ],
+          "actions": []
+        }
+      ]
+    }
+  },
+  "agents": [
+    {
+      "id": "master",
+      "name": "主智能体",
+      "goal": "研判受影响范围，核实处置证据",
+      "modelId": "local",
+      "allowedActions": [],
+      "visibleEntityIds": [
+        "A",
+        "B",
+        "C",
+        "E",
+        "S1",
+        "D1",
+        "J1",
+        "S2",
+        "D2",
+        "J2",
+        "S3",
+        "D3",
+        "J3",
+        "S4",
+        "D4",
+        "J4"
+      ],
+      "maxDecisions": 8,
+      "runtime": {
+        "role": "MASTER",
+        "toolName": "role_master",
+        "description": "研判受影响范围，核实处置证据",
+        "tools": [
+          "query",
+          "action"
+        ]
+      }
+    },
+    {
+      "id": "query",
+      "name": "查询智能体",
+      "goal": "核查依赖关系及可用资源",
+      "modelId": "local",
+      "allowedActions": [],
+      "visibleEntityIds": [
+        "A",
+        "B",
+        "C",
+        "E",
+        "S1",
+        "D1",
+        "J1",
+        "S2",
+        "D2",
+        "J2",
+        "S3",
+        "D3",
+        "J3",
+        "S4",
+        "D4",
+        "J4"
+      ],
+      "maxDecisions": 8,
+      "runtime": {
+        "role": "QUERY",
+        "toolName": "role_query",
+        "description": "核查依赖关系及可用资源",
+        "tools": [
+          "graph_get_entity",
+          "graph_subgraph"
+        ]
+      }
+    },
+    {
+      "id": "action",
+      "name": "操作智能体",
+      "goal": "执行授权的处置动作",
+      "modelId": "local",
+      "allowedActions": [
+        "RESERVE"
+      ],
+      "visibleEntityIds": [
+        "A",
+        "B",
+        "C",
+        "E",
+        "S1",
+        "D1",
+        "J1",
+        "S2",
+        "D2",
+        "J2",
+        "S3",
+        "D3",
+        "J3",
+        "S4",
+        "D4",
+        "J4"
+      ],
+      "maxDecisions": 8,
+      "runtime": {
+        "role": "ACTION",
+        "toolName": "role_action",
+        "description": "执行授权的处置动作",
+        "tools": [
+          "graph_get_entity"
+        ]
+      }
+    },
+    {
+      "id": "manual",
+      "name": "人工干预",
+      "goal": "由操作员提交模拟干预",
+      "modelId": "local",
+      "allowedActions": [
+        "RESERVE",
+        "FAIL"
+      ],
+      "visibleEntityIds": [
+        "A",
+        "B",
+        "C",
+        "E",
+        "S1",
+        "D1",
+        "J1",
+        "S2",
+        "D2",
+        "J2",
+        "S3",
+        "D3",
+        "J3",
+        "S4",
+        "D4",
+        "J4"
+      ],
+      "maxDecisions": 8,
+      "runtime": {
+        "role": "MANUAL",
+        "toolName": "role_manual",
+        "description": "由操作员提交模拟干预",
+        "tools": []
+      }
+    }
+  ],
+  "rules": [
+    {
+      "name": "故障传播",
+      "scope": "WORLD",
+      "priority": 10,
+      "trigger": {
+        "eventType": "PROPERTY_CHANGED",
+        "objectType": "DEVICE",
+        "property": "status"
+      },
+      "conditionExpression": "event.newValue == 'DOWN'",
+      "grant": {
+        "visibleEntityIds": [
+          "A",
+          "B",
+          "C",
+          "E",
+          "S1",
+          "D1",
+          "J1",
+          "S2",
+          "D2",
+          "J2",
+          "S3",
+          "D3",
+          "J3",
+          "S4",
+          "D4",
+          "J4"
+        ],
+        "targetTypes": [
+          "DEVICE"
+        ],
+        "allowedActions": [
+          "FAIL"
+        ]
+      },
+      "actions": [
+        {
+          "actionType": "FAIL",
+          "targetType": "DEVICE",
+          "targetExpression": "entities.filter(c,c.type=='DEVICE' && relations.exists(r,r.enabled && r.relationType=='DEPENDS_ON' && r.sourceId==c.id && r.targetId==event.objectId)).map(c,c.id)",
+          "parameterExpressions": {},
+          "delayExpression": "1"
+        }
+      ]
+    },
+    {
+      "name": "流程中断",
+      "scope": "WORLD",
+      "priority": 10,
+      "trigger": {
+        "eventType": "PROPERTY_CHANGED",
+        "objectType": "DEVICE",
+        "property": "status"
+      },
+      "conditionExpression": "event.newValue == 'DOWN'",
+      "grant": {
+        "visibleEntityIds": [
+          "A",
+          "B",
+          "C",
+          "E",
+          "S1",
+          "D1",
+          "J1",
+          "S2",
+          "D2",
+          "J2",
+          "S3",
+          "D3",
+          "J3",
+          "S4",
+          "D4",
+          "J4"
+        ],
+        "targetTypes": [
+          "PROCESS"
+        ],
+        "allowedActions": [
+          "STOP"
+        ]
+      },
+      "actions": [
+        {
+          "actionType": "STOP",
+          "targetType": "PROCESS",
+          "targetExpression": "entities.filter(c,c.type=='PROCESS' && relations.exists(r,r.enabled && r.relationType=='DEPENDS_ON' && r.sourceId==c.id && r.targetId==event.objectId)).map(c,c.id)",
+          "parameterExpressions": {},
+          "delayExpression": "1"
+        }
+      ]
+    },
+    {
+      "name": "发运",
+      "scope": "WORLD",
+      "priority": 10,
+      "trigger": {
+        "eventType": "PROPERTY_CHANGED",
+        "objectType": "DEVICE",
+        "property": "status"
+      },
+      "conditionExpression": "event.newValue == 'RESERVED'",
+      "grant": {
+        "visibleEntityIds": [
+          "A",
+          "B",
+          "C",
+          "E",
+          "S1",
+          "D1",
+          "J1",
+          "S2",
+          "D2",
+          "J2",
+          "S3",
+          "D3",
+          "J3",
+          "S4",
+          "D4",
+          "J4"
+        ],
+        "targetTypes": [
+          "DEVICE"
+        ],
+        "allowedActions": [
+          "SHIP"
+        ]
+      },
+      "actions": [
+        {
+          "actionType": "SHIP",
+          "targetType": "DEVICE",
+          "targetExpression": "[event.objectId]",
+          "parameterExpressions": {},
+          "delayExpression": "0"
+        }
+      ]
+    },
+    {
+      "name": "到达",
+      "scope": "WORLD",
+      "priority": 10,
+      "trigger": {
+        "eventType": "PROPERTY_CHANGED",
+        "objectType": "DEVICE",
+        "property": "status"
+      },
+      "conditionExpression": "event.newValue == 'IN_TRANSIT'",
+      "grant": {
+        "visibleEntityIds": [
+          "A",
+          "B",
+          "C",
+          "E",
+          "S1",
+          "D1",
+          "J1",
+          "S2",
+          "D2",
+          "J2",
+          "S3",
+          "D3",
+          "J3",
+          "S4",
+          "D4",
+          "J4"
+        ],
+        "targetTypes": [
+          "DEVICE"
+        ],
+        "allowedActions": [
+          "ARRIVE"
+        ]
+      },
+      "actions": [
+        {
+          "actionType": "ARRIVE",
+          "targetType": "DEVICE",
+          "targetExpression": "[event.objectId]",
+          "parameterExpressions": {},
+          "delayExpression": "entities.filter(x,x.id==event.objectId)[0].properties.travelMinutes"
+        }
+      ]
+    },
+    {
+      "name": "安装调试",
+      "scope": "WORLD",
+      "priority": 10,
+      "trigger": {
+        "eventType": "PROPERTY_CHANGED",
+        "objectType": "DEVICE",
+        "property": "status"
+      },
+      "conditionExpression": "event.newValue == 'ARRIVED'",
+      "grant": {
+        "visibleEntityIds": [
+          "A",
+          "B",
+          "C",
+          "E",
+          "S1",
+          "D1",
+          "J1",
+          "S2",
+          "D2",
+          "J2",
+          "S3",
+          "D3",
+          "J3",
+          "S4",
+          "D4",
+          "J4"
+        ],
+        "targetTypes": [
+          "DEVICE"
+        ],
+        "allowedActions": [
+          "INSTALL"
+        ]
+      },
+      "actions": [
+        {
+          "actionType": "INSTALL",
+          "targetType": "DEVICE",
+          "targetExpression": "[event.objectId]",
+          "parameterExpressions": {},
+          "delayExpression": "0"
+        }
+      ]
+    },
+    {
+      "name": "启用",
+      "scope": "WORLD",
+      "priority": 10,
+      "trigger": {
+        "eventType": "PROPERTY_CHANGED",
+        "objectType": "DEVICE",
+        "property": "status"
+      },
+      "conditionExpression": "event.newValue == 'INSTALLING'",
+      "grant": {
+        "visibleEntityIds": [
+          "A",
+          "B",
+          "C",
+          "E",
+          "S1",
+          "D1",
+          "J1",
+          "S2",
+          "D2",
+          "J2",
+          "S3",
+          "D3",
+          "J3",
+          "S4",
+          "D4",
+          "J4"
+        ],
+        "targetTypes": [
+          "DEVICE"
+        ],
+        "allowedActions": [
+          "ENABLE"
+        ]
+      },
+      "actions": [
+        {
+          "actionType": "ENABLE",
+          "targetType": "DEVICE",
+          "targetExpression": "[event.objectId]",
+          "parameterExpressions": {},
+          "delayExpression": "entities.filter(x,x.id==event.objectId)[0].properties.installMinutes"
+        }
+      ]
+    },
+    {
+      "name": "业务恢复",
+      "scope": "WORLD",
+      "priority": 10,
+      "trigger": {
+        "eventType": "PROPERTY_CHANGED",
+        "objectType": "DEVICE",
+        "property": "status"
+      },
+      "conditionExpression": "event.newValue == 'ACTIVE'",
+      "grant": {
+        "visibleEntityIds": [
+          "A",
+          "B",
+          "C",
+          "E",
+          "S1",
+          "D1",
+          "J1",
+          "S2",
+          "D2",
+          "J2",
+          "S3",
+          "D3",
+          "J3",
+          "S4",
+          "D4",
+          "J4"
+        ],
+        "targetTypes": [
+          "PROCESS"
+        ],
+        "allowedActions": [
+          "RESTORE"
+        ]
+      },
+      "actions": [
+        {
+          "actionType": "RESTORE",
+          "targetType": "PROCESS",
+          "targetExpression": "entities.filter(c,c.type=='PROCESS' && entities.exists(b,b.properties.status=='DOWN' && relations.exists(s,s.enabled && s.relationType=='SUBSTITUTES_FOR' && s.sourceId==event.objectId && s.targetId==b.id) && relations.exists(r,r.enabled && r.relationType=='DEPENDS_ON' && r.sourceId==c.id && r.targetId==b.id))).map(c,c.id)",
+          "parameterExpressions": {},
+          "delayExpression": "0"
+        }
+      ]
+    }
+  ],
+  "evaluation": {
+    "objective": "比较不干预与调配资源，哪些方案能按时在预算内恢复？核对实际停机分钟、调配费用、综合损失及剩余故障。",
+    "mode": "COMPARE",
+    "scope": "SELECTED_OBJECTS",
+    "subjectIds": [
+      "A",
+      "B",
+      "C",
+      "E",
+      "S1",
+      "D1",
+      "J1",
+      "S2",
+      "D2",
+      "J2",
+      "S3",
+      "D3",
+      "J3",
+      "S4",
+      "D4",
+      "J4"
+    ],
+    "schemes": [
+      "不干预",
+      "调配资源"
+    ],
+    "tick": 602,
+    "definitions": [
+      {
+        "id": "running",
+        "name": "运行流程数",
+        "entityType": "PROCESS",
+        "aggregate": "COUNT",
+        "observation": "SNAPSHOT",
+        "unit": "objects",
+        "filterField": "status",
+        "filterValue": "RUNNING",
+        "missingPolicy": "UNKNOWN",
+        "scale": 0,
+        "direction": "MAX"
+      },
+      {
+        "id": "downtime",
+        "name": "累计停机时长",
+        "entityType": "PROCESS",
+        "aggregate": "COUNT",
+        "observation": "DURATION",
+        "unit": "object-ticks",
+        "filterField": "status",
+        "filterValue": "STOPPED",
+        "missingPolicy": "UNKNOWN",
+        "scale": 0,
+        "direction": "MIN"
+      },
+      {
+        "id": "stopped",
+        "name": "曾停机流程",
+        "entityType": "PROCESS",
+        "aggregate": "COUNT",
+        "observation": "EVER",
+        "unit": "objects",
+        "filterField": "status",
+        "filterValue": "STOPPED",
+        "missingPolicy": "UNKNOWN",
+        "scale": 0,
+        "direction": "MIN"
+      },
+      {
+        "id": "faults",
+        "name": "剩余故障",
+        "entityType": "DEVICE",
+        "aggregate": "COUNT",
+        "observation": "SNAPSHOT",
+        "unit": "objects",
+        "filterField": "status",
+        "filterValue": "DOWN",
+        "missingPolicy": "UNKNOWN",
+        "scale": 0,
+        "direction": "MIN"
+      },
+      {
+        "id": "freight",
+        "name": "实际运输费",
+        "entityType": "SLOT",
+        "aggregate": "SUM",
+        "observation": "SNAPSHOT",
+        "unit": "CNY",
+        "field": "freight",
+        "expression": null,
+        "missingPolicy": "UNKNOWN",
+        "scale": 2,
+        "direction": "OBSERVE"
+      },
+      {
+        "id": "setupFee",
+        "name": "实际安装费",
+        "entityType": "SLOT",
+        "aggregate": "SUM",
+        "observation": "SNAPSHOT",
+        "unit": "CNY",
+        "field": "setupFee",
+        "expression": null,
+        "missingPolicy": "UNKNOWN",
+        "scale": 2,
+        "direction": "OBSERVE"
+      },
+      {
+        "id": "usageFee",
+        "name": "实际使用费",
+        "entityType": "SLOT",
+        "aggregate": "SUM",
+        "observation": "SNAPSHOT",
+        "unit": "CNY",
+        "field": "usageFee",
+        "expression": null,
+        "missingPolicy": "UNKNOWN",
+        "scale": 2,
+        "direction": "OBSERVE"
+      },
+      {
+        "id": "rate",
+        "name": "每小时损失",
+        "entityType": "PROCESS",
+        "aggregate": "SUM",
+        "observation": "SNAPSHOT",
+        "unit": "CNY/hour",
+        "field": "hourRate",
+        "expression": null,
+        "missingPolicy": "UNKNOWN",
+        "scale": 2,
+        "direction": "OBSERVE"
+      },
+      {
+        "id": "cost",
+        "name": "实际调配费用",
+        "entityType": "PROCESS",
+        "aggregate": "DERIVED",
+        "observation": "SNAPSHOT",
+        "unit": "CNY",
+        "field": null,
+        "expression": "ADD freight setupFee usageFee",
+        "missingPolicy": "UNKNOWN",
+        "scale": 2,
+        "direction": "MIN"
+      },
+      {
+        "id": "loss",
+        "name": "截至观察点的停机损失",
+        "entityType": "PROCESS",
+        "aggregate": "DERIVED",
+        "observation": "SNAPSHOT",
+        "unit": "CNY",
+        "field": null,
+        "expression": "HOURLY downtime rate",
+        "missingPolicy": "UNKNOWN",
+        "scale": 2,
+        "direction": "MIN"
+      },
+      {
+        "id": "total",
+        "name": "综合损失（未恢复时为下界）",
+        "entityType": "PROCESS",
+        "aggregate": "DERIVED",
+        "observation": "SNAPSHOT",
+        "unit": "CNY",
+        "field": null,
+        "expression": "ADD cost loss",
+        "missingPolicy": "UNKNOWN",
+        "scale": 2,
+        "direction": "MIN"
+      },
+      {
+        "id": "budget",
+        "name": "预算",
+        "entityType": "PROCESS",
+        "aggregate": "SUM",
+        "observation": "SNAPSHOT",
+        "unit": "CNY",
+        "field": "budget",
+        "expression": null,
+        "missingPolicy": "UNKNOWN",
+        "scale": 2,
+        "direction": "OBSERVE"
+      },
+      {
+        "id": "budgetLeft",
+        "name": "预算余量",
+        "entityType": "PROCESS",
+        "aggregate": "DERIVED",
+        "observation": "SNAPSHOT",
+        "unit": "CNY",
+        "field": null,
+        "expression": "SUB budget cost",
+        "missingPolicy": "UNKNOWN",
+        "scale": 2,
+        "direction": "OBSERVE"
+      },
+      {
+        "id": "maxMinutes",
+        "name": "时限",
+        "entityType": "PROCESS",
+        "aggregate": "SUM",
+        "observation": "SNAPSHOT",
+        "unit": "object-ticks",
+        "field": "maxMinutes",
+        "expression": null,
+        "missingPolicy": "UNKNOWN",
+        "scale": 2,
+        "direction": "OBSERVE"
+      },
+      {
+        "id": "maxMinutesLeft",
+        "name": "时限余量",
+        "entityType": "PROCESS",
+        "aggregate": "DERIVED",
+        "observation": "SNAPSHOT",
+        "unit": "object-ticks",
+        "field": null,
+        "expression": "SUB maxMinutes downtime",
+        "missingPolicy": "UNKNOWN",
+        "scale": 2,
+        "direction": "OBSERVE"
+      }
+    ],
+    "criteria": [
+      {
+        "metricId": "running",
+        "operator": "GE",
+        "threshold": 1
+      },
+      {
+        "metricId": "budgetLeft",
+        "operator": "GE",
+        "threshold": 0
+      },
+      {
+        "metricId": "maxMinutesLeft",
+        "operator": "GE",
+        "threshold": 0
+      }
+    ]
+  },
+  "layout": {
+    "defaultCanvas": "map",
+    "version": 1,
+    "nodes": [
+      {
+        "id": "A",
+        "x": 100,
+        "y": 100,
+        "stateField": "status",
+        "colors": {
+          "UP": "#16a34a",
+          "RUNNING": "#16a34a",
+          "DOWN": "#ef4444",
+          "STOPPED": "#ef4444",
+          "ACTIVE": "#16a34a",
+          "STANDBY": "#e59b26",
+          "RESERVED": "#0d9488",
+          "IN_TRANSIT": "#2563eb",
+          "INSTALLING": "#9333ea",
+          "ARRIVED": "#0284c7"
+        },
+        "labelField": "",
+        "unitField": ""
+      },
+      {
+        "id": "B",
+        "x": 310,
+        "y": 100,
+        "stateField": "status",
+        "colors": {
+          "UP": "#16a34a",
+          "RUNNING": "#16a34a",
+          "DOWN": "#ef4444",
+          "STOPPED": "#ef4444",
+          "ACTIVE": "#16a34a",
+          "STANDBY": "#e59b26",
+          "RESERVED": "#0d9488",
+          "IN_TRANSIT": "#2563eb",
+          "INSTALLING": "#9333ea",
+          "ARRIVED": "#0284c7"
+        },
+        "labelField": "",
+        "unitField": ""
+      },
+      {
+        "id": "C",
+        "x": 520,
+        "y": 100,
+        "stateField": "status",
+        "colors": {
+          "UP": "#16a34a",
+          "RUNNING": "#16a34a",
+          "DOWN": "#ef4444",
+          "STOPPED": "#ef4444",
+          "ACTIVE": "#16a34a",
+          "STANDBY": "#e59b26",
+          "RESERVED": "#0d9488",
+          "IN_TRANSIT": "#2563eb",
+          "INSTALLING": "#9333ea",
+          "ARRIVED": "#0284c7"
+        },
+        "labelField": "requiredCapacity",
+        "unitField": "capacityUnit"
+      },
+      {
+        "id": "E",
+        "x": 730,
+        "y": 100,
+        "stateField": "status",
+        "colors": {
+          "UP": "#16a34a",
+          "RUNNING": "#16a34a",
+          "DOWN": "#ef4444",
+          "STOPPED": "#ef4444",
+          "ACTIVE": "#16a34a",
+          "STANDBY": "#e59b26",
+          "RESERVED": "#0d9488",
+          "IN_TRANSIT": "#2563eb",
+          "INSTALLING": "#9333ea",
+          "ARRIVED": "#0284c7"
+        },
+        "labelField": "",
+        "unitField": ""
+      },
+      {
+        "id": "D1",
+        "x": 100,
+        "y": 340,
+        "stateField": "status",
+        "colors": {
+          "UP": "#16a34a",
+          "RUNNING": "#16a34a",
+          "DOWN": "#ef4444",
+          "STOPPED": "#ef4444",
+          "ACTIVE": "#16a34a",
+          "STANDBY": "#e59b26",
+          "RESERVED": "#0d9488",
+          "IN_TRANSIT": "#2563eb",
+          "INSTALLING": "#9333ea",
+          "ARRIVED": "#0284c7"
+        },
+        "labelField": "availableCapacity",
+        "unitField": "capacityUnit"
+      },
+      {
+        "id": "D2",
+        "x": 310,
+        "y": 340,
+        "stateField": "status",
+        "colors": {
+          "UP": "#16a34a",
+          "RUNNING": "#16a34a",
+          "DOWN": "#ef4444",
+          "STOPPED": "#ef4444",
+          "ACTIVE": "#16a34a",
+          "STANDBY": "#e59b26",
+          "RESERVED": "#0d9488",
+          "IN_TRANSIT": "#2563eb",
+          "INSTALLING": "#9333ea",
+          "ARRIVED": "#0284c7"
+        },
+        "labelField": "availableCapacity",
+        "unitField": "capacityUnit"
+      },
+      {
+        "id": "D3",
+        "x": 520,
+        "y": 340,
+        "stateField": "status",
+        "colors": {
+          "UP": "#16a34a",
+          "RUNNING": "#16a34a",
+          "DOWN": "#ef4444",
+          "STOPPED": "#ef4444",
+          "ACTIVE": "#16a34a",
+          "STANDBY": "#e59b26",
+          "RESERVED": "#0d9488",
+          "IN_TRANSIT": "#2563eb",
+          "INSTALLING": "#9333ea",
+          "ARRIVED": "#0284c7"
+        },
+        "labelField": "availableCapacity",
+        "unitField": "capacityUnit"
+      },
+      {
+        "id": "D4",
+        "x": 730,
+        "y": 340,
+        "stateField": "status",
+        "colors": {
+          "UP": "#16a34a",
+          "RUNNING": "#16a34a",
+          "DOWN": "#ef4444",
+          "STOPPED": "#ef4444",
+          "ACTIVE": "#16a34a",
+          "STANDBY": "#e59b26",
+          "RESERVED": "#0d9488",
+          "IN_TRANSIT": "#2563eb",
+          "INSTALLING": "#9333ea",
+          "ARRIVED": "#0284c7"
+        },
+        "labelField": "availableCapacity",
+        "unitField": "capacityUnit"
+      }
+    ],
+    "edges": [
+      {
+        "id": "BA",
+        "reverse": true
+      },
+      {
+        "id": "CB",
+        "reverse": true
+      },
+      {
+        "id": "D1B",
+        "reverse": false
+      },
+      {
+        "id": "D2B",
+        "reverse": false
+      },
+      {
+        "id": "D3B",
+        "reverse": false
+      },
+      {
+        "id": "D4B",
+        "reverse": false
+      }
+    ],
+    "geo": {
+      "base": "grid-v1",
+      "lon": "lonE6",
+      "lat": "latE6",
+      "scale": 1000000,
+      "sites": {
+        "A": "S1",
+        "B": "S1",
+        "C": "S1",
+        "E": "S1",
+        "S1": "S1",
+        "S2": "S2",
+        "S3": "S3",
+        "S4": "S4",
+        "D1": "S1",
+        "D2": "S2",
+        "D3": "S3",
+        "D4": "S4"
+      },
+      "routes": [
+        "D1B",
+        "D2B",
+        "D3B",
+        "D4B"
+      ]
+    }
+  },
+  "initial": {
+    "actionType": "FAIL",
+    "targetId": "A",
+    "targetKind": "ENTITY",
+    "reason": "配置的初始事件",
+    "parameters": {}
+  },
+  "actor": "manual",
+  "search": {
+    "relation": "SUBSTITUTES_FOR",
+    "action": "RESERVE",
+    "reference": "slot",
+    "binding": "USES",
+    "prices": [
+      "freight",
+      "setupFee",
+      "usageFee"
+    ],
+    "delays": [
+      "travelMinutes",
+      "installMinutes"
+    ],
+    "unit": "CNY",
+    "rateObject": "C",
+    "rateField": "hourRate"
+  }
+}

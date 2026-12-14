@@ -34,6 +34,16 @@ public class ScenarioSetupController {
     public Draft template() {
         return service.template();
     }
+    /** 获取指定场景副本。 @author agent */
+    @GetMapping("/template/{key}")
+    public Draft template(@PathVariable String key) {
+        return service.template(key);
+    }
+    /** 只读关系发现和预检。 @author agent */
+    @GetMapping("/{id}/candidates")
+    public ResponseEntity<List<ScenarioSetup.Option>> candidates(@PathVariable String id) {
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(service.candidates(id));
+    }
     /** 校验完整草稿。 @author agent */
     @PostMapping("/validate")
     public Map<String, Boolean> validate(@RequestBody Draft draft) {

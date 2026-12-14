@@ -92,6 +92,8 @@ public class SchemeComparisonService {
         var results = new ArrayList<Scheme>();
         var ranking = new HashMap<String, BigDecimal>();
         var contract = baseline.evaluation().contract();
+        boolean constrained =
+                contract != null && contract.definitions().stream().anyMatch(d -> "DERIVED".equals(d.aggregate()));
         String rankingDirection = direction(contract, metric);
         for (var sample : observations) {
             var reasons = new ArrayList<String>();
@@ -121,7 +123,7 @@ public class SchemeComparisonService {
             if ("COMPARABLE".equals(classification)) {
                 var value = bucket(sample.evaluation(), metric, group);
                 if (SchemeEffects.usable(value) && SchemeEffects.usable(bucket(baseline.evaluation(), metric, group))) {
-                    ranking.put(sample.id(), value.value());
+                    if (!constrained || "CRITERIA_MET".equals(criteria)) ranking.put(sample.id(), value.value());
                 }
             }
             results.add(new Scheme(
@@ -137,7 +139,9 @@ public class SchemeComparisonService {
                     null,
                     store.eventCount(sample.id())));
         }
-        var ranks = ranking.size() > 1 ? SchemeEffects.rank(ranking, rankingDirection) : Map.<String, Integer>of();
+        var ranks = ranking.size() > (constrained ? 0 : 1)
+                ? SchemeEffects.rank(ranking, rankingDirection)
+                : Map.<String, Integer>of();
         var ordered = results.stream()
                 .map(s -> new Scheme(
                         s.runId(),

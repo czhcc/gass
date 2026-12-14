@@ -80,8 +80,176 @@ public class ScenarioSetup {
             implements StrictLayout {}
     /** 展示方向不修改关系方向。 @author agent */
     public record Edge(String id, boolean reverse) implements StrictLayout {}
+    /** 只支持离线经纬网，坐标字段及其整数缩放由模板指定。 @author agent */
+    public record Geo(String base, String lon, String lat, int scale, Map<String, String> sites, List<String> routes)
+            implements StrictLayout {}
+    /** 关系来源为可操作对象，目标为需求路径节点。 @author agent */
+    public record Search(
+            String relation,
+            String action,
+            String reference,
+            String binding,
+            List<String> prices,
+            List<String> delays,
+            String unit,
+            String rateObject,
+            String rateField)
+            implements StrictLayout {}
+    /** 试算不提交业务状态。 @author agent */
+    public record Option(
+            String id,
+            String edge,
+            String target,
+            String action,
+            boolean accepted,
+            String message,
+            java.math.BigDecimal estimate,
+            String unit,
+            java.math.BigDecimal minutes,
+            java.math.BigDecimal forecast,
+            long version) {}
+
+    private void checkBindings(World w, Draft draft) {
+        var geo = draft.layout().geo();
+        var objects = w.entities().stream().collect(java.util.stream.Collectors.toMap(x -> x.id(), x -> x));
+        if (geo != null) {
+            require(
+                    "grid-v1".equals(geo.base())
+                            && geo.scale() > 0
+                            && geo.sites() != null
+                            && !geo.sites().isEmpty()
+                            && geo.routes() != null
+                            && new HashSet<>(geo.routes()).size()
+                                    == geo.routes().size(),
+                    "Invalid map layout");
+            geo.sites().forEach((key, site) -> {
+                require(objects.containsKey(key) && objects.containsKey(site), "Unknown map binding");
+                var p = objects.get(site).properties();
+                require(
+                        p.get(geo.lon()) instanceof Number x
+                                && Math.abs(x.doubleValue() / geo.scale()) <= 180
+                                && p.get(geo.lat()) instanceof Number y
+                                && Math.abs(y.doubleValue() / geo.scale()) <= 90,
+                        "Invalid map geometry");
+            });
+            for (var id : geo.routes())
+                require(
+                        w.relations().stream()
+                                .anyMatch(r -> r.id().equals(id)
+                                        && geo.sites().containsKey(r.sourceId())
+                                        && geo.sites().containsKey(r.targetId())),
+                        "Invalid map route");
+        }
+        var s = draft.search();
+        if (s == null) return;
+        require(
+                w.relationTypes().contains(s.relation())
+                        && actor(draft, draft.actor()).allowedActions().contains(s.action())
+                        && "CNY".equals(s.unit())
+                        && objects.containsKey(s.rateObject())
+                        && s.rateField() != null
+                        && sum(objects.get(s.rateObject()).properties(), List.of(s.rateField())) != null
+                        && s.prices() != null
+                        && s.delays() != null
+                        && s.reference() != null
+                        && s.binding() != null,
+                "Invalid candidate query");
+        for (var keys : List.of(s.prices(), s.delays()))
+            require(
+                    !keys.isEmpty() && keys.size() <= 16 && keys.size() == new HashSet<>(keys).size(),
+                    "Invalid candidate fields");
+        for (var link : w.relations())
+            if (s.relation().equals(link.relationType()))
+                require(objects.get(link.sourceId()).properties().containsKey(s.reference()), "Missing reference");
+        var refs = new HashSet<>();
+        for (var e : w.entities())
+            if (e.properties().containsKey(s.reference())) {
+                var ref = e.properties().get(s.reference());
+                require(
+                        ref instanceof String
+                                && refs.add(ref)
+                                && objects.containsKey(ref)
+                                && w.relations().stream()
+                                        .anyMatch(r -> r.enabled()
+                                                && r.relationType().equals(s.binding())
+                                                && r.sourceId().equals(ref)
+                                                && r.targetId().equals(e.id())),
+                        "Invalid or duplicate reference");
+                require(
+                        sum(e.properties(), s.prices()) != null && sum(e.properties(), s.delays()) != null,
+                        "Missing price or duration");
+            }
+    }
+
+    private static java.math.BigDecimal sum(Map<String, Object> p, List<String> fields) {
+        var total = java.math.BigDecimal.ZERO;
+        for (var key : fields) {
+            if (!(p.get(key) instanceof Number n)) return null;
+            var amount = new java.math.BigDecimal(n.toString());
+            if (amount.signum() < 0) return null;
+            total = total.add(amount);
+        }
+        return total;
+    }
+    /** 按当前授权投影查找候选并用同一声明式执行器试算，绝不返回试算状态。 @author agent */
+    public List<Option> candidates(String id) {
+        synchronized (runs) {
+            var d = readDraft(db, id);
+            if (d == null || d.search() == null || !revoked(db, id).isEmpty()) return List.of();
+            var s = d.search();
+            var frame = runs.canvasSnapshot(runs.state(id), true);
+            var ids = new HashSet<>(actor(d, d.actor()).visibleEntityIds());
+            for (var a : d.agents())
+                if (List.of("MASTER", "QUERY").contains(a.runtime().role())) ids.retainAll(a.visibleEntityIds());
+            if (d.agents().stream()
+                    .noneMatch(a -> "QUERY".equals(a.runtime().role())
+                            && a.runtime().tools() != null
+                            && a.runtime().tools().contains("graph_subgraph"))) return List.of();
+            var state = com.trs.simulation.state.VisibilityPolicy.project(frame, ids);
+            var rate = state.entities().stream()
+                    .filter(x -> x.id().equals(s.rateObject()))
+                    .map(x -> sum(x.properties(), List.of(s.rateField())))
+                    .filter(java.util.Objects::nonNull)
+                    .findFirst()
+                    .orElse(null);
+            var options = new ArrayList<Option>();
+            for (var r : state.relations()) {
+                if (!r.enabled() || !s.relation().equals(r.relationType())) continue;
+                var e = state.entities().stream()
+                        .filter(x -> x.id().equals(r.sourceId()))
+                        .findFirst()
+                        .orElseThrow();
+                var trial = new DeclarativeActionEngine()
+                        .execute(
+                                d.world(),
+                                actor(d, d.actor()),
+                                new Decision(s.action(), e.id(), Map.of(), "preview", "ENTITY"),
+                                state);
+                var price = sum(e.properties(), s.prices());
+                var minutes = sum(e.properties(), s.delays());
+                var forecast = rate != null && minutes != null && price != null && trial.accepted()
+                        ? price.add(rate.multiply(minutes)
+                                .divide(java.math.BigDecimal.valueOf(60), 2, java.math.RoundingMode.HALF_UP))
+                        : null;
+                options.add(new Option(
+                        e.id(),
+                        r.id(),
+                        r.targetId(),
+                        s.action(),
+                        trial.accepted(),
+                        trial.message(),
+                        price,
+                        s.unit(),
+                        minutes,
+                        forecast,
+                        state.version()));
+            }
+            return options;
+        }
+    }
     /** 布局版本随运行冻结。 @author agent */
-    public record Layout(String defaultCanvas, int version, List<Node> nodes, List<Edge> edges, Boolean singleCanvas)
+    public record Layout(
+            String defaultCanvas, int version, List<Node> nodes, List<Edge> edges, Boolean singleCanvas, Geo geo)
             implements StrictLayout {}
     /** 仅含模型引用，禁止把密钥写入运行配置。 @author agent */
     public record Draft(
@@ -91,15 +259,24 @@ public class ScenarioSetup {
             EvaluationContract evaluation,
             Layout layout,
             Decision initial,
-            String actor) {}
+            String actor,
+            Search search) {}
     /** 试算参数及权限身份。 @author agent */
     public record Trial(Draft draft, String actor, Decision decision) {}
 
     /** 每次重新反序列化，保持模板隔离。 @author agent */
     public Draft template() {
+        return load("continuity.json");
+    }
+    /** 读取受控模板目录。 @author agent */
+    public Draft template(String key) {
+        require(key.matches("[a-z][a-z0-9-]{0,40}"), "Invalid template");
+        return load("templates/" + key + ".json");
+    }
+
+    private Draft load(String path) {
         try {
-            return Json.read(
-                    new ClassPathResource("continuity.json").getContentAsString(StandardCharsets.UTF_8), Draft.class);
+            return Json.read(new ClassPathResource(path).getContentAsString(StandardCharsets.UTF_8), Draft.class);
         } catch (IOException ex) {
             throw new IllegalStateException("Template unavailable", ex);
         }
@@ -151,7 +328,7 @@ public class ScenarioSetup {
             }
             var edges =
                     source.edges().stream().filter(e -> valid.contains(e.id())).toList();
-            var projected = new Layout(source.defaultCanvas(), source.version(), nodes, edges, source.singleCanvas());
+            var projected = new Layout("graph", source.version(), nodes, edges, false, null);
             return Map.of(
                     "restricted",
                     true,
@@ -190,7 +367,9 @@ public class ScenarioSetup {
         require(
                 layout != null
                         && layout.version() > 0
-                        && ("graph".equals(layout.defaultCanvas()) || "flow".equals(layout.defaultCanvas()))
+                        && ("graph".equals(layout.defaultCanvas())
+                                || "flow".equals(layout.defaultCanvas())
+                                || ("map".equals(layout.defaultCanvas()) && layout.geo() != null))
                         && layout.nodes() != null
                         && layout.edges() != null
                         && layout.nodes().size() <= 200
@@ -237,7 +416,7 @@ public class ScenarioSetup {
                                             && mapped.contains(r.sourceId())
                                             && mapped.contains(r.targetId())),
                     "Invalid layout relation");
-        require(!mapped.isEmpty() || "graph".equals(layout.defaultCanvas()), "Empty flow layout");
+        require(!mapped.isEmpty() || !"flow".equals(layout.defaultCanvas()), "Empty flow layout");
     }
 
     private AgentDefinition actor(Draft d, String id) {
@@ -419,6 +598,7 @@ public class ScenarioSetup {
                 "Missing role or invalid budget");
         var w = worlds.create(d.world());
         validateLayout(w, d.layout());
+        checkBindings(w, d);
         var revisions = new LinkedHashMap<String, String>();
         for (var type : w.ontology().types())
             for (var a : type.actions()) {
