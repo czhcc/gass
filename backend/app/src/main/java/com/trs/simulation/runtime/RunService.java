@@ -856,8 +856,10 @@ public class RunService {
     private State stepRound(String id, String command) {
         Lease lease;
         synchronized (this) {
-            prepareRound(id, command);
             lease = invocations.get(id);
+            // 读取场景期间可能已经暂停或停止，不能再推进旧轮次。
+            if (lease.cancelled) return state(id);
+            prepareRound(id, command);
         }
         var scenario = store.scopedScenario(id);
         if (!List.of("PAUSED", "RUNNING").contains(get(id).status())) {
