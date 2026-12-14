@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import FlowCanvas from './FlowCanvas.vue';
 import BusinessEvaluationPanel from './BusinessEvaluationPanel.vue';
 import {
   computed,
@@ -88,7 +89,17 @@ const graphEvidence = useGraphEvidence(selected);
 const { view: evidenceView, overlay, status: evidenceStatus, path: evidencePath, mode: evidenceMode, metric: evidenceMetric } = graphEvidence;
 const reportSequence = computed(() => !live.value ? cursor.value
   : graphEvidence.explicitView.value && evidenceView.value?.originRunId === selected.value ? evidenceView.value.eventSequence : undefined);
-const displayState = computed(() => props.workbenchMode ? evidenceView.value?.snapshot ?? state.value : state.value);
+const rawFrame = computed(() => props.workbenchMode ? evidenceView.value?.snapshot ?? state.value : state.value);
+const displayState = computed(() => {
+  const frame=rawFrame.value, meta=workbench.value;
+  if(!frame || !props.workbenchMode)return frame;
+  if(meta?.canvasScope && meta.runId===selected.value){
+    if((authorizationEpoch.value??0)>meta.eventSequence)return undefined;
+    const ids=new Set(meta.canvasScope);
+    return {...frame,entities:frame.entities.filter(e=>ids.has(e.id)),relations:frame.relations.filter(r=>ids.has(r.sourceId)&&ids.has(r.targetId))};
+  }
+  return frame;
+});
 const displayingHistory = computed(() => !live.value || !!evidenceView.value);
 const authorizationEpoch = computed(() => events.value
   .filter(event => ["EXTERNAL_GRANT_REVOKED", "WORLD_EXPANDED"].includes(event.eventType)).at(-1)?.sequence);
@@ -113,6 +124,13 @@ const deletionId = ref<string | null>(null), deletionError = ref("");
 const dialog = ref<HTMLElement>(), cancelButton = ref<HTMLButtonElement>(), runSelect = ref<HTMLSelectElement>();
 let deletionTrigger: HTMLElement | undefined;
 const workbench = ref<Workbench>();
+const setup=computed(()=>workbench.value?.runId===selected.value ? workbench.value?.setup : undefined);
+const canvas=ref<'flow'|'graph'>('graph');
+watch(()=>[selected.value,setup.value?.layout.defaultCanvas] as const,([,kind],old)=>{
+ if(!old||old[0]!==selected.value||old[1]!==kind)canvas.value=kind==='flow'?'flow':'graph'
+},{immediate:true});
+const manualAgents=computed(()=>setup.value?agents.value.filter(a=>a.runtime?.role==='MANUAL'):agents.value);
+const lastDecision=computed(()=>[...events.value].reverse().find(e=>e.payload.actionOrigin==='USER_INTERVENTION'&&['ACTION_ACCEPTED','ACTION_REJECTED'].includes(e.eventType)));
 const requests = ref<ReasoningRequest[]>([]);
 let source: EventSource | undefined,
   revision = 0,
@@ -443,6 +461,7 @@ async function loadRun() {
       graphEvidence.invalidate();
     if (additions.some(event => event.eventType === 'EXTERNAL_GRANT_REVOKED')) {
       grantRevision++;
+      selectedEntityId.value=""; selectedRelationId.value=""; previewBatch.value=undefined;
       actionCatalog.value = undefined;
     }
     events.value = mergeEvents(events.value, additions);
@@ -994,6 +1013,13 @@ onBeforeUnmount(() => {
       <p v-if="error" class="wb-error" role="alert">{{ error }}</p>
     </template>
     <template #scenario>
+      <div v-if="setup" class="wb-stack">
+        <strong>{{setup.name}} · T{{setup.tick}}</strong>
+        <p>{{setup.objective}}</p>
+        <details><summary>{{labelFor('冻结修订','Frozen revisions')}} · v{{setup.layout.version}}</summary>
+        <p v-for="(v,k) in setup.revisions" :key="k" class="break-all">{{k}} · {{v}}</p></details>
+        <a class="text-sky-300" :href="'#/setup?copy='+selected">{{labelFor('复制初始配置重跑','Copy initial setup')}}</a>
+      </div>
       <div v-if="info" class="wb-stack">
         <div>
           <p class="wb-eyebrow">{{ labelFor('当前场景', 'Current scenario') }}</p>
@@ -1051,7 +1077,8 @@ onBeforeUnmount(() => {
     </template>
     <template #canvas>
       <div class="wb-canvas-title">
-        <h3>{{ labelFor('运行图谱', 'Run graph') }}</h3>
+        <select v-if="setup?.layout.nodes.length" v-model="canvas" :aria-label="labelFor('画布','Canvas')"><option value="flow">{{labelFor('流程布局图','Process layout')}}</option><option value="graph">{{labelFor('关联图','Graph')}}</option></select>
+        <h3 v-else>{{ labelFor('运行图谱', 'Run graph') }}</h3>
         <span v-if="evidenceView" class="wb-status wb-attention">
           {{ labelFor('证据快照', 'Evidence snapshot') }} #{{ evidenceView.eventSequence }} · T{{ evidenceView.simulationTime }} · v{{ evidenceView.stateVersion }}
         </span>
@@ -1070,6 +1097,7 @@ onBeforeUnmount(() => {
       <div v-else-if="graphWorld && !graphWorld.entities.length && !graphWorld.relations.length && !previewLayer" class="wb-placeholder">
         {{ labelFor('图谱中暂无对象或关系。', 'This graph has no objects or relationships.') }}
       </div>
+      <FlowCanvas v-else-if="setup && graphWorld && canvas==='flow'" class="wb-graph-fill" :layout="setup.layout" :state="graphWorld" :lang="lang" :selected="selectedEntityId||selectedRelationId" @select="selectEntity" @relation="selectRelation"/>
       <Graph v-else-if="graphWorld" :key="selected" class="wb-graph-fill" workbench :world="graphWorld" :evidence="overlay" :candidate="previewLayer" :lang="lang"
         :highlight-id="selectedEntityId || selectedRelationId" :baseline-ids="baselineIds"
         @select="selectEntity" @relation="selectRelation" />
@@ -1117,6 +1145,7 @@ onBeforeUnmount(() => {
       </div>
     </template>
     <template #objects>
+      <p v-if="setup && !displayingHistory && lastDecision" role="status">#{{lastDecision.sequence}} · {{lastDecision.payload.actionType}} · {{lastDecision.payload.reason}}</p>
       <div v-if="displayState && !loadingFrame && !frameError" class="wb-stack">
         <button v-if="evidenceView" type="button" @click="workbenchUi?.inspectEvent()">
           {{ labelFor('返回当前证据', 'Return to evidence') }} #{{ evidenceView.eventSequence }}
@@ -1135,17 +1164,17 @@ onBeforeUnmount(() => {
         </label>
         <template v-if="selectedEntity">
           <EntityDetails :entity="selectedEntity" :lang="lang" :catalog="!displayingHistory ? actionCatalog : undefined" :live="!displayingHistory" />
-          <ObjectProvenance v-if="!evidenceView || evidenceView.originRunId === selected" :run-id="selected" :object-id="selectedEntity.id" :lang="lang"
+          <ObjectProvenance v-if="!setup && (!evidenceView || evidenceView.originRunId === selected)" :run-id="selected" :object-id="selectedEntity.id" :lang="lang"
             :sequence="inspectorSequence" :refresh="!displayingHistory ? workbench?.eventSequence : undefined" />
         </template>
         <template v-else-if="selectedRelation">
           <p>{{ selectedRelation.sourceId }} → {{ selectedRelation.targetId }}</p>
           <p>{{ selectedRelation.relationType }} · {{ selectedRelation.enabled ? labelFor('已启用', 'Enabled') : labelFor('已禁用', 'Disabled') }}</p>
-          <ObjectProvenance v-if="!evidenceView || evidenceView.originRunId === selected" :run-id="selected" :object-id="'relation:' + selectedRelation.id" :lang="lang"
+          <ObjectProvenance v-if="!setup && (!evidenceView || evidenceView.originRunId === selected)" :run-id="selected" :object-id="'relation:' + selectedRelation.id" :lang="lang"
             :sequence="inspectorSequence" :refresh="!displayingHistory ? workbench?.eventSequence : undefined" />
         </template>
         <ObjectActions v-if="viewMode !== 'compare' && !displayingHistory && info?.status === 'PAUSED' && actionCatalog?.agents && actionCatalog.version === displayState.version && (selectedEntity || selectedRelation)"
-          :key="selectedEntityId || selectedRelationId" scoped :catalog="actionCatalog" :agents="agents" :lang="lang" :busy="busy"
+          :key="selectedEntityId || selectedRelationId" scoped :allow-attempt="!!setup" :catalog="actionCatalog" :agents="manualAgents" :lang="lang" :busy="busy"
           :target-id="selectedEntityId || selectedRelationId" :target-kind="selectedEntity ? 'ENTITY' : 'RELATION'" @submit="executeObjectAction" />
       </div>
     </template>

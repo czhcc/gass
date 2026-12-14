@@ -58,7 +58,7 @@ public final class DeclarativeActionEngine {
                                 .find()) continue;
                         if (!Boolean.TRUE.equals(
                                 CelExpressions.evaluate(c.expression(), variables(agent, entity, Map.of(), state)))) {
-                            blocked = c.messageEn();
+                            blocked = explain(c.messageEn(), variables(agent, entity, Map.of(), state));
                             break;
                         }
                     }
@@ -126,11 +126,11 @@ public final class DeclarativeActionEngine {
                 if (reference(a, name))
                     visible(agent, original, String.valueOf(d.parameters().get(name)));
             var context = variables(agent, target, d.parameters(), original);
-            for (var c : a.program().conditions())
-                require(
-                        Boolean.TRUE.equals(CelExpressions.evaluate(c.expression(), context)),
-                        "ACTION_PRECONDITION_FAILED",
-                        c.messageEn());
+            for (var c : a.program().conditions()) {
+                if (!Boolean.TRUE.equals(CelExpressions.evaluate(c.expression(), context))) {
+                    throw new Failure("ACTION_PRECONDITION_FAILED", explain(c.messageEn(), context));
+                }
+            }
             var options = options(agent, a, context);
             for (var entry : options.entrySet())
                 if (d.parameters().containsKey(entry.getKey()))
@@ -234,6 +234,24 @@ public final class DeclarativeActionEngine {
                 "ACTION_TARGET_READ_ONLY",
                 "External object is approved only for reading");
         return entity;
+    }
+
+    // 仅对同一可见投影求值，允许标量插值，不解释渲染标记。
+    private static String explain(String template, Map<String, Object> context) {
+        if (!template.contains("{{")) return template;
+        var matcher = java.util.regex.Pattern.compile("\\{\\{([^{}]{1,1024})}}").matcher(template);
+        int count = 0;
+        var result = new StringBuilder();
+        while (matcher.find()) {
+            if (++count > 6) throw new IllegalArgumentException("Too many explanation values");
+            var value = CelExpressions.evaluate(matcher.group(1), context);
+            var text = value instanceof Number || value instanceof Boolean || value instanceof String
+                    ? String.valueOf(value)
+                    : "?";
+            matcher.appendReplacement(
+                    result, java.util.regex.Matcher.quoteReplacement(text.substring(0, Math.min(text.length(), 120))));
+        }
+        return matcher.appendTail(result).toString();
     }
 
     private Map<String, Object> variables(

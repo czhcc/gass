@@ -154,6 +154,11 @@ public class HistoryService {
                             SELECT trigger_rules_json,reasoning_limits_json FROM simulation_run WHERE id=?
                         ) WHERE id=?
                         """, parent, child);
+                db.update("""
+                        INSERT INTO simulation_setup(run_id,draft_json,revisions_json,initial_sequence)
+                        SELECT ?,draft_json,revisions_json,CASE WHEN initial_sequence<=? THEN 0 ELSE NULL END
+                        FROM simulation_setup WHERE run_id=?
+                        """, child, sequence, parent);
                 db.update("INSERT INTO simulation_snapshot VALUES (?,?,?)", child, state.version(), Json.write(state));
                 db.update("INSERT INTO simulation_usage(run_id) VALUES (?)", child);
                 db.update("INSERT INTO simulation_branch VALUES (?,?,?,?,?)", child, parent, sequence, label, key);

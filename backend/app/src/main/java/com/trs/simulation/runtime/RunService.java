@@ -501,6 +501,15 @@ public class RunService {
         result.put("status", run.status());
         result.put("terminationReason", run.terminationReason());
         result.put("coverage", store.knowledgeCoverage(id));
+        if (scene.expansionPolicy() != null && scene.team() != null) {
+            var root = store.scopedScenario(id).agents().stream()
+                    .filter(a -> a.id().equals(scene.team().rootAgentId()))
+                    .findFirst()
+                    .orElseThrow();
+            result.put("canvasScope", com.trs.simulation.state.VisibilityPolicy.readableIds(root, current));
+        }
+        var setup = ScenarioSetup.summary(db, id);
+        if (!setup.isEmpty()) result.put("setup", setup);
         result.put("pendingReasoning", requests.unfinished(id));
         result.put("awaitingKnowledgeApproval", store.pendingKnowledgeReview(id));
         result.put("mode", scene.eventDriven() ? "EVENT_DRIVEN" : "TASK_DRIVEN");
@@ -665,10 +674,39 @@ public class RunService {
         }
     }
 
+    // 用户在创建时确认的 T0 干预。标记与实际收据同事务提交，重启或命令重试不会重复执行。
+    private void submitConfiguredInput(String id, Scenario scene) {
+        var pending = db.queryForList(
+                "SELECT draft_json FROM simulation_setup WHERE run_id=? AND initial_sequence IS NULL",
+                String.class,
+                id);
+        if (pending.isEmpty()) return;
+        var draft = Json.read(pending.getFirst(), ScenarioSetup.Draft.class);
+        tx.executeWithoutResult(t -> {
+            if (db.update(
+                            "UPDATE simulation_setup SET initial_sequence=? WHERE run_id=? AND initial_sequence IS NULL",
+                            store.eventCount(id) + 1,
+                            id)
+                    == 0) return;
+            var actor = scene.agents().stream()
+                    .filter(a -> a.id().equals(draft.actor()))
+                    .findFirst()
+                    .orElseThrow();
+            var w = store.frozenWorld(id);
+            var current = state(id);
+            var plugin = domains.get(w.domainCode());
+            var input = plugin.normalizeDecision(draft.initial(), current);
+            var command = new ActionCommitService.Command(
+                    id, "setup-" + id, actor.id(), current.version(), draft.initial(), "USER_INTERVENTION", null, null);
+            commits.commit(command, input, current, plugin.execute(w, actor, input, current));
+        });
+    }
+
     private State stepEventClock(String id, String command, Scenario scene, Lease lease) {
         DurableReasoning.Pending round;
         synchronized (this) {
             if (lease.cancelled || checkTermination(id, scene, false)) return state(id);
+            submitConfiguredInput(id, scene);
             round = reasoning.pending(id);
             if (round == null) {
                 long time = eventPolicy.nextTime(get(id), scene, state(id));
@@ -1028,6 +1066,11 @@ public class RunService {
         if (!run.status().equals("PAUSED")) throw new IllegalStateException("Interventions require a paused run");
         if (invocations.containsKey(id))
             throw new IllegalStateException("Wait for the active round to finish cancelling");
+        if (db.queryForObject(
+                        "SELECT COUNT(*) FROM simulation_setup WHERE run_id=? AND initial_sequence IS NULL",
+                        Integer.class,
+                        id)
+                > 0) throw new IllegalStateException("Compute the initial event before intervening");
         var current = state(id);
         if (current.version() != expectedVersion) throw new IllegalStateException("World version conflict");
         if (store.businessChangeCount(id) >= changeBudget
@@ -1039,6 +1082,9 @@ public class RunService {
                 .findFirst()
                 .orElseThrow(() -> new IllegalArgumentException("Agent not found"));
         if (store.hasEnded(id, agent.id())) throw new IllegalStateException("Agent has ended its task");
+        if ((agent.runtime() == null || !"MANUAL".equals(agent.runtime().role()))
+                && db.queryForObject("SELECT COUNT(*) FROM simulation_setup WHERE run_id=?", Integer.class, id) > 0)
+            throw new IllegalArgumentException("Manual identity required for configured intervention");
         var world = store.frozenWorld(id);
         var plugin = domains.get(world.domainCode());
         var normalized = plugin.normalizeDecision(decision, current);

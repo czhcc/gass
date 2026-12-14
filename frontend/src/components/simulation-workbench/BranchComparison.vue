@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, onBeforeUnmount, ref, watch } from "vue";
-import { api } from "../../api";
+import FlowCanvas from '../FlowCanvas.vue'
+import type { EvaluationResult } from '../../businessEvaluation'
+import { api, observeGrantChanges } from "../../api";
 import type { BusinessOutcome, CompareResult, Difference, Lang, Run, RunState, SchemePair, Workbench } from "../../types";
 import { branchOverlay, type GraphViewport } from "../../workbenchEvolution";
 import { businessState, comparisonFields } from "../../workbenchPresentation";
@@ -21,21 +23,33 @@ const viewports = ref<{ left?: GraphViewport; right?: GraphViewport }>({});
 const selected = ref({ left: "", right: "" });
 const located = ref<{ left?: {id: string}; right?: {id: string} }>({});
 type Side = "left" | "right";
-interface Observation { state: RunState; metadata: Workbench; outcome?: BusinessOutcome }
+interface Observation { evaluation?:EvaluationResult; state: RunState; metadata: Workbench; outcome?: BusinessOutcome }
 const result = ref<{ report: CompareResult; left: Observation; right: Observation }>();
+const comparisonCanvas=ref<'flow'|'graph'>('graph')
+const zoom=ref(1)
+const commonLayout=computed(()=>{
+ const a=result.value?.left.metadata.setup, b=result.value?.right.metadata.setup
+ if(a&&b&&a.tick===b.tick&&a.layout.nodes.length&&JSON.stringify(a.layout)===JSON.stringify(b.layout))return a.layout
+})
+const ready=computed(()=>pairings.value.every(item=>!item.metadata.setup||
+ (item.state.simulationTime===item.metadata.setup.tick&&item.evaluation?.tick===item.metadata.setup.tick
+ &&item.evaluation?.version===item.state.version && item.evaluation?.values.length)))
 let request: AbortController | undefined;
+let unsubscribe=()=>{}
+
 watch(() => [props.runId, props.selection, props.pair] as const, ([id, selection, pair]) => {
   const chosen = selection ?? pair;
   left.value = chosen?.control ?? id;
   right.value = chosen?.scheme ?? props.runs.find(run => run.id !== id)?.id ?? "";
 }, { immediate: true });
 watch([left, right], () => {
+  unsubscribe();
   request?.abort();
   result.value = undefined;
   busy.value = false;
   error.value = "";
 });
-onBeforeUnmount(() => request?.abort());
+onBeforeUnmount(() => { unsubscribe(); request?.abort() });
 
 async function advancePair() {
   if (!props.pair || advancing.value) return;
@@ -63,6 +77,7 @@ async function advancePair() {
 
 async function compare() {
   if (!left.value || !right.value || left.value === right.value) return;
+  unsubscribe();
   request?.abort();
   const controller = request = new AbortController();
   const { signal } = controller;
@@ -76,7 +91,13 @@ async function compare() {
     if (state.runId !== id || metadata.runId !== id) throw new Error(text("运行身份不一致", "Run identity mismatch"));
     if (metadata.stateVersion !== state.version || metadata.simulationTime !== state.simulationTime)
       throw new Error(text("读取时运行已变化，请重试。", "The run changed during the read. Please retry."));
-    return { state, metadata, outcome: outcome?.version === state.version ? outcome : undefined };
+    const evaluation=metadata.setup ? await read<EvaluationResult>(uri+'/business-evaluation?sequence='+metadata.eventSequence+'&version='+state.version) : undefined
+    if(metadata.canvasScope){
+      const ids=new Set(metadata.canvasScope)
+      state.entities=state.entities.filter(e=>ids.has(e.id))
+      state.relations=state.relations.filter(r=>ids.has(r.sourceId)&&ids.has(r.targetId))
+    }
+    return { state, metadata, evaluation, outcome: outcome?.version === state.version ? outcome : undefined };
   }
   const stable = (a: Observation, b: Observation) =>
     a.state.version === b.state.version && a.state.simulationTime === b.state.simulationTime
@@ -94,7 +115,19 @@ async function compare() {
     if (signal.aborted) return;
     if (report.leftId !== a || report.rightId !== b || !stable(beforeA, afterA) || !stable(beforeB, afterB))
       throw new Error(text("比较时运行已变化，请在状态稳定后重试。", "A run changed during comparison. Retry once both states are stable."));
+    if(afterA.metadata.canvasScope||afterB.metadata.canvasScope){
+      const common=new Set([...afterA.state.entities,...afterA.state.relations].map(item=>item.id))
+      const visible=new Set([...afterB.state.entities,...afterB.state.relations].filter(i=>common.has(i.id)).map(i=>i.id))
+      report.entityDifferences=report.entityDifferences.filter(d=>visible.has(d.id))
+      report.relationDifferences=report.relationDifferences.filter(d=>visible.has(d.id))
+    }
     result.value = { report, left: afterA, right: afterB };
+    comparisonCanvas.value=commonLayout.value?.defaultCanvas??'graph'
+    zoom.value=1
+    if(afterA.metadata.canvasScope||afterB.metadata.canvasScope||afterA.metadata.setup||afterB.metadata.setup)
+      unsubscribe=observeGrantChanges([afterA,afterB].map(x=>({runId:x.state.runId,after:x.metadata.eventSequence})),()=>{
+        if(!signal.aborted){result.value=undefined;businessRefresh.value++;void compare()}
+      })
   } catch (cause) {
     if (!signal.aborted) error.value = String(cause);
   } finally {
@@ -108,7 +141,7 @@ const pairings = computed(() => {
   return (["left", "right"] as const).map(side => {
     const { state, metadata, outcome } = current[side];
     return {
-      side, state, metadata, outcome,
+      side, state, metadata, outcome, evaluation:current[side].evaluation,
       overlay: branchOverlay(current.report.entityDifferences, current.report.relationDifferences, side),
       metrics: side === "left" ? current.report.leftMetrics : current.report.rightMetrics,
       world: { id: state.runId, name: (props.labels[state.runId] ?? state.runId), domainCode: "", ...state },
@@ -215,6 +248,12 @@ function changeLabel(item: Difference) {
         <p v-if="differsInRules">{{ text("冻结规则修订不同。", "Frozen rule revisions differ.") }}</p>
         <p>{{ text("图谱差异需结合分支基线、规则与评价条件解读。", "Interpret graph differences with branch baselines, rules and evaluation conditions.") }}</p>
       </div>
+      <div v-if="!ready" class="comparison-note">{{text('待评价 · 尚未到达共同评价时点或证据不足','Pending · observation time or evidence unavailable')}}</div>
+      <div v-if="commonLayout" class="comparison-toolbar">
+        <select v-model="comparisonCanvas" :aria-label="text('比较画布','Comparison canvas')"><option value="flow">{{text('双流程布局图','Process layouts')}}</option><option value="graph">{{text('双关联图','Graphs')}}</option></select>
+        <label v-if="comparisonCanvas==='flow'">{{text('共同尺度','Shared zoom')}}<input type="range" min="1" max="2" step="0.1" v-model.number="zoom"></label>
+      </div>
+      <div v-else-if="result.left.metadata.setup || result.right.metadata.setup">{{text('布局或观察时点不一致，使用关联图','Different layouts or ticks · graph fallback')}}</div>
       <div class="comparison-graphs">
         <article v-for="item in pairings" :key="item.side + item.state.runId" :data-side="item.side" :data-run-id="item.state.runId">
           <header>
@@ -224,7 +263,9 @@ function changeLabel(item: Difference) {
               <span v-if="item.metadata.status"> · {{ item.metadata.status }}</span></details>
             <span v-if="item.metadata.coverage">{{ text("覆盖修订", "Coverage revision") }} {{ item.metadata.coverage.revision }}</span>
           </header>
-          <Graph v-if="item.state.entities.length" class="comparison-canvas" workbench :world="item.world" :lang="lang"
+          <div v-if="item.evaluation && ready" class="observation-values"><span v-for="m in item.evaluation.values" :key="m.metricId">{{m.name}} <b>{{m.value??'—'}}</b> </span></div>
+          <FlowCanvas v-if="commonLayout && comparisonCanvas==='flow'" :layout="commonLayout" :state="item.state" :lang="lang" :zoom="zoom" :selected="selected[item.side]" @select="focus(item.side,$event)" @relation="focus(item.side,$event)" />
+          <Graph v-else-if="item.state.entities.length" class="comparison-canvas" workbench :world="item.world" :lang="lang"
             :branch-diff="item.overlay" :positions="positions" :viewport="viewports[item.side]"
             :sync-viewport="synchronize" :highlight-id="selected[item.side]" :locate="located[item.side]"
             @select="focus(item.side, $event)" @relation="focus(item.side, $event)" @viewport="updateViewport(item.side, $event)" />
@@ -286,6 +327,7 @@ function changeLabel(item: Difference) {
 .comparison-toolbar select { max-width: min(24vw, 180px); }
 .comparison-note, article header, .comparison-outcome, .comparison-diff { background: #172437; padding: 6px; color: #c9d9eb; }
 .comparison-note [role="status"] { color: #ffd798; }
+.observation-values{display:flex;flex-wrap:wrap;gap:4px 10px;padding:6px;color:#bdd1e6}.observation-values b{color:#7dd3fc}
 .comparison-graphs, .comparison-values { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
 .comparison-graphs { flex: 1 0 auto; min-height: 282px; }
 .comparison-summary { flex: 0 0 auto; min-height: 48px; max-height: 118px; overflow: auto; background: #172437; border: 1px solid #304158; border-radius: 6px; }

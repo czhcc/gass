@@ -1,0 +1,337 @@
+{
+  "world": {
+    "name": "电商履约 · 支付后出库",
+    "domainCode": "information",
+    "entityTypes": [
+      "ORDER",
+      "PARCEL"
+    ],
+    "relationTypes": [
+      "FULFILLED_BY"
+    ],
+    "entities": [
+      {
+        "id": "sh_72",
+        "name": "华东包裹",
+        "type": "PARCEL",
+        "properties": {
+          "dispatch": "HELD"
+        }
+      },
+      {
+        "id": "sale_91",
+        "name": "客户订单",
+        "type": "ORDER",
+        "properties": {
+          "payment": "OPEN"
+        }
+      },
+      {
+        "id": "sh_88",
+        "name": "华南包裹",
+        "type": "PARCEL",
+        "properties": {
+          "dispatch": "HELD"
+        }
+      }
+    ],
+    "relations": [
+      {
+        "id": "fulfil",
+        "sourceId": "sale_91",
+        "targetId": "sh_72",
+        "relationType": "FULFILLED_BY",
+        "properties": {},
+        "enabled": true,
+        "evidence": "FACT"
+      }
+    ],
+    "ontology": {
+      "version": 3,
+      "types": [
+        {
+          "type": "ORDER",
+          "targetKind": "ENTITY",
+          "properties": [
+            {
+              "code": "payment",
+              "dataType": "STRING",
+              "mutable": true,
+              "required": true
+            }
+          ],
+          "actions": [
+            {
+              "actionType": "PAY",
+              "nameZh": "确认支付",
+              "nameEn": "PAY",
+              "description": "确认支付",
+              "effect": "CUSTOM",
+              "parametersSchema": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              },
+              "preconditions": [],
+              "program": {
+                "version": 1,
+                "conditions": [
+                  {
+                    "expression": "target.properties.payment=='OPEN'",
+                    "messageZh": "状态不匹配",
+                    "messageEn": "State mismatch"
+                  }
+                ],
+                "operations": [
+                  {
+                    "op": "SET_PROPERTY",
+                    "arguments": {
+                      "object": "target.id",
+                      "property": "'payment'",
+                      "value": "'PAID'"
+                    }
+                  }
+                ],
+                "parameterOptions": {}
+              }
+            }
+          ]
+        },
+        {
+          "type": "PARCEL",
+          "targetKind": "ENTITY",
+          "properties": [
+            {
+              "code": "dispatch",
+              "dataType": "STRING",
+              "mutable": true,
+              "required": true
+            }
+          ],
+          "actions": [
+            {
+              "actionType": "RELEASE",
+              "nameZh": "允许出库",
+              "nameEn": "RELEASE",
+              "description": "允许出库",
+              "effect": "CUSTOM",
+              "parametersSchema": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              },
+              "preconditions": [],
+              "program": {
+                "version": 1,
+                "conditions": [
+                  {
+                    "expression": "target.properties.dispatch=='HELD'",
+                    "messageZh": "状态不匹配",
+                    "messageEn": "State mismatch"
+                  }
+                ],
+                "operations": [
+                  {
+                    "op": "SET_PROPERTY",
+                    "arguments": {
+                      "object": "target.id",
+                      "property": "'dispatch'",
+                      "value": "'READY'"
+                    }
+                  }
+                ],
+                "parameterOptions": {}
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "agents": [
+    {
+      "id": "auditor",
+      "name": "auditor",
+      "goal": "核实已支付订单与可出库的关联包裹",
+      "modelId": "local",
+      "allowedActions": [],
+      "visibleEntityIds": [
+        "sh_72",
+        "sale_91",
+        "sh_88"
+      ],
+      "maxDecisions": 3,
+      "runtime": {
+        "role": "MASTER",
+        "toolName": "auditor",
+        "description": "auditor",
+        "tools": [
+          "inventory"
+        ]
+      }
+    },
+    {
+      "id": "inventory",
+      "name": "inventory",
+      "goal": "核实已支付订单与可出库的关联包裹",
+      "modelId": "local",
+      "allowedActions": [],
+      "visibleEntityIds": [
+        "sh_72",
+        "sale_91",
+        "sh_88"
+      ],
+      "maxDecisions": 3,
+      "runtime": {
+        "role": "QUERY",
+        "toolName": "inventory",
+        "description": "inventory",
+        "tools": [
+          "graph_get_entity"
+        ]
+      }
+    },
+    {
+      "id": "cashier",
+      "name": "cashier",
+      "goal": "核实已支付订单与可出库的关联包裹",
+      "modelId": "local",
+      "allowedActions": [
+        "PAY"
+      ],
+      "visibleEntityIds": [
+        "sale_91"
+      ],
+      "maxDecisions": 3,
+      "runtime": {
+        "role": "MANUAL",
+        "toolName": "cashier",
+        "description": "cashier",
+        "tools": []
+      }
+    }
+  ],
+  "rules": [
+    {
+      "scope": "WORLD",
+      "name": "支付后放行关联包裹",
+      "priority": 7,
+      "trigger": {
+        "eventType": "PROPERTY_CHANGED",
+        "objectType": "ORDER",
+        "property": "payment"
+      },
+      "conditionExpression": "event.newValue=='PAID'",
+      "actions": [
+        {
+          "actionType": "RELEASE",
+          "targetType": "PARCEL",
+          "targetExpression": "relations.filter(r,r.enabled && r.relationType=='FULFILLED_BY' && r.sourceId==event.objectId).map(r,r.targetId)",
+          "delayExpression": "2",
+          "parameterExpressions": {}
+        }
+      ],
+      "grant": {
+        "visibleEntityIds": [
+          "sh_72",
+          "sale_91",
+          "sh_88"
+        ],
+        "targetTypes": [
+          "PARCEL"
+        ],
+        "allowedActions": [
+          "RELEASE"
+        ]
+      }
+    }
+  ],
+  "evaluation": {
+    "objective": "订单支付后第二刻，有多少包裹可出库？",
+    "mode": "EVOLUTION",
+    "scope": "AUTHORIZED_TYPES",
+    "subjectIds": [],
+    "schemes": [],
+    "tick": 2,
+    "definitions": [
+      {
+        "id": "ready",
+        "name": "可出库包裹",
+        "entityType": "PARCEL",
+        "aggregate": "COUNT",
+        "observation": "SNAPSHOT",
+        "unit": "包裹",
+        "filterField": "dispatch",
+        "filterValue": "READY",
+        "missingPolicy": "UNKNOWN",
+        "scale": 0,
+        "direction": "MAX"
+      }
+    ],
+    "criteria": [
+      {
+        "metricId": "ready",
+        "operator": "EQ",
+        "threshold": 1
+      }
+    ]
+  },
+  "layout": {
+    "defaultCanvas": "flow",
+    "version": 7,
+    "nodes": [
+      {
+        "id": "sale_91",
+        "x": 170,
+        "y": 130,
+        "stateField": "payment",
+        "colors": {
+          "PAID": "#16a34a",
+          "OPEN": "#db8524",
+          "HELD": "#64748b",
+          "READY": "#0d9488"
+        }
+      },
+      {
+        "id": "sh_72",
+        "x": 630,
+        "y": 130,
+        "stateField": "dispatch",
+        "colors": {
+          "PAID": "#16a34a",
+          "OPEN": "#db8524",
+          "HELD": "#64748b",
+          "READY": "#0d9488"
+        }
+      },
+      {
+        "id": "sh_88",
+        "x": 630,
+        "y": 350,
+        "stateField": "dispatch",
+        "colors": {
+          "PAID": "#16a34a",
+          "OPEN": "#db8524",
+          "HELD": "#64748b",
+          "READY": "#0d9488"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "fulfil",
+        "reverse": false
+      }
+    ]
+  },
+  "actor": "cashier",
+  "initial": {
+    "actionType": "PAY",
+    "targetId": "sale_91",
+    "parameters": {},
+    "reason": "客户确认付款",
+    "targetKind": "ENTITY"
+  }
+}

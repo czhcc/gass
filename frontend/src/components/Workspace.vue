@@ -16,6 +16,7 @@ import { defineAsyncComponent } from "vue";
 import { RouterLink, useRoute, useRouter } from "vue-router";
 import { storeToRefs } from "pinia";
 import { useWorkspaceStore } from "../stores/workspace";
+const ScenarioEditor=defineAsyncComponent(()=>import("./ScenarioEditor.vue"));
 const RunStudio = defineAsyncComponent(() => import("./RunStudio.vue"));
 const route = useRoute(),
   router = useRouter();
@@ -373,7 +374,7 @@ async function demo(domain: string) {
       :aria-label="lang === 'zh' ? '全局导航' : 'Global navigation'" @click="navigationCollapsed = !navigationCollapsed">☰</button>
     <nav id="workspace-navigation" v-show="tab !== 'workbench' || !navigationCollapsed" class="grid gap-2" :aria-label="lang === 'zh' ? '工作台导航' : 'Workspace navigation'">
       <RouterLink
-        v-for="item in ['worlds', 'actions', 'rules', 'models', 'scenarios', 'workbench', 'studio', 'demos'] as const"
+        v-for="item in ['worlds', 'actions', 'rules', 'models', 'scenarios', 'setup', 'workbench', 'studio', 'demos'] as const"
         :key="item"
         :to="{ path: '/' + item, query: isRunTab(item) && isRunTab(tab) && runId ? { run: runId } : {} }"
         :aria-current="tab === item ? 'page' : undefined"
@@ -381,12 +382,12 @@ async function demo(domain: string) {
         :class="{ 'workspace-menu-active': tab === item }"
         @click="load"
       >
-        {{ item === 'demos' ? t.demoWorld : item === 'rules' ? ruleText.tab : t[item] }}
+        {{ item === 'setup' ? (lang==='zh'?'推演配置':'Simulation setup') : item === 'demos' ? t.demoWorld : item === 'rules' ? ruleText.tab : t[item] }}
       </RouterLink>
     </nav>
     </aside>
     <div class="workspace-content">
-    <p v-if="tab !== 'workbench'" class="mb-5 text-sm text-slate-500">{{ t.note }}</p>
+    <p v-if="tab !== 'workbench' && tab !== 'setup'" class="mb-5 text-sm text-slate-500">{{ t.note }}</p>
     <section v-if="tab === 'demos'" class="panel mb-5 space-y-3">
       <h2 class="text-xl font-semibold">{{ t.demoWorld }}</h2>
       <label>
@@ -411,8 +412,9 @@ async function demo(domain: string) {
       </div>
     </section>
     <p v-if="error" role="alert">{{ error }}</p>
+    <ScenarioEditor v-if="tab==='setup'" :lang="lang" :key="route.fullPath" />
     <RunStudio
-      v-if="isRunTab(tab)"
+      v-else-if="isRunTab(tab)"
       :key="tab"
       :lang="lang"
       :initial-id="runId"

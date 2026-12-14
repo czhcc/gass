@@ -179,6 +179,8 @@ export interface ReasoningRequest {
   sources: EventCoordinate[]; taskIds: string[];
 }
 export interface Workbench {
+  canvasScope?:string[];
+  setup?: import("./scenario").Summary;
   runId: string; eventSequence: number; simulationTime: number; stateVersion: number; round: number;
   queueState: string; mode: string; status?: string;
   pendingEvents: number; pendingRules: number; pendingReasoning: number; awaitingKnowledgeApproval: boolean;

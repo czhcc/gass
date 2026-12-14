@@ -3,7 +3,7 @@ import { computed, ref, watch } from "vue";
 import type { ActionCapability, ActionCatalog, Agent, Lang, ObjectActionInput } from "../types";
 import { agentDisplayName } from '../agentPresentation';
 
-const props = defineProps<{ catalog: ActionCatalog; agents: Agent[]; lang: Lang; busy: boolean; targetId?: string; targetKind?: "ENTITY" | "RELATION"; scoped?: boolean; submitLabel?: string }>();
+const props = defineProps<{ catalog: ActionCatalog; agents: Agent[]; lang: Lang; busy: boolean; targetId?: string; targetKind?: "ENTITY" | "RELATION"; scoped?: boolean; allowAttempt?:boolean; submitLabel?: string }>();
 const emit = defineEmits<{ submit: [input: ObjectActionInput] }>();
 const agentId = ref(""), target = ref(""), actionId = ref("");
 const parameterValues = ref<Record<string, string>>({});
@@ -28,7 +28,7 @@ const parameterNames = computed(() => Object.keys(chosen.value?.action.parameter
 const fields = computed(() => (chosen.value?.action.parametersSchema.properties ?? {}) as Record<string, { type?: string; description?: string; enum?: unknown[] }>);
 const required = computed(() => (chosen.value?.action.parametersSchema.required ?? parameterNames.value) as string[]);
 const parameterOptions = computed(() => chosen.value?.parameterOptions ?? (chosen.value?.action.actionType === "SIMULATE_PROPAGATION" ? { sourceId: chosen.value.sourceIds } : {}));
-const canSubmit = computed(() => chosen.value?.available && parameterNames.value.every(name => {
+const canSubmit = computed(() => (chosen.value?.available || (props.allowAttempt && chosen.value && !parameterNames.value.length)) && parameterNames.value.every(name => {
   const value = parameterValues.value[name] ?? '';
   if (!value) return !required.value.includes(name);
   if (parameterOptions.value[name]) return parameterOptions.value[name]!.includes(value);
@@ -125,7 +125,7 @@ function submit(end = false) {
       </details>
     </template>
     <div class="flex gap-3">
-      <button class="primary" :disabled="busy || !canSubmit">{{ submitLabel ?? t.submit }}</button>
+      <button class="primary" :disabled="busy || !canSubmit">{{ allowAttempt && !chosen?.available ? (lang==='zh'?'提交并获取实际裁定':'Submit for adjudication') : submitLabel ?? t.submit }}</button>
       <button v-if="canEnd" type="button" class="secondary" :disabled="busy" @click="submit(true)">{{ t.end }}</button>
     </div>
   </form>
